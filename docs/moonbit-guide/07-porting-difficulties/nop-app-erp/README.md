@@ -6,10 +6,19 @@
 
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
-| WI4 | `00-inventory.md`（占位名，WI4 执行时确定） | ⏳ 计划中 |
+| WI4 | [00-inventory.md](00-inventory.md)（盘点：6 项难点） | 🚧 调研（清单已落盘，验收中） |
 | WI18 | `01-domain-model-and-delta.md` | ⏳ 计划中 |
 | WI19 | `02-voucher-cost-inventory.md` | ⏳ 计划中 |
 | WI20 | `03-state-machine-and-auth.md` | ⏳ 计划中 |
 | WI21 | `04-data-scale-and-performance.md` | ⏳ 计划中 |
 
-> WI4 盘点文档落盘前，上表 `00-inventory.md` 仅为占位；WI18–WI21 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
+> WI4 盘点文档已落盘（见上表实链）；WI18–WI21 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致，落盘前以代码路径占位。
+
+## 待立项候选
+
+WI4 盘点新发现的难点（roadmap 未单列，暂不入 WI 清单）：
+
+| # | 难点 | 严重度 | 说明 |
+| --- | --- | --- | --- |
+| N1 | 报表与批量导出跨模块 Report BizModel | 中 | 各模块报表服务依赖 ORM 聚合查询 + 格式化输出，MoonBit 侧无对应宿主设施（详见 [00-inventory.md](00-inventory.md) §N1） |
+| N2 | 多语言 i18n 资源横切 | 低 | 每模块双语 `*.i18n.yaml` 资源 + xmeta 内联 `i18n-en:` 属性，机械替换但量大（详见 [00-inventory.md](00-inventory.md) §N2） |

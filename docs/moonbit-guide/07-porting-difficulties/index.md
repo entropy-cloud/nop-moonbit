@@ -48,7 +48,7 @@
 | WI1 | M1 | 索引与难点模板（本目录 `index.md` + `template.md` + 四个 README） | `docs/moonbit-guide/07-porting-difficulties/index.md` | 🚧 骨架已建立，待验收 |
 | WI2 | M1 | [nop-platform 难点清单（含证据与严重度）](nop-platform/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/` | 🚧 调研（清单已落盘，验收中） |
 | WI3 | M1 | [nop-chaos-flux 难点清单（含证据与严重度）](nop-chaos-flux/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/` | 🚧 调研（清单已落盘，验收中） |
-| WI4 | M1 | nop-app-erp 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/` | ⏳ 计划中 |
+| WI4 | M1 | [nop-app-erp 难点清单（含证据与严重度）](nop-app-erp/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/` | 🚧 调研（清单已落盘，验收中） |
 | WI5 | M1 | nop-app-iot 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/` | ⏳ 计划中 |
 | WI6 | M2 | 错误模型（Java 异常/ErrorCode → checked errors） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model` | ⏳ 计划中 |
 | WI7 | M2 | 无运行时反射（IoC/bean/注解/xmeta → trait/注册表） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection` | ⏳ 计划中 |
