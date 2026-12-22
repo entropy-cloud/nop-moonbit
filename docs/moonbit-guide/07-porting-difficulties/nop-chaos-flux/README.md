@@ -6,11 +6,20 @@
 
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
-| WI3 | `00-inventory.md`（占位名，WI3 执行时确定） | ⏳ 计划中 |
+| WI3 | [00-inventory.md](00-inventory.md)（盘点：7 项难点 + 2 项待立项） | 🚧 调研（清单已落盘，验收中） |
 | WI13 | `01-kernel-ui-split.md` | ⏳ 计划中 |
 | WI14 | `02-state-model.md` | ⏳ 计划中 |
 | WI15 | `03-ts-types.md` | ⏳ 计划中 |
 | WI16 | `04-expression-and-compiler.md` | ⏳ 计划中 |
 | WI17 | `05-test-migration.md` | ⏳ 计划中 |
 
-> WI3 盘点文档落盘前，上表 `00-inventory.md` 仅为占位；WI13–WI17 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
+> WI13–WI17 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
+
+## 待立项候选
+
+来自 [00-inventory.md](00-inventory.md) §5（roadmap 未单列，待立项后不改 roadmap）：
+
+| # | 难点 | 严重度 | 交叉 WI |
+| --- | --- | --- | --- |
+| N1 | 动态值 `unknown`/`any` 万能值与 `ValueAdapter` | 中 | WI14/WI15/WI16 |
+| N2 | `globalThis` 宿主全局注册表与模块级单例 | 中 | WI14 |

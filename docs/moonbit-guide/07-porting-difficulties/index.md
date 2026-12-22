@@ -41,13 +41,13 @@
 
 ## 3. 全量 WI→交付物映射（M1–M7，35 个 WI）
 
-状态列与 roadmap Work Item Status 一致（截至 2026-12-23：仅 WI1 骨架已勾选并验收中，其余全部未勾选）。计数核对：35 行。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅 WI1 与 WI33 的 Owner 文档当前已存在。
+状态列与 roadmap Work Item Status 一致（勾选状态以 roadmap 为准，本表仅汇总；截至 2026-12-23：M1 骨架与盘点进行中）。计数核对：35 行。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅已交付 WI 的 Owner 文档当前已存在。
 
 | WI | 里程碑 | 交付物 | Owner 路径 | 状态 |
 | --- | --- | --- | --- | --- |
 | WI1 | M1 | 索引与难点模板（本目录 `index.md` + `template.md` + 四个 README） | `docs/moonbit-guide/07-porting-difficulties/index.md` | 🚧 骨架已建立，待验收 |
 | WI2 | M1 | [nop-platform 难点清单（含证据与严重度）](nop-platform/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/` | 🚧 调研（清单已落盘，验收中） |
-| WI3 | M1 | nop-chaos-flux 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/` | ⏳ 计划中 |
+| WI3 | M1 | [nop-chaos-flux 难点清单（含证据与严重度）](nop-chaos-flux/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/` | 🚧 调研（清单已落盘，验收中） |
 | WI4 | M1 | nop-app-erp 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/` | ⏳ 计划中 |
 | WI5 | M1 | nop-app-iot 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/` | ⏳ 计划中 |
 | WI6 | M2 | 错误模型（Java 异常/ErrorCode → checked errors） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model` | ⏳ 计划中 |

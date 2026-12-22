@@ -14,7 +14,7 @@ audit-rounds: 0
 
 - [x] WI1 Create the difficulty-doc index and the per-difficulty template (Owner: `docs/moonbit-guide/07-porting-difficulties/index.md`)
 - [x] WI2 Inventory nop-platform difficulties with evidence and severity (Owner: `07-porting-difficulties/nop-platform/`)
-- [ ] WI3 Inventory nop-chaos-flux difficulties (Owner: `07-porting-difficulties/nop-chaos-flux/`; deps: WI2)
+- [x] WI3 Inventory nop-chaos-flux difficulties (Owner: `07-porting-difficulties/nop-chaos-flux/`; deps: WI2)
 - [ ] WI4 Inventory nop-app-erp difficulties (Owner: `07-porting-difficulties/nop-app-erp/`; deps: WI2)
 - [ ] WI5 Inventory nop-app-iot difficulties (Owner: `07-porting-difficulties/nop-app-iot/`; deps: WI2)
 
