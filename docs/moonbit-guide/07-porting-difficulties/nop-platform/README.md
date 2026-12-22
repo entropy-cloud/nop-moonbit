@@ -6,7 +6,7 @@
 
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
-| WI2 | `00-inventory.md`（占位名，WI2 执行时确定） | ⏳ 计划中 |
+| WI2 | [00-inventory.md](00-inventory.md) | 🚧 调研（盘点已落盘，待验收） |
 | WI6 | `01-error-model.md` | ⏳ 计划中 |
 | WI7 | `02-no-reflection.md` | ⏳ 计划中 |
 | WI8 | `03-value-and-numeric-model.md` | ⏳ 计划中 |
@@ -16,3 +16,13 @@
 | WI12 | `07-serialization-and-resources.md` | ⏳ 计划中 |
 
 > WI2 盘点文档落盘前，上表 `00-inventory.md` 仅为占位；WI6–WI12 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
+
+## 待立项候选（WI2 盘点新发现，未入 roadmap）
+
+以下难点在 WI2 盘点中发现但 roadmap 未单列 WI，登记于此备忘；立项与否由后续 roadmap 修订决定。
+
+| 候选 | 说明 | 严重度 | 证据见 |
+| --- | --- | --- | --- |
+| XLang 增量编译与资源依赖缓存 | 资源组件缓存/依赖失效模型在 MoonBit 侧需等价物 | 中 | [00-inventory.md §5 N1](00-inventory.md) |
+| Excel/Office 二进制格式栈 | `nop-format` 的 OOXML/Office/PDF 生态在 MoonBit 缺失 | 中 | [00-inventory.md §5 N2](00-inventory.md) |
+| 多租户 ThreadLocal 上下文传播 | MoonBit 无线程局部存储，需显式上下文 | 低 | [00-inventory.md §5 N3](00-inventory.md) |
