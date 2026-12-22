@@ -12,6 +12,6 @@ A roadmap is a milestone index and a work-item status surface — the planning l
 
 | Roadmap | Scope |
 | --- | --- |
-| `onboarding-roadmap.md` | first-session orientation work items |
+| `moonbit-foundation-roadmap.md` | MoonBit 工具链/骨架、开发知识库与 AI 开发指南、模板基线适配、首次绿色基线 |
 
 When adding a roadmap, create `docs/plans/<slug>/` in the same change and add the row here.

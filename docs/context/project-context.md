@@ -22,9 +22,9 @@ When facts conflict or it is unclear which doc is authoritative, read `docs/guid
 ## Project Identity
 
 - Project name: nop-moonbit
-- Product type:
-- Primary users:
-- Documentation freshness: `<fresh | partially stale | stale | unknown>`
+- Product type: MoonBit development workspace + AI-oriented development knowledge base
+- Primary users: AI coding agents (and the human operator steering them)
+- Documentation freshness: `fresh`
 
 **Freshness gating:**
 
@@ -34,35 +34,37 @@ When facts conflict or it is unclear which doc is authoritative, read `docs/guid
 
 ## Current Technical Baseline
 
-- Frontend stack:
-- Backend stack:
-- Database/model source:
+- Frontend stack: none (no web UI); MoonBit CLI/library packages only
+- Backend stack: MoonBit toolchain (`moon` 0.1.20261207, `moonc` v1.0.0-rc2), multi-backend output (wasm / wasm-gc / js / native)
+- Database/model source: none
 
 ## Verification Commands
 
-Replace every placeholder before implementation work starts.
+All commands run from the project root. The toolchain is not on `PATH` by default in this machine's shell, so prefix with `export PATH="$HOME/.moon/bin:$PATH"` (or add it to the shell profile).
 
-| Purpose                   | Command                       |
-| ------------------------- | ----------------------------- |
-| Install dependencies      | `<fill real command>`         |
-| Run app locally           | `<fill real command>`         |
-| Typecheck / compile check | `<fill real command or none>` |
-| Build                     | `<fill real command or none>` |
-| Lint / static check       | `<fill real command or none>` |
-| Unit tests                | `<fill real command or none>` |
-| E2E / integration tests   | `<fill real command or none>` |
+| Purpose                   | Command |
+| ------------------------- | ------- |
+| Install dependencies      | 工具链：`curl -fsSL https://cli.moonbitlang.com/install/unix.sh \| bash`；MoonBit 依赖：`moon add <pkg>` |
+| Run app locally           | `moon run cmd/main` |
+| Typecheck / compile check | `moon check --deny-warn` |
+| Build                     | `moon build` |
+| Lint / static check       | `moon check --deny-warn` + `moon fmt --check` + `node tools/plan-status.mjs --roadmap docs/roadmaps/moonbit-foundation-roadmap.md` |
+| Unit tests                | `moon test --target all` |
+| E2E / integration tests   | none (no e2e surface yet) |
 
 ## Optional Layers Currently In Use
 
 Mark only the optional layers this project actually maintains.
 
 - [ ] `docs/discussions/`
-- [ ] `docs/audits/`
+- [x] `docs/audits/`
 - [ ] `docs/testing/`
-- [ ] `docs/skills/`
+- [x] `docs/skills/`
 - [ ] `docs/analysis/`
 - [ ] `docs/retrospectives/`
-- [ ] `docs/lessons/`
+- [x] `docs/lessons/`
+- [x] `docs/references/` (on-demand directory, created for MoonBit research notes)
+- [x] `docs/input/` (on-demand directory, created for the project scan)
 
 ## AI Block Conditions
 
@@ -82,4 +84,4 @@ For ambiguity that does not affect user-visible behavior, contracts, protected a
 - **Current work in progress**: inspect unfinished plans in `docs/plans/`, not this file.
 - AI autonomy defaults to `implement`; it is gated by freshness (above) and Protected Areas (`ai-autonomy-policy.md`). No per-slice autonomy value is maintained here — autonomy labels live on backlog/roadmap work items, not in this file.
 - AI may correct factual context from live repo evidence, but must not mark stale docs fresh or downgrade protected areas without human confirmation.
-- Do not report verification success while commands still contain `<fill real command>` placeholders.
+- Do not report verification success while the verification command table still holds placeholders.

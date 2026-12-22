@@ -24,6 +24,9 @@ This `docs/` tree is the durable memory and routing surface for `nop-moonbit`.
 | Process raw external input | `docs/guides/input-processing.md` |
 | Record manual/exploratory testing | `docs/guides/testing-writing.md` |
 | Look up coding conventions | `docs/guides/coding-conventions.md` |
+| Write MoonBit code (AI-oriented rules) | `docs/guides/moonbit-dev-guide.md` |
+| Check which guide rules are verified | `docs/references/moonbit-guide-verification.md` |
+| Deep-dive MoonBit evidence | `docs/references/moonbit-research.md` |
 | Follow the default development workflow | `docs/guides/application-development-workflow.md` |
 | Run the roadmap → goal-directed → accepted-plan delivery loop | `docs/guides/roadmap-goal-execution.md` |
 | Know where a document belongs / how to name it | `docs/guides/doc-organization.md` |
@@ -60,7 +63,7 @@ Default skeleton:
 - `docs/context/` - mandatory AI context and autonomy rules
 - `docs/guides/` - how-to guides (normative)
 - `docs/roadmaps/` - roadmaps: milestone/work-item status surfaces
-- `docs/plans/<roadmap>/` - execution plans with closure criteria
+- `docs/plans/<roadmap-slug>/` - execution plans with closure criteria
 - `docs/requirements/` - synthesized implementation-ready requirements
 - `docs/design/` - stable app-layer owner docs
 - `docs/architecture/` - stable technical owner docs

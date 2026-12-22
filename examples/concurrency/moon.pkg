@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/async" @asy,
+} for "test"
+
+options(
+  "allow-experimental-packages": true,
+)

@@ -8,45 +8,53 @@ Keep it current enough to route common work. Do not turn it into a full architec
 
 ## Entry Points
 
-Replace placeholders after copying the template.
-
-| Area         | Path     | Notes     | Last Verified  | Confidence                        |
-| ------------ | -------- | --------- | -------------- | --------------------------------- |
-| Frontend app | `<path>` | `<notes>` | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Backend app  | `<path>` | `<notes>` | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Shared code  | `<path>` | `<notes>` | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Tests        | `<path>` | `<notes>` | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Config       | `<path>` | `<notes>` | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
+| Area | Path | Notes | Last Verified | Confidence |
+| --- | --- | --- | --- | --- |
+| MoonBit module manifest | `moon.mod` | module `nop/nop-moonbit`, `preferred_target = "wasm"`, dependencies live in its `import` block | 2026-12-21 | high |
+| Library package | `src/lib/` | `backoff.mbt` + blackbox `backoff_test.mbt` + whitebox `backoff_wbtest.mbt` | 2026-12-21 | high |
+| Executable package | `cmd/main/` | imports `nop/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` | 2026-12-21 | high |
+| Verified examples | `examples/<topic>/` | `basics`, `traits`, `errors`, `testing`, `concurrency`, `js_interop`, `c_ffi`, `packages/{lib,app}` + 嵌套 module `registry`（`find examples -name moon.pkg` 为准）；每个都是带内联测试的包 | 2026-12-21 | high |
+| AI development guide | `docs/guides/moonbit-dev-guide.md` | normative MoonBit practice; rule ids G1–G30 | 2026-12-21 | high |
+| Guide verification | `docs/references/moonbit-guide-verification.md` | rule → example → command mapping | 2026-12-21 | high |
+| MoonBit research | `docs/references/moonbit-research.md` | evidence-graded research questions RQ1–RQ7 | 2026-12-21 | high |
+| Project scan | `docs/input/project-scan.md` | real toolchain versions and command results | 2026-12-21 | high |
+| AGE workflow tooling | `tools/*.mjs` | doc guards, plan status, commit plan, drift check | 2026-12-21 | high |
+| Git hook | `.githooks/pre-commit` | runs timeliness/garbled/plan checks; wired via `core.hooksPath` | 2026-12-21 | high |
+| CI | `.github/workflows/check.yml` | `moonbit` job (check/fmt/test) + `age-docs` job | 2026-12-21 | high |
 
 ## Common Change Routes
 
-| Task Type           | Start Here | Then Check | Verification | Last Verified  | Confidence |
-| ------------------- | ---------- | ---------- | ------------ | -------------- | ---------------------------- |
-| Add page/screen     | `<path>`   | `<path>`   | `<command>`  | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Add API/handler     | `<path>`   | `<path>`   | `<command>`  | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Change model/schema | `<path>`   | `<path>`   | `<command>`  | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Change permissions  | `<path>`   | `<path>`   | `<command>`  | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
-| Fix UI behavior     | `<path>`   | `<path>`   | `<command>`  | `<YYYY-MM-DD>` | `<high \| medium \| low>` |
+| Task Type | Start Here | Then Check | Verification | Last Verified | Confidence |
+| --- | --- | --- | --- | --- | --- |
+| Add a MoonBit package | new directory with `moon.pkg` | `moon.mod` (no change needed), importers | `moon check --deny-warn` | 2026-12-21 | high |
+| Add or change a guide rule | `docs/guides/moonbit-dev-guide.md` | rule id table, `examples/`, verification doc | `moon test --target all` + `node tools/check-doc-references.mjs` | 2026-12-21 | high |
+| Add a verified example | `examples/<topic>/moon.pkg` + `.mbt` | guide rule id it backs | `moon test examples/<topic>` | 2026-12-21 | high |
+| Add a dependency | `moon add owner/pkg` | `moon.mod` import block | `moon check --deny-warn` | 2026-12-21 | high |
+| Change toolchain/backend assumptions | `moon.mod` (`preferred_target`) | `docs/context/project-context.md`, guide §7 | `moon test --target all` | 2026-12-21 | high |
+| Change AGE doc guards | `tools/*.mjs` | pre-commit hook, CI `age-docs` job | `node tools/check-doc-references.mjs` etc. | 2026-12-21 | high |
+| Update roadmap/plan status | `docs/roadmaps/`, `docs/plans/` | `docs/guides/roadmap-authoring.md` | `node tools/plan-status.mjs --roadmap <file>` | 2026-12-21 | high |
 
 ## Large Or Fragile Files
 
-List files that agents should treat carefully because they are large, central, generated, or easy to edit incorrectly.
-
-| Path     | Risk     | Preferred Approach |
-| -------- | -------- | ------------------ |
-| `<path>` | `<risk>` | `<approach>`       |
+| Path | Risk | Preferred Approach |
+| --- | --- | --- |
+| `docs/guides/moonbit-dev-guide.md` | normative; rule ids are referenced by the verification doc | change the rule and its evidence together; never renumber silently |
+| `docs/references/moonbit-guide-verification.md` | claims must match runnable examples | re-run `moon test --target all` before editing results |
+| `tools/plan-status.mjs`, `tools/consumer-ledger.mjs` | vendored AGE engine logic | do not edit; treat as upstream |
+| `tools/vendor/js-yaml.mjs` | vendored dependency | do not edit |
+| `.githooks/pre-commit` | runs the doc guards on every commit | keep fail-open behavior (no Node → skip) |
+| `moon.mod` | module identity and dependency block | edit through `moon add`/`moon remove` where possible |
 
 ## Project-Specific Search Hints
 
-- Consumer plan inventory: `node tools/plan-status.mjs --list`; unfinished query: `--unfinished`. Use built-in Read tools for actual plan content. The delivery workflow is in `docs/guides/roadmap-goal-execution.md`.
-- Use file patterns: `<example glob>`
-- Use content anchors: `<important function/type/component names>`
-- Avoid editing generated files: `<paths or none>`
+- Consumer plan inventory: `node tools/plan-status.mjs --list`; unfinished query: `--unfinished`. Use built-in Read tools for actual plan content. Delivery workflow: `docs/guides/roadmap-goal-execution.md`.
+- MoonBit API discovery: `moon ide doc "<query>"` (better than grep), `moon ide outline .`, `moon ide peek-def <sym>`.
+- Guide rule anchors: `grep -n 'G[0-9]\\+' docs/guides/moonbit-dev-guide.md`.
+- Example inventory: `find examples -name 'moon.pkg'`.
+- Avoid editing generated files: `*.mbti` (`pkg.generated.mbti`), `_build/`.
 
 ## Update Rule
 
 Update this file when a change creates a new major entry point, moves common code, adds a new test location, or repeatedly causes agents to rediscover the same path.
 
 If a listed path is missing, placeholders remain, or live imports contradict this map, do not treat the map as authority. Verify with the live repo, then update the map or mark the row low confidence before implementation.
-
-If `Last Verified` is old for the project's pace, predates major structural changes, or the task touches a listed route's boundary, verify the live repo before relying on the row. Low-confidence rows do not block low-risk work after live verification, but protected-area, migration, or cross-module work should update the row before implementation.

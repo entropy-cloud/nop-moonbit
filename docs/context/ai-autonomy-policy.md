@@ -26,7 +26,7 @@ The default level is `implement` for work items with no explicit label. The defa
 
 Set one value for the copied project:
 
-- Reviewer availability: `<human | subagent | none>`
+- Reviewer availability: `subagent`（本会话可派发独立子代理做 draft review / closure audit；无人工审查时以子代理为准）
 
 If this value is still a placeholder, treat reviewer availability as `none` and treat protected-area or high-risk plans as blocked until human/subagent review is configured.
 
@@ -60,15 +60,14 @@ Rules:
 
 ## Protected Areas
 
-Fill these for the copied project.
-
-If this table still contains placeholders, AI must treat payment, auth/permissions, data deletion, database/model shape, deployment, and external integrations as `ask-first` or `blocked` until the table is replaced with real entries or explicit `none`.
-
-| Area                 | Rule       | Required Evidence |
-| -------------------- | ---------- | ----------------- |
-| `<payment>`          | ask first  | owner doc + tests |
-| `<data deletion>`    | ask first  | owner doc + tests |
-| `<auth/permissions>` | plan-first | owner doc + tests |
+| Area | Rule | Required Evidence |
+| --- | --- | --- |
+| MoonBit 工具链/依赖基线（`moon.mod`、`moon.pkg` 的 target 与 import 块） | plan-first | `docs/architecture/system-baseline.md` + `moon test --target all` |
+| AI 开发指南的规范性规则（`docs/guides/moonbit-dev-guide.md` 的 G 规则） | plan-first | `docs/references/moonbit-guide-verification.md` 中的样例验证 |
+| AGE 工作流引擎与门禁（`tools/*.mjs`、`.githooks/`） | ask first | owner doc + 对应 doc guard 实跑 |
+| roadmap/plan 状态面（复选框、receipt） | plan-first | 闭包审计结论 |
+| 对外发布（`moon publish`、注册表账号、mooncakes.io） | ask first | owner doc + 人工明确同意 |
+| 支付 / 数据删除 / 鉴权权限 | none（本项目不涉及） | — |
 
 Protected-area rule meanings:
 

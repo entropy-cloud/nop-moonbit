@@ -6,33 +6,35 @@ Define the product baseline that guides implementation slices. This project may 
 
 ## Product Capabilities
 
-- <capability>
-- <capability>
+- 可复现的 MoonBit 工具链与模块骨架（`moon.mod`、`moon.pkg`、库/CLI/样例包）
+- 面向 AI 的 MoonBit 开发指南（G1–G30）与可运行证据
+- AGE 文档治理：context / architecture / design / roadmap / plan / audit / log
+- 多后端验证（wasm、wasm-gc、js、native）与 unsupported 语义记录
 
 ## First Complete Loop
 
 The first complete loop should prove the formal end-to-end path:
 
-- <step>
-- <step>
+- 读 `docs/guides/moonbit-dev-guide.md` → 建包 → 写代码 → `moon test` → 修错
+- 读 `docs/roadmaps/moonbit-foundation-roadmap.md` → 选工作项 → plan → 执行 → 审计 → 日志
 
 This first loop is not a disposable prototype. Unsupported capabilities remain product areas whose implementation order is tracked outside stable design docs.
 
 ## Manual Operations Allowed During Early Slices
 
-- <manual operation, e.g. schema creation on first start>
-- <manual operation, e.g. default admin provisioning when no self-service provisioning exists>
+- 安装 MoonBit 工具链并设置 `PATH`（没有自动 provisioning）
+- 选择是否发布到 mooncakes.io（需要人工账号与批准）
 
 ## Development Or Local Integration Substitutes
 
 - A local or simulated path for an external dependency may exist only as development/test support or as an explicitly documented non-production mode.
-- <other substitute>
+- 无；本仓库不依赖外部服务运行
 
 ## Completion Criteria For The First Loop
 
 - All must-have features implemented and testable
 - Application builds and runs without errors
-- <other criterion>
+- `docs/references/moonbit-guide-verification.md` 的规则表没有未标注的缺口
 
 ## Rule
 
