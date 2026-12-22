@@ -39,6 +39,7 @@
 | 把 Java/Spring 代码映射到 MoonBit | [04-porting/java-to-moonbit.md](04-porting/java-to-moonbit.md) ✅ |
 | 把 TS/React 代码映射到 MoonBit | [04-porting/ts-react-to-moonbit.md](04-porting/ts-react-to-moonbit.md) ✅ |
 | 看 nop-xlang / flux kernel 的具体映射 | [04-porting/nop-xlang-flux-mapping.md](04-porting/nop-xlang-flux-mapping.md) ✅ |
+| 做 nop 平台 / flux / ERP / IoT 的移植难点调研与方案 | [07-porting-difficulties/index.md](07-porting-difficulties/index.md) 🚧 |
 
 ## 2. 目录
 
@@ -72,6 +73,10 @@ docs/moonbit-guide/
     ├── java-to-moonbit.md            ✅
     ├── ts-react-to-moonbit.md        ✅
     └── nop-xlang-flux-mapping.md     ✅
+└── 07-porting-difficulties/           移植难点文档集（🚧 骨架已建立）
+    ├── index.md                      🚧 唯一入口：状态/证据图例、按项目路由、35 个 WI 映射
+    ├── template.md                   🚧 难点文档八节固定模板
+    └── nop-{platform,chaos-flux,app-erp,app-iot}/README.md 🚧 项目子目录入口
 ```
 
 ## 3. 文档登记表
@@ -101,6 +106,12 @@ docs/moonbit-guide/
 | [04-porting/java-to-moonbit.md](04-porting/java-to-moonbit.md) | Java/Spring/Jackson/JDBC/JUnit → MoonBit | 从 nop 移植 | [S]/[V] |
 | [04-porting/ts-react-to-moonbit.md](04-porting/ts-react-to-moonbit.md) | TS/Zustand/Vitest/pnpm → MoonBit、kernel+UI 分层 | 从 nop-chaos 移植 | [S]/[V] |
 | [04-porting/nop-xlang-flux-mapping.md](04-porting/nop-xlang-flux-mapping.md) | nop-xlang 与 flux 的概念映射、共享 kernel | 两项目对照 | [S]/[V] |
+| [07-porting-difficulties/index.md](07-porting-difficulties/index.md) | 移植难点文档集唯一入口：四项目路由 + 35 个 WI→交付物映射 | 做移植难点调研 | [S] |
+| [07-porting-difficulties/template.md](07-porting-difficulties/template.md) | 每个难点文档的固定八节模板与填写指引 | 新建难点文档 | [S] |
+| [07-porting-difficulties/nop-platform/README.md](07-porting-difficulties/nop-platform/README.md) | nop 平台难点（WI2、WI6–WI12）占位与状态 | 移植 nop 平台 | [U] |
+| [07-porting-difficulties/nop-chaos-flux/README.md](07-porting-difficulties/nop-chaos-flux/README.md) | flux 难点（WI3、WI13–WI17）占位与状态 | 移植 flux | [U] |
+| [07-porting-difficulties/nop-app-erp/README.md](07-porting-difficulties/nop-app-erp/README.md) | ERP 难点（WI4、WI18–WI21）占位与状态 | 移植 ERP | [U] |
+| [07-porting-difficulties/nop-app-iot/README.md](07-porting-difficulties/nop-app-iot/README.md) | IoT 难点（WI5、WI22–WI25）占位与状态 | 移植 IoT | [U] |
 
 ## 4. 关键词
 

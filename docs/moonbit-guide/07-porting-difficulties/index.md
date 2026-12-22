@@ -1,0 +1,99 @@
+# 07-porting-difficulties 索引
+
+> 这是移植难点文档集的唯一入口。目标：为把 **nop 平台**、**nop-chaos-flux**、**nop-app-erp**、**nop-app-iot** 移植到 MoonBit，逐个技术难点沉淀「调研 + 候选方案 + 推荐方案 + 可运行原型 + 验收标准」。
+> 配套 roadmap：[docs/roadmaps/porting-difficulties-roadmap.md](../../roadmaps/porting-difficulties-roadmap.md)（35 个 WI，M1–M7）。
+
+## 0. 60 秒用法
+
+- 新会话冷启动：读本文件 + roadmap，即可知道每个 WI 的交付物路径与当前状态。
+- 领到某个 WI：查 §3「全量 WI→交付物映射」找到文档路径 → 复制 [`template.md`](template.md) 到位 → 按八节填写。
+- 想按项目看难点：查 §2「按项目路由」，进项目子目录 README。
+- 想看可运行原型：查 §4「原型索引」（M6 起才有内容）。
+- 状态只在本文件与项目 README 的表格中更新；roadmap 勾选由 coordinator 在验收后执行。
+
+## 1. 状态与证据图例
+
+**状态图例**：
+
+| 图标 | 含义 |
+| --- | --- |
+| ⏳ 计划中 | WI 已入 roadmap，文档未开始 |
+| 🚧 调研 | 问题/证据收集中，尚无推荐方案 |
+| 📐 方案 | 推荐方案已定，原型未验证 |
+| ✅ 原型已验证 | 原型 `moon check --deny-warn` + `moon test` 通过，验收标准达成 |
+
+**证据等级**（每条结论必须标注）：
+
+| 等级 | 含义 |
+| --- | --- |
+| `[V]` | 本仓库实测（代码编译/测试通过，或语料实测复现） |
+| `[S]` | 官方文档 / 源码直接支持 |
+| `[U]` | 未验证（推断、待确认） |
+
+## 2. 按项目路由
+
+| 项目 | 子目录 | 说明 |
+| --- | --- | --- |
+| nop-platform（平台层） | [nop-platform/](nop-platform/README.md) | 错误模型、反射替代、值模型、并发事务、持久化、语言前端、序列化（WI2、WI6–WI12） |
+| nop-chaos-flux（低代码渲染器） | [nop-chaos-flux/](nop-chaos-flux/README.md) | kernel/UI 分层、状态模型、TS 类型、表达式编译器、测试迁移（WI3、WI13–WI17） |
+| nop-app-erp（ERP 业务域） | [nop-app-erp/](nop-app-erp/README.md) | 领域模型与 Delta、凭证成本库存、状态机审批权限、数据规模（WI4、WI18–WI21） |
+| nop-app-iot（IoT 业务域） | [nop-app-iot/](nop-app-iot/README.md) | 协议解析、时序存储、CEP 规则引擎、多租户边缘同步（WI5、WI22–WI25） |
+
+## 3. 全量 WI→交付物映射（M1–M7，35 个 WI）
+
+状态列与 roadmap Work Item Status 一致（截至 2026-12-23：仅 WI1 骨架已勾选并验收中，其余全部未勾选）。计数核对：35 行。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅 WI1 与 WI33 的 Owner 文档当前已存在。
+
+| WI | 里程碑 | 交付物 | Owner 路径 | 状态 |
+| --- | --- | --- | --- | --- |
+| WI1 | M1 | 索引与难点模板（本目录 `index.md` + `template.md` + 四个 README） | `docs/moonbit-guide/07-porting-difficulties/index.md` | 🚧 骨架已建立，待验收 |
+| WI2 | M1 | nop-platform 难点清单（含证据与严重度） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/` | ⏳ 计划中 |
+| WI3 | M1 | nop-chaos-flux 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/` | ⏳ 计划中 |
+| WI4 | M1 | nop-app-erp 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/` | ⏳ 计划中 |
+| WI5 | M1 | nop-app-iot 难点清单 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/` | ⏳ 计划中 |
+| WI6 | M2 | 错误模型（Java 异常/ErrorCode → checked errors） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model` | ⏳ 计划中 |
+| WI7 | M2 | 无运行时反射（IoC/bean/注解/xmeta → trait/注册表） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection` | ⏳ 计划中 |
+| WI8 | M2 | 动态值与数值精度（`Value` enum + 数值策略） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model` | ⏳ 计划中 |
+| WI9 | M2 | 并发、异步与事务 | `docs/moonbit-guide/07-porting-difficulties/nop-platform/04-concurrency-and-transactions` | ⏳ 计划中 |
+| WI10 | M2 | 持久化边界（JDBC/DAO/session → kernel + host/moondb） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary` | ⏳ 计划中 |
+| WI11 | M2 | 语言前端（ANTLR → moonyacc/手写 RD；AST/VM） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend` | ⏳ 计划中 |
+| WI12 | M2 | 序列化、格式与资源（JSON/XML/YAML/Excel、VFS） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources` | ⏳ 计划中 |
+| WI13 | M3 | Kernel/UI 分层与 wasm 互操作 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/01-kernel-ui-split` | ⏳ 计划中 |
+| WI14 | M3 | 状态模型（zustand → 纯 MoonBit 状态变换） | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/02-state-model` | ⏳ 计划中 |
+| WI15 | M3 | TS 类型系统 → MoonBit | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/03-ts-types` | ⏳ 计划中 |
+| WI16 | M3 | 表达式/公式编译器移植与差分测试 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/04-expression-and-compiler` | ⏳ 计划中 |
+| WI17 | M3 | 测试迁移（Vitest 向量 → `moon test` golden） | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/05-test-migration` | ⏳ 计划中 |
+| WI18 | M4 | 领域模型、Delta 定制与代码生成映射 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/01-domain-model-and-delta` | ⏳ 计划中 |
+| WI19 | M4 | 凭证、成本与库存核心算法 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/02-voucher-cost-inventory` | ⏳ 计划中 |
+| WI20 | M4 | 状态机、审批与权限 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/03-state-machine-and-auth` | ⏳ 计划中 |
+| WI21 | M4 | 数据规模与性能 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/04-data-scale-and-performance` | ⏳ 计划中 |
+| WI22 | M5 | 协议解析（MQTT/Modbus/OPC-UA/CoAP） | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing` | ⏳ 计划中 |
+| WI23 | M5 | 时序存储与查询下推 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series` | ⏳ 计划中 |
+| WI24 | M5 | CEP、规则引擎与设备影子 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/03-cep-rule-shadow` | ⏳ 计划中 |
+| WI25 | M5 | 多租户、边缘同步与吞吐 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/04-tenant-edge-throughput` | ⏳ 计划中 |
+| WI26 | M6 | 原型：错误模型 + `Value` + 数值策略 | `examples/prototypes/value_and_errors/` | ⏳ 计划中 |
+| WI27 | M6 | 原型：EQL 子集（lexer/parser/SQL 生成） | `examples/prototypes/eql_subset/` | ⏳ 计划中 |
+| WI28 | M6 | 原型：AST → enum VM | `examples/prototypes/enum_vm/` | ⏳ 计划中 |
+| WI29 | M6 | 原型：schema 感知的 delta 合并 | `examples/prototypes/delta_merge/` | ⏳ 计划中 |
+| WI30 | M6 | 原型：业务状态机 + 凭证平衡 | `examples/prototypes/state_machine/` | ⏳ 计划中 |
+| WI31 | M6 | 原型：MQTT 报文 codec | `examples/prototypes/mqtt_codec/` | ⏳ 计划中 |
+| WI32 | M6 | 原型：时序查询模型 | `examples/prototypes/ts_query/` | ⏳ 计划中 |
+| WI33 | M7 | 交叉引用与索引一致性检查 | `docs/moonbit-guide/07-porting-difficulties/index.md` | ⏳ 计划中 |
+| WI34 | M7 | 全部难点文档与原型的独立深度审计 | `docs/audits/` | ⏳ 计划中 |
+| WI35 | M7 | 修复审计发现并记录完成总结 | `docs/logs/` | ⏳ 计划中 |
+
+计数说明：上表共 35 行 = M1（WI1–WI5，5）+ M2（WI6–WI12，7）+ M3（WI13–WI17，5）+ M4（WI18–WI21，4）+ M5（WI22–WI25，4）+ M6（WI26–WI32，7）+ M7（WI33–WI35，3），与 roadmap Work Item Status 一一对应。
+
+## 4. 原型索引（`examples/prototypes/`）
+
+M6（WI26–WI32）启动前此目录不存在；每个原型落盘后在此登记一行：
+
+| 原型 | 路径 | 对应难点文档 | 验证状态 |
+| --- | --- | --- | --- |
+| （暂无，M6/WI26 起） | `examples/prototypes/` | — | ⏳ 计划中 |
+
+## 5. 维护规则
+
+- 一个难点只写一篇文档，结构固定为 [`template.md`](template.md) 的八节；同一事实不在多处复制。
+- WI 文档落盘/状态变化时，同一次改动内更新 §3 映射表与对应项目 README 表。
+- 文档中文书写，代码/API 保持英文；结论标证据等级；引用路径写完整。
+- 机械门：`node tools/check-doc-references.mjs`、`node tools/check-doc-timeliness.mjs`、`node tools/check-docs-garbled.mjs` 必须通过。
