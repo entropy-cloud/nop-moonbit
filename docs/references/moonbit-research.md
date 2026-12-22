@@ -6,7 +6,7 @@
 ## 1. 调研方法与语料
 
 - **本地语料** `~/ai/moonbit`：800 个 MoonBit 仓库（官方 53 / 社区组织 99 / 第三方 648），约 1.19 亿行 MoonBit 代码。来源与统计见 `~/ai/moonbit/_research/SOURCES.md`。
-- **官方文档**（语料内）：`~/ai/moonbit/official/moonbit-docs/next/language/*.md`、`.../next/toolchain/`、`.../next/tutorial/`。
+- **官方文档**（语料内）：`~/ai/moonbit/official/moonbit-docs/next/language/*.md`、`~/ai/moonbit/official/moonbit-docs/next/toolchain/`、`~/ai/moonbit/official/moonbit-docs/next/tutorial/`。
 - **官方 AI 指南**：`~/ai/moonbit/official/moonbit-agent-guide/moonbit-agent-guide/SKILL.md` 与 `references/`；`~/ai/moonbit/official/skills/`。
 - **注册表数据**：`https://mooncakes.io/api/v0/modules/statistics`（调研当天：4,637 modules / 41,856 packages / 78,378,409 行 / 14,894,861 次下载）。
 - **本仓库实验**：`nop-moonbit` 模块（`src/lib`、`cmd/main`、`examples/`），每个结论尽量落到可运行样例。

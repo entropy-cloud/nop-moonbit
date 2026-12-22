@@ -37,7 +37,7 @@ export PATH="$HOME/.moon/bin:$PATH"
 export PATH="$HOME/.moon/bin:$PATH"
 moon check --deny-warn     # exit 0
 moon build                # exit 0
-moon test --target all    # exit 0: 30 tests (js 32, native 31), per-backend counts below
+moon test --target all    # exit 0: 32 tests (js 34, native 33), per-backend counts below
 moon fmt --check          # exit 0
 moon info                 # exit 0 (writes *.mbti, git-ignored)
 moon run cmd/main         # prints: attempt 3 delay = 800 ms
@@ -48,7 +48,7 @@ Observed results on 2026-12-21:
 
 - `moon check --deny-warn`: `Finished. moon: ran 10 tasks, now up to date` (exit 0)
 - `moon build`: artifact `_build/wasm/debug/build/cmd/main/main.wasm` (exit 0)
-- `moon test --target all`: wasm 30 passed; wasm-gc 29 passed + 1 unsupported (async test); js 32 passed; native 29 passed + 2 unsupported (panic tests) (exit 0)
+- `moon test --target all`: wasm 32 passed; wasm-gc 31 passed + 1 unsupported (async test); js 34 passed; native 31 passed + 2 unsupported (panic tests) (exit 0)
 - `moon fmt --check`: exit 0
 - `moon run cmd/main`: `attempt 3 delay = 800 ms`
 

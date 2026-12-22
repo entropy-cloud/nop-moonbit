@@ -20,10 +20,12 @@ moon run examples/packages/app   # 输出 42
 
 | 后端 | 结果 |
 | --- | --- |
-| wasm | 30 passed, 0 failed |
-| wasm-gc | 29 passed, 0 failed, 1 unsupported（`async test` 在 wasm-gc 后端被标记 unsupported） |
-| js | 32 passed, 0 failed（含只在 js 后端构建的 `examples/js_interop` 的 2 个用例） |
-| native | 29 passed, 0 failed, 2 unsupported（两个 `test "panic ..."` 用例在 native 后端被标记 unsupported；`examples/c_ffi` 只在 native 构建） |
+| wasm | 32 passed, 0 failed |
+| wasm-gc | 31 passed, 0 failed, 1 unsupported（`async test` 在 wasm-gc 后端被标记 unsupported） |
+| js | 34 passed, 0 failed（含只在 js 后端构建的 `examples/js_interop` 的 2 个用例） |
+| native | 31 passed, 0 failed, 2 unsupported（两个 `test "panic ..."` 用例在 native 后端被标记 unsupported；`examples/c_ffi` 只在 native 构建） |
+
+计数以 `docs/input/project-scan.md` 为准（本表同步自该文件）。
 
 `moon test --target all` 的 exit code 是 0，但 **exit 0 不等于全部执行**：必须同时看 passed/unsupported 计数。
 

@@ -12,6 +12,7 @@ export const DOC_ROOTS = [
   'docs/guides',
   'docs/skills',
   'docs/requirements',
+  'docs/moonbit-guide',
   '.agents/skills',
 ];
 export const DOC_FILES = ['AGENTS.md', 'docs/index.md'];

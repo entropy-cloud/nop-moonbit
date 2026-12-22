@@ -25,6 +25,7 @@ This `docs/` tree is the durable memory and routing surface for `nop-moonbit`.
 | Record manual/exploratory testing | `docs/guides/testing-writing.md` |
 | Look up coding conventions | `docs/guides/coding-conventions.md` |
 | Write MoonBit code (AI-oriented rules) | `docs/guides/moonbit-dev-guide.md` |
+| Learn MoonBit deeply / port nop code | `docs/moonbit-guide/index.md` |
 | Check which guide rules are verified | `docs/references/moonbit-guide-verification.md` |
 | Deep-dive MoonBit evidence | `docs/references/moonbit-research.md` |
 | Follow the default development workflow | `docs/guides/application-development-workflow.md` |
@@ -73,6 +74,7 @@ Default skeleton:
 - `docs/bugs/` - regression history and root-cause notes
 - `docs/logs/` - dated implementation memory
 - `docs/skills/common/` (+ your shelf) - reusable prompts and playbooks
+- `docs/moonbit-guide/` - 分门别类的 MoonBit 惯用法文档（入口 `docs/moonbit-guide/index.md`）
 
 On-demand (see `docs/guides/doc-organization.md`): `docs/discussions/`, `docs/input/`, `docs/testing/`, `docs/references/`, `docs/retrospectives/`, `docs/examples/`, `docs/archive/`.
 
