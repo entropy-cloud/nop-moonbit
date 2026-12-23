@@ -61,7 +61,7 @@
 | WI14 | M3 | [状态模型（zustand → 纯 MoonBit 状态变换）](nop-chaos-flux/02-state-model.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/02-state-model.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI15 | M3 | [TS 类型系统 → MoonBit（unions/optionals/structural/generics）](nop-chaos-flux/03-ts-types.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/03-ts-types.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI16 | M3 | [表达式/公式编译器移植与差分测试](nop-chaos-flux/04-expression-and-compiler.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/04-expression-and-compiler.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
-| WI17 | M3 | 测试迁移（Vitest 向量 → `moon test` golden） | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/05-test-migration` | ⏳ 计划中 |
+| WI17 | M3 | [测试迁移（Vitest 向量 → `moon test` golden）](nop-chaos-flux/05-test-migration.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/05-test-migration.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 12/12 实测通过；状态以 roadmap 验收为准） |
 | WI18 | M4 | 领域模型、Delta 定制与代码生成映射 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/01-domain-model-and-delta` | ⏳ 计划中 |
 | WI19 | M4 | 凭证、成本与库存核心算法 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/02-voucher-cost-inventory` | ⏳ 计划中 |
 | WI20 | M4 | 状态机、审批与权限 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/03-state-machine-and-auth` | ⏳ 计划中 |

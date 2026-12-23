@@ -34,7 +34,7 @@ audit-rounds: 0
 - [x] WI14 State model: zustand stores → pure MoonBit state transforms (Owner: `nop-chaos-flux/02-state-model.md`)
 - [x] WI15 TS type system → MoonBit: unions, optionals, structural typing, generics (Owner: `nop-chaos-flux/03-ts-types.md`)
 - [x] WI16 Expression/formula compiler port and differential testing (Owner: `nop-chaos-flux/04-expression-and-compiler.md`)
-- [ ] WI17 Test migration: Vitest vectors → `moon test` golden (Owner: `nop-chaos-flux/05-test-migration.md`)
+- [x] WI17 Test migration: Vitest vectors → `moon test` golden (Owner: `nop-chaos-flux/05-test-migration.md`)
 
 ### M4 — nop-app-erp 难点
 
