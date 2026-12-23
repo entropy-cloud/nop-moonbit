@@ -35,3 +35,11 @@
 - 关键发现：① 协议面宽于 roadmap 四协议——语料实际并存 8 种接入面（MQTT/CoAP/HTTP/PLC4X-Modbus/OPC-UA/SNMP/BACnet/SIP），且最大单类达 858 行（`SnmpPollingCollectorService`），WI22 必须先定「MoonBit codec 核心 / host I/O 适配」切分线；② 时序存储双后端存在已成文的逐位一致裁决（ANSI `ROW_NUMBER()` + 整数除法分桶、写队列深度 1000 满时丢弃计数），是 WI23 的硬不变量基础；CEP 走 nop-stream 进程内引擎（`CepRuleEvaluator` 753 行、三模式 + 滑/滚窗口），Groovy 链脚本动作的动态编译在 MoonBit 侧无对应物。
 - 状态同步：`nop-app-iot/README.md` WI5 行改实链 🚧（「验收中」）并新增「待立项候选」小节（5 项）；`07-porting-difficulties/index.md` §3 WI5 行 ⏳→🚧 加实链（roadmap 勾选由 coordinator 验收后执行）。
 - WI5 验收闭环（coordinator）：独立审计 accepted（payload 00a12bc0…，6 路径全文件；20 条证据独立复核）。Record-note 评估：无产品缺陷，不写 docs/bugs/；「语料根 _vfs/ 运行期副本 vs module 内 src/main/resources/_vfs/ 原件」的取证区分已内化为 plan 排除条款（WI4/WI5 均复用），暂不单独立 docs/lessons/（reopened trigger：后续 WI 误引副本时升级）。M1 盘点阶段（WI1–WI5）至此全部收口。
+
+## WI6 错误模型方案落盘（2026-12-23，wi6-executor）
+
+- WI6 完成 nop 错误模型移植难点方案（[01-error-model.md](../../moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md)，八节结构）：**推荐方案一句话**——按域拆 `suberror`（变体对应错误码）+ 统一 `ErrCtx` 不可变载荷（code/status/seq/loc/params/bizFatal/notRollback）承载 NopException 全部语义字段，域内 `raise` 传播、仅 API 边界 `catch` 降级为 `Result[T, FailureBean]`。
+- 关键取舍：错误码注册表从 Java 运行期 `ErrorCode.define` 字符串注册改为 MoonBit 编译期变体 + 字符串双轨（变体供类型判定、字符串供跨层映射），换取 `catch` 分支编译期穷尽性检查；代价是失去配置文件驱动的动态注册/i18n 映射，需代码生成补齐（记入 R-2，与 WI7 同范式）。
+- 样例验证 [V]：`_tmp/error-model-scratch/` 独立 moon 包，`moon check --deny-warn` 0 告警，`moon test --target all` 四后端（wasm/wasm-gc/js/native）各 5/5 通过；根工作区 `moon check --deny-warn` / `moon test --target all` 复跑仍绿。
+- 状态同步：`nop-platform/README.md` WI6 行实链「📐 方案（样例已验证）」；`07-porting-difficulties/index.md` §3 WI6 行实链「验收中」（不声称 roadmap tick；roadmap 勾选由 coordinator 验收后执行）。P0 原型规则衔接：完整原型归 WI26 `examples/prototypes/value_and_errors/`，本文档 §6 已显式引用。
+- WI6 验收闭环（coordinator）：独立审计 accepted（6 路径全文件；[V] 样例四后端独立复跑 5/5；6 处 throw/catch 行级引用复核）。Record-note 评估：无产品缺陷，不写 docs/bugs/；「MoonBit 错误构造以仓库 guide 记载为准、未记载构造须 scratch 实测」为可复用实践，但已内化为 plan 条款，暂不立 docs/lessons/（reopen trigger：guide 未覆盖的新构造再次引发语义误判时升级）。工具链废弃告警（derive()→#derive()、Show→Debug 等）已记录在文档 §5，属语料维护信息而非缺陷。
