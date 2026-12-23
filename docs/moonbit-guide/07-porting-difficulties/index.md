@@ -76,7 +76,7 @@
 | WI29 | M6 | 原型：schema 感知的 delta 合并（[examples/prototypes/delta_merge/](../../../examples/prototypes/delta_merge/)） | `examples/prototypes/delta_merge/` | 🚧 验收中（原型已落盘，8 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI30 | M6 | 原型：业务状态机 + 凭证平衡（[examples/prototypes/state_machine/](../../../examples/prototypes/state_machine/)） | `examples/prototypes/state_machine/` | 🚧 验收中（原型已落盘，11 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI31 | M6 | 原型：MQTT 报文 codec（[examples/prototypes/mqtt_codec/](../../../examples/prototypes/mqtt_codec/)） | `examples/prototypes/mqtt_codec/` | 🚧 验收中（原型已落盘，10 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
-| WI32 | M6 | 原型：时序查询模型 | `examples/prototypes/ts_query/` | ⏳ 计划中 |
+| WI32 | M6 | 原型：时序查询模型（[examples/prototypes/ts_query/](../../../examples/prototypes/ts_query/)） | `examples/prototypes/ts_query/` | 🚧 验收中（原型已落盘，9 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI33 | M7 | 交叉引用与索引一致性检查 | `docs/moonbit-guide/07-porting-difficulties/index.md` | ⏳ 计划中 |
 | WI34 | M7 | 全部难点文档与原型的独立深度审计 | `docs/audits/` | ⏳ 计划中 |
 | WI35 | M7 | 修复审计发现并记录完成总结 | `docs/logs/` | ⏳ 计划中 |
@@ -95,6 +95,7 @@ M6（WI26–WI32）启动前此目录不存在；每个原型落盘后在此登�
 | delta_merge（schema 感知 delta 合并：模型表 + DeltaLayer + merge_delta + 生成 struct 对账） | `examples/prototypes/delta_merge/` | [01-domain-model-and-delta](nop-app-erp/01-domain-model-and-delta.md)（§6 验收清单 A-3～A-6 可执行化 + 凭证头 xmeta 基线取样）（WI29 映射） | 🚧 验收中 |
 | state_machine（业务状态机 + 凭证平衡：数据驱动 StateTable + 纯转移函数 + 谓词注册表 + 权限检查点） | `examples/prototypes/state_machine/` | [03-state-machine-and-auth](nop-app-erp/03-state-machine-and-auth.md)（§6 验收清单 A-2～A-7 可执行化；fin-voucher 端到端 + sal-approval SoD 谓词，A-1 sal_approval 6 边表经 Non-Goals 披露排除、A-8 属 WI20 交付物）（WI30 映射） | 🚧 验收中 |
 | mqtt_codec（MQTT v3.1.1 报文编解码子集：固定头/varint + 帧编解码 + PUBLISH 负载校验（INV-5 metric·value 必填拒收）+ topic 校验/层级匹配/订阅 ACL + 错误分类枚举） | `examples/prototypes/mqtt_codec/` | [01-protocol-parsing](nop-app-iot/01-protocol-parsing.md)（§4 MQTT 行切分线（负载校验/topic 路由/ACL 入 kernel 纯函数，连接/QoS 会话归 host）与 §6 A-10 MQTT 负载向量（IotMqttHandler.parseJsonPayload 语义）可执行化；超出子集差异登记：QoS2/TLS/SUBSCRIBE·SUBACK 编解码/downlink 分块切分归 host）（WI31 映射） | 🚧 验收中 |
+| ts_query（时序查询模型：整数除法分桶聚合 + 最新值 rn=1 行号选择 + 双方言下推 SqlDesc（PG ROW_NUMBER 子查询 / TDengine 拉回分桶，全参数化）+ 有界写队列丢弃计数背压 + 双实现对拍向量） | `examples/prototypes/ts_query/` | [02-time-series](nop-app-iot/02-time-series.md)（§4 语义规格（分桶/行号选择/背压/SqlDesc）与 §6 A-1…A-10 中 WI32 落地子集可执行化；真连对拍偏离 owner A-7 字面 exit-0 标准经评审登记 Deferred，R-1 avg ULP 容差口径登记）（WI32 映射） | 🚧 验收中 |
 
 ## 5. 维护规则
 
