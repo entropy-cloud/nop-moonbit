@@ -58,7 +58,7 @@
 | WI11 | M2 | [语言前端（ANTLR → moonyacc/手写 RD；AST/VM）](nop-platform/06-language-frontend.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI12 | M2 | [序列化、格式与资源（JSON/XML/YAML/Excel、VFS）](nop-platform/07-serialization-and-resources.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 10/10 实测通过；状态以 roadmap 验收为准） |
 | WI13 | M3 | [Kernel/UI 分层与 wasm 互操作](nop-chaos-flux/01-kernel-ui-split.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/01-kernel-ui-split.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
-| WI14 | M3 | 状态模型（zustand → 纯 MoonBit 状态变换） | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/02-state-model` | ⏳ 计划中 |
+| WI14 | M3 | [状态模型（zustand → 纯 MoonBit 状态变换）](nop-chaos-flux/02-state-model.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/02-state-model.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI15 | M3 | TS 类型系统 → MoonBit | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/03-ts-types` | ⏳ 计划中 |
 | WI16 | M3 | 表达式/公式编译器移植与差分测试 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/04-expression-and-compiler` | ⏳ 计划中 |
 | WI17 | M3 | 测试迁移（Vitest 向量 → `moon test` golden） | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/05-test-migration` | ⏳ 计划中 |
