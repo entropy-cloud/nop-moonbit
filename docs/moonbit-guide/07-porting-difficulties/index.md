@@ -69,7 +69,7 @@
 | WI22 | M5 | [协议解析（MQTT/Modbus/OPC-UA/CoAP）](nop-app-iot/01-protocol-parsing.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 4/4 实测通过；状态以 roadmap 验收为准） |
 | WI23 | M5 | [时序存储与查询下推](nop-app-iot/02-time-series.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 5/5 实测通过；状态以 roadmap 验收为准） |
 | WI24 | M5 | [CEP、规则引擎与设备影子](nop-app-iot/03-cep-rule-shadow.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/03-cep-rule-shadow.md` | 🚧 验收中（方案已落盘，scratch 样例独立模块四后端 7/7 实测通过；状态以 roadmap 验收为准） |
-| WI25 | M5 | 多租户、边缘同步与吞吐 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/04-tenant-edge-throughput` | ⏳ 计划中 |
+| WI25 | M5 | [多租户、边缘同步与吞吐](nop-app-iot/04-tenant-edge-throughput.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/04-tenant-edge-throughput.md` | 🚧 验收中（方案已落盘，scratch 样例独立模块四后端 9/9 实测通过；状态以 roadmap 验收为准） |
 | WI26 | M6 | 原型：错误模型 + `Value` + 数值策略 | `examples/prototypes/value_and_errors/` | ⏳ 计划中 |
 | WI27 | M6 | 原型：EQL 子集（lexer/parser/SQL 生成） | `examples/prototypes/eql_subset/` | ⏳ 计划中 |
 | WI28 | M6 | 原型：AST → enum VM | `examples/prototypes/enum_vm/` | ⏳ 计划中 |

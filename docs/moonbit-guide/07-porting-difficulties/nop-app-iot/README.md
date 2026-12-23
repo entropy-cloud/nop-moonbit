@@ -10,7 +10,7 @@
 | WI22 | [01-protocol-parsing.md](01-protocol-parsing.md) | 📐 方案（样例已验证）（切分线方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI23 | [02-time-series.md](02-time-series.md) | 📐 方案（样例已验证）（分桶降采样/背压/SqlDesc 方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI24 | [03-cep-rule-shadow.md](03-cep-rule-shadow.md) | 📐 方案（样例已验证）（三模式窗口纯函数/动作声明化/影子版本冲突方案已落盘，scratch 样例独立模块四后端实测通过；状态以 roadmap 验收为准） |
-| WI25 | `04-tenant-edge-throughput.md` | ⏳ 计划中 |
+| WI25 | [04-tenant-edge-throughput.md](04-tenant-edge-throughput.md) | 📐 方案（样例已验证）（滑动窗口限流裁决枚举/水位单调状态机/管线预算联动断言方案已落盘，scratch 样例独立模块四后端实测通过；状态以 roadmap 验收为准） |
 
 > WI22–WI25 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
 
