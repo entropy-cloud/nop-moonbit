@@ -6,10 +6,20 @@
 
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
-| WI5 | `00-inventory.md`（占位名，WI5 执行时确定） | ⏳ 计划中 |
+| WI5 | [00-inventory.md](00-inventory.md) | 🚧 调研（清单已落盘，验收中） |
 | WI22 | `01-protocol-parsing.md` | ⏳ 计划中 |
 | WI23 | `02-time-series.md` | ⏳ 计划中 |
 | WI24 | `03-cep-rule-shadow.md` | ⏳ 计划中 |
 | WI25 | `04-tenant-edge-throughput.md` | ⏳ 计划中 |
 
-> WI5 盘点文档落盘前，上表 `00-inventory.md` 仅为占位；WI22–WI25 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
+> WI22–WI25 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
+
+### 待立项候选（WI5 盘点新发现，不改 roadmap）
+
+| # | 难点 | 严重度 | 详见 |
+| --- | --- | --- | --- |
+| N1 | 视频/GB28181 SIP 信令与流媒体集成 | 中 | [00-inventory.md](00-inventory.md) §N1 |
+| N2 | OTA 固件分发与灰度升级 | 中 | [00-inventory.md](00-inventory.md) §N2 |
+| N3 | 数据导出与第三方云桥（Kafka/AWS IoT/Azure IoT Hub/Webhook/MQTT 多区域桥） | 中 | [00-inventory.md](00-inventory.md) §N3 |
+| N4 | 告警通知渠道横切与告警状态机 | 低 | [00-inventory.md](00-inventory.md) §N4 |
+| N5 | 数字孪生投影与资产拓扑 | 低 | [00-inventory.md](00-inventory.md) §N5 |

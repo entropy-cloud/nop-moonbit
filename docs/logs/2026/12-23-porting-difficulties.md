@@ -28,3 +28,10 @@
 - 关键发现：① 语料内 xbiz/xmeta 各 736 组，`_ErpFinVoucher.xbiz` 的 `x:gen-extends`/`x:post-extends` 依赖 `biz-gen.xlib` 运行期模型求值注入标准 CRUD——生成策略（编译期翻译 vs 运行期裁剪）不定型则全部业务 WI 无法开工，应在 WI18 最先锁定；② 库存核心难点是「算法 + 事务 + ORM 会话」三者耦合：`StockMoveBookkeeper`（482 行）以 `tryUpdateWithVersionCheck` 乐观锁过账，`TraceChainQuery.batchTrace` 按批次全量聚合移动单与流水，性能等价依赖平台层 WI10 的查询边界结论。
 - 状态同步：`nop-app-erp/README.md` WI4 行改实链 🚧（「验收中」）并新增「待立项候选」小节；`07-porting-difficulties/index.md` §3 WI4 行 ⏳→🚧 加实链（roadmap 勾选由 coordinator 验收后执行）。
 - WI4 验收闭环（coordinator）：独立审计 accepted（payload ea5edac3…，6 路径全文件）。审计 nit 已处置：D2「8 种成本策略」勘误为「7 种策略 + CostMethodResolver 选择器」。Record-note 评估：无产品缺陷，不写 docs/bugs/；「盘点证据禁引构建副本目录（_dump/、target/ 等）」为可复用实践但已内化为 plan 排除清单条款，暂不单独立 docs/lessons/（ reopened trigger：后续 WI 重复踩坑时升级为 lesson）。
+
+### WI5 nop-app-iot 盘点
+
+- WI5 完成 nop-app-iot 移植难点盘点（[00-inventory.md](../../moonbit-guide/07-porting-difficulties/nop-app-iot/00-inventory.md)）：共 9 项难点（4 项 roadmap 已知 + 5 项新发现待立项）。严重度分布：高 ×3（多协议接入面、时序双后端与查询/降采样语义、CEP/规则链/影子），中 ×4（租户限流/边缘水位/吞吐管道、视频 SIP 信令、OTA 灰度升级、数据导出与云桥），低 ×2（告警通知渠道、数字孪生投影）。全部难点均附 `/Users/abc/app/nop-app-iot` 只读取证的绝对路径与关键类名（语料根 `_vfs/` 运行期副本未取证；未引用 `_tmp/`/`_dump/`/`target/` 等副本），并附 5 条证据抽查记录。
+- 关键发现：① 协议面宽于 roadmap 四协议——语料实际并存 8 种接入面（MQTT/CoAP/HTTP/PLC4X-Modbus/OPC-UA/SNMP/BACnet/SIP），且最大单类达 858 行（`SnmpPollingCollectorService`），WI22 必须先定「MoonBit codec 核心 / host I/O 适配」切分线；② 时序存储双后端存在已成文的逐位一致裁决（ANSI `ROW_NUMBER()` + 整数除法分桶、写队列深度 1000 满时丢弃计数），是 WI23 的硬不变量基础；CEP 走 nop-stream 进程内引擎（`CepRuleEvaluator` 753 行、三模式 + 滑/滚窗口），Groovy 链脚本动作的动态编译在 MoonBit 侧无对应物。
+- 状态同步：`nop-app-iot/README.md` WI5 行改实链 🚧（「验收中」）并新增「待立项候选」小节（5 项）；`07-porting-difficulties/index.md` §3 WI5 行 ⏳→🚧 加实链（roadmap 勾选由 coordinator 验收后执行）。
+- WI5 验收闭环（coordinator）：独立审计 accepted（payload 00a12bc0…，6 路径全文件；20 条证据独立复核）。Record-note 评估：无产品缺陷，不写 docs/bugs/；「语料根 _vfs/ 运行期副本 vs module 内 src/main/resources/_vfs/ 原件」的取证区分已内化为 plan 排除条款（WI4/WI5 均复用），暂不单独立 docs/lessons/（reopened trigger：后续 WI 误引副本时升级）。M1 盘点阶段（WI1–WI5）至此全部收口。
