@@ -74,7 +74,7 @@
 | WI27 | M6 | 原型：EQL 子集（lexer/parser/SQL 生成）（[examples/prototypes/eql_subset/](../../../examples/prototypes/eql_subset/)） | `examples/prototypes/eql_subset/` | 🚧 验收中（原型已落盘，13 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI28 | M6 | 原型：AST → enum VM（[examples/prototypes/enum_vm/](../../../examples/prototypes/enum_vm/)） | `examples/prototypes/enum_vm/` | 🚧 验收中（原型已落盘，10 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI29 | M6 | 原型：schema 感知的 delta 合并（[examples/prototypes/delta_merge/](../../../examples/prototypes/delta_merge/)） | `examples/prototypes/delta_merge/` | 🚧 验收中（原型已落盘，8 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
-| WI30 | M6 | 原型：业务状态机 + 凭证平衡 | `examples/prototypes/state_machine/` | ⏳ 计划中 |
+| WI30 | M6 | 原型：业务状态机 + 凭证平衡（[examples/prototypes/state_machine/](../../../examples/prototypes/state_machine/)） | `examples/prototypes/state_machine/` | 🚧 验收中（原型已落盘，11 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI31 | M6 | 原型：MQTT 报文 codec | `examples/prototypes/mqtt_codec/` | ⏳ 计划中 |
 | WI32 | M6 | 原型：时序查询模型 | `examples/prototypes/ts_query/` | ⏳ 计划中 |
 | WI33 | M7 | 交叉引用与索引一致性检查 | `docs/moonbit-guide/07-porting-difficulties/index.md` | ⏳ 计划中 |
@@ -93,6 +93,7 @@ M6（WI26–WI32）启动前此目录不存在；每个原型落盘后在此登�
 | eql_subset（EQL 子集 lexer/parser/SQL 生成） | `examples/prototypes/eql_subset/` | [05-persistence-boundary](nop-platform/05-persistence-boundary.md)（§6 W-1～W-4 契约）、[06-language-frontend](nop-platform/06-language-frontend.md)（EQL 选型结论 = 手写 RD + 同步点恢复，INV-L4 可执行化）（WI27 映射） | 🚧 验收中 |
 | enum_vm（AST → enum VM：编译器 + 解释循环 + 树遍历对拍） | `examples/prototypes/enum_vm/` | [06-language-frontend](nop-platform/06-language-frontend.md)（§6 W-1～W-4 求值契约 + §3 操作码裁决可执行化；WI16 差分向量 30 条对拍）（WI28 映射） | 🚧 验收中 |
 | delta_merge（schema 感知 delta 合并：模型表 + DeltaLayer + merge_delta + 生成 struct 对账） | `examples/prototypes/delta_merge/` | [01-domain-model-and-delta](nop-app-erp/01-domain-model-and-delta.md)（§6 验收清单 A-3～A-6 可执行化 + 凭证头 xmeta 基线取样）（WI29 映射） | 🚧 验收中 |
+| state_machine（业务状态机 + 凭证平衡：数据驱动 StateTable + 纯转移函数 + 谓词注册表 + 权限检查点） | `examples/prototypes/state_machine/` | [03-state-machine-and-auth](nop-app-erp/03-state-machine-and-auth.md)（§6 验收清单 A-2～A-7 可执行化；fin-voucher 端到端 + sal-approval SoD 谓词，A-1 sal_approval 6 边表经 Non-Goals 披露排除、A-8 属 WI20 交付物）（WI30 映射） | 🚧 验收中 |
 
 ## 5. 维护规则
 
