@@ -77,3 +77,12 @@
 - 样例验证 [V]：`_tmp/persistence-scratch/` 独立 moon 包，`moon check --deny-warn` 0 告警，`moon test --target all` 四后端（wasm/wasm-gc/js/native）各 9/9 通过（纯同步 kernel 逻辑，无 WI9 的 wasm-gc async unsupported 差异）；根工作区复跑仍绿。P0 原型规则衔接：WI27 EQL subset deps 明示依赖本 WI，§6 已给出 W-1～W-4 前置验收项（`SqlDesc` 参数化输出、方言表分派、`Driver` 执行底座、WI8 `Value` 统一值表示）。
 - 状态同步：`nop-platform/README.md` WI10 行实链「📐 方案（样例已验证）」；`07-porting-difficulties/index.md` §3 WI10 行实链「验收中」（不声称 roadmap tick；roadmap 勾选由 coordinator 验收后执行）。
 - WI10 验收闭环（coordinator）：独立审计 accepted（round 1；scratch 四后端 9/9 全绿无 unsupported；证据行级引用逐条复核含 OrmSessionImpl flush 裁定）。推荐方案：最小 Driver trait + Session[D] 泛型脏跟踪 + SqlDesc 参数化描述；`moondb` 显式候选并 [U] 否决（保留观察项）。§6 交付 WI27 前置契约 W-1～W-4（SqlDesc 参数化、方言表分派、Driver 执行底座、WI8 Value 统一值表示）。Record-note 评估：无产品缺陷，不写 docs/bugs/；无新 lesson（流程稳定运行）。M2 平台难点至此完成 WI6–WI10 五项，剩 WI11（语言前端）、WI12（序列化与资源）。
+
+## WI11 语言前端方案落盘（2026-12-23，wi11-executor）
+
+- WI11 完成 nop 语言前端移植难点方案（[06-language-frontend.md](../../moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md)，八节结构）：**推荐方案一句话**——词法手写（或 moonlex）+ 语法手写 RD（谓词→布尔函数、左递归→运算符分层）+ enum AST match 穷尽遍历（替代 visitor 双分派）+ 树遍历解释 VM（操作码化推迟为 WI28 原型）+ 同步 token 集错误恢复（`;` 同步点 + 占位节点）。
+- 关键取舍：moonyacc 全文法直译被否决——XLangParser.g4 的 13 处语义谓词（:166/:179/:202 等）超出生成器能力边界（parser-generators :109-110），谓词改写等价于重写文法且丢失错误恢复；代价是「文法文件作为单一事实源」的丧失，语义等价靠 WI16 差分测试兜底。
+- 取证注意：XLang 侧谓词承重（手写基类 XLangParserBase.java:64/:68），EQL 侧 9 个 .g4 共 2490 行谓词 0 处——两 grammar 特征差异支撑分语法的选型表；解释分派证据以 AbstractExecutable.java:76/:139 双分派入口与 128 个 *Executable.java 覆写为中心。
+- 样例验证 [V]：`_tmp/lang-frontend-scratch/` 独立 moon 包，`moon check --deny-warn` 0 告警，`moon test --target all` 四后端各 7/7 通过（lex→parse→AST→eval 全链路 + 错误恢复测试）；根工作区复跑仍绿。P0/P1 规则衔接：操作码原型即 roadmap WI28（deps: WI11），§6 已给出 W-1～W-4 前置验收契约；EQL 选型结论同时作为 WI27 lexer/parser 输入契约。
+- 状态同步：`nop-platform/README.md` WI11 行实链「📐 方案（样例已验证）」；`07-porting-difficulties/index.md` §3 WI11 行实链「验收中」（不声称 roadmap tick；roadmap 勾选由 coordinator 验收后执行）。
+- WI11 验收闭环（coordinator）：独立审计 accepted（round 1；scratch 四后端 7/7 全链路样例独立复跑；谓词/动作计数 XLang 13 vs EQL 0 逐项核对）。推荐方案：手写词法 + 手写 RD（谓词→布尔函数、左递归→运算符分层）+ enum AST match 穷尽遍历 + 树遍历解释 VM；moonyacc 全文法直译否决（13 处语义谓词超生成器能力 + 无错误恢复）。选型结论作为 WI27 输入契约，W-1～W-4 为 WI28 前置验收项。Record-note 评估：无产品缺陷，不写 docs/bugs/；无新 lesson（流程稳定）。M2 平台难点完成 6/7，剩 WI12（序列化与资源）。
