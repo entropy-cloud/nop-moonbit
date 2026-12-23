@@ -45,7 +45,7 @@ audit-rounds: 0
 
 ### M5 — nop-app-iot 难点
 
-- [ ] WI22 Protocol parsing: MQTT/Modbus/OPC-UA/CoAP (Owner: `nop-app-iot/01-protocol-parsing.md`)
+- [x] WI22 Protocol parsing: MQTT/Modbus/OPC-UA/CoAP (Owner: `nop-app-iot/01-protocol-parsing.md`)
 - [ ] WI23 Time-series storage and query push-down (Owner: `nop-app-iot/02-time-series.md`)
 - [ ] WI24 CEP, rule engine and device shadow (Owner: `nop-app-iot/03-cep-rule-shadow.md`)
 - [ ] WI25 Multi-tenant, edge sync and throughput (Owner: `nop-app-iot/04-tenant-edge-throughput.md`)

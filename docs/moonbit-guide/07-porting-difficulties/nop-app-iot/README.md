@@ -7,7 +7,7 @@
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
 | WI5 | [00-inventory.md](00-inventory.md) | 🚧 调研（清单已落盘，验收中） |
-| WI22 | `01-protocol-parsing.md` | ⏳ 计划中 |
+| WI22 | [01-protocol-parsing.md](01-protocol-parsing.md) | 📐 方案（样例已验证）（切分线方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI23 | `02-time-series.md` | ⏳ 计划中 |
 | WI24 | `03-cep-rule-shadow.md` | ⏳ 计划中 |
 | WI25 | `04-tenant-edge-throughput.md` | ⏳ 计划中 |
