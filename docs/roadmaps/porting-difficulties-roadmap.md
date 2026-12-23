@@ -52,7 +52,7 @@ audit-rounds: 0
 
 ### M6 — 原型验证
 
-- [ ] WI26 Prototype: error model + `Value` + numeric strategy (`examples/prototypes/value_and_errors/`)
+- [x] WI26 Prototype: error model + `Value` + numeric strategy (`examples/prototypes/value_and_errors/`)
 - [ ] WI27 Prototype: EQL subset (lexer/parser/SQL emit) (`examples/prototypes/eql_subset/`; deps: WI10)
 - [ ] WI28 Prototype: AST → enum VM (`examples/prototypes/enum_vm/`; deps: WI11)
 - [ ] WI29 Prototype: schema-aware delta merge (`examples/prototypes/delta_merge/`; deps: WI6)
