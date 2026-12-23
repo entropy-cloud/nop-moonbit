@@ -14,6 +14,8 @@
 
 > WI4 盘点文档已落盘（见上表实链）；WI18–WI21 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致，落盘前以代码路径占位。
 
+> 状态口径：本表状态列为**交付态**（📐 = 方案已落盘且 scratch 样例实测通过；🚧 调研 = 盘点已落盘待验收），`../index.md` §3 为**验收态**（🚧 验收中 = 等 coordinator 验收/roadmap 勾选）——两者为有意分工，勾选状态以 roadmap 为准。
+
 ## 待立项候选
 
 WI4 盘点新发现的难点（roadmap 未单列，暂不入 WI 清单）：

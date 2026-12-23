@@ -14,6 +14,8 @@
 
 > WI22–WI25 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
 
+> 状态口径：本表状态列为**交付态**（📐 = 方案已落盘且 scratch 样例实测通过；🚧 调研 = 盘点已落盘待验收），`../index.md` §3 为**验收态**（🚧 验收中 = 等 coordinator 验收/roadmap 勾选）——两者为有意分工，勾选状态以 roadmap 为准；WI22–WI25 行内括注为各方案落地细节，不改变交付态语义。
+
 ### 待立项候选（WI5 盘点新发现，不改 roadmap）
 
 | # | 难点 | 严重度 | 详见 |

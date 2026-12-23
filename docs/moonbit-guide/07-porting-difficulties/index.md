@@ -41,11 +41,11 @@
 
 ## 3. 全量 WI→交付物映射（M1–M7，35 个 WI）
 
-状态列与 roadmap Work Item Status 一致（勾选状态以 roadmap 为准，本表仅汇总；截至 2026-12-23：M1 骨架与盘点进行中）。计数核对：35 行。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅已交付 WI 的 Owner 文档当前已存在。
+状态列与 roadmap Work Item Status 一致（勾选状态以 roadmap 为准，本表仅汇总；截至 2026-12-24：M1–M6 已收口，WI1–WI32 全部交付并在 roadmap 勾选 32 项、本表对应 32 行均为「验收中」措辞；M7 进行中——WI33 执行中，WI34–WI35 未开始保持 ⏳）。计数核对：35 行。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅已交付 WI 的 Owner 文档当前已存在。
 
 | WI | 里程碑 | 交付物 | Owner 路径 | 状态 |
 | --- | --- | --- | --- | --- |
-| WI1 | M1 | 索引与难点模板（本目录 `index.md` + `template.md` + 四个 README） | `docs/moonbit-guide/07-porting-difficulties/index.md` | 🚧 骨架已建立，待验收 |
+| WI1 | M1 | 索引与难点模板（本目录 `index.md` + `template.md` + 四个 README） | `docs/moonbit-guide/07-porting-difficulties/index.md` | 🚧 验收中 |
 | WI2 | M1 | [nop-platform 难点清单（含证据与严重度）](nop-platform/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/` | 🚧 调研（清单已落盘，验收中） |
 | WI3 | M1 | [nop-chaos-flux 难点清单（含证据与严重度）](nop-chaos-flux/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/` | 🚧 调研（清单已落盘，验收中） |
 | WI4 | M1 | [nop-app-erp 难点清单（含证据与严重度）](nop-app-erp/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/` | 🚧 调研（清单已落盘，验收中） |
@@ -103,3 +103,11 @@ M6（WI26–WI32）启动前此目录不存在；每个原型落盘后在此登�
 - WI 文档落盘/状态变化时，同一次改动内更新 §3 映射表与对应项目 README 表。
 - 文档中文书写，代码/API 保持英文；结论标证据等级；引用路径写完整。
 - 机械门：`node tools/check-doc-references.mjs`、`node tools/check-doc-timeliness.mjs`、`node tools/check-docs-garbled.mjs` 必须通过。
+
+### 已知口径漂移登记（2026-12-24，WI33；登记不回写——下列来源文档为已验收交付物，正文维持验收时点口径）
+
+1. **ERP 顶层 FSM 计数**：`nop-app-erp/00-inventory.md` §摘要表 D3 行与 §D3 描述写「5 个顶层 FSM」；实测 `/Volumes/data2/app/nop-app-erp/state-machines/`（只读语料）顶层为 4 个 `fsm.xml`（fin-voucher/sal-approval/inv-move/ct-contract）+ `generated/` 目录（103 个生成 fsm.xml，见 WI30 交付记录 A-7 抽样）。以「4 顶层 + 103 生成」为准，盘点正文不回写。
+2. **flux-formula 测试文件计数 16 vs 18**：`nop-chaos-flux/00-inventory.md` §D4/§D5（及 D4 证据行）写「16 个 `*.test.ts`」（src/ 顶层口径，漏计 `compile/` 下 2 个）；WI17 交付记录（`docs/logs/2026/12-23-porting-difficulties.md` WI17 节「计数校准」）已校准为 18 并在 `nop-chaos-flux/05-test-migration.md` §8 登记口径。此后以 18 为准，盘点 D4/D5 正文不回写。
+3. **sal_approval 归属**：sal-approval 审批轴属 nop-app-erp（`nop-app-erp/00-inventory.md` §D3、`nop-app-erp/03-state-machine-and-auth.md`）；WI30 原型（`examples/prototypes/state_machine/`）经 Non-Goals 披露排除其 6 边表落地、A-8 归 WI20 交付物（登记见 `docs/logs/2026/12-23-porting-difficulties.md` WI30 节）。归属勘误已在 WI20 交付时落位，此处留档防回潮。
+4. **语料行号引用随行漂移**：盘点/方案中的语料行号（如 `nop-chaos-flux/00-inventory.md` §D4「`parser.ts`，592 行处导出」）为验收时点快照值；语料仓库只读且持续演进，行号存在邻近漂移（nit 级，多处）。不回写正文；后续 WI34 深度审计若需行级引用，以复核时点重验为准。
+5. **README 与 index 状态措辞分工（有意，登记备查）**：四份项目 README WI 表用 📐（交付态：方案已落盘且 scratch 样例实测通过），index §3 用 🚧 验收中（验收态：等待 coordinator 验收/roadmap 勾选）；两者描述同一事实的不同阶段，勾选状态一律以 roadmap 为准。该分工为有意设计，各 README 已加口径说明行，不做措辞统一改写。
