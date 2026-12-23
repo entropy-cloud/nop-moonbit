@@ -57,7 +57,7 @@ audit-rounds: 0
 - [x] WI28 Prototype: AST → enum VM (`examples/prototypes/enum_vm/`; deps: WI11)
 - [x] WI29 Prototype: schema-aware delta merge (`examples/prototypes/delta_merge/`; deps: WI6)
 - [x] WI30 Prototype: business state machine + voucher balancing (`examples/prototypes/state_machine/`; deps: WI20)
-- [ ] WI31 Prototype: MQTT packet codec (`examples/prototypes/mqtt_codec/`; deps: WI22)
+- [x] WI31 Prototype: MQTT packet codec (`examples/prototypes/mqtt_codec/`; deps: WI22)
 - [ ] WI32 Prototype: time-series query model (`examples/prototypes/ts_query/`; deps: WI23)
 
 ### M7 — 收口
