@@ -116,4 +116,4 @@ audit-rounds: 0
 
 ## Deep Audit Record
 
-(empty)
+- rejected #audit-20261223-wi34-deep-audit-1-0d7c42b9 findings=major:3 minor:6: 独立深度审计（wi34-deep-auditor 冷启动）结论「需修复后接受」——major M-1 index 状态过期、M-2 原型逐包验证口径不成立（单 moon.mod 全模块运行）、M-3 ts_query SqlValue 绑定值面缩水未登记；minor 6 项；blocking 0。修复归 WI35（移交清单见审计文档）。
