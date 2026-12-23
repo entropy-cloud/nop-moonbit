@@ -13,3 +13,4 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | NN | Lesson | Date |
 | --- | --- | --- |
 | 01 | [verify normative claims with the compiler](01-verify-normative-claims-with-the-compiler.md) | 2026-12-21 |
+| 02 | [accept-before-roadmap-tick](02-accept-before-roadmap-tick.md) | 2026-12-23 |

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | WI2 | [00-inventory.md](00-inventory.md) | 🚧 调研（盘点已落盘，待验收） |
 | WI6 | [01-error-model.md](01-error-model.md) | 📐 方案（样例已验证） |
-| WI7 | `02-no-reflection.md` | ⏳ 计划中 |
+| WI7 | [02-no-reflection.md](02-no-reflection.md) | 📐 方案（样例已验证） |
 | WI8 | `03-value-and-numeric-model.md` | ⏳ 计划中 |
 | WI9 | `04-concurrency-and-transactions.md` | ⏳ 计划中 |
 | WI10 | `05-persistence-boundary.md` | ⏳ 计划中 |

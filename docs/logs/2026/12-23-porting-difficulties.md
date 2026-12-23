@@ -43,3 +43,11 @@
 - 样例验证 [V]：`_tmp/error-model-scratch/` 独立 moon 包，`moon check --deny-warn` 0 告警，`moon test --target all` 四后端（wasm/wasm-gc/js/native）各 5/5 通过；根工作区 `moon check --deny-warn` / `moon test --target all` 复跑仍绿。
 - 状态同步：`nop-platform/README.md` WI6 行实链「📐 方案（样例已验证）」；`07-porting-difficulties/index.md` §3 WI6 行实链「验收中」（不声称 roadmap tick；roadmap 勾选由 coordinator 验收后执行）。P0 原型规则衔接：完整原型归 WI26 `examples/prototypes/value_and_errors/`，本文档 §6 已显式引用。
 - WI6 验收闭环（coordinator）：独立审计 accepted（6 路径全文件；[V] 样例四后端独立复跑 5/5；6 处 throw/catch 行级引用复核）。Record-note 评估：无产品缺陷，不写 docs/bugs/；「MoonBit 错误构造以仓库 guide 记载为准、未记载构造须 scratch 实测」为可复用实践，但已内化为 plan 条款，暂不立 docs/lessons/（reopen trigger：guide 未覆盖的新构造再次引发语义误判时升级）。工具链废弃告警（derive()→#derive()、Show→Debug 等）已记录在文档 §5，属语料维护信息而非缺陷。
+
+## WI7 无运行时反射方案落盘（2026-12-23，wi7-executor）
+
+- WI7 完成 nop 无运行时反射移植难点方案（[02-no-reflection.md](../../moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md)，八节结构）：**推荐方案一句话**——静态已知类型走「显式 registry + trait 分派（`impl BeanOps` 即元对象）+ 类型级 meta 表」，xmeta/xmir 用户自定义模型保留数据驱动解释路线（接 WI8 `Value`/WI11 解释器），AOP 为源生成/显式包装（`AopCodeGenerator` 本就非织入），GraalVM 反射注册面在 MoonBit 侧自然消失。
+- 关键取舍：属性名分派从 Java 运行期哈希查表改为编译期 `match`（热路径可内联为直接字段访问），代价是失去按字符串动态扩展属性的能力——该能力由解释路线承接；两路线分界与 Java 语料现实（`IClassModel` 只服务静态类、xmeta 本就数据驱动）一致。
+- 样例验证 [V]：`_tmp/no-reflection-scratch/` 独立 moon 包，`moon check --deny-warn` 0 告警，`moon test --target all` 四后端各 6/6 通过；根工作区复跑仍绿。P0 原型规则衔接：M6 清单（WI26–WI32）无反射原型，完整原型推迟（依赖 IoC 装配方案定型），建议 roadmap 增补原型 WI，scratch 为当前最小可运行验证（§6 已显式说明）。
+- 状态同步：`nop-platform/README.md` WI7 行实链「📐 方案（样例已验证）」；`07-porting-difficulties/index.md` §3 WI7 行实链「验收中」（不声称 roadmap tick；roadmap 勾选由 coordinator 验收后执行）。
+- WI7 验收闭环（coordinator）：独立审计 round 1 rejected——blocking B1：roadmap WI7 勾选在本 payload 中先于独立验收出现（与 plan Non-Goals 及 guide「coordinator 为唯一 roadmap 写手」表述不一致），已回退为未勾选，待审计 accepted 后再由 coordinator 落勾。P2 更正：`GenAopProxy.java` 存在于 `nop-codegen/task/`（执行者误报为不存在），`ReflectConfigGenerator` 位于 `nop-codegen/graalvm/`；plan 取证条目已按实际位置更正。Record-note 评估：B1 暴露「coordinator 先行 tick + 文档措辞『验收后执行』」的时序矛盾在 WI1–WI6 未被抓出（审计对措辞敏感度不一）——值得沉淀为流程教训：先审计 accepted、后 tick（或统一措辞）。按 guide 记录规则在首个 closure 完成时一并写入 docs/lessons/，本条先留 reopen 记号。
