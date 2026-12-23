@@ -52,7 +52,7 @@
 | WI5 | M1 | [nop-app-iot 难点清单（含证据与严重度）](nop-app-iot/00-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/` | 🚧 调研（清单已落盘，验收中） |
 | WI6 | M2 | [错误模型（Java 异常/ErrorCode → checked errors）](nop-platform/01-error-model.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI7 | M2 | 无运行时反射（IoC/bean/注解/xmeta → trait/注册表） | [docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection](docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md) | 🚧 验收中 |
-| WI8 | M2 | 动态值与数值精度（`Value` enum + 数值策略） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model` | ⏳ 计划中 |
+| WI8 | M2 | [动态值与数值精度（`Value` enum + 数值策略）](nop-platform/03-value-and-numeric-model.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI9 | M2 | 并发、异步与事务 | `docs/moonbit-guide/07-porting-difficulties/nop-platform/04-concurrency-and-transactions` | ⏳ 计划中 |
 | WI10 | M2 | 持久化边界（JDBC/DAO/session → kernel + host/moondb） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary` | ⏳ 计划中 |
 | WI11 | M2 | 语言前端（ANTLR → moonyacc/手写 RD；AST/VM） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend` | ⏳ 计划中 |

@@ -22,7 +22,7 @@ audit-rounds: 0
 
 - [x] WI6 Error model: Java exceptions/ErrorCode → MoonBit checked errors (Owner: `nop-platform/01-error-model.md`)
 - [x] WI7 No runtime reflection: IoC, bean model, annotations, xmeta → explicit traits/registries (Owner: `nop-platform/02-no-reflection.md`)
-- [ ] WI8 Dynamic values and numeric precision: `Object`, `BigDecimal`, boxing → `Value` enum + numeric strategy (Owner: `nop-platform/03-value-and-numeric-model.md`)
+- [x] WI8 Dynamic values and numeric precision: `Object`, `BigDecimal`, boxing → `Value` enum + numeric strategy (Owner: `nop-platform/03-value-and-numeric-model.md`)
 - [ ] WI9 Concurrency, async and transactions: thread pools/locks → structured concurrency + host transactions (Owner: `nop-platform/04-concurrency-and-transactions.md`)
 - [ ] WI10 Persistence boundary: JDBC/DAO/session → MoonBit kernel + host or `moondb` driver (Owner: `nop-platform/05-persistence-boundary.md`)
 - [ ] WI11 Language frontend: ANTLR → moonyacc / handwritten RD; AST/VM design (Owner: `nop-platform/06-language-frontend.md`)
