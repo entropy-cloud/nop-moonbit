@@ -249,3 +249,4 @@
 - 验证 [V]：`moon check --deny-warn` exit 0；逐包循环 `for d in examples/prototypes/*/; do (cd "$d" && moon test --target all) || exit 1; done` 7/7 包 × 四后端通过（root unsupported 基线不变：wasm-gc 1、native 2）；`check-doc-references` / `check-doc-timeliness` / `check-docs-garbled` 全部 exit 0。`git diff` 仅 index.md/template.md/roadmap 完成总结段/本日志变更，无已验收盘点/方案正文回写。
 - 定性：修复 + 口径登记 + 完成总结，无产品缺陷，不写 docs/bugs/；无新 lesson（WI7 lesson「先 grep 实证再引用」本轮全程执行：986 计数、SqlValue 变体、ErrorKind 变体、Value 谱系、单 moon.mod 均先实测后落笔）。WI35 验收闭环与 roadmap WI35 勾选归 coordinator（独立验收）；本日志双条目（WI35 修复记录 + 完成总结）落盘，35/35 待 coordinator 校准收口。
 - WI35 验收闭环（coordinator）：独立审计 accepted（round 1；9 项发现逐项处置核验；roadmap 33 tick 重数；无正文回写确认）。roadmap WI35 勾选落地——**roadmap 35/35 全部收口**。Record-note 评估：无产品缺陷，不写 docs/bugs/；无新 lesson（流程稳定）。
+- 收口补记（coordinator）：WI34 roadmap 行勾选补录——WI34 交付物（深度审计文档）已随 c4f508e 交付且闭环审计 accepted，但该行勾选在审计 rejected（发现归 WI35）流程中被遗漏；WI35 修复完成后补勾。roadmap 35/35 完成。

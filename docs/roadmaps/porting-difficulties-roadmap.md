@@ -63,7 +63,7 @@ audit-rounds: 0
 ### M7 — 收口
 
 - [x] WI33 Cross-reference and index consistency check (Owner: `07-porting-difficulties/index.md`)
-- [ ] WI34 Independent deep audit of all difficulty docs and prototypes (Owner: `docs/audits/`; deps: WI26, WI27, WI28, WI29, WI30, WI31, WI32)
+- [x] WI34 Independent deep audit of all difficulty docs and prototypes (Owner: `docs/audits/`; deps: WI26, WI27, WI28, WI29, WI30, WI31, WI32)
 - [x] WI35 Fix audit findings and record the completion summary (Owner: `docs/logs/`; deps: WI34)
 
 ## Framework / Platform Reuse
