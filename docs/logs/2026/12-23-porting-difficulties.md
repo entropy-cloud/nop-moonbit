@@ -237,3 +237,15 @@
 - WI33 验收闭环（coordinator）：独立审计 accepted（round 1，0 blocking/0 P2）。交付：全量交叉引用与索引一致性检查（35+7+4 表 × 维度）；修复 3 项（§3 前导快照陈旧、WI1 行措辞统一、四 README 状态口径注记=有意分工）；登记 5 项漂移（各引来源文件+节，未回写已验收正文）。M7 首项完成。Record-note 评估：无产品缺陷，不写 docs/bugs/；无新 lesson（流程稳定）。
 - WI34 验收闭环（coordinator）：独立深度审计执行完毕（wi34-deep-auditor 冷启动；24 文档 + 7 原型包；发现 blocking 0 / major 3 / minor 6；结论「需修复后接受」）。Major：M-1 index 状态过期、M-2 原型「逐包」验证口径不成立（单 moon.mod 全模块运行）、M-3 ts_query SqlValue 绑定值面缩水未登记。四后端复现表：7 包 78 测试全通过。回执已登记 roadmap Deep Audit Record（rejected + findings），修复归 WI35。审计偏差备案：17/20 方案为八节结构全查 + 锚点抽读（非逐字精读）。Record-note 评估：无产品缺陷，不写 docs/bugs/；无新 lesson。
 - WI34 闭环审计 accepted（wi34-closure-auditor：审计交付物/回执/实质抽查全部确认；M-1/M-2/M-3 经独立验证成立）。流程事件：commit 交付经 nohup 脱离作业控制完成（本轮前台 git commit -F - 出现挂起，原因未定，已记入处置）。
+
+## WI35 修复深度审计发现并记录完成总结（2026-12-24，wi35-executor）
+
+- WI35 完成深度审计移交清单全部处置（major 3 + minor 6 = 9 项逐项处置，plan 2026-12-24-0520；草案评审 iteration 2 pass）。修复与登记（登记制承袭 WI33，落 `07-porting-difficulties/index.md` §5 新增「深度审计口径登记」节，不回写已验收盘点/方案正文）：
+  - M-1 index 状态过期：§3 前导更新（roadmap 已勾 33 项；WI33 闭环、WI34 审计已交付回执登记、WI35 验收中）+ WI33 行改「验收中」实链（本 index）+ WI34 行实链审计文档（`docs/audits/2026-12-24-porting-difficulties-deep-audit.md`）；WI35 行保持 ⏳ 计划中，行 ⏳ 与前导「验收中」并存为显式登记口径（勾选状态以 roadmap 为准）。
+  - M-2 原型验证口径（disposition b）：§5 登记 7 原型包共享根 `moon.mod`、逐包命令实为全模块运行（字节级验证输出一致，四后端 Total 同值 115/114+1/117/114+2），包级计数以 `grep -c '^test'` 计（7 包合计 78）；各方案 plan「逐包循环」verify 注释为已废弃口径，保留为触发器。
+  - M-3 ts_query SqlValue：§5 登记为 WI8 `Value` 的 2 变体最小投影（SVStr/SVInt），INV-T5 同型指 SqlDesc 结构形状；五值全量面在 eql_subset W-4 已验证。
+  - minor 6 项：m-1 flux 测试计数 986 最新校准入 §5（覆盖 WI17 校准，实测 `find packages -name "*.test.ts"` = 986 复核一致）；m-2 Value 双谱系终态口径入 §5（value_and_errors 主谱系 / enum_vm WI16 语义投影隔离实例，并存不合并）；m-3 ErrorKind::Other 收敛责任入 §5（value_and_errors 拥有错误分类收敛责任，其他包新错误类登记宿主例外不回写）；m-4 template.md 状态枚举与 index §1 图例统一（补「🚧 验收中」过渡态）；m-5 index §1 图例补「🚧 验收中」用法说明；m-6 garbled Σ heuristic 备案入 §5（Σdebit/Σcredit 数学语义正当，非乱码）。
+- roadmap 完成总结：Deep Audit Record 后追加「完成总结」段——4 项目 × 35 WI，产出统计 4 盘点 + 20 方案 + 7 原型包 + 一致性检查 + 深度审计；审计轮次摘要（草案评审 1–2 轮 + 闭环独立审计，rejected→修复复审实例登记）；遗留指针（Deferred：错误码生成器、真连对拍、Value 双谱系收敛）。总结段按勾选前口径写「WI35 验收中」，勾选后由 coordinator 校准（digest 归一化容忍）；audit-rounds frontmatter 更新归 coordinator（executor 范围外，登记不忘）。
+- 验证 [V]：`moon check --deny-warn` exit 0；逐包循环 `for d in examples/prototypes/*/; do (cd "$d" && moon test --target all) || exit 1; done` 7/7 包 × 四后端通过（root unsupported 基线不变：wasm-gc 1、native 2）；`check-doc-references` / `check-doc-timeliness` / `check-docs-garbled` 全部 exit 0。`git diff` 仅 index.md/template.md/roadmap 完成总结段/本日志变更，无已验收盘点/方案正文回写。
+- 定性：修复 + 口径登记 + 完成总结，无产品缺陷，不写 docs/bugs/；无新 lesson（WI7 lesson「先 grep 实证再引用」本轮全程执行：986 计数、SqlValue 变体、ErrorKind 变体、Value 谱系、单 moon.mod 均先实测后落笔）。WI35 验收闭环与 roadmap WI35 勾选归 coordinator（独立验收）；本日志双条目（WI35 修复记录 + 完成总结）落盘，35/35 待 coordinator 校准收口。
+- WI35 验收闭环（coordinator）：独立审计 accepted（round 1；9 项发现逐项处置核验；roadmap 33 tick 重数；无正文回写确认）。roadmap WI35 勾选落地——**roadmap 35/35 全部收口**。Record-note 评估：无产品缺陷，不写 docs/bugs/；无新 lesson（流程稳定）。

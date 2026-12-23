@@ -64,7 +64,7 @@ audit-rounds: 0
 
 - [x] WI33 Cross-reference and index consistency check (Owner: `07-porting-difficulties/index.md`)
 - [ ] WI34 Independent deep audit of all difficulty docs and prototypes (Owner: `docs/audits/`; deps: WI26, WI27, WI28, WI29, WI30, WI31, WI32)
-- [ ] WI35 Fix audit findings and record the completion summary (Owner: `docs/logs/`; deps: WI34)
+- [x] WI35 Fix audit findings and record the completion summary (Owner: `docs/logs/`; deps: WI34)
 
 ## Framework / Platform Reuse
 
@@ -117,3 +117,7 @@ audit-rounds: 0
 ## Deep Audit Record
 
 - rejected #audit-20261223-wi34-deep-audit-1-0d7c42b9 findings=major:3 minor:6: 独立深度审计（wi34-deep-auditor 冷启动）结论「需修复后接受」——major M-1 index 状态过期、M-2 原型逐包验证口径不成立（单 moon.mod 全模块运行）、M-3 ts_query SqlValue 绑定值面缩水未登记；minor 6 项；blocking 0。修复归 WI35（移交清单见审计文档）。
+
+## 完成总结（2026-12-24，WI35 验收中——总结段按勾选前口径落笔，WI35 勾选后由 coordinator 校准）
+
+本 roadmap 覆盖 4 个项目（nop-platform、nop-chaos-flux、nop-app-erp、nop-app-iot）× 35 个 WI（M1–M7），已产出：4 份盘点（`07-porting-difficulties/*/00-inventory.md`）+ 20 份方案（nop-platform 01–07、nop-chaos-flux 01–05、nop-app-erp 01–04、nop-app-iot 01–04）+ 7 个可运行原型包（`examples/prototypes/`，78 内联测试 × 四后端全通过）+ WI33 交叉引用一致性检查（修复 3 + 登记 5 项口径漂移）+ WI34 独立深度审计（24 文档 + 7 原型包；blocking 0 / major 3 / minor 6，移交清单见 [审计文档](../audits/2026-12-24-porting-difficulties-deep-audit.md)）。审计轮次摘要：各 WI 草案评审 1–2 轮 + 闭环独立审计（round 1 直接 accepted 为主，WI7/WI28/WI29/WI32 经 rejected 后修复复审）；audit-rounds frontmatter 更新归 coordinator。WI35 修复审计发现后 35/35 收口。遗留事项指针（Deferred 清单）：错误码生成器（WI26 挂起，reopen trigger 生产化批量错误码需求）、真连对拍（WI23 A-7 真实 PostgreSQL/TDengine 环境 exit-0 对拍，reopen trigger 环境接入）、Value 双谱系收敛（value_and_errors 主谱系 vs enum_vm JS 投影隔离实例，终态裁决推迟生产化，口径登记见 index §5）。
