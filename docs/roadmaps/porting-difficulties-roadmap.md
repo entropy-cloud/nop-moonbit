@@ -30,7 +30,7 @@ audit-rounds: 0
 
 ### M3 — nop-chaos-flux 难点
 
-- [ ] WI13 Kernel/UI split and wasm interop: MoonBit kernel + TS renderer boundary (Owner: `nop-chaos-flux/01-kernel-ui-split.md`)
+- [x] WI13 Kernel/UI split and wasm interop: MoonBit kernel + TS renderer boundary (Owner: `nop-chaos-flux/01-kernel-ui-split.md`)
 - [ ] WI14 State model: zustand stores → pure MoonBit state transforms (Owner: `nop-chaos-flux/02-state-model.md`)
 - [ ] WI15 TS type system → MoonBit: unions, optionals, structural typing, generics (Owner: `nop-chaos-flux/03-ts-types.md`)
 - [ ] WI16 Expression/formula compiler port and differential testing (Owner: `nop-chaos-flux/04-expression-and-compiler.md`)

@@ -7,7 +7,7 @@
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
 | WI3 | [00-inventory.md](00-inventory.md)（盘点：7 项难点 + 2 项待立项） | 🚧 调研（清单已落盘，验收中） |
-| WI13 | `01-kernel-ui-split.md` | ⏳ 计划中 |
+| WI13 | [01-kernel-ui-split.md](01-kernel-ui-split.md)（Kernel/UI 分层与 wasm 互操作） | 📐 方案（样例已验证） |
 | WI14 | `02-state-model.md` | ⏳ 计划中 |
 | WI15 | `03-ts-types.md` | ⏳ 计划中 |
 | WI16 | `04-expression-and-compiler.md` | ⏳ 计划中 |
