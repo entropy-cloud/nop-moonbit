@@ -54,7 +54,7 @@
 | WI7 | M2 | 无运行时反射（IoC/bean/注解/xmeta → trait/注册表） | [docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection](docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md) | 🚧 验收中 |
 | WI8 | M2 | [动态值与数值精度（`Value` enum + 数值策略）](nop-platform/03-value-and-numeric-model.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
 | WI9 | M2 | [并发、异步与事务（结构化并发 + host 事务适配）](nop-platform/04-concurrency-and-transactions.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/04-concurrency-and-transactions.md` | 🚧 验收中（方案已落盘，scratch 样例 wasm/js/native 实测通过、wasm-gc async unsupported 已登记；状态以 roadmap 验收为准） |
-| WI10 | M2 | 持久化边界（JDBC/DAO/session → kernel + host/moondb） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary` | ⏳ 计划中 |
+| WI10 | M2 | [持久化边界（JDBC/DAO/session → kernel + host/moondb）](nop-platform/05-persistence-boundary.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 9/9 实测通过；状态以 roadmap 验收为准） |
 | WI11 | M2 | 语言前端（ANTLR → moonyacc/手写 RD；AST/VM） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend` | ⏳ 计划中 |
 | WI12 | M2 | 序列化、格式与资源（JSON/XML/YAML/Excel、VFS） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources` | ⏳ 计划中 |
 | WI13 | M3 | Kernel/UI 分层与 wasm 互操作 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/01-kernel-ui-split` | ⏳ 计划中 |
