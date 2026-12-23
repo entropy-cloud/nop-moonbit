@@ -10,7 +10,7 @@
 | WI13 | [01-kernel-ui-split.md](01-kernel-ui-split.md)（Kernel/UI 分层与 wasm 互操作） | 📐 方案（样例已验证） |
 | WI14 | [02-state-model.md](02-state-model.md)（zustand → 纯 MoonBit 状态变换） | 📐 方案（样例已验证） |
 | WI15 | [03-ts-types.md](03-ts-types.md)（TS 类型系统：unions/optionals/structural/generics） | 📐 方案（样例已验证） |
-| WI16 | `04-expression-and-compiler.md` | ⏳ 计划中 |
+| WI16 | [04-expression-and-compiler.md](04-expression-and-compiler.md)（表达式/公式编译器移植与差分测试） | 📐 方案（样例已验证） |
 | WI17 | `05-test-migration.md` | ⏳ 计划中 |
 
 > WI13–WI17 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
