@@ -13,7 +13,7 @@
 | WI9 | [04-concurrency-and-transactions.md](04-concurrency-and-transactions.md) | 📐 方案（样例已验证） |
 | WI10 | [05-persistence-boundary.md](05-persistence-boundary.md) | 📐 方案（样例已验证） |
 | WI11 | [06-language-frontend.md](06-language-frontend.md) | 📐 方案（样例已验证） |
-| WI12 | `07-serialization-and-resources.md` | ⏳ 计划中 |
+| WI12 | [07-serialization-and-resources.md](07-serialization-and-resources.md) | 📐 方案（样例已验证） |
 
 > WI2 盘点文档落盘前，上表 `00-inventory.md` 仅为占位；WI6–WI12 的文档名与 `docs/roadmaps/porting-difficulties-roadmap.md` Owner 列一致。
 

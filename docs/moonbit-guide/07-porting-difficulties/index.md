@@ -56,7 +56,7 @@
 | WI9 | M2 | [并发、异步与事务（结构化并发 + host 事务适配）](nop-platform/04-concurrency-and-transactions.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/04-concurrency-and-transactions.md` | 🚧 验收中（方案已落盘，scratch 样例 wasm/js/native 实测通过、wasm-gc async unsupported 已登记；状态以 roadmap 验收为准） |
 | WI10 | M2 | [持久化边界（JDBC/DAO/session → kernel + host/moondb）](nop-platform/05-persistence-boundary.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 9/9 实测通过；状态以 roadmap 验收为准） |
 | WI11 | M2 | [语言前端（ANTLR → moonyacc/手写 RD；AST/VM）](nop-platform/06-language-frontend.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md` | 🚧 验收中（方案已落盘，scratch 样例四后端实测通过；状态以 roadmap 验收为准） |
-| WI12 | M2 | 序列化、格式与资源（JSON/XML/YAML/Excel、VFS） | `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources` | ⏳ 计划中 |
+| WI12 | M2 | [序列化、格式与资源（JSON/XML/YAML/Excel、VFS）](nop-platform/07-serialization-and-resources.md) | `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 10/10 实测通过；状态以 roadmap 验收为准） |
 | WI13 | M3 | Kernel/UI 分层与 wasm 互操作 | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/01-kernel-ui-split` | ⏳ 计划中 |
 | WI14 | M3 | 状态模型（zustand → 纯 MoonBit 状态变换） | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/02-state-model` | ⏳ 计划中 |
 | WI15 | M3 | TS 类型系统 → MoonBit | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/03-ts-types` | ⏳ 计划中 |

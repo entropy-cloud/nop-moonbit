@@ -26,7 +26,7 @@ audit-rounds: 0
 - [x] WI9 Concurrency, async and transactions: thread pools/locks → structured concurrency + host transactions (Owner: `nop-platform/04-concurrency-and-transactions.md`)
 - [x] WI10 Persistence boundary: JDBC/DAO/session → MoonBit kernel + host or `moondb` driver (Owner: `nop-platform/05-persistence-boundary.md`)
 - [x] WI11 Language frontend: ANTLR → moonyacc / handwritten RD; AST/VM design (Owner: `nop-platform/06-language-frontend.md`)
-- [ ] WI12 Serialization, formats and resources: JSON/XML/YAML/Excel, VFS (Owner: `nop-platform/07-serialization-and-resources.md`)
+- [x] WI12 Serialization, formats and resources: JSON/XML/YAML/Excel, VFS (Owner: `nop-platform/07-serialization-and-resources.md`)
 
 ### M3 — nop-chaos-flux 难点
 
