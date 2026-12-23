@@ -64,7 +64,7 @@
 | WI17 | M3 | [测试迁移（Vitest 向量 → `moon test` golden）](nop-chaos-flux/05-test-migration.md) | `docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/05-test-migration.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 12/12 实测通过；状态以 roadmap 验收为准） |
 | WI18 | M4 | [领域模型、Delta 定制与代码生成映射](nop-app-erp/01-domain-model-and-delta.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/01-domain-model-and-delta.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 7/7 实测通过；状态以 roadmap 验收为准） |
 | WI19 | M4 | [凭证、成本与库存核心算法](nop-app-erp/02-voucher-cost-inventory.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/02-voucher-cost-inventory.md` | 🚧 验收中（方案已落盘，scratch 样例四后端 12/12 实测通过；状态以 roadmap 验收为准） |
-| WI20 | M4 | 状态机、审批与权限 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/03-state-machine-and-auth` | ⏳ 计划中 |
+| WI20 | M4 | 状态机、审批与权限 | [03-state-machine-and-auth](nop-app-erp/03-state-machine-and-auth.md) | 🚧 验收中 |
 | WI21 | M4 | 数据规模与性能 | `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/04-data-scale-and-performance` | ⏳ 计划中 |
 | WI22 | M5 | 协议解析（MQTT/Modbus/OPC-UA/CoAP） | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing` | ⏳ 计划中 |
 | WI23 | M5 | 时序存储与查询下推 | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series` | ⏳ 计划中 |
