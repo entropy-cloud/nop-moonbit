@@ -38,7 +38,7 @@ audit-rounds: 0
 
 ### M4 — nop-app-erp 难点
 
-- [ ] WI18 Domain model, Delta customization and codegen mapping (Owner: `nop-app-erp/01-domain-model-and-delta.md`)
+- [x] WI18 Domain model, Delta customization and codegen mapping (Owner: `nop-app-erp/01-domain-model-and-delta.md`)
 - [ ] WI19 Voucher, cost and inventory core algorithms (Owner: `nop-app-erp/02-voucher-cost-inventory.md`)
 - [ ] WI20 State machine, approval and permissions (Owner: `nop-app-erp/03-state-machine-and-auth.md`)
 - [ ] WI21 Data scale and performance (Owner: `nop-app-erp/04-data-scale-and-performance.md`)

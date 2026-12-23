@@ -7,7 +7,7 @@
 | WI id | 文档 | 状态 |
 | --- | --- | --- |
 | WI4 | [00-inventory.md](00-inventory.md)（盘点：6 项难点） | 🚧 调研（清单已落盘，验收中） |
-| WI18 | `01-domain-model-and-delta.md` | ⏳ 计划中 |
+| WI18 | [01-domain-model-and-delta.md](01-domain-model-and-delta.md) | 📐 方案（样例已验证） |
 | WI19 | `02-voucher-cost-inventory.md` | ⏳ 计划中 |
 | WI20 | `03-state-machine-and-auth.md` | ⏳ 计划中 |
 | WI21 | `04-data-scale-and-performance.md` | ⏳ 计划中 |
