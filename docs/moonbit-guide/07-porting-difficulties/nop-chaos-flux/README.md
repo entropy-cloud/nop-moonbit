@@ -9,7 +9,7 @@
 | WI3 | [00-inventory.md](00-inventory.md)（盘点：7 项难点 + 2 项待立项） | 🚧 调研（清单已落盘，验收中） |
 | WI13 | [01-kernel-ui-split.md](01-kernel-ui-split.md)（Kernel/UI 分层与 wasm 互操作） | 📐 方案（样例已验证） |
 | WI14 | [02-state-model.md](02-state-model.md)（zustand → 纯 MoonBit 状态变换） | 📐 方案（样例已验证） |
-| WI15 | `03-ts-types.md` | ⏳ 计划中 |
+| WI15 | [03-ts-types.md](03-ts-types.md)（TS 类型系统：unions/optionals/structural/generics） | 📐 方案（样例已验证） |
 | WI16 | `04-expression-and-compiler.md` | ⏳ 计划中 |
 | WI17 | `05-test-migration.md` | ⏳ 计划中 |
 
