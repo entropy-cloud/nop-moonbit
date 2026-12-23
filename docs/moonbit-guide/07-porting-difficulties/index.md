@@ -71,7 +71,7 @@
 | WI24 | M5 | [CEP、规则引擎与设备影子](nop-app-iot/03-cep-rule-shadow.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/03-cep-rule-shadow.md` | 🚧 验收中（方案已落盘，scratch 样例独立模块四后端 7/7 实测通过；状态以 roadmap 验收为准） |
 | WI25 | M5 | [多租户、边缘同步与吞吐](nop-app-iot/04-tenant-edge-throughput.md) | `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/04-tenant-edge-throughput.md` | 🚧 验收中（方案已落盘，scratch 样例独立模块四后端 9/9 实测通过；状态以 roadmap 验收为准） |
 | WI26 | M6 | 原型：错误模型 + `Value` + 数值策略（[examples/prototypes/value_and_errors/](../../../examples/prototypes/value_and_errors/)） | `examples/prototypes/value_and_errors/` | 🚧 验收中（原型已落盘，17 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
-| WI27 | M6 | 原型：EQL 子集（lexer/parser/SQL 生成） | `examples/prototypes/eql_subset/` | ⏳ 计划中 |
+| WI27 | M6 | 原型：EQL 子集（lexer/parser/SQL 生成）（[examples/prototypes/eql_subset/](../../../examples/prototypes/eql_subset/)） | `examples/prototypes/eql_subset/` | 🚧 验收中（原型已落盘，13 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI28 | M6 | 原型：AST → enum VM | `examples/prototypes/enum_vm/` | ⏳ 计划中 |
 | WI29 | M6 | 原型：schema 感知的 delta 合并 | `examples/prototypes/delta_merge/` | ⏳ 计划中 |
 | WI30 | M6 | 原型：业务状态机 + 凭证平衡 | `examples/prototypes/state_machine/` | ⏳ 计划中 |
@@ -90,6 +90,7 @@ M6（WI26–WI32）启动前此目录不存在；每个原型落盘后在此登�
 | 原型 | 路径 | 对应难点文档 | 验证状态 |
 | --- | --- | --- | --- |
 | value_and_errors（错误模型 + `Value` + 数值策略） | `examples/prototypes/value_and_errors/` | [01-error-model](nop-platform/01-error-model.md)、[03-value-and-numeric-model](nop-platform/03-value-and-numeric-model.md)（WI26 映射，M6 首个原型） | 🚧 验收中 |
+| eql_subset（EQL 子集 lexer/parser/SQL 生成） | `examples/prototypes/eql_subset/` | [05-persistence-boundary](nop-platform/05-persistence-boundary.md)（§6 W-1～W-4 契约）、[06-language-frontend](nop-platform/06-language-frontend.md)（EQL 选型结论 = 手写 RD + 同步点恢复，INV-L4 可执行化）（WI27 映射） | 🚧 验收中 |
 
 ## 5. 维护规则
 
