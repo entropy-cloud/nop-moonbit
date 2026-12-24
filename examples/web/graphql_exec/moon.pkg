@@ -1,0 +1,17 @@
+// W10 (M3-WI10): GraphQL executor + resolver 显式注册表 + postgres resolver 原型。
+// 后端面（W7 口径，moon.pkg 上游声明）：native + classic wasm（moonrun 宿主
+// socket/TLS）；wasm-gc/js 不编译 live-I/O 链——见
+// docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md 后端矩阵。
+supported_targets = "native+wasm"
+
+import {
+  "moonbit-community/postgres/client" @client,
+  "moonbit-community/postgres/pgpool" @pgpool,
+  "moonbit-community/postgres/protocol" @protocol,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/env" @env,
+  "moonbitlang/async" @async,
+  "nop/nop-moonbit/examples/prototypes/value_and_errors" @vae,
+  "nop/nop-moonbit/examples/prototypes/eql_subset" @eql,
+  "nop/nop-moonbit/examples/web/graphql_schema" @gql,
+}

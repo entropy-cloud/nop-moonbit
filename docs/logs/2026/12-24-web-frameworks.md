@@ -123,14 +123,14 @@
 
 - W9 完成（[09-graphql-schema.md](../../moonbit-guide/08-web-frameworks/09-graphql-schema.md)）：`examples/web/graphql_schema/`（手写 RD lexer→parser→enum AST→printer，纯算法包：仅 moonbitlang/core，无 I/O、无 mooncakes 依赖；INV 契约注释承袭 eql_subset 先例）。文法面 = W4 §2.2 白名单逐条对应（默认值字面量六变体枚举标注为计划派生、非 W4 原文，review 要求）；排除面（union/interface/implements/directive/schema{}/description/`|`/`@`）解析拒绝各 ≥1 反例；错误模型四类别（IllegalToken/UnterminatedString/UnexpectedToken/MalformedType）带字节偏移位置；round-trip `parse ∘ print` Eq 等价（AST 无 span 裁决，plan Goals-3 可选项落定）。`00-index.md` W9 行 ⏳ → ✅（实链落位）。
 - 实现过程中修复两处设计缺陷（均测试先行暴露）：① parse_field 的 argument 循环依赖逗号 token 分隔，而 lexer 按 GraphQL 语义跳过逗号 → 多 argument 无逗号输入死循环（改为逐个消费直到 `)`）；② parse_type 的 `[` 分支漏包 `TList` 包装 → 列表类型被静默降级为非空标量（`[User!]!` → `User!!`），contract 正例与 round-trip 捕获。另加字段/argument 循环无进展强制前进守卫（TIllegal 错误分支不消耗 token 的死循环防护，承袭 eql_subset 同步恢复性质）。
-- 四后端全绿（包级 `moon test -p`，17 tests × native/wasm/js/wasm-gc，per-target 实测原文见 09 文档 §6）；`moon check --deny-warn` exit 0。
+- 四后端全绿（包级 `moon test -p`，20 tests × native/wasm/js/wasm-gc，per-target 实测原文见 09 文档 §6）；`moon check --deny-warn` exit 0。（W10 执行时顺带修正：本行原记「17 tests」为 closure audit 回归新增前的旧计数，20 为现行实测。）
 - Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
 
 ### W9 验证记录
 
 - `cd examples/web/graphql_schema && moon check --deny-warn` → exit 0。
-- `moon test --target native -p nop/nop-moonbit/examples/web/graphql_schema` → `Total tests: 17, passed: 17, failed: 0.`
-- `moon test --target wasm -p …` → `Total tests: 17, passed: 17, failed: 0.`；js / wasm-gc 同口径各 17/17（四后端矩阵原文录 09 文档 §6）。
+- `moon test --target native -p nop/nop-moonbit/examples/web/graphql_schema` → `Total tests: 20, passed: 20, failed: 0.`
+- `moon test --target wasm -p …` → `Total tests: 20, passed: 20, failed: 0.`；js / wasm-gc 同口径各 20/20（四后端矩阵原文录 09 文档 §6）。（W10 执行时顺带修正：原记 17 为 closure audit 前旧计数。）
 - age-docs 三门禁 + `plan-status --check`：见下方验证记录。
 
 ### W9 record-note 评估（guide §8）
@@ -138,3 +138,25 @@
 - bug note：不需要——两处设计缺陷均为本 WI 新代码在自身测试中先行暴露并当次修复，非既有产品缺陷，无回归面。
 - lesson：候选一条——「手写 parser 的循环终止不得依赖可选分隔符 token（如 GraphQL 逗号为无意义分隔符），须以结构边界（`)`/`}`/EOF）为循环条件并配无进展守卫」；与 eql_subset 既有同步恢复实践同源，随 W11 收口统一评估是否落 `docs/lessons/`（本行即评估记录）。
 - W9 closure audit round 1 修复（blocking ×1 + non-blocking ×1）：printer `print_value` 字符串默认值补文法转义集重转义（`\"` `\\` `\n` `\t`，与 09 文档 §2 EBNF escape 集一致——原实现对含转义字符默认值 round-trip 断裂）；新增 round-trip 回归 2 例（转义默认值 round-trip + 重 parse 值恒等）与负数默认值 `= -1` 解析拒绝错误路径 1 例（词法面无 `-` token，IllegalToken@pos20）；四后端复跑 20/20 全绿（native/wasm/js/wasm-gc 同计数），`moon check --deny-warn` exit 0，age-docs 三门禁复跑 exit 0；09 文档 §6 矩阵与测试组织同步更新。「round-trip 成立」验收断言保持无限定词成立。
+
+## W10 GraphQL executor + resolver 显式注册表交付（web-frameworks roadmap，w10-executor）
+
+- W10 完成（[10-graphql-exec.md](../../moonbit-guide/08-web-frameworks/10-graphql-exec.md)）：`examples/web/graphql_exec/`——查询文档心形 parser（**lex-reuse 裁决：复用 graphql_schema 导出 `lex`**，其 Token 集覆盖 `{ } ( ) : = 名称/标量`，逗号跳过已验；fragment/变量/别名/操作名解析显式拒绝各 ≥1 测试）→ schema 校验器（字段存在/参数名与必填匹配/字面量类型匹配/默认值回填/选择集形态/类型引用存在，错误带点分路径如 `user.notes.title`）→ resolver 显式注册表（`"Type.field"` 字符串键 register/lookup/**duplicate-reject**——较 state_machine PredicateRegistry 的静默覆盖更强，plan Phase 1 要求）→ executor（query = pool 会话面逐根字段求值；**mutation = 每操作文档一次 `with_transaction`**，根字段错误整文档回滚——W4 §5.2 缺口⑥裁决落地）→ postgres resolver 原型（users get/list 分页/insert/update/delete：读路径 SqlDesc 投影全链 `Select→gen_sql→?→$n→装箱→真库→按 shape 解箱`，写路径原生参数化 SQL；DDL 用 bigserial 贴合 VInt(Int64) 通道）。
+- W4 §5.2 / 03-data-access §6 缺口逐条裁决落档（10 文档 §5.1 表，8 条）：占位符 `?`→`$n` 通用适配、numeric codec（DecText/NumericDec 双向 carrier）、Driver async 化（resolver 契约直接 async，同步 Driver trait 不消费）、事务边界压 `with_transaction` 四项**实现**；VList/VMap 归一、时间类型、UInt64 计数（窄化等值比较不入 Value 面）、跨库 Bool 不对称四项**显式不支持/登记**（各带重开条件）。`04-graphql-orm-status.md` §5.2 已追加 W10 裁决结果回指；`00-index.md` W10 行 ⏳ → ✅（实链落位）。
+- **W5 §3 架构结论验证性回签**：自研子集裁决（依赖重量/Value 出口契合/IoC 范式契合三维度胜出）经 W10 实装复验成立——① 零新增 mooncakes 依赖（仅本仓库原型 + W7 口径 postgres@0.1.4/async@0.22.5）；② resolver 直出 `Value`、`VDec` 定点全程贯穿（真库实测 balance 7.25 经 numeric 精度无损回读/落库，psql 侧独立复核一致）；③ `Type.field` 注册表承袭 state_machine 范式零范式分裂。W5 §5.1 三层注册面第 3 层（schema 派生静态绑定面 → 字符串键注册表）按裁决落地。一处范式增强（非偏离）：registry duplicate-reject 较 state_machine 静默覆盖更强，系 plan Phase 1 显式要求。
+- 测试：离线 3（parser/validator/registry）+ 真库 3（端到端 query 含分页三边界与 VDec 定点回读、mutation 事务提交/整文档回滚数据不变/query 误入通道拒绝、psql 复核专表），6 tests 全绿；唯一表名隔离承 W7 口径；无 module-level 污染、无 wasm 失败（native/wasm 同计数，per W7 先例无需登记）。
+- 实现中当次修复两处设计缺陷（测试先行暴露）：① `exec_values` 写路径 SQL 未经 `?`→`$n` 适配即下发（postgres.mbt 只认 $1..$n）→ Database 错误，修复为写路径同过通用重写；② 可空 miss 直通不彻底——`user` 返回 `VNull` 后其子选择集报 `subselection on non-object value`、且父 null 时子字段投影报 resolver miss → 补 null 双向短路（project VNull 直通 + 子树父 null 直通）。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap；本节顺带修正上文 W9 小节「17 tests」旧计数为 20（closure audit 后现行值）。
+
+### W10 验证记录
+
+- `cd examples/web/graphql_exec && moon check --deny-warn` → exit 0。
+- `moon test --target native -p nop/nop-moonbit/examples/web/graphql_exec` → `Total tests: 6, passed: 6, failed: 0.`
+- `moon test --target wasm -p nop/nop-moonbit/examples/web/graphql_exec` → `Total tests: 6, passed: 6, failed: 0.`
+- psql 侧独立复核（`gql_exec_proof`）：`select id, name, age, active, balance from gql_exec_proof order by id;` → `1 | w10-gql-exec-proof | 42 | t | 7.25`。
+- age-docs 三门禁 + `plan-status --check`：见下方验证记录。
+
+### W10 record-note 评估（guide §8）
+
+- bug note：不需要——两处设计缺陷均为本 WI 新代码在自身 wbtest 中先行暴露并当次修复，非既有产品缺陷，无回归面（承 W9 同口径评估）。
+- lesson：候选一条——「跨层占位符契约（`?` vs `$n`）必须在统一收口点适配，写路径与读路径同源；绕过收口点的原生 SQL 组装点是回归高发位」，随 W11 收口统一评估是否落 `docs/lessons/`（本行即评估记录）。

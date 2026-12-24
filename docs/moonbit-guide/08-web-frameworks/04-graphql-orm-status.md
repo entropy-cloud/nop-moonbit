@@ -140,6 +140,8 @@ GraphQL 规范要求错误以响应内 `errors` 数组返回而非异常中断�
 
 §6 六项缺口（占位符重写、Driver async 化、numeric codec、异质数组/Map 归一、时间类型双端缺口、事务边界压 `with_transaction`）的认领框架 [S]：这些是 **W10 范围内的既有声明**（03-data-access.md §6 标题即「对接面（给 W10）」、§8 已逐条指派 W10），本文不为其创设新的 W4 义务，只确认两点：(a) 它们全部落在 SqlDesc→postgres 适配层，不动 §2/§4 裁决的边界；(b) 若 §2.4 的 W5 对比裁决选了 moongql 复用，其中 Driver/占位符/codec 三项由 moongql 的 `@moondb` 驱动体系承接，认领面随之转移——该转移本身是 W5 裁决的输出，不是本文的决定。
 
+**W10 裁决结果回指（2026-12-24 交付）**：六项缺口在 [10-graphql-exec.md](10-graphql-exec.md) §5.1 逐条落档——占位符重写/numeric codec/Driver async 化（resolver 契约直接 async、事务压 `with_transaction`）/事务边界四项**实现**；VList/VMap 归一、时间类型、UInt64 计数（窄化为等值比较不入 Value 面）、跨库 Bool 不对称**显式不支持/登记**（各带重开条件）。W5 对比裁决选自研（§3），本节 (b) 分支的认领面转移不触发。
+
 ## 6. W1 矩阵引证核对（citation check only）
 
 1. **矩阵无专属 →W4 标注项** [V]：`grep -n "W4" docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md` 命中 1 处——L129（§3.8 开放问题 2「`protocol` 包后端无关的边界（能否支撑 W4/W9 的纯 SQL 文本层单测不触网）」），且该行挂 §3.8 的「开放问题（→W3/W7）」块下，是 →W3 项的顺带提及，非专属 →W4 锚点。故本文不设独立回签清单，与计划 §6 的修正表述一致。
