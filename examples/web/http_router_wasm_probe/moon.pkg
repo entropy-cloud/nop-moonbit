@@ -1,0 +1,19 @@
+// http_router wasm buildability probe (W2 §6.4 / W5 §6.1 / W6 carry-over).
+//
+// The corpus module `meguruli/http_router` (~/ai/moonbit/community/http_router,
+// read-only) is NOT published on mooncakes (registry: Module not found,
+// 2026-12-24), so it cannot be declared via `moon add`. This package vendors
+// the corpus source verbatim (`http_router.mbt`, 804 lines, unmodified) and —
+// per the W2 §6.4 "one-line targets opening" recipe — drops the upstream
+// `options(targets: { "http_router.mbt": ["native"] })` restriction so the
+// wasm buildability can actually be measured.
+//
+// Upstream moon.pkg for reference (corpus, read-only):
+//   import { "moonbitlang/core/async", "moonbitlang/core/async/http",
+//            "moonbitlang/core/async/io" }
+//   options(targets: { "http_router.mbt": ["native"], "http_router_test.mbt": ["native"] })
+import {
+  "moonbitlang/core/async" @async,
+  "moonbitlang/core/async/http" @http,
+  "moonbitlang/core/async/io" @io,
+}

@@ -1,0 +1,21 @@
+// Minimal HTTP example (W6): moonback skeleton + 3 routes + middleware.
+// Follows the module-less import-block style of examples/prototypes/value_and_errors.
+pkgtype(kind: "executable")
+
+import {
+  "moonbitlang/core/json" @json,
+  "moonbitlang/core/async" @async,
+  "moonbitlang/core/async/io" @io,
+  "moonbitlang/moonback" @moonback,
+}
+
+import {
+  "moonbitlang/core/async/http" @http,
+} for "wbtest"
+
+// http_router probe note (W2 §6.4 / W5 §6.1): the probe is NOT declared here.
+// `meguruli/http_router` is not published on mooncakes (registry "Module not
+// found", 2026-12-24), so it cannot be `moon add`-ed; the probe lives in the
+// sibling package examples/web/http_router_wasm_probe/ (vendored corpus source
+// with the native-only targets restriction lifted). moonback and http_router
+// are not stackable as routing layers anyway (W2 §6.6).

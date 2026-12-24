@@ -66,3 +66,13 @@
 - **W4 表述修正移交（W4 owner/coordinator）**：W4 §1.2「graphql_handler……core/async http 形态」的 `@http` 来源按 N2 修正为 `moonbitstack/moonasgi/http`（签名同形、命名空间不同源）；W4 文件不在 W5 Targets 内未改。其余衔接：承袭声明见 05 文档 §8 末段（W1–W4 逐锚点）。
 - IoC 定稿：三层注册面分界（App 级 TypedKey DI / 请求级 userdata / GraphQL resolver 字符串键注册表）+「配置变更=重编译」口径（设计决策，05 文档 §5.2）。
 - Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+## W6 最小 HTTP 服务示例交付（web-frameworks roadmap，w6-executor）
+
+- W6 完成（[06-minimal-http.md](../../moonbit-guide/08-web-frameworks/06-minimal-http.md)）：`examples/web/minimal_http/`（moonback 骨架、GET /hello JSON、GET /users/:id trie 参数演示、POST /echo 回显、404 JSON 兜底经 Responder 包装中间件、自建薄 logreq stderr 日志中间件、优雅停机 stop_timeout 注释）+ handler 层测试 6 个（含中间件链序全序断言）+ live smoke 实测（`moon run --target native .` + curl 三路由全过，stderr 日志含 404 路径）。`00-index.md` W6 行 ⏳ → ✅（实链落位）。
+- **依赖坐标漂移登记**：`moon add moonbitlang/moonback` registry 实际解析 **0.10.0**（2026-12-24），高于语料 0.9.0（`~/ai/moonbit/official/moonback/moonback/moon.mod`）；示例按解析版本适配，`moon check --deny-warn` + 测试 + live 运行全部实测通过。根 moon.mod 仅新增该 import 块（无 moon.lock 产出）。
+- **后端矩阵实测落盘**：native ✅（115/117 passed，2 unsupported 为仓库既有 `examples/basics` panic 用例，本包 6 测试全过）、classic wasm ✅（116/116 全绿）、wasm-gc ❌ / js ❌（moonback 编译失败，首错 `.mooncakes/moonbitlang/moonback/app.mbt:113` `The type @http.ServerConnection is undefined`，原文已录 06 文档 §4）——与 W5 §6 预判一致。**工具行为发现**：`moon test` 从包目录运行实为 module 级全量（含 examples/basics、src/lib 等）；后端矩阵按 per-target 单独实测，不依赖 `--target all` 聚合。
+- **http_router wasm 实测结论（W2 §6.4 → W5 §6.1 移交项销账）：wasm 可构建 ✅**。计划偏移：`meguruli/http_router` 未发布 mooncakes（`moon add` → `Module not found in registry`；registry API 实测同），无法按计划在 minimal_http 内声明依赖——探针改为 sibling 包 `examples/web/http_router_wasm_probe/`：语料源码逐字 vendored（804 行零改动，语料只读未动）+ 按实测主旨放开上游 `options(targets: native)` 限制（W2 §6.4「一行 targets 放开」原话）；`moon check --target wasm` exit 0、探针测试 native/wasm 双过。**此项超出本 WI owner 路径（新增 examples/web/http_router_wasm_probe/），在此显式登记**；结论不改变 W5 主裁决（路由仍 moonback 内建 trie，与 http_router 不可叠加）。
+- **测试形态口径落地**：计划「不依赖真实端口监听」——moonback `Context` 为 priv 类型，外部无法构造 `Request`，故采用语料先例（`unstable_logreq` wbtest / `otelmoonback` 测试）的 `@moonback.listen(port=0)` 回环临时端口（OS 分配，不绑固定端口）+ 进程内 core/async http client 驱动；纯函数 payload builder 另留脱端口直测面。已在 06 文档 §7 口径漂移登记。
+- MoonBit 语法实测踩坑（录 06 文档 §3 供后续示例复用）：async 匿名 lambda 不写 `async`、async 调用不加 `await`、raising 调用需调用方签名带 `raise`、`StringView` 出 JSON 用插值替代已废弃 `to_string()`。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。

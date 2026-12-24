@@ -13,3 +13,7 @@ keywords = [ ]
 preferred_target = "wasm"
 
 description = "AGE-governed MoonBit development workspace and AI development guide."
+
+import {
+  "moonbitlang/moonback@0.10.0",
+}
