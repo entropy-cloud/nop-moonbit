@@ -26,3 +26,24 @@
   - warren 工作流：SSR+hydration 契约实证为「WARREN_MODE/PORT/CLIENT/DIST 环境变量 + rabbita `Server::Server(api~, assets?)` + Dev 注入 reload 脚本」的三方约定（不绑定具体 HTTP 服务器库）；`warren build` 产物 dist/（index.js + index.html + server wasm/native），`--bundle` 强制 native 单可执行并把静态资产编码为 `warren_assets() -> Map[String, Bytes]` 字节常量喂 `unstable_static.from_assets`。
 - **moonhttp HTTP/2/3 存疑项移交 W5 登记**（矩阵 §3.3 问题 2 回签结论）：HTTP/1–2 格式层完成度高且后端无关（hpack/qpack 双端全量、http2 全部十种帧），可作叠加层候选；HTTP/3 需 QUIC 传输层，core/async socket 仅 TCP + `UdpClient`（无 QUIC 栈）→ 「格式可用、无 I/O 底座」悬空层，在 async 生态补齐 QUIC 前不进 W5 推荐矩阵。moonhttp+async+http_router 拼骨架理论可行但语料内无现成粘合层（需自写 socket↔Conn 事件循环适配）。
 - 对 W5 的信号（详见 02-server-models.md §7）：常规 web 服务与全栈 SSR 首选 moonback（唯一官方仓、唯一有统一错误边界/优雅停机/DI）；纯 API 路由可选 http_router（native-only 与 pre-1.0 权衡）；极小服务/代理隧道用裸 core/async http；W6 的 js 后端验证须改为 native 服务端 + js 客户端组合（js 服务端不可行）。
+
+## W3 数据访问深读落盘（web-frameworks roadmap，w3-executor）
+
+- W3 完成（[03-data-access.md](../../moonbit-guide/08-web-frameworks/03-data-access.md)）：postgres.mbt 三包（client/pgpool/protocol）深读 + sqlite3.mbt 对照 + SqlDesc/Value 对接面分析。全部符号 grep 语料源码或 `pkg.generated.mbti` 取证（transactions.mbt/query.mbt/connection_loop.mbt/pool.mbt/client_lease.mbt/ffi.wasm.mbt/tls.wasm.mbt/ffi_native.mbt 等实现层，非仅 mbti），行号随引随记。`00-index.md` W3 行 ⏳ → ✅、W1 行 🚧 → ✅（既有漂移修正，评审已准）。
+- 关键结论：
+  - **client（FIFO 单会话）**：`Client::create → ClientExecutor::run + ready()` 双返回生命周期；FIFO 是源码机制（`connection_loop.mbt` L1-7：一个请求 drain 到 ReadyForQuery 才取下一个，OperationPermit 独占）；关闭双档 `shutdown()`（优雅）/`close()`（同步幂等、defer 可用）；占位符为 PG 原生 `$1..$n`，不翻译 `?`；`ToSql/FromSql` 双 trait 内建 Bool/Int32/Int64/UInt32/Float/Double/String/Bytes/Array[T]/Json/T?，默认 Binary wire format，自定义 codec 惯用法 override 为 Text。
+  - **pgpool（并发池）**：普通方法自动 checkout/归还（`pool_api.mbt` 全部 `with_session` 包装）；默认 `DiscardAll` 复位策略 = 归还时 `DISCARD ALL` + 清 statement/type cache + 重跑 `initialize_session` 钩子（`pool.mbt` L1060-1082）；池化句柄重叠操作立即 `OperationInProgress`；事务回调 `Result[T,E]` 形态（Ok 提交/Err 回滚）；统一抽象 `GenericClient` trait（Pool/Session/Transaction 三实现）。
+  - **事务语义**：无隐式事务；`BEGIN` 选项拼装（isolation/read_only/deferrable）；嵌套事务 = 命名 savepoint（`moon_tx_<id>`）；commit 三态裁决——tag=ROLLBACK → `CommitRolledBack`、tag≠COMMIT 或交换错误 → `CommitOutcomeUnknown` + 物理断连；有子事务未完成或清理失败时 commit 请求**静默改发 rollback** 再抛 `UnfinishedChildTransaction`；连接级失败无可信 ReadyForQuery 一律断连。
+  - **流语义**：`RowStream` 持会话与许可直到耗尽/`finish`/`detach`；事务收口前强制排水；portal 分页 `Portal::with_stream(max_rows)`（0=取全部，`QuerySummary.suspended` 报暂停）。
+  - **wasm-gc 切分线根因（源码级）**：client/pgpool 无自身 FFI，I/O 全来自 `moonbitlang/async` socket/tls；classic wasm 后端 = 宿主导入（`ffi.wasm.mbt` `= "moonbitlang/async" "socket/make_tcp_socket"`；`tls.wasm.mbt` 全套 `tls/connection/*` 导入），载体是 moonrun；这些分文件仅声明 `["wasm"]`，wasm-gc 目标下不参与编译且无替代契约，上游 async README `[ ] wasm-gc` 未勾。`protocol/` 包零 async 依赖、无 target 限制——wasm-gc 下协议编解码离线可用。
+  - **sqlite3.mbt 同构切分**：native = vendor SQLite 3.49.1 C 源 native-stub；wasm = moonrun `moonbitlang/sqlite` 宿主导入（版本随宿主，moonrun pin 3.53.2）；async 包装仍接 standalone `moonbitlang/async`；无事务 API（文本 SQL），`Column` 无 Bool。W5 sqlite 行注记：「wasm = moonrun-only；其他 wasm 宿主需自供 `moonbitlang/sqlite` 导入」。
+- **W10 移交（SqlDesc/Value 对接缺口清单，详见 03-data-access.md §6）**：① `?`→`$n` 占位符重写适配器（postgres 不翻译）；② Driver trait async 化（现同步签名 vs postgres 全 async）；③ `VDec`/`Dec` 无内建 numeric codec（oids.mbt 无 1700，需自定义 Text codec）；④ `VList` 异质数组 / `VMap` → jsonb 语义归一；⑤ 时间类型双端缺口（postgres 有 Type 描述符无 impl、Value 无变体）；⑥ 事务边界建议压到 `with_transaction` 而非裸 begin/commit/rollback；`GenericClient` trait 为驱动无关访问层挂接点。
+- **W7 移交**：连接模板 `create → executor.run + ready()`；查询/事务一律作用域化 `with_*` API；并发用 `Pool::with_session`；展示 `CommitRolledBack`/`CommitOutcomeUnknown` 分支。
+- **W5 移交**：切分线定稿表述（native=C stub / classic wasm=moonrun 宿主 / wasm-gc 不可用；`protocol` 离线可用）；跨方言类型矩阵输入（Bool 不对称、numeric 双端缺口）。
+- W1 矩阵 →W3 开放问题 4 条全部回签（03-data-access.md §7，锚点 §3.8×2、§3.9×2）：事务/流精确 API 已落 §3；protocol 后端无关**成立**（可支撑 W4/W9 离线单测）；moonrun 可移植性注记已给；async.mbt 仍为 standalone 版（官方明文可用，风险不外溢）。
+- Bookkeeping: 计划勾选 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。验证：age-docs 三门禁 exit 0 + `plan-status --check` receipt integrity PASS（见下方验证记录）。
+
+### W3 验证记录
+
+- `node tools/check-doc-references.mjs && node tools/check-doc-timeliness.mjs && node tools/check-docs-garbled.mjs` → 三门禁 exit 0。
+- `node tools/plan-status.mjs --check docs/plans/web-frameworks/2026-12-24-1000-w3-data-access-plan.md` → receipt integrity PASS。
