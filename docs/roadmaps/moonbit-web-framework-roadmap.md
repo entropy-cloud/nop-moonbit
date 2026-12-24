@@ -22,7 +22,7 @@ audit-rounds: 0
 
 - [x] W5 推荐方案总纲：分层架构裁决（HTTP 服务骨架 = async/http 或 moonback；路由 = http_router；数据访问 = postgres.mbt + SqlDesc 投影；GraphQL = 自研 schema→executor；IoC = 显式注册表编译期装配）+ 各层否决理由与后端矩阵（Owner: `05-recommended-architecture.md`；deps: W2,W3,W4）
 - [x] W6 示例：最小 HTTP 服务（async/http + http_router：路由/中间件/JSON 响应，native+js 后端验证）（Owner: `examples/web/minimal_http/`；deps: W5）
-- [ ] W7 示例：postgres CRUD（postgres.mbt client/pgpool 连真实 PostgreSQL：建表/插入/分页查询/事务，SqlDesc 绑定经 Value 出口）（Owner: `examples/web/pg_crud/`；deps: W5）
+- [x] W7 示例：postgres CRUD（postgres.mbt client/pgpool 连真实 PostgreSQL：建表/插入/分页查询/事务，SqlDesc 绑定经 Value 出口）（Owner: `examples/web/pg_crud/`；deps: W5）
 - [ ] W8 示例：fullstack 参考（moonback+rabbita fullstack-moonbit 变体：SSR+hydration，native/wasm 服务分发）（Owner: `examples/web/fullstack_notes/`；deps: W5）
 
 ### M3 — GraphQL 原型

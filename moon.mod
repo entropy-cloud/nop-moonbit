@@ -16,4 +16,6 @@ description = "AGE-governed MoonBit development workspace and AI development gui
 
 import {
   "moonbitlang/moonback@0.10.0",
+  "moonbit-community/postgres@0.1.4",
+  "moonbitlang/async@0.22.5",
 }

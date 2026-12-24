@@ -1,0 +1,18 @@
+// postgres CRUD example (W7): real PostgreSQL via moonbit-community/postgres.
+// Backends (upstream moon.pkg declaration, W3 §1.1): native + classic wasm
+// (moonrun host imports for socket/TLS); wasm-gc/js do not compile the live-I/O
+// chain — see docs/moonbit-guide/08-web-frameworks/07-pg-crud.md backend matrix.
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm"
+
+import {
+  "moonbit-community/postgres/client" @client,
+  "moonbit-community/postgres/pgpool" @pgpool,
+  "moonbit-community/postgres/protocol" @protocol,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/env" @env,
+  "moonbitlang/async" @async,
+  "nop/nop-moonbit/examples/prototypes/value_and_errors" @vae,
+  "nop/nop-moonbit/examples/prototypes/eql_subset" @eql,
+}

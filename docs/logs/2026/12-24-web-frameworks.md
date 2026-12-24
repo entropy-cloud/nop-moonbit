@@ -76,3 +76,24 @@
 - **测试形态口径落地**：计划「不依赖真实端口监听」——moonback `Context` 为 priv 类型，外部无法构造 `Request`，故采用语料先例（`unstable_logreq` wbtest / `otelmoonback` 测试）的 `@moonback.listen(port=0)` 回环临时端口（OS 分配，不绑固定端口）+ 进程内 core/async http client 驱动；纯函数 payload builder 另留脱端口直测面。已在 06 文档 §7 口径漂移登记。
 - MoonBit 语法实测踩坑（录 06 文档 §3 供后续示例复用）：async 匿名 lambda 不写 `async`、async 调用不加 `await`、raising 调用需调用方签名带 `raise`、`StringView` 出 JSON 用插值替代已废弃 `to_string()`。
 - Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+## W7 postgres CRUD 真库示例交付（web-frameworks roadmap，w7-executor）
+
+- W7 完成（[07-pg-crud.md](../../moonbit-guide/08-web-frameworks/07-pg-crud.md)）：`examples/web/pg_crud/`（PG_CRUD_URL 环境注入 + ssl_mode=Disable 连接模板、users 表 CRUD 全参数化、pgpool `with_transaction` Ok 提交/Err 回滚、client 端回调 raise→rollback、client 端 `CommitRolledBack` 第三分支、SqlDesc 读路径最小绑定演示：Select(`?`)→`$n` 重写→Value 装箱 `&ToSql`→真库执行→FromSql 解箱回 Value、VDec 双向 codec 现场解法）+ 9 个真库 wbtest（每操作 ≥2 断言含不存在 id/空页/回滚无痕边界，唯一表名隔离）。**本 WI 是 porting-difficulties WI10 mock-only 缺口登记后的首个真库实证交付——全部断言真实 PostgreSQL 状态，无 mock**。`00-index.md` W7 行 ⏳ → ✅（实链落位）。
+- **真库环境登记**：PostgreSQL 17.9（Homebrew postgresql@17）@127.0.0.1:5432（本地 trust），专用库 `web_frameworks_w7`；测试直连，psql 侧独立复核 proof marker 行实测落盘（`w7-proof-row | 99.00`，07 文档 §2）。
+- **依赖坐标**：`moon add moonbit-community/postgres` 解析 **0.1.4**（与 W3 语料取证一致，无漂移）；另补 `moonbitlang/async@0.22.5`（postgres 自身依赖，module import 块同步登记）。
+- **后端矩阵实测**：native ✅（包级 9/9 全绿；module 级 126 total/124 passed/2 unsupported 既有 panic 用例）；classic wasm ✅（moonrun 宿主导入真库连接跑通，包级 9/9、module 级 125/125 全绿，无 module 级污染）；wasm-gc/js ❌（targets 声明收窄，承袭 W3 §4）。`moon check --deny-warn` exit 0。
+- **新发现（07 文档 §8，W8/W10 必读）**：① postgres 0.1.4 绑 standalone async@0.22.5——任务组若用 core/async（moonback 同款）`pool.ready()` 直接 PanicError SIGABRT（双调度器混用是运行时崩溃级，W5 §3 N1 风险升级实证；W8 装配边界必裁决）；② 未类型化参数按服务端推断类型做 accepts 检查（serial 列 `$1` 推断 int4 vs Int64 → WrongType，解法显式 `::int8` cast）；③ `Row::get_text` 不能读 Binary 列，可靠形为 `col::text` + String；④ numeric Binary wire 头实测为 16 位窄化变体（ndigits/weight/sign/dscale 均 u16，两值交叉验证），NumericDec FromSql 据此自解（07 文档 §5.1）；⑤ `CommitRolledBack` 可达路线实测确定：aborted 事务须经 **`Transaction::execute`（portal，不留流）** 触发错误后吞错再 commit——经 `tx.query` 流触发则 finish() `cleanup_error` 记账静默降级 rollback 并重抛原错误（upstream transactions.mbt 源码级定位）；⑥ `ClientError` 为 `pub suberror` 包外只读，示例侧错误走本地 `PgCrudError`。
+- **Deferred But Adjudicated（计划已登记显式重开事件）**：pool-TypedKey IoC 装配 → W8（重开事件 = W8 fullstack 装配 moonback+db）；双 `with_session` 并发演示 → W10（重开事件 = W10 resolver 并发取数）。W5 §7.2 其余项全部落地；W3 §6 缺口清单逐条对照落 07 文档 §7（①②③⑤⑥ 实际踩到并有处置，④⑤ 未触发留 W10）。
+- MoonBit 语法踩坑补录（承 W6）：`try?` 已移除（`try Ok(e) catch { e => Err(e) }`）、`String::split` 返回 Iter 需 collect、`for i in n` 需区间 `0..<n`、struct 构造 `T::{..}`、泛型 enum 构造后接 `.field` 会被解析为 struct-update（须临时绑定）。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；`## Deferred But Adjudicated` 两行已补显式重开条件（review iteration 2 承诺）；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+### W7 验证记录
+
+- `cd examples/web/pg_crud && moon check --deny-warn` → exit 0。
+- `moon test --target native -p nop/nop-moonbit/examples/web/pg_crud` → `Total tests: 9, passed: 9, failed: 0.`；module 级 → `Total tests: 126, passed: 124, failed: 0, unsupported: 2.`（既有 examples/basics panic 用例）。
+- `moon test --target wasm -p …` → `Total tests: 9, passed: 9, failed: 0.`；module 级 → `Total tests: 125, passed: 125, failed: 0.`。
+- `moon run --target native .` live smoke → `inserted id=1 / paged rows=1 / sqldesc demo values=4`。
+- psql 独立复核：`select id, name, age, active, balance from pg_crud_proof …` → 3 行 `w7-proof-row | 99.00`（原文见 07 文档 §2）。
+- age-docs 三门禁：`node tools/check-doc-references.mjs`（124 active docs，classifications 全绿）exit 0；`node tools/check-doc-timeliness.mjs` exit 0；`node tools/check-docs-garbled.mjs` exit 0（heuristic 5 likely-garbled 为既有候选，非 blocking）。
+- `node tools/plan-status.mjs --check docs/plans/web-frameworks/2026-12-24-1400-w7-pg-crud-plan.md` → `receipt integrity: PASS`（`not delivery-ready` 项为 `## Verification` receipt 未填写所致——按任务边界本执行不写入该 region，由 review/closure 链补）。
