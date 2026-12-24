@@ -103,11 +103,11 @@ pub fn ResolverRegistry::size(self) -> Int
 
 | target | 结果 | 测试数 |
 | --- | --- | --- |
-| native | ✅ 全绿 | 6 |
-| wasm（classic，moonrun 宿主 socket/TLS） | ✅ 全绿 | 6 |
+| native | ✅ 全绿 | 7 |
+| wasm（classic，moonrun 宿主 socket/TLS） | ✅ 全绿 | 7 |
 | js / wasm-gc | ❌ 不适用 | —（live-I/O 链不编译，承 W3 §4 切分线与 pg_crud 后端矩阵口径） |
 
-6 个测试（离线 3 + 真库 3，唯一表名隔离）：
+7 个测试（离线 4 + 真库 3，唯一表名隔离；第 4 项离线测试为 W11 收口补齐的 `check_root_resolvers` 覆盖，此前登记为无测试残留）：
 
 1. `querydoc parser`（离线）：心形正例 ×2 + 变量/fragment/别名/操作名/空选择集/尾随拒绝 ×6。
 2. `validator`（离线）：正例 ×3（含默认值回填、嵌套对象路径）+ 负例 ×7（未知字段/必填缺失/未知参数/类型不匹配/缺子选择集/叶子带子选择集/嵌套未知字段带点分路径）。

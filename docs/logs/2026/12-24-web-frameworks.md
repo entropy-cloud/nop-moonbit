@@ -160,3 +160,19 @@
 
 - bug note：不需要——两处设计缺陷均为本 WI 新代码在自身 wbtest 中先行暴露并当次修复，非既有产品缺陷，无回归面（承 W9 同口径评估）。
 - lesson：候选一条——「跨层占位符契约（`?` vs `$n`）必须在统一收口点适配，写路径与读路径同源；绕过收口点的原生 SQL 组装点是回归高发位」，随 W11 收口统一评估是否落 `docs/lessons/`（本行即评估记录）。
+
+## W11 横向一致性检查与完成总结——roadmap 收口（web-frameworks roadmap，w11-executor）
+
+- **roadmap 完成总结**：web-frameworks roadmap 11 个 WI（M1×4 / M2×4 / M3×2 / M4×1）全部交付。文档面：`docs/moonbit-guide/08-web-frameworks/` 00–11 共 12 个文档（新增 [11-closeout.md](../../moonbit-guide/08-web-frameworks/11-closeout.md) 完成快照：架构定稿快照含 dual-scheduler 修订 / 交付清单与测试计数 / 后端约束切分线总表 / 残留与重开条件汇总表 11 行 / 后续建议）；示例面：`examples/web/` 6 包全绿。roadmap「Recommended Implementation」节按 W11 定稿重写（moonback 骨架 + dual-scheduler 修订后的数据访问边界 + 自研 GraphQL + 编译期注册表 IoC + wasm-gc 离线-only 五条）；Current Baseline「GraphQL 无现成框架 grep 0 命中」陈旧前提已按 W4 证伪结论改写（moongql 实存，W5 对比裁决维持自研）。roadmap W11 勾选由 coordinator 验收后执行，本执行不触碰 roadmap；`00-index.md` W11 行 → ✅ 已交付（实链 11-closeout.md）。
+- **一致性检查结论**（逐条录 11-closeout.md §5）：dual-scheduler 结论 07 §8.1 / 08 §3（权威 Decision 原文）/ 10 §7 三处为同一裁决的不同粒度引用，无矛盾；后端切分线与注册表范式措辞跨文档一致；裁决链 W4→W5→W8→W10 无自相矛盾。笔误级修正 3 处：① 01-ecosystem-matrix.md Status 🚧→✅（漏更）；② 06 文档「6 个 async test」→5（以包代码 `-p` 实测计数为准，append-only 日志不改写、本行登记）；③ 本计划 Current Baseline「4 个示例包」→6 目录计数修正。实质矛盾 0，无需升级 Fix 项。
+- **残留裁决**：① W8 hydration 浏览器闭环自动化 → **登记 residual**（本仓库 e2e 基建为 React 内核驱动，不覆盖 MoonBit js 浏览器产物；单建基建超出示例定位；重开条件见 11-closeout §4 表第 3 行）；② W10 `check_root_resolvers` 覆盖 → **补 1 测试**（离线 fail-closed root 反查 + 子对象投影豁免；native/wasm 7/7 全绿，销账，10 文档 §6 矩阵同步 6→7）；③ 全 roadmap 残留汇总为重开条件表 11 行（11-closeout §4：dual-scheduler 三条件、bundle/wasm 互斥拆包、405、numeric wire、W4 排除项、类型缺口、HTTP/3 QUIC、moongql 复用等）。
+- **lesson 落盘**：`docs/lessons/03-mooncakes-coordinate-upgrade-api-break-check.md`（W8 record-note 承接：mooncakes 依赖坐标升级须先做断代面核对——旧坐标 README 迁移指引对解析版本不成立，签名同形也须验语义；compact register 承 01 先例格式），已登记 lessons/README.md 索引。W9/W10 候选 lesson（parser 循环终止守卫、占位符统一收口）经收口评估暂不落盘：规则面已被 eql_subset/10 文档既有契约与 INV 注释承载，无独立新增决策路径——本行即评估记录。
+- **moon-test 执行注记**：按计划绑定循环 6 包（graphql_schema/graphql_exec/pg_crud/fullstack_notes/server/minimal_http/http_router_wasm_probe），**全部走 primary `-p nop/nop-moonbit/<pkg>` 分支，无一回退到 module 级分支**；`moon check --deny-warn` 循环 6/6 exit 0。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+### W11 验证记录
+
+- `for d in examples/web/*/; do (cd "$d" && moon check --deny-warn); done` → 6/6 exit 0。
+- moon-test 循环（primary `-p` 分支）：graphql_schema **20/20**、graphql_exec **7/7**（含 W11 新增 check_root_resolvers 测试）、pg_crud **9/9**（真库）、fullstack_notes/server **4/4**、minimal_http **5/5**、http_router_wasm_probe **1/1**——全绿，0 failed。
+- `moon test --target wasm -p …graphql_exec` → 7/7（补测后 wasm 复跑，10 文档 §6 矩阵同步）。
+- age-docs 三门禁 + `plan-status --check`：见下方验证记录。

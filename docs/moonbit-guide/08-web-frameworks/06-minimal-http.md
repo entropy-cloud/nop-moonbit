@@ -12,7 +12,7 @@ examples/web/minimal_http/          # 本 WI 主交付：moonback 最小 HTTP �
 ├── moon.pkg                        # pkgtype executable；import moonback + core/async；@http 仅 wbtest
 ├── main.mbt                        # async main：build_app + listen(port=3000) + serve；优雅停机注释
 ├── app.mbt                         # 路由 payload 纯函数 + logging/JSON-404 中间件 + build_app
-└── app_wbtest.mbt                  # handler 层测试（6 个 async test，回环端口驱动）
+└── app_wbtest.mbt                  # handler 层测试（5 个 async test，回环端口驱动；W11 一致性检查修正——W6 文/日志原记 6，实测 `moon test -p` 计数为 5，以包代码为准）
 
 examples/web/http_router_wasm_probe/  # W2 §6.4 移交的 http_router wasm 实测探针（见 §5）
 ├── moon.pkg                        # import core/async{,/http,/io}；无 targets 限制（放开上游 native-only 声明）

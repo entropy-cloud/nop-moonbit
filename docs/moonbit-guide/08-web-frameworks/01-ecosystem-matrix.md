@@ -2,7 +2,7 @@
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` W1（用户 2026-12-24 目标）
 > Evidence: 本地语料 `~/ai/moonbit/`（只读；实际子根 `~/ai/moonbit/official/`、`~/ai/moonbit/community/`、`~/ai/moonbit/ecosystem/`）。文中路径均为相对语料根的真实路径，已逐一 `ls`/grep 验证；禁引 `_tmp/`、`target/`、`build/` 目录。
-> Status: 🚧 调研中（矩阵已落盘，验收以 roadmap 勾选为准）
+> Status: ✅ 已交付（验收以 roadmap 勾选为准；W11 一致性检查修正——00-index 与 roadmap 均已勾选，本行状态标记漏更）
 > 方法纪律（WI7 教训）：每个被引用的符号/签名均 grep 语料源码或 `pkg.generated.mbti` 取证并记录出处；后端可用性以 `moon.pkg`/`moon.mod` target 声明或 README 明文为证，不凭记忆。
 
 ## 1. 元信息

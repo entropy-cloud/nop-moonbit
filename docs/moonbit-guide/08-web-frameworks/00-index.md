@@ -39,7 +39,7 @@ roadmap 行标签 `W<n>` ↔ 本台账（plan `work-item` key）规范形 `M<sec
 | W8 | M2 | 示例：fullstack 参考（moonback+rabbita 变体） | [08-fullstack-notes.md](08-fullstack-notes.md) | W5 | ✅ 已交付 |
 | W9 | M3 | GraphQL schema 子集 parser | [09-graphql-schema.md](09-graphql-schema.md) | W5 | ✅ 已交付 |
 | W10 | M3 | executor + resolver 绑定（IoC 显式注册表） | [10-graphql-exec.md](10-graphql-exec.md)（`examples/web/graphql_exec/`） | W9, W7 | ✅ 已交付 |
-| W11 | M4 | 横向一致性检查与完成总结 | `docs/moonbit-guide/08-web-frameworks/`（本目录） + `docs/logs/` | W6, W7, W8, W10 | ⏳ 计划中 |
+| W11 | M4 | 横向一致性检查与完成总结 | [11-closeout.md](11-closeout.md)（完成快照）+ `docs/logs/` | W6, W7, W8, W10 | ✅ 已交付 |
 
 计数核对：11 行（M1×4、M2×4、M3×2、M4×1），与 roadmap 一一对应。尚未落盘的文档路径以代码路径占位、不加 markdown 链接，避免悬空引用；落盘时改为实链。
 

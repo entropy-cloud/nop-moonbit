@@ -138,6 +138,42 @@ async test "registry: register/lookup/duplicate-reject" {
 }
 
 ///|
+async test "check_root_resolvers: fail-closed root反查 + 子对象字段投影豁免" {
+  let doc = user_schema()
+  let reg = ResolverRegistry::new()
+  let stub : ResolverFn = fn(_c, _args) { Ok(@vae.VNull) }
+  // 未注册任何 resolver → 每个根字段一条 unregistered 错误（fail-closed）
+  let errs = check_root_resolvers(doc, parse_ok("query { user(id: 1) { id } }"), reg)
+  assert_eq(errs.length(), 1)
+  assert_true(errs[0].message.contains("unregistered resolver: Query.user"))
+  // 注册 Query.user 后反查通过
+  assert_true(reg.register("Query.user", stub) is Ok(_))
+  assert_true(
+    check_root_resolvers(doc, parse_ok("query { user(id: 1) { id } }"), reg)
+    is [],
+  )
+  // mutation 根同样反查
+  let errs_m = check_root_resolvers(
+    doc,
+    parse_ok("mutation { createUser(name: \"a\", age: 1) { id } }"),
+    reg,
+  )
+  assert_eq(errs_m.length(), 1)
+  assert_true(errs_m[0].message.contains("Mutation.createUser"))
+  // 子对象字段无需 resolver（投影语义）：user 注册后，notes 子字段不报错
+  let nested = nested_schema()
+  assert_true(reg.register("Mutation.createUser", stub) is Ok(_))
+  assert_true(
+    check_root_resolvers(
+      nested,
+      parse_ok("query { user(id: 1) { notes { title } } }"),
+      reg,
+    )
+    is [],
+  )
+}
+
+///|
 async test "end-to-end query: get + list paging edges over real pool" {
   let table = "wb_gql_users_q"
   let schema = user_schema()

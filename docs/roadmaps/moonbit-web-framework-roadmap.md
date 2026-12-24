@@ -32,7 +32,7 @@ audit-rounds: 0
 
 ### M4 — 收口
 
-- [ ] W11 横向一致性检查与完成总结：跨文档/跨示例接口与术语一致性、README 索引、遗留事项登记（Owner: `docs/moonbit-guide/08-web-frameworks/` + `docs/logs/`；deps: W6,W7,W8,W10）
+- [x] W11 横向一致性检查与完成总结：跨文档/跨示例接口与术语一致性、README 索引、遗留事项登记（Owner: `docs/moonbit-guide/08-web-frameworks/` + `docs/logs/`；deps: W6,W7,W8,W10）
 
 ## Framework / Platform Reuse
 
@@ -45,17 +45,18 @@ audit-rounds: 0
 - **HTTP 服务端能力存在**：`moonbitlang/core/async` 提供 `async/http`（客户端与服务端，含 CONNECT 代理）、`async/websocket`、`async/tls`（OpenSSL/Schannel）、`async/socket`——见 `docs/moonbit-guide/03-engineering/async-and-concurrency.md` §1.1 对照表。
 - **社区服务端框架**（本地已克隆）：`http-server-mbt`（26.8k 行）、`moonhttp`（26.2k 行，2026-12-21 仍活跃）、`http_router`（高性能路由，1.2k 行轻量）；全栈组合 `moonback`（服务端，6.2k 行）+ `rabbita`（前端框架，108.7k 行）+ `warren` CLI（dev/build，SSR+hydration，服务端可 native 或 wasm 分发——`fullstack-moonbit` todo 示例实证）。
 - **数据库驱动存在**：`postgres.mbt`（PostgreSQL client + pgpool 连接池；client/pgpool 支持 `native` 与 classic `wasm` 目标；protocol 包后端无关）；`sqlite3.mbt`。
-- **GraphQL 无现成框架**（语料 grep 0 命中）——需自研，但 parser/AST/求值器基建已由 porting-difficulties 原型验证。
+- **GraphQL 现状（W4 修正后口径）**：W1 取证时的「语料 grep 0 命中、无现成 GraphQL 框架」前提已被 W4 证伪——`~/ai/moonbit/ecosystem/moonbitstack/moongql`（0.12.8，活跃至 2026-12-21）实存，W1 grep 未覆盖 `ecosystem/moonbitstack/` 包名面。W5 三案对比裁决后仍维持自研子集（性质为「有意收窄」：moongql 依赖树 15 包含 standalone async 与 core/async 同名类型冲突、Json resolver 契约塌缩 `VDec` 定点精度、语料内无 live 传输适配）；parser/AST/求值器基建已由 porting-difficulties 原型验证（修正登记见 `docs/moonbit-guide/08-web-frameworks/11-closeout.md` §5）。
 - **关键后端约束（实证）**：postgres.mbt README 明示 WasmGC 缺 socket/TLS runtime，live 连接仅 native + classic wasm 可用（与 porting-difficulties WI22/WI10 切分线结论一致）。
 - **无运行期反射**：IoC 必须是编译期显式注册表装配（`state_machine` 谓词注册表范式已验证），配置变更 = 重新生成 + 重编译。
 - 交付根：本 roadmap 的示例与文档在本仓库交付；执行期按 git 纪律拆独立 worktree。
 
-## Recommended Implementation（结论摘要，W5 后定稿）
+## Recommended Implementation（结论摘要，W11 定稿）
 
-1. **HTTP 服务骨架**：首选 `async/http`（官方、与 socket/tls/websocket 同族）；若需成熟路由/中间件生态再叠 `http_router`；全栈 SSR 场景选 moonback+rabbita（warren 工作流）。
-2. **数据访问**：首选 `postgres.mbt`（client 单会话 FIFO / pgpool 并发），SQL 构造复用 porting-difficulties 的参数化 `SqlDesc` + Value 绑定（防注入）；wasm-gc 目标不做 live 连接（切分线承袭）。
-3. **GraphQL**：自研三件套——schema parser（RD，复用 parser 基建）→ executor（resolver 显式注册表）→ 与 postgres resolver 绑定；不做 federation/subscription（超出首期）。
-4. **IoC**：显式注册表编译期装配（数据驱动模型表 + trait 分派），配置变更走「离线生成器 + 重编译」，不做运行期热替换。
+1. **HTTP 服务骨架**：moonback（官方仓、统一 404/500 边界 + 优雅停机 + TypedKey DI + 中间件声明序链），路由随内建 trie——`http_router` 与 moonback 不可叠加（W2 §6.6 硬约束，其 wasm 可构建性已实测登记）；全栈 SSR 场景 moonback+rabbita（warren 工作流）。后端面 native + classic wasm（js 无服务端、wasm-gc 不可用）。**需要 db 的场景其 HTTP 绑定 deferred**：moonback 绑 core/async，与 postgres.mbt 的 standalone async 构成 dual-scheduler 结构性互斥（W8 §3 同进程不可行实测 + 源码级根因），重开条件三条见 08-fullstack-notes.md §3。
+2. **数据访问**：postgres.mbt（pgpool 并发 / client FIFO 单会话），SQL 投影复用 porting-difficulties 参数化 `SqlDesc` + Value 绑定（INV-S6 值不进文本，`?`→`$n` 适配收口于统一适配层）；wasm-gc 目标不做 live 连接（切分线承袭 W3 §4：native=C stub / classic wasm=moonrun 宿主导入 / wasm-gc 不参与编译）；与 moonback 同进程装配不可行（§1 dual-scheduler 修订），standalone-async 侧以独立进程/脚本面使用。
+3. **GraphQL**：自研子集——schema parser（W9，手写 RD + enum AST，W4 §2.2 白名单面）→ executor + resolver 显式注册表（W10，`"Type.field"` 键 + duplicate-reject，mutation 每文档一次 `with_transaction`）→ postgres resolver 绑定（SqlDesc 读路径 + 原生参数化写路径）。moongql 复用/混合被 W5 §3 三案对比否决（依赖重量/Value 出口精度/IoC 范式契合三维度结构性胜出，否决理由在案）；不做 federation/subscription（W4 §2.3 排除清单与重开条件维持）。
+4. **IoC**：显式注册表编译期装配（无反射约束下唯一已验证范式族）：App 级 moonback `TypedKey` DI、请求级 `Context` userdata、GraphQL resolver 字符串键注册表；配置变更 = 重编译，不做运行期热替换。
+5. **wasm-gc 定位**：离线-only（parser/AST/SqlDesc/protocol 编解码离线单测任意后端含 wasm-gc）；live 网络/数据库连接仅 native + classic wasm（切分线见 §2）。
 
 ## 验收标准
 
