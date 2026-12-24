@@ -57,3 +57,12 @@
 - **矩阵更正移交（W1 owner/coordinator）**：矩阵 §2 缺 moongql/moonorm 行；矩阵文件不在 W4 Targets 内未改，复现命令见 04 文档 §6.3。
 - 其余衔接：protocol 包后端无关「能」结论（03-data-access.md §7.1.2）直接支撑 GraphQL 层离线单测策略（§5.1/§7.1）；§6 矩阵引证核对——矩阵唯一 W4 相关项为 §3.8 L129（挂 →W3 块下，非专属锚点），与 §7 回签一致，不设独立回签清单；03-data-access §6 六项缺口确认为 W10-scoped 既有声明，非新增 W4 义务。
 - Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+## W5 推荐方案总纲落盘（web-frameworks roadmap，w5-executor）
+
+- W5 完成（[05-recommended-architecture.md](../../moonbit-guide/08-web-frameworks/05-recommended-architecture.md)）：分层裁决总览（§1）+ HTTP 骨架/路由裁决（§2）+ GraphQL 必答三案对比裁决（§3）+ 数据访问选型（§4）+ IoC 定稿（§5）+ 后端总矩阵（§6）+ W6/W7/W8 实现要点（§7）+ 新断言取证清单（§8 N1–N6）。`00-index.md` W5 行 ⏳ → ✅（实链落位）。W9/W10 路由表措辞经核对与裁决一致，未改动（裁决未改变自研前提）。
+- **GraphQL 层裁决：自研子集胜出（三案对比）**。复用 moongql 与混合（moongql 协议面 + 自研 resolver 绑定）均否决。决定性新证据（§8 N1–N6，全部 2026-12-24 grep 实证）：moongql 根依赖 15 包（`moongql/moon.mod` import 块），其 server 层绑定 `moonbitstack/moonasgi`（`src/server/pkg.generated.mbti`）而非 core/async/http——moonasgi 又依赖 standalone `moonbitlang/async@0.22.11` + 10 包（`moonasgi/moon.mod`），与推荐骨架（moonback/http_router/postgres.mbt 全绑 core/async）构成同名类型双运行时冲突（判定逻辑承袭 W2 §1.1）；moonasgi 不持有 socket（README L22/L44），语料内无其到 core/async 的传输适配，moongql HTTP 示例仅 TestClient 进程内驱动；`VDec` 定点精度在 moongql 的 `@json.Json` resolver 契约下塌缩为 Double（W4 §3.4 差异化点被放弃）。五维度打分：依赖重量/Value 出口契合/IoC 范式契合三项自研结构性胜出，后端面不劣，维护风险为 moongql 唯一占优维度（被白名单规模 + 离线测试封顶）。
+- **W6–W10 影响**：W9/W10 不变（无重开；W4 §2.2/§2.3 重开触发维持；W4 §5.2 三项缺口认领转移不触发，六项缺口全留 W10）；W6 验证形态定为 native 服务端 + js 客户端 + http_router wasm 构建实测附带项；W7 连接模板 pgpool `with_session`/`with_transaction` + 三分支事务演示 + `VDec` Text codec 现场；W8 登记 fullstack-moonbit 旧坐标升级面并点名 standalone-async 混用风险（以 moonasgi/moongql 为反例）。
+- **W4 表述修正移交（W4 owner/coordinator）**：W4 §1.2「graphql_handler……core/async http 形态」的 `@http` 来源按 N2 修正为 `moonbitstack/moonasgi/http`（签名同形、命名空间不同源）；W4 文件不在 W5 Targets 内未改。其余衔接：承袭声明见 05 文档 §8 末段（W1–W4 逐锚点）。
+- IoC 定稿：三层注册面分界（App 级 TypedKey DI / 请求级 userdata / GraphQL resolver 字符串键注册表）+「配置变更=重编译」口径（设计决策，05 文档 §5.2）。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。

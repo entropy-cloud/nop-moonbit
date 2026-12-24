@@ -33,7 +33,7 @@ roadmap 行标签 `W<n>` ↔ 本台账（plan `work-item` key）规范形 `M<sec
 | W2 | M1 | 服务端模型深读（async/http handler、moonback 路由/会话、warren 工作流） | [02-server-models.md](02-server-models.md) | W1 | ✅ 已交付 |
 | W3 | M1 | 数据访问深读（postgres.mbt client/pgpool、事务/流语义、wasm-gc 约束实证） | [03-data-access.md](03-data-access.md) | W1 | ✅ 已交付 |
 | W4 | M1 | GraphQL/ORM 现状裁决（自研范围 + ORM 复用面；含候选 moongql 实证） | [04-graphql-orm-status.md](04-graphql-orm-status.md) | W1 | ✅ 已交付 |
-| W5 | M2 | 推荐方案总纲（分层架构裁决 + 否决理由 + 后端矩阵） | `05-recommended-architecture.md` | W2, W3, W4 | ⏳ 计划中 |
+| W5 | M2 | 推荐方案总纲（分层架构裁决 + 否决理由 + 后端矩阵） | [05-recommended-architecture.md](05-recommended-architecture.md) | W2, W3, W4 | ✅ 已交付 |
 | W6 | M2 | 示例：最小 HTTP 服务（async/http + http_router，native+js） | `examples/web/minimal_http/` | W5 | ⏳ 计划中 |
 | W7 | M2 | 示例：postgres CRUD（连真实 PostgreSQL） | `examples/web/pg_crud/` | W5 | ⏳ 计划中 |
 | W8 | M2 | 示例：fullstack 参考（moonback+rabbita 变体） | `examples/web/fullstack_notes/` | W5 | ⏳ 计划中 |
