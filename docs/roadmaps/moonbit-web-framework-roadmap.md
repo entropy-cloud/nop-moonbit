@@ -16,7 +16,7 @@ audit-rounds: 0
 - [x] W1 生态能力矩阵：逐一验证 `moonbitlang/core/async`（http/websocket/tls/socket/fs）、`http-server-mbt`、`moonhttp`、`http_router`、`moonback`+`rabbita`+`warren` CLI、`proton`、`otelmoonback`、`postgres.mbt`（client/pgpool）、`sqlite3.mbt` 的 API 形态与可用后端（Owner: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`）
 - [x] W2 服务端模型深读：async/http 服务端 handler 形态（请求/响应/中间件抽象）、moonback 的路由与会话模型、warren dev/build 工作流（Owner: `02-server-models.md`；deps: W1）
 - [x] W3 数据访问深读：postgres.mbt client（FIFO 单会话）与 pgpool（多会话并发）API、事务/流语义、`wasm-gc 无 socket/TLS runtime` 约束实证（Owner: `03-data-access.md`；deps: W1）
-- [ ] W4 GraphQL/ORM 现状裁决：生态内无现成 GraphQL 框架（本地语料 grep 0 命中）→ 自研范围裁决（schema parser/executor 分层），ORM 层复用 porting-difficulties 已交付的 SqlDesc/eql_subset/ts_query 成果（Owner: `04-graphql-orm-status.md`；deps: W1）
+- [x] W4 GraphQL/ORM 现状裁决：生态内无现成 GraphQL 框架（本地语料 grep 0 命中）→ 自研范围裁决（schema parser/executor 分层），ORM 层复用 porting-difficulties 已交付的 SqlDesc/eql_subset/ts_query 成果（Owner: `04-graphql-orm-status.md`；deps: W1）
 
 ### M2 — 推荐方案与示例
 

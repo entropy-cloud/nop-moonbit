@@ -47,3 +47,13 @@
 
 - `node tools/check-doc-references.mjs && node tools/check-doc-timeliness.mjs && node tools/check-docs-garbled.mjs` → 三门禁 exit 0。
 - `node tools/plan-status.mjs --check docs/plans/web-frameworks/2026-12-24-1000-w3-data-access-plan.md` → receipt integrity PASS。
+
+## W4 GraphQL/ORM 现状裁决落盘（web-frameworks roadmap，w4-executor）
+
+- W4 完成（[04-graphql-orm-status.md](../../moonbit-guide/08-web-frameworks/04-graphql-orm-status.md)）：现状实证 + 自研范围裁决 + executor 形态 + ORM 层裁决 + W3 衔接 + 矩阵引证核对 + W9/W10 拆解输入。`00-index.md` W4 行 ⏳ → ✅（实链落位）。
+- **裁决级发现：roadmap「语料 grep 0 命中 → 生态无现成 GraphQL 框架」前提被证伪**。`~/ai/moonbit/ecosystem/moonbitstack/moongql/`（0.12.8，`description = "Code-first GraphQL for MoonBit."`，活跃至 2026-12-21）实存：code-first `#gql` 注解、SDL print+parse 双向、subscription、Apollo Federation、DataLoader、内置 IDE、全后端可编译；同 org 还有 moonorm（0.13.0，SQLAlchemy 风格全功能 ORM）。W1 矩阵 grep 未覆盖 `ecosystem/moonbitstack/` 包名面（矩阵 §2 该 org 只收了 moonhttp）。复现命令与计数已录入 04 文档 §1.1 表（moon.mod grep：official/community 0、ecosystem 5；*.mbti grep：official 0、community 3、ecosystem 7——moongql ×4 + 外围 ×3；包名 find：moongql 唯一 gql 系框架）。联网核对已记录：github.com/moonbitstack/moongql 与 mooncakes.io/docs/moonbitstack/moongql（2026-12-24，均 HTTP 200）。
+- 裁决结论：自研子集性质从「被迫」改为「有意收窄」（§2：白名单 type/field/argument/非空/列表 + enum 建议，排除 union/interface/subscription/federation/自定义 directive 等，逐项理由 + 重开触发条件）；executor 形态承袭 state_machine `PredicateRegistry` 显式注册表范式（`"<Type>.<field>"` 键 + 函数别名 + fail-closed lookup，无反射），Value 出口用 value_and_errors（保留 `VDec` 定点精度，与 moongql 的 Json/Double 路线差异化）；ORM 层裁决 = 复用 eql_subset `SqlDesc` 为投影层、不做全功能 ORM（生态已有 moonorm/moongql-orm，需要即采、不自研；INSERT/UPDATE/DELETE/JOIN 超出子集边界）。
+- **W5 必答移交**：`「复用 moongql vs 自研子集 vs 混合」`对比裁决（04 文档 §2.4）——W5 推荐方案总纲必须显式裁决并记录对 moongql 能力面的否决理由；若选复用/混合，W9/W10 自研范围整体重开、03-data-access §6 缺口清单中 Driver/占位符/codec 三项认领面转移至 moongql `@moondb` 体系。
+- **矩阵更正移交（W1 owner/coordinator）**：矩阵 §2 缺 moongql/moonorm 行；矩阵文件不在 W4 Targets 内未改，复现命令见 04 文档 §6.3。
+- 其余衔接：protocol 包后端无关「能」结论（03-data-access.md §7.1.2）直接支撑 GraphQL 层离线单测策略（§5.1/§7.1）；§6 矩阵引证核对——矩阵唯一 W4 相关项为 §3.8 L129（挂 →W3 块下，非专属锚点），与 §7 回签一致，不设独立回签清单；03-data-access §6 六项缺口确认为 W10-scoped 既有声明，非新增 W4 义务。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
