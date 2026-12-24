@@ -40,6 +40,7 @@
 | 把 TS/React 代码映射到 MoonBit | [04-porting/ts-react-to-moonbit.md](04-porting/ts-react-to-moonbit.md) ✅ |
 | 看 nop-xlang / flux kernel 的具体映射 | [04-porting/nop-xlang-flux-mapping.md](04-porting/nop-xlang-flux-mapping.md) ✅ |
 | 做 nop 平台 / flux / ERP / IoT 的移植难点调研与方案 | [07-porting-difficulties/index.md](07-porting-difficulties/index.md) 🚧 |
+| 调研 MoonBit Web/服务框架生态、做 HTTP/数据库/GraphQL 服务方案 | [08-web-frameworks/00-index.md](08-web-frameworks/00-index.md) 🚧 |
 
 ## 2. 目录
 
@@ -77,6 +78,9 @@ docs/moonbit-guide/
     ├── index.md                      🚧 唯一入口：状态/证据图例、按项目路由、35 个 WI 映射
     ├── template.md                   🚧 难点文档八节固定模板
     └── nop-{platform,chaos-flux,app-erp,app-iot}/README.md 🚧 项目子目录入口
+└── 08-web-frameworks/                 Web/服务框架调研与实现（🚧 调研中）
+    ├── index.md                      🚧 唯一入口：状态图例、W1–W11 全量 WI 映射、复用资产指针
+    └── 01-ecosystem-matrix.md        🚧 生态能力矩阵（API 形态 × 后端可用性 × 活跃度 × 证据）
 ```
 
 ## 3. 文档登记表
@@ -112,6 +116,8 @@ docs/moonbit-guide/
 | [07-porting-difficulties/nop-chaos-flux/README.md](07-porting-difficulties/nop-chaos-flux/README.md) | flux 难点（WI3、WI13–WI17）占位与状态 | 移植 flux | [U] |
 | [07-porting-difficulties/nop-app-erp/README.md](07-porting-difficulties/nop-app-erp/README.md) | ERP 难点（WI4、WI18–WI21）占位与状态 | 移植 ERP | [U] |
 | [07-porting-difficulties/nop-app-iot/README.md](07-porting-difficulties/nop-app-iot/README.md) | IoT 难点（WI5、WI22–WI25）占位与状态 | 移植 IoT | [U] |
+| [08-web-frameworks/00-index.md](08-web-frameworks/00-index.md) | Web/服务框架文档集唯一入口：W1–W11 WI→交付物映射 + 复用资产指针 | 做 Web/服务框架调研 | [S] |
+| [08-web-frameworks/01-ecosystem-matrix.md](08-web-frameworks/01-ecosystem-matrix.md) | 生态能力矩阵：async/http、moonback、http_router、postgres.mbt 等的 API 形态与后端可用性（语料实证） | 选服务骨架/数据访问组件 | [S]/[V] |
 
 ## 4. 关键词
 
@@ -129,6 +135,8 @@ docs/moonbit-guide/
 | `_test.mbt` / `_wbtest.mbt` / `inspect` / `--update` | [testing.md](03-engineering/testing.md) |
 | `extern "C"` / `extern "js"` / `native-stub` / `foreign_library` | [ffi-and-backends.md](03-engineering/ffi-and-backends.md) |
 | `async` / `with_task_group` / `nocancel` | [async-and-concurrency.md](03-engineering/async-and-concurrency.md) |
+| HTTP 服务 / moonback / http_router / WebSocket / TLS | [08-web-frameworks/00-index.md](08-web-frameworks/00-index.md), [01-ecosystem-matrix.md](08-web-frameworks/01-ecosystem-matrix.md) |
+| PostgreSQL / pgpool / sqlite3 / wasm-gc 无 socket | [01-ecosystem-matrix.md](08-web-frameworks/01-ecosystem-matrix.md) |
 | Spring / IoC / JDBC / Jackson / JUnit | [java-to-moonbit.md](04-porting/java-to-moonbit.md) |
 | React / zustand / Vitest / pnpm | [ts-react-to-moonbit.md](04-porting/ts-react-to-moonbit.md) |
 
