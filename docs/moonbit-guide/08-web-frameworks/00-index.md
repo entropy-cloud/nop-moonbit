@@ -30,7 +30,7 @@ roadmap 行标签 `W<n>` ↔ 本台账（plan `work-item` key）规范形 `M<sec
 | WI | 里程碑 | 交付物 | Owner 路径 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- | --- |
 | W1 | M1 | 生态能力矩阵（10+ 目标项目 × API 形态 × 后端可用性 × 活跃度） | [01-ecosystem-matrix.md](01-ecosystem-matrix.md) | — | 🚧 调研中（矩阵已落盘） |
-| W2 | M1 | 服务端模型深读（async/http handler、moonback 路由/会话、warren 工作流） | `02-server-models.md` | W1 | ⏳ 计划中 |
+| W2 | M1 | 服务端模型深读（async/http handler、moonback 路由/会话、warren 工作流） | [02-server-models.md](02-server-models.md) | W1 | ✅ 已交付 |
 | W3 | M1 | 数据访问深读（postgres.mbt client/pgpool、事务/流语义、wasm-gc 约束实证） | `03-data-access.md` | W1 | ⏳ 计划中 |
 | W4 | M1 | GraphQL/ORM 现状裁决（自研范围 + ORM 复用面） | `04-graphql-orm-status.md` | W1 | ⏳ 计划中 |
 | W5 | M2 | 推荐方案总纲（分层架构裁决 + 否决理由 + 后端矩阵） | `05-recommended-architecture.md` | W2, W3, W4 | ⏳ 计划中 |
