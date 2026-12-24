@@ -118,3 +118,23 @@
 ### W8 record-note 评估（guide §8）
 - bug note：不需要——未发现上游/产品缺陷级回归；rabbita 0.20 assets API 断代与 warren 0.6.1 bundle 机制变更是上游 API 语义演进，已在 08 文档升级表 + 断代登记中完整记录（非本仓库 bug）。
 - lesson：值得写——「上游 mooncakes 依赖坐标升级需先做断代面核对（README 迁移指引可能滞后于实际版本，如 warren 0.6.1）」为跨会话实践规则，登记为候选 lesson，随 W11 收口统一落 `docs/lessons/`（本行即评估记录，非 negative）。
+
+## W9 GraphQL schema 子集 parser 交付（web-frameworks roadmap，w9-executor）
+
+- W9 完成（[09-graphql-schema.md](../../moonbit-guide/08-web-frameworks/09-graphql-schema.md)）：`examples/web/graphql_schema/`（手写 RD lexer→parser→enum AST→printer，纯算法包：仅 moonbitlang/core，无 I/O、无 mooncakes 依赖；INV 契约注释承袭 eql_subset 先例）。文法面 = W4 §2.2 白名单逐条对应（默认值字面量六变体枚举标注为计划派生、非 W4 原文，review 要求）；排除面（union/interface/implements/directive/schema{}/description/`|`/`@`）解析拒绝各 ≥1 反例；错误模型四类别（IllegalToken/UnterminatedString/UnexpectedToken/MalformedType）带字节偏移位置；round-trip `parse ∘ print` Eq 等价（AST 无 span 裁决，plan Goals-3 可选项落定）。`00-index.md` W9 行 ⏳ → ✅（实链落位）。
+- 实现过程中修复两处设计缺陷（均测试先行暴露）：① parse_field 的 argument 循环依赖逗号 token 分隔，而 lexer 按 GraphQL 语义跳过逗号 → 多 argument 无逗号输入死循环（改为逐个消费直到 `)`）；② parse_type 的 `[` 分支漏包 `TList` 包装 → 列表类型被静默降级为非空标量（`[User!]!` → `User!!`），contract 正例与 round-trip 捕获。另加字段/argument 循环无进展强制前进守卫（TIllegal 错误分支不消耗 token 的死循环防护，承袭 eql_subset 同步恢复性质）。
+- 四后端全绿（包级 `moon test -p`，17 tests × native/wasm/js/wasm-gc，per-target 实测原文见 09 文档 §6）；`moon check --deny-warn` exit 0。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+### W9 验证记录
+
+- `cd examples/web/graphql_schema && moon check --deny-warn` → exit 0。
+- `moon test --target native -p nop/nop-moonbit/examples/web/graphql_schema` → `Total tests: 17, passed: 17, failed: 0.`
+- `moon test --target wasm -p …` → `Total tests: 17, passed: 17, failed: 0.`；js / wasm-gc 同口径各 17/17（四后端矩阵原文录 09 文档 §6）。
+- age-docs 三门禁 + `plan-status --check`：见下方验证记录。
+
+### W9 record-note 评估（guide §8）
+
+- bug note：不需要——两处设计缺陷均为本 WI 新代码在自身测试中先行暴露并当次修复，非既有产品缺陷，无回归面。
+- lesson：候选一条——「手写 parser 的循环终止不得依赖可选分隔符 token（如 GraphQL 逗号为无意义分隔符），须以结构边界（`)`/`}`/EOF）为循环条件并配无进展守卫」；与 eql_subset 既有同步恢复实践同源，随 W11 收口统一评估是否落 `docs/lessons/`（本行即评估记录）。
+- W9 closure audit round 1 修复（blocking ×1 + non-blocking ×1）：printer `print_value` 字符串默认值补文法转义集重转义（`\"` `\\` `\n` `\t`，与 09 文档 §2 EBNF escape 集一致——原实现对含转义字符默认值 round-trip 断裂）；新增 round-trip 回归 2 例（转义默认值 round-trip + 重 parse 值恒等）与负数默认值 `= -1` 解析拒绝错误路径 1 例（词法面无 `-` token，IllegalToken@pos20）；四后端复跑 20/20 全绿（native/wasm/js/wasm-gc 同计数），`moon check --deny-warn` exit 0，age-docs 三门禁复跑 exit 0；09 文档 §6 矩阵与测试组织同步更新。「round-trip 成立」验收断言保持无限定词成立。
