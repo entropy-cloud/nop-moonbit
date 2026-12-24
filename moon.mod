@@ -18,4 +18,7 @@ import {
   "moonbitlang/moonback@0.10.0",
   "moonbit-community/postgres@0.1.4",
   "moonbitlang/async@0.22.5",
+  "moonbit-community/rabbita@0.20.0",
+  "moonbitlang/x@0.5.10",
+  "moonbit-community/bundle@0.1.0",
 }

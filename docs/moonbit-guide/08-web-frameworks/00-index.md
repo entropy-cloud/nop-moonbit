@@ -36,7 +36,7 @@ roadmap 行标签 `W<n>` ↔ 本台账（plan `work-item` key）规范形 `M<sec
 | W5 | M2 | 推荐方案总纲（分层架构裁决 + 否决理由 + 后端矩阵） | [05-recommended-architecture.md](05-recommended-architecture.md) | W2, W3, W4 | ✅ 已交付 |
 | W6 | M2 | 示例：最小 HTTP 服务（moonback 骨架 + 3 路由 + 日志/404 中间件；http_router wasm 实测） | [06-minimal-http.md](06-minimal-http.md) | W5 | ✅ 已交付 |
 | W7 | M2 | 示例：postgres CRUD（连真实 PostgreSQL） | [07-pg-crud.md](07-pg-crud.md) | W5 | ✅ 已交付 |
-| W8 | M2 | 示例：fullstack 参考（moonback+rabbita 变体） | `examples/web/fullstack_notes/` | W5 | ⏳ 计划中 |
+| W8 | M2 | 示例：fullstack 参考（moonback+rabbita 变体） | [08-fullstack-notes.md](08-fullstack-notes.md) | W5 | ✅ 已交付 |
 | W9 | M3 | GraphQL schema 子集 parser | `examples/web/graphql_schema/` | W5 | ⏳ 计划中 |
 | W10 | M3 | executor + resolver 绑定（IoC 显式注册表） | `examples/web/graphql_exec/` | W9, W7 | ⏳ 计划中 |
 | W11 | M4 | 横向一致性检查与完成总结 | `docs/moonbit-guide/08-web-frameworks/`（本目录） + `docs/logs/` | W6, W7, W8, W10 | ⏳ 计划中 |

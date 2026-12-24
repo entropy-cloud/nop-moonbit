@@ -1,0 +1,4 @@
+/* Minimal stylesheet for the W8 fullstack_notes reference example. */
+body { font-family: sans-serif; margin: 2rem; }
+h1 { font-size: 1.4rem; }
+#notes-list { padding-left: 1.2rem; }

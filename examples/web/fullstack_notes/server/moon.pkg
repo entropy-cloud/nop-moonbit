@@ -1,0 +1,23 @@
+// Server entry (W8 fullstack_notes): rabbita/server on top of moonback,
+// warren workflow contract (WARREN_MODE/PORT/CLIENT/DIST env, warren_assets
+// bundle stub). Backends: native + classic wasm (moonback follows core/async
+// http server targets, W2 §6.5); js/wasm-gc have no server-side async http.
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "moonbitlang/moonback" @moonback,
+  "moonbit-community/bundle" @bundle,
+  "moonbit-community/rabbita/server" @server_rbt,
+  "moonbitlang/core/env" @env,
+  "moonbitlang/core/json" @json,
+  "moonbitlang/core/string" @string,
+  "moonbitlang/core/path" @core_path,
+  "nop/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
+}
+
+import {
+  "moonbitlang/core/async" @async,
+  "moonbitlang/core/async/http" @http,
+} for "wbtest"

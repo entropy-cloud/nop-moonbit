@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/moonback",
+  "moonbit-community/bundle",
+  "moonbit-community/rabbita/server" @server_rbt,
+  "moonbitlang/core/env" @env,
+  "moonbitlang/core/json" @json,
+  "moonbitlang/core/path" @core_path,
+  "moonbitlang/core/string" @string,
+  "nop/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")
+
+options(
+  link: { "native": { "cc-link-flags": @WARREN_LINK_FLAGS@ } },
+)

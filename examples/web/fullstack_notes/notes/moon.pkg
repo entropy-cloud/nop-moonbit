@@ -1,0 +1,11 @@
+// Shared notes page (W8 fullstack_notes): rabbita component + stub data.
+// Imports rabbita only — no moonback/core/async — so the js browser entry
+// can depend on this package without dragging the server-side async stack
+// into the client build (core/async http server has no js backend, W2 §1.5).
+import {
+  "moonbit-community/rabbita" @rabbita,
+  "moonbit-community/rabbita/html" @html,
+  "moonbitlang/core/immut/vector" @vector,
+}
+
+supported_targets = "js+native+wasm"

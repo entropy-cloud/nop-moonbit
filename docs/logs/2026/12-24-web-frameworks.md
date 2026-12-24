@@ -97,3 +97,24 @@
 - psql 独立复核：`select id, name, age, active, balance from pg_crud_proof …` → 3 行 `w7-proof-row | 99.00`（原文见 07 文档 §2）。
 - age-docs 三门禁：`node tools/check-doc-references.mjs`（124 active docs，classifications 全绿）exit 0；`node tools/check-doc-timeliness.mjs` exit 0；`node tools/check-docs-garbled.mjs` exit 0（heuristic 5 likely-garbled 为既有候选，非 blocking）。
 - `node tools/plan-status.mjs --check docs/plans/web-frameworks/2026-12-24-1400-w7-pg-crud-plan.md` → `receipt integrity: PASS`（`not delivery-ready` 项为 `## Verification` receipt 未填写所致——按任务边界本执行不写入该 region，由 review/closure 链补）。
+
+## W8 fullstack 参考示例交付（web-frameworks roadmap，w8-executor）
+
+- W8 完成（[08-fullstack-notes.md](../../moonbit-guide/08-web-frameworks/08-fullstack-notes.md)）：`examples/web/fullstack_notes/`（notes 共享组件包 js+native+wasm 同源 SSR/hydration、server 入口经 rabbita/server 0.20.0 装配 moonback + TypedKey DI 装配点 + `/api/notes`/`/api/di/notes-count`、browser 入口 js hydration、public 静态资产）+ 4 个 wbtest 全绿 + warren 工作流四路实测（dev 冒烟含 WARREN_CLIENT 注入 live 断言、build wasm 分发、`--server-target native`、`--bundle` 单执行体异目录自持）。`00-index.md` W8 行 ⏳ → ✅（实链落位）。
+- **Dual-scheduler Decision（W7 §8.1 移交项裁决）：不可行，显式否决**。probe 双向嵌套实测对称崩溃（core 驱动下 standalone `pool.ready()`/`with_task_group` PanicError SIGABRT；standalone 驱动下 `@moonback.listen` socket 注册即崩，原文录 08 文档 §3）。根因源码级实证：两套 async 各持独立调度器实例与事件循环（core/async 包级全局自初始化 scheduler vs standalone 经 `@runtime_internal.get_current_scheduler()` 取 runtime 指针），`async fn main` 引导由被链接方的 `run_async_main` 独占，首个跨调度器 I/O 原语即 `current_coroutine().unwrap()` None。**对 W5 架构结论的影响：W5 §6「整栈」矩阵的 moonback+postgres 同进程组合不成立**——需要 db 的推荐栈场景，数据访问层要么等 postgres.mbt 迁 core/async，要么走进程外隔离；重开条件三条已录 08 文档 §3。W7 §9 pool-TypedKey provide 的机制面（TypedKey provide/require + 观测路由）已在本示例落地，pool 实例接入随否决 Deferred。
+- **坐标升级验证（W2 遗留回签）**：语料 fullstack-moonbit（hackwaly/moonback@0.8.1、async@0.21.0、rabbita@0.15.4、x@0.5.1）→ 本示例解析 moonbitlang/moonback@0.10.0、async@0.22.5（W7 口径）、rabbita@0.20.0、x@0.5.10、bundle@0.1.0、warren `moon install` 解析 0.6.1——全组合升级成立，SSR+hydration 契约不变量（WARREN_* env + 注入脚本 + `/index.js`）live 验证保持；两处 API 断代：rabbita 0.20.0 `Server(assets?)` 由 Map 语义改 async path reader，warren 0.6.1 bundle 机制由 `warren_assets.mbt` 桩改为 `moon.pkg.in`（`@WARREN_LINK_FLAGS@`）+ `moonbit-community/bundle`（`open_self`），语料 0.5.0 README 迁移指引对 0.6.1 已过时（08 文档 §4.1）。
+- **后端矩阵**：native ✅（check --deny-warn exit 0 + 包级 4/4 + live smoke 200）；classic wasm ⚠️ 分发实测成立（bundle 接入前 `dist/server.wasm` moonrun 跑通 SSR/api 200），接入后 in-tree wasm 构建被 `bundle` 包 `supported_targets = "native"` 阻塞（`does not support target backend 'wasm'` 原文录档）——bundle 与 wasm 分发在包声明层互斥，登记 residual；js ✅ 浏览器入口（warren 以 `--target js` 构建 browser 包实测） / ❌ 服务端（承 W2 §1.5）；wasm-gc ❌（承切分线）。
+- 计划偏移登记（均录 08 文档）：① 本 WI 未按语料 README 造 `warren_assets.mbt`（0.6.1 不消费，最终形态已删）；② server 包 targets 从计划的 native+wasm 收窄为 native（bundle 依赖所致，wasm 分发证据保留于接入前实测）；③ 测试端口用固定高位端口 + 启动重试（rabbita Server 不暴露监听器、`port=0` 端口不可知 + 重绑竞态，与 W6 `port=0` 口径差异已注记）。
+- Bookkeeping: 计划 Phase 1/Phase 2 checkbox 已执行；roadmap 勾选由 coordinator 验收后执行，本执行不触碰 roadmap。
+
+### W8 验证记录
+
+- `cd examples/web/fullstack_notes && moon check --deny-warn` → exit 0。
+- `moon test --target native -p nop/nop-moonbit/examples/web/fullstack_notes/server` → `Total tests: 4, passed: 4, failed: 0.`
+- `moon run --target native server` live smoke → SSR `/` 含 notes 项 + `id="notes-list"` 挂载锚 + `/index.js`/`/styles.css` 引用 + `__rabbita_transcript` 标记；`/api/notes` → `{"notes":[...],"count":3}`；`/api/di/notes-count` → `{"key":"fullstack_notes.store","resolved":true,"count":3}`。
+- warren 0.6.1：`warren dev --browser-entry browser --server-entry server --server-target native` 冒烟 ✅（live HTML 含 `__warren/client.js` 注入脚本）；`warren build`（wasm）/`--server-target native`/`--bundle` 产物结构清单与运行断言录 08 文档 §4。
+- age-docs 三门禁 + `plan-status --check`：见下方验证记录。
+
+### W8 record-note 评估（guide §8）
+- bug note：不需要——未发现上游/产品缺陷级回归；rabbita 0.20 assets API 断代与 warren 0.6.1 bundle 机制变更是上游 API 语义演进，已在 08 文档升级表 + 断代登记中完整记录（非本仓库 bug）。
+- lesson：值得写——「上游 mooncakes 依赖坐标升级需先做断代面核对（README 迁移指引可能滞后于实际版本，如 warren 0.6.1）」为跨会话实践规则，登记为候选 lesson，随 W11 收口统一落 `docs/lessons/`（本行即评估记录，非 negative）。

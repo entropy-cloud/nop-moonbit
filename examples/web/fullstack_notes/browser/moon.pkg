@@ -1,0 +1,11 @@
+// Browser entry (W8 fullstack_notes): hydrate the SSR markup rendered by
+// rabbita/server. js-only — rabbita client is a browser framework and the
+// server-side async stack has no js backend (W2 §1.5).
+pkgtype(kind: "executable")
+
+supported_targets = "js"
+
+import {
+  "moonbit-community/rabbita" @rabbita,
+  "nop/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
+}
