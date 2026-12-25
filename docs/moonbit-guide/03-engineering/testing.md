@@ -116,6 +116,8 @@ moon coverage analyze          # 覆盖率
 
 ## 7. 移植 Java/TS 测试
 
+> Nop 平台移植的兼容面、双仓同语义 parity 测试、共享向量/比较器与偏差登记以 [nop-compatibility-and-parity-testing.md](../../architecture/nop-compatibility-and-parity-testing.md) 为准；本节只讲 MoonBit 测试写法。
+
 | 原生态 | MoonBit |
 | --- | --- |
 | JUnit `@Test` | 内联 `test "..."` |

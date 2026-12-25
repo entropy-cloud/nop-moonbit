@@ -26,6 +26,7 @@ This `docs/` tree is the durable memory and routing surface for `nop-moonbit`.
 | Look up coding conventions | `docs/architecture/coding-conventions.md` |
 | Name modules/packages, organise GitHub/mooncakes for the nop MoonBit port | `docs/architecture/nop-moonbit-naming-and-packaging.md` |
 | Decide target modules/packages and dependency graph for the nop MoonBit port | `docs/architecture/nop-moonbit-module-map.md` |
+| Decide what must stay compatible with Nop / migrate Nop tests and run cross-platform parity tests | `docs/architecture/nop-compatibility-and-parity-testing.md` |
 | Write MoonBit code (AI-oriented rules) | `docs/architecture/moonbit-dev-guide.md` |
 | Learn MoonBit deeply / port nop code | `docs/moonbit-guide/index.md` |
 | Check which guide rules are verified | `docs/references/moonbit-guide-verification.md` |
@@ -69,7 +70,7 @@ Default skeleton:
 - `docs/plans/<roadmap-slug>/` - execution plans with closure criteria
 - `docs/requirements/` - synthesized implementation-ready requirements
 - `docs/design/` - stable app-layer owner docs
-- `docs/architecture/` - stable technical owner docs + cross-cutting technical standards (coding / MoonBit / package naming)
+- `docs/architecture/` - stable technical owner docs + cross-cutting technical standards (coding / MoonBit / package naming / Nop compatibility & parity testing)
 - `docs/handbook/` - project-authored operational handbook/runbooks/tutorials (created on demand)
 - `docs/references/` - reference material collected from outside (created on demand)
 - `docs/audits/` - stored audit records

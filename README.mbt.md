@@ -4,7 +4,7 @@ AGE-governed MoonBit development workspace.
 
 - AI development guide: `docs/architecture/moonbit-dev-guide.md`
 - MoonBit research notes: `docs/references/moonbit-research.md`
-- Project roadmap: `docs/roadmaps/moonbit-foundation-roadmap.md`
+- Roadmaps: `docs/roadmaps/README.md`
 
 ## Quick start
 

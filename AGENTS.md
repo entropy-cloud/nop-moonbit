@@ -12,7 +12,7 @@
 | `docs/context/`                                                                          | `project-context.md` identity, stack, real verification commands · `codebase-map.md` entry points, change routing, fragile files · `ai-autonomy-policy.md` autonomy levels, protected areas |
 | `docs/age-guides/`                                                                           | AGE workflow and record-format guides (normative method, current-tense, project-independent)                                                                                                  |
 | `docs/roadmaps/` + `docs/plans/<roadmap-slug>/`                                          | milestones + work-item checkboxes · execution plans isolated per roadmap                                                                                                                    |
-| `docs/requirements/` · `docs/design/` · `docs/architecture/`                             | implementation-ready requirement synthesis · owner docs: app-layer behavior baseline · technical structure baseline + cross-cutting technical standards (coding / MoonBit / package naming)  |
+| `docs/requirements/` · `docs/design/` · `docs/architecture/`                             | implementation-ready requirement synthesis · owner docs: app-layer behavior baseline · technical structure baseline + cross-cutting technical standards (coding / MoonBit / package naming / Nop compatibility & parity testing)  |
 | `docs/audits/` · `docs/analysis/` · `docs/lessons/` · `docs/bugs/` · `docs/logs/{year}/` | stored audit records (non-trivial only) · investigations, tradeoffs, rejected directions · numbered durable lessons · regression and root-cause notes · append-only daily dev log           |
 | `docs/handbook/` · `docs/references/`                                                             | project-authored operational handbook/runbooks/tutorials · reference material collected from outside (transcriptions, corpus/vendor research) |
 | `docs/issues/` · `docs/registries/` · `docs/generated/` | unresolved-issue intake (`docs/age-guides/issue-writing.md`) · machine-readable authoritative registries · derived read-only indexes/reports (on demand) |
@@ -42,6 +42,7 @@ Classify the task before acting; then read the matching guide/owner doc first:
 | look up coding / MoonBit / package conventions                          | `docs/architecture/coding-conventions.md` · `moonbit-dev-guide.md` · `nop-moonbit-naming-and-packaging.md`   |
 | follow the default development workflow                                 | `docs/age-guides/application-development-workflow.md`                                                          |
 | name/organise/publish MoonBit modules for the nop port · module map    | `docs/architecture/nop-moonbit-naming-and-packaging.md` · `docs/architecture/nop-moonbit-module-map.md`           |
+| decide what must stay compatible with Nop · migrate Nop tests / add parity tests in both repos | `docs/architecture/nop-compatibility-and-parity-testing.md` |
 
 ## Registered Exemptions
 

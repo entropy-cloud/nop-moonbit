@@ -1,0 +1,105 @@
+---
+audit-rounds: 0
+---
+
+# Nop 首批发布模块 Roadmap
+
+> 目标：把已有验证原型的 10 个 nop module 从参考 module 内的原型/示例提升为 `modules/nop-*` 下的正式 module（独立 `moon.mod`、`source = "src"`），并建立整套 Nop 迁移共用的发布基线（许可证、`moon.work`、CI 与发布门禁）；全部 10 个 module 达到 0.1.0 发布就绪（`moon publish --dry-run` 通过）。实际发布到 mooncakes.io 仍需人工批准，不在本 roadmap 的完成条件内。
+> 来源：用户 2026-12-25 指令；owner docs `docs/architecture/nop-moonbit-module-map.md` §2–§4、§7 与 `docs/architecture/nop-moonbit-naming-and-packaging.md` §4–§5。
+> 执行：计划隔离于 `docs/plans/nop-first-batch/`；本 roadmap 是 5 个 Nop 实现 roadmap 的第一段（顺序见 `docs/roadmaps/README.md`）。
+
+## Work Item Status
+
+### M1 — 发布基线
+
+- [ ] WI1 确认许可证（人类决定）并补齐 `LICENSE` 与所有发布 module 的 `license` 字段 (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §4.4、§7; Deliverable: `LICENSE` + module 元数据)
+- [ ] WI2 建立 `moon.work` 与 `modules/` 正式 module 布局，根 module 继续作为参考/示例 module (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §5.4; Deliverable: `moon.work`、`modules/`)
+- [ ] WI3 接入 workspace CI 与逐 module 发布门禁（check/fmt/test 矩阵、package 清单审阅、`moon publish --dry-run`） (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §4.5、§5.4; Deliverable: `.github/workflows/`; deps: WI2)
+
+### M2 — 离线核心
+
+- [ ] WI4 `nop-core`：提升 `Value`/`Dec` 与错误模型为 `value`/`error` 两子包的正式 module (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model.md`, `docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md`; Deliverable: `modules/nop-core/`; deps: WI2)
+- [ ] WI5 `nop-eql`：提升 EQL lexer/parser/AST、`SqlDesc` 与 `gen_sql` (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md`, `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`; Deliverable: `modules/nop-eql/`; deps: WI4)
+- [ ] WI6 `nop-delta`：提升 schema 感知 Delta 合并（`ModelTable`/`FieldDef`/`DeltaLayer`/`merge_delta`/`check_write`） (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/01-domain-model-and-delta.md`; Deliverable: `modules/nop-delta/`; deps: WI2)
+- [ ] WI7 `nop-state-machine`：提升数据驱动 `StateTable`、`PredicateRegistry`、`PermissionTable` (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/03-state-machine-and-auth.md`, `docs/moonbit-guide/05-nop-platform/workflow-engine.md`; Deliverable: `modules/nop-state-machine/`; deps: WI4)
+- [ ] WI8 `nop-mqtt-codec`：提升 MQTT v3.1.1 帧编解码、PUBLISH 负载校验与 topic 匹配/ACL (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing.md`; Deliverable: `modules/nop-mqtt-codec/`; deps: WI2)
+- [ ] WI9 `nop-graphql-schema`：提升 GraphQL SDL 子集 lexer/parser/AST/printer (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/08-web-frameworks/09-graphql-schema.md`; Deliverable: `modules/nop-graphql-schema/`; deps: WI2)
+
+### M3 — 阶段审核与修复（离线核心）
+
+- [ ] WI10 独立深度审核（阶段 1：M1 的 workspace/CI 基线与 M2 的 6 个离线核心 module）：冷启动独立审计者（非本 roadmap 执行者）复核 6 个离线核心 module 与 workspace/CI 基线，检查 owner-doc 契约保真、Value/error 单一谱系、跨模块一致性、测试/验证真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI3, WI4, WI5, WI6, WI7, WI8, WI9)
+- [ ] WI11 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
+- [ ] WI12 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI11)
+- [ ] WI13 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
+
+### M4 — 语言与查询
+
+- [ ] WI14 `nop-xlang`：先按 module map §4 裁决并记录值谱系（推荐收敛到 `nop-core` 的 `Value`），再提升 XLang AST → 编译/VM/树遍历求值 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§4; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md`; Deliverable: `modules/nop-xlang/`; deps: WI4, WI13)
+- [ ] WI15 `nop-timeseries-query`：提升分桶聚合、最新值 `rn=1` 与 PG/TDengine 下推；统一到 `nop-eql` 的 `SqlDesc` 与 `nop-core` 的 `Value` (Owner: `docs/architecture/nop-moonbit-module-map.md` §2 注; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series.md`; Deliverable: `modules/nop-timeseries-query/`; deps: WI4, WI5, WI13)
+
+### M5 — 执行与持久化
+
+- [ ] WI16 `nop-graphql-exec`：提升通用 query/mutation parser、schema 校验、`ResolverRegistry` 与 executor（剔除示例 `users.mbt`/`db.mbt`） (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Evidence: `docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md`; Deliverable: `modules/nop-graphql-exec/`; deps: WI4, WI9, WI13)
+- [ ] WI17 `nop-postgres`：按 module map §2 抽取清单合并适配函数与连接助手，统一 `PgAdapterError`，通用化 URL/Config 入参 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Evidence: `docs/moonbit-guide/08-web-frameworks/07-pg-crud.md`, `docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md`; Deliverable: `modules/nop-postgres/`; deps: WI4, WI5, WI13)
+
+### M6 — 集成、审核与修复
+
+- [ ] WI18 把示例/原型切换到正式 module 的 import，并按 module map §7 的抽取清单移除重复的本地实现 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Deliverable: `examples/` 的 import/调用切换; deps: WI4, WI5, WI6, WI7, WI8, WI9, WI14, WI15, WI16, WI17)
+- [ ] WI19 跨模块一致性与发布就绪复核：逐 module 跑 `moon publish --dry-run`、核对支持后端矩阵与测试可迁移性口径，登记遗留项 (Owner: `docs/architecture/nop-moonbit-module-map.md` §7; Deliverable: 一致性与发布就绪复核记录; deps: WI1, WI3, WI18)
+- [ ] WI20 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 10 个 module、示例切换与发布基线，检查 owner-doc 契约保真、跨模块一致性、测试/验证真实性、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI19)
+- [ ] WI21 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI20)
+- [ ] WI22 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI21)
+- [ ] WI23 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI22)
+
+### M7 — 经验沉淀与代码清理
+
+- [ ] WI24 复盘 MoonBit 设计模式与开发经验并清理代码：提炼本 roadmap 开发/审核中可复用的 MoonBit 设计模式、语言陷阱与工程经验，去重后按 owner 路由写入 `docs/lessons/` 与 `docs/moonbit-guide/` 对应主题（必要时 `docs/architecture/moonbit-dev-guide.md`）；待总结评审完善后，再按 `docs/skills/common/code-refactor-discovery-prompt.md` → `docs/skills/common/code-refactor-prompt.md` 做一次行为保持的代码清理（死代码/重复/命名/边界/测试），复跑全量验证与逐 module 发布 dry-run 门禁，记录 roadmap 完成总结 (Owner: `docs/moonbit-guide/index.md`、`docs/lessons/README.md`; Deliverable: 经验总结更新 + 清理 diff + 验证记录 + `docs/logs/` 完成总结; deps: WI23)
+
+## Framework / Platform Reuse
+
+- **MoonBit 工具链**：`moon.work` workspace、`moon check --deny-warn`、`moon test --target all`、`moon fmt --check`、`moon package --list`、`moon publish --dry-run`；不重造构建/测试/发布机制。
+- **已验原型与示例**：`examples/prototypes/` 的 7 个包（78 个内联测试，四后端）与 `examples/web/` 的 6 个示例目录（8 个包）；按 module map §7 的「可迁测试」口径复用，示例级 live 测试不计作发布 module 的单测。
+- **既有规范**：`docs/architecture/nop-moonbit-naming-and-packaging.md`（module 命名、workspace、许可证与发布门禁）与 `docs/architecture/nop-moonbit-module-map.md`（职责/依赖/抽取清单）。
+- **外部依赖**：`moonbit-community/postgres@0.1.4`、`moonbitlang/async@0.22.5`；提升时按 module map §3 的版本复核规则重核。
+- **审核与清理方法**：`docs/age-guides/audit-execution.md`、`docs/skills/common/open-ended-audit-prompt.md`、`docs/skills/common/code-refactor-discovery-prompt.md`、`docs/skills/common/code-refactor-prompt.md`、`docs/age-guides/lesson-writing.md`。
+- **AGE 工作流**：roadmap → plan → 独立评审/执行/闭环审计 → checkbox 更新。
+
+## Current Baseline
+
+- `docs/architecture/nop-moonbit-module-map.md` v2 已定稿首批 10 个 module 的名称、包布局、依赖边、后端限制与源码级抽取清单；§6 另列全平台后续 module 版图。
+- 这 10 个 module 目前仍以普通 package 形式存在（原型在 `examples/prototypes/`，其余在 `examples/web/`），共用根 `moon.mod`（`entropy-cloud/nop-moonbit`，参考 module）；仓库尚无 `moon.work`、`modules/`、`LICENSE` 与正式发布门禁。
+- 已有验证资产：7 个 prototype 包 78 测试四后端通过；`graphql_schema` 20 测试四后端通过；`graphql_exec` 7 测试、`pg_crud` 9 测试在 native/classic-wasm 真库路径通过（测试可迁移性见 module map §7）。
+- 面向这些 module 的难点方案/原型与 Web 示例两条前置 roadmap 已收口（`porting-difficulties-roadmap.md` 35/35，`moonbit-web-framework-roadmap.md` 11/11）；本 roadmap 只做正式化与发布就绪，不重做难点调研。
+- 仓库无 git remote、无 `LICENSE`；实际首次发布需要人工作出许可与发布审批（naming/packaging §7）。
+
+## Dependency Graph
+
+节点为里程碑；工作项级依赖以各行 `deps:` 为准（冲突时以 Work Item Status 为准）。
+
+```mermaid
+graph LR
+  M1["M1 发布基线"] --> M2["M2 离线核心"]
+  M2 --> M3["M3 阶段审核与修复（离线核心）"]
+  M3 --> M4["M4 语言与查询"]
+  M3 --> M5["M5 执行与持久化"]
+  M4 --> M6["M6 集成、审核与修复"]
+  M5 --> M6
+  M1 --> M6
+  M6 --> M7["M7 经验沉淀与代码清理"]
+```
+
+## Cross-Cutting
+
+- 所有 module 遵循 `docs/architecture/nop-moonbit-naming-and-packaging.md`：module 名 `entropy-cloud/nop-<component>`、`source = "src"`、package 名 `lower_snake_case`、版本 `0.x.y`、无未核实许可证的 vendored 代码。
+- 值模型与错误模型只有一个谱系：除经 module map §4 裁决保留的 JS 语义投影外，绑定值/运算结果统一到 `nop-core` 的 `Value`/`Dec`/错误模型；`nop-timeseries-query` 提升时必须统一到 `nop-eql` 的 `SqlDesc` 与 `nop-core` 的 `Value`。
+- 后端矩阵要显式：纯算法 module 四后端（wasm/wasm-gc/js/native）通过；依赖 socket/TLS/async 的 `nop-graphql-exec`/`nop-postgres` 只在 native + classic wasm 上验证，wasm-gc/js 的离线面不得冒充实测。
+- 验证真实：`moon test --target all` 的实际通过范围、命令与版本以 plan 记录为准；不得把示例级 live 测试或旧原型测试误报为新 module 的单测（module map §7）。
+- 正文中文，代码/API/命令/关键字英文；计划引用现有难点方案，不另起一套契约。
+- 实际发布（mooncakes.io、tag、凭据）是受保护区动作，需人工明确批准；本 roadmap 的勾选只到「发布就绪」。
+- **审核与修复**：独立深度审核 → 按报告自动修复 → 独立开放式审核 → 按报告自动修复；报告冻结在 `docs/audits/`，findings 只归单一 carrier（本 roadmap WI / fixing plan / `docs/issues/`），复审回执写入 plan/receipt，不把进度抄回报告。
+- **最终复盘与清理**：最后一个 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
+- **Nop 兼容与对照测试**：每个 module 交付遵循 `docs/architecture/nop-compatibility-and-parity-testing.md`：上游 Nop 测试/向量为 oracle，在 Nop 仓库与本仓以同一 parity id 增加/保留同语义测试与共享向量；parity manifest、归一化比较、host-only/偏差 carrier 与两侧结果进入 plan 与审计证据；缺任一或只跑单侧不得算完成。
+
+## Deep Audit Record
+
+(empty)

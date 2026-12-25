@@ -1,6 +1,6 @@
 # Nop 平台 MoonBit 移植：目标模块与包清单（模块地图 v2）
 
-> 配套规范：[nop-moonbit-naming-and-packaging.md](nop-moonbit-naming-and-packaging.md)（命名 / 包管理 / 仓库 / 发布规则）；本文只回答**有哪些 module/package 要实现、谁依赖谁**。
+> 配套规范：[nop-moonbit-naming-and-packaging.md](nop-moonbit-naming-and-packaging.md)（命名 / 包管理 / 仓库 / 发布规则）、[nop-compatibility-and-parity-testing.md](nop-compatibility-and-parity-testing.md)（Nop 兼容面与双仓对照测试）；本文只回答**有哪些 module/package 要实现、谁依赖谁**。
 > 依据：本仓库源码 import 实测（`examples/prototypes/*/moon.pkg`、`examples/web/{graphql_schema,graphql_exec,pg_crud}/moon.pkg`）、`docs/moonbit-guide/07-porting-difficulties/`（WI6–WI12 方案 + 7 原型）、`docs/moonbit-guide/08-web-frameworks/`（W6–W10 示例）。证据等级沿用 `[S]`/`[V]`/`[U]`。
 > 变更：v1（2026-12-25）修订首批命名与依赖（旧草案 `entropy-cloud/value` 等见 §5 纠偏表）；v2（2026-12-25）补全平台目标模块版图（§6：首批 10 个只是已验证的第一批，不是 nop 平台全部功能）。
 

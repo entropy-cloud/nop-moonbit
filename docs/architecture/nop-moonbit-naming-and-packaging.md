@@ -3,7 +3,7 @@
 > 本文是 **Nop 平台移植到 MoonBit** 的命名、包/module 组织、GitHub 仓库组织与 mooncakes.io 发布规范。
 > 适用读者：新增或重构 `entropy-cloud` 命名空间下的 MoonBit 代码、决定"这段代码该放哪个 module/仓库"、准备首次发布到 mooncakes.io 的人（含 AI 代理）。
 > 依据：官方 `moon` 文档（`~/ai/moonbit/official/moonbit-docs/next/toolchain/moon/{module,package,workspace,package-manage-tour}.md`、`~/ai/moonbit/official/moonbit-docs/next/language/packages.md`）、本机工具链 `moon 0.1.20261207 / moonc 1.0.0-rc2` 实测、本地生态语料 `~/ai/moonbit` 统计与实例。证据等级：`[S]` 官方文档/源码；`[V]` 本仓库/本机实测；`[U]` 待确认。
-> 相关文档：[nop-moonbit-module-map.md](nop-moonbit-module-map.md)（目标 module/package 清单与依赖图）、[moonbit-dev-guide.md](moonbit-dev-guide.md)（语言与工具链规则 G1–G30）、`docs/moonbit-guide/03-engineering/packages-and-build.md`、`docs/moonbit-guide/03-engineering/publishing.md`、`docs/moonbit-guide/index.md`。
+> 相关文档：[nop-moonbit-module-map.md](nop-moonbit-module-map.md)（目标 module/package 清单与依赖图）、[nop-compatibility-and-parity-testing.md](nop-compatibility-and-parity-testing.md)（Nop 兼容面与双仓对照测试）、[moonbit-dev-guide.md](moonbit-dev-guide.md)（语言与工具链规则 G1–G30）、`docs/moonbit-guide/03-engineering/packages-and-build.md`、`docs/moonbit-guide/03-engineering/publishing.md`、`docs/moonbit-guide/index.md`。
 
 ## 0. 决策速览（先看这张表）
 

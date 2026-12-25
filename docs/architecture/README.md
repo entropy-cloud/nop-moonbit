@@ -44,3 +44,4 @@ Cross-cutting implementation rules for this project (owner docs; keep them curre
 | `coding-conventions.md` | day-to-day coding conventions for AI and humans |
 | `moonbit-dev-guide.md` | MoonBit language/toolchain rules for AI agents (verified compiler baseline G1–G30) |
 | `nop-moonbit-naming-and-packaging.md` | module/package naming, repo organisation, mooncakes publishing & CI rules for the nop MoonBit port |
+| `nop-compatibility-and-parity-testing.md` | what must stay compatible with Nop, same-semantic tests on both sides, parity vectors/comparators and deviation handling |
