@@ -25,9 +25,9 @@ Use it when the project has multiple business domains and cross-domain flows, so
 
 | Domain | Owner Doc |
 | --- | --- |
-| AGE 交付循环 | `docs/guides/roadmap-goal-execution.md` |
-| 计划格式与 receipt 语法 | `docs/guides/plan-authoring-and-execution.md` |
-| MoonBit 开发实践 | `docs/guides/moonbit-dev-guide.md` |
+| AGE 交付循环 | `docs/age-guides/roadmap-goal-execution.md` |
+| 计划格式与 receipt 语法 | `docs/age-guides/plan-authoring-and-execution.md` |
+| MoonBit 开发实践 | `docs/architecture/moonbit-dev-guide.md` |
 
 ---
 
@@ -48,7 +48,7 @@ flowchart LR
 
 ## L2 — State Machines
 
-Plan 生命周期（`docs/guides/plan-authoring-and-execution.md`）：
+Plan 生命周期（`docs/age-guides/plan-authoring-and-execution.md`）：
 
 ```mermaid
 stateDiagram-v2
@@ -67,9 +67,9 @@ Roadmap work item 状态只有复选框：未勾选 = 未完成；勾选的前�
 
 | State | Owning domain | Owner Doc | Related page |
 | --- | --- | --- | --- |
-| roadmap unchecked | AGE 交付循环 | `docs/guides/roadmap-goal-execution.md` | `docs/roadmaps/moonbit-foundation-roadmap.md` |
-| plan draft/active | 计划格式 | `docs/guides/plan-authoring-and-execution.md` | `docs/plans/moonbit-foundation/` |
-| audit accepted | 审计 | `docs/guides/audit-execution.md` | `docs/audits/` |
+| roadmap unchecked | AGE 交付循环 | `docs/age-guides/roadmap-goal-execution.md` | `docs/roadmaps/moonbit-foundation-roadmap.md` |
+| plan draft/active | 计划格式 | `docs/age-guides/plan-authoring-and-execution.md` | `docs/plans/moonbit-foundation/` |
+| audit accepted | 审计 | `docs/age-guides/audit-execution.md` | `docs/audits/` |
 
 ---
 
@@ -98,7 +98,7 @@ Roadmap work item 状态只有复选框：未勾选 = 未完成；勾选的前�
 
 | Doc | Path | Notes |
 | --- | --- | --- |
-| Roadmap authoring | `docs/guides/roadmap-authoring.md` | roadmap 格式 |
-| Roadmap execution | `docs/guides/roadmap-goal-execution.md` | 交付循环 |
-| Plan authoring | `docs/guides/plan-authoring-and-execution.md` | plan/receipt 格式 |
-| Audit execution | `docs/guides/audit-execution.md` | 审计规则 |
+| Roadmap authoring | `docs/age-guides/roadmap-authoring.md` | roadmap 格式 |
+| Roadmap execution | `docs/age-guides/roadmap-goal-execution.md` | 交付循环 |
+| Plan authoring | `docs/age-guides/plan-authoring-and-execution.md` | plan/receipt 格式 |
+| Audit execution | `docs/age-guides/audit-execution.md` | 审计规则 |

@@ -14,7 +14,7 @@ import {
   "moonbitlang/core/json" @json,
   "moonbitlang/core/string" @string,
   "moonbitlang/core/path" @core_path,
-  "nop/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
+  "entropy-cloud/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
 }
 
 import {

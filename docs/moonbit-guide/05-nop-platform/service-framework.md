@@ -1,0 +1,107 @@
+# 服务框架：BizModel、GraphQL、网关与权限
+
+> 何时读我：要理解 Nop 的服务层（BizModel/GraphQL/REST）、移植权限模型、或判断哪些服务层能力在 MoonBit 里可复用时。
+> 证据：`~/app/nop-entropy/nop-service-framework/`、`~/app/nop-entropy/nop-auth/`、`~/app/nop-entropy/docs-for-ai/02-core-guides/{service-layer,auth-and-permissions,tenant-model}.md`。`[S]` 官方文档/源码。
+
+## 1. 模块地图
+
+| 模块 | 职责 | MoonBit 相关性 |
+| --- | --- | --- |
+| `nop-service-framework/nop-biz` | BizModel 基类、`CrudBizModel`、`ICrudBiz`、`IServiceContext` | 中–高（接口与执行器） |
+| `nop-service-framework/nop-graphql` | GraphQL 执行器、selection 处理 | 中（执行器可移植） |
+| `nop-service-framework/nop-gateway` | API 网关 | 低（宿主） |
+| `nop-service-framework/nop-biz-auth-*` | BizModel 权限集成 | 中（策略可移植） |
+| `nop-service-framework/nop-biz-file-core` | 文件服务 | 低 |
+| `nop-auth/*`（api/codegen/dao/meta/service/sso/web/app） | 用户、角色、权限、SSO、菜单 | 中（模型与判定逻辑） |
+| `nop-oauth` | OAuth | 低（宿主） |
+
+## 2. BizModel：Nop 的服务层
+
+`service-layer.md` 的核心 `[S]`：
+
+- 业务服务由 `BizModel` + `I*Biz` 接口承担，而不是 Spring 的 `*Service`/`*Controller`。
+- 方法用 `@BizQuery` / `@BizMutation` / `@BizAction` 标记；`I*Biz` 是能力清单，必须与实现同步。
+- `CrudBizModel<T extends IOrmEntity>` 提供 `get/save/update/delete/findPage` 等标准方法；自定义方法不能与标准方法重名。
+- 方法签名以 `IServiceContext context` 结尾；它承载用户身份、数据权限、缓存、事务上下文。
+- `@BizMutation` 默认包事务；`@SingleSession` 用于非 BizModel 场景。
+- 返回实体优先；GraphQL 按 selection 取字段，xmeta 控制可见性。
+- 参数 1–5 个用 `@Name`，更多用 `@RequestBean` DTO。
+
+## 3. 三层权限
+
+`auth-and-permissions.md` 的默认结论 `[S]`：
+
+| 层 | 控制点 | 默认 |
+| --- | --- | --- |
+| HTTP 路径认证 | `nopAuthFilterConfig` bean | 静态资源公开（`defaultPublic=true`） |
+| 操作权限 | `nopActionAuthChecker` | 关闭（`nop.auth.enable-action-auth=false`） |
+| 数据权限 | `nopDataAuthChecker` | 自动附加到查询条件 |
+
+路径判定顺序：`publicPaths` → `loginUrl` → `authPaths` → `defaultPublic`。模式是 `*` 通配（不是正则）：
+
+| 模式 | 含义 |
+| --- | --- |
+| `/graphql*` | GraphQL 端点（需认证） |
+| `/r/*` | REST（BizModel 方法） |
+| `/p/*` | 指定 contentType 的内容 |
+| `/f/*` | 文件上传下载 |
+| `/jsonrpc` | JSON-RPC |
+| `/px/*` | 分布式服务代理 |
+| `/r/LoginApi_*` | 登录（公开） |
+| `/q/health*`、`/q/metrics*` | 健康/指标（公开） |
+
+`defaultPublic=true` 是为了让前端静态资源无需登录即可加载。开发时可用 `-Dnop.auth.service-public=true` 跳过认证。
+
+## 4. GraphQL
+
+- BizModel 的 action 通过 GraphQL 暴露；xmeta 定义对象字段；selection 决定返回字段。
+- GraphQL 执行器（解析 + 校验 + 字段选择 + 调用 BizModel）是纯逻辑，**可移植**。
+- HTTP/WebSocket 宿主、会话、CSRF 等是 JVM 宿主，**不可移植**。
+
+## 5. 多租户
+
+`tenant-model.md`：租户是查询过滤维度之一，与数据权限、逻辑删除并列。MoonBit 侧应把它建模为显式的查询上下文（`QueryContext { tenant_id, user_id, ... }`）而不是隐式切面。
+
+## 6. MoonBit 映射
+
+| Java/Nop | MoonBit |
+| --- | --- |
+| `@BizQuery` 注解 | 显式函数 + action 注册表 `enum Action { Query; Mutation; ... }` |
+| `I*Biz` 接口 | `trait OrderBiz { ... }` |
+| `CrudBizModel` 泛型基类 | 泛型 struct + 方法，或 trait 默认实现 |
+| `IServiceContext` | `struct ServiceContext { user; tenant; txn; cache }` |
+| 动态代理 + 注解路由 | `Map[String, Handler]` 显式注册 |
+| 数据权限 AOP | `fn apply_data_auth(ctx, query) -> Query` |
+| HTTP 路径认证 | 纯函数 `fn is_public(path, config) -> Bool`（可测试） |
+| xmeta 字段可见性 | `fn visible_fields(meta, user) -> Set[String]` |
+| GraphQL 执行器 | 解析 + AST + 执行器（可移植） |
+
+## 7. 可移植性结论
+
+| 部分 | 结论 |
+| --- | --- |
+| 路径匹配/公开路径判定 | ✅ 纯函数 |
+| 数据权限/租户/逻辑删除的查询谓词 | ✅ 若查询 AST 在 MoonBit 侧 |
+| GraphQL 解析与执行 | ✅ 可移植 |
+| BizModel 接口与 action 路由模型 | ✅ 可移植（用 trait/注册表） |
+| HTTP 服务器、会话、CSRF、过滤器链 | ❌ 宿主 |
+| Spring/Quarkus 集成、SSO/OAuth 端点 | ❌ 宿主 |
+| 动态代理/注解切面 | ❌ 无运行期反射 |
+
+## 8. AI 常见错误
+
+| 不要 | 要 |
+| --- | --- |
+| 照搬注解切面 | 显式注册表 + 包装函数 |
+| 把权限检查藏在代理里 | 显式 `check_*` 函数 |
+| 在 MoonBit 里写 HTTP 服务器 | 交给宿主，MoonBit 只做纯逻辑 |
+| 忽略 `context` 透传 | 显式传 `ServiceContext` |
+| 认为 `defaultPublic=true` 是安全默认 | 它是静态资源的需要，敏感路径必须显式 `authPaths` |
+| 把 xmeta 可见性当装饰 | 实体返回前显式裁剪字段 |
+
+## 9. 证据
+
+- `~/app/nop-entropy/nop-service-framework/{nop-biz,nop-graphql,nop-gateway,nop-biz-auth-*}`
+- `~/app/nop-entropy/nop-auth/`
+- `~/app/nop-entropy/docs-for-ai/02-core-guides/{service-layer,auth-and-permissions,tenant-model}.md`
+- 持久化与事务：`persistence-and-orm.md`

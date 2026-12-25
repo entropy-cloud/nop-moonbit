@@ -8,7 +8,7 @@ verify: [moon-check, moon-test, age-docs]
 # 2026-12-24-1300-w6-minimal-http-plan 示例：最小 HTTP 服务（moonback + moon.http + JSON 响应）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M2-WI6（deps: W5 已交付 @5264eb0）
-> Related: `docs/moonbit-guide/08-web-frameworks/05-recommended-architecture.md`（§2/§6/§7 实现要点）、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/05-recommended-architecture.md`（§2/§6/§7 实现要点）、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

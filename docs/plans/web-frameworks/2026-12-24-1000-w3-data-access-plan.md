@@ -8,7 +8,7 @@ verify: [age-docs]
 # 2026-12-24-1000-w3-data-access-plan 数据访问深读（postgres.mbt client/pgpool · wasm-gc 切分线实证）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M1-WI3（deps: W1 已交付 @4c0c044）
-> Related: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

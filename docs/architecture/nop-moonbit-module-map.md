@@ -1,0 +1,253 @@
+# Nop 平台 MoonBit 移植：目标模块与包清单（模块地图 v2）
+
+> 配套规范：[nop-moonbit-naming-and-packaging.md](nop-moonbit-naming-and-packaging.md)（命名 / 包管理 / 仓库 / 发布规则）；本文只回答**有哪些 module/package 要实现、谁依赖谁**。
+> 依据：本仓库源码 import 实测（`examples/prototypes/*/moon.pkg`、`examples/web/{graphql_schema,graphql_exec,pg_crud}/moon.pkg`）、`docs/moonbit-guide/07-porting-difficulties/`（WI6–WI12 方案 + 7 原型）、`docs/moonbit-guide/08-web-frameworks/`（W6–W10 示例）。证据等级沿用 `[S]`/`[V]`/`[U]`。
+> 变更：v1（2026-12-25）修订首批命名与依赖（旧草案 `entropy-cloud/value` 等见 §5 纠偏表）；v2（2026-12-25）补全平台目标模块版图（§6：首批 10 个只是已验证的第一批，不是 nop 平台全部功能）。
+
+## 1. 命名与发布结论（先看）
+
+- **module 名统一 `entropy-cloud/nop-<component>`**：`nop-` 是**产品前缀**（Nop 平台/MoonBit 移植族），不是重复的账号段。账号 `entropy-cloud` 只是注册用户名，不带产品信息；根 module 已叫 `nop-moonbit`，全部发布 module 沿用 `nop-` 前缀。
+- **package 目录 `lower_snake_case`**（module 内的包段不再带 `nop-` 前缀，例如 `entropy-cloud/nop-core/value`）。
+- 仓库目录：`modules/<module 名最后一段>/`，即 `modules/nop-<component>/`；发布 tag `<module-short>-v<version>` 的 `module-short` 即该目录名（如 `nop-core-v0.1.0`）。
+- 一个 module = 一个发布/依赖/版本单位；**依赖图禁止环**；无外部 I/O 的纯算法 module 只允许依赖其他 nop 纯算法 module（`moon.mod` 里必须声明——`moon.pkg` import 不算 module 依赖）。
+- 根参考 module `entropy-cloud/nop-moonbit` **不发布**（`examples/` 的原型/示例留在其中；它们不是发布包）。
+
+## 2. 首批实现/发布 module 清单（10 个，定稿）
+
+| # | module | 包布局（`source = "src"` 下） | 职责与主要导出 | nop 依赖 | 外部依赖 | 后端 | 来源（已有验证） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | `examples/prototypes/value_and_errors`（17 测试）；WI6 + WI8 契约 |
+| 2 | `entropy-cloud/nop-eql` | 根包（`src/`，单包） | EQL 子集 lexer/parser/AST + `SqlDesc` + `gen_sql`（MySQL/Postgres 方言）；`Driver` trait + `MockDriver`/`with_tx` 契约样例 | `nop-core`（`ast.mbt` 的 `Lit/In/SqlDesc.values` 用 `Value`） | — | 四后端 | `examples/prototypes/eql_subset`（13 测试）；WI10 W-1..W-4 |
+| 3 | `entropy-cloud/nop-xlang` | 根包（`src/`，单包） | XLang 语言前端：enum AST → 指令编译/VM 执行/树遍历对拍求值（lexer/parser 待补） | 目标 `nop-core`（INV-L6 绑定值经 `Value`；见 §4 注） | — | 四后端 | WI11 `06-language-frontend.md` 方案；`examples/prototypes/enum_vm`（10 测试）**仅当选 §4 方案①**（收敛到 nop-core Value）时才作来源与基线，方案②下不属 `nop-xlang`、当前 0 个已验证测试 |
+| 4 | `entropy-cloud/nop-delta` | 根包（`src/`，单包） | schema 感知 Delta 合并：`ModelTable`/`FieldDef`、`DeltaLayer`、`merge_delta`/`merge_with_report`、`check_write` | — | — | 四后端 | `examples/prototypes/delta_merge`（8 测试）；WI29 |
+| 5 | `entropy-cloud/nop-state-machine` | 根包（`src/`，单包） | 数据驱动 `StateTable` + `PredicateRegistry` + `PermissionTable`，业务转移/权限检查 | `nop-core`（只用 `value` 子包：`@vae.Dec` 13 处、`@vae.dec_compare` 1 处；不依赖 `error` 子包） | — | 四后端 | `examples/prototypes/state_machine`（11 测试）；WI30 |
+| 6 | `entropy-cloud/nop-timeseries-query` | 根包（`src/`，单包） | IoT 时序查询模型：分桶聚合、最新值 `rn=1`、PG/TDengine 下推 `SqlDesc`、有界写队列背压 | `nop-core`、`nop-eql`（**目标态**：原型零 nop import、自持 `SqlDesc`/2 变体 `SqlValue`/含 Tdengine 的 `Dialect`；提升时统一到 `nop-eql` 的 `SqlDesc` + `nop-core` 的 `Value`，见 §2 注） | — | 四后端 | `examples/prototypes/ts_query`（9 测试）；WI32 |
+| 7 | `entropy-cloud/nop-mqtt-codec` | 根包（`src/`，单包） | MQTT v3.1.1：varint/fixed header/帧编解码、PUBLISH 负载校验、topic 合法性/匹配/订阅 ACL | — | 无（仅 stdlib `core/json`、`core/encoding/utf8`） | 四后端 | `examples/prototypes/mqtt_codec`（10 测试）；WI31 |
+| 8 | `entropy-cloud/nop-graphql-schema` | 根包（`src/`，单包） | GraphQL SDL 子集 lexer/parser/AST/printer + `ParseError`；文法白名单/排除面见 W9 | — | — | 四后端 | `examples/web/graphql_schema`（20 测试；四后端 20/20）；W9 |
+| 9 | `entropy-cloud/nop-graphql-exec` | 根包（`src/`，单包） | GraphQL query/mutation 最小 parser、schema 校验器（带路径错误）、`ResolverRegistry`（`"Type.field"` 键、duplicate-reject）、executor（每 mutation 文档一次 `with_transaction`） | `nop-core`、`nop-graphql-schema` | `moonbit-community/postgres`（`pgpool.GenericClient` 会话面 + `with_transaction`；传递 async） | native + classic wasm | `examples/web/graphql_exec` 的 `querydoc`/`validate`/`registry`/`exec`（示例 7 测试中仅 2 个自包含离线测试可直接迁；见 §7 基线） |
+| 10 | `entropy-cloud/nop-postgres` | 根包（`src/`，单包） | SqlDesc→PostgreSQL 适配：`?`→`$n` 重写、`Value` 装箱/解箱、`DecText`/`NumericDec` 双向 codec、连接配置（`ssl_mode=Disable`）/`with_pool`/`with_client` 助手；统一适配错误类型 | `nop-core`、`nop-eql` | `moonbit-community/postgres`（client/pgpool/protocol）、`moonbitlang/async` | native + classic wasm | `graphql_exec/{adapter,db}.mbt` + `pg_crud/{sqldesc_demo 通用部分,db.mbt}` 合并去重（抽取清单见 §2 注） |
+
+补充说明：
+
+- **`nop-graphql-exec` 不收 `users.mbt`**：`examples/web/graphql_exec/users.mbt` 与 `examples/web/pg_crud/users.mbt` 是应用级 users 表演示 resolver/CRUD，不属于通用库；留在参考 module/示例，不发布。因此 `nop-graphql-exec` 不需要依赖 `nop-eql`（只有 users resolver 才用 EQL/SqlDesc）；其 resolver 契约直接以 `@pgpool.GenericClient` 为会话面。
+- **`nop-postgres` 精确抽取清单（提升时照此执行；与 §7 表一致）**：
+  - 适配函数（来自 `examples/web/graphql_exec/adapter.mbt` 的通用部分）：`DecText`、`NumericDec`、`numeric_binary_to_dec`、`box_value`、`box_args`、`rewrite_placeholders`、`query_sqldesc`、`unbox_row`、`exec_values`、`double_to_dec2`；与 `examples/web/pg_crud/sqldesc_demo.mbt` 同名函数去重；后者的 `build_select`、`sqldesc_read_demo` 等演示代码**不进发布 module**，留示例。
+  - 连接助手（`examples/web/graphql_exec/db.mbt` + `examples/web/pg_crud/db.mbt` 公共部分合并）：`parse_pg_url`、`PgTarget`、`pg_url`、`pool_config`、`client_config`、`with_pool`、`with_client`。**通用化配置**：去掉演示常量 `DEFAULT_PG_URL`、`PG_EXEC_URL`/`PG_CRUD_URL` 与 `web_frameworks_w7` 库名，改为调用方传入 URL/Config（或保留可覆盖 env 名但文档说明）。
+  - **错误类型**：示例 `adapter.mbt` raise `GqlExecError::Invalid`（定义在 `graphql_exec/db.mbt`），`sqldesc_demo.mbt` raise `PgCrudError::Invalid`（定义在 `pg_crud/db.mbt`）——两套示例错误类型不进发布 API；`nop-postgres` 自有统一 `PgAdapterError`（如 `Invalid(String)`），示例调用处转为它。示例的 `adapter.mbt`/`sqldesc_demo.mbt`/`users.mbt`/`main.mbt`/测试保留在参考 module，改 import `entropy-cloud/nop-postgres` 的适配函数与 `PgAdapterError`。
+- **`nop-timeseries-query` 的 SqlDesc 统一（提升前必做）**：原型零 import、自持 `SqlDesc`/2 变体 `SqlValue`/`Dialect{Postgres,Tdengine}`；直接发布会与 `nop-eql` 形成两套同名 SQL 描述模型。提升时改用 `nop-eql` 的 `SqlDesc` 与 `nop-core` 的 `Value`，并去掉 `SqlValue`；Tdengine 是否下推的判定保留为本包内部类型（或扩展 `nop-eql.Dialect` 并实现 Tdengine 引用规则）。因此**目标依赖**为 `nop-core` + `nop-eql`（§3 边表已计入）。
+- **`nop-graphql-exec` 只收通用执行器**：examples 里的 `users.mbt`、`db.mbt`、测试中的示例 live 场景不进发布 module（见 §7 基线可移植列）。
+- **`nop-xlang` 来源条件**：`enum_vm` 只有选 §4 方案①（收敛到 `nop-core` `Value`）时才作为 `nop-xlang` 的源码/测试基线；方案②下它不是 `nop-xlang` 资产，`nop-xlang` 在 WI11 的 lexer/parser + value 收敛落地前没有已验证测试。
+- **`nop-eql` 的 `Driver`/`MockDriver`**：当前作为 W-3 事务契约样例随 EQL 包；当持久化边界（`nop-dao`，见 §6）立项时再迁出为独立 module。
+- 单包 module 主包放在 `src/` 本身（包 id = `entropy-cloud/nop-<component>`）。因为 module 名末段含 `-`，导入方必须写显式别名（如 `import { "entropy-cloud/nop-eql" @eql }`）；`nop-core` 的子包末段合法，可默认 `@value`/`@error`。
+- 所有 `entropy-cloud/nop-<x>` 都归属 Nop 产品族；不采用 `entropy-cloud/value`、`entropy-cloud/delta` 这类无产品前缀的泛名（旧草案已废）。
+
+## 3. 依赖图（module 级，无环）
+
+```text
+依赖方向：A ◄── B 表示 B 依赖 A
+
+nop-core ◄── nop-eql ◄── nop-postgres        [native+wasm]
+nop-core ◄── nop-eql ◄── nop-timeseries-query
+nop-core ◄── nop-xlang
+nop-core ◄── nop-state-machine
+nop-core ◄── nop-graphql-exec                [native+wasm]
+nop-graphql-schema ◄── nop-graphql-exec
+零 nop 依赖（四后端）：nop-delta、nop-mqtt-codec、nop-graphql-schema
+外部依赖：nop-postgres ← moonbit-community/postgres、moonbitlang/async；
+          nop-graphql-exec ← moonbit-community/postgres（传递 async）
+```
+
+边清单（A → B 表示 A 依赖 B）：
+
+| 依赖方 | 被依赖方 | 说明 |
+| --- | --- | --- |
+| `nop-eql` | `nop-core` | `SqlDesc.values: Array[Value]`、AST 字面量用 `nop-core/value.Value` |
+| `nop-xlang` | `nop-core` | 目标态 INV-L6；现值谱系说明见 §4 |
+| `nop-state-machine` | `nop-core` | 仅用 `value` 子包：`Dec`/`dec_compare`（`@vae.Dec` 13 处、`@vae.dec_compare` 1 处） |
+| `nop-timeseries-query` | `nop-core`、`nop-eql` | **目标态**（原型零依赖）：统一 SqlDesc 与 Value（§2 注） |
+| `nop-postgres` | `nop-core`、`nop-eql` | Value 装箱/解箱 + SqlDesc 重写 |
+| `nop-graphql-exec` | `nop-core`、`nop-graphql-schema` | `GValue`/`Value`、schema AST、执行器/注册表 |
+| 零 nop 依赖（4 个）：`nop-core`、`nop-delta`、`nop-mqtt-codec`、`nop-graphql-schema` | — | 无 nop 依赖（`nop-core` 是基础；其余 3 个独立） |
+
+非 core 外部依赖（仅这 2 个发布 module 有；其余只用 stdlib）：
+
+| module | 外部依赖（mooncakes 坐标） | 后端限制 |
+| --- | --- | --- |
+| `nop-postgres` | `moonbit-community/postgres@0.1.4`、`moonbitlang/async@0.22.5` | `native` + classic `wasm` |
+| `nop-graphql-exec` | `moonbit-community/postgres@0.1.4`（传递 async@0.22.5） | `native` + classic `wasm` |
+
+**判读规则**：上表是 module 依赖（`moon.mod` 的 `import`）；同 module 内 package 之间用 `moon.pkg` import，不单独发布。上表外部依赖按本仓库 2026-12-24 已验证版本记录，提升时按当时 registry 最新重核（见 `docs/lessons/03-mooncakes-coordinate-upgrade-api-break-check.md`）。
+
+## 4. `nop-xlang` 值谱系说明（重要）
+
+- `06-language-frontend.md` 的 INV-L6 要求「求值环境绑定值/运算结果经 `nop-core` 的 `Value`」；因此**目标态** `nop-xlang` 依赖 `nop-core`。
+- 现有 `examples/prototypes/enum_vm` 是一个**零 import** 的 JS 语义投影（自带 `VUndef`/`VNum(Double)`/`VList`/`VObj`），这是深审计登记的双 `Value` 谱系之一（`docs/audits/2026-12-24-porting-difficulties-deep-audit.md` m-2：终态是否收敛推迟，原型期不合并）。
+- 提升为 `nop-xlang` 时二选一并登记：① 按 INV-L6 将绑定值/结果收敛到 `nop-core` 的 `Value`（推荐，`nop-xlang` 依赖 `nop-core`）；② 若保留 JS 语义求值，则它属于 flux 表达式投影，不纳入 `nop-xlang` 的 nop 平台语义。未决前 `nop-xlang` 不发布 0.1.0。
+
+## 5. 旧草案纠偏表（本次核查）
+
+| 旧名（draft） | 新名（定稿） | 旧表中的依赖问题 / 说明 |
+| --- | --- | --- |
+| `entropy-cloud/value` | `entropy-cloud/nop-core` | 内容含 Value+Dec+**错误模型**，`value` 名字漏了 `error` 半壁；改 `nop-core` 两子包 `value`/`error` |
+| `entropy-cloud/eql` | `entropy-cloud/nop-eql` | 加 `nop-` 产品前缀；依赖 `nop-core` 实证一致（`ast.mbt` `@vae.Value`） |
+| `entropy-cloud/xlang` | `entropy-cloud/nop-xlang` | 旧表写依赖 `value` 是**目标态**而非原型现状：`enum_vm` 当前零 import、自持 JS `Value`；提升前按 §4 处理（方案①才作来源/基线） |
+| `entropy-cloud/delta` | `entropy-cloud/nop-delta` | 旧表错误写依赖 `value`：`delta_merge/moon.pkg` 无任何外部/nop import（零依赖）；名字只保留概念 nop-delta |
+| `entropy-cloud/state-machine` | `entropy-cloud/nop-state-machine` | 依赖 `nop-core` 实证一致（`@vae` 14 处） |
+| `entropy-cloud/ts-query` | `entropy-cloud/nop-timeseries-query` | 旧表写依赖 `value`+`eql` 与原型实际（`ts_query/moon.pkg` 零 import）不符；但作为**目标态**与本次统一 SqlDesc 的决定一致（提升时接 `nop-core`+`nop-eql`，见 §2 注）；名字 `ts` 有歧义（TypeScript/time-series），改全称 |
+| `entropy-cloud/mqtt` | `entropy-cloud/nop-mqtt-codec` | 旧表错误写依赖 `value`：`mqtt_codec/moon.pkg` 只 import `moonbitlang/core/json`、`core/encoding/utf8`；且实现只是 v3.1.1 codec 子集，`-codec` 名实相符（非完整 MQTT client/broker） |
+| `entropy-cloud/graphql` | `entropy-cloud/nop-graphql-schema` | 实现是 SDL schema 子集 parser/printer（无执行器）；`graphql` 名易被误解为完整框架，改 `-schema` |
+| `entropy-cloud/graphql-exec` | `entropy-cloud/nop-graphql-exec` | 旧表写依赖 `value`+`eql`+`graphql`+postgres+async；剔除应用级 `users.mbt`/`db.mbt` 后，模块本体依赖实为 `nop-core`+`nop-graphql-schema`+`moonbit-community/postgres`（exec/registry 的 `@pgpool.GenericClient`）；`nop-eql` 只在未发布的 users resolver 示例里用 |
+| `entropy-cloud/pg` | `entropy-cloud/nop-postgres` | 旧名 `pg` 太泛；`-postgres` 标明适配目标；依赖 `nop-core`+`nop-eql`+postgres+async 实证（`adapter.mbt`/`sqldesc_demo` 合并） |
+
+旧草案的 `首批发布 module 建议（草案）` 表作废，以本文 §2 为准。
+
+## 6. 全平台目标模块版图（首批之后的后续波次；未立项/规划名）
+
+**§2 的 10 个 module 只是“已有验证原型/示例、可首批发布”的部分，不是 nop 平台的全部功能。** 本表是按 MoonBit 侧目标能力归并的规划版图（不是 Java 模块 1:1 镜像；宿主绑定/低相关子模块按 §6.8 处理）。规划名尽量沿用/贴近 Java 子模块名（`nop-orm-model` 只含模型/DDL 生成、不含 Java `nop-orm` 的运行时；`nop-markdown-ext`、`nop-xdefs` 同）。按 `docs/moonbit-guide/05-nop-platform/` 的模块地图，完整 nop 平台还包含元模型/代码生成、IoC/配置/插件、ORM/DAO、BizModel/权限、规则/工作流/任务/批处理、流处理、文档格式、AI/工具链等能力。下方是这些能力在 MoonBit 侧对应的**目标 module 规划名**（`entropy-cloud/nop-<capability>`，未立项者不发布、名称可随立项复核）；状态：`方案+scratch` = 已有难点方案与最小验证，`盘点` = 05 文档已盘点可移植核心、尚无方案/原型；依赖列为规划依赖（未验证）。
+
+### 6.1 内核/语言/模型层
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-xdefs` | xdef/xmeta/XDSL 元模型定义、解析与校验 | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`；盘点 |
+| `nop-serialization` | `Value`↔JSON/XML/YAML/记录编解码，Jackson 多态语义、保真/降级 | `nop-core` | WI12 `07-serialization-and-resources.md`；方案+scratch |
+| `nop-vfs` | 分层 VFS（Tenant→Delta 层→Base）、资源解析顺序、delta 资源覆盖 | `nop-core` | WI12 `07-serialization-and-resources.md`；方案+scratch（仅 Value↔JSON + 内存 VFS） |
+| `nop-cache` | 缓存契约（putIfAbsent/computeIfAbsent 原子性、两/多级缓存、失效/穿透/雪崩防护）与本地缓存算法 | `nop-core` | `docs/moonbit-guide/05-nop-platform/resources-and-cache.md`；盘点（高；ICache 契约在 `nop-commons-cache-contract`，无 scratch） |
+| `nop-codegen` | 模型驱动代码生成（模型→代码，输出目标可插拔） | `nop-xdefs`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`；盘点 |
+| `nop-graph` | 图算法（BFS/PageRank/Tarjan SCC 等） | — | `docs/moonbit-guide/05-nop-platform/platform-landscape.md`；盘点 |
+| `nop-dataset` | 数据集模型（DataSet/DataTable、行列类型/聚合/排序） | `nop-core` | `docs/moonbit-guide/05-nop-platform/platform-landscape.md`（kernel groups）；盘点 |
+| `nop-jpath` | JPath 路径查询/属性访问（JSON/对象树） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/platform-landscape.md`；盘点 |
+| `nop-validate` | 分层校验模型（API/元数据/DSL/record-mapping）、collect-all 错误、可执行不变式门禁（baseline 对账） | `nop-core` | `docs/moonbit-guide/05-nop-platform/validation-and-invariants.md`；盘点 |
+| `nop-xpl` | XPL/XLib/XGen 模板 AST、求值/渲染、表达式求值接入（`nop-xlang` 的后续语言面） | `nop-core`、`nop-xlang`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`；盘点（高） |
+| `nop-xpath` | XPath 子集求值 + XT 树转换（XSLT-like） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`；盘点（高） |
+
+### 6.2 核心运行时（IoC/配置/插件/安全）
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-ioc` | 显式注册表 DI/bean 容器、作用域/生命周期、meta 表（无运行期反射） | `nop-core`、`nop-xdefs` | WI7 `02-no-reflection.md`；方案+scratch |
+| `nop-config` | 配置源/组合覆盖/profile/动态配置及变更应用 | `nop-core` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
+| `nop-plugin` | 插件定义、六态状态机、coeffect、热更新边界 | `nop-state-machine`、`nop-ioc` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
+| `nop-boot` | 启动/模块装配/生命周期 | `nop-ioc`、`nop-config`、`nop-plugin` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
+| `nop-security` | 密钥/证书/签名校验纯算法（加密宿主边界） | `nop-core` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点（低-中） |
+
+> WI9 的并发/事务模式（结构化并发+显式 ctx/取消+事务边界）按 `04-concurrency-and-transactions.md` 的结论内嵌到各使用模块（`nop-dao`/`nop-job`/…），不单独立 module。
+
+### 6.3 持久化/ORM
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-dao` | Driver trait/Session/事务边界（`with_tx`、`DriverEvent`、驱动适配契约） | `nop-core`、`nop-eql` | WI10 `05-persistence-boundary.md`；方案+scratch（`eql_subset/driver.mbt` 契约样例） |
+| `nop-orm-model` | ORM 模型（Entity/Column/Relation）、`stdSqlType`↔`stdDataType` 映射、DDL/迁移 SQL 生成（不含 Java `nop-orm` 运行时） | `nop-core`、`nop-eql`、`nop-dao` | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、`model-first-and-codegen.md`；盘点 |
+| `nop-dbtool` | 数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（JDBC 连接属宿主） | `nop-core`、`nop-eql`、`nop-dao` | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、WI10 `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`；盘点 |
+
+> 数据库驱动按厂商立 module：`nop-postgres` 为首批；后续按需 `nop-sqlite`/`nop-mysql` 等（依赖 `nop-core`/`nop-eql`/`nop-dao` 同族）。JDBC/连接传输属宿主（postgres.mbt 等）。
+
+### 6.4 服务框架/查询/权限
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-biz` | BizModel/CrudBiz、service context、拦截器链、action 调度 | `nop-core`、`nop-ioc`、`nop-dao`、`nop-orm-model` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
+| `nop-auth` | 用户/角色/三层权限（操作/数据/路径）模型与判定 | `nop-core`、`nop-biz` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
+| `nop-query` | DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`；盘点 |
+| `nop-rpc` | RPC 契约/DTO 消息编解码/服务代理模型（传输宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`、`network-and-protocols.md`；盘点 |
+
+### 6.5 业务/可复用引擎
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-rule` | 决策树/决策矩阵确定性映射引擎、多输出与聚合 | `nop-core`、`nop-xlang`（谓词/输出表达式） | `docs/moonbit-guide/05-nop-platform/rule-engine.md`；盘点 |
+| `nop-wf` | 工作流/审批：会签/加签/投票/子流程/超时升级/状态生命周期 | `nop-core`、`nop-state-machine`、`nop-xlang`（XPL 钩子/表达式） | `docs/moonbit-guide/05-nop-platform/workflow-engine.md`；盘点 |
+| `nop-task` | 任务编排（DAG/状态机） | `nop-core`、`nop-state-machine` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-job` | 定时任务调度（cron/依赖/选主边界） | `nop-core`、`nop-ioc` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-batch` | 批处理分片/checkpoint/断点续传 | `nop-core`、`nop-state-machine` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-retry` | 重试策略/退避算法 | `nop-core` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-tcc` | TCC 分布式事务/补偿状态机 | `nop-core`、`nop-state-machine`、`nop-dao` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-sys` | 序列号/数据字典/i18n/Maker-Checker 审批/分布式锁模型 | `nop-core` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-dyn` | 动态表单/实体运行时模型与校验 | `nop-core`、`nop-xdefs` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-metadata` | 元数据语义层/血缘/数据质量对账、SQL 血缘抽取 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-stream` | 流处理：GraphIR/normalize/算子/CEP/流 SQL 前端（core 优先；runtime/checkpoint/rocksdb 属宿主） | `nop-core` | `docs/moonbit-guide/05-nop-platform/stream-engine.md`；盘点 |
+| `nop-report` | 报表模型/表达式/布局（Excel/PDF/DOCX 渲染接 `nop-excel`/`nop-pdf`/`nop-ooxml`） | `nop-core`、`nop-record`、`nop-excel`、`nop-pdf`、`nop-ooxml`、`nop-xlang`（表达式） | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-datav` | Dashboard/Screen/AlertRule/ReportTask 配置模型与快照 | `nop-core` | `docs/moonbit-guide/05-nop-platform/remaining-modules.md`；盘点 |
+| `nop-file` | 文件去重哈希/元数据（上传下载宿主） | `nop-core` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
+| `nop-credential` | 凭证模型/授权判定（OAuth 流程/存储宿主） | `nop-core` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点（低-中） |
+
+### 6.6 文档/格式
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-record` | 记录/表格数据模型 + record-mapping 字段变换与条件校验 | `nop-core`、`nop-xlang` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点 |
+| `nop-record-netty` | 二进制 record 编解码（可移植核心=字节编解码；Netty 传输属宿主） | `nop-core`、`nop-record` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
+| `nop-excel` | Excel 读写 | `nop-core`、`nop-record` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
+| `nop-ooxml` | OOXML 包（docx/xlsx/pptx）解析/生成 | `nop-core` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
+| `nop-pdf` | PDF 解析/抽取/生成模型（渲染可宿主） | `nop-core` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`、`remaining-modules.md`；盘点（中-高） |
+| `nop-svg` | SVG 生成/解析 | `nop-core` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
+| `nop-markdown-ext` | Markdown 扩展 | `nop-core` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
+
+### 6.7 AI/工具链/协议
+
+| 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
+| --- | --- | --- | --- |
+| `nop-ai` | AI gateway failover/渠道选择/流式切换策略、agent DSL、tool/MCP 契约、RAG 数据模型（LLM HTTP 属宿主） | `nop-core`、`nop-serialization`、`nop-xlang` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`、`remaining-modules.md`；盘点 |
+| `nop-jq` | jq 查询引擎（纯计算） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`；盘点（高） |
+| `nop-code` | 多语言代码索引/执行流/图分析 | `nop-core`、`nop-graph` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`；盘点（高） |
+| `nop-codec` | 通用字节级编解码工具（长度前缀/varint/校验和等纯计算） | — | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`、`hosts-and-runtime.md`；盘点（高） |
+| `nop-http` | HTTP 请求/响应协议模型、文件上传/断点续传协议语义（传输宿主 `moonback`/`async`） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`；盘点（中） |
+| `nop-duckdb` | DuckDB 分析层可移植面：SQL 文本生成、CSV/Parquet 解析、结果集模型（引擎宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/remaining-modules.md`；盘点（中，部分可移植） |
+
+> 协议编解码：`nop-mqtt-codec` 首批；后续 IoT 协议（Modbus/OPC-UA/CoAP 等）按各自需求另立 `nop-<proto>` 或并入协议域 module（尚未立项）。`nop-tools` 的 AST lint/refactor/tree-sitter 运行时、`nop-code` 的代码索引均在平台工具链候选，按优先级另行立项。
+
+### 6.8 宿主绑定面（不单独立 MoonBit module）
+
+Spring/Quarkus 宿主适配、HTTP server/gateway、Netty/Vert.x/socket、JDBC/SQL 传输、集群选主/服务发现/限流、消息（Kafka/Pulsar）、文件/OSS/SMS/email 集成、可观测导出器（Micrometer/OTel exporter）、ECharts/Canvas2D 渲染、AMIS/Flux UI 渲染等属**宿主绑定面**，由 MoonBit 宿主生态（`moonback`/`rabbita`/`warren`/`moonbitlang/async`/`postgres.mbt` 等）或既有 TS/JVM 侧承担，不映射为 `nop-*` module（可移植的协议/模型部分已列在上方相应 module 中）。
+
+### 6.9 关联项目（不在 nop 平台 module 清单）
+
+- `nop-chaos-flux`（TS/React 低代码渲染器）：UI 渲染保持 TS/React；纯内核（kernel/UI 分层、状态模型、表达式编译器、测试迁移）若移植属**独立 roadmap**，另行命名/立项，不混入 `nop-*` 平台 module 清单。
+- `nop-app-erp` / `nop-app-iot`：应用项目，业务域模块（凭证、成本、库存、CEP、IoT 连接等）不在平台库清单；其可复用引擎（`nop-state-machine`、`nop-delta`、`nop-mqtt-codec`、`nop-timeseries-query`）已列入首批。
+- 其余 `examples/{basics,c_ffi,concurrency,errors,js_interop,packages,parser_walkthrough,registry,testing,traits}` 是语言特性/工具链演示，不是 Nop 候选 module，留在根参考 module。
+
+注：`nop-timeseries-query` 的 SqlDesc/Value 统一决定见 §2 注（目标依赖 `nop-core`+`nop-eql`）。
+
+## 7. 依赖实测核对（源码证据）
+
+按 `moon.pkg` 的 import 块逐包核对（2026-12-25）：
+
+| 原型包（现位于参考 module） | 非 core import | 结论 |
+| --- | --- | --- |
+| `examples/prototypes/value_and_errors` | 无（仅 `moonbitlang/core/json`） | 零 nop 依赖 → `nop-core` 自立 |
+| `examples/prototypes/eql_subset` | `@vae`（`entropy-cloud/nop-moonbit/examples/prototypes/value_and_errors`） | → 依赖 `nop-core` |
+| `examples/prototypes/enum_vm` | 无 | 现零依赖；目标 `nop-xlang` 见 §4 |
+| `examples/prototypes/delta_merge` | 无 | → 零 nop 依赖 |
+| `examples/prototypes/state_machine` | `@vae` | → 依赖 `nop-core` |
+| `examples/prototypes/ts_query` | 无 | → 零 nop 依赖（自持 SqlDesc/SqlValue/Dialect） |
+| `examples/prototypes/mqtt_codec` | `moonbitlang/core/json`、`moonbitlang/core/encoding/utf8` | → 零 nop 依赖 |
+| `examples/web/graphql_schema` | 无 | → `nop-graphql-schema` 自立 |
+| `examples/web/graphql_exec` | `@vae`、`@eql`、`@gql`、`moonbit-community/postgres/{client,pgpool,protocol}`、`moonbitlang/async`、`core/env`、`core/utf8` | 拆分后 `nop-graphql-exec` 取 `querydoc/validate/registry/exec`（用 `@vae`/`@gql`/`@pgpool`）；`adapter.mbt` + `db.mbt` → `nop-postgres`；`users.mbt` 留示例；测试拆分见下方基线表 |
+| `examples/web/pg_crud` | `@vae`、`@eql`、`moonbit-community/postgres/{client,pgpool,protocol}`、`moonbitlang/async`、`core/env`、`core/utf8` | `sqldesc_demo` 通用适配函数 + `db.mbt` 连接助手 → `nop-postgres`（`graphql_exec/adapter.mbt` + `graphql_exec/db.mbt` 合并）；`sqldesc_demo` 的 demo 函数、`users.mbt`、`main` 留示例 |
+
+可复跑命令（只读）：
+
+```bash
+cd /Volumes/data2/app/nop-moonbit
+for d in examples/prototypes/*/ examples/web/graphql_schema/ examples/web/graphql_exec/ examples/web/pg_crud/; do
+  echo "== $d"; grep -E '^\s*"[^"]+"' "$d/moon.pkg" 2>/dev/null; done
+grep -rn "@vae\.\|@eql\.\|@gql\." examples/prototypes examples/web | head
+```
+
+既有示例测试基线（2026-12-24 实测）与可移植性：
+
+| 来源（示例包/原型） | 测试数（示例内） | 后端基线 | 可移植到发布 module 的测试 |
+| --- | --- | --- | --- |
+| `value_and_errors` | 17 | 四后端通过 | 17 个可迁入 `nop-core`（按 §2 拆到 `value`/`error` 子包） |
+| `eql_subset` | 13 | 四后端通过 | 13 个可迁入 `nop-eql`（`@vae` import 改指 `nop-core`） |
+| `enum_vm` | 10 | 四后端通过 | **条件性**：选 §4 方案①才作为 `nop-xlang` 基线；方案②下不属 `nop-xlang` |
+| `delta_merge` | 8 | 四后端通过 | 8 个可迁入 `nop-delta` |
+| `state_machine` | 11 | 四后端通过 | 11 个可迁入 `nop-state-machine` |
+| `ts_query` | 9 | 四后端通过 | 9 个可作 `nop-timeseries-query` 起点；按 §2 注统一 SqlDesc/Value 时更新断言类型 |
+| `mqtt_codec` | 10 | 四后端通过 | 10 个可迁入 `nop-mqtt-codec` |
+| `graphql_schema` | 20 | wasm/wasm-gc/js/native 20/20 | 20 个可迁入 `nop-graphql-schema` |
+| `graphql_exec` | 7 | native/wasm 真库 7/7 | **仅 2 个可原样迁入 `nop-graphql-exec`**：`querydoc parser`（L38）与 `registry`（L124）离线自包含；`validator`（L72）与 `check_root_resolvers`（L141）依赖 `users.mbt` 的 `users_schema_text` → 测试改自带 schema 文本 fixture 后可作离线单测；3 个 live 测试（L177/L269/L320）依赖 `users.mbt`（`make_users_registry`/`ensure_users_schema`）与 `db.mbt` `with_pool`，属示例级不随模块迁。**提升后须新写**校验器/执行器/注册表的离线单测，不能声称原 7 个测试通过即覆盖新 module |
+| `pg_crud` | 9 | native/wasm 真库 9/9 | **0 个可原样迁入 `nop-postgres`**：全部依赖 `db.mbt` 的 `with_pool`/`with_client`，其中 1–8 还依赖 `users.mbt`；`nop-postgres` 提升时须新写适配层单测（placeholder 重写、`DecText`/`NumericDec`、`box_value`/`unbox_row`、`exec_values`）并保留示例级真库集成验证 |
+
+> 说明：上表数字是示例包内测试数（2026-12-24 实测）；`graphql_exec`/`pg_crud` 的既有测试大部分属于示例层（含 users/demo/真库接线），不能当作新发布 module 的现成测试基线（详见上表可移植列）。原型当前是参考 module 内的普通 package（无独立 `moon.mod`）；上表的 module 依赖是提升后的 `moon.mod` `import` 目标，不是现状 `moon.pkg` 的 import 写法；跨原型 import 需转换成 module 依赖声明（见规范 §4.3）。

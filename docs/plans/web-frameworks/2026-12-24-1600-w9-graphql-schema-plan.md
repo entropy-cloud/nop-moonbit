@@ -8,7 +8,7 @@ verify: [moon-check, moon-test, age-docs]
 # 2026-12-24-1600-w9-graphql-schema-plan GraphQL schema 子集 parser（手写 RD → enum AST）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M3-WI9（deps: W5 已交付 @5264eb0；W4 范围裁决为输入）
-> Related: `docs/moonbit-guide/08-web-frameworks/04-graphql-orm-status.md`（§2 白名单/排除清单）、`05-recommended-architecture.md` §3、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/04-graphql-orm-status.md`（§2 白名单/排除清单）、`05-recommended-architecture.md` §3、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

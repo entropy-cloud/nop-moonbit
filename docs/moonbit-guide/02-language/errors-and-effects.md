@@ -119,4 +119,4 @@ test "expected failure" {
 
 - 官方错误处理文档：`~/ai/moonbit/official/moonbit-docs/next/language/error-handling.md`
 - 可运行样例：`examples/errors/errors.mbt`（本仓库）
-- 规则速查：`docs/guides/moonbit-dev-guide.md` G8/G9/G20
+- 规则速查：`docs/architecture/moonbit-dev-guide.md` G8/G9/G20

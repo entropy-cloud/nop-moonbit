@@ -12,7 +12,7 @@ file     = .mbt/.mbt.md 源文件（只是包内的一段代码）
 ```
 
 - **文件名不是命名空间**：包内任意文件可以互相引用，声明可以在文件间自由移动（G1）。
-- **包名** = `moon.mod` 的 `name` + 相对路径。例如 `name = "nop/nop-moonbit"` 下 `src/lib` 的包名是 `nop/nop-moonbit/src/lib`。
+- **包名** = `moon.mod` 的 `name` + 相对路径。例如 `name = "entropy-cloud/nop-moonbit"` 下 `src/lib` 的包名是 `entropy-cloud/nop-moonbit/src/lib`。
 - **没有 `moon.pkg` 的目录不是包**（G2）。
 - 所有 `moon` 命令都在 module 根目录执行（或 `moon -C <dir>`）。
 
@@ -21,7 +21,7 @@ file     = .mbt/.mbt.md 源文件（只是包内的一段代码）
 本仓库实际内容：
 
 ```moonbit
-name = "nop/nop-moonbit"
+name = "entropy-cloud/nop-moonbit"
 version = "0.1.0"
 readme = "README.mbt.md"
 repository = ""
@@ -51,7 +51,7 @@ description = "..."
 
 ```moonbit
 import {
-  "nop/nop-moonbit/src/lib",
+  "entropy-cloud/nop-moonbit/src/lib",
   "moonbitlang/x/encoding" @enc,
 }
 

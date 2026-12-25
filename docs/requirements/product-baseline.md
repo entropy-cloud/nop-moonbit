@@ -15,7 +15,7 @@ Define the product baseline that guides implementation slices. This project may 
 
 The first complete loop should prove the formal end-to-end path:
 
-- 读 `docs/guides/moonbit-dev-guide.md` → 建包 → 写代码 → `moon test` → 修错
+- 读 `docs/architecture/moonbit-dev-guide.md` → 建包 → 写代码 → `moon test` → 修错
 - 读 `docs/roadmaps/moonbit-foundation-roadmap.md` → 选工作项 → plan → 执行 → 审计 → 日志
 
 This first loop is not a disposable prototype. Unsupported capabilities remain product areas whose implementation order is tracked outside stable design docs.

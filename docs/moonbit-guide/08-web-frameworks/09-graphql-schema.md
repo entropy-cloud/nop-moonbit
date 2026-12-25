@@ -106,7 +106,7 @@ Printer（`printer.mbt`）：`print_document : GDocument -> String`，输出规�
 
 ## 6. 四后端测试矩阵（实测）
 
-命令：`cd examples/web/graphql_schema && moon test --target <t> -p nop/nop-moonbit/examples/web/graphql_schema`
+命令：`cd examples/web/graphql_schema && moon test --target <t> -p entropy-cloud/nop-moonbit/examples/web/graphql_schema`
 
 | target | 结果 | 测试数 |
 | --- | --- | --- |

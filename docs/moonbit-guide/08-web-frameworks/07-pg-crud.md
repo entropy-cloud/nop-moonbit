@@ -50,8 +50,8 @@ export PATH="$HOME/.moon/bin:$PATH"
 cd examples/web/pg_crud
 moon run --target native .                                 # live smoke
 moon check --deny-warn                                     # exit 0
-moon test --target native -p nop/nop-moonbit/examples/web/pg_crud   # 9/9 全绿
-moon test --target wasm   -p nop/nop-moonbit/examples/web/pg_crud   # 9/9 全绿（moonrun）
+moon test --target native -p entropy-cloud/nop-moonbit/examples/web/pg_crud   # 9/9 全绿
+moon test --target wasm   -p entropy-cloud/nop-moonbit/examples/web/pg_crud   # 9/9 全绿（moonrun）
 ```
 
 - **真库环境登记**：PostgreSQL 17.9（Homebrew postgresql@17）监听 127.0.0.1:5432，本地 trust 连接（用户 abc 无密码），专用库 `web_frameworks_w7`（owner abc）。测试直连该库。
@@ -173,7 +173,7 @@ postgres.mbt 无 numeric（oid 1700）内建 codec。本示例双向自解：
 2. **参数类型按服务端推断做 accepts 检查**：`where id = $1`（serial→int4）绑 `Int64` 参数在 Bind 前本地 `WrongType`；未类型化参数的 `Int64` 只接受 int8。解法：显式 SQL cast（`$1::int8`、`limit $1::int8 offset $2::int8`）对齐 Value/Int64 的类型面。W10 适配器需把「Value 变体 → 列型 cast」纳入生成规则。
 3. **`Row::get_text(_name)` 不能读 Binary 格式列**（`WrongType`）；读非常量文本列的可靠形是服务端 cast `balance::text` + `String` FromSql（`is_text_type` 接受 text/varchar）。
 4. **`ClientError` 是 `pub suberror`**——包外只读、不能构造其变体；示例侧错误统一走本地 `PgCrudError`（`Invalid/ExpectedRow`）。
-5. **工具口径复录（承袭 W6）**：`moon test` 从包目录运行是 module 级全量；包级结果以 `-p nop/nop-moonbit/examples/web/pg_crud` 显式圈定。wasm 目标经 moonrun 宿主跑通（`moon test --target wasm` 全绿），无 module 级污染（126/125 行 total，0 failed）。
+5. **工具口径复录（承袭 W6）**：`moon test` 从包目录运行是 module 级全量；包级结果以 `-p entropy-cloud/nop-moonbit/examples/web/pg_crud` 显式圈定。wasm 目标经 moonrun 宿主跑通（`moon test --target wasm` 全绿），无 module 级污染（126/125 行 total，0 failed）。
 
 ## 9. W5 §7.2 对应与移交
 

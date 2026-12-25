@@ -1,6 +1,6 @@
 # MoonBit 指南验证记录
 
-> 对应 `docs/guides/moonbit-dev-guide.md` 的规则编号 G1–G30。每条规则给出样例或证据；无法在本地验证的明确标注。
+> 对应 `docs/architecture/moonbit-dev-guide.md` 的规则编号 G1–G30。每条规则给出样例或证据；无法在本地验证的明确标注。
 > 验证环境：`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`，MoonBit 核心库随工具链分发。
 > 本文件的计数是本仓库实测值；其他文档若复制这些数字，必须与本文件一致（不一致时以本文件为准）。
 
@@ -62,7 +62,7 @@ moon run examples/packages/app   # 输出 42
 | G27 | 泛型函数 `fn[T] name` | `examples/traits` 的 `pub fn[T : Shape] total_area(...)` | 通过 |
 | G28 | `#external` 与 `type` 分两行 | `examples/js_interop` 的 `#external` + `pub type JsObject`（仅 js 后端） | 通过 |
 | G29 | 空 trait 不保证自动实现 | `examples/traits` 的 `impl Marker for Tag`；不写 impl 时实测 E4018 | 通过 + 反例 |
-| G30 | 跨包引用 `"<module>/<包路径>"` | `cmd/main/moon.pkg` 引用 `nop/nop-moonbit/src/lib` | 通过 |
+| G30 | 跨包引用 `"<module>/<包路径>"` | `cmd/main/moon.pkg` 引用 `entropy-cloud/nop-moonbit/src/lib` | 通过 |
 
 ## 研究中观察到的反例（编译器真实报错）
 

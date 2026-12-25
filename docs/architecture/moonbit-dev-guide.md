@@ -40,7 +40,7 @@ nop-moonbit/
 
 - **G1**：按“包”组织代码，不要按文件名想象模块；也不要假设 `foo.mbt` 里的类型叫 `foo.Type`。
 - **G2**：新建目录若想成为包，必须放 `moon.pkg`；没有 `moon.pkg` 的子目录不属于任何包。
-- **G30 跨包引用**：在 `moon.pkg` 写 `import { "<module 名>/<包路径>", }`，代码里用 `@<默认别名>.<符号>`；默认别名 = 包路径最后一段，可用 `@alias` 覆盖（实例：`cmd/main/moon.pkg` 引用 `nop/nop-moonbit/src/lib`）。
+- **G30 跨包引用**：在 `moon.pkg` 写 `import { "<module 名>/<包路径>", }`，代码里用 `@<默认别名>.<符号>`；默认别名 = 包路径最后一段，可用 `@alias` 覆盖（实例：`cmd/main/moon.pkg` 引用 `entropy-cloud/nop-moonbit/src/lib`）。
 - 内部实现放 `internal/<name>/`：只有父包及其子目录能 import。
 - 可执行包写 `pkgtype(kind: "executable")`；默认是 library。
 - 只支持部分后端时写 `supported_targets = "native"` 之类的表达式。

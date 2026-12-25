@@ -10,11 +10,11 @@ Keep it current enough to route common work. Do not turn it into a full architec
 
 | Area | Path | Notes | Last Verified | Confidence |
 | --- | --- | --- | --- | --- |
-| MoonBit module manifest | `moon.mod` | module `nop/nop-moonbit`, `preferred_target = "wasm"`, dependencies live in its `import` block | 2026-12-21 | high |
+| MoonBit module manifest | `moon.mod` | module `entropy-cloud/nop-moonbit`, `preferred_target = "wasm"`, dependencies live in its `import` block | 2026-12-21 | high |
 | Library package | `src/lib/` | `backoff.mbt` + blackbox `backoff_test.mbt` + whitebox `backoff_wbtest.mbt` | 2026-12-21 | high |
-| Executable package | `cmd/main/` | imports `nop/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` | 2026-12-21 | high |
+| Executable package | `cmd/main/` | imports `entropy-cloud/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` | 2026-12-21 | high |
 | Verified examples | `examples/<topic>/` | `basics`, `traits`, `errors`, `testing`, `concurrency`, `js_interop`, `c_ffi`, `packages/{lib,app}` + 嵌套 module `registry`（`find examples -name moon.pkg` 为准）；每个都是带内联测试的包 | 2026-12-21 | high |
-| AI development guide | `docs/guides/moonbit-dev-guide.md` | normative MoonBit practice; rule ids G1–G30 | 2026-12-21 | high |
+| AI development guide | `docs/architecture/moonbit-dev-guide.md` | normative MoonBit practice; rule ids G1–G30 | 2026-12-21 | high |
 | Guide verification | `docs/references/moonbit-guide-verification.md` | rule → example → command mapping | 2026-12-21 | high |
 | MoonBit research | `docs/references/moonbit-research.md` | evidence-graded research questions RQ1–RQ7 | 2026-12-21 | high |
 | Project scan | `docs/input/project-scan.md` | real toolchain versions and command results | 2026-12-21 | high |
@@ -27,18 +27,18 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | Task Type | Start Here | Then Check | Verification | Last Verified | Confidence |
 | --- | --- | --- | --- | --- | --- |
 | Add a MoonBit package | new directory with `moon.pkg` | `moon.mod` (no change needed), importers | `moon check --deny-warn` | 2026-12-21 | high |
-| Add or change a guide rule | `docs/guides/moonbit-dev-guide.md` | rule id table, `examples/`, verification doc | `moon test --target all` + `node tools/check-doc-references.mjs` | 2026-12-21 | high |
+| Add or change a guide rule | `docs/architecture/moonbit-dev-guide.md` | rule id table, `examples/`, verification doc | `moon test --target all` + `node tools/check-doc-references.mjs` | 2026-12-21 | high |
 | Add a verified example | `examples/<topic>/moon.pkg` + `.mbt` | guide rule id it backs | `moon test examples/<topic>` | 2026-12-21 | high |
 | Add a dependency | `moon add owner/pkg` | `moon.mod` import block | `moon check --deny-warn` | 2026-12-21 | high |
 | Change toolchain/backend assumptions | `moon.mod` (`preferred_target`) | `docs/context/project-context.md`, guide §7 | `moon test --target all` | 2026-12-21 | high |
 | Change AGE doc guards | `tools/*.mjs` | pre-commit hook, CI `age-docs` job | `node tools/check-doc-references.mjs` etc. | 2026-12-21 | high |
-| Update roadmap/plan status | `docs/roadmaps/`, `docs/plans/` | `docs/guides/roadmap-authoring.md` | `node tools/plan-status.mjs --roadmap <file>` | 2026-12-21 | high |
+| Update roadmap/plan status | `docs/roadmaps/`, `docs/plans/` | `docs/age-guides/roadmap-authoring.md` | `node tools/plan-status.mjs --roadmap <file>` | 2026-12-21 | high |
 
 ## Large Or Fragile Files
 
 | Path | Risk | Preferred Approach |
 | --- | --- | --- |
-| `docs/guides/moonbit-dev-guide.md` | normative; rule ids are referenced by the verification doc | change the rule and its evidence together; never renumber silently |
+| `docs/architecture/moonbit-dev-guide.md` | normative; rule ids are referenced by the verification doc | change the rule and its evidence together; never renumber silently |
 | `docs/references/moonbit-guide-verification.md` | claims must match runnable examples | re-run `moon test --target all` before editing results |
 | `tools/plan-status.mjs`, `tools/consumer-ledger.mjs` | vendored AGE engine logic | do not edit; treat as upstream |
 | `tools/vendor/js-yaml.mjs` | vendored dependency | do not edit |
@@ -47,9 +47,9 @@ Keep it current enough to route common work. Do not turn it into a full architec
 
 ## Project-Specific Search Hints
 
-- Consumer plan inventory: `node tools/plan-status.mjs --list`; unfinished query: `--unfinished`. Use built-in Read tools for actual plan content. Delivery workflow: `docs/guides/roadmap-goal-execution.md`.
+- Consumer plan inventory: `node tools/plan-status.mjs --list`; unfinished query: `--unfinished`. Use built-in Read tools for actual plan content. Delivery workflow: `docs/age-guides/roadmap-goal-execution.md`.
 - MoonBit API discovery: `moon ide doc "<query>"` (better than grep), `moon ide outline .`, `moon ide peek-def <sym>`.
-- Guide rule anchors: `grep -n 'G[0-9]\\+' docs/guides/moonbit-dev-guide.md`.
+- Guide rule anchors: `grep -n 'G[0-9]\\+' docs/architecture/moonbit-dev-guide.md`.
 - Example inventory: `find examples -name 'moon.pkg'`.
 - Avoid editing generated files: `*.mbti` (`pkg.generated.mbti`), `_build/`.
 

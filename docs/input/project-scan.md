@@ -25,9 +25,9 @@ export PATH="$HOME/.moon/bin:$PATH"
 
 | Area | Path | Notes |
 | --- | --- | --- |
-| Module manifest | `moon.mod` | module `nop/nop-moonbit`, version `0.1.0`, `preferred_target = "wasm"` |
+| Module manifest | `moon.mod` | module `entropy-cloud/nop-moonbit`, version `0.1.0`, `preferred_target = "wasm"` |
 | Library package | `src/lib/` | `moon.pkg` empty (no imports); `backoff.mbt` + `_test.mbt` (blackbox) + `_wbtest.mbt` (whitebox) |
-| Executable package | `cmd/main/` | imports `nop/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` |
+| Executable package | `cmd/main/` | imports `entropy-cloud/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` |
 | Examples | `examples/` | verified snippets backing the dev guide (added in WI5) |
 | Docs workflow | `docs/` | AGE guides, context, roadmap, plans |
 

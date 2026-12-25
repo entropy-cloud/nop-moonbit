@@ -11,7 +11,7 @@ import {
   "moonbitlang/core/encoding/utf8" @utf8,
   "moonbitlang/core/env" @env,
   "moonbitlang/async" @async,
-  "nop/nop-moonbit/examples/prototypes/value_and_errors" @vae,
-  "nop/nop-moonbit/examples/prototypes/eql_subset" @eql,
-  "nop/nop-moonbit/examples/web/graphql_schema" @gql,
+  "entropy-cloud/nop-moonbit/examples/prototypes/value_and_errors" @vae,
+  "entropy-cloud/nop-moonbit/examples/prototypes/eql_subset" @eql,
+  "entropy-cloud/nop-moonbit/examples/web/graphql_schema" @gql,
 }

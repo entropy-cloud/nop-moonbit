@@ -8,7 +8,7 @@ verify: [moon-check, moon-test, moon-build, moon-fmt, age-docs]
 # 2026-12-21-2310-moonbit-foundation-bootstrap-plan MoonBit 开发基础与 AI 指南
 
 > Source: `docs/roadmaps/moonbit-foundation-roadmap.md`（用户目标：适配 AGE 模板、写 roadmap、深研 MoonBit、产出 AI 可用的 `moonbit-dev-guide`，再执行 roadmap）
-> Related: `docs/references/moonbit-research.md`、`docs/guides/moonbit-dev-guide.md`
+> Related: `docs/references/moonbit-research.md`、`docs/architecture/moonbit-dev-guide.md`
 
 ## Current Baseline
 
@@ -16,14 +16,14 @@ verify: [moon-check, moon-test, moon-build, moon-fmt, age-docs]
 - MoonBit 工具链已安装：`moon 0.1.20261207 (454d7df 2026-12-07)`、`moonc v1.0.0-rc2+ca74ebe6d (2026-12-04)`、`moonrun 0.1.20261207`，位于 `~/.moon/bin`；当前 shell 需要 `export PATH="$HOME/.moon/bin:$PATH"`。
 - 已有工作树（未提交）：`moon.mod`、`moon.pkg`、`src/lib/backoff.mbt`、`src/lib/backoff_test.mbt`、`src/lib/backoff_wbtest.mbt`、`cmd/main/`、`README.mbt.md`、`.gitignore`、`.github/workflows/check.yml`、本 roadmap 与计划文件。
 - `docs/input/project-scan.md` 已写出（真实命令与输出摘要）；`docs/context/project-context.md` 的验证命令已替换为真实命令。
-- `docs/references/moonbit-research.md`、`docs/guides/moonbit-dev-guide.md`、`docs/references/moonbit-guide-verification.md` 已产出；`examples/` 下的包（`find examples -name moon.pkg` 共 10 个）通过 `moon test --target all`，其中 `registry` 是嵌套 module（计数以 `docs/references/moonbit-guide-verification.md` 为准）。
+- `docs/references/moonbit-research.md`、`docs/architecture/moonbit-dev-guide.md`、`docs/references/moonbit-guide-verification.md` 已产出；`examples/` 下的包（`find examples -name moon.pkg` 共 10 个）通过 `moon test --target all`，其中 `registry` 是嵌套 module（计数以 `docs/references/moonbit-guide-verification.md` 为准）。
 - 缺口：指南里 `foreign_library` 与发布流程仍标 `[U]`（无样例）；G21 与 C FFI / `native-stub` 已由 `examples/registry`、`examples/c_ffi` 验证。
 
 ## Goals
 
 - 一个真实可验证的 MoonBit 模块骨架：`moon check --deny-warn` / `moon build` / `moon test --target all` / `moon fmt --check` 全部真实跑过。
 - `docs/references/moonbit-research.md`：有出处、面向 AI 的 MoonBit 知识库。
-- `docs/guides/moonbit-dev-guide.md`：面向 AI 的 MoonBit 开发指南（只讲易错点与工作流，不讲 AI 已能写对的语法）。
+- `docs/architecture/moonbit-dev-guide.md`：面向 AI 的 MoonBit 开发指南（只讲易错点与工作流，不讲 AI 已能写对的语法）。
 - `examples/`：指南关键结论对应的可编译、可测试样例。
 - `docs/references/moonbit-guide-verification.md`：指南断言 → 样例 → 命令结果的验证表。
 
@@ -37,7 +37,7 @@ verify: [moon-check, moon-test, moon-build, moon-fmt, age-docs]
 ## Task Route
 
 - Type: `implementation-only change`（含研究/文档）
-- Owner Docs: `docs/references/moonbit-research.md`、`docs/guides/moonbit-dev-guide.md`、`docs/context/project-context.md`
+- Owner Docs: `docs/references/moonbit-research.md`、`docs/architecture/moonbit-dev-guide.md`、`docs/context/project-context.md`
 - Skill Selection Basis: 研究用 `docs/skills/common/open-ended-audit-prompt.md` 的开放审计思路；收口用 `docs/skills/common/closure-audit-prompt.md`（由独立审计者使用）。
 
 ## Decisions
@@ -98,7 +98,7 @@ Exit Criteria:
 
 ## Phase 3 — AI-Oriented Dev Guide
 
-Targets: `docs/guides/moonbit-dev-guide.md`
+Targets: `docs/architecture/moonbit-dev-guide.md`
 
 - [x] Add: 使用方式与 60 秒决策树（先做什么、何时查哪节）
 - [x] Add: 项目/包布局、工具链工作流、语言必知事实、trait/derive、错误处理、测试、后端/FFI、依赖管理

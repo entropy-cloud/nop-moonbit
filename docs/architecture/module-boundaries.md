@@ -23,7 +23,7 @@ For each module or package family, capture:
 | `cmd/main` | thin executable shell (`fn main`) | `src/lib` | business logic, duplicated helpers | `docs/design/app-overview.md` |
 | `examples/<topic>` | executable evidence for guide rules | `src/lib`, `moonbitlang/core/*` | being imported by `src/lib` | `docs/references/moonbit-guide-verification.md` |
 | `docs/` | normative documentation and AI context | none (text only) | compiled code | `docs/index.md` |
-| `tools/` | AGE workflow tooling (Node ESM) | Node.js >= 18, vendored `js-yaml` | MoonBit packages | `docs/guides/plan-authoring-and-execution.md` |
+| `tools/` | AGE workflow tooling (Node ESM) | Node.js >= 18, vendored `js-yaml` | MoonBit packages | `docs/age-guides/plan-authoring-and-execution.md` |
 | `.githooks/` | commit-time doc guards | `tools/*.mjs`, Node.js | network access | `docs/context/project-context.md` |
 
 Application shells: `cmd/main` is the only executable package.

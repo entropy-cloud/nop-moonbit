@@ -6,7 +6,7 @@ Record the current supported implementation baseline for `nop-moonbit`.
 
 ## Baseline
 
-- Runtime shape: MoonBit module `nop/nop-moonbit` compiled by `moonc` to four backends (wasm, wasm-gc, js, native); a library package `src/lib`, a CLI package `cmd/main`, and verified example packages under `examples/`.
+- Runtime shape: MoonBit module `entropy-cloud/nop-moonbit` compiled by `moonc` to four backends (wasm, wasm-gc, js, native); a library package `src/lib`, a CLI package `cmd/main`, and verified example packages under `examples/`.
 - Frontend stack: none (no browser UI; `js` backend exists for portability, not for a web app).
 - Backend stack: MoonBit toolchain `moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d` / `moonrun 0.1.20261207` installed at `~/.moon`; Node.js >= 18 only for the AGE documentation tooling under `tools/`.
 - State management approach: not applicable (no application state layer; MoonBit values are GC-managed and mutable through references where the type allows it).

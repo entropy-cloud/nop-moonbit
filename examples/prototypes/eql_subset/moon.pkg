@@ -1,3 +1,3 @@
 import {
-  "nop/nop-moonbit/examples/prototypes/value_and_errors" @vae,
+  "entropy-cloud/nop-moonbit/examples/prototypes/value_and_errors" @vae,
 }

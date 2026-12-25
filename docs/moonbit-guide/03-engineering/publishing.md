@@ -30,7 +30,7 @@ moon package            # 生成包
 ```
 
 - 确认没有把 `_build/`、`.mooncakes/`、`_tmp/`、密钥、测试产物打进去。
-- `.gitignore` 不会自动决定打包内容，`--list` 是唯一可信的检查。
+- 打包内容默认遵循 `.gitignore` 规则；同一目录若有 `.moonignore`，则由 `.moonignore` 替代该目录的 `.gitignore`（不合并）。`_build/`（module 根）永远排除；默认排除以 `.` 开头的文件/目录。`moon package --list` 是查看最终清单的入口。
 
 ## 3. 账号与发布
 

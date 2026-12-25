@@ -117,7 +117,7 @@ warren 经 `moon install moonbit-community/warren` 安装（解析 **0.6.1**；`
 | `warren build --browser-entry browser --server-entry server`（server wasm 默认） | ✅（**本 WI 内完成于 bundle 依赖接入前**） | `dist/` 产物：`index.html`（warren 生成/更新，含 `/index.js` 引用）、`index.js`（浏览器 bundle，~157KB）、`server.wasm`（~645KB）；启动命令 `cd dist && moon run server.wasm` 实测：SSR `/` + `/api/notes` 均 200 |
 | `warren build --browser-entry browser --server-entry server --server-target native` | ✅ | `dist/`：`index.html` + `index.js` + `server.exe`；从 `dist/` 运行实测 SSR/api 200（bundle 依赖下非 bundled 二进制 `@bundle.open_self()` 返回 None，回退磁盘 `dist` 静态资产） |
 | `warren build --browser-entry browser --server-entry server --bundle` | ✅（需 `server/moon.pkg.in`，§4.1） | `dist/` 仅 `server.exe` 单执行体；**从任意工作目录运行**（`/tmp` 下实测）SSR `/` 200、`/index.js` 200（160986 B 内嵌资产）、`/styles.css` 200（public 内嵌）、`/api/notes` 200——零 warren/moon 依赖自持服务 |
-| `warren build --browser-entry browser --server-entry server`（bundle 依赖接入后重试 wasm） | ❌ 原文：`Failure: build.mbt:187:5-187:22@moonbit-community/warren FAILED: Error: Package 'nop/nop-moonbit/examples/web/fullstack_notes/server' does not support target backend 'wasm'. Supported backends: [native]` | bundle/wasm 分发互斥，见 §4.1 |
+| `warren build --browser-entry browser --server-entry server`（bundle 依赖接入后重试 wasm） | ❌ 原文：`Failure: build.mbt:187:5-187:22@moonbit-community/warren FAILED: Error: Package 'entropy-cloud/nop-moonbit/examples/web/fullstack_notes/server' does not support target backend 'wasm'. Supported backends: [native]` | bundle/wasm 分发互斥，见 §4.1 |
 
 ### 4.1 warren 0.5.0 → 0.6.1 工作流断代（升级面核心发现）
 
@@ -150,7 +150,7 @@ warren 经 `moon install moonbit-community/warren` 安装（解析 **0.6.1**；`
 
 | 目标 | 结果 | 实测原文/要点 |
 | --- | --- | --- |
-| native | ✅ 全绿 | `moon check --deny-warn`（示例目录）exit 0；`moon test --target native -p nop/nop-moonbit/examples/web/fullstack_notes/server` → `Total tests: 4, passed: 4, failed: 0.`；`moon run --target native server` live smoke：SSR `/`（notes 项 + 挂载锚 + `/index.js`）与 `/api/notes`、`/api/di/notes-count` 均 200。bundle native 单执行体另经 warren `--bundle` 实测（§4） |
+| native | ✅ 全绿 | `moon check --deny-warn`（示例目录）exit 0；`moon test --target native -p entropy-cloud/nop-moonbit/examples/web/fullstack_notes/server` → `Total tests: 4, passed: 4, failed: 0.`；`moon run --target native server` live smoke：SSR `/`（notes 项 + 挂载锚 + `/index.js`）与 `/api/notes`、`/api/di/notes-count` 均 200。bundle native 单执行体另经 warren `--bundle` 实测（§4） |
 | classic wasm（moonrun 宿主） | ⚠️ 分发行本 WI 内实测成立，接入 bundle 后 in-tree 构建被上游声明阻塞 | 接入 `moonbit-community/bundle`（native-only）前：`warren build`（server wasm 默认）产出 `dist/server.wasm`，`cd dist && moon run server.wasm` 实测 SSR/api 200；接入后 `warren build` wasm 报 `does not support target backend 'wasm'. Supported backends: [native]`（原文见 §4 表）。与 W5 §6「moonback 服务端 wasm 可用、bundle 为 native-only」两条上游事实的组合结果一致 |
 | js | ❌ 服务端 / ✅ 浏览器入口 | 服务端承 W2 §1.5（core/async http 无 js，moonback 随之）；**browser 入口 js 构建实测 ✅**——warren dev/build 均以 `--target js` 构建本示例 `browser/` 包成功（rabbita 0.20.0 js 面）。js 残留为「浏览器客户端可构建、无服务端」 |
 | wasm-gc | ❌ | 承 W3 §4/W2 §6.5 切分线：core/async http server 仅 `["native","wasm"]`，wasm-gc 不在编译面；本示例未另测（矩阵行保持 W5 §6 原判） |

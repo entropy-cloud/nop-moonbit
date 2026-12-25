@@ -69,7 +69,7 @@ audit-rounds: 0
 ## Framework / Platform Reuse
 
 - **MoonBit toolchain**：`moon check --deny-warn`、`moon test --target all`、`moon ide`、`moon explain`。
-- **已有指南**：`docs/guides/moonbit-dev-guide.md`（G1–G30）与 `docs/moonbit-guide/`（基础、平台、应用、移植对标）。
+- **已有指南**：`docs/architecture/moonbit-dev-guide.md`（G1–G30）与 `docs/moonbit-guide/`（基础、平台、应用、移植对标）。
 - **本地语料**：`~/ai/moonbit`（MoonBit 生态）、`~/app/nop-entropy`、`~/app/nop-app-erp`、`~/app/nop-app-iot`、`nop-chaos-flux`（当前会话的 workspace 之外用绝对路径）。
 - **AGE 工作流**：roadmap/plan/audit/log 的格式与门禁。
 

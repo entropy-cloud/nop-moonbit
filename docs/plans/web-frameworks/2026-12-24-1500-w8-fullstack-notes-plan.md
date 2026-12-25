@@ -8,7 +8,7 @@ verify: [moon-check, moon-test, age-docs]
 # 2026-12-24-1500-w8-fullstack-notes-plan 示例：fullstack 参考（SSR + hydration，warren 工作流变体）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M2-WI8（deps: W5 已交付 @5264eb0）
-> Related: `docs/moonbit-guide/08-web-frameworks/02-server-models.md`（§3/§4 moonback+warren 深读）、`05-recommended-architecture.md` §7.3、`07-pg-crud.md` §8/§9（dual-scheduler + pool-TypedKey 移交）、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/02-server-models.md`（§3/§4 moonback+warren 深读）、`05-recommended-architecture.md` §7.3、`07-pg-crud.md` §8/§9（dual-scheduler + pool-TypedKey 移交）、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

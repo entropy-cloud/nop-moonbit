@@ -63,7 +63,7 @@ Rules:
 | Area | Rule | Required Evidence |
 | --- | --- | --- |
 | MoonBit 工具链/依赖基线（`moon.mod`、`moon.pkg` 的 target 与 import 块） | plan-first | `docs/architecture/system-baseline.md` + `moon test --target all` |
-| AI 开发指南的规范性规则（`docs/guides/moonbit-dev-guide.md` 的 G 规则） | plan-first | `docs/references/moonbit-guide-verification.md` 中的样例验证 |
+| AI 开发指南的规范性规则（`docs/architecture/moonbit-dev-guide.md` 的 G 规则） | plan-first | `docs/references/moonbit-guide-verification.md` 中的样例验证 |
 | AGE 工作流引擎与门禁（`tools/*.mjs`、`.githooks/`） | ask first | owner doc + 对应 doc guard 实跑 |
 | roadmap/plan 状态面（复选框、receipt） | plan-first | 闭包审计结论 |
 | 对外发布（`moon publish`、注册表账号、mooncakes.io） | ask first | owner doc + 人工明确同意 |

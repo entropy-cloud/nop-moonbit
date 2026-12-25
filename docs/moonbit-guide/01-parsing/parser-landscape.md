@@ -66,7 +66,7 @@ MoonBit 社区里四条路线都已有成熟实现，且各有清晰的适用面
 - **事件流 API**：`EventKind` 是 enum（`Start(XmlElement)`、`End(String)`、`Empty`、`Text`、`CData`、`Comment`、`PI(target~, data~)`、`Decl(...)`），`Reader` 是可变状态机，逐个产出事件。这是「pull parser」而不是一次性建树，适合大文档。
 - **Reader 显式保存位置状态**：`pos`、`offset`、`line`、`column`、`tag_stack`、`seen_root`、`seen_doctype`、`entities`、`entity_expansion_remaining`（防实体膨胀攻击）、`namespace_aware`、`default_attributes`。
 - **一致性测试驱动**：`w3c_conformance_test.mbt` 14,744 行，直接以 W3C 测试套件为准。这是移植文档格式解析器时最值得复制的方法。
-- 字符串按 `Array[Char]` 处理（`input.to_array()`），注意这会复制；对超大文档应改用 `StringView`（见 `docs/guides/moonbit-dev-guide.md` G16）。
+- 字符串按 `Array[Char]` 处理（`input.to_array()`），注意这会复制；对超大文档应改用 `StringView`（见 `docs/architecture/moonbit-dev-guide.md` G16）。
 
 ### 1.3 MoonBit 官方解析器：双解析器并存
 

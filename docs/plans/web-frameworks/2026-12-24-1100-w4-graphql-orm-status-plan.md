@@ -8,7 +8,7 @@ verify: [age-docs]
 # 2026-12-24-1100-w4-graphql-orm-status-plan GraphQL/ORM 现状裁决（自研范围 + ORM 复用面）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M1-WI4（deps: W1 已交付 @4c0c044）
-> Related: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

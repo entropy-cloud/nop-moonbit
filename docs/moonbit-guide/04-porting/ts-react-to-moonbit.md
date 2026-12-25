@@ -120,6 +120,6 @@ extern "js" fn get_title(obj : JsObject) -> String =
 ## 8. 证据
 
 - nop-chaos-flux 包结构：`packages/*/package.json`、`packages/*/src`（实测行数）
-- MoonBit 语言规则：`docs/guides/moonbit-dev-guide.md`
+- MoonBit 语言规则：`docs/architecture/moonbit-dev-guide.md`
 - FFI：`docs/moonbit-guide/03-engineering/ffi-and-backends.md`
 - 解析器生态：`docs/moonbit-guide/01-parsing/parser-landscape.md`

@@ -8,7 +8,7 @@ verify: [moon-check, moon-test, age-docs]
 # 2026-12-24-1700-w10-graphql-exec-plan GraphQL executor + resolver 显式注册表 + postgres resolver 原型
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M3-WI10（deps: W9 已交付 @5b1b695、W7 已交付 @dec0644）
-> Related: `docs/moonbit-guide/08-web-frameworks/09-graphql-schema.md`（W10 对接面）、`03-data-access.md`（§6 缺口清单）、`05-recommended-architecture.md` §3/§5、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/09-graphql-schema.md`（W10 对接面）、`03-data-access.md`（§6 缺口清单）、`05-recommended-architecture.md` §3/§5、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

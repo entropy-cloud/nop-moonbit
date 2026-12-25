@@ -5,7 +5,7 @@
 
 ## 场景 / Scenario
 
-`docs/guides/moonbit-dev-guide.md` 第一版由“记忆 + 官方文档片段”写成。独立闭包审计逐条编译后发现 4 条 blocking 事实错误：
+`docs/architecture/moonbit-dev-guide.md` 第一版由“记忆 + 官方文档片段”写成。独立闭包审计逐条编译后发现 4 条 blocking 事实错误：
 
 - `map["port"] catch { ... }`：Map 缺 key 是 panic，不是 raise；
 - `@strconv.parse_int`：`strconv` 包存在但为空，正确 API 是 `@string.parse_int`；

@@ -162,4 +162,4 @@ MoonBit 侧参考实现：
 | Delta 合并 | `~/app/nop-entropy/nop-kernel/nop-xlang/src/main/java/io/nop/xlang/delta/` |
 | 作用域 | `~/app/nop-entropy/nop-kernel/nop-xlang/src/main/java/io/nop/xlang/scope/` |
 | MoonBit 解析器参考 | `~/ai/moonbit/official/parser/README.md`、`~/ai/moonbit/official/core/json/` |
-| MoonBit 语言规则 | `docs/guides/moonbit-dev-guide.md`（G1–G30） |
+| MoonBit 语言规则 | `docs/architecture/moonbit-dev-guide.md`（G1–G30） |

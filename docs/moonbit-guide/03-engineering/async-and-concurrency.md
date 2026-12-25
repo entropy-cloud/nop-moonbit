@@ -10,6 +10,34 @@
 - `async fn` 默认可 raise；不要加 `raise`，只在必须不抛错时加 `noraise`。
 - 取消（cancellation）是编译器的独立信号，**不是** `suberror`；`catch` 抓不到它。
 - 后端差异：async 测试在 wasm-gc 上被标 unsupported（其它后端可跑）`[V]`。
+- **运行时是单线程协作式**（`moonbitlang/core/async` README）`[S]`：没有用户态 OS 线程；没有挂起点的代码是原子的；长计算或阻塞 I/O 会卡住整个程序；取消只发生在挂起点；运行时内部可能用 OS 线程完成 I/O。`Mutex`/`Semaphore`/`CondVar` 是**任务间**同步原语，不是线程锁。
+- 官方支持矩阵：native 与 wasm 完整支持；JS 为浏览器兼容的有限集合（HTTP 走 fetch）；**wasm-gc 不支持**。
+
+## 1.1 系统能力在哪里（与 Rust std 对照）
+
+MoonBit 的系统能力不在 core 顶层，而是集中在 `moonbitlang/core/async`（需要逐包 import）：
+
+| 能力 | MoonBit | Rust std 对照 |
+| --- | --- | --- |
+| 文件/目录 I/O | `async/fs`（另有 `moonbitlang/x/fs`） | `std::fs` |
+| TCP/UDP socket | `async/socket`（另有 `tonyfettes/socket.mbt` 等） | `std::net` |
+| 进程 | `async/process`、`async/shell` | `std::process` |
+| 标准输入输出 | `async/stdio` | `std::io` |
+| HTTP/HTTPS 客户端与服务端 | `async/http`（含 CONNECT 代理） | 无（需 crate） |
+| WebSocket | `async/websocket` | 无（需 crate） |
+| TLS | `async/tls`（OpenSSL/Schannel） | 无（需 crate） |
+| 信号 | `async/signal` | `std::os` 部分 |
+| 任意 fd 接入事件循环 | `async/raw_fd`（仅 native） | `std::os::fd` |
+| 环境变量/参数 | `core/env`、`core/argparse` | `std::env` |
+| 路径 | `core/path` | `std::path` |
+| URL | `core/net/url` | 无（需 crate） |
+| 时间/日期 | `moonbitlang/x/time`（core 无时间包） | `std::time` |
+| 线程 | **无用户态线程 API**；async 内部有线程池 | `std::thread` |
+| 同步原语 | async 的 `Mutex`/`Semaphore`/`CondVar`（任务间） | `std::sync`（线程间） |
+| 内存/指针/FFI | `extern "C"`、`moonbit.h`、`Bytes`/`FixedArray` | `std::ffi`、`std::ptr` |
+| WASI | `wasip1` 包（wasm 后端的文件/环境等） | wasm32-wasi target |
+
+一句话：**底层能力并不缺，只是分布不同**——I/O 在 `async`，平台差异靠后端与 FFI，线程不是用户可见的并发单位。
 
 ## 2. 最小例子
 

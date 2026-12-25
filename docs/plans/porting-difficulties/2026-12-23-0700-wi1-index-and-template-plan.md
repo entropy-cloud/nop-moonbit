@@ -8,7 +8,7 @@ verify: [moon-check, age-docs]
 # 2026-12-23-0700-wi1-index-and-template-plan 移植难点文档集骨架（索引 + 难点模板）
 
 > Source: `docs/roadmaps/porting-difficulties-roadmap.md` M1-WI1（用户 2026-12-23 目标）
-> Related: `docs/moonbit-guide/index.md`、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/index.md`、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

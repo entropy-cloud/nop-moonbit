@@ -8,7 +8,7 @@ verify: [age-docs]
 # 2026-12-24-0800-w1-ecosystem-matrix-plan MoonBit Web 生态能力矩阵
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M1-WI1（用户 2026-12-24 目标）
-> Related: `docs/moonbit-guide/index.md`、`docs/moonbit-guide/07-porting-difficulties/index.md`、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/index.md`、`docs/moonbit-guide/07-porting-difficulties/index.md`、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

@@ -1,6 +1,6 @@
 // MoonBit module manifest for nop-moonbit.
 // Docs: https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html
-name = "nop/nop-moonbit"
+name = "entropy-cloud/nop-moonbit"
 
 version = "0.1.0"
 

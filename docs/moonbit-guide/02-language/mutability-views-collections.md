@@ -90,4 +90,4 @@ test "mutability" {
 
 - 可运行样例：`examples/basics/basics.mbt`
 - 官方文档：`~/ai/moonbit/official/moonbit-docs/next/language/fundamentals.md`
-- 规则速查：`docs/guides/moonbit-dev-guide.md` G14/G15/G16/G26
+- 规则速查：`docs/architecture/moonbit-dev-guide.md` G14/G15/G16/G26

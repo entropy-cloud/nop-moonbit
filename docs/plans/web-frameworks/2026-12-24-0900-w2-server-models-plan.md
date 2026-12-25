@@ -8,7 +8,7 @@ verify: [age-docs]
 # 2026-12-24-0900-w2-server-models-plan 服务端模型深读（async/http handler 形态 · moonback 路由会话 · warren 工作流）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M1-WI2（deps: W1 已交付 @4c0c044）
-> Related: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/01-ecosystem-matrix.md`、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

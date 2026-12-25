@@ -8,7 +8,7 @@ verify: [age-docs]
 # 2026-12-24-1200-w5-recommended-architecture-plan 推荐方案总纲（分层架构裁决 + 否决理由 + 后端矩阵）
 
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` M2-WI5（deps: W2/W3/W4 已交付 @ab6a7c8）
-> Related: `docs/moonbit-guide/08-web-frameworks/02-server-models.md`、`03-data-access.md`、`04-graphql-orm-status.md`、`docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/moonbit-guide/08-web-frameworks/02-server-models.md`、`03-data-access.md`、`04-graphql-orm-status.md`、`docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

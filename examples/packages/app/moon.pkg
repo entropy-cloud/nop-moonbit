@@ -1,5 +1,5 @@
 import {
-  "nop/nop-moonbit/examples/packages/lib",
+  "entropy-cloud/nop-moonbit/examples/packages/lib",
 }
 
 pkgtype(kind: "executable")

@@ -99,7 +99,7 @@ pub fn ResolverRegistry::size(self) -> Int
 
 ## 6. 测试矩阵（实测）
 
-命令：`cd examples/web/graphql_exec && moon test --target <t> -p nop/nop-moonbit/examples/web/graphql_exec`（真库 PostgreSQL 17.9 @127.0.0.1:5432/web_frameworks_w7，`PG_EXEC_URL` 可注入）。
+命令：`cd examples/web/graphql_exec && moon test --target <t> -p entropy-cloud/nop-moonbit/examples/web/graphql_exec`（真库 PostgreSQL 17.9 @127.0.0.1:5432/web_frameworks_w7，`PG_EXEC_URL` 可注入）。
 
 | target | 结果 | 测试数 |
 | --- | --- | --- |

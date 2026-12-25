@@ -15,3 +15,5 @@
 - Bookkeeping: 新建 `docs/plans/moonbit-guide/2026-12-22-1200-moonbit-guide-corpus-plan.md` 与 `docs/audits/2026-12-22-moonbit-guide-audit.md`；roadmap 写入两轮审计 receipt、`audit-rounds: 2`、勾选 WI1–WI9（9/11；WI10 等第三轮接受，WI11 delivery commit 待用户确认）。
 - Follow-up: 第三轮确认审计 `guide-auditor-3` 已派发。
 - Audit round 3: `guide-auditor-3` **pass**（记账、P2、机械门全部确认；cold start 闭环）。roadmap 勾选 WI10（10/11），`audit-rounds: 3`，`Deep Audit Record` 有 accepted `findings=none` receipt。唯一剩余 WI11 是 delivery commit（等用户确认）。
+- Closure: M7 文档工作 WI12–WI39 全部交付并勾选。审计共 7 轮（第 4–7 轮见 `docs/audits/2026-12-22-moonbit-guide-audit.md`），最后一轮 reject 但无 blocking，findings 已逐项修复并核验；协调者裁定收口，未再追加第 8 轮确认审计。剩余已知细节类差异记录在审计文档，不影响技术内容。
+- Coverage: moonbit-guide 现有 49 个文件，覆盖 nop-entropy 的 37 个模块 owner doc 面与 54 个核心指南中的主要主题，以及 nop-app-erp / nop-app-iot 的技术栈。

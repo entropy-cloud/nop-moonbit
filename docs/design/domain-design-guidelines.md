@@ -12,14 +12,14 @@ Use it when the project has more than a few business domains and a reader needs 
 
 | Domain area | Owner Doc | Owns |
 | --- | --- | --- |
-| MoonBit 语言实践 | `docs/guides/moonbit-dev-guide.md` | 规则 G1–G30、工作流、常见错误 |
+| MoonBit 语言实践 | `docs/architecture/moonbit-dev-guide.md` | 规则 G1–G30、工作流、常见错误 |
 | MoonBit 证据 | `docs/references/moonbit-research.md`、`docs/references/moonbit-guide-verification.md` | 研究问题、证据等级、规则验证结果 |
 | 项目身份与验证命令 | `docs/context/project-context.md` | 项目名、技术基线、真实命令 |
 | 代码路由 | `docs/context/codebase-map.md` | 入口、常见变更路径、脆弱文件 |
 | 自主性边界 | `docs/context/ai-autonomy-policy.md` | autonomy 等级、受保护区 |
 | 技术基线 | `docs/architecture/system-baseline.md` | 运行时形状、依赖方向、稳定规则 |
 | 应用表面 | `docs/design/app-overview.md` | CLI/库/文档/样例四种表面 |
-| 工作流 | `docs/guides/roadmap-authoring.md`、`roadmap-goal-execution.md`、`plan-authoring-and-execution.md` | roadmap/plan/审计的格式与流程 |
+| 工作流 | `docs/age-guides/roadmap-authoring.md`、`roadmap-goal-execution.md`、`plan-authoring-and-execution.md` | roadmap/plan/审计的格式与流程 |
 
 ## Cross-Domain Attribution
 

@@ -1,7 +1,7 @@
 # MoonBit 使用介绍（移植视角）
 
 > 何时读我：第一次在本工作区写 MoonBit，或需要一个 5 分钟的“这个语言/生态长什么样”的总览，再决定读哪篇专题文档。
-> 本文是 `docs/moonbit-guide/` 的总入口之一；规则级的速查见 `docs/guides/moonbit-dev-guide.md`（G1–G30）。
+> 本文是 `docs/moonbit-guide/` 的总入口之一；规则级的速查见 `docs/architecture/moonbit-dev-guide.md`（G1–G30）。
 
 ## 1. MoonBit 是什么
 
@@ -62,5 +62,5 @@ cd my_project && moon check --deny-warn && moon test
 
 1. 先读本文件，建立总览。
 2. 按任务查 [index.md](index.md)：它按「任务 / 主题 / 关键词 / 文档」四种方式路由。
-3. 写代码时把 `docs/guides/moonbit-dev-guide.md` 的 G1–G30 当规则速查；本目录的专题文档负责“为什么”和“移植时怎么选”。
+3. 写代码时把 `docs/architecture/moonbit-dev-guide.md` 的 G1–G30 当规则速查；本目录的专题文档负责“为什么”和“移植时怎么选”。
 4. 每条“必须/禁止”结论都标了证据等级：`[V]` 本仓库实测、`[S]` 官方文档/源码、`[U]` 未验证。

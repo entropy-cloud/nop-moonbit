@@ -12,7 +12,7 @@ verify: [moon-check, moon-test, age-docs]
 
 ## Current Baseline
 
-- `docs/moonbit-guide/` 已建成：索引、README、介绍与 22 篇内容文档；全部登记在 `index.md` 的四种路由中。
+- `docs/moonbit-guide/` 已建成：索引、README、介绍与内容文档（实时清单以 `index.md` 为准）；全部登记在 `index.md` 的四种路由中。
 - `docs/moonbit-guide` 已纳入 `tools/check-doc-references.mjs` 的 DOC_ROOTS。
 - 独立深度审计已执行两轮：第一轮 reject（4 major + 5 minor，无 blocking），修复后第二轮 reject（仅 roadmap 记账 + 3 条 P2）。
 - 本轮修复了第二轮的全部 P2，并完成 roadmap 记账。

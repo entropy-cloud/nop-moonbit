@@ -1,7 +1,7 @@
 # Java 生态 → MoonBit 对标
 
 > 何时读我：把 nop-entropy（Java/Spring）的代码翻译成 MoonBit，或判断某个 Java 惯用法在 MoonBit 里应换成什么时。
-> 证据：`docs/guides/moonbit-dev-guide.md`（G1–G30，`[V]` 实测）、`~/ai/moonbit/official/moonbit-docs`（`[S]`）。标记 `[V]` 本仓库实测、`[S]` 官方文档、`[U]` 未验证。
+> 证据：`docs/architecture/moonbit-dev-guide.md`（G1–G30，`[V]` 实测）、`~/ai/moonbit/official/moonbit-docs`（`[S]`）。标记 `[V]` 本仓库实测、`[S]` 官方文档、`[U]` 未验证。
 
 ## 0. 心智模型差异
 
@@ -128,7 +128,7 @@ Java 生态最不能直译的部分：
 
 ## 8. 证据
 
-- MoonBit 规则：`docs/guides/moonbit-dev-guide.md`
+- MoonBit 规则：`docs/architecture/moonbit-dev-guide.md`
 - 可见性/包：`~/ai/moonbit/official/moonbit-docs/next/language/packages.md`
 - trait/方法：`~/ai/moonbit/official/moonbit-docs/next/language/methods.md`
 - 错误：`~/ai/moonbit/official/moonbit-docs/next/language/error-handling.md`

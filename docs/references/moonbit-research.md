@@ -72,7 +72,7 @@
 - 形式化/验证：`moon prove`、`moonbitlang-community/moonbit-proof`、`docs` 里的 verification 章节。
 - AI Agent 工具：`moonbitlang/openseek`、`moonbitlang/maria`、`kkkiio/pi.mbt`、`moonbitstack/moonmcp`、`moonbitstack/moonkoog`、`colmugx/acp.mbt`。
 
-### RQ7 AI 最容易写错的点（汇总，详见 `docs/guides/moonbit-dev-guide.md`）
+### RQ7 AI 最容易写错的点（汇总，详见 `docs/architecture/moonbit-dev-guide.md`）
 
 1. 黑盒测试里不写 `@pkg.` 前缀 → `test_unqualified_package` 警告，`--deny-warn` 下直接失败。[V]
 2. `impl Trait for Type` 后直接用 `x.method()` → E4015，需要 `extend Type with Trait::{method}`。[S]
