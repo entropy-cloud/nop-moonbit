@@ -20,7 +20,8 @@ Keep the two normative kinds apart so placement stays predictable:
 
 - **`docs/age-guides/`** — the AGE method itself: workflow, planning/audit procedure, and record formats (roadmap, plan, log, lesson, bug, discussion). Project-independent.
 - **`docs/architecture/`** — this project's technical structure and cross-cutting rules: system baseline, module boundaries, coding conventions, language/toolchain rules, package naming/publishing standards.
-- **`docs/manuals/`** — project-authored operational material: runbooks, walkthroughs, field guides, domain tutorials (the HOW-TO for working on THIS project).
+- **`docs/manuals/`** — project-authored operational material: runbooks, walkthroughs, field guides, domain tutorials (the HOW-TO for working on THIS project) — **internal** audience.
+- **`guide/`** (top level, NOT under docs/) — consumer-facing product documentation for repos whose output is consumed or implemented by others: `dev-guide/` (extend the product), `user-guide/` (use the product, incl. tutorials), `impl-guide/` (deploy/deliver the product) — **external** audience (implementers, secondary developers, end users). Audience test: after finishing the doc, who benefits — this repo's builders (→ docs/) or the product's consumers (→ guide/)?
 - **`docs/references/`** — material collected from outside (transcriptions, corpus/vendor research, external stack guides) — provenance is external; may lag its upstream.
 - **`docs/design/`** — app-layer product behavior only.
 - **`docs/context/`** — the smallest mandatory read-first orientation; never long how-to guides.
