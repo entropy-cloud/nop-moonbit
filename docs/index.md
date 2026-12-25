@@ -70,12 +70,15 @@ Default skeleton:
 - `docs/requirements/` - synthesized implementation-ready requirements
 - `docs/design/` - stable app-layer owner docs
 - `docs/architecture/` - stable technical owner docs + cross-cutting technical standards (coding / MoonBit / package naming)
-- `docs/manuals/` - project-authored operational manuals/runbooks/tutorials (created on demand)
+- `docs/handbook/` - project-authored operational handbook/runbooks/tutorials (created on demand)
 - `docs/references/` - reference material collected from outside (created on demand)
 - `docs/audits/` - stored audit records
 - `docs/analysis/` - investigations and tradeoffs
 - `docs/lessons/` - durable engineering lessons
 - `docs/bugs/` - regression history and root-cause notes
+- `docs/issues/` - unresolved-issue intake, one `ISS-NNNN-<slug>.md` per problem (`docs/age-guides/issue-writing.md`; on demand)
+- `docs/registries/` - manually maintained machine-readable authoritative registries with schema + validator (on demand)
+- `docs/generated/` - derived read-only indexes/reports, regenerable, never hand-edited (on demand)
 - `docs/logs/` - dated implementation memory
 - `docs/skills/common/` (+ your shelf) - reusable prompts and playbooks
 - `docs/moonbit-guide/` - 分门别类的 MoonBit 惯用法文档（入口 `docs/moonbit-guide/index.md`）
