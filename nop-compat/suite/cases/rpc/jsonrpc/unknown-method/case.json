@@ -1,0 +1,33 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "rpc:jsonrpc#unknown-method",
+  "title": "authenticated JSON-RPC call of an unknown method is rejected at the transport layer with an empty body",
+  "surface": "rpc",
+  "feature": "jsonrpc",
+  "scenario": "unknown-method",
+  "steps": [
+    {
+      "id": "request",
+      "action": "rpc.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "http-status",
+          "value": 500
+        }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {}
+  }
+}

@@ -27,7 +27,7 @@ audit-rounds: 0
 
 ### M3 — 兼容面语料扩展与端口接入
 
-- [ ] WI9 API 面语料与 driver 契约：`http`（`/r/`、`/p/` 及其 JSON/内容响应）、`graphql`（`/graphql` 的 schema/selection/variables/error envelope）、`rpc`（`/px/`、`/jsonrpc`/声明的 typed RPC）全走外部调用，覆盖正常/边界/拒绝与关键语义断言；expected 从固定 Nop 参考 record (Owner: `docs/architecture/nop-compat-suite.md` §3.1、§4; Deliverable: `nop-compat/suite/cases/{http,graphql,rpc}/` + `drivers/`; deps: WI8)
+- [x] WI9 API 面语料与 driver 契约：`http`（`/r/`、`/p/` 及其 JSON/内容响应）、`graphql`（`/graphql` 的 schema/selection/variables/error envelope）、`rpc`（`/px/`、`/jsonrpc`/声明的 typed RPC）全走外部调用，覆盖正常/边界/拒绝与关键语义断言；expected 从固定 Nop 参考 record (Owner: `docs/architecture/nop-compat-suite.md` §3.1、§4; Deliverable: `nop-compat/suite/cases/{http,graphql,rpc}/` + `drivers/`; deps: WI8)
 - [ ] WI10 DSL 语法/求值面语料与 driver 契约：XDef/XDSL/XMeta、XLang 表达式/求值、XPL/XLib/XGen 模板等加载/校验/求值 case；直接复用原生 DSL 输入文件与 Nop record 的外部语义输出/错误；不记录 `XNode`/AST 内部方法 (Owner: `docs/architecture/nop-compat-suite.md` §1、§3–§5; Deliverable: `nop-compat/suite/cases/dsl/` + `drivers/`; deps: WI8)
 - [ ] WI11 模型与配置面语料：ORM/API/BizModel 等模型 DSL 的外部契约（GraphQL schema/REST 操作面/DDL 等）、配置/VFS 资源解析与覆盖优先级 case；能用外部输出文件/断言表达的不用代码 check (Owner: `docs/architecture/nop-compat-suite.md` §3–§5; Deliverable: `nop-compat/suite/cases/{dsl,config}/` + `drivers/`; deps: WI8)
 - [ ] WI12 存储、交换格式与协议面语料：数据库 schema/DDL/迁移与可观察效果、JSON/XML/YAML/Excel/OOXML/PDF/record 等格式、MQTT 等协议字节；含必须的边界/错误与可复用二进制夹具，真库/宿主依赖用例显式标 `requires` 并在报告中按 §7 reason 报 `not-run`（不算通过） (Owner: `docs/architecture/nop-compat-suite.md` §3–§6; Deliverable: `nop-compat/suite/cases/{storage,format,protocol}/` + `drivers/`; deps: WI8)

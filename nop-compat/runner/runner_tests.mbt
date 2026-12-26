@@ -879,8 +879,19 @@ test "embed: unsorted or escaping file paths rejected" {
 /// layer — later roadmaps), so the MoonBit runner reports them
 /// not-run(missing-capability). This test freezes the report construction and
 /// the not-run aggregation semantics without introducing any real capability.
-test "report: WI4 registered cases are not-run(missing-capability) and aggregate as not-run" {
-  let ids = ["dsl:xdef#extends-basic", "graphql:Query#introspection-auth-gate"]
+/// WI9 update: the frozen not-run(missing-capability) list now covers every
+/// active case registered since WI4 (http REST /r/ + /p/, graphql Query,
+/// rpc jsonrpc faces) — the MoonBit adapter still has no Nop platform layer.
+test "report: all registered cases are not-run(missing-capability) and aggregate as not-run" {
+  let ids = [
+    "dsl:xdef#extends-basic", "graphql:Query#introspection-auth-gate", "http:REST#find-page-default",
+    "http:REST#find-page-limit-1", "http:REST#find-page-post-filter", "http:REST#find-page-p-face",
+    "http:REST#find-page-anonymous-401", "http:REST#find-page-bad-param-type", "http:REST#unknown-biz-obj",
+    "http:REST#get-unknown-id", "graphql:Query#find-page-selection", "graphql:Query#introspection-authed",
+    "graphql:Query#undefined-field-error", "graphql:Query#undefined-field-arg-error",
+    "rpc:jsonrpc#find-page", "rpc:jsonrpc#find-page-limit", "rpc:jsonrpc#unknown-id-error",
+    "rpc:jsonrpc#unknown-method", "rpc:jsonrpc#anonymous-401",
+  ]
   let results : Array[CaseResult] = []
   for id in ids {
     let step = match
@@ -910,12 +921,12 @@ test "report: WI4 registered cases are not-run(missing-capability) and aggregate
     assert_eq(r.steps[0].reason, Some(MissingCapability))
   }
   let report : Report = {
-    suite_version: "0.1.1",
-    suite_digest: "628cd7132193dd7f4117bacfb802e843da722663fb0a84d2d8b88f1bdaf981ff",
+    suite_version: "0.2.0",
+    suite_digest: "cad010e9713e633e9c98e0c5000e07a2ae8d966fa6f2bdb20902fe4d27ab8aed",
     results,
   }
   let summary = report_summary(report)
-  assert_eq(summary.not_run, 2)
+  assert_eq(summary.not_run, 19)
   assert_eq(summary.pass, 0)
   assert_eq(summary.fail, 0)
   assert_eq(summary.error, 0)
@@ -923,4 +934,172 @@ test "report: WI4 registered cases are not-run(missing-capability) and aggregate
   // the frozen vocabulary strings round-trip
   assert_eq(status_to_string(summary.status), "not-run")
   assert_eq(reason_to_string(MissingCapability), "missing-capability")
+}
+
+///|
+/// WI9 profile.excludePointers: exclusion semantics mirror the recorder's
+/// excludeJsonPointer (duplication-of-verified-sync). Object keys are
+/// deleted, array elements are spliced (re-indexing inherent), a pointer
+/// matching nothing is a no-op, and a malformed pointer is Err.
+test "compare: exclude_json_pointer removes object keys and splices array elements" {
+  let v : Json = {
+    "a": 1,
+    "items": [
+      { "id": "x", "createTime": "boot-clock" },
+      { "id": "y", "createTime": "boot-clock" },
+    ],
+  }
+  // object key removal
+  let r1 = exclude_json_pointer(v, "/a")
+  assert_true(r1 is Ok(_))
+  match r1 {
+    Ok(Json::Object(m)) => {
+      assert_true(m.get("a") is None)
+      assert_true(m.get("items") is Some(_))
+    }
+    _ => panic()
+  }
+  // array element splice: /items/0/createTime removes that key only
+  let r2 = exclude_json_pointer(v, "/items/0/createTime")
+  match r2 {
+    Ok(Json::Object(m)) =>
+      match m.get("items") {
+        Some(Json::Array(xs)) => {
+          assert_eq(xs.length(), 2)
+          match xs[0] {
+            Json::Object(item) => assert_true(item.get("createTime") is None)
+            _ => panic()
+          }
+          match xs[1] {
+            Json::Object(item) => assert_true(item.get("createTime") is Some(_))
+            _ => panic()
+          }
+        }
+        _ => panic()
+      }
+    _ => panic()
+  }
+  // pointer matching nothing: no-op
+  let r3 = exclude_json_pointer(v, "/missing/deeper")
+  assert_eq(r3, Ok(v))
+  // malformed pointer: Err (loud, never a silent tolerance)
+  assert_true(exclude_json_pointer(v, "items") is Err(_))
+}
+
+///|
+/// WI9: json_normalized_excluding removes the declared pointers from BOTH
+/// sides before the comparator runs, so boot-time values that were excluded
+/// at record time never fail verify, while any OTHER difference still fails.
+test "compare: json_normalized_excluding applies both-side exclusion" {
+  let expected : Json = {
+    "status": 200,
+    "body": { "items": [{ "userName": "nop", "createTime": "" }] },
+  }
+  // same shape modulo boot-clock values at the excluded pointers
+  let actual : Json = {
+    "status": 200,
+    "body": { "items": [{ "userName": "nop", "createTime": "2026-12-27" }] },
+  }
+  match
+    json_normalized_excluding(actual, expected, ["/body/items/0/createTime"]) {
+    Ok(eq) => assert_true(eq)
+    Err(_) => panic()
+  }
+  // without exclusion the same pair must differ (the operator does the work)
+  match json_normalized(actual, expected) {
+    Ok(eq) => assert_false(eq)
+    Err(_) => panic()
+  }
+  // missing-after-exclusion: one side already lacks the pointer -> equal
+  let no_ts : Json = {
+    "status": 200,
+    "body": { "items": [{ "userName": "nop" }] },
+  }
+  match json_normalized_excluding(actual, no_ts, ["/body/items/0/createTime"]) {
+    Ok(eq) => assert_true(eq)
+    Err(_) => panic()
+  }
+  // a difference OUTSIDE the excluded pointers still fails
+  let other : Json = {
+    "status": 200,
+    "body": { "items": [{ "userName": "someone-else", "createTime": "x" }] },
+  }
+  match
+    json_normalized_excluding(other, expected, ["/body/items/0/createTime"]) {
+    Ok(eq) => assert_false(eq)
+    Err(_) => panic()
+  }
+}
+
+///|
+/// WI9: parse_case accepts the optional profile block — login keys are
+/// validated structurally and excludePointers land on the manifest.
+test "case_model: optional profile parses login shape and excludePointers" {
+  let text =
+    #|{
+    #|  "schema": "nop-compat-case/1",
+    #|  "id": "http:REST#find-page-default",
+    #|  "title": "t",
+    #|  "surface": "http", "feature": "REST", "scenario": "find-page-default",
+    #|  "profile": {
+    #|    "login": {"endpoint": "/r/LoginApi__login"},
+    #|    "excludePointers": ["/body/data/items/0/createTime"]
+    #|  },
+    #|  "steps": [{"id": "request", "action": "http.request",
+    #|    "input": {}, "expected": {"file": "expected/response.json", "comparator": "json-normalized"}}]
+    #|}
+  let c = match parse_case(text) {
+    Ok(c) => c
+    Err(e) => abort("parse_case failed: \{e}")
+  }
+  assert_eq(c.exclude_pointers, ["/body/data/items/0/createTime"])
+  // a case without profile has an empty exclusion list
+  let plain = match
+    parse_case(
+      "{ \"schema\": \"nop-compat-case/1\", \"id\": \"http:REST#find-page-default\", \"title\": \"t\", \"surface\": \"http\", \"feature\": \"REST\", \"scenario\": \"find-page-default\", \"steps\": [{\"id\": \"request\", \"action\": \"http.request\", \"input\": {}, \"expected\": {\"file\": \"expected/response.json\", \"comparator\": \"json-normalized\"}}] }",
+    ) {
+    Ok(c) => c
+    Err(e) => abort("parse_case failed: \{e}")
+  }
+  assert_eq(plain.exclude_pointers.length(), 0)
+}
+
+///|
+/// WI9: profile block validation rejects unknown keys, bad pointers and an
+/// empty exclusion list (same verdicts as validate-suite).
+test "case_model: profile block rejects malformed declarations" {
+  let head = [
+    "{ \"schema\": \"nop-compat-case/1\", \"id\": \"http:REST#find-page-default\", \"title\": \"t\", \"surface\": \"http\", \"feature\": \"REST\", \"scenario\": \"find-page-default\",",
+  ]
+  let tail = "\"steps\": [{\"id\": \"request\", \"action\": \"http.request\", \"input\": {}, \"expected\": {\"file\": \"expected/response.json\", \"comparator\": \"json-normalized\"}}] }"
+  // unknown profile key
+  assert_true(
+    parse_case(head[0] + " \"profile\": {\"unknown\": 1}, " + tail) is Err(_),
+  )
+  // unknown login key
+  assert_true(
+    parse_case(
+      head[0] + " \"profile\": {\"login\": {\"user\": \"nop\"}}, " + tail,
+    )
+    is Err(_),
+  )
+  // non-string login field
+  assert_true(
+    parse_case(
+      head[0] + " \"profile\": {\"login\": {\"userField\": 1}}, " + tail,
+    )
+    is Err(_),
+  )
+  // invalid JSON Pointer
+  assert_true(
+    parse_case(
+      head[0] + " \"profile\": {\"excludePointers\": [\"items\"]}, " + tail,
+    )
+    is Err(_),
+  )
+  // empty exclusion list
+  assert_true(
+    parse_case(head[0] + " \"profile\": {\"excludePointers\": []}, " + tail)
+    is Err(_),
+  )
 }

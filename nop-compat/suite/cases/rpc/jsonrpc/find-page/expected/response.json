@@ -1,0 +1,64 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "id": "1",
+    "jsonrpc": "2.0",
+    "result": {
+      "extData": null,
+      "hasNext": null,
+      "hasPrev": null,
+      "items": [
+        {
+          "id": "4d16bdc0bee0457e9aa24e483ef16de7",
+          "userId": "4d16bdc0bee0457e9aa24e483ef16de7",
+          "userName": "nop",
+          "nickName": "Nopper",
+          "deptId": null,
+          "openId": "0",
+          "relDeptId": null,
+          "gender": 1,
+          "gender_label": "1-男",
+          "avatar": null,
+          "email": null,
+          "emailVerified": 0,
+          "phone": null,
+          "phoneVerified": 0,
+          "birthday": null,
+          "userType": 1,
+          "userType_label": "1-普通用户",
+          "status": 1,
+          "status_label": "1-正常",
+          "idType": null,
+          "idNbr": null,
+          "expireAt": null,
+          "pwdUpdateTime": null,
+          "changePwdAtLogin": 0,
+          "realName": null,
+          "managerId": null,
+          "workNo": null,
+          "positionId": null,
+          "telephone": null,
+          "clientId": null,
+          "delFlag": 0,
+          "version": 0,
+          "tenantId": "0",
+          "tenantId_label": null,
+          "createdBy": "sys",
+          "updatedBy": "sys",
+          "remark": null,
+          "extFlags": null
+        }
+      ],
+      "limit": 1000,
+      "nextCursor": null,
+      "offset": 0,
+      "page": 1,
+      "pageCount": 1,
+      "prevCursor": null,
+      "total": 1
+    }
+  }
+}

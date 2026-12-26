@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "data": {
+      "NopAuthUser__findPage": {
+        "items": [
+          {
+            "userName": "nop",
+            "nickName": "Nopper",
+            "status": 1
+          }
+        ]
+      }
+    }
+  }
+}

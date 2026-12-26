@@ -195,10 +195,13 @@ test('regenerate-and-verify: real suite — deterministic and digest-consistent'
   // The generated table passes the runner's embed validation conceptually:
   // case_ids mirror the suite.json registry in order and every file path is
   // a safe suite-relative path in lexicographic order — assert the shape the
-  // runner's validate_embed_table consumes. Since WI4 the real corpus has
-  // active cases (dsl:xdef#extends-basic, graphql:Query#introspection-auth-gate),
-  // so the table must declare exactly those ids instead of an empty list.
-  assert.match(text1, /case_ids: \[\s*"dsl:xdef#extends-basic",\s*"graphql:Query#introspection-auth-gate",\s*\]/s);
+  // runner's validate_embed_table consumes. Since WI9 the real corpus has 19
+  // active cases (dsl, graphql Query, http REST, rpc jsonrpc faces), so the
+  // declared id list must equal the full registry in order.
+  const suiteJson = JSON.parse(await readFile(path.join(REAL_SUITE, 'suite.json'), 'utf8'));
+  const expectedIds = suiteJson.cases.map((c) => c.id);
+  const idsPattern = expectedIds.map((id) => `"${id}",?\\s*`).join('');
+  assert.match(text1, new RegExp(`case_ids: \\[\\s*${idsPattern}\\]`, 's'));
   const paths = [...text1.matchAll(/path: "((?:[^"\\]|\\.)*)",/g)].map((m) => m[1]);
   const sorted = [...paths].sort();
   assert.deepEqual(paths, sorted, 'file entries are in lexicographic order');

@@ -32,6 +32,8 @@ import {
   sha256File,
   assertOutOutsideSuite,
   safeCaseDirName,
+  loginProfileOf,
+  excludePointersOf,
   NOP_DIR_DEFAULT,
   BASE_URL_DEFAULT,
   SURFACE_DRIVER,
@@ -131,6 +133,7 @@ async function main() {
   }
   // H-4 oracle pin: the cli jar's identity beyond the git HEAD commit.
   const jarPin = args.driver === 'cli' ? await cliJarPin(args['nop-dir']) : null;
+  const login = loginProfileOf(caseInfo.manifest);
   const meta = {
     schema: 'nop-compat-record-meta/1',
     caseId: args.case,
@@ -140,6 +143,10 @@ async function main() {
     suiteDigest: digest,
     inputs,
     cliJar: jarPin,
+    profile: {
+      login: login ? { endpoint: login.endpoint, userField: login.userField, passwordField: login.passwordField } : null,
+      excludePointers: excludePointersOf(caseInfo.manifest),
+    },
     baseUrl: args.driver === 'http' ? args['base-url'] : null,
     command:
       args.driver === 'cli'
@@ -167,6 +174,12 @@ async function main() {
       '',
       'Semantic review checklist (owner §6):',
       '- check meta.suiteDigest equals the CURRENT suite digest and meta.inputs sha256 values still match the input files (stale candidate detection)',
+      login
+        ? '- confirm the candidate contains NO accessToken/JWT material (profile.login token is runtime-only and excluded from candidates)'
+        : '',
+      excludePointersOf(caseInfo.manifest).length
+        ? '- confirm profile.excludePointers entries are justified non-determinism removals (reasons documented in the case checks/README)'
+        : '',
       jarPin ? '- check the cli jar bytes still hash to meta.cliJar.sha256 (rebuild => re-record)' : '',
       '- diff candidate expected against the recorded raw output shape',
       '- confirm no time-varying / environment-specific data leaked into the snapshot',

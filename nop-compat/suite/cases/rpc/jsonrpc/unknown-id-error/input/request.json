@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "path": "/jsonrpc",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "jsonrpc": "2.0",
+    "method": "NopAuthUser__get",
+    "params": {
+      "id": "zzz"
+    },
+    "id": 9
+  }
+}

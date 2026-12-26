@@ -21,6 +21,9 @@ import path from 'path';
 import os from 'os';
 import {
   loadCase,
+  loginProfileOf,
+  loginToken,
+  excludePointersOf,
   recordCase,
   writeStaging,
   verifyCase,
@@ -35,6 +38,8 @@ import {
 } from './core.mjs';
 import {
   normalizeNumberLexeme,
+  excludeJsonPointer,
+  excludeJsonPointers,
   jsonNormalized,
   resolvePointer,
   evalAssertion,
@@ -720,6 +725,218 @@ test('H-4: cliJarPin fingerprints the resolved jar bytes (sha256 hex)', async ()
     const pin = await cliJarPin(root);
     assert.equal(pin.path, 'nop-kernel/nop-kernel-cli/target/nop-kernel-cli-2.0.0-SNAPSHOT.jar');
     assert.equal(pin.sha256, createHash('sha256').update(bytes).digest('hex'));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// --- WI9: login binding (profile.login) + field exclusion (excludePointers) ---
+
+test('WI9: loginProfileOf applies sane defaults and optional overrides', () => {
+  assert.equal(loginProfileOf({ steps: [] }), null);
+  assert.equal(loginProfileOf({ profile: {} }), null);
+  assert.deepEqual(loginProfileOf({ profile: { login: {} } }), {
+    endpoint: '/r/LoginApi__login',
+    userField: 'principalId',
+    passwordField: 'principalSecret',
+    tokenPointer: '/data/accessToken',
+  });
+  assert.deepEqual(
+    loginProfileOf({
+      profile: { login: { endpoint: '/r/LoginApi__login', userField: 'user', passwordField: 'password' } },
+    }),
+    {
+      endpoint: '/r/LoginApi__login',
+      userField: 'user',
+      passwordField: 'password',
+      tokenPointer: '/data/accessToken',
+    },
+  );
+});
+
+test('WI9: excludePointersOf is [] when absent or malformed', () => {
+  assert.deepEqual(excludePointersOf({}), []);
+  assert.deepEqual(excludePointersOf({ profile: {} }), []);
+  assert.deepEqual(excludePointersOf({ profile: { excludePointers: ['/a'] } }), ['/a']);
+});
+
+test('WI9: loginToken posts the seed credentials and extracts the runtime token', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url: String(url), init });
+    return {
+      ok: true,
+      status: 200,
+      text: async () =>
+        JSON.stringify({ data: { accessToken: 'jwt-runtime-only', expiresIn: 1800 } }),
+    };
+  };
+  const token = await loginToken('http://127.0.0.1:8080', loginProfileOf({ profile: { login: {} } }), fetchImpl);
+  assert.equal(token, 'jwt-runtime-only');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'http://127.0.0.1:8080/r/LoginApi__login');
+  const body = JSON.parse(calls[0].init.body);
+  assert.deepEqual(body, { principalId: 'nop', principalSecret: '123', loginType: 1 });
+});
+
+test('WI9: loginToken is loud on login failure or missing token', async () => {
+  await assert.rejects(
+    loginToken('http://127.0.0.1:8080', loginProfileOf({ profile: { login: {} } }), async () => ({
+      ok: false,
+      status: 400,
+      text: async () => JSON.stringify({ code: 'nop.err.auth.invalid-login-request' }),
+    })),
+    /did not yield/,
+  );
+  await assert.rejects(
+    loginToken('http://127.0.0.1:8080', loginProfileOf({ profile: { login: {} } }), async () => ({
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify({ data: {} }),
+    })),
+    /did not yield/,
+  );
+  // network failure -> notRun(host-unavailable), mapped by record/verify flows
+  await assert.rejects(
+    loginToken('http://127.0.0.1:8080', loginProfileOf({ profile: { login: {} } }), async () => {
+      throw new Error('ECONNREFUSED');
+    }),
+    (e) => e.notRun === true && e.reason === 'host-unavailable',
+  );
+});
+
+test('WI9: excludeJsonPointers removes pointers from both sides; missing-after-exclusion is equal', () => {
+  const a = { status: 200, body: { items: [{ userName: 'nop', createTime: 'A' }] } };
+  const b = { status: 200, body: { items: [{ userName: 'nop', createTime: 'B' }] } };
+  const ptrs = ['/body/items/0/createTime'];
+  assert.deepEqual(excludeJsonPointers(a, ptrs), {
+    status: 200,
+    body: { items: [{ userName: 'nop' }] },
+  });
+  assert.deepEqual(excludeJsonPointers(b, ptrs), excludeJsonPointers(a, ptrs));
+  // no-op on a side where the pointer matches nothing
+  assert.deepEqual(excludeJsonPointers({ x: 1 }, ptrs), { x: 1 });
+  // array element splice
+  assert.deepEqual(excludeJsonPointers({ items: [1, 2, 3] }, ['/items/1']), { items: [1, 3] });
+  // invalid pointer is loud
+  assert.throws(() => excludeJsonPointer({}, 'items'), /invalid JSON Pointer/);
+});
+
+test('WI9: verifyCase applies profile exclusion to BOTH sides end-to-end', async () => {
+  const root = await makeTempRoot();
+  try {
+    const { suiteDir, caseDir } = await makeSuite(root);
+    const manifest = JSON.parse(await readFile(path.join(caseDir, 'case.json'), 'utf8'));
+    manifest.id = 'http:REST#exclusion';
+    manifest.surface = 'http';
+    manifest.feature = 'REST';
+    manifest.scenario = 'exclusion';
+    manifest.profile = { login: {}, excludePointers: ['/body/createTime'] };
+    manifest.steps[0].action = 'http.request';
+    manifest.steps[0].expected.file = 'expected/response.json';
+    manifest.steps[0].assertions = [];
+    await rm(path.join(caseDir, 'expected'), { recursive: true, force: true });
+    await mkdir(path.join(caseDir, 'expected'), { recursive: true });
+    await mkdir(path.join(caseDir, 'input'), { recursive: true });
+    await writeFile(
+      path.join(caseDir, 'input', 'request.json'),
+      `${JSON.stringify({ method: 'POST', path: '/r/Demo__op' })}\n`,
+      'utf8',
+    );
+    await writeFile(
+      path.join(caseDir, 'expected', 'response.json'),
+      `${JSON.stringify({ status: 200, body: { userName: 'nop' } }, null, 2)}\n`,
+      'utf8',
+    );
+    await writeFile(path.join(caseDir, 'case.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    const suite = JSON.parse(await readFile(path.join(suiteDir, 'suite.json'), 'utf8'));
+    suite.cases = [{ id: 'http:REST#exclusion', path: 'cases/dsl/xdef/extends-basic' }];
+    await writeFile(path.join(suiteDir, 'suite.json'), `${JSON.stringify(suite, null, 2)}\n`, 'utf8');
+    const caseInfo = await loadCase(suiteDir, 'http:REST#exclusion');
+    const seen = [];
+    const driver = {
+      runStep: async ({ context }) => {
+        seen.push(context.authToken);
+        // boot-time value at the excluded pointer would fail a naive compare
+        return { status: 200, body: { userName: 'nop', createTime: 'boot-clock' } };
+      },
+    };
+    const context = {
+      baseUrl: 'http://127.0.0.1:8080',
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({ data: { accessToken: 'stub-token' } }),
+      }),
+    };
+    const r = await verifyCase(caseInfo, driver, context);
+    assert.equal(r.status, 'pass', 'exclusion must remove the unstable pointer from BOTH sides');
+    assert.equal(typeof seen[0], 'string', 'login ran and the token reached the driver context');
+    // the token never leaked into any suite file
+    const text = await readFile(path.join(caseDir, 'expected', 'response.json'), 'utf8');
+    assert.ok(!text.includes(seen[0]));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI9: anonymous cases never inherit a previous case bearer token', async () => {
+  const root = await makeTempRoot();
+  try {
+    const { suiteDir, caseDir } = await makeSuite(root);
+    const context = { baseUrl: 'http://127.0.0.1:8080', authToken: 'stale-token' };
+    const seen = [];
+    const driver = {
+      runStep: async ({ context: ctx }) => {
+        seen.push(ctx.authToken);
+        return JSON.parse(await readFile(path.join(caseDir, 'expected', 'validate-result.json'), 'utf8'));
+      },
+    };
+    const caseInfo = await loadCase(suiteDir, 'dsl:xdef#extends-basic');
+    const r = await verifyCase(caseInfo, driver, context);
+    assert.equal(r.status, 'pass');
+    assert.equal(seen[0], undefined, 'context.authToken must be cleared for a case without profile.login');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI9: http driver injects the runtime bearer token; explicit header wins', async () => {
+  const sent = [];
+  const driver = createHttpDriver({
+    baseUrl: 'http://127.0.0.1:8080',
+    fetchImpl: async (url, init) => {
+      sent.push(init.headers);
+      return {
+        status: 200,
+        headers: { get: () => 'application/json' },
+        text: async () => '{"ok":true}',
+      };
+    },
+  });
+  const step = { input: { root: 'input', entry: 'request.json', params: {} } };
+  await driver.runStep({ caseDir: '/nonexistent', step, context: { authToken: 't1' } })
+    .catch(() => {});
+  // build a real envelope in a temp dir
+  const root = await makeTempRoot();
+  try {
+    const inputDir = path.join(root, 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(
+      path.join(inputDir, 'request.json'),
+      `${JSON.stringify({ method: 'POST', path: '/r/Demo__op' })}\n`,
+      'utf8',
+    );
+    await driver.runStep({ caseDir: root, step, context: { authToken: 't1' } });
+    assert.equal(sent[0].Authorization, 'Bearer t1');
+    // explicit envelope Authorization header wins over the runtime token
+    await writeFile(
+      path.join(inputDir, 'request.json'),
+      `${JSON.stringify({ method: 'POST', path: '/r/Demo__op', headers: { Authorization: 'Bearer explicit' } })}\n`,
+      'utf8',
+    );
+    await driver.runStep({ caseDir: root, step, context: { authToken: 't1' } });
+    assert.equal(sent[1].Authorization, 'Bearer explicit');
   } finally {
     await rm(root, { recursive: true, force: true });
   }

@@ -57,6 +57,9 @@ pub(all) struct CaseManifest {
   feature : String
   scenario : String
   steps : Array[Step]
+  /// WI9 profile.excludePointers: pointers removed from BOTH comparison
+  /// sides before json-normalized (empty when the case declares no profile).
+  exclude_pointers : Array[String]
 }
 
 ///|
@@ -305,7 +308,7 @@ pub fn parse_case(text : String) -> Result[CaseManifest, String] {
   }
   match
     unknown_key(root, [
-      "schema", "id", "title", "surface", "feature", "scenario", "steps",
+      "schema", "id", "title", "surface", "feature", "scenario", "steps", "profile",
     ]) {
     Some(k) => return Err(err_case("", "root has unknown key '\{k}'"))
     None => ()
@@ -330,6 +333,103 @@ pub fn parse_case(text : String) -> Result[CaseManifest, String] {
         None => return Err(err_case("id", "must be a string"))
       }
     None => return Err(err_case("", "missing required key 'id'"))
+  }
+  // WI9: optional case profile. The runner cannot perform the login binding
+  // (no http capability yet), so profile.login is validated structurally and
+  // carried nowhere; profile.excludePointers is the compare-side contract.
+  let exclude_pointers : Array[String] = []
+  match obj_get(root, "profile") {
+    Some(v) =>
+      match v {
+        Json::Object(_) => {
+          match unknown_key(v, ["login", "excludePointers"]) {
+            Some(k) => return Err(err_case("profile", "has unknown key '\{k}'"))
+            None => ()
+          }
+          match obj_get(v, "login") {
+            Some(lv) =>
+              match lv {
+                Json::Object(login) => {
+                  match
+                    unknown_key(lv, [
+                      "userField", "passwordField", "endpoint", "tokenPointer",
+                    ]) {
+                    Some(k) =>
+                      return Err(
+                        err_case("profile.login", "has unknown key '\{k}'"),
+                      )
+                    None => ()
+                  }
+                  for k, val in login {
+                    match val {
+                      Json::String(s) =>
+                        if s.length() == 0 {
+                          return Err(
+                            err_case(
+                              "profile.login.\{k}",
+                              "must be a non-empty string",
+                            ),
+                          )
+                        }
+                      _ =>
+                        return Err(
+                          err_case(
+                            "profile.login.\{k}",
+                            "must be a non-empty string",
+                          ),
+                        )
+                    }
+                  }
+                }
+                _ => return Err(err_case("profile.login", "must be an object"))
+              }
+            None => ()
+          }
+          match obj_get(v, "excludePointers") {
+            Some(pv) =>
+              match pv {
+                Json::Array(items) => {
+                  if items.length() == 0 {
+                    return Err(
+                      err_case(
+                        "profile.excludePointers", "must not be empty (omit the field instead)",
+                      ),
+                    )
+                  }
+                  for i, item in items {
+                    let where_ = "profile.excludePointers[\{i}]"
+                    match item {
+                      Json::String(p) => {
+                        if resolve_pointer_tokens(p) is Err(_) {
+                          return Err(
+                            err_case(
+                              where_,
+                              "'\{p}' is not a valid RFC 6901 JSON Pointer",
+                            ),
+                          )
+                        }
+                        exclude_pointers.push(p)
+                      }
+                      _ =>
+                        return Err(
+                          err_case(where_, "must be a JSON Pointer string"),
+                        )
+                    }
+                  }
+                }
+                _ =>
+                  return Err(
+                    err_case(
+                      "profile.excludePointers", "must be an array of JSON Pointer strings",
+                    ),
+                  )
+              }
+            None => ()
+          }
+        }
+        _ => return Err(err_case("profile", "must be an object"))
+      }
+    None => ()
   }
   let (id_surface, id_feature, id_scenario) = match decompose_case_id(id) {
     Ok(parts) => parts
@@ -798,5 +898,13 @@ pub fn parse_case(text : String) -> Result[CaseManifest, String] {
       )
     None => return Err(err_case("", "missing required key 'steps'"))
   }
-  Ok(CaseManifest::{ id, title, surface, feature, scenario, steps, })
+  Ok(CaseManifest::{
+    id,
+    title,
+    surface,
+    feature,
+    scenario,
+    steps,
+    exclude_pointers,
+  })
 }

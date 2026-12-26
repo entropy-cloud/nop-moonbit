@@ -13,9 +13,11 @@ import path from 'path';
 import { createHash } from 'crypto';
 import {
   compareByComparator,
+  excludeJsonPointers,
   evalAssertions,
   parseJsonLexeme,
   serializeJsonLexeme,
+  resolvePointer,
 } from './compare.mjs';
 
 export const NOP_DIR_DEFAULT = '/Volumes/data2/app/nop-entropy-wt/nop-entropy-master';
@@ -30,12 +32,98 @@ export const NOT_RUN_REASONS = ['host-unavailable', 'unsupported-backend', 'miss
 export const SURFACE_DRIVER = {
   dsl: 'cli',
   graphql: 'http',
+  http: 'http', // WI9: /r/, /p/ faces over the http driver channel
+  rpc: 'http', // WI9: /jsonrpc face over the http driver channel
 };
 
 export function usageError(message) {
   const e = new Error(message);
   e.usage = true;
   return e;
+}
+
+// ---------------------------------------------------------------------------
+// WI9 login binding + field exclusion (owner §5/§6; plan F1/F2 adjudication).
+// The login binding is RUNTIME ONLY: case.json stays static (it declares the
+// optional profile.login shape, never a token); the accessToken lives in
+// memory and is injected by the http driver as `Authorization: Bearer`.
+// Credentials are the fixed %dev seed (nop/123), never stored in corpus files.
+// ---------------------------------------------------------------------------
+
+export const LOGIN_DEFAULTS = {
+  endpoint: '/r/LoginApi__login',
+  userField: 'principalId',
+  passwordField: 'principalSecret',
+  tokenPointer: '/data/accessToken',
+};
+
+// Fixed %dev seed credentials (nop-auth %dev boot seeds the same dictionary
+// on every boot; verified WI9 against Nop commit 7154bbd9516a).
+export const LOGIN_USER = 'nop';
+export const LOGIN_PASSWORD = '123';
+// The /r/LoginApi__login BizModel requires an explicit loginType (verified
+// live WI9: omitting it yields nop.err.auth.invalid-login-request); the
+// password login form used by the Nop e2e suite is loginType 1.
+export const LOGIN_TYPE = 1;
+
+// Normalized login profile of a case manifest, or null when the case does not
+// declare profile.login. Unknown/absent optional fields fall back to the
+// defaults above (sane defaults per the WI9 plan).
+export function loginProfileOf(manifest) {
+  const login = manifest && manifest.profile && manifest.profile.login;
+  if (!login || typeof login !== 'object') return null;
+  const pick = (key, fallback) =>
+    typeof login[key] === 'string' && login[key].length > 0 ? login[key] : fallback;
+  return {
+    endpoint: pick('endpoint', LOGIN_DEFAULTS.endpoint),
+    userField: pick('userField', LOGIN_DEFAULTS.userField),
+    passwordField: pick('passwordField', LOGIN_DEFAULTS.passwordField),
+    tokenPointer: pick('tokenPointer', LOGIN_DEFAULTS.tokenPointer),
+  };
+}
+
+// Declared exclusion pointers of a case manifest, or [] when absent.
+export function excludePointersOf(manifest) {
+  const ptrs = manifest && manifest.profile && manifest.profile.excludePointers;
+  return Array.isArray(ptrs) ? ptrs : [];
+}
+
+// Perform the login handshake against the fixed Nop server and return the
+// accessToken string. Throws a plain Error on a non-2xx login response or a
+// missing token (a broken oracle — never silently continue without auth).
+export async function loginToken(baseUrl, login, fetchImpl = fetch) {
+  const body = {
+    [login.userField]: LOGIN_USER,
+    [login.passwordField]: LOGIN_PASSWORD,
+    loginType: LOGIN_TYPE,
+  };
+  let res;
+  try {
+    res = await fetchImpl(new URL(login.endpoint, baseUrl), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  } catch (e) {
+    const err = new Error(`cannot reach ${baseUrl} for login: ${e.message}`);
+    err.notRun = true;
+    err.reason = 'host-unavailable';
+    throw err;
+  }
+  const text = await res.text();
+  let parsed;
+  try {
+    parsed = parseJsonLexeme(text);
+  } catch {
+    parsed = undefined;
+  }
+  const r = parsed === undefined ? { found: false } : resolvePointer(parsed, login.tokenPointer);
+  if (!res.ok || !r.found || typeof r.value !== 'string' || r.value.length === 0) {
+    throw new Error(
+      `login ${login.endpoint} did not yield '${login.tokenPointer}' (status ${res.status})`,
+    );
+  }
+  return r.value;
 }
 
 function casePathOf(id) {
@@ -187,15 +275,36 @@ export async function nopCommit(nopDir, execFileImpl) {
 // file(s) as { relPath, text } (relPath is expected/... inside the case).
 export async function recordCase(caseInfo, driver, context) {
   const { manifest, caseDir } = caseInfo;
+  // WI9 login binding: resolve the runtime token once per case so every step
+  // of the case travels on the same session (record mode; verify mirrors it).
+  const login = loginProfileOf(manifest);
+  if (login) {
+    try {
+      context.authToken = await loginToken(context.baseUrl, login, context.fetchImpl);
+    } catch (e) {
+      if (e && e.notRun) return { id: manifest.id, status: 'not-run', reason: e.reason, steps: [] };
+      throw e;
+    }
+  } else {
+    // Contexts are shared per driver channel across cases (verify.mjs): an
+    // anonymous case must never inherit a previous case's bearer token.
+    delete context.authToken;
+  }
+  const excludePointers = excludePointersOf(manifest);
   const results = [];
   for (const step of manifest.steps) {
     const output = await driver.runStep({ caseDir, step, caseId: manifest.id, context });
+    // profile.excludePointers (WI9): candidates must not carry declared
+    // non-deterministic fields at all — exclusion is applied at capture time
+    // so unstable values (accessToken/exp/session ids/boot timestamps) can
+    // never reach an expected file, not just be ignored at compare time.
+    const stableOutput = excludeJsonPointers(output, excludePointers);
     const expectedRel = step.expected.file; // e.g. expected/validate-result.json
     const expectedName = path.basename(expectedRel);
     // Lexeme-preserving serialization (H-2): a driver output may carry
     // JsonNumber nodes (http body parsed via parseJsonLexeme); their source
     // lexemes must reach the candidate text unchanged.
-    const text = serializeJsonLexeme(output) + '\n';
+    const text = serializeJsonLexeme(stableOutput) + '\n';
     results.push({ relPath: expectedRel, fileName: expectedName, text, stepId: step.id });
   }
   return results;
@@ -236,6 +345,21 @@ export function aggregateStatuses(statuses) {
 export async function verifyCase(caseInfo, driver, context) {
   const { manifest, caseDir } = caseInfo;
   const stepResults = [];
+  // WI9 login binding (same channel as recordCase): one login per case, the
+  // token travels in memory only and is injected by the http driver.
+  const login = loginProfileOf(manifest);
+  if (login) {
+    try {
+      context.authToken = await loginToken(context.baseUrl, login, context.fetchImpl);
+    } catch (e) {
+      if (e && e.notRun) return { id: manifest.id, status: 'not-run', reason: e.reason, steps: [] };
+      throw e;
+    }
+  } else {
+    // Same context-hygiene rule as recordCase (shared per-channel context).
+    delete context.authToken;
+  }
+  const excludePointers = excludePointersOf(manifest);
   for (const step of manifest.steps) {
     const stepId = step.id;
     let output;
@@ -263,8 +387,25 @@ export async function verifyCase(caseInfo, driver, context) {
     }
     // Lexeme-preserving serialization (H-2): no JSON.parse→JSON.stringify
     // round trip collapses driver-output lexemes before comparison.
-    const actualText = serializeJsonLexeme(output) + '\n';
-    const cmp = statusOf(compareByComparator(step.expected.comparator, expectedText, actualText));
+    // profile.excludePointers (WI9): BOTH sides lose the declared pointers
+    // before the comparator sees them, so absence-after-exclusion is equal
+    // on both sides (the expected file was captured with the same exclusion).
+    // Only the json-normalized path re-derives both values (the exclusion
+    // operator is JSON-structural); text/byte comparators compare raw file
+    // text exactly as before.
+    const applyExclusion =
+      excludePointers.length > 0 && step.expected.comparator === 'json-normalized';
+    const actualText =
+      serializeJsonLexeme(applyExclusion ? excludeJsonPointers(output, excludePointers) : output) +
+      '\n';
+    const expectedTextExcluded = applyExclusion
+      ? `${serializeJsonLexeme(
+          excludeJsonPointers(await readJsonFile(path.join(caseDir, expectedRel)), excludePointers),
+        )}\n`
+      : expectedText;
+    const cmp = statusOf(
+      compareByComparator(step.expected.comparator, expectedTextExcluded, actualText),
+    );
     if (cmp !== 'pass') {
       stepResults.push({
         id: stepId,

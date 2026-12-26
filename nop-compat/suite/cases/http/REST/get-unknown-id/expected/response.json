@@ -1,0 +1,12 @@
+{
+  "status": 500,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "bizFatal": false,
+    "code": "nop.err.dao.unknown-entity",
+    "msg": "类型为[用户]，id为[zzz]的记录不存在",
+    "status": -1
+  }
+}

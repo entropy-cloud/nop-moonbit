@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/jsonrpc",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "jsonrpc": "2.0",
+    "method": "Nope__missing",
+    "params": {},
+    "id": 7
+  }
+}

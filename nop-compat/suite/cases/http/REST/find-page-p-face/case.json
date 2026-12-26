@@ -1,0 +1,47 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "http:REST#find-page-p-face",
+  "title": "authenticated POST /p/NopAuthUser__findPage unwraps the page payload without the /data envelope",
+  "surface": "http",
+  "feature": "REST",
+  "scenario": "find-page-p-face",
+  "steps": [
+    {
+      "id": "request",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "http-status",
+          "value": 200
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/body/limit",
+          "value": 1
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/body/items/0/userName",
+          "value": "nop"
+        }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {},
+    "excludePointers": [
+      "/body/items/0/createTime",
+      "/body/items/0/updateTime"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/r/NoopSvc__missing",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {}
+}

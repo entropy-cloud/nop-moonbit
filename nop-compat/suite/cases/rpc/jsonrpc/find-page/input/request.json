@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/jsonrpc",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "jsonrpc": "2.0",
+    "method": "NopAuthUser__findPage",
+    "params": {},
+    "id": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "rpc:jsonrpc#find-page",
+  "title": "authenticated JSON-RPC call of NopAuthUser__findPage echoes the string id and returns the page result",
+  "surface": "rpc",
+  "feature": "jsonrpc",
+  "scenario": "find-page",
+  "steps": [
+    {
+      "id": "request",
+      "action": "rpc.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "http-status",
+          "value": 200
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/body/id",
+          "value": "1"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/body/jsonrpc",
+          "value": "2.0"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/body/result/items/0/userName",
+          "value": "nop"
+        }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {},
+    "excludePointers": [
+      "/body/result/items/0/createTime",
+      "/body/result/items/0/updateTime"
+    ]
+  }
+}

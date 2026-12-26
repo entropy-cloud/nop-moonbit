@@ -1,0 +1,12 @@
+{
+  "status": 401,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "code": "nop.err.auth.not-authorized",
+    "data": {},
+    "msg": "用户未登录或者会话已过期",
+    "status": 401
+  }
+}

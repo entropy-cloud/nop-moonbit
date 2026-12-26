@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.1.1",
+  "suiteVersion": "0.2.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -29,6 +29,16 @@
       "surface": "graphql",
       "feature": "Query",
       "contract": "drivers/graphql/Query.md"
+    },
+    {
+      "surface": "http",
+      "feature": "REST",
+      "contract": "drivers/http/REST.md"
+    },
+    {
+      "surface": "rpc",
+      "feature": "jsonrpc",
+      "contract": "drivers/rpc/jsonrpc.md"
     }
   ],
   "cases": [
@@ -39,7 +49,75 @@
     {
       "id": "graphql:Query#introspection-auth-gate",
       "path": "cases/graphql/Query/introspection-auth-gate"
+    },
+    {
+      "id": "http:REST#find-page-default",
+      "path": "cases/http/REST/find-page-default"
+    },
+    {
+      "id": "http:REST#find-page-limit-1",
+      "path": "cases/http/REST/find-page-limit-1"
+    },
+    {
+      "id": "http:REST#find-page-post-filter",
+      "path": "cases/http/REST/find-page-post-filter"
+    },
+    {
+      "id": "http:REST#find-page-p-face",
+      "path": "cases/http/REST/find-page-p-face"
+    },
+    {
+      "id": "http:REST#find-page-anonymous-401",
+      "path": "cases/http/REST/find-page-anonymous-401"
+    },
+    {
+      "id": "http:REST#find-page-bad-param-type",
+      "path": "cases/http/REST/find-page-bad-param-type"
+    },
+    {
+      "id": "http:REST#unknown-biz-obj",
+      "path": "cases/http/REST/unknown-biz-obj"
+    },
+    {
+      "id": "http:REST#get-unknown-id",
+      "path": "cases/http/REST/get-unknown-id"
+    },
+    {
+      "id": "graphql:Query#find-page-selection",
+      "path": "cases/graphql/Query/find-page-selection"
+    },
+    {
+      "id": "graphql:Query#introspection-authed",
+      "path": "cases/graphql/Query/introspection-authed"
+    },
+    {
+      "id": "graphql:Query#undefined-field-error",
+      "path": "cases/graphql/Query/undefined-field-error"
+    },
+    {
+      "id": "graphql:Query#undefined-field-arg-error",
+      "path": "cases/graphql/Query/undefined-field-arg-error"
+    },
+    {
+      "id": "rpc:jsonrpc#find-page",
+      "path": "cases/rpc/jsonrpc/find-page"
+    },
+    {
+      "id": "rpc:jsonrpc#find-page-limit",
+      "path": "cases/rpc/jsonrpc/find-page-limit"
+    },
+    {
+      "id": "rpc:jsonrpc#unknown-id-error",
+      "path": "cases/rpc/jsonrpc/unknown-id-error"
+    },
+    {
+      "id": "rpc:jsonrpc#unknown-method",
+      "path": "cases/rpc/jsonrpc/unknown-method"
+    },
+    {
+      "id": "rpc:jsonrpc#anonymous-401",
+      "path": "cases/rpc/jsonrpc/anonymous-401"
     }
   ],
-  "suiteDigest": "628cd7132193dd7f4117bacfb802e843da722663fb0a84d2d8b88f1bdaf981ff"
+  "suiteDigest": "cad010e9713e633e9c98e0c5000e07a2ae8d966fa6f2bdb20902fe4d27ab8aed"
 }

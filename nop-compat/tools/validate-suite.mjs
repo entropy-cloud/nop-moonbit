@@ -1093,7 +1093,51 @@ async function validateCase(ctx, suiteDir, relPath, text, expectedRelDir, suiteI
     ctx.diag(file, stepsEntry.value.line, stepsEntry.value.col, 'E-TYPE', "'steps' must be an array");
   }
 
-  const allowedRoot = new Set(['schema', 'id', 'title', 'surface', 'feature', 'scenario', 'steps']);
+  const allowedRoot = new Set(['schema', 'id', 'title', 'surface', 'feature', 'scenario', 'steps', 'profile']);
+  const profileEntry = prop(node, 'profile');
+  if (profileEntry) {
+    if (requireObject(ctx, file, profileEntry.value, "'profile'")) {
+      const allowedProfile = new Set(['login', 'excludePointers']);
+      for (const extra of profileEntry.value.props) {
+        if (!allowedProfile.has(extra.key)) {
+          ctx.diag(file, extra.keyLine, extra.keyCol, 'E-STRUCT', `case.json 'profile' has unknown key '${extra.key}'`);
+        }
+      }
+      const loginEntry = prop(profileEntry.value, 'login');
+      if (loginEntry) {
+        if (requireObject(ctx, file, loginEntry.value, "'profile.login'")) {
+          const allowedLogin = new Set(['userField', 'passwordField', 'endpoint', 'tokenPointer']);
+          for (const extra of loginEntry.value.props) {
+            if (!allowedLogin.has(extra.key)) {
+              ctx.diag(file, extra.keyLine, extra.keyCol, 'E-STRUCT', `'profile.login' has unknown key '${extra.key}'`);
+            } else if (extra.value.kind !== 'string' || extra.value.value === '') {
+              ctx.diag(file, extra.value.line, extra.value.col, 'E-TYPE', `'profile.login.${extra.key}' must be a non-empty string`);
+            }
+          }
+        }
+      }
+      const excludeEntry = prop(profileEntry.value, 'excludePointers');
+      if (excludeEntry) {
+        if (excludeEntry.value.kind !== 'array') {
+          ctx.diag(file, excludeEntry.value.line, excludeEntry.value.col, 'E-TYPE', "'profile.excludePointers' must be an array of RFC 6901 JSON Pointer strings");
+        } else if (excludeEntry.value.items.length === 0) {
+          ctx.diag(file, excludeEntry.value.line, excludeEntry.value.col, 'E-STRUCT', "'profile.excludePointers' must not be empty (omit the field instead)");
+        } else {
+          excludeEntry.value.items.forEach((item, index) => {
+            if (item.kind !== 'string' || !JSON_POINTER_PATTERN.test(item.value)) {
+              ctx.diag(
+                file,
+                item.line,
+                item.col,
+                'E-POINTER',
+                `'profile.excludePointers[${index}]' '${String(item.value)}' is not a valid RFC 6901 JSON Pointer string`,
+              );
+            }
+          });
+        }
+      }
+    }
+  }
   for (const extra of node.props) {
     if (!allowedRoot.has(extra.key)) {
       ctx.diag(file, extra.keyLine, extra.keyCol, 'E-STRUCT', `case.json root has unknown key '${extra.key}'`);

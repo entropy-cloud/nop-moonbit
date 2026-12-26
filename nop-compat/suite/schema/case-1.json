@@ -31,6 +31,7 @@
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
+    "profile": { "$ref": "#/definitions/profile" },
     "steps": {
       "type": "array",
       "minItems": 1,
@@ -59,6 +60,30 @@
       "type": "string",
       "description": "RFC 6901 JSON Pointer: empty string or '/'-separated reference tokens with ~0/~1 escapes only. Pointers into step output JSON; no expressions.",
       "pattern": "^(/([^/~]|~[01])*)*$"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional case execution profile (WI9). Declared, reviewable comparison/binding hints only — no templates, no expressions, no secrets. Exclusion reasons must be documented in the case checks/README.",
+      "properties": {
+        "login": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Runtime login binding: the runner/recorder performs this login at execution time and injects the resulting token as Authorization: Bearer on subsequent requests. case.json stays static — the accessToken itself is runtime-only and must never be written into any corpus file. Credentials are the fixed %dev seed account and are not stored in the corpus. Omitted fields use the defaults: endpoint /r/LoginApi__login, userField principalId, passwordField principalSecret, tokenPointer /data/accessToken.",
+          "properties": {
+            "userField": { "type": "string", "minLength": 1 },
+            "passwordField": { "type": "string", "minLength": 1 },
+            "endpoint": { "type": "string", "minLength": 1 },
+            "tokenPointer": { "$ref": "#/definitions/jsonPointer" }
+          }
+        },
+        "excludePointers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/jsonPointer" },
+          "description": "RFC 6901 pointers removed from BOTH comparison sides before the comparator runs (missing-after-exclusion compares equal). Only declared, per-case, reviewable paths: used for non-deterministic fields (accessToken/exp, boot-time timestamps, session ids); each list must carry its justification in the case checks/README. No global tolerance is implied."
+        }
+      }
     },
     "relPath": {
       "type": "string",

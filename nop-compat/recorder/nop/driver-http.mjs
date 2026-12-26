@@ -61,7 +61,18 @@ export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
       }
       const headers = {};
       for (const [k, v] of Object.entries(envelope.headers || {})) headers[k] = scalarText(v);
+      // WI9 login binding: the case-level runtime token (profile.login) is
+      // injected here, in memory only. An explicit envelope Authorization
+      // header always wins (anonymous-401 cases simply declare no profile).
       const bearer = step.input && step.input.params ? step.input.params.bearer : undefined;
+      if (
+        !headers.Authorization &&
+        context &&
+        typeof context.authToken === 'string' &&
+        context.authToken.length > 0
+      ) {
+        headers.Authorization = `Bearer ${context.authToken}`;
+      }
       if (typeof bearer === 'string' && bearer.length > 0) {
         headers.Authorization = `Bearer ${bearer}`;
       }

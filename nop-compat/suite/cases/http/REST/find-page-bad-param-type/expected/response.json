@@ -1,0 +1,12 @@
+{
+  "status": 500,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "bizFatal": false,
+    "code": "nop.err.api.convert-to-type-fail",
+    "msg": "数据类型转换错误，无法将值[abc]转化到类型[Integer]",
+    "status": -1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/p/NopAuthUser__findPage",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "query": {
+      "limit": 1
+    }
+  }
+}

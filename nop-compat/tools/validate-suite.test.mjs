@@ -495,3 +495,41 @@ test('summary counts that disagree with results fail', async () => {
   assert.equal(result.status, 1);
   assert.ok(result.stderr.includes('E-REPORT-SUMMARY'), result.stderr);
 });
+
+test('WI9: optional case profile (login + excludePointers) passes validation', async () => {
+  const dir = await makeSuiteDir();
+  await writeValidCorpusWithRealDigest(dir);
+  const casePath = path.join(dir, 'cases/dsl/xdef/extends-basic/case.json');
+  const caseJson = JSON.parse(await readFile(casePath, 'utf8'));
+  caseJson.profile = {
+    login: { endpoint: '/r/LoginApi__login', userField: 'principalId', passwordField: 'principalSecret' },
+    excludePointers: ['/body/items/0/createTime', '/body/items/0/updateTime'],
+  };
+  await writeFile(casePath, `${JSON.stringify(caseJson, null, 2)}\n`, 'utf8');
+  const digest = await digestOf(dir);
+  await writeFile(path.join(dir, 'suite.json'), VALID_SUITE_JSON.replace('__DIGEST__', digest));
+  const result = runValidator(dir, []);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('WI9: profile validation rejects unknown keys, non-pointer entries and empty lists', async () => {
+  const dir = await makeSuiteDir();
+  await writeValidCorpusWithRealDigest(dir);
+  const casePath = path.join(dir, 'cases/dsl/xdef/extends-basic/case.json');
+  const base = JSON.parse(await readFile(casePath, 'utf8'));
+
+  const variants = [
+    ['unknown profile key', { login: {}, bogus: 1 }],
+    ['unknown login key', { login: { user: 'nop' } }],
+    ['non-string login field', { login: { userField: 1 } }],
+    ['invalid pointer', { excludePointers: ['items/0'] }],
+    ['empty exclusion list', { excludePointers: [] }],
+  ];
+  for (const [label, profile] of variants) {
+    const caseJson = { ...base, profile };
+    await writeFile(casePath, `${JSON.stringify(caseJson, null, 2)}\n`, 'utf8');
+    const result = runValidator(dir, []);
+    assert.equal(result.status, 1, `variant '${label}' must be rejected`);
+    assert.ok(result.stderr.length > 0, `variant '${label}' must carry a diagnostic`);
+  }
+});

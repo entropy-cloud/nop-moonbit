@@ -1,0 +1,42 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "graphql:Query#find-page-selection",
+  "title": "authenticated GraphQL selection over NopAuthUser__findPage returns the seeded user fields",
+  "surface": "graphql",
+  "feature": "Query",
+  "scenario": "find-page-selection",
+  "steps": [
+    {
+      "id": "request",
+      "action": "graphql.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "http-status",
+          "value": 200
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/body/data/NopAuthUser__findPage/items/0/userName",
+          "value": "nop"
+        },
+        {
+          "type": "absent",
+          "pointer": "/body/errors"
+        }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {}
+  }
+}

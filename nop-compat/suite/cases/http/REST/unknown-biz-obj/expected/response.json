@@ -1,0 +1,12 @@
+{
+  "status": 500,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "bizFatal": false,
+    "code": "nop.err.biz.unknown-biz-obj-name",
+    "msg": "未定义的业务对象:NoopSvc，请注意对象名和方法名之间是两个下划线",
+    "status": -1
+  }
+}

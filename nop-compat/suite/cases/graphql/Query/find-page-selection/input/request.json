@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/graphql",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "query": "query{NopAuthUser__findPage(query:{limit:1}){items{userName nickName status}}}"
+  }
+}

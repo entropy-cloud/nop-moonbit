@@ -437,6 +437,64 @@ export function resolvePointer(root, pointer) {
 }
 
 // ---------------------------------------------------------------------------
+// profile.excludePointers (WI9): JSON Pointer removal applied to BOTH sides
+// before json-normalized comparison (owner §5 "契约声明可忽略路径 + 记录理由").
+// Removal is not a comparison tolerance: the pointers delete matched object
+// keys / array elements from each side independently, so a field missing on
+// one side after exclusion is equal to its absence on the other — and only
+// explicitly declared, reviewable paths may enter profile.excludePointers
+// (no global tolerance; a pointer that matches nothing on a side is a no-op
+// there). Array-index pointers are applied sequentially in the declared
+// order, each against the state left by the previous removal (re-indexing is
+// inherent to element removal); corpus pointers therefore pin exact indices.
+// ---------------------------------------------------------------------------
+
+// Returns `value` with the node at `pointer` removed (object key deleted /
+// array element spliced), or `value` unchanged when the pointer matches
+// nothing. Throws on a malformed pointer (callers validate corpus pointers;
+// an invalid pointer is a case-authoring bug and must fail loudly).
+export function excludeJsonPointer(value, pointer) {
+  const tokens = pointerTokens(pointer);
+  if (tokens === null) throw new Error(`invalid JSON Pointer '${pointer}'`);
+  return removeAtPointer(value, tokens);
+}
+
+function removeAtPointer(value, tokens) {
+  if (tokens.length === 0) return undefined; // whole-document exclusion
+  const token = tokens[0];
+  const rest = tokens.slice(1);
+  if (Array.isArray(value)) {
+    if (!/^[0-9]+$/.test(token)) return value;
+    const idx = Number(token);
+    if (idx >= value.length) return value;
+    const copy = value.slice();
+    if (rest.length === 0) copy.splice(idx, 1);
+    else copy[idx] = removeAtPointer(copy[idx], rest);
+    return copy;
+  }
+  if (value !== null && typeof value === 'object') {
+    if (!Object.prototype.hasOwnProperty.call(value, token)) return value;
+    const copy = { ...value };
+    if (rest.length === 0) delete copy[token];
+    else copy[token] = removeAtPointer(copy[token], rest);
+    return copy;
+  }
+  return value;
+}
+
+// Apply the declared exclusion list in order. Non-string entries are skipped
+// (validate-suite rejects them; the recorder stays total here).
+export function excludeJsonPointers(value, pointers) {
+  if (!Array.isArray(pointers)) return value;
+  let out = value;
+  for (const p of pointers) {
+    if (typeof p !== 'string') continue;
+    out = excludeJsonPointer(out, p);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // Assertions (sync of runner assert.mbt; recorder subset — see file header).
 // ---------------------------------------------------------------------------
 

@@ -218,6 +218,110 @@ pub fn json_normalized(a : Json, b : Json) -> Result[Bool, String] {
 }
 
 ///|
+/// WI9 profile.excludePointers: remove the node addressed by an RFC 6901
+/// pointer (object key deleted / array element spliced, re-indexing inherent).
+/// A pointer that matches nothing is a no-op; Err only on a malformed
+/// pointer. Mirrors the recorder's excludeJsonPointer (compare.mjs) —
+/// duplication-of-verified-sync, exercised by runner_tests.mbt.
+pub fn exclude_json_pointer(j : Json, pointer : String) -> Result[Json, String] {
+  let tokens = match resolve_pointer_tokens(pointer) {
+    Ok(t) => t
+    Err(e) => return Err(e)
+  }
+  Ok(remove_at_pointer(j, tokens))
+}
+
+///|
+fn remove_at_pointer(j : Json, tokens : Array[String]) -> Json {
+  if tokens.length() == 0 {
+    return Json::null()
+  }
+  let t = tokens[0]
+  let rest : Array[String] = []
+  for i in 1..<tokens.length() {
+    rest.push(tokens[i])
+  }
+  match j {
+    Json::Array(xs) => {
+      let idx = match array_index_of(t, xs.length()) {
+        Some(i) => i
+        None => return j
+      }
+      let tmp : Array[Json] = []
+      for k in 0..<xs.length() {
+        if k != idx {
+          tmp.push(xs[k])
+        } else if rest.length() > 0 {
+          tmp.push(remove_at_pointer(xs[k], rest))
+        }
+      }
+      Json::array(Array::from_iter(tmp.iter()))
+    }
+    Json::Object(m) => {
+      if m.get(t) is None {
+        return j
+      }
+      let tmp : Array[(String, Json)] = []
+      for k, v in m {
+        if k == t {
+          if rest.length() > 0 {
+            tmp.push((k, remove_at_pointer(v, rest)))
+          }
+        } else {
+          tmp.push((k, v))
+        }
+      }
+      Json::object(Map::from_iter(tmp.iter()))
+    }
+    _ => j
+  }
+}
+
+///|
+fn array_index_of(t : String, len : Int32) -> Int32? {
+  if t.length() == 0 || (t.length() > 1 && t.get_char(0) == Some('0')) {
+    return None
+  }
+  let mut v = 0
+  for i in 0..<t.length() {
+    match t.get_char(i) {
+      Some(c) if c >= '0' && c <= '9' => v = v * 10 + (c.to_int() - 48)
+      _ => return None
+    }
+  }
+  if v >= len {
+    None
+  } else {
+    Some(v)
+  }
+}
+
+///|
+/// json-normalized comparison after removing the declared exclusion pointers
+/// from BOTH sides (missing-after-exclusion compares equal — owner §5
+/// "契约声明可忽略路径"): the corpus-level entry point for cases declaring
+/// profile.excludePointers.
+pub fn json_normalized_excluding(
+  a : Json,
+  b : Json,
+  pointers : Array[String],
+) -> Result[Bool, String] {
+  let mut ca = a
+  let mut cb = b
+  for p in pointers {
+    ca = match exclude_json_pointer(ca, p) {
+      Ok(v) => v
+      Err(e) => return Err(e)
+    }
+    cb = match exclude_json_pointer(cb, p) {
+      Ok(v) => v
+      Err(e) => return Err(e)
+    }
+  }
+  json_normalized(ca, cb)
+}
+
+///|
 /// text-exact: Unicode codepoint sequence equality.
 pub fn text_exact(a : String, b : String) -> Bool {
   a == b

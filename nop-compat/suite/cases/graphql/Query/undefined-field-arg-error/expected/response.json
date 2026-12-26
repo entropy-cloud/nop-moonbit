@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "data": null,
+    "errors": [
+      {
+        "locations": [
+          {
+            "column": 7,
+            "line": 1
+          }
+        ],
+        "message": "对象[NopAuthUser]的属性[NopAuthUser__findPage]没有定义参数[limit]"
+      }
+    ],
+    "extensions": {
+      "nop-error-code": "nop.err.graphql.undefined-field-arg",
+      "nop-status": -1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "path": "/r/NopAuthUser__get",
+  "query": {
+    "id": "zzz"
+  }
+}
