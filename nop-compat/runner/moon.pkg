@@ -1,0 +1,5 @@
+// nop-compat runner core: offline suite-consuming package.
+// Standard library only — no nop-* runtime module, no third-party dependency.
+import {
+  "moonbitlang/core/json",
+}

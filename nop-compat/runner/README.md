@@ -1,9 +1,50 @@
 # nop-compat runner（MoonBit 侧消费实现）
 
-本目录承载孵化期的 MoonBit suite runner 与外部边界 adapter（规划中；由 `docs/roadmaps/nop-compat-suite-roadmap.md` 的 WI3 起实现）。它读取 `../suite/` 的固定版本语料，按 `docs/architecture/nop-compat-suite.md` 的 step/comparator/assertion/report 契约运行，并输出逐 case 结果。
+本目录承载孵化期的 MoonBit suite runner 核心（`entropy-cloud/nop-moonbit/nop-compat/runner`，M1-WI3 落地）。它按 `docs/architecture/nop-compat-suite.md` §3.2/§4/§5/§7 的 step/comparator/assertion/report 契约解析与消费 `../suite/` 固定版本语料；外部边界的真实 driver 执行（HTTP/GraphQL/DSL 等 adapter）由后续 work item（WI4/WI13）通过本包定义的 SPI 接入。
 
-边界：
+## 边界
 
 - 只 verify 套件，不生成或改写 `suite/expected`（expected 由 Nop 参考侧 record）；
-- 不定义套件格式或第二套 case ID；格式以 `suite/` schema 与设计文档为准；
+- 不定义套件格式或第二套 case ID；格式以 `suite/schema/*.json` 与设计文档为准；
+- 不 import 任何 `nop-*` 运行时 module，仅 `moonbitlang/core/json`（stdlib）；不引第三方 MoonBit 依赖；
+- 库代码无 panic/failfast，全部诊断走 `Result[T, String]`，错误消息带 `suite.json:<json path>` / `case.json:<json path>` 位置上下文；
 - 不把兼容性测试混入已发布的 MoonBit `nop-*` 运行时 module；迁移到 `nop-entropy` 后，Nop 侧 Java runner/core 在 `nop-compat-core`/`nop-compat-junit`/`nop-compat-nop`，本目录保留为 MoonBit adapter 消费方。
+
+## 模块（单包，lower_snake_case）
+
+| 文件 | 职责 |
+| --- | --- |
+| `suite_model.mbt` | `suite.json`（nop-compat-suite/1）解析 + 校验：schema/caseSchema 常量、suiteVersion SemVer、surface 九枚举子集（unique + canonical 顺序）、comparator 四集目录（unique）、drivers/cases 注册清单（contract 路径形态、ID↔path 派生一致性）、`suiteDigest` hex64。共享字符级 pattern 助手（semver/kebab/feature/action/check-id/hex64/安全相对路径）与 case ID 分解 `decompose_case_id`。 |
+| `case_model.mbt` | `case.json`（nop-compat-case/1）解析 + 校验：ID↔surface/feature/scenario 一致、steps 顺序执行（id 唯一、kebab）、dotted 外部 action 名、input（root/entry/params，路径不得逃逸 case 目录——绝对路径、`..`、反斜杠、空段全拒绝）、expected（file + comparator 词表）、8 类断言词汇及参数形态（闭词汇，词表外拒绝）、codeChecks ID 形态、bindings 仅可引用严格更早 step。 |
+| `compare.mbt` | 四 comparator：`json-normalized`（键序无关、数组有序、null≠缺失≠""≠[]、布尔/字符串/数字不隐式互转；数字按**源词面精确有理数比较**——`normalize_number_lexeme` 把任意长度词面规范为 `<sign><digits>e<exp>` 三元组，`1`/`1.0`/`1e0` 相等，不经 Double）；`text-exact`/`bytes-exact`（码点/码元序列精确相等）；`numeric-close`（唯一 Double 域：absolute/ULP/relative 容差，`nan_equals_nan` 默认 false、`signed_zero` 默认 false，±Inf 仅同号相等；ULP 距离按 IEEE 邻步逐走，上限 65536 步——超出应改用 absolute/relative）。 |
+| `assert.mbt` | RFC 6901 子集 JSON Pointer 解析（`/` 分隔、`~0`/`~1`、无前导零的数组下标；`Found` vs `Missing` 区分显式 null 与缺失）+ 8 类断言求值（`http-status` 认裸数字或响应信封 `status`；`error-code` 认顶层 `code` 或 `error.code`；`unordered-set-equals` 贪心双射匹配；求值返回 `Passed/Failed/NotEvaluable`，输出形态不可求值时报 Err 而非 fail）。 |
+| `report.mbt` | nop-compat-report/1 模型：`Status`（pass/fail/not-run/error）与 `Reason`（host-unavailable/unsupported-backend/missing-capability）闭词汇严格解析；`not-run` 必带 reason、其它状态禁带；聚合优先级冻结 fail > error > not-run > pass（空集 = pass）；`step_result`/`case_result` 构造器强制 reason 规则与 step 聚合一致性；`Report` 携带 suiteVersion + digest，`report_summary` 出逐状态计数与聚合状态。 |
+| `adapter_spi.mbt` | driver 执行 SPI：`Driver` trait（`supports`/`execute`，按 surface/feature/action 分发，结构化 `DriverRequest`/`DriverOutput`）+ suite 文件读取抽象 `FsReader` trait（`read_file`/`exists`）——文件模式与 embed 模式共用同一接口；`dispatch` 对不支持的 action 返回类型化 Err（由调用方映射为 `unsupported-backend`）；`EmbedReader` 为 embed 表内存实现；泛型助手 `read_suite_file`/`suite_file_exists`。 |
+| `embed.mbt` | embed 表装载 + 校验（embed doctrine，owner §7）：`EmbedTable{ suite_digest, case_ids, files }`（由 `nop-compat/tools/embed-suite.mjs` 生成，不手改）；`validate_embed_table` 校验 digest 形态、case ID 形态/唯一/有对应 `cases/.../case.json`、文件路径安全唯一且按码点字典序（生成器确定性顺序）。校验失败 = `error` 报告，绝不静默通过。 |
+
+## 精确数值机制（repr 实测结论）
+
+`@json.parse(text, preserve_number_repr=true)` 在四个后端把源词面保留进 `Json::Number(d, repr~)`（nop-core `value.mbt` 同款先例）；`json-normalized` 因此完全不触碰 Double：两侧取 repr 词面 → 规范化（剥符号/前导零/分数尾零/指数归并）→ 三元组相等即数值相等，任意长度无溢出截断。`numeric-close` 是规范明示的 IEEE-754 域，才将词面经 `double_from_lexeme`（整数累加 ≤2^53 内精确 + 单次除以精确可表示的 10^k）转 Double。
+
+## embed doctrine
+
+wasm/js 后端无运行期文件系统：同一 suite 由 `nop-compat/tools/embed-suite.mjs` 编译期生成 `@runner.EmbedTable`（含 suiteDigest + case ID 清单 + 全部文件内容），生成物不手改；runner 侧先 `validate_embed_table`（digest/ID/路径一致性，失配即 error 报告），再经 `EmbedReader`（`FsReader` 实现）与文件模式同接口读取。生成器与 `validate-suite.mjs` 的摘要算法同源（duplicate-in-verified-sync，`embed-suite.test.mjs` 每次实跑断言两工具 digest 一致）。
+
+## 测试
+
+`runner_tests.mbt`（白盒内联字符串夹具，零运行期 FS 读取）56 例，四后端全绿（wasm/wasm-gc/js/native 各 56/56）：
+
+- suite/case 合法解析 + 逐类拒绝（schema 常量、semver、surface 枚举/顺序、comparator、ID↔path、digest 形态、未知键、ID↔目录不一致、路径逃逸/绝对路径、断言词表外、numeric-close 无容差、binding 引用非更早 step、重复 step id、非法 Pointer）；
+- comparator 正/负例：`1`=`1.0`=`1e0`、大整数词面区分、键序无关、数组有序负例、null/缺失/""/[] 互不等、bool vs `"true"` 等严格类型负例、numeric-close absolute/relative/ULP/Nan-Inf 语义；
+- JSON Pointer：根/嵌套/`~1` 转义/数组下标/越界/缺键/前导零拒绝、非法 pointer；
+- 8 类断言正/负/不可求值；
+- report 词汇/聚合优先级/reason 规则/summary；
+- SPI dispatch 路由 + embed reader；
+- embed 表校验正/负例（digest、缺 case.json、重复 ID、乱序/逃逸路径）。
+
+## 运行
+
+```sh
+export PATH="$HOME/.moon/bin:$PATH"
+moon test -p entropy-cloud/nop-moonbit/nop-compat/runner --target all
+```

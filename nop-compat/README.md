@@ -10,7 +10,7 @@
 
 ## 当前状态
 
-- 套件格式 v1 已冻结：`suite/schema/{suite-1,case-1,report-1}.json`（JSON Schema draft-07 规范文档）、`suite/suite.json`（v0.1.0，surface 全集、comparator 目录、`suite.json` 内容摘要）、孵化期校验器 `tools/validate-suite.mjs`（严格 JSON 诊断 + 结构/ID/路径/摘要校验 + `--test` 自测）已落地；**仍无 active cases、driver 契约实体或可运行 runner**（由 roadmap 追踪）。
+- 套件格式 v1 已冻结：`suite/schema/{suite-1,case-1,report-1}.json`（JSON Schema draft-07 规范文档）、`suite/suite.json`（v0.1.0，surface 全集、comparator 目录、`suite.json` 内容摘要）、孵化期校验器 `tools/validate-suite.mjs`（严格 JSON 诊断 + 结构/ID/路径/摘要校验 + `--test` 自测）已落地；runner 核心（M1-WI3）已落地：`runner/` 单包 MoonBit 实现（suite/case 解析校验、四 comparator 含词面精确数值、8 类断言 + JSON Pointer、report 模型、driver/FsReader SPI、embed 表装载校验，56 例四后端单测）+ `tools/embed-suite.mjs` 生成器；**仍无 active cases 与 driver 契约实体**（由 roadmap 追踪）。
 - 设计/契约：见 `docs/architecture/nop-compat-suite.md`（格式、子模块/目录、record/verify、迁移）。
 - 兼容范围：`docs/architecture/nop-compatibility-scope.md`。
 - 使用/贡献/审核流程：`docs/architecture/nop-compatibility-and-parity-testing.md`。
@@ -28,8 +28,8 @@ nop-compat/
 │   ├── inventories/ # 固定 Nop commit 内置模型/DSL 全量清单（WI14 交付）
 │   ├── cases/      # active cases 区（只放完整 active case；当前为空）
 │   └── templates/case/ # 新 case 空白模板区（格式指针已更新，模板实体按需复制手写）
-├── tools/          # 孵化期套件校验工具（validate-suite + 自测；不随语料迁入 Nop，见其 README）
-├── runner/         # MoonBit 侧 suite runner 与 adapter（本仓消费实现，不随 corpus 迁入 Nop）
+├── tools/          # 孵化期套件校验工具（validate-suite 校验器 + embed-suite 表生成器 + 自测；不随语料迁入 Nop，见其 README）
+├── runner/         # MoonBit 侧 suite runner 核心（解析/comparator/断言/report/SPI/embed 校验已落地；外部边界 adapter 归 WI4/WI13；不随 corpus 迁入 Nop）
 └── recorder/nop/   # 孵化期临时 Nop 参考 record/verify 工具（生成候选 expected / 跑 Nop 基线；迁移后由 nop-compat-nop 接管）
 ```
 
