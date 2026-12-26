@@ -3,6 +3,7 @@
 /// files, invokes the pure doc_meta::extract pipeline, prints the feature
 /// inventory and diagnostics, writes the reflect delta artifact, exits
 /// nonzero when strict diagnostics are fatal.
+
 ///|
 async fn collect_mbt_sources(path : String) -> Array[(String, String)] {
   let inputs : Array[(String, String)] = []
@@ -16,16 +17,13 @@ async fn collect_mbt_sources(path : String) -> Array[(String, String)] {
     }
     if is_dir {
       let found : Array[String] = []
-      @fs.walk(
-        path,
-        fn(dir, files) {
-          for f in files {
-            if f.has_suffix(".mbt") {
-              found.push("\{dir}/\{f}")
-            }
+      @fs.walk(path, fn(dir, files) {
+        for f in files {
+          if f.has_suffix(".mbt") {
+            found.push("\{dir}/\{f}")
           }
-        },
-      )
+        }
+      })
       found.sort()
       for p in found {
         inputs.push((p, @fs.read_text(p)))
@@ -58,7 +56,9 @@ async fn main {
   let cli_args = Array::from_iter(rest[1:].iter())
   let parsed = parse_doc_extract_args(cli_args)
   if parsed.paths.length() == 0 {
-    println("usage: doc-extract <paths...> [--strict] [--out <dir>] [--module <name>]")
+    println(
+      "usage: doc-extract <paths...> [--strict] [--out <dir>] [--module <name>]",
+    )
     @env.exit(2)
   }
   let inputs : Array[(String, String)] = []
@@ -77,16 +77,17 @@ async fn main {
       let reg = @doc_meta.AttrRegistry::new()
       @doc_meta.install_builtin_codecs(reg)
       let report = @doc_meta.extract(inputs, reg, parsed.strict)
-      let yaml = try {
-        @doc_meta.render_delta(parsed.module_name, report.reflects)
-      } catch {
+      let yaml = @doc_meta.render_delta(parsed.module_name, report.reflects) catch {
         e => {
           println("delta-render-error: \{e.message()}")
           @env.exit(3)
           ""
         }
       }
-      @fs.write_text("\{dir}/\{parsed.module_name}.docmeta.delta.reflect.yaml", yaml)
+      @fs.write_text(
+        "\{dir}/\{parsed.module_name}.docmeta.delta.reflect.yaml",
+        yaml,
+      )
     }
     None => ()
   }

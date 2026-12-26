@@ -2,6 +2,7 @@ import {
   "entropy-cloud/nop-moonbit/src/lib",
   "entropy-cloud/nop-moonbit/src/doc_meta",
 }
+
 #cfg(any(target="native", target="wasm", target="wasm-gc"))
 import {
   "moonbitlang/core/async/fs",
@@ -10,10 +11,4 @@ import {
 
 pkgtype(kind: "executable")
 
-options(
-  targets: {
-    "main.mbt": [ "native", "wasm", "wasm-gc" ],
-    "main_js.mbt": [ "js" ],
-    "main_cli.mbt": [ "native", "wasm", "wasm-gc", "js" ],
-  },
-)
+supported_targets = "native+wasm"

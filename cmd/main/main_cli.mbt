@@ -2,32 +2,31 @@
 /// Shared doc-extract CLI logic (all targets). The platform-specific main
 /// files own file I/O; everything here is pure computation over
 /// (path, text) inputs plus printing helpers.
+
 ///|
 
 ///|
 /// Command-line shape: `doc-extract <paths...> [--strict] [--out <dir>]
 /// [--module <name>]` (default module `docmeta_fixtures`).
+
 ///|
 pub(all) struct DocExtractArgs {
   mut paths : Array[String]
   mut strict : Bool
-  mut out : Option[String]
+  mut out : String?
   mut module_name : String
 }
 
 ///|
 pub fn DocExtractArgs::default() -> DocExtractArgs {
-  {
-    paths: [],
-    strict: false,
-    out: None,
-    module_name: "docmeta_fixtures",
-  }
+  { paths: [], strict: false, out: None, module_name: "docmeta_fixtures", }
 }
 
 ///|
+
 ///|
 /// Parse `doc-extract` argv (after the subcommand token).
+
 ///|
 pub fn parse_doc_extract_args(args : Array[String]) -> DocExtractArgs {
   let out = DocExtractArgs::default()
@@ -59,10 +58,11 @@ pub fn parse_doc_extract_args(args : Array[String]) -> DocExtractArgs {
 /// Run the extraction over collected (path, text) inputs. Returns the lines
 /// to print (feature report, then diagnostics, then optional artifact note).
 /// Pure; writing files is the caller's job.
+
 ///|
 pub fn run_doc_extract(
   inputs : Array[(String, String)],
-  args : DocExtractArgs
+  args : DocExtractArgs,
 ) -> (Array[String], Bool) {
   let reg = @doc_meta.AttrRegistry::new()
   @doc_meta.install_builtin_codecs(reg)
@@ -86,14 +86,16 @@ pub fn run_doc_extract(
       let reg = @doc_meta.AttrRegistry::new()
       @doc_meta.install_builtin_codecs(reg)
       let report2 = @doc_meta.extract(inputs, reg, args.strict)
-      let rendered : Result[String, @doc_meta.DocMetaError] = try {
-        Ok(@doc_meta.render_delta(args.module_name, report2.reflects))
-      } catch {
+      let rendered : Result[String, @doc_meta.DocMetaError] = Ok(
+        @doc_meta.render_delta(args.module_name, report2.reflects),
+      ) catch {
         e => Err(e)
       }
       match rendered {
         Ok(yaml) => {
-          lines.push("delta-file: \{dir}/\{args.module_name}.docmeta.delta.reflect.yaml")
+          lines.push(
+            "delta-file: \{dir}/\{args.module_name}.docmeta.delta.reflect.yaml",
+          )
           lines.push("delta-bytes: \{yaml.length()}")
         }
         Err(e) => lines.push("delta-render-error: \{e.message()}")
@@ -106,6 +108,7 @@ pub fn run_doc_extract(
 
 ///|
 /// Demo behavior kept from the original CLI shell.
+
 ///|
 pub fn run_demo() -> Array[String] {
   let policy = @lib.Exponential(base=100, max=1000)
