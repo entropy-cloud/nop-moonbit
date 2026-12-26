@@ -3,6 +3,7 @@
 /// Strategy: single pass over lexer tokens; signature-face parsing per
 /// declaration keyword; bodies skipped by brace matching (string/comment
 /// tokens are single lexer tokens, so fake parens/braces cannot interfere).
+
 ///|
 
 ///|
@@ -30,7 +31,7 @@ fn is_decl_head_tok(t : @doc_lexer.Token) -> Bool {
 }
 
 ///|
-fn tok_start_line(t : @doc_lexer.Token) -> Int {
+fn tok_start_line(t : @doc_lexer.Token) -> Int32 {
   match t {
     LineComment(_, _, sp) => sp.start_line
     BlockComment(_, sp) => sp.start_line
@@ -44,7 +45,7 @@ fn tok_start_line(t : @doc_lexer.Token) -> Int {
 }
 
 ///|
-fn tok_end_line(t : @doc_lexer.Token) -> Int {
+fn tok_end_line(t : @doc_lexer.Token) -> Int32 {
   match t {
     LineComment(_, _, sp) => sp.end_line
     BlockComment(_, sp) => sp.end_line
@@ -73,7 +74,7 @@ fn tok_span(t : @doc_lexer.Token) -> @doc_lexer.Span {
 
 ///|
 /// Verbatim token text for a token range (signature faces: ret/raises/fields).
-fn text_of(toks : Array[@doc_lexer.Token], from : Int, to : Int) -> String {
+fn text_of(toks : Array[@doc_lexer.Token], from : Int32, to : Int32) -> String {
   let sb = StringBuilder()
   let mut first = true
   for k in from..<to {
@@ -110,7 +111,7 @@ fn text_of(toks : Array[@doc_lexer.Token], from : Int, to : Int) -> String {
 
 ///|
 /// Skip a balanced `{...}` group starting at Punct("{") on index `i`.
-fn skip_braces(toks : Array[@doc_lexer.Token], i : Int) -> Int {
+fn skip_braces(toks : Array[@doc_lexer.Token], i : Int32) -> Int32 {
   let mut depth = 0
   let mut j = i
   let n = toks.length()
@@ -132,7 +133,7 @@ fn skip_braces(toks : Array[@doc_lexer.Token], i : Int) -> Int {
 
 ///|
 /// Skip a balanced paren/bracket group starting at "(" or "[" on index `i`.
-fn skip_group(toks : Array[@doc_lexer.Token], i : Int) -> Int {
+fn skip_group(toks : Array[@doc_lexer.Token], i : Int32) -> Int32 {
   let open : String = match toks[i] {
     Punct(s, _) => s
     _ => return i + 1
@@ -151,7 +152,7 @@ fn skip_group(toks : Array[@doc_lexer.Token], i : Int) -> Int {
   let n = toks.length()
   while j < n {
     match toks[j] {
-      Punct(s, _) => {
+      Punct(s, _) =>
         if s == open {
           depth += 1
         } else if s == close {
@@ -160,7 +161,6 @@ fn skip_group(toks : Array[@doc_lexer.Token], i : Int) -> Int {
             return j + 1
           }
         }
-      }
       _ => ()
     }
     j += 1
@@ -171,7 +171,7 @@ fn skip_group(toks : Array[@doc_lexer.Token], i : Int) -> Int {
 ///|
 /// Consume tokens until the first token that starts on a later line than the
 /// previous token (end of a brace-less statement, e.g. top-level let/const).
-fn skip_to_line_end(toks : Array[@doc_lexer.Token], i : Int) -> Int {
+fn skip_to_line_end(toks : Array[@doc_lexer.Token], i : Int32) -> Int32 {
   let mut j = i
   let n = toks.length()
   if i > 0 && tok_start_line(toks[i]) > tok_end_line(toks[i - 1]) {
@@ -190,7 +190,10 @@ fn skip_to_line_end(toks : Array[@doc_lexer.Token], i : Int) -> Int {
 
 ///|
 /// Parse one attribute item (key form included) starting at index `i`.
-fn parse_attr_item(toks : Array[@doc_lexer.Token], i : Int) -> (AttrArg, Int) {
+fn parse_attr_item(
+  toks : Array[@doc_lexer.Token],
+  i : Int32,
+) -> (AttrArg, Int32) {
   let n = toks.length()
   match toks[i] {
     Ident(k, _) =>
@@ -198,7 +201,7 @@ fn parse_attr_item(toks : Array[@doc_lexer.Token], i : Int) -> (AttrArg, Int) {
         match toks[i + 1] {
           Punct("=", _) => {
             let (v, next) = parse_attr_value_no_key(toks, i + 2)
-            return ({ key: k, val: v }, next)
+            return ({ key: k, val: v, }, next)
           }
           _ => ()
         }
@@ -206,12 +209,15 @@ fn parse_attr_item(toks : Array[@doc_lexer.Token], i : Int) -> (AttrArg, Int) {
     _ => ()
   }
   let (v, next) = parse_attr_value_no_key(toks, i)
-  ({ key: "", val: v }, next)
+  ({ key: "", val: v, }, next)
 }
 
 ///|
 /// Value parse without the ident= prefix (used after a key's '=').
-fn parse_attr_value_no_key(toks : Array[@doc_lexer.Token], i : Int) -> (AttrVal, Int) {
+fn parse_attr_value_no_key(
+  toks : Array[@doc_lexer.Token],
+  i : Int32,
+) -> (AttrVal, Int32) {
   let n = toks.length()
   match toks[i] {
     StringLit(s, _) => (AStr(s), i + 1)
@@ -269,7 +275,10 @@ fn parse_attr_value_no_key(toks : Array[@doc_lexer.Token], i : Int) -> (AttrVal,
 
 ///|
 /// Full attribute-argument list starting at Punct("(") on index `i`.
-fn parse_attr_items(toks : Array[@doc_lexer.Token], i : Int) -> (Array[AttrArg], Int) {
+fn parse_attr_items(
+  toks : Array[@doc_lexer.Token],
+  i : Int32,
+) -> (Array[AttrArg], Int32) {
   let args : Array[AttrArg] = []
   let mut j = i + 1 // past "("
   let n = toks.length()
@@ -308,7 +317,11 @@ fn build_doc(lines : Array[(String, @doc_lexer.Span)]) -> DocComment {
     }
     if is_tag_line {
       if in_tag {
-        tags.push({ name: cur_name[0], body: cur_body.to_string(), span: cur_span[0] })
+        tags.push({
+          name: cur_name[0],
+          body: cur_body.to_string(),
+          span: cur_span[0],
+        })
       }
       let name_sb = StringBuilder()
       let mut rest_off = -1
@@ -344,7 +357,11 @@ fn build_doc(lines : Array[(String, @doc_lexer.Span)]) -> DocComment {
     if v.char_length() == 0 {
       // blank line: closes an open tag body; later text returns to summary
       if in_tag {
-        tags.push({ name: cur_name[0], body: cur_body.to_string(), span: cur_span[0] })
+        tags.push({
+          name: cur_name[0],
+          body: cur_body.to_string(),
+          span: cur_span[0],
+        })
         in_tag = false
       }
       summary.write_char('\n')
@@ -361,19 +378,23 @@ fn build_doc(lines : Array[(String, @doc_lexer.Span)]) -> DocComment {
     }
   }
   if in_tag {
-    tags.push({ name: cur_name[0], body: cur_body.to_string(), span: cur_span[0] })
+    tags.push({
+      name: cur_name[0],
+      body: cur_body.to_string(),
+      span: cur_span[0],
+    })
   }
-  { summary: summary.to_string(), tags }
+  { summary: summary.to_string(), tags, }
 }
 
 ///|
 /// Parse a fn signature (+ optional body skip) starting at `fn` on index `i`.
 fn parse_fn(
   toks : Array[@doc_lexer.Token],
-  i : Int,
+  i : Int32,
   is_pub : Bool,
-  has_kw~ : Bool = true
-) -> (FnInfo, Int) {
+  has_kw~ : Bool = true,
+) -> (FnInfo, Int32) {
   let n = toks.length()
   let start = tok_span(toks[i])
   let mut j = if has_kw {
@@ -434,7 +455,7 @@ fn parse_fn(
             param_toks.push(toks[k])
             k += 1
           }
-          Punct(",", _) => {
+          Punct(",", _) =>
             if depth == 0 {
               if param_toks.length() > 0 {
                 params.push(make_param(param_toks))
@@ -445,7 +466,6 @@ fn parse_fn(
               param_toks.push(toks[k])
               k += 1
             }
-          }
           _ => {
             param_toks.push(toks[k])
             k += 1
@@ -460,8 +480,8 @@ fn parse_fn(
     _ => ()
   }
   // return type + raises, verbatim until `{` or line change
-  let mut ret : Option[String] = None
-  let mut raises : Option[String] = None
+  let mut ret : String? = None
+  let mut raises : String? = None
   let mut j2 = j
   // lexer emits single-char punctuation, so `->` is Punct("-") Punct(">")
   let is_arrow : Bool = match toks[j2] {
@@ -479,21 +499,21 @@ fn parse_fn(
   if is_arrow {
     j2 += 2
     let from = j2
-      let mut k = from
-      while k < n {
-        let stop : Bool = match toks[k] {
-          Ident("raise", _) => true
-          Punct("{", _) => true
-          t => k > from && tok_start_line(t) > tok_end_line(toks[k - 1])
-        }
-        if stop {
-          break
-        }
-        k += 1
+    let mut k = from
+    while k < n {
+      let stop : Bool = match toks[k] {
+        Ident("raise", _) => true
+        Punct("{", _) => true
+        t => k > from && tok_start_line(t) > tok_end_line(toks[k - 1])
       }
-      ret = Some(text_of(toks, from, k))
-      j2 = k
+      if stop {
+        break
+      }
+      k += 1
     }
+    ret = Some(text_of(toks, from, k))
+    j2 = k
+  }
   match toks[j2] {
     Ident("raise", _) => {
       let from = j2 + 1
@@ -536,7 +556,12 @@ fn parse_fn(
       params,
       ret,
       raises,
-      span: { start_line: start.start_line, start_col: start.start_col, end_line: end_span.end_line, end_col: end_span.end_col },
+      span: {
+        start_line: start.start_line,
+        start_col: start.start_col,
+        end_line: end_span.end_line,
+        end_col: end_span.end_col,
+      },
     },
     j,
   )
@@ -557,7 +582,7 @@ fn make_param(pts : Array[@doc_lexer.Token]) -> ParamDecl {
   let sp = if pts.length() > 0 {
     tok_span(pts[0])
   } else {
-    { start_line: 0, start_col: 0, end_line: 0, end_col: 0 }
+    { start_line: 0, start_col: 0, end_line: 0, end_col: 0, }
   }
   if colon > 0 {
     for k in 0..<colon {
@@ -575,11 +600,15 @@ fn make_param(pts : Array[@doc_lexer.Token]) -> ParamDecl {
       }
     }
   }
-  { name, ty, span: sp }
+  { name, ty, span: sp, }
 }
 
 ///|
-fn text_of_array(toks : Array[@doc_lexer.Token], from : Int, to : Int) -> String {
+fn text_of_array(
+  toks : Array[@doc_lexer.Token],
+  from : Int32,
+  to : Int32,
+) -> String {
   // reuse text_of via a slice copy
   let slice : Array[@doc_lexer.Token] = []
   for k in from..<to {
@@ -593,10 +622,10 @@ fn text_of_array(toks : Array[@doc_lexer.Token], from : Int, to : Int) -> String
 /// Returns the DocumentedDecl (doc/attrs supplied by caller) and next index.
 fn parse_decl(
   toks : Array[@doc_lexer.Token],
-  i : Int,
+  i : Int32,
   doc : DocComment,
-  attrs : Array[RawAttr]
-) -> (DocumentedDecl, Int) {
+  attrs : Array[RawAttr],
+) -> (DocumentedDecl, Int32) {
   let n = toks.length()
   let start = tok_span(toks[i])
   let mut j = i
@@ -624,7 +653,12 @@ fn parse_decl(
     Ident(k, _) => k
     _ => ""
   }
-  let mut decl : Decl = ValueDecl({ name: "", kind: "let", is_pub: false, span: { start_line: 0, start_col: 0, end_line: 0, end_col: 0 } })
+  let mut decl : Decl = ValueDecl({
+    name: "",
+    kind: "let",
+    is_pub: false,
+    span: { start_line: 0, start_col: 0, end_line: 0, end_col: 0, },
+  })
   let mut after = j + 1
   match kw {
     "struct" => {
@@ -665,7 +699,7 @@ fn parse_decl(
             run.push(toks[m])
             m += 1
           }
-          Punct(",", _) => {
+          Punct(",", _) =>
             if depth == 0 {
               if run.length() > 0 {
                 make_field(run, fields)
@@ -676,10 +710,11 @@ fn parse_decl(
               run.push(toks[m])
               m += 1
             }
-          }
           t => {
             // newline also separates fields at depth 0
-            if depth == 0 && run.length() > 0 && tok_start_line(t) > tok_end_line(run[run.length() - 1]) {
+            if depth == 0 &&
+              run.length() > 0 &&
+              tok_start_line(t) > tok_end_line(run[run.length() - 1]) {
               make_field(run, fields)
               run = []
             }
@@ -692,7 +727,7 @@ fn parse_decl(
         make_field(run, fields)
       }
       after = brace_end
-      decl = StructDecl({ name, is_pub, fields })
+      decl = StructDecl({ name, is_pub, fields, })
     }
     "fn" => {
       let (f, next) = parse_fn(toks, j, is_pub)
@@ -718,7 +753,7 @@ fn parse_decl(
       }
       let brace_end = skip_braces(toks, k)
       let mut m = k + 1
-      let mut cur : Option[VariantDecl] = None
+      let mut cur : VariantDecl? = None
       let mut depth = 0
       while m < brace_end {
         match toks[m] {
@@ -754,7 +789,7 @@ fn parse_decl(
               match t {
                 Ident(s, sp) =>
                   if cur is None {
-                    cur = Some({ name: s, span: sp })
+                    cur = Some({ name: s, span: sp, })
                   }
                 _ => ()
               }
@@ -769,9 +804,9 @@ fn parse_decl(
       }
       after = brace_end
       if kw == "enum" {
-        decl = EnumDecl({ name, is_pub, variants })
+        decl = EnumDecl({ name, is_pub, variants, })
       } else {
-        decl = ErrorDecl({ name, is_pub, variants })
+        decl = ErrorDecl({ name, is_pub, variants, })
       }
     }
     "trait" => {
@@ -832,7 +867,7 @@ fn parse_decl(
         }
       }
       after = brace_end
-      decl = TraitDecl({ name, is_pub, methods })
+      decl = TraitDecl({ name, is_pub, methods, })
     }
     "impl" => {
       // trait name text until `for` or `with`; target until `{` or `with`
@@ -990,10 +1025,9 @@ fn parse_decl(
         },
       })
     }
-    _ => {
+    _ =>
       // unreachable via is_decl_head_tok; defensive advance (R-2)
       after = i + 1
-    }
   }
   let end_span = tok_span(toks[after - 1])
   let dd : DocumentedDecl = {
@@ -1028,7 +1062,7 @@ fn make_field(run : Array[@doc_lexer.Token], out : Array[FieldDecl]) -> Unit {
       }
     }
     let ty = text_of_array(run, colon + 1, run.length())
-    out.push({ name, ty, span: tok_span(run[0]) })
+    out.push({ name, ty, span: tok_span(run[0]), })
   }
 }
 
@@ -1041,6 +1075,7 @@ fn make_field(run : Array[@doc_lexer.Token], out : Array[FieldDecl]) -> Unit {
 /// non-comment token after the face decides once — declaration head attaches,
 /// anything else reports EOrphanDoc. Regions whose head recognition fails are
 /// reported as ESkipRegion (R-2: prefer over-reporting to mis-attachment).
+
 ///|
 pub fn parse(src : String) -> ParseResult {
   let lr = @doc_lexer.lex(src)
@@ -1049,7 +1084,12 @@ pub fn parse(src : String) -> ParseResult {
   let decls : Array[DocumentedDecl] = []
   let diags : Array[AstDiag] = []
   let mut doc_lines : Array[(String, @doc_lexer.Span)] = []
-  let mut doc_start : @doc_lexer.Span = { start_line: 0, start_col: 0, end_line: 0, end_col: 0 }
+  let mut doc_start : @doc_lexer.Span = {
+    start_line: 0,
+    start_col: 0,
+    end_line: 0,
+    end_col: 0,
+  }
   let mut attrs : Array[RawAttr] = []
   let mut pending = false
   let mut i = 0
@@ -1118,21 +1158,19 @@ pub fn parse(src : String) -> ParseResult {
             doc_start = attr_span
             pending = true
           }
-          attrs.push({ name: attr_name, args, span: attr_span })
+          attrs.push({ name: attr_name, args, span: attr_span, })
           i = next
-        } else {
           // builtin/unknown attribute: neutral — skip the whole (...) group
-          if i + 2 < n {
-            match toks[i + 2] {
-              Punct("(", _) => i = skip_group(toks, i + 2)
-              _ => i += 1
-            }
-          } else {
-            i += 1
+        } else if i + 2 < n {
+          match toks[i + 2] {
+            Punct("(", _) => i = skip_group(toks, i + 2)
+            _ => i += 1
           }
+        } else {
+          i += 1
         }
       }
-      _ => {
+      _ =>
         if is_decl_head_tok(t) {
           let dd_next = parse_decl(toks, i, build_doc(doc_lines), attrs)
           decls.push(dd_next.0)
@@ -1156,12 +1194,11 @@ pub fn parse(src : String) -> ParseResult {
             _ => i += 1
           }
         }
-      }
     }
   }
   if pending && doc_lines.length() > 0 {
     // face with no following token at EOF: no declaration head exists
     diags.push(EOrphanDoc(doc_start))
   }
-  { decls, diags, lex_diags: lr.diags }
+  { decls, diags, lex_diags: lr.diags, }
 }

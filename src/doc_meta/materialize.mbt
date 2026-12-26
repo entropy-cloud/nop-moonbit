@@ -4,11 +4,12 @@
 /// (same member key twice) and a first-delta-slot conflict (more than one
 /// entry claiming the `after:`-less first delta position) both fail
 /// generation with EBadAttr instead of emitting a file.
+
 ///|
 pub(all) struct ReflectEntry {
   key : String
   granularity : String
-  access : Option[String]
+  access : String?
   span : @doc_lexer.Span
   first_delta : Bool
 }
@@ -16,16 +17,21 @@ pub(all) struct ReflectEntry {
 ///|
 /// Render `<module>.docmeta.delta.reflect.yaml` text from reflect entries.
 /// Pure function; the CLI shell only writes the returned string to disk.
+
 ///|
 pub fn render_delta(
   module_name : String,
-  entries : Array[ReflectEntry]
+  entries : Array[ReflectEntry],
 ) -> String raise DocMetaError {
   // key conflict: same member key written twice
   let seen : Map[String, Unit] = Map([])
   for e in entries {
     if seen.contains(e.key) {
-      raise EBadAttr(name="reflect", span=e.span, reason="key conflict: member `\{e.key}` materialized twice (same key only allowed once)")
+      raise EBadAttr(
+        name="reflect",
+        span=e.span,
+        reason="key conflict: member `\{e.key}` materialized twice (same key only allowed once)",
+      )
     }
     seen[e.key] = ()
   }
@@ -42,9 +48,13 @@ pub fn render_delta(
     } else if entries.length() > 0 {
       entries[0].span
     } else {
-      { start_line: 0, start_col: 0, end_line: 0, end_col: 0 }
+      { start_line: 0, start_col: 0, end_line: 0, end_col: 0, }
     }
-    raise EBadAttr(name="reflect", span=span, reason="first-delta slot conflict: \{first_claims} entries claim the after:-less first delta position; write a hand delta with after: or drop the duplicate")
+    raise EBadAttr(
+      name="reflect",
+      span~,
+      reason="first-delta slot conflict: \{first_claims} entries claim the after:-less first delta position; write a hand delta with after: or drop the duplicate",
+    )
   }
   let sb = StringBuilder()
   sb.write_string("# GENERATED — DO NOT EDIT\n")
@@ -65,6 +75,7 @@ pub fn render_delta(
 ///|
 /// Schema validation of a rendered delta (A-6: the yaml passes the extractor's
 /// own schema check). Minimal structural check on the generated text model.
+
 ///|
 pub fn validate_delta(text : String) -> Bool {
   text.has_prefix("# GENERATED — DO NOT EDIT") &&
@@ -74,6 +85,7 @@ pub fn validate_delta(text : String) -> Bool {
 
 ///|
 /// Feature inventory entry (A-6 stable-sorted stdout report).
+
 ///|
 pub(all) struct FeatureEntry {
   path : String

@@ -1,8 +1,10 @@
 ///|
 /// doc_meta: unified value model + codec registry + diagnostics.
+
 ///|
 /// Unified attribute value model (spec §4.2). doc_ast's local AttrVal is
 /// mapped here via to_metadata.
+
 ///|
 pub(all) enum MetadataValue {
   MStr(String)
@@ -12,6 +14,7 @@ pub(all) enum MetadataValue {
 
 ///|
 /// Show the value tree (deterministic key order via Map iteration).
+
 ///|
 pub fn MetadataValue::show(self : MetadataValue) -> String {
   match self {
@@ -49,6 +52,7 @@ pub fn MetadataValue::show(self : MetadataValue) -> String {
 
 ///|
 /// Map doc_ast's local attribute value model onto MetadataValue.
+
 ///|
 pub fn to_metadata(v : @doc_ast.AttrVal) -> MetadataValue {
   match v {
@@ -76,6 +80,7 @@ pub fn to_metadata(v : @doc_ast.AttrVal) -> MetadataValue {
 /// NOTE: the owner spec fixes six variants; `ELex` is added by this prototype
 /// to surface lexer diagnostics (unclosed string/comment) on the same face —
 /// recorded as a syntax-level adaptation in the plan execution receipt.
+
 ///|
 pub(all) suberror DocMetaError {
   EUnknownTag(name~ : String, span~ : @doc_lexer.Span)
@@ -90,6 +95,7 @@ pub(all) suberror DocMetaError {
 ///|
 /// Collected structured diagnostic. In lenient mode every diagnostic is a
 /// warning; `strict : Bool` promotes all of them to fatal (INV-D5).
+
 ///|
 pub(all) struct Diagnostic {
   path : String
@@ -103,29 +109,72 @@ pub(all) struct Diagnostic {
 fn err_to_diagnostic(
   e : DocMetaError,
   strict : Bool,
-  path : String
+  path : String,
 ) -> Diagnostic {
   match e {
     EUnknownTag(name~, span~) =>
-      { path, kind: "EUnknownTag", message: "unknown doc tag @\{name} (fixed set: @param/@returns/@throws/@deprecated)", span, fatal: strict }
+      {
+        path,
+        kind: "EUnknownTag",
+        message: "unknown doc tag @\{name} (fixed set: @param/@returns/@throws/@deprecated)",
+        span,
+        fatal: strict,
+      }
     EUnknownAttr(name~, span~) =>
-      { path, kind: "EUnknownAttr", message: "unregistered #custom.\{name} attribute (lenient: warn, strict: fatal)", span, fatal: strict }
+      {
+        path,
+        kind: "EUnknownAttr",
+        message: "unregistered #custom.\{name} attribute (lenient: warn, strict: fatal)",
+        span,
+        fatal: strict,
+      }
     EBadAttr(name~, span~, reason~) =>
-      { path, kind: "EBadAttr", message: "attribute #custom.\{name} rejected: \{reason}", span, fatal: true }
+      {
+        path,
+        kind: "EBadAttr",
+        message: "attribute #custom.\{name} rejected: \{reason}",
+        span,
+        fatal: true,
+      }
     EOrphanDoc(span~) =>
-      { path, kind: "EOrphanDoc", message: "doc comment does not attach to any declaration", span, fatal: strict }
+      {
+        path,
+        kind: "EOrphanDoc",
+        message: "doc comment does not attach to any declaration",
+        span,
+        fatal: strict,
+      }
     ESignatureMismatch(tag~, detail~) =>
-      { path, kind: "ESignatureMismatch", message: "@\{tag} mismatch: \{detail}", span: { start_line: 0, start_col: 0, end_line: 0, end_col: 0 }, fatal: strict }
+      {
+        path,
+        kind: "ESignatureMismatch",
+        message: "@\{tag} mismatch: \{detail}",
+        span: { start_line: 0, start_col: 0, end_line: 0, end_col: 0, },
+        fatal: strict,
+      }
     ESkipRegion(span~, reason~) =>
-      { path, kind: "ESkipRegion", message: "declaration region skipped: \{reason}", span, fatal: strict }
+      {
+        path,
+        kind: "ESkipRegion",
+        message: "declaration region skipped: \{reason}",
+        span,
+        fatal: strict,
+      }
     ELex(span~, reason~) =>
-      { path, kind: "ELex", message: "lexical error: \{reason}", span, fatal: strict }
+      {
+        path,
+        kind: "ELex",
+        message: "lexical error: \{reason}",
+        span,
+        fatal: strict,
+      }
   }
 }
 
 ///|
 /// Render one diagnostic as `line:col: kind: message` (file prefix added by
 /// the CLI shell).
+
 ///|
 pub fn Diagnostic::render(self : Diagnostic) -> String {
   "\{self.span.start_line}:\{self.span.start_col}: \{self.kind}: \{self.message}"
@@ -133,15 +182,23 @@ pub fn Diagnostic::render(self : Diagnostic) -> String {
 
 ///|
 /// Human-readable single-line form of an error (used by the CLI shell).
+
 ///|
 pub fn DocMetaError::message(self : DocMetaError) -> String {
   match self {
-    EUnknownTag(name~, span~) => "EUnknownTag@\{span.start_line}:\{span.start_col}: unknown doc tag @\{name}"
-    EUnknownAttr(name~, span~) => "EUnknownAttr@\{span.start_line}:\{span.start_col}: unregistered #custom.\{name}"
-    EBadAttr(name~, span~, reason~) => "EBadAttr@\{span.start_line}:\{span.start_col}: #custom.\{name}: \{reason}"
-    EOrphanDoc(span~) => "EOrphanDoc@\{span.start_line}:\{span.start_col}: doc not attached to any declaration"
-    ESignatureMismatch(tag~, detail~) => "ESignatureMismatch: @\{tag}: \{detail}"
-    ESkipRegion(span~, reason~) => "ESkipRegion@\{span.start_line}:\{span.start_col}: \{reason}"
-    ELex(span~, reason~) => "ELex@\{span.start_line}:\{span.start_col}: \{reason}"
+    EUnknownTag(name~, span~) =>
+      "EUnknownTag@\{span.start_line}:\{span.start_col}: unknown doc tag @\{name}"
+    EUnknownAttr(name~, span~) =>
+      "EUnknownAttr@\{span.start_line}:\{span.start_col}: unregistered #custom.\{name}"
+    EBadAttr(name~, span~, reason~) =>
+      "EBadAttr@\{span.start_line}:\{span.start_col}: #custom.\{name}: \{reason}"
+    EOrphanDoc(span~) =>
+      "EOrphanDoc@\{span.start_line}:\{span.start_col}: doc not attached to any declaration"
+    ESignatureMismatch(tag~, detail~) =>
+      "ESignatureMismatch: @\{tag}: \{detail}"
+    ESkipRegion(span~, reason~) =>
+      "ESkipRegion@\{span.start_line}:\{span.start_col}: \{reason}"
+    ELex(span~, reason~) =>
+      "ELex@\{span.start_line}:\{span.start_col}: \{reason}"
   }
 }

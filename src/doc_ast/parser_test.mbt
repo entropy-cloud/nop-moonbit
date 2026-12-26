@@ -1,5 +1,6 @@
 ///|
 /// A-1 attachment boundary vectors (>=6) + A-2 all 8 Decl kinds.
+
 ///|
 fn first_decl(r : @doc_ast.ParseResult) -> @doc_ast.DocumentedDecl {
   r.decls[0]
@@ -35,7 +36,9 @@ fn decl_pub(d : @doc_ast.Decl) -> Bool {
 
 ///|
 test "A-1 blank line continues summary, attachment unchanged" {
-  let r = @doc_ast.parse("/// first\n///\n/// second\npub struct S {\n  a : Int\n}")
+  let r = @doc_ast.parse(
+    "/// first\n///\n/// second\npub struct S {\n  a : Int\n}",
+  )
   assert_eq(r.decls.length(), 1)
   assert_eq(r.diags.length(), 0)
   let d = first_decl(r)
@@ -81,7 +84,9 @@ test "A-1 ///| separator line is attachment-neutral" {
 
 ///|
 test "A-1 builtin # attribute lines are neutral and cross through" {
-  let r = @doc_ast.parse("/// doc text\n#derive(Debug)\n#inline(always)\npub struct S {\n  a : Int\n}")
+  let r = @doc_ast.parse(
+    "/// doc text\n#derive(Debug)\n#inline(always)\npub struct S {\n  a : Int\n}",
+  )
   assert_eq(r.decls.length(), 1)
   assert_eq(r.diags.length(), 0)
   assert_eq(first_decl(r).doc.summary, "doc text")
@@ -102,10 +107,7 @@ test "A-1 #custom.* attaches to nearest declaration" {
   // g carries nothing
   for x in r.decls {
     match x.decl {
-      FnDecl(f) =>
-        if f.name == "g" {
-          assert_eq(x.attrs.length(), 0)
-        }
+      FnDecl(f) => if f.name == "g" { assert_eq(x.attrs.length(), 0) }
       _ => ()
     }
   }
@@ -120,7 +122,9 @@ test "A-1 fake comment inside string does not create doc" {
 
 ///|
 test "A-2 struct with fields, pub flag and span" {
-  let r = @doc_ast.parse("/// s doc\npub struct Point {\n  x : Int\n  y : Int\n}")
+  let r = @doc_ast.parse(
+    "/// s doc\npub struct Point {\n  x : Int\n  y : Int\n}",
+  )
   assert_eq(r.decls.length(), 1)
   let d = first_decl(r)
   assert_true(decl_pub(d.decl))
@@ -140,7 +144,9 @@ test "A-2 struct with fields, pub flag and span" {
 
 ///|
 test "A-2 enum with variants" {
-  let r = @doc_ast.parse("pub enum Color {\n  Red\n  Green(Int)\n  Blue(String, Bool)\n}")
+  let r = @doc_ast.parse(
+    "pub enum Color {\n  Red\n  Green(Int)\n  Blue(String, Bool)\n}",
+  )
   assert_eq(r.decls.length(), 1)
   match first_decl(r).decl {
     EnumDecl(e) => {
@@ -222,7 +228,9 @@ test "A-2 trait with methods" {
 
 ///|
 test "A-2 impl declaration" {
-  let r = @doc_ast.parse("impl Greeter for MyType with fn greet(self, name) {\n  name\n}")
+  let r = @doc_ast.parse(
+    "impl Greeter for MyType with fn greet(self, name) {\n  name\n}",
+  )
   assert_eq(r.decls.length(), 1)
   match first_decl(r).decl {
     ImplDecl(im) => {

@@ -1,13 +1,14 @@
 ///|
 /// doc_lexer: hand-written lexer for the declaration-face extractor.
 /// Pure functions, zero I/O (INV-D6). Tokens carry 1-based line/col spans.
+
 ///|
 #derive(Debug)
 pub(all) struct Span {
-  start_line : Int
-  start_col : Int
-  end_line : Int
-  end_col : Int
+  start_line : Int32
+  start_col : Int32
+  end_line : Int32
+  end_col : Int32
 }
 
 ///|
@@ -16,9 +17,10 @@ pub(all) struct Span {
 /// decidable downstream (INV-D1). `text` of a line comment excludes the
 /// leading slashes. String/char contents are kept verbatim (escapes included,
 /// quotes excluded); interpolation `\{...}` is kept inside the string token.
+
 ///|
 pub(all) enum Token {
-  LineComment(Int, String, Span)
+  LineComment(Int32, String, Span)
   BlockComment(String, Span)
   StringLit(String, Span)
   CharLit(String, Span)
@@ -32,6 +34,7 @@ pub(all) enum Token {
 /// Lexical diagnostics: collected, never aborting the scan (INV-D5).
 /// Recovery: an unclosed string/char literal ends at EOF as one token; an
 /// unclosed block comment ends at EOF as one token.
+
 ///|
 pub(all) enum LexDiag {
   UnclosedString(Span)
@@ -46,8 +49,13 @@ pub(all) struct LexResult {
 }
 
 ///|
-fn span_of(start_line : Int, start_col : Int, end_line : Int, end_col : Int) -> Span {
-  { start_line, start_col, end_line, end_col }
+fn span_of(
+  start_line : Int32,
+  start_col : Int32,
+  end_line : Int32,
+  end_col : Int32,
+) -> Span {
+  { start_line, start_col, end_line, end_col, }
 }
 
 ///|
@@ -62,6 +70,7 @@ fn is_ident_char(ch : Char) -> Bool {
 
 ///|
 /// Lex `src` into tokens plus collected (non-fatal) diagnostics.
+
 ///|
 pub fn lex(src : String) -> LexResult {
   let chars : Array[Char] = []
@@ -105,7 +114,9 @@ pub fn lex(src : String) -> LexResult {
         i += 1
         col += 1
       }
-      tokens.push(LineComment(slashes, sb.to_string(), span_of(sl, sc, line, col)))
+      tokens.push(
+        LineComment(slashes, sb.to_string(), span_of(sl, sc, line, col)),
+      )
       continue
     }
     // block comments with nesting
@@ -161,7 +172,7 @@ pub fn lex(src : String) -> LexResult {
       col += 1
       sb.reset()
       let mut closed = false
-      let interp : Array[Int] = [] // brace depths of open \{ } scopes
+      let interp : Array[Int32] = [] // brace depths of open \{ } scopes
       let mut depth = 0
       while i < n {
         let c = chars[i]
@@ -329,5 +340,5 @@ pub fn lex(src : String) -> LexResult {
     col += 1
   }
   tokens.push(Eof(span_of(line, col, line, col)))
-  { tokens, diags }
+  { tokens, diags, }
 }

@@ -1,5 +1,6 @@
 ///|
 /// A-3/A-4/A-5 vectors. Helper builds an ExtractReport kind list.
+
 ///|
 fn run_extract(src : String, strict : Bool) -> @doc_meta.ExtractReport {
   let reg = @doc_meta.AttrRegistry::new()
@@ -8,6 +9,7 @@ fn run_extract(src : String, strict : Bool) -> @doc_meta.ExtractReport {
 }
 
 ///|
+
 ///|
 fn contains_kind(report : @doc_meta.ExtractReport, kind : String) -> Bool {
   for d in report.diagnostics {
@@ -20,6 +22,7 @@ fn contains_kind(report : @doc_meta.ExtractReport, kind : String) -> Bool {
 
 ///|
 /// A-3: tag body continuation and repeated tag accumulation.
+
 ///|
 test "A-3 tag continuation and accumulation" {
   let r = run_extract(
@@ -36,6 +39,7 @@ test "A-3 tag continuation and accumulation" {
 
 ///|
 /// A-3: self-made @tag — lenient warn only, strict fatal.
+
 ///|
 test "A-3 unknown tag lenient warn strict fatal" {
   let src = "/// doc\n/// @mood happy\npub fn f() -> Int { 1 }"
@@ -49,6 +53,7 @@ test "A-3 unknown tag lenient warn strict fatal" {
 
 ///|
 /// A-3: unregistered #custom.* — lenient warn, strict fatal.
+
 ///|
 test "A-3 unregistered attribute lenient strict" {
   let src = "/// doc\n#custom.audit(requires=\"review\")\npub fn f() -> Int { 1 }"
@@ -61,6 +66,7 @@ test "A-3 unregistered attribute lenient strict" {
 
 ///|
 /// A-4: feature positive.
+
 ///|
 test "A-4 feature positive" {
   let r = run_extract(
@@ -76,11 +82,11 @@ test "A-4 feature positive" {
 
 ///|
 /// A-4 negative: feature without required id.
+
 ///|
 test "A-4 feature missing id rejected" {
   let r = run_extract(
-    "#custom.feature(owner=\"iot\")\npub fn f() -> Int { 1 }",
-    false,
+    "#custom.feature(owner=\"iot\")\npub fn f() -> Int { 1 }", false,
   )
   assert_true(contains_kind(r, "EBadAttr"))
   assert_eq(r.features.length(), 0)
@@ -90,6 +96,7 @@ test "A-4 feature missing id rejected" {
 
 ///|
 /// A-4: reflect positive (props + access read).
+
 ///|
 test "A-4 reflect props positive" {
   let r = run_extract(
@@ -108,6 +115,7 @@ test "A-4 reflect props positive" {
 
 ///|
 /// A-4 negatives: reflect out-of-subset parameters rejected.
+
 ///|
 test "A-4 reflect rejects write access" {
   let r = run_extract(
@@ -133,6 +141,7 @@ test "A-4 reflect rejects methods key and bad granularity" {
 
 ///|
 /// A-5 negative 1: @param name not in signature.
+
 ///|
 test "A-5 param name mismatch" {
   let r = run_extract(
@@ -145,6 +154,7 @@ test "A-5 param name mismatch" {
 ///|
 /// A-5 negative 2: reflect pointing at non-pub member (INV-R4 pub-only,
 /// validated against DeclAst is_pub, not .mbti — recorded decision).
+
 ///|
 test "A-5 reflect non-pub target" {
   let r = run_extract(
@@ -157,11 +167,11 @@ test "A-5 reflect non-pub target" {
 
 ///|
 /// A-5 positive control: pub target passes pub-only validation.
+
 ///|
 test "A-5 reflect pub target passes" {
   let r = run_extract(
-    "#custom.reflect(granularity=\"full\")\npub struct Open {\n  a : Int\n}",
-    false,
+    "#custom.reflect(granularity=\"full\")\npub struct Open {\n  a : Int\n}", false,
   )
   assert_eq(r.diagnostics.length(), 0)
   assert_eq(r.reflects.length(), 1)
@@ -169,13 +179,14 @@ test "A-5 reflect pub target passes" {
 
 ///|
 /// materialize: GENERATED header, schema keys, conflict fail-fast.
+
 ///|
 test "materialize renders generated delta and fails fast" {
   let e1 : @doc_meta.ReflectEntry = {
     key: "S",
     granularity: "props",
     access: Some("read"),
-    span: { start_line: 1, start_col: 1, end_line: 1, end_col: 1 },
+    span: { start_line: 1, start_col: 1, end_line: 1, end_col: 1, },
     first_delta: true,
   }
   let text = @doc_meta.render_delta("docmeta_fixtures", [e1]) catch {
@@ -197,7 +208,7 @@ test "materialize renders generated delta and fails fast" {
     key: "T",
     granularity: "full",
     access: None,
-    span: { start_line: 2, start_col: 1, end_line: 2, end_col: 1 },
+    span: { start_line: 2, start_col: 1, end_line: 2, end_col: 1, },
     first_delta: true,
   }
   let first_conflict = try {
@@ -212,6 +223,7 @@ test "materialize renders generated delta and fails fast" {
 
 ///|
 /// orphan doc surfaces on the unified face.
+
 ///|
 test "orphan doc diagnostic surfaces" {
   let r = run_extract("/// orphan\n\nref + 1\nfn real() {}", false)
@@ -220,6 +232,7 @@ test "orphan doc diagnostic surfaces" {
 
 ///|
 /// unclosed string surfaces as ELex and collection continues (INV-D5).
+
 ///|
 test "lex error recovery keeps extraction going" {
   let r = run_extract("let s = \"oops\nfn real() {}", false)
@@ -229,6 +242,7 @@ test "lex error recovery keeps extraction going" {
 
 ///|
 /// feature report is stable-sorted (A-6).
+
 ///|
 test "feature report sorted" {
   let reg = @doc_meta.AttrRegistry::new()

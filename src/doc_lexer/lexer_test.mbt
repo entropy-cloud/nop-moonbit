@@ -1,6 +1,7 @@
 ///|
 /// Lexer vectors (>=6): /// vs //// vs //, nested block comments, string
 /// traps, char literal, interpolation, unclosed-string recovery.
+
 ///|
 test "doc vs plain line comments" {
   let r = @doc_lexer.lex("/// doc\n//// four\n// plain\nlet x = 1")
@@ -8,13 +9,12 @@ test "doc vs plain line comments" {
   let mut plain = 0
   for t in r.tokens {
     match t {
-      LineComment(slashes, _, _) => {
+      LineComment(slashes, _, _) =>
         if slashes == 3 {
           docs += 1
         } else {
           plain += 1
         }
-      }
       _ => ()
     }
   }

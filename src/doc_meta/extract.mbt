@@ -1,6 +1,7 @@
 ///|
 /// Pure extraction entry point (INV-D6: zero I/O here; the CLI shell owns all
 /// file reads/writes). paths_text carries (path, source text) pairs.
+
 ///|
 pub(all) struct ExtractReport {
   diagnostics : Array[Diagnostic]
@@ -12,6 +13,7 @@ pub(all) struct ExtractReport {
 
 ///|
 /// Fixed narrative tag set (INV-D3: no extension point beyond this set).
+
 ///|
 fn is_fixed_tag(name : String) -> Bool {
   name == "param" ||
@@ -36,6 +38,7 @@ fn fn_param_names(d : @doc_ast.Decl) -> Array[String] {
 
 ///|
 /// Decl display name for reports.
+
 ///|
 pub fn decl_display_name(d : @doc_ast.Decl) -> String {
   match d {
@@ -53,6 +56,7 @@ pub fn decl_display_name(d : @doc_ast.Decl) -> String {
 ///|
 /// DeclAst is_pub channel (prototype validation channel replacing the WI37
 /// .mbti channel; recorded decision — see plan Goals and WI41 follow-up).
+
 ///|
 fn decl_is_pub(d : @doc_ast.Decl) -> Bool {
   match d {
@@ -78,11 +82,12 @@ fn mm_str(m : Map[String, MetadataValue], key : String) -> String {
 ///|
 /// Extract metadata from (path, text) pairs. Collection never aborts (INV-D5);
 /// `strict` promotes every collected diagnostic to fatal.
+
 ///|
 pub fn extract(
   paths_text : Array[(String, String)],
   registry : AttrRegistry,
-  strict : Bool
+  strict : Bool,
 ) -> ExtractReport {
   let diagnostics : Array[Diagnostic] = []
   let decls : Array[(String, @doc_ast.DocumentedDecl)] = []
@@ -94,9 +99,12 @@ pub fn extract(
     // lexer diagnostics (mapped onto the unified face; ELex added by prototype)
     for ld in r.lex_diags {
       let e : DocMetaError = match ld {
-        @doc_lexer.UnclosedString(sp) => ELex(span=sp, reason="unclosed string literal")
-        @doc_lexer.UnclosedChar(sp) => ELex(span=sp, reason="unclosed char literal")
-        @doc_lexer.UnclosedBlockComment(sp) => ELex(span=sp, reason="unclosed block comment")
+        @doc_lexer.UnclosedString(sp) =>
+          ELex(span=sp, reason="unclosed string literal")
+        @doc_lexer.UnclosedChar(sp) =>
+          ELex(span=sp, reason="unclosed char literal")
+        @doc_lexer.UnclosedBlockComment(sp) =>
+          ELex(span=sp, reason="unclosed block comment")
       }
       diagnostics.push(err_to_diagnostic(e, strict, path))
     }
@@ -104,7 +112,7 @@ pub fn extract(
     for ad in r.diags {
       let e : DocMetaError = match ad {
         @doc_ast.EOrphanDoc(sp) => EOrphanDoc(span=sp)
-        @doc_ast.ESkipRegion(sp, reason) => ESkipRegion(span=sp, reason=reason)
+        @doc_ast.ESkipRegion(sp, reason) => ESkipRegion(span=sp, reason~)
       }
       diagnostics.push(err_to_diagnostic(e, strict, path))
     }
@@ -115,7 +123,11 @@ pub fn extract(
       for tag in dd.doc.tags {
         if !is_fixed_tag(tag.name) {
           diagnostics.push(
-            err_to_diagnostic(EUnknownTag(name=tag.name, span=tag.span), strict, path),
+            err_to_diagnostic(
+              EUnknownTag(name=tag.name, span=tag.span),
+              strict,
+              path,
+            ),
           )
           continue
         }
@@ -158,13 +170,13 @@ pub fn extract(
       for attr in dd.attrs {
         match registry.get(attr.name) {
           Some(codec) => {
-            let v : Result[MetadataValue, DocMetaError] = try {
-              Ok(AttrCodec::parse(codec, attr.args, attr.span))
-            } catch {
+            let v : Result[MetadataValue, DocMetaError] = Ok(
+              AttrCodec::parse(codec, attr.args, attr.span),
+            ) catch {
               e => Err(e)
             }
             match v {
-              Ok(MMap(m)) => {
+              Ok(MMap(m)) =>
                 if attr.name == "feature" {
                   features.push({
                     path,
@@ -188,7 +200,7 @@ pub fn extract(
                     })
                     continue
                   }
-                  let mut access : Option[String] = None
+                  let mut access : String? = None
                   match m.get("access") {
                     Some(MStr(ac)) => access = Some(ac)
                     _ => ()
@@ -201,7 +213,6 @@ pub fn extract(
                     first_delta: true,
                   })
                 }
-              }
               Ok(_) => ()
               Err(e) => diagnostics.push(err_to_diagnostic(e, strict, path))
             }
@@ -226,17 +237,12 @@ pub fn extract(
       strict_failed = true
     }
   }
-  {
-    diagnostics,
-    decls,
-    features,
-    reflects,
-    strict_failed,
-  }
+  { diagnostics, decls, features, reflects, strict_failed, }
 }
 
 ///|
 /// Stable-sorted feature report lines (A-6: deterministic order).
+
 ///|
 pub fn feature_report(report : ExtractReport) -> Array[String] {
   let lines : Array[(String, String)] = []

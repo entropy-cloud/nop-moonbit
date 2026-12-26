@@ -3,6 +3,7 @@
 /// Struct payload names carry an `Info` suffix to keep type/constructor
 /// namespaces unambiguous (syntax-level adaptation, spec payload fields
 /// preserved verbatim).
+
 ///|
 pub(all) struct FieldDecl {
   name : String
@@ -50,8 +51,8 @@ pub(all) struct FnInfo {
   name : String
   is_pub : Bool
   params : Array[ParamDecl]
-  ret : Option[String]
-  raises : Option[String]
+  ret : String?
+  raises : String?
   span : @doc_lexer.Span
 }
 
@@ -103,6 +104,7 @@ pub(all) enum Decl {
 ///|
 /// Attribute argument value: local value model, mapped to MetadataValue by
 /// doc_meta (spec §3: "经 doc_meta 统一").
+
 ///|
 pub(all) enum AttrVal {
   AStr(String)
@@ -148,6 +150,7 @@ pub(all) struct DocumentedDecl {
 /// doc_ast-level diagnostics. Chosen mapping channel (plan Phase 2 item 4):
 /// doc_ast exposes its own pub diagnostic values; doc_meta converts them into
 /// its unified Diagnostic face (forwarding function in doc_meta).
+
 ///|
 pub(all) enum AstDiag {
   EOrphanDoc(@doc_lexer.Span)
@@ -163,5 +166,5 @@ pub(all) struct ParseResult {
 
 ///|
 pub fn empty_doc() -> DocComment {
-  { summary: "", tags: [] }
+  { summary: "", tags: [], }
 }
