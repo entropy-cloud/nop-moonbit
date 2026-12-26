@@ -15,4 +15,6 @@ links: [".github/workflows/check.yml", ".github/workflows/publish.yml", "docs/is
 ---
 Next action: remote 落地（人工决策）后的首个 push 上跑通 check.yml 并把双 OS 结果记入当日 log 或 WI19 复核记录；在此之前本 issue 保持 open，不阻塞交付。
 
+注记（O-4，WI22 开放式审核 → WI23 落盘）：fresh CI runner 需在运行时从 mooncakes.io 在线拉取全部外部 registry pin（根 module 的 6 个外部依赖，`.mooncakes/` 不入库、workflow 无 cache 步）；reopen 核对面据此扩入「registry 可达性 / pin 未被 yank / mooncakes 故障」这一网络前提。
+
 Disposition: (open)

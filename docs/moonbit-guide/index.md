@@ -139,6 +139,8 @@ docs/moonbit-guide/
     └── 11-closeout.md               ✅ 完成快照、重开条件表
 ```
 
+> 注：目录树中的 `graphql_schema` token 对应实存文档 `08-web-frameworks/09-graphql-schema.md`；其实现已提升为 `modules/nop-graphql-schema`，示例副本已删除。
+
 ## 3. 文档登记表
 
 | 文档 | 主题 | 何时读 | 证据 |

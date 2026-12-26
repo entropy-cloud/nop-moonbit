@@ -14,7 +14,7 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | Library package | `src/lib/` | `backoff.mbt` + blackbox `backoff_test.mbt` + whitebox `backoff_wbtest.mbt` | 2026-12-21 | high |
 | Executable package | `cmd/main/` | imports `entropy-cloud/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` | 2026-12-21 | high |
 | Verified examples | `examples/<topic>/` | `basics`, `traits`, `errors`, `testing`, `concurrency`, `js_interop`, `c_ffi`, `packages/{lib,app}` + 嵌套 module `registry`（`find examples -name moon.pkg` 为准）；每个都是带内联测试的包 | 2026-12-21 | high |
-| Web-framework packages | `examples/web/` | 6+ 包（minimal_http、pg_crud、graphql_exec、graphql_schema、http_router_wasm_probe、fullstack_notes/{server,browser,notes}）；真 PostgreSQL 集成测试（env 门控）+ wasm/js 探针；注意各 `moon.pkg` 的 `supported_targets` 声明 | 2026-12-26 | high |
+| Web-framework packages | `examples/web/` | 5 包（minimal_http、pg_crud、graphql_exec、http_router_wasm_probe、fullstack_notes/{server,browser,notes}）；真 PostgreSQL 集成测试（env 门控）+ wasm/js 探针；注意各 `moon.pkg` 的 `supported_targets` 声明。graphql_schema 不在此列：实现已提升为 `modules/nop-graphql-schema`，示例副本已删除（WI18） | 2026-12-27 | high |
 | Prototype packages | `examples/prototypes/` | 8+ 包（delta_merge、doc_meta、enum_vm、eql_subset、mqtt_codec、porting_verify、state_machine、ts_query、value_and_errors）；first-batch 提升源 | 2026-12-26 | high |
 | Parser walkthrough | `examples/parser_walkthrough/` | 分阶段解析器教学样例 | 2026-12-26 | high |
 | Compatibility suite | `nop-compat/` | recorder/runner/suite——跨实现 Nop 兼容套件孵化区；owner doc `docs/architecture/nop-compat-suite.md` | 2026-12-26 | high |

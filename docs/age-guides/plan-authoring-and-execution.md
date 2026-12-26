@@ -131,6 +131,7 @@ Receipt-line pitfalls (each of these has actually caused a rejected delivery; `p
 2. **The review verdict is a single bare token** — one of `pass` / `passes draft review` / `approved` / `accepted` (lowercase, exact). `pass（附注…）` is parsed as a non-token verdict and reads as rejection. Put commentary on the next line.
 3. **A receipt line is exempt from the payload digest only when it starts with `- dispatch …` / `- accepted …` / `- rejected …` / `- pass …` / `- payload …`** in its expected section. Its indented continuation lines are exempt too (the exemption ends at the next blank line, section header or code fence), and any `payload=<hash>` value is normalized wherever it appears, so wrapping cannot break digest convergence. The receipt *grammar* still requires one physical line (`plan-status --check` parses the id/conclusion at end of line): keep the accepted conclusion, including its `payload=` suffix, on one line, and put commentary on its own line.
 4. **Run `node tools/plan-status.mjs --check <plan>` after every receipt edit**, before attempting delivery.
+5. **Corpus-wide guard**: `node tools/check-plan-receipt-format.mjs` checks every plan's `## Draft Review Record` conclusion lines against the canonical shape (`- YYYY-MM-DD：iteration N，共识 <verdict> #<id>-<8hex>` ending exactly at the id); run it before delivery so a malformed conclusion line fails at authoring time, not at consumer parsing time.
 
 ## Minimum Rules
 

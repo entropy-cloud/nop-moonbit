@@ -26,7 +26,7 @@ For each module or package family, capture:
 | `tools/` | AGE workflow tooling (Node ESM) | Node.js >= 18, vendored `js-yaml` | MoonBit packages | `docs/age-guides/plan-authoring-and-execution.md` |
 | `.githooks/` | commit-time doc guards | `tools/*.mjs`, Node.js | network access | `docs/context/project-context.md` |
 
-Application shells: five executable packages (`pkgtype(kind: "executable")`): `cmd/main`, `examples/web/minimal_http`, `examples/web/pg_crud`, `examples/web/fullstack_notes/server`, `examples/web/fullstack_notes/browser`. The `examples/web/` packages `graphql_exec`, `graphql_schema`, `http_router_wasm_probe` are web library packages (no `pkgtype(kind: "executable")`, no `pub fn main`) that also import mooncakes packages.
+Application shells: five executable packages (`pkgtype(kind: "executable")`): `cmd/main`, `examples/web/minimal_http`, `examples/web/pg_crud`, `examples/web/fullstack_notes/server`, `examples/web/fullstack_notes/browser`. The `examples/web/` packages `graphql_exec`, `http_router_wasm_probe` are web library packages (no `pkgtype(kind: "executable")`, no `pub fn main`) that also import mooncakes packages. (`graphql_schema` is promoted to `modules/nop-graphql-schema`; the example copy is deleted.)
 Domain modules: no business-domain module in the root module; the modules of the Nop reference implementation are owned by `docs/architecture/nop-moonbit-module-map.md` and become their own modules under `modules/` once materialized. `src/lib` is the shared utility layer.
 Shared UI/components: none (no UI).
 Data/service layer: PostgreSQL integration-test surface only (`examples/web/pg_crud`, `examples/web/graphql_exec`; env-gated live tests, see `docs/context/project-context.md`); no production data/service layer.

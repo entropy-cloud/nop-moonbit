@@ -54,6 +54,24 @@ jobs:
             exit 1
           fi
 
+      - name: Sync workspace manifests and assert pin consistency
+        run: |
+          # Aligns member import pins in every moon.mod to workspace member
+          # versions (naming doc §4.5: sync must run before publish). A fresh
+          # checkout is clean, so any diff after sync means the committed
+          # manifests are out of sync with workspace member versions.
+          moon work sync
+          if ! git diff --exit-code; then
+            echo "::error::moon work sync produced changes — committed manifests are out of sync with workspace member versions; run moon work sync and commit before tagging"
+            exit 1
+          fi
+
+      - name: moon check --deny-warn --target all
+        run: |
+          # Gates code quality before any registry contact: no credentials are
+          # needed for this step, so a broken commit fails cheaply here.
+          moon check --deny-warn --target all
+
       - name: Write MoonBit credentials
         env:
           MOON_CREDENTIALS: ${{ secrets.MOON_CREDENTIALS }}
@@ -66,18 +84,6 @@ jobs:
           mkdir -p "$HOME/.moon"
           printf '%s' "$MOON_CREDENTIALS" > "$HOME/.moon/credentials.json"
           chmod 600 "$HOME/.moon/credentials.json"
-
-      - name: Sync workspace manifests and assert pin consistency
-        run: |
-          # Aligns member import pins in every moon.mod to workspace member
-          # versions (naming doc §4.5: sync must run before publish). A fresh
-          # checkout is clean, so any diff after sync means the committed
-          # manifests are out of sync with workspace member versions.
-          moon work sync
-          if ! git diff --exit-code; then
-            echo "::error::moon work sync produced changes — committed manifests are out of sync with workspace member versions; run moon work sync and commit before tagging"
-            exit 1
-          fi
 
       - name: moon publish --dry-run
         run: moon -C modules/${{ env.module_short }} publish --dry-run

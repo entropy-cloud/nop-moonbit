@@ -219,8 +219,9 @@ supported_targets = "native+wasm" // 仅 I/O 模块按需写；纯算法模块�
 3. 发布（仅在 CI 中、仅在 tag 时、仅有 token 的 job）：publish job 先 `moon work sync` 并以 `git diff --exit-code` 断言 pin 一致（不一致即 fail），随后 `moon -C modules/nop-<component> publish --dry-run` → `moon -C modules/nop-<component> publish`。
 4. 发布后：`moon view entropy-cloud/nop-<component>@<version> --versions` 复核；出问题按 §4.3 发新 PATCH 或 MINOR，必要时 `moon deprecate`。
 5. 未定型前的选项：`moon.pkg` 的 `experimental = true` 标记（消费者需 `options("allow-experimental-packages": true)`）；或 `moon.mod` 的 `private = true`（受限可见性，registry 权限检查通过才可见）。默认公开发布。`[S]`
+6. 人工纪律：tag 只打在主 CI（`check.yml`）全绿的 commit 上；publish job 自身以 check + sync/pin + dry-run 守门，test 矩阵由 §4.5 第 1 条在主 CI 承载，不重复进 publish job。
 
-**CI 认证（必须）**：`moon login` 把 API token 写入 `~/.moon/credentials.json`（`moon login` 无 token 参数）；`moon publish` 与 `--dry-run` 都要求已登录（未登录实测 `Registry login is required; run moon login`，exit 255）。CI：凭据 JSON 存 GitHub Actions secret（如 `MOON_CREDENTIALS`），publish job 写入 `~/.moon/credentials.json`（`chmod 600`）后执行 `moon -C modules/nop-<component> publish`；`--dry-run` 也在有凭据 job，PR 门禁不跑 publish。当前 `.github/workflows/check.yml` 承载 check、fmt、test、package 清单与 age-docs 硬门（push main / PR 触发）；`.github/workflows/publish.yml` 为发布 workflow，仅由发布 tag（`nop-*-v*`）触发，凭据落盘 + dry-run + publish 同 job 顺序执行。
+**CI 认证（必须）**：`moon login` 把 API token 写入 `~/.moon/credentials.json`（`moon login` 无 token 参数）；`moon publish` 与 `--dry-run` 都要求已登录（未登录实测 `Registry login is required; run moon login`，exit 255）。CI：凭据 JSON 存 GitHub Actions secret（如 `MOON_CREDENTIALS`），publish job 写入 `~/.moon/credentials.json`（`chmod 600`）后执行 `moon -C modules/nop-<component> publish`；`--dry-run` 也在有凭据 job，PR 门禁不跑 publish。当前 `.github/workflows/check.yml` 承载 check、fmt、test、package 清单与 age-docs 硬门（push main / PR 触发）；`.github/workflows/publish.yml` 为发布 workflow，仅由发布 tag（`nop-*-v*`）触发，sync/pin 守门 + `moon check --deny-warn --target all` + 凭据落盘 + dry-run + publish 同 job 顺序执行。
 
 ### 4.6 示例、原型与参考 module 的管理
 
