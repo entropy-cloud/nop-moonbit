@@ -1,0 +1,12 @@
+# WI37 delta: close a field, upgrade a mut field to read_write, add
+# annotations. Key-path whole replacement per INV-R5; after-chain ordering.
+after: iot-device.reflect.yaml
+module: iot.device
+types:
+  Device:
+    props:
+      hidden_note: { access: none }
+      name: { access: read_write }
+    annotations:
+      - { name: Audited, args: { level: "strict" } }
+      - { name: DeltaMarked }

@@ -5,6 +5,78 @@
 /// nonzero when strict diagnostics are fatal.
 
 ///|
+/// WI37: reflect-gen subcommand. I/O only here (INV-D6): reads the spec dir
+/// and .mbti file, writes the generated package file and the manifest,
+/// exits nonzero on any validation failure (fail-fast, entry path printed).
+async fn run_reflect_gen_cli(cli_args : Array[String]) -> Unit {
+  let parsed = parse_reflect_gen_args(cli_args)
+  if parsed.spec == "" || parsed.mbti == "" || parsed.out == "" {
+    println(
+      "usage: reflect-gen --spec <reflect-dir> --mbti <pkg.generated.mbti> --out <gen-pkg-dir>",
+    )
+    @env.exit(2)
+  }
+  let files : Array[String] = []
+  if @fs.exists(parsed.spec) {
+    for f in @fs.readdir(parsed.spec, sort=true) {
+      if f.has_suffix(".yaml") {
+        files.push(f)
+      }
+    }
+  } else {
+    println("reflect-gen: spec dir not found: \{parsed.spec}")
+    @env.exit(2)
+  }
+  files.sort()
+  let spec_files : Array[(String, String)] = []
+  for f in files {
+    let full = "\{parsed.spec}/\{f}"
+    // document id = bare file name, so `after:` links use bare names (§3.1)
+    spec_files.push((f, @fs.read_text(full)))
+  }
+  let mbti_text = @fs.read_text(parsed.mbti)
+  let (lines, failure, code) = run_reflect_gen(
+    spec_files,
+    mbti_text,
+    parsed.out,
+    parsed.spec,
+  )
+  for l in lines {
+    println(l)
+  }
+  match failure {
+    Some(d) => {
+      println(
+        "reflect-gen: validation failed: \{@reflect_gen.Diag::to_string(d)}",
+      )
+      @env.exit(1)
+    }
+    None => ()
+  }
+  let code_path = "\{parsed.out}/gen_reflect.mbt"
+  @fs.mkdir(parsed.out, recursive=true, allow_existing=true)
+  @fs.write_text(code_path, code)
+  // manifest lives next to the spec dir; not committed (INV-R3). Entries are
+  // the canonical repo-relative artifact paths (independent of --out, which
+  // may point at a scratch dir for standalone drift checks).
+  let manifest_dir = "\{parsed.spec}/../_tmp"
+  @fs.mkdir(manifest_dir, recursive=true, allow_existing=true)
+  // normalize "reflect/../" out of the entry so paths match the repo tree
+  let repo_rel_raw = "\{parsed.spec}/../src/bean_reflect/gen_reflect.mbt"
+  let repo_rel = match repo_rel_raw.find("/reflect/../") {
+    Some(i) => "\{repo_rel_raw[:i]}/src/bean_reflect/gen_reflect.mbt"
+    None => repo_rel_raw
+  }
+  @fs.write_text(
+    "\{manifest_dir}/reflect_gen.manifest",
+    reflect_gen_manifest(repo_rel),
+  )
+  println(
+    "reflect-gen: manifest written to \{manifest_dir}/reflect_gen.manifest",
+  )
+}
+
+///|
 async fn collect_mbt_sources(path : String) -> Array[(String, String)] {
   let inputs : Array[(String, String)] = []
   if @fs.exists(path) {
@@ -46,6 +118,10 @@ async fn main {
     Array::from_iter(args[1:].iter())
   } else {
     []
+  }
+  if rest.length() > 0 && rest[0] == "reflect-gen" {
+    run_reflect_gen_cli(Array::from_iter(rest[1:].iter()))
+    return
   }
   if rest.length() == 0 || rest[0] != "doc-extract" {
     for l in run_demo() {

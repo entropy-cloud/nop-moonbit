@@ -69,8 +69,8 @@ audit-rounds: 1
 ### M8 — 反射元数据规范与代码生成
 
 - [x] WI36 Write and independently review the reflection-metadata spec + codegen design: declarative opt-in registration files, `after:`-chained delta overlay, granularity gates, one-spec-four-artifacts (BeanOps / meta table / expression-engine bindings / IoC registry) (Owner: `docs/architecture/reflection-metadata-codegen.md`; Deliverable: `docs/audits/` review record; deps: WI7, WI11)
-- [ ] WI37 Prototype: reflect_gen generator (spec validation + delta merge + `.mbti` alignment) and generated bindings consumed by the expression engine, plus `&BeanOps` dispatch perf validation (`examples/prototypes/bean_registry/`; deps: WI36, WI28)。值谱系先决：enum_vm（WI28）原型仅在 nop-first-batch WI14 按 module map §4 收敛到 `nop-core` `Value` 后才是 nop-xlang 来源；WI37 不预设该裁决，WI14 落地前 WI37 不开工。
-- [ ] WI38 Closure audit of the prototype delivery (Deliverable: `docs/audits/`; deps: WI37)
+- [x] WI37 Prototype: reflect_gen generator (spec validation + delta merge + `.mbti` alignment) and generated bindings consumed by the expression engine, plus `&BeanOps` dispatch perf validation (`examples/prototypes/bean_registry/`; deps: WI36, WI28)。值谱系先决：enum_vm（WI28）原型仅在 nop-first-batch WI14 按 module map §4 收敛到 `nop-core` `Value` 后才是 nop-xlang 来源；WI37 不预设该裁决，WI14 落地前 WI37 不开工。
+- [x] WI38 Closure audit of the prototype delivery (Deliverable: `docs/audits/`; deps: WI37)
 
 ### M9 — 注释元数据提取标准（doc-tag model + declaration-AST extractor）
 
@@ -128,6 +128,10 @@ audit-rounds: 1
 - 一个难点只写一篇文档；同一事实不在多处复制。
 
 ## Deep Audit Record
+
+- dispatch audit #audit-20261226-2026-12-26-2210-wi37-reflect-gen-prototype-plan-1-e98e2456 to wi37-closure-auditor
+- accepted #audit-20261226-2026-12-26-2210-wi37-reflect-gen-prototype-plan-1-e98e2456 findings=items: P2 2（均已带 carrier 裁决：P2-1 moon-test-bean 覆盖面注记失实已由 coordinator 修正 key 并重跑 34/34 ×4；P2-2 depth 降级投影缺位 → WI38 后续原型轮）
+  > Provenance: docs/audits/2026/2026-12-26-2240-wi38-reflect-gen-closure-audit.md（wi37-closure-auditor 冷启动：A-1..A-9 逐条实跑、INV-R3/R4/R5/R7 保真、四类产物/依赖方向/INV-F6 次序、R-2 量化 bench；门禁 wasm 475/475、js 455/455、wasm-gc 449+4、native 478+2）。WI37/WI38 按 accept-then-tick 于本记录落盘后勾选。
 
 - dispatch audit #audit-20261223-wi34-deep-audit-1-0d7c42b9 to wi34-deep-auditor
   > Provenance: 回执按 docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md 重建；原评审由 wi34-deep-auditor 独立完成（dispatch 行为历史重建，非当时实写）。

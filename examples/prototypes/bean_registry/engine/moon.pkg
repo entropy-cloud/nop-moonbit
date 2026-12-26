@@ -1,0 +1,6 @@
+// Expression-engine seam (INV-F6 evaluation harness + BeanOps open trait).
+// Owns the dynamic dispatch surface; standalone (no owner import needed —
+// the harness is generic over &BeanOps).
+import {
+  "moonbitlang/core/json",
+}

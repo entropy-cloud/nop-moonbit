@@ -1,0 +1,41 @@
+# WI37 baseline spec (reflection-metadata-codegen.md §3.2 entry schema).
+module: iot.device
+types:
+  Device:
+    reflect: full
+    depth: 1
+    props:
+      id: { access: read }
+      name: { access: read }
+      shadow: { access: read }
+      config: { access: read }
+      hidden_note: { access: read_write }
+    methods:
+      rename: { access: call, arity: 1, raises: true }
+    annotations:
+      - { name: Audited, args: { level: "strict" } }
+    constructor:
+      fields: [config]
+      inject: [bean:Config]
+  DeviceShadow:
+    reflect: props
+    props:
+      version: { access: read, doc: "乐观锁版本" }
+  Config:
+    reflect: full
+    props:
+      region: { access: read }
+      retries: { access: read }
+    constructor:
+      fields: [region, retries]
+      inject: [VStr:cn-east, VInt:3]
+functions:
+  eval_threshold:
+    as: THRESHOLD
+    namespace: math
+    arity: 2
+    raises: true
+  eval_sum:
+    as: SUM
+    arity: 2
+    raises: false

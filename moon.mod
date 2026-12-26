@@ -22,4 +22,5 @@ import {
   "moonbitlang/async@0.22.5",
   "moonbit-community/rabbita@0.20.0",
   "moonbit-community/bundle@0.1.0",
+  "moonbit-community/yaml@0.0.10",
 }

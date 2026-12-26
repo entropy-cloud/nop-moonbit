@@ -1,0 +1,6 @@
+// reflect_gen core: pure spec model + parser + validator + merger + emitter.
+// Zero I/O by contract (plan Phase 1): all reads/writes live in cmd/main.
+import {
+  "moonbit-community/yaml",
+  "moonbitlang/core/debug",
+}

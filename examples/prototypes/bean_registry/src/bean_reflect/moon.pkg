@@ -1,0 +1,12 @@
+// Generated package (handwritten manifest, not a generation artifact):
+// consumes the owner pub surface + the engine seam. Single-direction deps:
+// bean_reflect -> {owner, engine}; owner has no outgoing edges.
+import {
+  "entropy-cloud/nop-moonbit/examples/prototypes/bean_registry" @owner,
+  "entropy-cloud/nop-moonbit/examples/prototypes/bean_registry/engine",
+}
+
+import {
+  "moonbitlang/core/bench",
+  "moonbitlang/core/json",
+} for "wbtest"

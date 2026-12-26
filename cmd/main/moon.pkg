@@ -1,6 +1,7 @@
 import {
   "entropy-cloud/nop-moonbit/src/lib",
   "entropy-cloud/nop-moonbit/src/doc_meta",
+  "entropy-cloud/nop-moonbit/examples/prototypes/bean_registry/gen" @reflect_gen,
 }
 
 #cfg(any(target="native", target="wasm", target="wasm-gc"))
