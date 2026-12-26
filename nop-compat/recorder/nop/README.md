@@ -27,7 +27,7 @@ node nop-compat/recorder/nop/verify.mjs \
   --report /tmp/nop-baseline-report.json
 ```
 
-默认值（均可覆盖）：`--nop-dir /Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（固定参考 checkout；Nop commit 由 `git -C <nop-dir> rev-parse HEAD` 写入 record-meta）、`--base-url http://127.0.0.1:8080`。driver 路由按 surface 固定：`dsl → cli`、`graphql → http`；其余 surface 尚无孵化 driver，verify 报 `error`。verify 另行校验 `suite.json` 的 `suiteDigest`（与 `nop-compat/tools/validate-suite.mjs` 同一冻结算法的 duplicate-of-verified-sync 实现），失配即 exit 1。
+默认值（均可覆盖）：`--nop-dir /Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（固定参考 checkout；Nop commit 由 `git -C <nop-dir> rev-parse HEAD` 写入 record-meta）、`--base-url http://127.0.0.1:8080`。driver 路由按 surface 固定：`dsl → cli`、`graphql → http`；其余 surface 尚无孵化 driver，verify 报 `error`。verify 另行校验 `suite.json` 的 `suiteDigest`（与 `nop-compat/tools/validate-suite.mjs` 同一冻结算法的 duplicate-of-verified-sync 实现），失配即 exit 1；verify 还消费 staging record-meta 的 cli oracle pin（H-4）：当前 resolve 的 cli jar 与 `meta.cliJar`（path+sha256）不一致 → 该 case 报 `error`（oracle 不可信），绝不静默继续；pre-WI8 无 pin 的 meta 不强制（无从核对），录制后不 rebuild cli jar，否则重录。
 
 Exit code 对照（record.mjs vs verify.mjs，各自内部一致；F-5 注记）：
 
@@ -46,7 +46,7 @@ Exit code 对照（record.mjs vs verify.mjs，各自内部一致；F-5 注记）
 
 ## 可复制的 record → 审核 → 锁定流程（owner §6）
 
-1. **record**：按上面用法对目标 case 跑 `record.mjs`（driver 按 surface 固定；前提：Nop 参考环境就绪——cli 通道需 `nop-kernel-cli` jar 已构建，http 通道需按 case manifest 记录的命令 boot server）。候选落在 `nop-compat/recorder/nop/staging/<safe-case-id>/expected/`，同目录 `record-meta.json` 记 Nop commit、命令行、endpoint、`timestampSource: fixed`。
+1. **record**：按上面用法对目标 case 跑 `record.mjs`（driver 按 surface 固定；前提：Nop 参考环境就绪——cli 通道需 `nop-kernel-cli` jar 已构建，http 通道需按 case manifest 记录的命令 boot server）。候选落在 `nop-compat/recorder/nop/staging/<safe-case-id>/expected/`，同目录 `record-meta.json` 记 Nop commit、**录制时 `suiteDigest`、每个 input 文件的 `{path, sha256}` pin（H-3）**、cli 通道的 **`cliJar {path, sha256}` oracle pin（H-4）**、命令行、endpoint、`timestampSource: fixed`。审核第一步即机械对照：`meta.suiteDigest` == 当前 suite digest、`meta.inputs` sha256 == 当前 input 文件——任一失配即 stale 候选，重录。`<safe-case-id>` 由 `core.mjs safeCaseDirName` 生成：单射可逆百分号编码（`%`→`%25`、`:`→`%3A`、`#`→`%23`；不用 `:` 字面量，Nop VFS 拒绝含 `:` 的资源路径），`decodeSafeCaseDirName` 可还原。
 2. **语义审核（人工/独立）**：审阅候选 expected——①对照原始输出形态（cli 通道可重跑命令抽查；http 通道可重放请求）；②确认无时间戳/会话 ID/环境路径等易变数据混入（`record-summary.txt` 有检查单）；③确认 case 的声明式断言仍钉住业务语义（防快照漂移）。审核结论记入 `docs/logs/` 当日日志。
 3. **拷入 active expected**：审核通过后将 `staging/<safe-case-id>/expected/` 拷入 `nop-compat/suite/cases/<surface>/<feature>/<scenario>/expected/`，补齐/复核 `case.json` 断言与 `checks/` 说明；**禁止静默重录掩盖回归**。
 4. **提交摘要 + bump**：跑 `node nop-compat/tools/validate-suite.mjs nop-compat/suite --digest` 重算并写入 `suite.json` 的 `suiteDigest`；新增/变更 active case 或语义需按 owner §7 bump `suiteVersion`，并在 `docs/logs/` 记录相对上一版的 case/契约差异（版本、digest、case 清单）。

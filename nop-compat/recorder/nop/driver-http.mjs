@@ -14,17 +14,27 @@
 // - the recorded response envelope keeps only the `content-type` response
 //   header (all other transport headers vary per run and are not part of the
 //   compatibility surface).
-// - a response body is parsed into JSON when its content-type declares JSON
-//   and it parses; otherwise it is kept as a string.
+// - a response body is parsed with the lexeme-preserving parser when its
+//   content-type declares JSON and it parses (H-2: plain JSON.parse would
+//   collapse number lexemes into IEEE doubles before comparison); otherwise
+//   it is kept as a string. Number lexemes leave the recorder through
+//   serializeJsonLexeme (core.mjs record/verify), never JSON.stringify.
 
 import { readFile } from 'fs/promises';
 import path from 'path';
+import { parseJsonLexeme, serializeJsonLexeme, JsonNumber } from './compare.mjs';
 
 function notRun(reason, detail) {
   const e = new Error(detail);
   e.notRun = true;
   e.reason = reason;
   return e;
+}
+
+// Scalar envelope value as a string (query params / header values): a
+// lexeme-bearing number contributes its source lexeme verbatim.
+function scalarText(v) {
+  return v instanceof JsonNumber ? v.lexeme : String(v);
 }
 
 export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
@@ -35,7 +45,10 @@ export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
       const envelopePath = path.join(caseDir, step.input.root || 'input', envelopeRel);
       let envelope;
       try {
-        envelope = JSON.parse(await readFile(envelopePath, 'utf8'));
+        // Lexeme-preserving envelope read (H-2): request-body number lexemes
+        // must reach the wire exactly as written in the corpus, not rounded
+        // through an IEEE double by plain JSON.parse.
+        envelope = parseJsonLexeme(await readFile(envelopePath, 'utf8'));
       } catch (e) {
         throw new Error(`cannot read request envelope '${envelopeRel}': ${e.message}`);
       }
@@ -44,10 +57,10 @@ export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
       }
       const url = new URL(envelope.path, baseUrl);
       if (envelope.query && typeof envelope.query === 'object') {
-        for (const [k, v] of Object.entries(envelope.query)) url.searchParams.set(k, String(v));
+        for (const [k, v] of Object.entries(envelope.query)) url.searchParams.set(k, scalarText(v));
       }
       const headers = {};
-      for (const [k, v] of Object.entries(envelope.headers || {})) headers[k] = String(v);
+      for (const [k, v] of Object.entries(envelope.headers || {})) headers[k] = scalarText(v);
       const bearer = step.input && step.input.params ? step.input.params.bearer : undefined;
       if (typeof bearer === 'string' && bearer.length > 0) {
         headers.Authorization = `Bearer ${bearer}`;
@@ -58,7 +71,8 @@ export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
           body = envelope.body;
           if (!headers['Content-Type']) headers['Content-Type'] = 'text/plain';
         } else {
-          body = JSON.stringify(envelope.body);
+          // Lexeme-preserving outbound body (H-2): source lexemes on the wire.
+          body = serializeJsonLexeme(envelope.body);
           if (!headers['Content-Type']) headers['Content-Type'] = 'application/json';
         }
       }
@@ -77,7 +91,9 @@ export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
       let parsedBody = rawBody;
       if (/json/i.test(contentType)) {
         try {
-          parsedBody = JSON.parse(rawBody);
+          // Lexeme-preserving capture (H-2): response lexemes survive into
+          // the recorded/compared output (they leave via serializeJsonLexeme).
+          parsedBody = parseJsonLexeme(rawBody);
         } catch {
           parsedBody = rawBody;
         }

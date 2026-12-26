@@ -11,7 +11,12 @@
 import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { createHash } from 'crypto';
-import { compareByComparator, evalAssertions, parseJsonLexeme } from './compare.mjs';
+import {
+  compareByComparator,
+  evalAssertions,
+  parseJsonLexeme,
+  serializeJsonLexeme,
+} from './compare.mjs';
 
 export const NOP_DIR_DEFAULT = '/Volumes/data2/app/nop-entropy-wt/nop-entropy-master';
 export const BASE_URL_DEFAULT = 'http://127.0.0.1:8080';
@@ -40,9 +45,23 @@ function casePathOf(id) {
 }
 
 // Directory name used under staging/ and under the Nop work area: case ids
-// contain ':' and '#', which are replaced by '_' for path safety.
+// contain ':' and '#'. Encoding is INJECTIVE and reversible (H-5: the former
+// ':'/'#' -> '_' collapse let e.g. 'dsl:x#y_z' and 'dsl:x_y#z' collide on
+// one staging directory): '%' -> '%25', ':' -> '%3A', '#' -> '%23', every
+// other character passes through unchanged (decodeSafeCaseDirName inverts).
+// Percent-style is used instead of ':c'/':h' suffix escapes because the Nop
+// VFS resource-path validator REJECTS ':' inside cli work paths (live
+// verified WI8: `nop.err.core.resource.invalid-path`), so the encoded name
+// must itself be ':'-free. '%25' first keeps the decoding unambiguous.
 export function safeCaseDirName(id) {
-  return id.replace(/:/g, '_').replace(/#/g, '_');
+  return id.replace(/%/g, '%25').replace(/:/g, '%3A').replace(/#/g, '%23');
+}
+
+// Inverse of safeCaseDirName (see mapping note above). '%' only ever occurs
+// inside escape triplets, so the three replacements are order-unambiguous
+// when %3A/%23 are undone before %25.
+export function decodeSafeCaseDirName(name) {
+  return name.replace(/%3A/g, ':').replace(/%23/g, '#').replace(/%25/g, '%');
 }
 
 export async function readJsonFile(file) {
@@ -128,6 +147,25 @@ export async function suiteDigest(suiteDir) {
   return hash.digest('hex');
 }
 
+// SHA-256 of a file's bytes, hex (pin material for record-meta H-3/H-4).
+export async function sha256File(file) {
+  const bytes = await readFile(file);
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+// H-6 pre-check: refuse a record --out that resolves inside the suite
+// directory (a candidate written into suite/ would break the digest AFTER
+// the write; this rejects BEFORE any write). Throws a usage error.
+export function assertOutOutsideSuite(outDir, suiteDir) {
+  const rel = path.relative(path.resolve(suiteDir), path.resolve(outDir));
+  if (rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel))) {
+    throw usageError(
+      `--out '${outDir}' is inside the suite directory '${suiteDir}' — ` +
+        'candidates must stage OUTSIDE the active suite (owner §6)',
+    );
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Nop commit (fixed reference pin).
 // ---------------------------------------------------------------------------
@@ -154,7 +192,10 @@ export async function recordCase(caseInfo, driver, context) {
     const output = await driver.runStep({ caseDir, step, caseId: manifest.id, context });
     const expectedRel = step.expected.file; // e.g. expected/validate-result.json
     const expectedName = path.basename(expectedRel);
-    const text = JSON.stringify(output, null, 2) + '\n';
+    // Lexeme-preserving serialization (H-2): a driver output may carry
+    // JsonNumber nodes (http body parsed via parseJsonLexeme); their source
+    // lexemes must reach the candidate text unchanged.
+    const text = serializeJsonLexeme(output) + '\n';
     results.push({ relPath: expectedRel, fileName: expectedName, text, stepId: step.id });
   }
   return results;
@@ -220,7 +261,9 @@ export async function verifyCase(caseInfo, driver, context) {
       });
       continue;
     }
-    const actualText = JSON.stringify(output, null, 2) + '\n';
+    // Lexeme-preserving serialization (H-2): no JSON.parse→JSON.stringify
+    // round trip collapses driver-output lexemes before comparison.
+    const actualText = serializeJsonLexeme(output) + '\n';
     const cmp = statusOf(compareByComparator(step.expected.comparator, expectedText, actualText));
     if (cmp !== 'pass') {
       stepResults.push({
@@ -266,6 +309,50 @@ export async function verifyCase(caseInfo, driver, context) {
     if (stepError) result.detail = stepError.detail;
   }
   return result;
+}
+
+// ---------------------------------------------------------------------------
+// record-meta pin consumption (H-4 verify side). The staging record-meta is
+// the only carrier of the cli jar pin; a pre-WI8 meta without the pin
+// cannot be enforced and is NOT an error (documented in the README).
+// ---------------------------------------------------------------------------
+
+// Load staging/<safe-case-id>/record-meta.json, or null when absent/unreadable.
+export async function loadRecordMeta(stagingDir, caseId) {
+  try {
+    const text = await readFile(
+      path.join(stagingDir, safeCaseDirName(caseId), 'record-meta.json'),
+      'utf8',
+    );
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+// Pure H-4 check: compare a record-meta cliJar pin against the currently
+// resolved jar pin. Returns a non-empty detail string on mismatch (the case
+// must be reported as `error` — oracle untrusted — never silently continue),
+// or null when the oracle is trusted (identical path AND bytes) or no pin
+// exists.
+export function cliJarPinMismatch(meta, currentPin) {
+  if (!meta || !meta.cliJar) return null;
+  if (!currentPin) {
+    return 'cli jar pin present in record-meta but current jar unresolved — oracle untrusted';
+  }
+  if (currentPin.path !== meta.cliJar.path) {
+    return (
+      `cli jar pin mismatch: recorded '${meta.cliJar.path}' but resolved '${currentPin.path}' — ` +
+      'oracle untrusted (re-record the case or rebuild the pinned jar)'
+    );
+  }
+  if (currentPin.sha256 !== meta.cliJar.sha256) {
+    return (
+      `cli jar sha256 mismatch for '${meta.cliJar.path}': recorded ${meta.cliJar.sha256} ` +
+      `but current ${currentPin.sha256} — oracle untrusted (re-record the case)`
+    );
+  }
+  return null;
 }
 
 // Build the suite-level report (nop-compat-report/1) from per-case results.

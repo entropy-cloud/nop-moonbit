@@ -28,12 +28,16 @@ import {
   recordCase,
   writeStaging,
   nopCommit,
+  suiteDigest,
+  sha256File,
+  assertOutOutsideSuite,
+  safeCaseDirName,
   NOP_DIR_DEFAULT,
   BASE_URL_DEFAULT,
   SURFACE_DRIVER,
 } from './core.mjs';
 import { createHttpDriver } from './driver-http.mjs';
-import { createCliDriver } from './driver-cli.mjs';
+import { createCliDriver, cliJarPin } from './driver-cli.mjs';
 
 const execFileImpl = promisify(execFile);
 
@@ -77,6 +81,9 @@ async function main() {
   if (!(await pathExists(args.suite))) {
     throw usageError(`suite directory not found: ${args.suite}`);
   }
+  // H-6 pre-check BEFORE any write: candidates must never land inside the
+  // active suite (a late digest mismatch is not a substitute for refusal).
+  assertOutOutsideSuite(args.out, args.suite);
   const caseInfo = await loadCase(args.suite, args.case);
   const expectedDriver = SURFACE_DRIVER[caseInfo.manifest.surface];
   if (expectedDriver && expectedDriver !== args.driver) {
@@ -102,12 +109,37 @@ async function main() {
     );
   }
   const commit = await nopCommit(args['nop-dir'], execFileImpl);
+  // H-3 pins: record-time suite digest + SHA-256 of every input file used,
+  // so the staging→active human review can mechanically detect a stale
+  // candidate after the suite or inputs evolve.
+  const digest = await suiteDigest(args.suite);
+  const inputRels = [];
+  for (const step of caseInfo.manifest.steps) {
+    const root = step.input.root || 'input';
+    const rels = [
+      step.input.entry || 'request.json',
+      ...((step.input.params && step.input.params.files) || []),
+    ];
+    for (const rel of rels) {
+      const p = path.join(root, rel).split(path.sep).join('/');
+      if (!inputRels.includes(p)) inputRels.push(p);
+    }
+  }
+  const inputs = [];
+  for (const rel of inputRels) {
+    inputs.push({ path: rel, sha256: await sha256File(path.join(caseInfo.caseDir, rel)) });
+  }
+  // H-4 oracle pin: the cli jar's identity beyond the git HEAD commit.
+  const jarPin = args.driver === 'cli' ? await cliJarPin(args['nop-dir']) : null;
   const meta = {
     schema: 'nop-compat-record-meta/1',
     caseId: args.case,
     driver: args.driver,
     nopDir: args['nop-dir'],
     nopCommit: commit,
+    suiteDigest: digest,
+    inputs,
+    cliJar: jarPin,
     baseUrl: args.driver === 'http' ? args['base-url'] : null,
     command:
       args.driver === 'cli'
@@ -119,6 +151,7 @@ async function main() {
     note:
       'recordedAt is review metadata only; expected outputs are deterministic and contain no wall-clock data',
   };
+  const overwrite = await pathExists(path.join(args.out, safeCaseDirName(args.case)));
   const dir = await writeStaging(args.out, args.case, expectedFiles, meta);
   await writeFile(
     path.join(dir, 'record-summary.txt'),
@@ -126,15 +159,23 @@ async function main() {
       `case: ${args.case}`,
       `driver: ${args.driver}`,
       `nopCommit: ${commit}`,
+      `suiteDigest: ${digest}`,
+      jarPin ? `cliJar: ${jarPin.path} sha256=${jarPin.sha256}` : 'cliJar: n/a (http driver)',
+      `inputs: ${inputs.map((i) => `${i.path} sha256=${i.sha256.slice(0, 12)}…`).join(', ')}`,
+      `overwroteExistingCandidate: ${overwrite}`,
       `files: ${expectedFiles.map((f) => `expected/${f.fileName}`).join(', ')}`,
       '',
       'Semantic review checklist (owner §6):',
+      '- check meta.suiteDigest equals the CURRENT suite digest and meta.inputs sha256 values still match the input files (stale candidate detection)',
+      jarPin ? '- check the cli jar bytes still hash to meta.cliJar.sha256 (rebuild => re-record)' : '',
       '- diff candidate expected against the recorded raw output shape',
       '- confirm no time-varying / environment-specific data leaked into the snapshot',
       '- confirm the declarative assertions still pin the business semantics',
       '- copy expected/*.json into the case directory only after review',
       '',
-    ].join('\n'),
+    ]
+      .filter(Boolean)
+      .join('\n'),
     'utf8',
   );
   process.stdout.write(

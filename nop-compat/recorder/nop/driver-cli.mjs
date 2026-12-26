@@ -25,6 +25,11 @@ import { readFile, mkdir, writeFile, rm } from 'fs/promises';
 import path from 'path';
 import { execFile as execFileCb } from 'child_process';
 import { promisify } from 'util';
+import { createHash } from 'crypto';
+// H-5: the staging-safe case id encoding is owned by core.mjs (injective
+// ':' -> ':c', '#' -> ':h' mapping) — the work root must use the SAME
+// encoding or two distinct case ids could share one work directory.
+import { safeCaseDirName } from './core.mjs';
 
 const execFile = promisify(execFileCb);
 
@@ -60,6 +65,17 @@ export async function resolveCliJar(nopDir, readdirImpl = undefined) {
   return path.join(CLI_JAR_GLOB_DIR, jars[jars.length - 1]);
 }
 
+// H-4 oracle pin: resolve the cli jar AND fingerprint its bytes. record
+// stores this as record-meta.cliJar {path, sha256}; verify re-resolves and
+// compares (core.mjs cliJarPinMismatch) — any drift makes the case an
+// `error` (oracle untrusted) instead of a silent verdict from a different
+// oracle.
+export async function cliJarPin(nopDir) {
+  const rel = await resolveCliJar(nopDir);
+  const bytes = await readFile(path.join(nopDir, rel));
+  return { path: rel, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+
 // Parse the deterministic subset of `validate` stdout. `workPrefix` is the
 // work-root-relative path prefix to strip from reported file paths.
 export function parseValidateOutput(stdout, exitCode, workPrefix) {
@@ -92,7 +108,7 @@ export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execF
       if (!Array.isArray(inputFiles) || inputFiles.length === 0 || inputFiles.includes(undefined)) {
         throw new Error(`step '${step.id}': cli driver needs input.entry / params.files`);
       }
-      const safeId = caseId.replace(/:/g, '_').replace(/#/g, '_');
+      const safeId = safeCaseDirName(caseId);
       const workRoot = path.join(nopDir, WORK_ROOT_REL, safeId);
       // input.entry / params.files are relative to the case's input root
       // (owner §4: input.root); recorded file paths keep the root-relative form.

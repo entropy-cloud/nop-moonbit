@@ -8,7 +8,8 @@
 //
 // Usage:
 //   node nop-compat/recorder/nop/verify.mjs --suite <suiteDir>
-//        [--report <file>] [--base-url u] [--nop-dir d] [--case <caseId>]
+//        [--report <file>] [--base-url u] [--nop-dir d] [--staging dir]
+//        [--case <caseId>]
 //
 // Exit codes: 0 report summary status is pass; 1 report summary is
 // fail/error/not-run (not-run and error never count as passed, owner §7);
@@ -26,12 +27,15 @@ import {
   verifyCase,
   buildReport,
   suiteDigest,
+  loadRecordMeta,
+  cliJarPinMismatch,
+  STAGING_DIR_DEFAULT,
   NOP_DIR_DEFAULT,
   BASE_URL_DEFAULT,
   SURFACE_DRIVER,
 } from './core.mjs';
 import { createHttpDriver } from './driver-http.mjs';
-import { createCliDriver } from './driver-cli.mjs';
+import { createCliDriver, cliJarPin } from './driver-cli.mjs';
 import { pathExists } from './fs-util.mjs';
 
 const execFileImpl = promisify(execFile);
@@ -42,6 +46,7 @@ function parseArgs(argv) {
     report: null,
     'base-url': BASE_URL_DEFAULT,
     'nop-dir': NOP_DIR_DEFAULT,
+    staging: STAGING_DIR_DEFAULT,
     case: null,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -73,6 +78,7 @@ async function main() {
     cli: createCliDriver({ nopDir: args['nop-dir'] }),
   };
   let caseInfos;
+  let jarPin = null;
   if (args.case) {
     caseInfos = [await loadCase(suitePath, args.case)];
   } else {
@@ -89,6 +95,21 @@ async function main() {
         steps: [],
       });
       continue;
+    }
+    // H-4 oracle trust check: when the staging record-meta pins a cli jar
+    // (path + sha256), the CURRENTLY resolved jar must match it exactly —
+    // otherwise the recorded expected and this run's actual come from
+    // different oracles and the case is an `error`, never a silent verdict.
+    if (driverName === 'cli') {
+      const meta = await loadRecordMeta(args.staging, info.manifest.id);
+      if (meta && meta.cliJar) {
+        if (!jarPin) jarPin = await cliJarPin(args['nop-dir']);
+        const mismatch = cliJarPinMismatch(meta, jarPin);
+        if (mismatch) {
+          results.push({ id: info.manifest.id, status: 'error', detail: mismatch, steps: [] });
+          continue;
+        }
+      }
     }
     // verify is read-only: verifyCase only reads suite files and runs the driver
     const r = await verifyCase(info, drivers[driverName], contexts[driverName]);

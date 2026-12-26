@@ -30,9 +30,15 @@
 // the MoonBit runner does with preserve_number_repr). parseJsonLexeme keeps
 // each number's source lexeme in a JsonNumber wrapper; it is strict JSON —
 // comments, trailing commas and JSON5 forms are still rejected, mirroring
-// JSON.parse's acceptance surface. Both recorder feed sites use it: the
-// corpus read (core.mjs readJsonFile) and compareByComparator's
-// expected/actual text parse (the verify-path main entry).
+// JSON.parse's acceptance surface, plus duplicate keys are rejected (H-7:
+// same verdict as validate-suite's strict tokenizer — last-wins would let
+// the two tools disagree on the same corpus). All recorder feed sites use
+// it: the corpus read (core.mjs readJsonFile), compareByComparator's
+// expected/actual text parse, the driver request-envelope read AND the
+// driver response/stdout capture (H-2: driver text feeds go through
+// parseJsonLexeme and leave the recorder via serializeJsonLexeme, which
+// emits source lexemes — no JSON.parse→JSON.stringify double collapse in
+// either direction of the driver flow).
 
 // Number node carrying its source lexeme (no Double is ever consulted for
 // json-normalized equality — sync of runner compare.mbt semantics).
@@ -140,6 +146,7 @@ export function parseJsonLexeme(text) {
       skipWs();
       if (text[i] !== ':') fail("expected ':'");
       i += 1;
+      if (Object.prototype.hasOwnProperty.call(obj, key)) fail(`duplicate key '${key}'`);
       obj[key] = parseValue();
       skipWs();
       if (text[i] === ',') {
@@ -180,6 +187,49 @@ export function parseJsonLexeme(text) {
   skipWs();
   if (i !== text.length) fail('trailing content after JSON value');
   return value;
+}
+
+// ---------------------------------------------------------------------------
+// Lexeme-preserving serialization (H-2, inverse feed direction of
+// parseJsonLexeme): JsonNumber nodes emit their SOURCE lexeme, so numbers a
+// driver captured as text keep that lexeme on the way out. Plain JS numbers
+// serialize as String(n) (JSON.stringify semantics: non-finite -> null,
+// -0 -> "0"; the json-normalized comparator canonicalizes -0 and 0 alike to
+// 0e0, per profile defaults). Formatting mirrors JSON.stringify(value, null,
+// 2) exactly for plain values, so expected files recorded before H-2 stay
+// byte-compatible for safe-integer corpora.
+// ---------------------------------------------------------------------------
+
+function serializeLexemeInner(value, unit, level) {
+  if (value instanceof JsonNumber) return value.lexeme;
+  if (value === null) return 'null';
+  const t = typeof value;
+  if (t === 'string') return JSON.stringify(value);
+  if (t === 'boolean') return value ? 'true' : 'false';
+  if (t === 'number') return Number.isFinite(value) ? String(value) : 'null';
+  const childPad = unit.repeat(level + 1);
+  const closePad = unit.repeat(level);
+  if (Array.isArray(value)) {
+    if (value.length === 0) return '[]';
+    const items = value.map((v) => `${childPad}${serializeLexemeInner(v, unit, level + 1)}`);
+    return `[\n${items.join(',\n')}\n${closePad}]`;
+  }
+  if (t === 'object') {
+    const entries = [];
+    for (const k of Object.keys(value)) {
+      const v = value[k];
+      if (v === undefined) continue; // JSON.stringify object semantics
+      entries.push(`${childPad}${JSON.stringify(k)}: ${serializeLexemeInner(v, unit, level + 1)}`);
+    }
+    if (entries.length === 0) return '{}';
+    return `{\n${entries.join(',\n')}\n${closePad}}`;
+  }
+  return 'null';
+}
+
+export function serializeJsonLexeme(value, indent = 2) {
+  const unit = typeof indent === 'number' ? ' '.repeat(indent) : typeof indent === 'string' ? indent : '';
+  return serializeLexemeInner(value, unit, 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -247,6 +297,36 @@ export function normalizeNumberLexeme(lex) {
   }
   body = body.slice(0, end);
   return `${neg ? '-' : ''}${body}e${exp10}`;
+}
+
+// Integral value of a number lexeme, parsed from its SOURCE lexeme with no
+// Double round trip (sync of runner suite_model.mbt int_of_lexeme, used by
+// the runner's http-status / array-length numeric assertion parameters).
+// Returns the integer as a JS number, or null when the lexeme is not a
+// clean in-range integer: fraction/exponent digits must all be '0', and the
+// zero-trimmed integer part may not exceed 9 digits (the runner's Int32
+// range). The recorder maps null to 'not-evaluable' — the loud outcome —
+// instead of a silent numeric coercion.
+export function intOfLexeme(lex) {
+  let body = lex;
+  let neg = false;
+  if (body.startsWith('-')) {
+    neg = true;
+    body = body.slice(1);
+  }
+  const stop = body.search(/[.eE]/);
+  const intPart = stop === -1 ? body : body.slice(0, stop);
+  if (!/^[0-9]+$/.test(intPart)) return null;
+  const rest = stop === -1 ? '' : body.slice(stop);
+  for (const c of rest) {
+    if (c === '.' || c === 'e' || c === 'E' || c === '-' || c === '+') continue;
+    if (c !== '0') return null; // any nonzero fraction/exponent digit
+  }
+  let trimmed = intPart.replace(/^0+/, '');
+  if (trimmed.length === 0) trimmed = '0';
+  if (trimmed.length > 9) return null;
+  const v = Number(trimmed);
+  return neg ? -v : v;
 }
 
 // json-normalized comparator. Returns null on malformed number lexemes
@@ -360,6 +440,23 @@ export function resolvePointer(root, pointer) {
 // Assertions (sync of runner assert.mbt; recorder subset — see file header).
 // ---------------------------------------------------------------------------
 
+// Numeric assertion parameter (http-status / array-length; H-1): corpus
+// values arrive as lexeme-bearing JsonNumber — Number(JsonNumber) was NaN
+// and made both active cases fail forever. Plain numbers keep Number
+// equality (the plain-object self-test feed shape). Returns { int } on
+// success or { notEvaluable: reason } for the loud outcomes.
+function assertionIntValue(a) {
+  if (a.value instanceof JsonNumber) {
+    const n = intOfLexeme(a.value.lexeme);
+    if (n === null) {
+      return { notEvaluable: `assertion value lexeme '${a.value.lexeme}' is not a clean integer` };
+    }
+    return { int: n };
+  }
+  if (typeof a.value === 'number' && Number.isInteger(a.value)) return { int: a.value };
+  return { notEvaluable: 'assertion value must be an integer number' };
+}
+
 // Outcome of one assertion: 'passed' | 'failed' | 'not-evaluable'.
 export function evalAssertion(a, output) {
   switch (a.type) {
@@ -369,8 +466,11 @@ export function evalAssertion(a, output) {
       else if (output !== null && typeof output === 'object' && !Array.isArray(output))
         v = output.status;
       if (typeof v !== 'number') return 'not-evaluable';
-      // a.value may be a lexeme-bearing JsonNumber from the corpus read.
-      return v === Number(a.value) ? 'passed' : 'failed';
+      // a.value may be a lexeme-bearing JsonNumber from the corpus read:
+      // compare via its source lexeme as an exact integer (H-1).
+      const ev = assertionIntValue(a);
+      if (ev.notEvaluable !== undefined) return 'not-evaluable';
+      return v === ev.int ? 'passed' : 'failed';
     }
     case 'json-pointer-equals': {
       const r = resolvePointer(output, a.pointer);
@@ -401,6 +501,10 @@ export function evalAssertion(a, output) {
           candidate = output.error.code;
       }
       if (candidate === undefined) return 'not-evaluable';
+      // The runner pins error-code expected values as strings (assert.mbt
+      // parses the expected code as Json::String); a lexeme-bearing number
+      // is outside the assertion vocabulary — stay loud, don't coerce.
+      if (a.value instanceof JsonNumber) return 'not-evaluable';
       return candidate === a.value ? 'passed' : 'failed';
     }
     case 'array-length': {
@@ -408,7 +512,9 @@ export function evalAssertion(a, output) {
       if (r === null) return 'not-evaluable';
       if (!r.found) return 'failed';
       if (!Array.isArray(r.value)) return 'not-evaluable';
-      return r.value.length === Number(a.value) ? 'passed' : 'failed';
+      const ev = assertionIntValue(a);
+      if (ev.notEvaluable !== undefined) return 'not-evaluable';
+      return r.value.length === ev.int ? 'passed' : 'failed';
     }
     default:
       // unordered-set-equals / numeric-close: outside the recorder's

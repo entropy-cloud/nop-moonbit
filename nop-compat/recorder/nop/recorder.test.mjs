@@ -28,6 +28,10 @@ import {
   aggregateStatuses,
   suiteDigest,
   safeCaseDirName,
+  decodeSafeCaseDirName,
+  assertOutOutsideSuite,
+  loadRecordMeta,
+  cliJarPinMismatch,
 } from './core.mjs';
 import {
   normalizeNumberLexeme,
@@ -36,9 +40,12 @@ import {
   evalAssertion,
   compareByComparator,
   parseJsonLexeme,
+  serializeJsonLexeme,
+  intOfLexeme,
   JsonNumber,
 } from './compare.mjs';
-import { parseValidateOutput } from './driver-cli.mjs';
+import { parseValidateOutput, resolveCliJar, cliJarPin } from './driver-cli.mjs';
+import { createHttpDriver } from './driver-http.mjs';
 
 async function makeTempRoot() {
   return mkdtemp(path.join(os.tmpdir(), 'nop-recorder-test-'));
@@ -103,7 +110,30 @@ function mockCliDriver(output) {
 }
 
 test('safeCaseDirName maps case ids to path-safe directory names', () => {
-  assert.equal(safeCaseDirName('dsl:xdef#extends-basic'), 'dsl_xdef_extends-basic');
+  assert.equal(safeCaseDirName('dsl:xdef#extends-basic'), 'dsl%3Axdef%23extends-basic');
+});
+
+// H-5: the encoding must be injective — the former ':'/'#' -> '_' collapse
+// collided e.g. 'dsl:x#y_z' and 'dsl:x_y#z' on one staging directory. The
+// encoded name is also ':'-free (the Nop VFS rejects ':' in cli work paths).
+test('safeCaseDirName encoding is injective, reversible and colon-free (H-5)', () => {
+  assert.notEqual(safeCaseDirName('dsl:x#y_z'), safeCaseDirName('dsl:x_y#z'));
+  assert.notEqual(safeCaseDirName('a:b#c_d'), safeCaseDirName('a:b_c#d'));
+  assert.notEqual(safeCaseDirName('x:cb#y'), safeCaseDirName('x:c#by'));
+  for (const id of [
+    'dsl:xdef#extends-basic',
+    'graphql:Query#introspection-auth-gate',
+    'dsl:x#y_z',
+    'dsl:x_y#z',
+    'w:a:c#d:e#f',
+    'x:c#h',
+    'x:ch#y',
+    'x:%3A#y',
+  ]) {
+    const enc = safeCaseDirName(id);
+    assert.ok(!enc.includes(':'), `encoded '${enc}' must be colon-free`);
+    assert.equal(decodeSafeCaseDirName(enc), id, `reversible for ${id}`);
+  }
 });
 
 test('record writes staging only — active expected untouched', async () => {
@@ -424,4 +454,273 @@ test('cli driver: failure markers and nonzero exit survive parsing', () => {
   assert.deepEqual(parsed.files, [{ file: '_vfs/test/bad.xdef', status: 'ERROR' }]);
   assert.equal(parseValidateOutput('no result lines here', 0, '').files.length, 0);
   assert.equal(parseValidateOutput('no result lines here', 0, '').summary, null);
+});
+
+// --- H-1 regression: assertion values in CORPUS READ FORM (parseJsonLexeme
+// output), not plain-object literals. WI7 audit: Number(JsonNumber) was NaN
+// and made both active cases fail forever. ---
+
+test('H-1: corpus-form http-status 401 evaluates passed (graphql active case shape)', () => {
+  const a = parseJsonLexeme('{"type":"http-status","value":401}');
+  assert.ok(a.value instanceof JsonNumber, 'corpus read yields JsonNumber');
+  const envelope = { status: 401, body: { data: null } };
+  assert.equal(evalAssertion(a, envelope), 'passed');
+  assert.equal(evalAssertion(a, { status: 200 }), 'failed');
+  assert.equal(evalAssertion(a, { status: 40 }), 'failed');
+});
+
+test('H-1: corpus-form array-length 1 evaluates passed (dsl active case shape)', () => {
+  const a = parseJsonLexeme('{"type":"array-length","pointer":"/files","value":1}');
+  assert.ok(a.value instanceof JsonNumber, 'corpus read yields JsonNumber');
+  assert.equal(evalAssertion(a, { exitCode: 0, files: [{ file: 'x', status: 'OK' }] }), 'passed');
+  assert.equal(evalAssertion(a, { files: [] }), 'failed');
+  assert.equal(evalAssertion(a, { files: [1, 2] }), 'failed');
+});
+
+test('H-1: non-integer lexeme assertion values are loud (int_of_lexeme sync)', () => {
+  // runner suite_model.mbt int_of_lexeme: fraction/exponent must be integral,
+  // >9 significant digits out of Int32 range -> error (recorder: not-evaluable).
+  assert.equal(intOfLexeme('401'), 401);
+  assert.equal(intOfLexeme('1'), 1);
+  assert.equal(intOfLexeme('1.0'), 1);
+  assert.equal(intOfLexeme('-3'), -3);
+  assert.equal(intOfLexeme('007'), 7);
+  assert.equal(intOfLexeme('1.5'), null);
+  assert.equal(intOfLexeme('1e2'), null);
+  assert.equal(intOfLexeme('1e-2'), null);
+  assert.equal(intOfLexeme('1234567890'), null); // 10 significant digits
+  assert.equal(intOfLexeme('123456789'), 123456789); // 9 digits ok
+  const nonInt = parseJsonLexeme('{"type":"http-status","value":40.5}');
+  assert.equal(evalAssertion(nonInt, { status: 40 }), 'not-evaluable');
+  const bigLex = parseJsonLexeme('{"type":"array-length","pointer":"/f","value":1234567890}');
+  assert.equal(evalAssertion(bigLex, { f: [1] }), 'not-evaluable');
+  // plain-number feed keeps Number equality (self-test feed shape)
+  assert.equal(evalAssertion({ type: 'http-status', value: 401 }, { status: 401 }), 'passed');
+  assert.equal(evalAssertion({ type: 'array-length', pointer: '/files', value: 1 }, { files: [9] }), 'passed');
+});
+
+test('H-1: error-code numeric-parameter form is loud, not coerced', () => {
+  const a = parseJsonLexeme('{"type":"error-code","value":7}');
+  assert.equal(evalAssertion(a, { code: '7' }), 'not-evaluable');
+});
+
+test('H-1: both active cases end-to-end through verifyCase with corpus-form assertions', async () => {
+  const root = await makeTempRoot();
+  try {
+    const { suiteDir, caseDir } = await makeSuite(root);
+    // swap the manifest assertions to the exact active-case shapes, read back
+    // through readJsonFile (parseJsonLexeme feed) and verify.
+    const manifest = JSON.parse(await readFile(path.join(caseDir, 'case.json'), 'utf8'));
+    manifest.steps[0].assertions = [
+      { type: 'array-length', pointer: '/files', value: 1 },
+      { type: 'json-pointer-equals', pointer: '/files/0/status', value: 'OK' },
+    ];
+    await writeFile(path.join(caseDir, 'case.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    const caseInfo = await loadCase(suiteDir, 'dsl:xdef#extends-basic');
+    assert.ok(caseInfo.manifest.steps[0].assertions[0].value instanceof JsonNumber);
+    const output = { exitCode: 0, files: [{ file: '_vfs/test/xmeta-ext.xdef', status: 'OK' }], summary: 'All 1 file(s) passed.' };
+    const r = await verifyCase(caseInfo, mockCliDriver(output), {});
+    assert.equal(r.status, 'pass', 'corpus-form assertions must not force-fail verify');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// --- H-2 regression: lexeme fidelity on BOTH sides of the driver flow. ---
+
+test('H-2: serializeJsonLexeme emits source lexemes; plain values identical to JSON.stringify', () => {
+  const v = parseJsonLexeme('{"n":9007199254740993,"neg":-0,"big":1e400,"s":"x","arr":[1.0,null,true]}');
+  const text = serializeJsonLexeme(v);
+  assert.match(text, /9007199254740993/);
+  assert.match(text, /-0/);
+  assert.match(text, /1e400/); // NOT null (JSON.stringify(JSON.parse('1e400')) -> 'null')
+  // formatting mirrors JSON.stringify(value, null, 2) for plain values
+  const plain = { b: 2, a: [1, 'x', null, true, {}, []], neg: -0 };
+  assert.equal(serializeJsonLexeme(plain, 2), JSON.stringify(plain, null, 2));
+  assert.equal(serializeJsonLexeme(plain), serializeJsonLexeme(plain, 2));
+});
+
+test('H-2: driver-output side >2^53 lexemes survive verify without collapse', async () => {
+  const root = await makeTempRoot();
+  try {
+    // Driver "raw text" contains ...993; the ACTIVE expected contains ...992.
+    // Both collapse to the same IEEE double under JSON.parse — the
+    // lexeme-preserving channel must still fail (runner: Ok(false)).
+    const expected = '{\n  "exitCode": 0,\n  "id": 9007199254740992,\n  "files": [{ "file": "_vfs/test/xmeta-ext.xdef", "status": "OK" }],\n  "summary": "All 1 file(s) passed."\n}\n';
+    const { suiteDir } = await makeSuite(root, { expectedText: expected });
+    const caseInfo = await loadCase(suiteDir, 'dsl:xdef#extends-basic');
+    const rawDriverText = '{"exitCode":0,"id":9007199254740993,"files":[{"file":"_vfs/test/xmeta-ext.xdef","status":"OK"}],"summary":"All 1 file(s) passed."}';
+    const driver = mockCliDriver(parseJsonLexeme(rawDriverText)); // driver-output feed form
+    const r = await verifyCase(caseInfo, driver, {});
+    assert.equal(r.status, 'fail', 'adjacent >2^53 driver lexeme must not double-collapse');
+    // Same lexeme on both sides passes with lexemes intact.
+    const same = mockCliDriver(parseJsonLexeme('{"exitCode":0,"id":9007199254740992,"files":[{"file":"_vfs/test/xmeta-ext.xdef","status":"OK"}],"summary":"All 1 file(s) passed."}'));
+    const rOk = await verifyCase(caseInfo, same, {});
+    assert.equal(rOk.status, 'pass');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('H-2: http driver keeps request and response lexemes intact end-to-end', async () => {
+  const root = await makeTempRoot();
+  try {
+    const caseDir = path.join(root, 'case');
+    await mkdir(path.join(caseDir, 'input'), { recursive: true });
+    // Request envelope with a >2^53 integer and a 1e400 literal.
+    const envelope = '{"method":"POST","path":"/graphql","body":{"query":"q","n":9007199254740993,"big":1e400}}';
+    await writeFile(path.join(caseDir, 'input', 'request.json'), envelope, 'utf8');
+    let sentBody = null;
+    let sentUrl = null;
+    let sentQuery = null;
+    const responseBody = '{"data":null,"id":9007199254740993}';
+    const fetchImpl = async (url, init) => {
+      sentUrl = String(url);
+      sentQuery = new URL(String(url)).searchParams.get('q');
+      sentBody = init.body;
+      return {
+        status: 401,
+        headers: { get: (h) => (h === 'content-type' ? 'application/json' : null) },
+        text: async () => responseBody,
+      };
+    };
+    const driver = createHttpDriver({ baseUrl: 'http://127.0.0.1:8080', fetchImpl });
+    const envelopeObj = parseJsonLexeme(envelope);
+    const output = await driver.runStep({
+      caseDir,
+      step: { id: 's', input: { root: 'input', entry: 'request.json', params: { } } },
+      context: {},
+    });
+    // request envelope side: lexemes on the wire, not IEEE doubles
+    assert.match(sentBody, /9007199254740993/);
+    assert.match(sentBody, /1e400/);
+    assert.ok(!sentBody.includes('null') || !/:\s*null,\s*"big"/.test(sentBody), '1e400 must not serialize as null');
+    // response side: JsonNumber with source lexemes
+    assert.ok(output.body.id instanceof JsonNumber);
+    assert.equal(output.body.id.lexeme, '9007199254740993');
+    assert.equal(output.status, 401);
+    // full verify channel: recorded/expected text with ...992 vs driver ...993
+    const expectedText = '{\n  "status": 401,\n  "headers": { "content-type": "application/json" },\n  "body": {\n    "data": null,\n    "id": 9007199254740992\n  }\n}\n';
+    assert.equal(compareByComparator('json-normalized', expectedText, serializeJsonLexeme(output) + '\n'), 'fail');
+    const sameLex = '{\n  "status": 401,\n  "headers": { "content-type": "application/json" },\n  "body": {\n    "data": null,\n    "id": 9007199254740993\n  }\n}\n';
+    assert.equal(compareByComparator('json-normalized', sameLex, serializeJsonLexeme(output) + '\n'), 'pass');
+    // -0 vs 0: profile default is signed-zero-insensitive (normalizeNumberLexeme maps both to 0e0)
+    assert.equal(normalizeNumberLexeme('-0'), '0e0');
+    assert.equal(normalizeNumberLexeme('0'), '0e0');
+    void sentUrl;
+    void sentQuery;
+    void envelopeObj;
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// --- H-7: duplicate keys rejected (aligned with validator strict tokenizer). ---
+
+test('H-7: parseJsonLexeme rejects duplicate object keys', () => {
+  assert.throws(() => parseJsonLexeme('{"a":1,"a":2}'), /duplicate key/);
+  assert.throws(() => parseJsonLexeme('{"a":{"b":1},"a":2}'), /duplicate key/);
+  assert.throws(() => parseJsonLexeme('{"a":1,"b":2,"b":3}'), /duplicate key/);
+  assert.deepEqual(parseJsonLexeme('{"a":1,"b":2}'), { a: new JsonNumber('1'), b: new JsonNumber('2') });
+});
+
+// --- H-8: \u escapes / surrogate boundaries through parseJsonLexeme with
+// runner-equivalent comparison expectations (record; MoonBit side has no
+// direct counterpart test — watch-list item). ---
+
+test('H-8: \\u escapes and surrogate pairs through parseJsonLexeme + comparison', () => {
+  assert.equal(parseJsonLexeme('"\\u0041"'), 'A');
+  assert.equal(parseJsonLexeme('"\\u00e9"'), 'é');
+  // surrogate pair decodes to the supplementary-plane code point
+  const emoji = parseJsonLexeme('"\\ud83d\\ude00"');
+  assert.equal(emoji, '😀');
+  assert.equal(emoji.length, 2); // kept as its UTF-16 pair, like JSON.parse
+  assert.equal(parseJsonLexeme('"😀"'), emoji); // literal form == escape form
+  // lone surrogate preserved per unit (JSON.parse-equivalent), not replaced
+  assert.equal(parseJsonLexeme('"\\ud800"'), '\ud800');
+  // runner-equivalent comparison: text-exact is codepoint sequence equality
+  assert.equal(compareByComparator('text-exact', '"😀"\n', '"\\ud83d\\ude00"\n'), 'fail'); // raw text, escapes differ
+  assert.equal(jsonNormalized(parseJsonLexeme('"\\ud83d\\ude00"'), parseJsonLexeme('"😀"')), true);
+  assert.equal(jsonNormalized(parseJsonLexeme('"\\ud800x"'), parseJsonLexeme('"\\ud800y"')), false);
+  // \u inside an object key path
+  assert.deepEqual(resolvePointer(parseJsonLexeme('{"\\u00e9":1}'), '/é'), { found: true, value: new JsonNumber('1') });
+});
+
+// --- H-6/H-4/H-8: out-of-suite guard, jar pin consumption, pure cli faces. ---
+
+test('H-6: record --out inside the suite directory is rejected before any write', async () => {
+  const root = await makeTempRoot();
+  try {
+    const { suiteDir } = await makeSuite(root);
+    assert.throws(() => assertOutOutsideSuite(suiteDir, suiteDir), /inside the suite directory/);
+    assert.throws(() => assertOutOutsideSuite(path.join(suiteDir, 'staging-nested'), suiteDir), /inside the suite directory/);
+    assert.throws(() => assertOutOutsideSuite(path.join(suiteDir, 'cases'), suiteDir), /inside the suite directory/);
+    assert.doesNotThrow(() => assertOutOutsideSuite(path.join(root, 'staging'), suiteDir));
+    assert.doesNotThrow(() => assertOutOutsideSuite(path.join(root, 'suite-other'), suiteDir));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('H-4: cli jar pin mismatch reports error detail; matching pin trusted (fixture)', () => {
+  const recorded = { path: 'nop-kernel/nop-kernel-cli/target/nop-kernel-cli-2.0.0-SNAPSHOT.jar', sha256: 'a'.repeat(64) };
+  assert.equal(cliJarPinMismatch({ cliJar: recorded }, recorded), null, 'identical pin is trusted');
+  assert.match(
+    cliJarPinMismatch({ cliJar: recorded }, { path: '.../other.jar', sha256: recorded.sha256 }),
+    /pin mismatch.*oracle untrusted/,
+  );
+  assert.match(
+    cliJarPinMismatch({ cliJar: recorded }, { path: recorded.path, sha256: 'b'.repeat(64) }),
+    /sha256 mismatch.*oracle untrusted/,
+  );
+  assert.match(cliJarPinMismatch({ cliJar: recorded }, null), /oracle untrusted/);
+  assert.equal(cliJarPinMismatch({}, recorded), null, 'no pin in meta: cannot enforce, not an error');
+  assert.equal(cliJarPinMismatch(null, recorded), null);
+});
+
+test('H-4: loadRecordMeta reads staging pin; absent meta is null', async () => {
+  const root = await makeTempRoot();
+  try {
+    const staging = path.join(root, 'staging');
+    await mkdir(path.join(staging, safeCaseDirName('dsl:xdef#extends-basic')), { recursive: true });
+    const meta = { schema: 'nop-compat-record-meta/1', caseId: 'dsl:xdef#extends-basic', cliJar: { path: 'j.jar', sha256: 'a'.repeat(64) }, suiteDigest: 'd'.repeat(64), inputs: [{ path: 'input/x.xdef', sha256: 'b'.repeat(64) }] };
+    await writeFile(path.join(staging, safeCaseDirName('dsl:xdef#extends-basic'), 'record-meta.json'), JSON.stringify(meta), 'utf8');
+    const loaded = await loadRecordMeta(staging, 'dsl:xdef#extends-basic');
+    assert.equal(loaded.cliJar.sha256, 'a'.repeat(64));
+    assert.equal(await loadRecordMeta(staging, 'graphql:Query#nope'), null);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('H-8: resolveCliJar is a pure injectable function (highest sorted jar, exclusions)', async () => {
+  const rd = async () => [
+    'nop-kernel-cli-2.0.0-SNAPSHOT-sources.jar',
+    'original-nop-kernel-cli-2.0.0-SNAPSHOT.jar',
+    'nop-kernel-cli-1.9.0.jar',
+    'nop-kernel-cli-2.0.0-SNAPSHOT.jar',
+    'readme.txt',
+  ];
+  assert.equal(
+    await resolveCliJar('/nop', rd),
+    'nop-kernel/nop-kernel-cli/target/nop-kernel-cli-2.0.0-SNAPSHOT.jar',
+  );
+  await assert.rejects(() => resolveCliJar('/nop', async () => ['nop-kernel-cli-1-sources.jar']), /no nop-kernel-cli/);
+  await assert.rejects(() => resolveCliJar('/nop', async () => { throw new Error('missing'); }), /target directory missing/);
+});
+
+test('H-4: cliJarPin fingerprints the resolved jar bytes (sha256 hex)', async () => {
+  const { createHash } = await import('crypto');
+  const root = await makeTempRoot();
+  try {
+    const target = path.join(root, 'nop-kernel/nop-kernel-cli/target');
+    await mkdir(target, { recursive: true });
+    const bytes = Buffer.from('jar-bytes-abc');
+    await writeFile(path.join(target, 'nop-kernel-cli-2.0.0-SNAPSHOT.jar'), bytes);
+    const pin = await cliJarPin(root);
+    assert.equal(pin.path, 'nop-kernel/nop-kernel-cli/target/nop-kernel-cli-2.0.0-SNAPSHOT.jar');
+    assert.equal(pin.sha256, createHash('sha256').update(bytes).digest('hex'));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
