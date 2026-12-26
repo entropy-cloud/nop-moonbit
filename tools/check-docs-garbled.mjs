@@ -239,6 +239,10 @@ const ADJUDICATED_FALSE_POSITIVES = new Map([
     'docs/moonbit-guide/07-porting-difficulties/nop-app-erp/02-voucher-cost-inventory.md',
     'Greek sigma (U+03A3) summation notation in voucher aggregation assertions; intentional math semantics (m-6)',
   ],
+  [
+    'docs/plans/standalone/2026-12-26-1600-age-tools-guards-plan.md',
+    'Greek sigma (U+03A3) appears only in this plan\u2019s own Phase 5 adjudication prose discussing the U+03A3 false-positive class (lines 204-205, 216); every occurrence is intentional text about the character, not garbling',
+  ],
 ]);
 
 async function getTrackedDocFiles() {

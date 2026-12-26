@@ -79,6 +79,8 @@ verify: [test]
 ---
 ```
 
+Receipt grammar notes: a `dispatch` line may carry a `models={...}` suffix naming the dispatched model(s) (`- dispatch review #… to <sessionId> models={provider:model}`), and a multi-plan batch may combine work items in one frontmatter field (e.g. `work-item: M1-WI1+WI2`); `tools/consumer-ledger.mjs` accepts both forms.
+
 ### Body Sections
 
 ```md

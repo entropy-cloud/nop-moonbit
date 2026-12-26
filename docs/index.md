@@ -24,9 +24,13 @@ This `docs/` tree is the durable memory and routing surface for `nop-moonbit`.
 | Process raw external input | `docs/age-guides/input-processing.md` |
 | Record manual/exploratory testing | `docs/age-guides/testing-writing.md` |
 | Look up coding conventions | `docs/architecture/coding-conventions.md` |
+| Design reflection-metadata registration / codegen for dynamic binding surfaces (expression engine, IoC, serialization) | `docs/architecture/reflection-metadata-codegen.md` |
+| Design comment-metadata extraction (doc tags, custom extensions, declaration-AST tooling) | `docs/architecture/comment-metadata-extraction.md` |
 | Name modules/packages, organise GitHub/mooncakes for the nop MoonBit port | `docs/architecture/nop-moonbit-naming-and-packaging.md` |
 | Decide target modules/packages and dependency graph for the nop MoonBit port | `docs/architecture/nop-moonbit-module-map.md` |
-| Decide what must stay compatible with Nop / migrate Nop tests and run cross-platform parity tests | `docs/architecture/nop-compatibility-and-parity-testing.md` |
+| Decide the Nop compatibility scope (external REST/GraphQL/DSL/config/data boundaries, not internal classes or methods) | `docs/architecture/nop-compatibility-scope.md` |
+| Design or extend the Nop compatibility test suite (`nop-compat`) / decide case format, runner and submodules | `docs/architecture/nop-compat-suite.md` |
+| Contribute or run compatibility tests / audit the `nop-compat` suite | `docs/architecture/nop-compatibility-and-parity-testing.md` |
 | Write MoonBit code (AI-oriented rules) | `docs/architecture/moonbit-dev-guide.md` |
 | Learn MoonBit deeply / port nop code | `docs/moonbit-guide/index.md` |
 | Check which guide rules are verified | `docs/references/moonbit-guide-verification.md` |

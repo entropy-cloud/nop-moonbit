@@ -1,5 +1,5 @@
 ---
-audit-rounds: 0
+audit-rounds: 1
 ---
 
 # Porting Difficulties Roadmap
@@ -66,6 +66,19 @@ audit-rounds: 0
 - [x] WI34 Independent deep audit of all difficulty docs and prototypes (Owner: `docs/audits/`; deps: WI26, WI27, WI28, WI29, WI30, WI31, WI32)
 - [x] WI35 Fix audit findings and record the completion summary (Owner: `docs/logs/`; deps: WI34)
 
+### M8 — 反射元数据规范与代码生成
+
+- [x] WI36 Write and independently review the reflection-metadata spec + codegen design: declarative opt-in registration files, `after:`-chained delta overlay, granularity gates, one-spec-four-artifacts (BeanOps / meta table / expression-engine bindings / IoC registry) (Owner: `docs/architecture/reflection-metadata-codegen.md`; Deliverable: `docs/audits/` review record; deps: WI7, WI11)
+- [ ] WI37 Prototype: reflect_gen generator (spec validation + delta merge + `.mbti` alignment) and generated bindings consumed by the expression engine, plus `&BeanOps` dispatch perf validation (`examples/prototypes/bean_registry/`; deps: WI36, WI28)。值谱系先决：enum_vm（WI28）原型仅在 nop-first-batch WI14 按 module map §4 收敛到 `nop-core` `Value` 后才是 nop-xlang 来源；WI37 不预设该裁决，WI14 落地前 WI37 不开工。
+- [ ] WI38 Closure audit of the prototype delivery (Deliverable: `docs/audits/`; deps: WI37)
+
+### M9 — 注释元数据提取标准（doc-tag model + declaration-AST extractor）
+
+- [x] WI39 Write and independently review the comment-metadata extraction design: declaration-AST extractor, `@tag` block-tag syntax with `ns:tag` namespacing, TagCodec registry for custom extensions, diagnostics model, and the `@reflect` → `reflect/*.yaml` materialization path (Owner: `docs/architecture/comment-metadata-extraction.md`; Deliverable: `docs/audits/` review record; deps: WI11, WI36)
+- [x] WI40 Prototype: doc lexer + declaration parser + tag/`#custom.*` attribute parser + builtin codecs in MoonBit (`src/doc_lexer/`, `src/doc_ast/`, `src/doc_meta/`, CLI in `cmd/main`; fixtures in `examples/prototypes/doc_meta/`; deps: WI39)
+- [ ] WI41 Integration: feature inventory report and `@reflect` materialization consumed by reflect_gen (deps: WI37, WI40)
+- [ ] WI42 Closure audit of the prototype and integration delivery (Deliverable: `docs/audits/`; deps: WI41)
+
 ## Framework / Platform Reuse
 
 - **MoonBit toolchain**：`moon check --deny-warn`、`moon test --target all`、`moon ide`、`moon explain`。
@@ -77,7 +90,7 @@ audit-rounds: 0
 
 - `docs/moonbit-guide/` 已有 49 个文件，覆盖 MoonBit 基础、解析器生态、Nop 平台全景、ERP/IoT 技术栈与 Java/TS 对标。
 - 已有可运行骨架：`src/lib`、`cmd/main`、10 个 examples 包（含 C FFI、注册表依赖、解析器 walkthrough）。
-- `docs/moonbit-guide/07-porting-difficulties/` 尚不存在；`examples/prototypes/` 尚不存在。
+- `docs/moonbit-guide/07-porting-difficulties/` 与 `examples/prototypes/` 已按 M1–M6 交付（见上文 Work Item Status）。
 - 工具链 `moon 0.1.20261207` / `moonc v1.0.0-rc2`；`moon test --target all` 当前全绿。
 
 ## Difficulty Doc Template
@@ -116,8 +129,15 @@ audit-rounds: 0
 
 ## Deep Audit Record
 
-- rejected #audit-20261223-wi34-deep-audit-1-0d7c42b9 findings=major:3 minor:6: 独立深度审计（wi34-deep-auditor 冷启动）结论「需修复后接受」——major M-1 index 状态过期、M-2 原型逐包验证口径不成立（单 moon.mod 全模块运行）、M-3 ts_query SqlValue 绑定值面缩水未登记；minor 6 项；blocking 0。修复归 WI35（移交清单见审计文档）。
-
-## 完成总结（2026-12-24，WI35 验收中——总结段按勾选前口径落笔，WI35 勾选后由 coordinator 校准）
-
-本 roadmap 覆盖 4 个项目（nop-platform、nop-chaos-flux、nop-app-erp、nop-app-iot）× 35 个 WI（M1–M7），已产出：4 份盘点（`07-porting-difficulties/*/00-inventory.md`）+ 20 份方案（nop-platform 01–07、nop-chaos-flux 01–05、nop-app-erp 01–04、nop-app-iot 01–04）+ 7 个可运行原型包（`examples/prototypes/`，78 内联测试 × 四后端全通过）+ WI33 交叉引用一致性检查（修复 3 + 登记 5 项口径漂移）+ WI34 独立深度审计（24 文档 + 7 原型包；blocking 0 / major 3 / minor 6，移交清单见 [审计文档](../audits/2026-12-24-porting-difficulties-deep-audit.md)）。审计轮次摘要：各 WI 草案评审 1–2 轮 + 闭环独立审计（round 1 直接 accepted 为主，WI7/WI28/WI29/WI32 经 rejected 后修复复审）；audit-rounds frontmatter 更新归 coordinator。WI35 修复审计发现后 35/35 收口。遗留事项指针（Deferred 清单）：错误码生成器（WI26 挂起，reopen trigger 生产化批量错误码需求）、真连对拍（WI23 A-7 真实 PostgreSQL/TDengine 环境 exit-0 对拍，reopen trigger 环境接入）、Value 双谱系收敛（value_and_errors 主谱系 vs enum_vm JS 投影隔离实例，终态裁决推迟生产化，口径登记见 index §5）。
+- dispatch audit #audit-20261223-wi34-deep-audit-1-0d7c42b9 to wi34-deep-auditor
+  > Provenance: 回执按 docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md 重建；原评审由 wi34-deep-auditor 独立完成（dispatch 行为历史重建，非当时实写）。
+- rejected #audit-20261223-wi34-deep-audit-1-0d7c42b9 findings=items: major 3 + minor 6（无 blocking）；修复归 WI35，已收口
+  > Provenance: docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md（wi34-deep-auditor 冷启动）结论「需修复后接受」——major M-1 index 状态过期、M-2 原型逐包验证口径不成立（单 moon.mod 全模块运行）、M-3 ts_query SqlValue 绑定值面缩水未登记；minor 6 项；blocking 0。修复归 WI35（移交清单见审计文档）。
+- dispatch audit #audit-2026-12-26-wi36-reflect-spec-1-de809ce7 to reflect-spec-reviewer
+  > Provenance: 回执按 docs/audits/2026/2026-12-26-reflection-metadata-design-review.md 重建；原评审由 reflect-spec-reviewer 独立完成（dispatch 行为历史重建，非当时实写）。
+- accepted #audit-2026-12-26-wi36-reflect-spec-1-de809ce7 findings=none: 反射元数据规范设计评审 Round 2 accepted，WI36 按 accept-then-tick 勾选；后续追加裁决（2026-12-26）把登记面收敛为 pub-only，其余评审结论不受影响
+  > Provenance: docs/audits/2026/2026-12-26-reflection-metadata-design-review.md「## 裁决」原文「accepted。WI36 按 accept-then-tick 于本记录落盘后勾选；残留 0。WI37（原型）以本文档为设计输入。」；同文档「## 追加裁决（2026-12-26，用户决定）」原文「登记面收敛为 **pub-only**：撤销 round 1 F-1 引入的双通道校验（priv 走同包 `.mbt` 声明级解析），priv 成员一律不可登记」。
+- dispatch audit #audit-2026-12-26-wi39-comment-meta-1-f2ab5d85 to docmeta-reviewer
+  > Provenance: 回执按 docs/audits/2026-12-26-comment-metadata-design-review.md 重建；原评审由 docmeta-reviewer 独立完成（dispatch 行为历史重建，非当时实写）。
+- accepted #audit-2026-12-26-wi39-comment-meta-1-f2ab5d85 findings=none: 注释元数据提取标准设计评审 accepted（round 2 收尾清单全部清零后收口），WI39 按 accept-then-tick 勾选
+  > Provenance: docs/audits/2026-12-26-comment-metadata-design-review.md「## 裁决」原文「accepted（round 2 收尾清单全部清零后，按评审人「其余可直接进 WI40」结论收口）。WI39 按 accept-then-tick 于本记录落盘后勾选。」

@@ -5,7 +5,7 @@
 > （13:39 前后新增 `docs/architecture/comment-metadata-extraction.md`、`docs/audits/2026-12-26-comment-metadata-design-review.md`，
 > porting-difficulties roadmap 增补 WI39–WI42）；这些后出现的文件不在本快照内，未审。
 > **工具链**：`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d` / `moonrun 0.1.20261207`，Node v25.3.0。
-> **实验证据**：[examples/audit_probes](../../examples/audit_probes/README.md)（41 条探针，`./run-all.sh` 一键复跑；
+> **实验证据**：[examples/audit_probes](../../examples/audit_probes/README.md)（41 条探针，`examples/audit_probes/run-all.sh` 一键复跑；
 > 2026-12-26 实跑结果 41 条全部匹配基线、0 漂移）。
 > **方法**：5 个只读分区审查（AGE 方法与工具 / 状态面与记录 / nop 架构 / MoonBit 标准与指南语料 / 产品身份与设计），
 > 协调者负责跑实验并复核；下文凡标「实测」者为协调者亲自运行，标「子代理报告」者为分区审查结论、已做锚点核对但未逐条独立复跑。
@@ -116,7 +116,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 **V-01 · P0 · 三条文档化门禁当前为红，owner 文档与受保护证据仍声明绿**
 - 锚点：`docs/context/project-context.md`（验证命令表 + "Documentation freshness: `fresh`"）↔ `docs/architecture/moonbit-dev-guide.md` §7（"本仓库 `moon test --target all` exit 0"）、§11 清单；`docs/references/moonbit-guide-verification.md`（"验证命令与结果"四行 `exit 0` 与四后端计数表）；`docs/architecture/system-baseline.md`（Stable Rules）；`docs/architecture/project-vision.md`、`docs/requirements/mvp.md`、`docs/requirements/product-scope.md`（均以 `moon test --target all` 为全绿口径）。
 - 证据：R1 exit 255；R3 exit 1；`moon check --deny-warn --target wasm-gc` exit 1（51 错）、`--target js` exit 1（20 错）。`.github/workflows/check.yml` 同样跑 `moon fmt` + `git diff --exit-code` 与 `moon test --target all`。
-- why-new：`docs/logs/2026/12-24-web-frameworks.md` 如实登记了 wasm-gc/js 编译失败并改用 per-target 口径，`08-web-frameworks/06-minimal-http.md` §4 也有记录；但 owner 文档从未同步，没有任何 WI/issue 承接。按 Hard Rule 8，这张表"持有占位/失真命令"期间不得报告任何验证成功——而此后每份 nop 计划都会把 `verify` 绑到这条命令上。
+- why-new：`docs/logs/2026/12-24-web-frameworks.md` 如实登记了 wasm-gc/js 编译失败并改用 per-target 口径，`docs/moonbit-guide/08-web-frameworks/06-minimal-http.md` §4 也有记录；但 owner 文档从未同步，没有任何 WI/issue 承接。按 Hard Rule 8，这张表"持有占位/失真命令"期间不得报告任何验证成功——而此后每份 nop 计划都会把 `verify` 绑到这条命令上。
 - Carrier：ISS-0001。
 
 **V-02 · P1 · 两个 web 示例包缺 `supported_targets`，令 wasm-gc/js 编译失败、130/132 个测试从未执行**
@@ -125,7 +125,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 - Carrier：ISS-0001。
 
 **V-03 · P1 · 真库测试混在常规 `moon test` 里：无门控、无连接超时、环境依赖未登记**
-- 锚点：`examples/web/pg_crud/pg_crud_wbtest.mbt`（9 个 `async test`）、`examples/web/graphql_exec/gql_exec_wbtest.mbt`（3 个真库测试），默认连接串 `DEFAULT_PG_URL` ↔ `project-context.md`（"Database/model source: none"、"E2E / integration tests: none"）；`08-web-frameworks/07-pg-crud.md` §2（登记的是 Homebrew postgresql@17、trust 连接、专用库）。
+- 锚点：`examples/web/pg_crud/pg_crud_wbtest.mbt`（9 个 `async test`）、`examples/web/graphql_exec/gql_exec_wbtest.mbt`（3 个真库测试），默认连接串 `DEFAULT_PG_URL` ↔ `project-context.md`（"Database/model source: none"、"E2E / integration tests: none"）；`docs/moonbit-guide/08-web-frameworks/07-pg-crud.md` §2（登记的是 Homebrew postgresql@17、trust 连接、专用库）。
 - 证据：本机 5432 现由 Docker 占用，`moon test --target wasm -p …pg_crud` 与 `--target native` 均 45 秒内无输出被强杀；指向关闭端口则 9/9 报 `AcquireError.AttemptsFailed`。
 - 影响：即便修好 V-02，`moon test --target all` 仍需一台文档外的 PostgreSQL 才能绿；环境不符时不是失败而是**无限挂起**。`project-context.md` 的 "Infrastructure And Config Prereqs" 只散落在计划文件里。
 - Carrier：ISS-0001。
@@ -147,7 +147,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 - Carrier：ISS-0024。
 
 **V-07 · P2 · 验证台账的权威关系自相矛盾，测试计数有三套过期值**
-- 锚点：`docs/references/moonbit-guide-verification.md`（"其他文档若复制这些数字，必须与本文件一致（不一致时以本文件为准）" 与 "计数以 `docs/input/project-scan.md` 为准"）↔ `07-porting-difficulties/index.md`（115/114+1/117/114+2）↔ `08-web-frameworks/11-closeout.md`（46 tests）；`08-web-frameworks/06-minimal-http.md` §1 "5" 与 §4 "本包 6 测试全过"。
+- 锚点：`docs/references/moonbit-guide-verification.md`（"其他文档若复制这些数字，必须与本文件一致（不一致时以本文件为准）" 与 "计数以 `docs/input/project-scan.md` 为准"）↔ `docs/moonbit-guide/07-porting-difficulties/index.md`（115/114+1/117/114+2）↔ `docs/moonbit-guide/08-web-frameworks/11-closeout.md`（46 tests）；`docs/moonbit-guide/08-web-frameworks/06-minimal-http.md` §1 "5" 与 §4 "本包 6 测试全过"。
 - Carrier：ISS-0025。
 
 ### 4.2 产品身份与 owner docs（X）
@@ -194,12 +194,12 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 - Carrier：ISS-0010。
 
 **A-05 · P1 · dual-scheduler 互斥（moonback 与 postgres.mbt 不能同进程）没有 carrier**
-- 锚点：`08-web-frameworks/11-closeout.md`（"同进程装配不可行"）、`05-recommended-architecture.md`（"需要 db 的场景其 HTTP 绑定 deferred…重开条件三条"）、`docs/analysis/2026-12-24-2045-nop-platform-on-moonbit-value-analysis.md`（"前置闸门"）↔ 六条 nop roadmap 无任一 WI 涉及调度器/进程隔离；`nop-compatibility-scope.md` §4.1 要求 REST/GraphQL + 事务的边界兼容。
+- 锚点：`docs/moonbit-guide/08-web-frameworks/11-closeout.md`（"同进程装配不可行"）、`05-recommended-architecture.md`（"需要 db 的场景其 HTTP 绑定 deferred…重开条件三条"）、`docs/analysis/2026-12-24-2045-nop-platform-on-moonbit-value-analysis.md`（"前置闸门"）↔ 六条 nop roadmap 无任一 WI 涉及调度器/进程隔离；`nop-compatibility-scope.md` §4.1 要求 REST/GraphQL + 事务的边界兼容。
 - 影响：Nop 服务端天然是"HTTP + DB 同进程"；当前选型下结构不可行，套件的 `http` surface 暂无运行时故事。
 - Carrier：ISS-0008。
 
 **A-06 · P1 · ORM 裁决两处相反且无取代链**
-- 锚点：`08-web-frameworks/04-graphql-orm-status.md`（"需要全功能 ORM 时正确动作是采用 moonorm…不是自研"）↔ `nop-moonbit-module-map.md`（规划自研 `nop-orm`/`nop-dao`）。
+- 锚点：`docs/moonbit-guide/08-web-frameworks/04-graphql-orm-status.md`（"需要全功能 ORM 时正确动作是采用 moonorm…不是自研"）↔ `nop-moonbit-module-map.md`（规划自研 `nop-orm`/`nop-dao`）。
 - Carrier：ISS-0009。
 
 **A-07 · P2 · YAML 兼容差异未评估：现有库不处理合并键、按 YAML 1.2 解析布尔**
@@ -210,7 +210,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 **A-08 · P2 · nop-compat / module map 的局部不一致**
 - `nop-compat/recorder/nop/README.md` 写 "verify 模式用于 WI18 迁移前…"，编号顺延后迁移前基线是 WI19。
 - `nop-compat-suite.md` §2.2 的 `nop-compat-suite` 资源清单漏列 §3.1 与 WI14 定为强制门槛的 `inventories/`；磁盘骨架也没有该目录。
-- `07-porting-difficulties/index.md` 自称唯一入口但停在 "35 个 WI，M1–M7"，M8 起的 WI 与交付物无行。
+- `docs/moonbit-guide/07-porting-difficulties/index.md` 自称唯一入口但停在 "35 个 WI，M1–M7"，M8 起的 WI 与交付物无行。
 - `nop-moonbit-module-map.md` §6.7 表已立项 `nop-code`，脚注却写"另行立项"。
 - kernel roadmap WI9 把 `nop-security`（§6.2 核心运行时）归入"数据/序列化 module"。
 - 反射规范引用的 INV-F6 定义在 nop-chaos-flux 文档里，无出处；`nop-record-netty` 不含 Netty 代码却以宿主实现命名（违反命名原则 §3.2）；"Delta" 在仓内指三个不同机制（P3）。
@@ -240,9 +240,9 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 
 **L-07 · P2 · `06-minimal-http.md` 同一文件 5 与 6 两个计数** — closeout 声称已修正，§4 表格行漏改。Carrier：ISS-0025。
 
-**L-08 · P2 · `moonbit-guide/index.md` §3 登记表缺 `08-web-frameworks/00-index.md` 与 `01-ecosystem-matrix.md`** — 违反其自身 "三者缺一即视为索引不完整"；`00-introduction.md` 称"总入口之一"。Carrier：ISS-0028。
+**L-08 · P2 · `docs/moonbit-guide/index.md` §3 登记表缺 `docs/moonbit-guide/08-web-frameworks/00-index.md` 与 `01-ecosystem-matrix.md`** — 违反其自身 "三者缺一即视为索引不完整"；`00-introduction.md` 称"总入口之一"。Carrier：ISS-0028。
 
-**L-09 · P2 · lesson 02 的措辞禁令在 `08-web-frameworks/00-index.md` 复发**（"roadmap 勾选由 coordinator 在验收后执行"）— 指南语料没有任何一处引用 `docs/lessons/`。Carrier：ISS-0028。
+**L-09 · P2 · lesson 02 的措辞禁令在 `docs/moonbit-guide/08-web-frameworks/00-index.md` 复发**（"roadmap 勾选由 coordinator 在验收后执行"）— 指南语料没有任何一处引用 `docs/lessons/`。Carrier：ISS-0028。
 
 **L-10 · P3** — dev guide 与 `publishing.md` 的 register/login 顺序相反；`nop-xlang-flux-mapping.md` 建议的 `nop-moonbit-kernel` 与命名规范不一致；`xlang-porting.md` §6 编号重复；`debugging.md` 的 4199 映射未标证据等级。
 
@@ -251,7 +251,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 ### 4.5 证据可复现性（R）
 
 **R-01 · P1 · 20 份难点文档的 `[V]` 验证包在被 gitignore 的 `_tmp/` 里、现已不存在**
-- 锚点：`07-porting-difficulties/nop-platform/01-error-model.md` §5（"scratch 包：`_tmp/error-model-scratch/`（独立 moon 包，gitignore，不入库）"、"核心代码（…节选主干；内联测试 5 个见 scratch 文件）"）及其余 WI6–WI25 文档的同类段落；`_tmp/` 现仅剩 `docs-garbled-check/`。
+- 锚点：`docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md` §5（"scratch 包：`_tmp/error-model-scratch/`（独立 moon 包，gitignore，不入库）"、"核心代码（…节选主干；内联测试 5 个见 scratch 文件）"）及其余 WI6–WI25 文档的同类段落；`_tmp/` 现仅剩 `docs-garbled-check/`。
 - 影响：违反 Hard Rule 1 与 plan guide 的 "Every exit criterion has verifiable proof in the repo"；"独立复跑"只能复跑当时，之后无法复核。节选代码含未实现的桩函数（`{ /* match 提取 ctx.loc，见 scratch */ }`），本身不可编译。PC1a/PC2a 说明"看起来对的片段"确实会错。
 - Carrier：ISS-0013。
 
@@ -276,7 +276,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 - Carrier：ISS-0017。
 
 **G-05 · P1 · `age-drift.mjs` 实跑 exit 2，而迁移报告声称"origin schema 2 兼容"**
-- 锚点：`tools/age-drift.mjs`（`origin.schema !== 1` → "Invalid AGE origin metadata"）↔ `.age-origin.json`（`"schema": 2`）、`AGE_VERSION`（0.2.0）；`docs/plans/standalone/…-age-docs-v2-refactor/report.md` 的兼容声明；全部方法层文档对 `age-drift` / `AGE_VERSION` / `.age-origin.json` 零提及。
+- 锚点：`tools/age-drift.mjs`（`origin.schema !== 1` → "Invalid AGE origin metadata"）↔ `.age-origin.json`（`"schema": 2`）、`AGE_VERSION`（0.2.0）；`docs/audits/2026/2026-12-25-1700-age-docs-v2-refactor-report.md` 的兼容声明；全部方法层文档对 `age-drift` / `AGE_VERSION` / `.age-origin.json` 零提及。
 - Carrier：ISS-0018。
 
 **G-06 · P2 · 审计记录存储位置四种口径，外加一个空的 `docs/audits/2026/`**
@@ -300,7 +300,7 @@ pre-commit 对无 frontmatter 的计划是"跳过"而非"拒绝"，等于给绕�
 ### 4.7 状态面与记录（S）
 
 **S-01 · P0 · moonbit-guide roadmap 的状态真值缺乏回执支撑**
-- 锚点：`docs/plans/moonbit-guide/2026-12-22-1200-moonbit-guide-corpus-plan.md`（`status: draft`，无 Draft Review Record / Closure）↔ `docs/roadmaps/moonbit-guide-roadmap.md`（WI1–WI39 全勾；Deep Audit Record 末行 `dispatch audit #audit-2026-12-22-moonbit-guide-7-0e5a2b71 to guide-auditor-7` 之后没有结论行）↔ `docs/audits/2026-12-22-moonbit-guide-audit.md`（第七轮 "Verdict: reject（无 blocking）"）与 `docs/logs/2026/12-22-moonbit-guide.md`（"协调者裁定收口，未再追加第 8 轮确认审计"）。
+- 锚点：`docs/plans/moonbit-guide/2026-12-22-1200-moonbit-guide-corpus-plan.md`（`status: draft`，无 Draft Review Record / Closure）↔ `docs/roadmaps/moonbit-guide-roadmap.md`（WI1–WI39 全勾；Deep Audit Record 末行 `dispatch audit #audit-2026-12-22-moonbit-guide-7-0e5a2b71 to guide-auditor-7` 之后没有结论行）↔ `docs/audits/2026/2026-12-22-moonbit-guide-audit.md`（第七轮 "Verdict: reject（无 blocking）"）与 `docs/logs/2026/12-22-moonbit-guide.md`（"协调者裁定收口，未再追加第 8 轮确认审计"）。
 - 影响：按 plan guide，执行以激活为前提、闭包以配对审计回执为前提；这是 12-21 closure-audit 已指出（foundation 修复后）的同类问题在别处的复发。`plan-status --unfinished` 永远列出这份计划。
 - Carrier：ISS-0003。
 
