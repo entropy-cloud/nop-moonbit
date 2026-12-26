@@ -1,4 +1,5 @@
 members = [
   ".",
   "modules/nop-core",
+  "modules/nop-eql",
 ]
