@@ -15,3 +15,4 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | 01 | [verify normative claims with the compiler](01-verify-normative-claims-with-the-compiler.md) | 2026-12-21 |
 | 02 | [accept-before-roadmap-tick](02-accept-before-roadmap-tick.md) | 2026-12-23 |
 | 03 | [mooncakes coordinate upgrade requires API-break check](03-mooncakes-coordinate-upgrade-api-break-check.md) | 2026-12-24 |
+| 04 | [doc paths are written in full](04-doc-paths-are-written-in-full.md) | 2026-12-26 |
