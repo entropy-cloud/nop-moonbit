@@ -1,0 +1,74 @@
+name: publish
+
+# Tag-only trigger: release tags follow `<module-short>-v<version>`, e.g.
+# `nop-core-v0.1.0` (owner doc `docs/architecture/nop-moonbit-naming-and-packaging.md` §4.5).
+# The glob also matches root-module tags like `nop-moonbit-v…`; those are rejected
+# by the module-directory check below (no `modules/nop-moonbit` directory exists).
+on:
+  push:
+    tags:
+      - 'nop-*-v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+        with:
+          version: 0.1.20261207
+
+      - name: Parse tag into module-short + version
+        run: |
+          # Extract <module-short> and <version> from a `<module-short>-v<version>` tag.
+          tag="${GITHUB_REF_NAME}"
+          case "$tag" in
+            nop-*-v*) ;;
+            *) echo "::error::tag '$tag' does not match '<module-short>-v<version>'"; exit 1 ;;
+          esac
+          module_short="${tag%%-v*}"
+          version="${tag#*-v}"
+          echo "module_short=$module_short" >> "$GITHUB_ENV"
+          echo "version=$version" >> "$GITHUB_ENV"
+
+      - name: Fail if module directory is missing
+        run: |
+          # Rejects tags for unknown modules, including the root module
+          # `nop-moonbit` (there is no modules/nop-moonbit directory).
+          if [ ! -d "modules/${{ env.module_short }}" ]; then
+            echo "::error::no workspace module at modules/${{ env.module_short }} for tag '${GITHUB_REF_NAME}'; root module nop-moonbit must not be published"
+            exit 1
+          fi
+
+      - name: Fail on tag / moon.mod version mismatch
+        run: |
+          mod_version=$(awk -F'"' '/^version[[:space:]]*=/{print $2; exit}' "modules/${{ env.module_short }}/moon.mod")
+          if [ -z "$mod_version" ]; then
+            echo "::error::cannot read version from modules/${{ env.module_short }}/moon.mod"
+            exit 1
+          fi
+          if [ "$mod_version" != "${{ env.version }}" ]; then
+            echo "::error::tag version '${{ env.version }}' != modules/${{ env.module_short }}/moon.mod version '$mod_version'; bump moon.mod before tagging"
+            exit 1
+          fi
+
+      - name: Write MoonBit credentials
+        env:
+          MOON_CREDENTIALS: ${{ secrets.MOON_CREDENTIALS }}
+        run: |
+          # moon publish (and --dry-run) require login state at ~/.moon/credentials.json.
+          if [ -z "$MOON_CREDENTIALS" ]; then
+            echo "::error::secret MOON_CREDENTIALS is empty; add the mooncakes credentials JSON (from moon login) as a repository secret"
+            exit 1
+          fi
+          mkdir -p "$HOME/.moon"
+          printf '%s' "$MOON_CREDENTIALS" > "$HOME/.moon/credentials.json"
+          chmod 600 "$HOME/.moon/credentials.json"
+
+      - name: moon publish --dry-run
+        run: moon -C modules/${{ env.module_short }} publish --dry-run
+
+      - name: moon publish
+        run: moon -C modules/${{ env.module_short }} publish

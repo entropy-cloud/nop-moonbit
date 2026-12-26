@@ -36,6 +36,9 @@ jobs:
       - name: moon test
         run: moon test --target all
 
+      - name: package list review
+        run: moon package --list
+
   age-docs:
     name: age doc guards
     runs-on: ubuntu-latest
