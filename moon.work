@@ -8,4 +8,5 @@ members = [
   "modules/nop-graphql-schema",
   "modules/nop-xlang",
   "modules/nop-timeseries-query",
+  "modules/nop-graphql-exec",
 ]

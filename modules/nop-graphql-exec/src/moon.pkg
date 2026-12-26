@@ -1,0 +1,17 @@
+// W16 (M5-WI16): GraphQL executor 正式 module 根包（自 examples/web/graphql_exec
+// 四文件 querydoc/validate/registry/exec 提升）。
+// 后端面（W7 口径，moon.pkg 上游声明）：native + classic wasm（moonrun 宿主
+// socket/TLS）；wasm-gc/js 不编译 live-I/O 链——见
+// docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md 后端矩阵。
+// import 裁决：@vae → entropy-cloud/nop-core/value（统一值模型）、
+// @gql → entropy-cloud/nop-graphql-schema（SDL 子集）、@pgpool → postgres
+// pgpool 子包（ResolverFn 契约的会话面）。core/env、core/utf8、
+// moonbitlang/async 不被四文件使用（async test 已裁为同步 test 块，无 async
+// 依赖），不声明。
+supported_targets = "native+wasm"
+
+import {
+  "entropy-cloud/nop-core/value" @vae,
+  "entropy-cloud/nop-graphql-schema" @gql,
+  "moonbit-community/postgres/pgpool",
+}
