@@ -1,7 +1,7 @@
 ---
 id: ISS-0041
 title: "naming-and-packaging §8「本仓库现状」滞后于已提升的 6 个 workspace 成员（ISS-0005 同型复发）"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/architecture/nop-moonbit-naming-and-packaging.md", "docs/issues/IS
 ---
 Next action: 一个文档同步切片内更新 §8 现状行；同一编辑内核对 §4.5/§5/§7 其余现状句（guard 现状、repository="" 裁决、moon.work members）。复发模式（交付后 owner-doc 现状句回写无 hook）按 lesson promotion ladder 记入 watch-list，暂不新立 lesson。
 
-Disposition: (open)
+Disposition: exited（WI13 修复切片：§8 现状行已同步 7 成员 workspace 与已提升口径；同编辑核对 §4.5/§5/§7 其余现状句无残留——`无 moon.work`/`待提升`/`未运行该脚本` 类声明 grep 全零；WI3 已修 §4.5 两句、WI1 已修 §7 许可证行）
