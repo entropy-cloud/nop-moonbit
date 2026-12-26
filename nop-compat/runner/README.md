@@ -32,7 +32,9 @@ wasm/js 后端无运行期文件系统：同一 suite 由 `nop-compat/tools/embe
 
 ## 测试
 
-`runner_tests.mbt`（白盒内联字符串夹具，零运行期 FS 读取）56 例，四后端全绿（wasm/wasm-gc/js/native 各 56/56）：
+`runner_tests.mbt`（白盒内联字符串夹具，零运行期 FS 读取）57 例，四后端全绿：
+
+- WI4 裁决固化：首批 2 个注册 case（`dsl:xdef#extends-basic`、`graphql:Query#introspection-auth-gate`）的 MoonBit adapter 构造为 `not-run(missing-capability)` 报告路径，断言 not-run 聚合语义（summary not-run=2、聚合状态 not-run、reason 规则）——MoonBit 尚无 XDef 加载器与 Nop GraphQL 平台层（后续 roadmap），not-run 不计通过；
 
 - suite/case 合法解析 + 逐类拒绝（schema 常量、semver、surface 枚举/顺序、comparator、ID↔path、digest 形态、未知键、ID↔目录不一致、路径逃逸/绝对路径、断言词表外、numeric-close 无容差、binding 引用非更早 step、重复 step id、非法 Pointer）；
 - comparator 正/负例：`1`=`1.0`=`1e0`、大整数词面区分、键序无关、数组有序负例、null/缺失/""/[] 互不等、bool vs `"true"` 等严格类型负例、numeric-close absolute/relative/ULP/Nan-Inf 语义；

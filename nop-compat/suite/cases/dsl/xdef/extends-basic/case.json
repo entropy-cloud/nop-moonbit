@@ -1,0 +1,33 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xdef#extends-basic",
+  "title": "xdef x:extends inherits base attributes from /nop/schema/xmeta.xdef",
+  "surface": "dsl",
+  "feature": "xdef",
+  "scenario": "extends-basic",
+  "steps": [
+    {
+      "id": "validate",
+      "action": "xdef.validate",
+      "input": {
+        "root": "input",
+        "entry": "_vfs/test/xmeta-ext.xdef",
+        "params": {
+          "files": ["_vfs/test/xmeta-ext.xdef"],
+          "verbose": false
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 0 },
+        { "type": "array-length", "pointer": "/files", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/files/0/status", "value": "OK" },
+        { "type": "json-pointer-equals", "pointer": "/files/0/file", "value": "_vfs/test/xmeta-ext.xdef" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

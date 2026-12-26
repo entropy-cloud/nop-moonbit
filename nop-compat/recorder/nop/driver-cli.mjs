@@ -1,0 +1,146 @@
+// driver-cli.mjs — cli driver channel of the incubation Nop reference
+// recorder. Runs the fixed Nop reference's `nop-kernel-cli` JVM command in
+// the Nop checkout (never writing anything outside gitignored `_tmp/`) and
+// returns a structured JSON step output built from the deterministic result
+// lines, so the expected file carries no log timestamps.
+//
+// Semantics (driver contract drivers/dsl/xdef.md §b):
+// - step.input.entry names the primary input file (case-relative, e.g.
+//   `_vfs/test/xmeta-ext.xdef`); step.input.params.files optionally lists
+//   additional case-relative input files passed to `validate`.
+// - inputs are copied byte-for-byte into the fixed work root
+//   `<nopDir>/_tmp/nop-compat-record/<safe-case-id>/` (gitignored, cleaned up
+//   after the run) preserving their case-relative paths; `validate` is then
+//   invoked with the work-root-relative paths from the Nop checkout.
+// - `/nop/schema/*.xdef` references resolve through the cli jar's built-in
+//   classpath VFS; case inputs never shadow it.
+// - structured output: { exitCode, files: [{file, status}...], summary }
+//   where `file` is normalized to the case-relative input path (work-root
+//   prefix stripped), `status` is the `[OK]`/`[FAIL]`/`[ERROR]` marker the
+//   command prints per file, and `summary` is the final
+//   `Validation completed:` line. Missing marker/summary lines yield
+//   not-evaluable errors, not silent passes.
+
+import { readFile, mkdir, writeFile, rm } from 'fs/promises';
+import path from 'path';
+import { execFile as execFileCb } from 'child_process';
+import { promisify } from 'util';
+
+const execFile = promisify(execFileCb);
+
+export const WORK_ROOT_REL = '_tmp/nop-compat-record';
+export const CLI_JAR_GLOB_DIR = 'nop-kernel/nop-kernel-cli/target';
+
+function notRun(reason, detail) {
+  const e = new Error(detail);
+  e.notRun = true;
+  e.reason = reason;
+  return e;
+}
+
+export async function resolveCliJar(nopDir, readdirImpl = undefined) {
+  const { readdir } = await import('fs/promises');
+  const rd = readdirImpl || readdir;
+  let names;
+  try {
+    names = await rd(path.join(nopDir, CLI_JAR_GLOB_DIR));
+  } catch {
+    throw notRun(
+      'host-unavailable',
+      `nop-kernel-cli target directory missing under ${nopDir} (build the cli jar first)`,
+    );
+  }
+  const jars = names
+    .filter((n) => n.startsWith('nop-kernel-cli-') && n.endsWith('.jar'))
+    .filter((n) => !n.includes('-sources') && !n.startsWith('original-'))
+    .sort();
+  if (jars.length === 0) {
+    throw notRun('host-unavailable', `no nop-kernel-cli-*.jar in ${CLI_JAR_GLOB_DIR} under ${nopDir}`);
+  }
+  return path.join(CLI_JAR_GLOB_DIR, jars[jars.length - 1]);
+}
+
+// Parse the deterministic subset of `validate` stdout. `workPrefix` is the
+// work-root-relative path prefix to strip from reported file paths.
+export function parseValidateOutput(stdout, exitCode, workPrefix) {
+  const files = [];
+  let summary = null;
+  const seen = new Set();
+  for (const rawLine of stdout.split('\n')) {
+    const line = rawLine.trim();
+    const marker = /^\[(OK|FAIL|ERROR)\]\s+(.+)$/.exec(line);
+    if (marker) {
+      let file = marker[2].trim();
+      if (workPrefix && file.startsWith(workPrefix)) file = file.slice(workPrefix.length);
+      if (!seen.has(file)) {
+        seen.add(file);
+        files.push({ file, status: marker[1] });
+      }
+      continue;
+    }
+    const sum = /^Validation completed:\s+(.+)$/.exec(line);
+    if (sum) summary = sum[1].trim();
+  }
+  return { exitCode, files, summary };
+}
+
+export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execFile } = {}) {
+  return {
+    async runStep({ caseDir, step, caseId }) {
+      const jar = await resolveCliJar(nopDir);
+      const inputFiles = (step.input.params && step.input.params.files) || [step.input.entry];
+      if (!Array.isArray(inputFiles) || inputFiles.length === 0 || inputFiles.includes(undefined)) {
+        throw new Error(`step '${step.id}': cli driver needs input.entry / params.files`);
+      }
+      const safeId = caseId.replace(/:/g, '_').replace(/#/g, '_');
+      const workRoot = path.join(nopDir, WORK_ROOT_REL, safeId);
+      // input.entry / params.files are relative to the case's input root
+      // (owner §4: input.root); recorded file paths keep the root-relative form.
+      const inputRoot = path.join(caseDir, step.input.root || 'input');
+      const copyBytes = [];
+      for (const rel of inputFiles) {
+        const src = path.join(inputRoot, rel);
+        try {
+          copyBytes.push({ rel, bytes: await readFile(src) });
+        } catch (e) {
+          throw new Error(`step '${step.id}': cannot read input file '${rel}': ${e.message}`);
+        }
+      }
+      // copy inputs into the gitignored work root, preserving case-relative paths
+      const copied = [];
+      try {
+        for (const { rel, bytes } of copyBytes) {
+          const dest = path.join(workRoot, rel);
+          await mkdir(path.dirname(dest), { recursive: true });
+          await writeFile(dest, bytes);
+          copied.push(dest);
+        }
+        const workRelPaths = inputFiles.map((rel) => path.join(WORK_ROOT_REL, safeId, rel));
+        const verbose =
+          step.input.params && step.input.params.verbose === true ? ['-v'] : [];
+        const args = ['-jar', jar, 'validate', ...workRelPaths, ...verbose];
+        let stdout = '';
+        let exitCode = 0;
+        try {
+          const r = await execFileImpl(javaBin, args, { cwd: nopDir, maxBuffer: 64 * 1024 * 1024 });
+          stdout = r.stdout || '';
+        } catch (e) {
+          // nonzero exit: capture what was printed, keep the real exit code
+          stdout = (e.stdout || '') + (e.stderr || '');
+          exitCode = typeof e.code === 'number' ? e.code : 1;
+        }
+        const workPrefix = `${WORK_ROOT_REL}/${safeId}/`;
+        const parsed = parseValidateOutput(stdout, exitCode, workPrefix);
+        if (parsed.files.length === 0 || parsed.summary === null) {
+          throw new Error(
+            `step '${step.id}': nop-kernel-cli validate output had no parsable result lines ` +
+              `(exitCode=${exitCode}); structured output would be non-evaluable`,
+          );
+        }
+        return parsed;
+      } finally {
+        await rm(workRoot, { recursive: true, force: true });
+      }
+    },
+  };
+}

@@ -10,7 +10,7 @@
 
 ## 当前状态
 
-- 套件格式 v1 已冻结：`suite/schema/{suite-1,case-1,report-1}.json`（JSON Schema draft-07 规范文档）、`suite/suite.json`（v0.1.0，surface 全集、comparator 目录、`suite.json` 内容摘要）、孵化期校验器 `tools/validate-suite.mjs`（严格 JSON 诊断 + 结构/ID/路径/摘要校验 + `--test` 自测）已落地；runner 核心（M1-WI3）已落地：`runner/` 单包 MoonBit 实现（suite/case 解析校验、四 comparator 含词面精确数值、8 类断言 + JSON Pointer、report 模型、driver/FsReader SPI、embed 表装载校验，56 例四后端单测）+ `tools/embed-suite.mjs` 生成器；**仍无 active cases 与 driver 契约实体**（由 roadmap 追踪）。
+- 套件格式 v1 已冻结：`suite/schema/{suite-1,case-1,report-1}.json`（JSON Schema draft-07 规范文档）、`suite/suite.json`（v0.1.1，surface 全集、comparator 目录、2 个 driver 契约条目、cases 注册清单、`suite.json` 内容摘要）、孵化期校验器 `tools/validate-suite.mjs`（严格 JSON 诊断 + 结构/ID/路径/摘要校验 + `--test` 自测）已落地；runner 核心（M1-WI3）已落地：`runner/` 单包 MoonBit 实现（suite/case 解析校验、四 comparator 含词面精确数值、8 类断言 + JSON Pointer、report 模型、driver/FsReader SPI、embed 表装载校验，57 例四后端单测，含 WI4 首批 2 case 的 not-run(missing-capability) 行为固化）+ `tools/embed-suite.mjs` 生成器；孵化期 Nop 参考 record/verify 工具（M1-WI4）已落地：`recorder/nop/`（record 只写 staging、verify 只读跑 Nop 基线，操作手册见其 README）；首批 2 个 active case 已落位：`dsl:xdef#extends-basic`、`graphql:Query#introspection-auth-gate`（Nop 基线 verify 全 pass；MoonBit adapter 侧按 WI4 裁决为 not-run(missing-capability)，归后续 roadmap 实现能力）。
 - 设计/契约：见 `docs/architecture/nop-compat-suite.md`（格式、子模块/目录、record/verify、迁移）。
 - 兼容范围：`docs/architecture/nop-compatibility-scope.md`。
 - 使用/贡献/审核流程：`docs/architecture/nop-compatibility-and-parity-testing.md`。
@@ -22,15 +22,15 @@
 ```text
 nop-compat/
 ├── README.md       # 本文件
-├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：suite.json v0.1.0、schema/{suite-1,case-1,report-1}.json 已落地；cases 仍为空
+├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：suite.json v0.1.1、schema/{suite-1,case-1,report-1}.json、2 个 active case + 2 份 driver 契约已落位
 │   ├── schema/     # JSON Schema draft-07 规范文档（WI2 冻结：suite/case/report）
-│   ├── drivers/    # per-surface/feature driver 语义契约（契约文档格式 §a–§d 已冻结，内容归 WI9/WI10/WI14）
+│   ├── drivers/    # per-surface/feature driver 语义契约（dsl/xdef.md、graphql/Query.md 已落位；其余归 WI9/WI10/WI14）
 │   ├── inventories/ # 固定 Nop commit 内置模型/DSL 全量清单（WI14 交付）
-│   ├── cases/      # active cases 区（只放完整 active case；当前为空）
+│   ├── cases/      # active cases 区（dsl/xdef/extends-basic、graphql/Query/introspection-auth-gate）
 │   └── templates/case/ # 新 case 空白模板区（格式指针已更新，模板实体按需复制手写）
 ├── tools/          # 孵化期套件校验工具（validate-suite 校验器 + embed-suite 表生成器 + 自测；不随语料迁入 Nop，见其 README）
-├── runner/         # MoonBit 侧 suite runner 核心（解析/comparator/断言/report/SPI/embed 校验已落地；外部边界 adapter 归 WI4/WI13；不随 corpus 迁入 Nop）
-└── recorder/nop/   # 孵化期临时 Nop 参考 record/verify 工具（生成候选 expected / 跑 Nop 基线；迁移后由 nop-compat-nop 接管）
+├── runner/         # MoonBit 侧 suite runner 核心（解析/comparator/断言/report/SPI/embed 校验已落地；外部边界 adapter 归后续 WI；首批 case 为 not-run(missing-capability) 固化；不随 corpus 迁入 Nop）
+└── recorder/nop/   # 孵化期临时 Nop 参考 record/verify 工具（已落地：record 只写 staging / verify 只读出 nop-compat-report/1 报告；用法与 record→审核→锁定流程见其 README；迁移后由 nop-compat-nop 接管）
 ```
 
 迁移目标与每个子目录/子模块的职责以 `docs/architecture/nop-compat-suite.md` 为准。

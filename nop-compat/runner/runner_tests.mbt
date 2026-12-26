@@ -872,3 +872,55 @@ test "embed: unsorted or escaping file paths rejected" {
   }
   assert_eq(validate_embed_table(esc) is Err(_), true)
 }
+
+///|
+/// WI4 fixed adjudication: the two vertically-sliced registered cases have no
+/// MoonBit adapter capability yet (no XDef loader, no Nop GraphQL platform
+/// layer — later roadmaps), so the MoonBit runner reports them
+/// not-run(missing-capability). This test freezes the report construction and
+/// the not-run aggregation semantics without introducing any real capability.
+test "report: WI4 registered cases are not-run(missing-capability) and aggregate as not-run" {
+  let ids = ["dsl:xdef#extends-basic", "graphql:Query#introspection-auth-gate"]
+  let results : Array[CaseResult] = []
+  for id in ids {
+    let step = match
+      step_result(
+        "run",
+        NotRun,
+        Some(MissingCapability),
+        Some(
+          "no MoonBit adapter capability for this surface yet (WI4 fixed adjudication; capability lands in later roadmaps)",
+        ),
+      ) {
+      Ok(s) => s
+      Err(_) => panic()
+    }
+    let case = match
+      case_result(id, NotRun, Some(MissingCapability), None, [step]) {
+      Ok(c) => c
+      Err(_) => panic()
+    }
+    results.push(case)
+  }
+  // not-run must carry the reason; every not-run case/step aggregates to not-run
+  for r in results {
+    assert_eq(r.status, NotRun)
+    assert_eq(r.reason, Some(MissingCapability))
+    assert_eq(r.steps[0].status, NotRun)
+    assert_eq(r.steps[0].reason, Some(MissingCapability))
+  }
+  let report : Report = {
+    suite_version: "0.1.1",
+    suite_digest: "628cd7132193dd7f4117bacfb802e843da722663fb0a84d2d8b88f1bdaf981ff",
+    results,
+  }
+  let summary = report_summary(report)
+  assert_eq(summary.not_run, 2)
+  assert_eq(summary.pass, 0)
+  assert_eq(summary.fail, 0)
+  assert_eq(summary.error, 0)
+  assert_eq(summary.status, NotRun)
+  // the frozen vocabulary strings round-trip
+  assert_eq(status_to_string(summary.status), "not-run")
+  assert_eq(reason_to_string(MissingCapability), "missing-capability")
+}

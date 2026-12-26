@@ -174,7 +174,7 @@ test('rejects usage errors with exit 2', () => {
   assert.equal(run2.status, 2);
 });
 
-test('regenerate-and-verify: real (empty-cases) suite — deterministic and digest-consistent', async () => {
+test('regenerate-and-verify: real suite — deterministic and digest-consistent', async () => {
   const tmp = await mkdtemp(path.join(tmpdir(), 'embed-suite-real-'));
   const out1 = path.join(tmp, 'embed_real_1.mbt');
   const out2 = path.join(tmp, 'embed_real_2.mbt');
@@ -193,10 +193,12 @@ test('regenerate-and-verify: real (empty-cases) suite — deterministic and dige
   assert.equal(generated, validatorDigest);
 
   // The generated table passes the runner's embed validation conceptually:
-  // no case ids declared (empty registry) and every file path is a safe
-  // suite-relative path in lexicographic order — assert the shape the
-  // runner's validate_embed_table consumes.
-  assert.match(text1, /case_ids: \[\s*\]/s);
+  // case_ids mirror the suite.json registry in order and every file path is
+  // a safe suite-relative path in lexicographic order — assert the shape the
+  // runner's validate_embed_table consumes. Since WI4 the real corpus has
+  // active cases (dsl:xdef#extends-basic, graphql:Query#introspection-auth-gate),
+  // so the table must declare exactly those ids instead of an empty list.
+  assert.match(text1, /case_ids: \[\s*"dsl:xdef#extends-basic",\s*"graphql:Query#introspection-auth-gate",\s*\]/s);
   const paths = [...text1.matchAll(/path: "((?:[^"\\]|\\.)*)",/g)].map((m) => m[1]);
   const sorted = [...paths].sort();
   assert.deepEqual(paths, sorted, 'file entries are in lexicographic order');

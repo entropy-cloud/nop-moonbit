@@ -6,3 +6,6 @@ target/
 .mooncakes/
 .moonagent/
 *.mbti
+
+# nop-compat recorder staging (incubation record candidates)
+nop-compat/recorder/nop/staging/

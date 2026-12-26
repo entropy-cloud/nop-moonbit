@@ -1,12 +1,51 @@
-# nop-compat incubation Nop reference recorder
+# nop-compat incubation Nop reference recorder（record/verify 操作手册）
 
-本目录是 `nop-compat` 在 `nop-moonbit` 孵化期的**临时 Nop 参考 record/verify 工具**位置（由 `docs/roadmaps/nop-compat-suite-roadmap.md` WI4 实现）。它在固定 `nop-entropy` checkout/commit、配置/时钟/种子与外部命令下：
+本目录是 `nop-compat` 孵化期的**临时 Nop 参考 record/verify 工具**（WI4；owner：`docs/architecture/nop-compat-suite.md` §2/§5/§6/§7）。它在固定 Nop checkout/commit、命令与时钟源下：
 
-- `record`：读取 `nop-compat/suite/` 的 case `input/`，驱动 Nop 参考实现，把候选期望文件写入暂存目录并产出语义摘要；
-- `verify`：只读 `suite/` 的 `input/`/`expected/`/断言，驱动 Nop 参考实现并按与端口 runner 相同的 comparator/assertion/codeCheck 合约核对，产出 `pass|fail|not-run|error` 报告（用于迁移前 Nop 基线）。
+- `record.mjs`（record 模式）：读取已注册 case 的 `input/`，驱动固定 Nop 参考（`--driver http|cli`），候选 expected + `record-meta.json` 写入**暂存目录** `staging/<safe-case-id>/`（`staging/` 已 gitignore），**绝不写 active `suite/cases/.../expected/`**。
+- `verify.mjs`（verify 模式，**只读**）：对 suite 注册清单中每个 case，以该 surface 固定路由的 driver 通道跑 Nop 基线，按与 WI3 MoonBit runner 相同的 comparator/assertion 语义核对 active expected，输出 `nop-compat-report/1` 统一状态报告（`pass|fail|not-run|error`；聚合优先级 fail > error > not-run > pass；not-run 必带 reason，not-run/error 不计通过）。
 
-规则：
+## 用法
 
-- 候选输出由套件维护者审核后再拷入 `nop-compat/suite/cases/.../expected/`；record 不直接覆盖已冻结的 expected，不定义第二套 case 格式。
-- 该工具是 Nop 参考侧 oracle 工具（record/verify），不是端口 runner；MoonBit/其他端口禁止 record，只 verify。verify 模式用于 WI19 迁移前的 Nop 参考基线（全量 active cases）并随迁移由 `nop-compat-nop` 接管。
-- 迁移到 `nop-entropy` 后由 `nop-compat-nop` 接管其职责；本目录的孵化逻辑随迁移归档/移除。
+```bash
+# record（单 case；候选写 staging，不动 suite）
+node nop-compat/recorder/nop/record.mjs \
+  --suite nop-compat/suite \
+  --case dsl:xdef#extends-basic \
+  --driver cli \
+  --out nop-compat/recorder/nop/staging
+
+node nop-compat/recorder/nop/record.mjs \
+  --suite nop-compat/suite \
+  --case graphql:Query#introspection-auth-gate \
+  --driver http --base-url http://127.0.0.1:8080 \
+  --out nop-compat/recorder/nop/staging
+
+# verify（全量注册 case；只读；报告落盘）
+node nop-compat/recorder/nop/verify.mjs \
+  --suite nop-compat/suite \
+  --report /tmp/nop-baseline-report.json
+```
+
+默认值（均可覆盖）：`--nop-dir /Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（固定参考 checkout；Nop commit 由 `git -C <nop-dir> rev-parse HEAD` 写入 record-meta）、`--base-url http://127.0.0.1:8080`。driver 路由按 surface 固定：`dsl → cli`、`graphql → http`；其余 surface 尚无孵化 driver，verify 报 `error`。verify 另行校验 `suite.json` 的 `suiteDigest`（与 `nop-compat/tools/validate-suite.mjs` 同一冻结算法的 duplicate-of-verified-sync 实现），失配即 exit 1。
+
+Exit code 约定：record `0`=候选已产出 / `1`=用法或驱动失败 / `2`=前提缺失（server 未 boot、cli jar 不在——not-run）；verify `0`=summary `pass` / `1`=fail|error|not-run 或 digest 失配 / `2`=用法错。
+
+## Driver 通道
+
+- **cli**（`driver-cli.mjs`）：把 case 输入逐字节复制进 Nop 仓 gitignored 工作区 `<nop-dir>/_tmp/nop-compat-record/<safe-case-id>/`（保留 case 相对路径），在 `<nop-dir>` 下执行 `java -jar nop-kernel/nop-kernel-cli/target/nop-kernel-cli-*.jar validate <work-rel-paths> [-v]`，运行后清理工作区。结构化输出只取确定性结果面：`{exitCode, files:[{file,status}...], summary}`——`file` 归一为 case 相对路径（剥工作区前缀），`status` 为命令逐文件打印的 `[OK]`/`[FAIL]`/`[ERROR]`，`summary` 为 `Validation completed:` 行；日志时间戳等易变输出不入 expected。`/nop/schema/*.xdef` 经 jar 内置 classpath VFS 解析，case 输入不遮蔽。
+- **http**（`driver-http.mjs`）：按 §4 通用请求信封（`method`/`path`/可选 `headers`/`query`/`body`，读 `input/request.json` 或 `input.entry`）向已 boot 的固定 server 发请求；响应输出为通用响应信封 `{status, headers, body}`，headers 只保留 `content-type`（其余传输头非兼容面）；body 按 content-type JSON 解析。`params.bearer`（可由前一步 declarative bindings 绑定登录 token）注入 `Authorization: Bearer`——无任何文件模板/表达式。
+- comparator/assertion 语义在 `compare.mjs` 中按 WI3 runner 语义 duplicate-of-verified-sync 复刻（`recorder.test.mjs` 与 `runner_tests.mbt` 同题正负例对齐）：`json-normalized`（键序无关/数组有序/null≠缺失≠""≠[]/无隐式转换/数字源词面精确有理数）、`text-exact`；断言子集为六个结构型（http-status、json-pointer-equals、exists、absent、error-code、array-length），两个容差型（numeric-close、unordered-set-equals）与 `bytes-exact` 在本工具中判 not-evaluable（不静默放宽）。
+
+## 可复制的 record → 审核 → 锁定流程（owner §6）
+
+1. **record**：按上面用法对目标 case 跑 `record.mjs`（driver 按 surface 固定；前提：Nop 参考环境就绪——cli 通道需 `nop-kernel-cli` jar 已构建，http 通道需按 case manifest 记录的命令 boot server）。候选落在 `nop-compat/recorder/nop/staging/<safe-case-id>/expected/`，同目录 `record-meta.json` 记 Nop commit、命令行、endpoint、`timestampSource: fixed`。
+2. **语义审核（人工/独立）**：审阅候选 expected——①对照原始输出形态（cli 通道可重跑命令抽查；http 通道可重放请求）；②确认无时间戳/会话 ID/环境路径等易变数据混入（`record-summary.txt` 有检查单）；③确认 case 的声明式断言仍钉住业务语义（防快照漂移）。审核结论记入 `docs/logs/` 当日日志。
+3. **拷入 active expected**：审核通过后将 `staging/<safe-case-id>/expected/` 拷入 `nop-compat/suite/cases/<surface>/<feature>/<scenario>/expected/`，补齐/复核 `case.json` 断言与 `checks/` 说明；**禁止静默重录掩盖回归**。
+4. **提交摘要 + bump**：跑 `node nop-compat/tools/validate-suite.mjs nop-compat/suite --digest` 重算并写入 `suite.json` 的 `suiteDigest`；新增/变更 active case 或语义需按 owner §7 bump `suiteVersion`，并在 `docs/logs/` 记录相对上一版的 case/契约差异（版本、digest、case 清单）。
+5. **复跑 verify**：`node nop-compat/recorder/nop/verify.mjs --suite nop-compat/suite --report /tmp/nop-baseline-report.json` 全 pass 后，套件回到基线态。
+
+## 自测与边界
+
+- 自测：`node --test nop-compat/recorder/nop/recorder.test.mjs`（mock driver：record 只写 staging、verify 全程只读、报告聚合、§4 信封形态、comparator/断言语义 sync、cli 输出解析）。
+- 本工具是 Nop 参考 oracle 工具，不是端口 runner；MoonBit/其他端口禁止 record，只 verify。迁移到 `nop-entropy` 后由 `nop-compat-nop` 接管，本目录孵化逻辑随迁移归档/移除。

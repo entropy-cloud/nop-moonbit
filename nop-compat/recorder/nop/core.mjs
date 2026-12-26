@@ -1,0 +1,291 @@
+// core.mjs — shared record/verify flow for the incubation Nop reference
+// recorder (owner doc docs/architecture/nop-compat-suite.md §2/§5/§6/§7).
+//
+// Both modes consume ONLY the frozen suite format (nop-compat-suite/1 +
+// nop-compat-case/1); they never define a second input/expected format.
+// record drives the fixed Nop reference and writes candidate expected files
+// plus a record-meta.json into a caller-provided staging directory — never
+// into the active suite. verify is strictly read-only over the suite and
+// produces a nop-compat-report/1 report.
+
+import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
+import path from 'path';
+import { createHash } from 'crypto';
+import { compareByComparator, evalAssertions } from './compare.mjs';
+
+export const NOP_DIR_DEFAULT = '/Volumes/data2/app/nop-entropy-wt/nop-entropy-master';
+export const BASE_URL_DEFAULT = 'http://127.0.0.1:8080';
+export const STAGING_DIR_DEFAULT = 'nop-compat/recorder/nop/staging';
+export const REPORT_STATUSES = ['pass', 'fail', 'not-run', 'error'];
+export const NOT_RUN_REASONS = ['host-unavailable', 'unsupported-backend', 'missing-capability'];
+
+// Incubation driver routing: each supported surface maps to exactly one
+// driver channel. Surfaces without a recorder driver are reported as
+// `error` (no valid verdict possible).
+export const SURFACE_DRIVER = {
+  dsl: 'cli',
+  graphql: 'http',
+};
+
+export function usageError(message) {
+  const e = new Error(message);
+  e.usage = true;
+  return e;
+}
+
+function casePathOf(id) {
+  const m = /^([a-z]+):([^#]+)#(.+)$/.exec(id);
+  if (!m) throw usageError(`malformed case id '${id}'`);
+  return { surface: m[1], feature: m[2], scenario: m[3] };
+}
+
+// Directory name used under staging/ and under the Nop work area: case ids
+// contain ':' and '#', which are replaced by '_' for path safety.
+export function safeCaseDirName(id) {
+  return id.replace(/:/g, '_').replace(/#/g, '_');
+}
+
+export async function readJsonFile(file) {
+  const text = await readFile(file, 'utf8');
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw usageError(`${file}: invalid JSON: ${e.message}`);
+  }
+}
+
+// Load the suite manifest and one case entry by id from the registry.
+export async function loadCase(suiteDir, caseId) {
+  const suitePath = path.join(suiteDir, 'suite.json');
+  const suite = await readJsonFile(suitePath);
+  const entry = (suite.cases || []).find((c) => c.id === caseId);
+  if (!entry) {
+    throw usageError(
+      `case '${caseId}' is not registered in ${suitePath} (registry is authoritative)`,
+    );
+  }
+  const caseDir = path.join(suiteDir, entry.path);
+  const manifestPath = path.join(caseDir, 'case.json');
+  const manifest = await readJsonFile(manifestPath);
+  if (manifest.id !== caseId) {
+    throw usageError(`${manifestPath}: id '${manifest.id}' does not match requested '${caseId}'`);
+  }
+  return { suite, entry, caseDir, manifest, manifestPath };
+}
+
+export async function loadAllCases(suiteDir) {
+  const suitePath = path.join(suiteDir, 'suite.json');
+  const suite = await readJsonFile(suitePath);
+  const loaded = [];
+  for (const entry of suite.cases || []) {
+    const caseDir = path.join(suiteDir, entry.path);
+    const manifestPath = path.join(caseDir, 'case.json');
+    const manifest = await readJsonFile(manifestPath);
+    if (manifest.id !== entry.id) {
+      throw usageError(
+        `${manifestPath}: id '${manifest.id}' does not match registry id '${entry.id}'`,
+      );
+    }
+    loaded.push({ suite, entry, caseDir, manifest, manifestPath });
+  }
+  return loaded;
+}
+
+// ---------------------------------------------------------------------------
+// Frozen suiteDigest algorithm (duplicate-of-verified-sync with
+// nop-compat/tools/validate-suite.mjs, kept in sync by recorder.test.mjs):
+// hex(SHA-256) over len(path)||0x00||path||0x00||len(bytes)||0x00||bytes of
+// every file under suite/ except suite.json itself, relative paths with '/'
+// separators sorted lexicographically.
+// ---------------------------------------------------------------------------
+
+async function walkFiles(dir, rootDir, acc) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const e of entries) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      await walkFiles(full, rootDir, acc);
+    } else if (e.isFile()) {
+      const rel = path.relative(rootDir, full).split(path.sep).join('/');
+      acc.push(rel);
+    }
+  }
+}
+
+export async function suiteDigest(suiteDir) {
+  const rels = [];
+  await walkFiles(suiteDir, suiteDir, rels);
+  const sorted = rels.filter((r) => r !== 'suite.json').sort();
+  const hash = createHash('sha256');
+  for (const rel of sorted) {
+    const bytes = await readFile(path.join(suiteDir, rel));
+    const pbuf = Buffer.from(rel, 'utf8');
+    hash.update(Buffer.from(`${pbuf.length}\0${rel}\0${bytes.length}\0`, 'utf8'));
+    hash.update(bytes);
+  }
+  return hash.digest('hex');
+}
+
+// ---------------------------------------------------------------------------
+// Nop commit (fixed reference pin).
+// ---------------------------------------------------------------------------
+
+export async function nopCommit(nopDir, execFileImpl) {
+  try {
+    const { stdout } = await execFileImpl('git', ['-C', nopDir, 'rev-parse', 'HEAD']);
+    return stdout.trim();
+  } catch (e) {
+    throw usageError(`cannot read Nop commit via git -C ${nopDir} rev-parse HEAD: ${e.message}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// record
+// ---------------------------------------------------------------------------
+
+// Run one case against the Nop reference and return the candidate expected
+// file(s) as { relPath, text } (relPath is expected/... inside the case).
+export async function recordCase(caseInfo, driver, context) {
+  const { manifest, caseDir } = caseInfo;
+  const results = [];
+  for (const step of manifest.steps) {
+    const output = await driver.runStep({ caseDir, step, caseId: manifest.id, context });
+    const expectedRel = step.expected.file; // e.g. expected/validate-result.json
+    const expectedName = path.basename(expectedRel);
+    const text = JSON.stringify(output, null, 2) + '\n';
+    results.push({ relPath: expectedRel, fileName: expectedName, text, stepId: step.id });
+  }
+  return results;
+}
+
+export async function writeStaging(outDir, caseId, expectedFiles, meta) {
+  const dir = path.join(outDir, safeCaseDirName(caseId));
+  const expectedDir = path.join(dir, 'expected');
+  await mkdir(expectedDir, { recursive: true });
+  for (const f of expectedFiles) {
+    await writeFile(path.join(expectedDir, f.fileName), f.text, 'utf8');
+  }
+  await writeFile(path.join(dir, 'record-meta.json'), `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
+  return dir;
+}
+
+// ---------------------------------------------------------------------------
+// verify (read-only over the suite)
+// ---------------------------------------------------------------------------
+
+function statusOf(outcome) {
+  return outcome; // 'pass' | 'fail' | 'not-evaluable' -> mapped by callers
+}
+
+// Aggregation priority frozen by owner §7: fail > error > not-run > pass.
+export function aggregateStatuses(statuses) {
+  const prio = { fail: 3, error: 2, 'not-run': 1, pass: 0 };
+  let best = 'pass';
+  for (const s of statuses) {
+    if (prio[s] > prio[best]) best = s;
+  }
+  return best;
+}
+
+// Verify one case: run each step on the Nop reference, compare against the
+// ACTIVE expected file with the step comparator, then evaluate the step's
+// declarative assertions. Never writes anything under the suite.
+export async function verifyCase(caseInfo, driver, context) {
+  const { manifest, caseDir } = caseInfo;
+  const stepResults = [];
+  for (const step of manifest.steps) {
+    const stepId = step.id;
+    let output;
+    try {
+      output = await driver.runStep({ caseDir, step, caseId: manifest.id, context });
+    } catch (e) {
+      if (e && e.notRun) {
+        stepResults.push({ id: stepId, status: 'not-run', reason: e.reason, detail: e.detail });
+      } else {
+        stepResults.push({ id: stepId, status: 'error', detail: String(e.message || e) });
+      }
+      continue;
+    }
+    const expectedRel = step.expected.file;
+    let expectedText;
+    try {
+      expectedText = await readFile(path.join(caseDir, expectedRel), 'utf8');
+    } catch (e) {
+      stepResults.push({
+        id: stepId,
+        status: 'error',
+        detail: `cannot read expected file '${expectedRel}': ${e.message}`,
+      });
+      continue;
+    }
+    const actualText = JSON.stringify(output, null, 2) + '\n';
+    const cmp = statusOf(compareByComparator(step.expected.comparator, expectedText, actualText));
+    if (cmp !== 'pass') {
+      stepResults.push({
+        id: stepId,
+        status: cmp === 'fail' ? 'fail' : 'error',
+        detail:
+          cmp === 'fail'
+            ? `expected file '${expectedRel}' does not match recorded actual (${step.expected.comparator})`
+            : `comparator '${step.expected.comparator}' not evaluable in recorder subset`,
+      });
+      continue;
+    }
+    const assertions = step.assertions || [];
+    const assertionOutcome = evalAssertions(assertions, output);
+    if (assertionOutcome === 'passed') {
+      stepResults.push({ id: stepId, status: 'pass' });
+    } else if (assertionOutcome === 'failed') {
+      stepResults.push({
+        id: stepId,
+        status: 'fail',
+        detail: `declarative assertion not satisfied on recorded actual (expected file '${expectedRel}' matched)`,
+      });
+    } else {
+      stepResults.push({
+        id: stepId,
+        status: 'error',
+        detail: `assertion not evaluable against step output (recorder subset)`,
+      });
+    }
+  }
+  const status = stepResults.length
+    ? aggregateStatuses(stepResults.map((s) => s.status))
+    : 'error';
+  const result = { id: manifest.id, status, steps: stepResults };
+  // nop-compat-report/1: a not-run case result must carry a reason; the
+  // first not-run step's reason is promoted.
+  if (status === 'not-run') {
+    const stepReason = stepResults.find((s) => s.status === 'not-run' && s.reason);
+    result.reason = stepReason ? stepReason.reason : 'missing-capability';
+  }
+  if (status === 'error') {
+    const stepError = stepResults.find((s) => s.status === 'error' && s.detail);
+    if (stepError) result.detail = stepError.detail;
+  }
+  return result;
+}
+
+// Build the suite-level report (nop-compat-report/1) from per-case results.
+export function buildReport(suite, results) {
+  const counts = { pass: 0, fail: 0, 'not-run': 0, error: 0 };
+  const statuses = [];
+  for (const r of results) {
+    statuses.push(r.status);
+    counts[r.status] = (counts[r.status] || 0) + 1;
+  }
+  const summary = {
+    pass: counts.pass,
+    fail: counts.fail,
+    'not-run': counts['not-run'],
+    error: counts.error,
+    status: aggregateStatuses(statuses),
+  };
+  return {
+    schema: 'nop-compat-report/1',
+    suiteVersion: suite.suiteVersion,
+    suiteDigest: suite.suiteDigest,
+    results,
+    summary,
+  };
+}

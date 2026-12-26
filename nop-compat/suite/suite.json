@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.1.1",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -19,7 +19,27 @@
     "bytes-exact",
     "numeric-close"
   ],
-  "drivers": [],
-  "cases": [],
-  "suiteDigest": "adca8d57f8c30ee1417b6c7135e473a8eb1e940ff867e3dab7c926bcc4387423"
+  "drivers": [
+    {
+      "surface": "dsl",
+      "feature": "xdef",
+      "contract": "drivers/dsl/xdef.md"
+    },
+    {
+      "surface": "graphql",
+      "feature": "Query",
+      "contract": "drivers/graphql/Query.md"
+    }
+  ],
+  "cases": [
+    {
+      "id": "dsl:xdef#extends-basic",
+      "path": "cases/dsl/xdef/extends-basic"
+    },
+    {
+      "id": "graphql:Query#introspection-auth-gate",
+      "path": "cases/graphql/Query/introspection-auth-gate"
+    }
+  ],
+  "suiteDigest": "628cd7132193dd7f4117bacfb802e843da722663fb0a84d2d8b88f1bdaf981ff"
 }
