@@ -1,1 +1,3 @@
-
+import {
+  "entropy-cloud/nop-core/value",
+}
