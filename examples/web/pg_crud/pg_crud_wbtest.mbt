@@ -15,7 +15,7 @@ async test "insert + get_by_id roundtrip; missing id returns None" {
     return
   }
   let table = "wb_users_ins_rt"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let bal = @vae.Dec::{ unscaled: 123456L, scale: 2, }
@@ -40,7 +40,7 @@ async test "list_paged honors limit/offset; empty page past end" {
     return
   }
   let table = "wb_users_paged"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let zero = @vae.Dec::{ unscaled: 0L, scale: 0, }
@@ -67,7 +67,7 @@ async test "update affects exactly the target row; missing id affects 0" {
     return
   }
   let table = "wb_users_update"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let zero = @vae.Dec::{ unscaled: 0L, scale: 0, }
@@ -90,7 +90,7 @@ async test "delete removes the row; repeat delete affects 0" {
     return
   }
   let table = "wb_users_delete"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let zero = @vae.Dec::{ unscaled: 0L, scale: 0, }
@@ -111,7 +111,7 @@ async test "pgpool with_transaction Ok commits (row visible outside tx)" {
     return
   }
   let table = "wb_users_tx_ok"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let r = tx_commit_ok(pool, table, "committed", 33)
@@ -133,7 +133,7 @@ async test "pgpool with_transaction Err rolls back (data unchanged)" {
     return
   }
   let table = "wb_users_tx_err"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let r = tx_rollback_err(pool, table, "doomed", 34)
@@ -150,7 +150,7 @@ async test "client raise → rollback, then commit-over-abort raises CommitRolle
     return
   }
   let table = "wb_users_client_tx"
-  with_client(pg_url(), client => {
+  @pgx.with_client(pg_url(), client => {
     ignore(client.execute("drop table if exists \{table}"))
     ignore(
       client.execute(
@@ -205,7 +205,7 @@ async test "pg_crud proof marker row for psql cross-check" {
   if !pg_live_tests_enabled() {
     return
   }
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     ensure_schema(pool, "pg_crud_proof")
     let id = insert_user(pool, "pg_crud_proof", "w7-proof-row", 7, true, @vae.Dec::{
       unscaled: 9900L,
@@ -226,7 +226,7 @@ async test "sqldesc read-path demo on real DB (Select → $n → Value roundtrip
     return
   }
   let table = "wb_users_sqldesc"
-  with_pool(pg_url(), pool => {
+  @pgx.with_pool(pg_url(), pool => {
     drop_table(pool, table)
     ensure_schema(pool, table)
     let zero = @vae.Dec::{ unscaled: 0L, scale: 0, }
@@ -255,19 +255,19 @@ async test "sqldesc read-path demo on real DB (Select → $n → Value roundtrip
     assert_true(desc.sql.contains("?"))
     assert_eq(desc.values.length(), 2)
     // post-rewrite: postgres positional parameters
-    let dollar_sql = qmarks_to_dollars(desc.sql)
+    let dollar_sql = @pgx.rewrite_placeholders(desc.sql)
     assert_true(dollar_sql.contains("$1"))
     assert_true(dollar_sql.contains("$2"))
     assert_false(dollar_sql.contains("?"))
     // gap demos: VList / VMap boxing raises (W3 §6.3 items ②③)
     let list_boxed : Result[&@client.ToSql, Error] = Ok(
-      box_value(@vae.VList([@vae.VInt(1)])),
+      @pgx.box_value(@vae.VList([@vae.VInt(1)])),
     ) catch {
       e => Err(e)
     }
     assert_true(list_boxed is Err(_))
     let map_boxed : Result[&@client.ToSql, Error] = Ok(
-      box_value(@vae.VMap(Map::from_array([("k", @vae.VInt(1))]))),
+      @pgx.box_value(@vae.VMap(Map::from_array([("k", @vae.VInt(1))]))),
     ) catch {
       e => Err(e)
     }

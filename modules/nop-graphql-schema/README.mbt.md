@@ -18,7 +18,7 @@
 
 ## 契约来源
 
-- 原型 `examples/web/graphql_schema/`（W9 文法白名单注释随文件逐字沿用）。
+- 原型 `examples/web/graphql_schema/`（已随 WI18 删除，源文件逐字并入本 module；W9 文法白名单注释逐字沿用）。
 - module 定位与依赖边：`docs/architecture/nop-moonbit-module-map.md` §2 行 8；发布要件：`docs/architecture/nop-moonbit-naming-and-packaging.md` §4/§6。
 
 ## 测试入口

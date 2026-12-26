@@ -27,7 +27,7 @@ audit-rounds: 0
 
 ### M3 — GraphQL 原型
 
-- [x] W9 GraphQL schema 子集 parser：type/field/argument/非空/列表语法 → enum AST（手写 RD，复用 eql_subset/enum_vm 基建与测试模式）（Owner: `examples/web/graphql_schema/`；deps: W5）
+- [x] W9 GraphQL schema 子集 parser：type/field/argument/非空/列表语法 → enum AST（手写 RD，复用 eql_subset/enum_vm 基建与测试模式）（Owner: `modules/nop-graphql-schema/`，WI18 起示例副本已删除；deps: W5）
 - [x] W10 executor + resolver 绑定：query/mutation 执行模型 + resolver 注册表（IoC 范式：显式注册表编译期装配，承袭 state_machine 谓词注册表）+ postgres resolver 原型（SqlDesc 投影）（Owner: `examples/web/graphql_exec/`；deps: W9,W7）
 
 ### M4 — 收口

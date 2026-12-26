@@ -41,7 +41,7 @@
 | W6 附 | — | `examples/web/http_router_wasm_probe/` | check ✅；native `-p` → **1/1** |
 | W7 | [07-pg-crud.md](07-pg-crud.md) | `examples/web/pg_crud/` | check ✅；native `-p` → **9/9**（真库） |
 | W8 | [08-fullstack-notes.md](08-fullstack-notes.md) | `examples/web/fullstack_notes/server/` | check ✅；native `-p` → **4/4**（回环） |
-| W9 | [09-graphql-schema.md](09-graphql-schema.md) | `examples/web/graphql_schema/` | check ✅；native `-p` → **20/20**（四后端矩阵见 09 §6） |
+| W9 | [09-graphql-schema.md](09-graphql-schema.md) | `modules/nop-graphql-schema/`（自 `examples/web/graphql_schema/` 提升，WI18 删除示例副本） | check ✅；native `-p` → **20/20**（四后端矩阵见 09 §6） |
 | W10 | [10-graphql-exec.md](10-graphql-exec.md) | `examples/web/graphql_exec/` | check ✅；native/wasm `-p` → **7/7**（真库；W11 补 `check_root_resolvers` 测试 6→7，见 §4 表第 4 行） |
 | W11 | 本文（11-closeout.md） | — | 全部 6 包 `moon check --deny-warn` exit 0；`moon test` 循环全绿（primary `-p` 分支，无回退） |
 

@@ -6,7 +6,7 @@
 ///   cd examples/web/pg_crud && moon run --target native .
 async fn main {
   let table = "pg_crud_demo_users"
-  with_pool(pg_url(), c => {
+  @pgx.with_pool(pg_url(), c => {
     ensure_schema(c, table)
     let zero = @vae.Dec::{ unscaled: 0L, scale: 0, }
     let id = insert_user(c, table, "demo-user", 42, true, @vae.Dec::{

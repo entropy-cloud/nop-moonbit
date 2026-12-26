@@ -1,2 +1,0 @@
-// W9 (M3-WI9): GraphQL schema 子集 parser（手写 RD → enum AST）。
-// 纯算法包：仅 moonbitlang/core，无 I/O、无 mooncakes 依赖（plan Infrastructure 裁决）。

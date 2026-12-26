@@ -45,7 +45,7 @@ pub async fn insert_user(
       name as &@client.ToSql,
       age as &@client.ToSql,
       active as &@client.ToSql,
-      DecText::{ value: balance, } as &@client.ToSql,
+      @pgx.DecText::{ value: balance, } as &@client.ToSql,
     ],
   )
   row.get(0)

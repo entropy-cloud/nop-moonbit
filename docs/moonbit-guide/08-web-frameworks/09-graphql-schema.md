@@ -3,12 +3,12 @@
 > Source: `docs/roadmaps/moonbit-web-framework-roadmap.md` W9（deps: W5 已交付；W4 §2 范围裁决为输入）
 > Related: [04-graphql-orm-status.md](04-graphql-orm-status.md)（§2.2 白名单 / §2.3 排除清单）、[05-recommended-architecture.md](05-recommended-architecture.md) §3、`docs/plans/web-frameworks/2026-12-24-1600-w9-graphql-schema-plan.md`
 > Status: ✅ 已交付（验收以 roadmap 勾选为准）
-> 方法纪律：本文法面与代码一一对应（`examples/web/graphql_schema/` 为一手事实）；与 W4 白名单的对应关系逐条可核（§4）；默认值字面量枚举为计划派生而非 W4 原文，见 §4 注记。实现承袭 `examples/prototypes/eql_subset` 的手写 RD + enum AST + INV 契约注释先例，未参考 moongql 代码（语料只读边界，plan Current Baseline 裁决）。
+> 方法纪律：本文法面与代码一一对应（一手事实为发布面 `modules/nop-graphql-schema/src/`，自 `examples/web/graphql_schema/` 提升，WI9/WI18）；与 W4 白名单的对应关系逐条可核（§4）；默认值字面量枚举为计划派生而非 W4 原文，见 §4 注记。实现承袭 `examples/prototypes/eql_subset` 的手写 RD + enum AST + INV 契约注释先例，未参考 moongql 代码（语料只读边界，plan Current Baseline 裁决）。
 
 ## 1. 交付物与目录结构
 
 ```
-examples/web/graphql_schema/
+modules/nop-graphql-schema/src/   # （自 examples/web/graphql_schema/ 提升，WI18 删除示例副本）
 ├── moon.pkg        # 纯算法包：仅 moonbitlang/core，无 I/O、无 mooncakes 依赖
 ├── ast.mbt         # enum AST：GType/GValue/GArg/GField/GTypeDef/GEnumDef/GDef/GDocument
 ├── lexer.mbt       # 手写 lexer：名称/Int/Float/String + 9 标点；错误收集 + TIllegal 同步 token
@@ -106,7 +106,7 @@ Printer（`printer.mbt`）：`print_document : GDocument -> String`，输出规�
 
 ## 6. 四后端测试矩阵（实测）
 
-命令：`cd examples/web/graphql_schema && moon test --target <t> -p entropy-cloud/nop-moonbit/examples/web/graphql_schema`
+命令：`cd modules/nop-graphql-schema && moon test --target all`
 
 | target | 结果 | 测试数 |
 | --- | --- | --- |

@@ -23,4 +23,9 @@ import {
   "moonbit-community/rabbita@0.20.0",
   "moonbit-community/bundle@0.1.0",
   "moonbit-community/yaml@0.0.10",
+  "entropy-cloud/nop-core@0.1.0",
+  "entropy-cloud/nop-eql@0.1.0",
+  "entropy-cloud/nop-graphql-schema@0.1.0",
+  "entropy-cloud/nop-graphql-exec@0.1.0",
+  "entropy-cloud/nop-postgres@0.1.0",
 }

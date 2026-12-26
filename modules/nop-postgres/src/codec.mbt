@@ -18,22 +18,22 @@ pub(all) struct DecText {
 }
 
 ///|
-impl @client.ToSql for DecText with fn format(_, _) {
+pub impl @client.ToSql for DecText with fn format(_, _) {
   @client.WireFormat::Text
 }
 
 ///|
-impl @client.ToSql for DecText with fn accepts(_, _) {
+pub impl @client.ToSql for DecText with fn accepts(_, _) {
   true
 }
 
 ///|
-impl @client.ToSql for DecText with fn moonbit_type_name(_) {
+pub impl @client.ToSql for DecText with fn moonbit_type_name(_) {
   "DecText"
 }
 
 ///|
-impl @client.ToSql for DecText with fn to_sql(self, _, buf) {
+pub impl @client.ToSql for DecText with fn to_sql(self, _, buf) {
   buf.write_bytesview(@utf8.encode(@value.dec_to_string(self.value)))
   @protocol.IsNull::No
 }
@@ -47,17 +47,17 @@ pub(all) struct NumericDec {
 }
 
 ///|
-impl @client.FromSql for NumericDec with fn accepts(type_) {
+pub impl @client.FromSql for NumericDec with fn accepts(type_) {
   type_.oid == NUMERIC_OID
 }
 
 ///|
-impl @client.FromSql for NumericDec with fn moonbit_type_name() {
+pub impl @client.FromSql for NumericDec with fn moonbit_type_name() {
   "NumericDec"
 }
 
 ///|
-impl @client.FromSql for NumericDec with fn from_sql(_, format, raw) {
+pub impl @client.FromSql for NumericDec with fn from_sql(_, format, raw) {
   match format {
     @client.WireFormat::Text => {
       let text = @utf8.decode(raw)

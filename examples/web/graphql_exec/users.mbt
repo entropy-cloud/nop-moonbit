@@ -117,7 +117,7 @@ async fn user_get(
     order_by: [],
     limit: None,
   }
-  let rows = query_sqldesc(c, sel, user_shape())
+  let rows = @pgx.query_sqldesc(c, sel, user_shape())
   if rows.is_empty() {
     Ok(@vae.VNull) // schema `user: User`（可空）——miss 直通 null
   } else {
@@ -141,7 +141,7 @@ async fn user_list(
     order_by: [{ col: "id", desc: false, }],
     limit: Some({ limit: limit.to_int(), offset: offset.to_int(), }),
   }
-  let rows = query_sqldesc(c, sel, user_shape())
+  let rows = @pgx.query_sqldesc(c, sel, user_shape())
   let items : Array[@vae.Value] = []
   for cells in rows {
     items.push(user_value(cells))
@@ -165,7 +165,7 @@ async fn user_insert(
       name as &@client.ToSql,
       age as &@client.ToSql,
       active as &@client.ToSql,
-      DecText::{ value: balance, } as &@client.ToSql,
+      @pgx.DecText::{ value: balance, } as &@client.ToSql,
     ],
   )
   let id : Int64 = row.get(0)
@@ -201,7 +201,7 @@ async fn user_update(
     return Err("updateUser requires at least one of name/age")
   }
   values.push(@vae.VInt(id))
-  let affected = exec_values(
+  let affected = @pgx.exec_values(
     c,
     "update \{table} set \{join_comma(sets)} where id = ?",
     values,
@@ -231,7 +231,7 @@ async fn user_delete(
   table : String,
   id : Int64,
 ) -> Result[@vae.Value, String] {
-  let affected = exec_values(c, "delete from \{table} where id = ?", [
+  let affected = @pgx.exec_values(c, "delete from \{table} where id = ?", [
     @vae.VInt(id),
   ])
   Ok(@vae.VBool(affected == 1UL))
@@ -289,7 +289,7 @@ async fn resolve_user_create(
     None => true
   }
   let balance = match g_double(args, "balance") {
-    Some(d) => double_to_dec2(d)
+    Some(d) => @pgx.double_to_dec2(d)
     None => @vae.Dec::{ unscaled: 0L, scale: 0, }
   }
   user_insert(c, table, name, age, active, balance)
@@ -322,9 +322,9 @@ async fn resolve_user_delete(
 
 ///|
 fn must_register(
-  reg : ResolverRegistry,
+  reg : @gqlx.ResolverRegistry,
   key : String,
-  fn_ : ResolverFn,
+  fn_ : @gqlx.ResolverFn,
 ) -> Unit raise {
   match reg.register(key, fn_) {
     Ok(_) => ()
@@ -335,8 +335,8 @@ fn must_register(
 ///|
 /// 装配 users resolver 注册表（键 = `Type.field`；duplicate-reject 由
 /// register 保证——同一注册表二次装配即 Err）。
-pub fn make_users_registry(table : String) -> ResolverRegistry raise {
-  let reg = ResolverRegistry::new()
+pub fn make_users_registry(table : String) -> @gqlx.ResolverRegistry raise {
+  let reg = @gqlx.ResolverRegistry::new()
   let t = table
   must_register(reg, "Query.user", async fn(c, args) {
     resolve_user_get(c, args, t)

@@ -16,16 +16,16 @@
 
 | # | module | 包布局（`source = "src"` 下） | 职责与主要导出 | nop 依赖 | 外部依赖 | 后端 | 来源（已有验证） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | **已提升为正式 module** `modules/nop-core`（value 10 + error 7 测试，四后端绿；来源原型 `examples/prototypes/value_and_errors` 保留不动，示例 import 切换归 WI18）；WI6 + WI8 契约 |
+| 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | **已提升为正式 module** `modules/nop-core`（value 10 + error 7 测试，四后端绿；来源原型 `examples/prototypes/value_and_errors` 保留不动，原型 import 切换归 WI18/证据快照）；WI6 + WI8 契约 |
 | 2 | `entropy-cloud/nop-eql` | 根包（`src/`，单包） | EQL 子集 lexer/parser/AST + `SqlDesc` + `gen_sql`（MySQL/Postgres 方言）；`Driver` trait + `MockDriver`/`with_tx` 契约样例 | `nop-core`（`ast.mbt` 的 `Lit/In/SqlDesc.values` 用 `Value`） | — | 四后端 | **已提升为正式 module** `modules/nop-eql`（13 测试，四后端绿；来源原型 `examples/prototypes/eql_subset` 保留不动，示例 import 切换归 WI18）；WI10 W-1..W-4 |
 | 3 | `entropy-cloud/nop-xlang` | 根包（`src/`，单包） | XLang 语言前端：enum AST → 指令编译/VM 执行/树遍历对拍求值（lexer/parser 待补） | `nop-core`（INV-L6 绑定值经 `Value`；§4 方案①已登记） | — | 四后端 | WI11 `06-language-frontend.md` 方案；`examples/prototypes/enum_vm`（10 测试）按 §4 方案①（已登记）作来源与基线，测试向量按 §4 收敛映射表改写为 nop 语义 |
 | 4 | `entropy-cloud/nop-delta` | 根包（`src/`，单包） | schema 感知 Delta 合并：`ModelTable`/`FieldDef`、`DeltaLayer`、`merge_delta`/`merge_with_report`、`check_write` | — | — | 四后端 | **已提升为正式 module** `modules/nop-delta`（8 测试，四后端绿；来源原型 `examples/prototypes/delta_merge` 保留不动，示例 import 切换归 WI18）；WI29 |
 | 5 | `entropy-cloud/nop-state-machine` | 根包（`src/`，单包） | 数据驱动 `StateTable` + `PredicateRegistry` + `PermissionTable`，业务转移/权限检查 | `nop-core`（只用 `value` 子包：`@vae.Dec` 13 处、`@vae.dec_compare` 1 处；不依赖 `error` 子包） | — | 四后端 | **已提升为正式 module** `modules/nop-state-machine`（11 测试，四后端绿；来源原型 `examples/prototypes/state_machine` 保留不动，示例 import 切换归 WI18）；WI30 |
 | 6 | `entropy-cloud/nop-timeseries-query` | 根包（`src/`，单包） | IoT 时序查询模型：分桶聚合、最新值 `rn=1`、PG/TDengine 下推 `SqlDesc`、有界写队列背压 | `nop-core`、`nop-eql`（已统一：`SqlDesc` 复用 `nop-eql` 正式定义，绑定值为 `nop-core` 的 `Value`，`SqlValue` 已删；含 Tdengine 的 `Dialect` 保留为本包内部类型，见 §2 注） | — | 四后端 | **已提升为正式 module** `modules/nop-timeseries-query`（9 测试，四后端绿；来源原型 `examples/prototypes/ts_query` 保留不动，示例 import 切换归 WI18）；WI32 |
 | 7 | `entropy-cloud/nop-mqtt-codec` | 根包（`src/`，单包） | MQTT v3.1.1：varint/fixed header/帧编解码、PUBLISH 负载校验、topic 合法性/匹配/订阅 ACL | — | 无（仅 stdlib `core/json`、`core/encoding/utf8`） | 四后端 | **已提升为正式 module** `modules/nop-mqtt-codec`（10 测试，四后端绿；来源原型 `examples/prototypes/mqtt_codec` 保留不动，示例 import 切换归 WI18）；WI31 |
-| 8 | `entropy-cloud/nop-graphql-schema` | 根包（`src/`，单包） | GraphQL SDL 子集 lexer/parser/AST/printer + `ParseError`；文法白名单/排除面见 W9 | — | — | 四后端 | **已提升为正式 module** `modules/nop-graphql-schema`（20 测试，四后端绿；来源原型 `examples/web/graphql_schema` 保留不动，示例 import 切换归 WI18）；W9 |
-| 9 | `entropy-cloud/nop-graphql-exec` | 根包（`src/`，单包） | GraphQL query/mutation 最小 parser、schema 校验器（带路径错误）、`ResolverRegistry`（`"Type.field"` 键、duplicate-reject）、executor（每 mutation 文档一次 `with_transaction`） | `nop-core`、`nop-graphql-schema` | `moonbit-community/postgres`（`pgpool.GenericClient` 会话面 + `with_transaction`；传递 async） | native + classic wasm | **已提升为正式 module** `modules/nop-graphql-exec`（7 离线测试，native+wasm 绿；来源 `examples/web/graphql_exec` 的 `querydoc`/`validate`/`registry`/`exec` 保留不动，示例 import 切换与 3 个 live 测试处置归 WI18；`adapter.mbt`/`db.mbt` → WI17）；W10（提升 WI16） |
-| 10 | `entropy-cloud/nop-postgres` | 根包（`src/`，单包） | SqlDesc→PostgreSQL 适配：`?`→`$n` 重写、`Value` 装箱/解箱、`DecText`/`NumericDec` 双向 codec、连接配置（`ssl_mode=Disable`）/`with_pool`/`with_client` 助手；统一适配错误类型 | `nop-core`、`nop-eql` | `moonbit-community/postgres`（client/pgpool/protocol）、`moonbitlang/async` | native + classic wasm | **已提升为正式 module** `modules/nop-postgres`（14 离线测试，native+wasm 绿；来源 `graphql_exec/{adapter,db}.mbt` + `pg_crud/{sqldesc_demo 通用部分,db.mbt}` 三源合并去重（抽取清单见 §2 注，已落地），示例 import 切换与 live 测试处置归 WI18）；W7/W10（提升 WI17） |
+| 8 | `entropy-cloud/nop-graphql-schema` | 根包（`src/`，单包） | GraphQL SDL 子集 lexer/parser/AST/printer + `ParseError`；文法白名单/排除面见 W9 | — | — | 四后端 | **已提升为正式 module** `modules/nop-graphql-schema`（20 测试，四后端绿；来源 `examples/web/graphql_schema`（7 文件逐字节同）已整包删除——WI18，module 拥有同源 20 测试）；W9 |
+| 9 | `entropy-cloud/nop-graphql-exec` | 根包（`src/`，单包） | GraphQL query/mutation 最小 parser、schema 校验器（带路径错误）、`ResolverRegistry`（`"Type.field"` 键、duplicate-reject）、executor（每 mutation 文档一次 `with_transaction`） | `nop-core`、`nop-graphql-schema` | `moonbit-community/postgres`（`pgpool.GenericClient` 会话面 + `with_transaction`；传递 async） | native + classic wasm | **已提升为正式 module** `modules/nop-graphql-exec`（7 离线测试，native+wasm 绿；来源 `examples/web/graphql_exec` 的 `querydoc`/`validate`/`registry`/`exec`（逐字节同）已删除——WI18 示例 import 切换至发布面，4 个离线测试由 module 拥有，3 个 live 测试留示例；`adapter.mbt`/`db.mbt` → WI17）；W10（提升 WI16） |
+| 10 | `entropy-cloud/nop-postgres` | 根包（`src/`，单包） | SqlDesc→PostgreSQL 适配：`?`→`$n` 重写、`Value` 装箱/解箱、`DecText`/`NumericDec` 双向 codec、连接配置（`ssl_mode=Disable`）/`with_pool`/`with_client` 助手；统一适配错误类型 | `nop-core`、`nop-eql` | `moonbit-community/postgres`（client/pgpool/protocol）、`moonbitlang/async` | native + classic wasm | **已提升为正式 module** `modules/nop-postgres`（14 离线测试，native+wasm 绿；来源 `graphql_exec/{adapter,db}.mbt` + `pg_crud/{sqldesc_demo 通用部分,db.mbt}` 三源合并去重（抽取清单见 §2 注，已落地），示例 import 切换已落地（WI18，live 测试留示例改调发布面））；W7/W10（提升 WI17） |
 
 补充说明：
 
@@ -236,21 +236,21 @@ Spring/Quarkus 宿主适配、HTTP server/gateway、Netty/Vert.x/socket、JDBC/S
 | 原型包（现位于参考 module） | 非 core import | 结论 |
 | --- | --- | --- |
 | `examples/prototypes/value_and_errors` | 无（仅 `moonbitlang/core/json`） | 零 nop 依赖 → `nop-core` 自立 |
-| `examples/prototypes/eql_subset` | `@vae`（`entropy-cloud/nop-moonbit/examples/prototypes/value_and_errors`） | → 依赖 `nop-core` |
+| `examples/prototypes/eql_subset` | `@vae`（WI18 起 `entropy-cloud/nop-core/value`；此前为本地 `value_and_errors`） | → 依赖 `nop-core` |
 | `examples/prototypes/enum_vm` | 无 | 现零依赖；目标 `nop-xlang` 按 §4 方案①收敛落地（依赖 `nop-core/value`） |
 | `examples/prototypes/delta_merge` | 无 | → 零 nop 依赖 |
-| `examples/prototypes/state_machine` | `@vae` | → 依赖 `nop-core` |
+| `examples/prototypes/state_machine` | `@vae`（WI18 起 `entropy-cloud/nop-core/value`；此前为本地 `value_and_errors`） | → 依赖 `nop-core` |
 | `examples/prototypes/ts_query` | 无 | → 零 nop 依赖（自持 SqlDesc/SqlValue/Dialect） |
 | `examples/prototypes/mqtt_codec` | `moonbitlang/core/json`、`moonbitlang/core/encoding/utf8` | → 零 nop 依赖 |
-| `examples/web/graphql_schema` | 无 | → `nop-graphql-schema` 自立 |
-| `examples/web/graphql_exec` | `@vae`、`@eql`、`@gql`、`moonbit-community/postgres/{client,pgpool,protocol}`、`moonbitlang/async`、`core/env`、`core/utf8` | 拆分后 `nop-graphql-exec` 取 `querydoc/validate/registry/exec`（用 `@vae`/`@gql`/`@pgpool`）；`adapter.mbt` + `db.mbt` → `nop-postgres`；`users.mbt` 留示例；测试拆分见下方基线表 |
-| `examples/web/pg_crud` | `@vae`、`@eql`、`moonbit-community/postgres/{client,pgpool,protocol}`、`moonbitlang/async`、`core/env`、`core/utf8` | `sqldesc_demo` 通用适配函数 + `db.mbt` 连接助手 → `nop-postgres`（`graphql_exec/adapter.mbt` + `graphql_exec/db.mbt` 合并）；`sqldesc_demo` 的 demo 函数、`users.mbt`、`main` 留示例 |
+| `examples/web/graphql_schema` | 无 | → `nop-graphql-schema` 自立；**WI18 已整包删除**（7 文件与 module 逐字节同，指南引用已改指 module） |
+| `examples/web/graphql_exec`（WI18 切换后） | `@vae`、`@eql`、`@gql`、`@gqlx`（nop-graphql-exec）、`@pgx`（nop-postgres）、`moonbit-community/postgres/{client,pgpool}`、`moonbitlang/async`（wbtest）、`core/env` | 拆分后 `nop-graphql-exec` 取 `querydoc/validate/registry/exec`（用 `@vae`/`@gql`/`@pgpool`）；`adapter.mbt` + `db.mbt` → `nop-postgres`；`users.mbt` 留示例；测试拆分见下方基线表 |
+| `examples/web/pg_crud`（WI18 切换后） | `@vae`、`@eql`、`@pgx`（nop-postgres）、`moonbit-community/postgres/{client,pgpool}`、`moonbitlang/async`（wbtest/main）、`core/env` | `sqldesc_demo` 通用适配函数 + `db.mbt` 连接助手 → `nop-postgres`（`graphql_exec/adapter.mbt` + `graphql_exec/db.mbt` 合并）；`sqldesc_demo` 的 demo 函数、`users.mbt`、`main` 留示例 |
 
 可复跑命令（只读）：
 
 ```bash
 cd /Volumes/data2/app/nop-moonbit
-for d in examples/prototypes/*/ examples/web/graphql_schema/ examples/web/graphql_exec/ examples/web/pg_crud/; do
+for d in examples/prototypes/*/ examples/web/graphql_exec/ examples/web/pg_crud/; do
   echo "== $d"; grep -E '^\s*"[^"]+"' "$d/moon.pkg" 2>/dev/null; done
 grep -rn "@vae\.\|@eql\.\|@gql\." examples/prototypes examples/web | head
 ```
@@ -266,8 +266,8 @@ grep -rn "@vae\.\|@eql\.\|@gql\." examples/prototypes examples/web | head
 | `state_machine` | 11 | 四后端通过 | 11 个可迁入 `nop-state-machine` |
 | `ts_query` | 9 | 四后端通过 | 9 个可作 `nop-timeseries-query` 起点；按 §2 注统一 SqlDesc/Value 时更新断言类型 |
 | `mqtt_codec` | 10 | 四后端通过 | 10 个可迁入 `nop-mqtt-codec` |
-| `graphql_schema` | 20 | wasm/wasm-gc/js/native 20/20 | 20 个可迁入 `nop-graphql-schema` |
-| `graphql_exec` | 7 | native/wasm 真库 7/7 | **仅 2 个可原样迁入 `nop-graphql-exec`**：`querydoc parser`（L42）与 `registry`（L138）离线自包含；`validator`（L80）与 `check_root_resolvers`（L155）依赖 `users.mbt` 的 `users_schema_text` → 测试改自带 schema 文本 fixture 后可作离线单测；3 个 live 测试（L195/L313/L379）依赖 `users.mbt`（`make_users_registry`/`ensure_users_schema`）与 `db.mbt` `with_pool`，属示例级不随模块迁。**提升后须新写**校验器/执行器/注册表的离线单测，不能声称原 7 个测试通过即覆盖新 module |
-| `pg_crud` | 9 | native/wasm 真库 9/9 | **0 个可原样迁入 `nop-postgres`**：全部依赖 `db.mbt` 的 `with_pool`/`with_client`，其中 1–8 还依赖 `users.mbt`；`nop-postgres` 提升时须新写适配层单测（placeholder 重写、`DecText`/`NumericDec`、`box_value`/`unbox_row`、`exec_values`）并保留示例级真库集成验证 |
+| `graphql_schema` | 20（示例副本已随 WI18 删除） | wasm/wasm-gc/js/native 20/20 | 20 个已迁入 `nop-graphql-schema`（同源测试由 module 拥有） |
+| `graphql_exec` | 3（WI18 后；原 7 中 4 个离线测试随示例 import 切换移除，module 侧拥有同源离线覆盖 7 个） | native/wasm 真库 3/3 | **仅 2 个可原样迁入 `nop-graphql-exec`**：`querydoc parser`（L42）与 `registry`（L138）离线自包含；`validator`（L80）与 `check_root_resolvers`（L155）依赖 `users.mbt` 的 `users_schema_text` → 测试改自带 schema 文本 fixture 后可作离线单测；3 个 live 测试（L195/L313/L379）依赖 `users.mbt`（`make_users_registry`/`ensure_users_schema`）与 `db.mbt` `with_pool`，属示例级不随模块迁。**提升后须新写**校验器/执行器/注册表的离线单测，不能声称原 7 个测试通过即覆盖新 module |
+| `pg_crud` | 9（WI18 后调用点切发布面，测试数不变） | native/wasm 真库 9/9 | **0 个可原样迁入 `nop-postgres`**：全部依赖 `db.mbt` 的 `with_pool`/`with_client`，其中 1–8 还依赖 `users.mbt`；`nop-postgres` 提升时须新写适配层单测（placeholder 重写、`DecText`/`NumericDec`、`box_value`/`unbox_row`、`exec_values`）并保留示例级真库集成验证 |
 
 > 说明：上表数字是示例包内测试数（2026-12-24 实测）；`graphql_exec`/`pg_crud` 的既有测试大部分属于示例层（含 users/demo/真库接线），不能当作新发布 module 的现成测试基线（详见上表可移植列）。原型当前是参考 module 内的普通 package（无独立 `moon.mod`）；上表的 module 依赖是提升后的 `moon.mod` `import` 目标，不是现状 `moon.pkg` 的 import 写法；跨原型 import 需转换成 module 依赖声明（见规范 §4.3）。

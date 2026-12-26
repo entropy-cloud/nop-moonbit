@@ -7,11 +7,14 @@ supported_targets = "native+wasm"
 import {
   "moonbit-community/postgres/client",
   "moonbit-community/postgres/pgpool",
-  "moonbit-community/postgres/protocol",
-  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/env",
-  "moonbitlang/async",
-  "entropy-cloud/nop-moonbit/examples/prototypes/value_and_errors" @vae,
-  "entropy-cloud/nop-moonbit/examples/prototypes/eql_subset" @eql,
-  "entropy-cloud/nop-moonbit/examples/web/graphql_schema" @gql,
+  "entropy-cloud/nop-core/value" @vae,
+  "entropy-cloud/nop-eql" @eql,
+  "entropy-cloud/nop-graphql-schema" @gql,
+  "entropy-cloud/nop-graphql-exec" @gqlx,
+  "entropy-cloud/nop-postgres" @pgx,
 }
+
+import {
+  "moonbitlang/async",
+} for "wbtest"
