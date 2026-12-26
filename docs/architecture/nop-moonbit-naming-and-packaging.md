@@ -3,7 +3,7 @@
 > 本文是 **Nop 平台移植到 MoonBit** 的命名、包/module 组织、GitHub 仓库组织与 mooncakes.io 发布规范。
 > 适用读者：新增或重构 `entropy-cloud` 命名空间下的 MoonBit 代码、决定"这段代码该放哪个 module/仓库"、准备首次发布到 mooncakes.io 的人（含 AI 代理）。
 > 依据：官方 `moon` 文档（`~/ai/moonbit/official/moonbit-docs/next/toolchain/moon/{module,package,workspace,package-manage-tour}.md`、`~/ai/moonbit/official/moonbit-docs/next/language/packages.md`）、本机工具链 `moon 0.1.20261207 / moonc 1.0.0-rc2` 实测、本地生态语料 `~/ai/moonbit` 统计与实例。证据等级：`[S]` 官方文档/源码；`[V]` 本仓库/本机实测；`[U]` 待确认。
-> 相关文档：[nop-moonbit-module-map.md](nop-moonbit-module-map.md)（目标 module/package 清单与依赖图）、[nop-compatibility-and-parity-testing.md](nop-compatibility-and-parity-testing.md)（Nop 兼容面与双仓对照测试）、[moonbit-dev-guide.md](moonbit-dev-guide.md)（语言与工具链规则 G1–G30）、`docs/moonbit-guide/03-engineering/packages-and-build.md`、`docs/moonbit-guide/03-engineering/publishing.md`、`docs/moonbit-guide/index.md`。
+> 相关文档：[nop-moonbit-module-map.md](nop-moonbit-module-map.md)（目标 module/package 清单与依赖图）、[nop-compatibility-scope.md](nop-compatibility-scope.md)（外部兼容范围）、[nop-compatibility-and-parity-testing.md](nop-compatibility-and-parity-testing.md)（外部边界的双仓对照测试）、[moonbit-dev-guide.md](moonbit-dev-guide.md)（语言与工具链规则 G1–G30）、`docs/moonbit-guide/03-engineering/packages-and-build.md`、`docs/moonbit-guide/03-engineering/publishing.md`、`docs/moonbit-guide/index.md`。
 
 ## 0. 决策速览（先看这张表）
 
@@ -17,7 +17,7 @@
 | mooncakes 账号 / 命名空间 | **已注册 `entropy-cloud`**（2026-12-24）；无组织账号模型 → 项目共享账号持有（凭据保管人登记），不以个人账号发布；发布 module 名第一段必须是 `entropy-cloud` | 必须 |
 | module 名格式 | `entropy-cloud/nop-<kebab-case>`：统一 `nop-` 产品前缀（`entropy-cloud` 是账号不是产品名），如 `entropy-cloud/nop-core`；全局唯一、发布后不改名。清单见 [nop-moonbit-module-map.md](nop-moonbit-module-map.md) | 必须 |
 | package 名格式 | 目录名即包名（不可配置）：`lower_snake_case`（`[a-z][a-z0-9_]*`）；**禁止 `-`、禁止大写开头、禁止通用名**；私有实现放 `internal/` | 必须 |
-| module 内布局 | `source = "src"`；**主包在 `src/`**（`src/moon.pkg` + 实现）；子包放 `src/<pkg>/`；根包可在 `.mbt` 里用 `pub using` 选择性 re-export（可选，facade 不是必需） | 应当 |
+| module 内布局 | `source = "src"`；**主包在 `src/`**（`src/moon.pkg` + 实现）；子包放 `src/<pkg>/`；跨包访问一律显式——消费方 `import` 全路径后用 `@短名` 限定访问；需要门面时由根包手写显式 re-export 包装函数（`pub fn hi() -> @sub.Hi { @sub.hi() }`），类型层面用 `pub type` 别名或显式 newtype 包装；`pub using` 不是合法语法，不用作 re-export 手段 `[V]` | 应当 |
 | 版本号 | SemVer 2.0.0；MoonBit 1.0 发布前**禁止** `>= 1.0.0`，一律 `0.x.y`；每个 module 独立版本；破坏性改动在 `0.x` 下 bump MINOR | 必须 |
 | 后端声明 | I/O 模块显式 `supported_targets`（`native` + classic `wasm`），纯算法模块不限制；每 module 写 `preferred_target`；矩阵落 README | 必须 |
 | License | **首次发布前**给仓库加 `LICENSE` 并在每个发布 `moon.mod` 写 SPDX `license`；建议 Apache-2.0（与 nop-entropy 一致），最终由 owner 决定 | 必须（人类决定） |
@@ -121,7 +121,7 @@ file     = .mbt / .mbt.md 源文件
 - 名字是名词或角色：`value`、`errors`、`ast`、`lexer`、`parser`、`sql_gen`、`registry`、`executor`、`adapter`、`validate`、`state_table`、`mqtt`…；
 - **禁止**通用占位名：`core`、`lib`、`util`、`utils`、`common`、`misc`、`types`（import 后 `@core`、`@util` 无信息量且易与标准库/他库冲突）；确实共享的工具要起领域名（`value`、`dec`、`error_model`）；
 - 私有实现放 `internal/<area>/`（可含 `src` 内子路径），不对外暴露；
-- **module 布局**：发布 module 用 `source = "src"`，**主包就是 `src/` 本身**（`src/moon.pkg` + 实现 `*.mbt`；此时包 id 是 `entropy-cloud/nop-<component>`（如 `entropy-cloud/nop-eql`），不会出现 `entropy-cloud/nop-eql/eql` 这种重复段）；需要拆子包时再放 `src/<pkg>/moon.pkg`；根包可在 `.mbt` 源文件里用 `pub using` 选择性 re-export 子包（可选，`pub using` 不能写在 `moon.pkg` 里）；示例/基准放 `examples/`（是否作为 workspace member 视需要）；
+- **module 布局**：发布 module 用 `source = "src"`，**主包就是 `src/` 本身**（`src/moon.pkg` + 实现 `*.mbt`；此时包 id 是 `entropy-cloud/nop-<component>`（如 `entropy-cloud/nop-eql`），不会出现 `entropy-cloud/nop-eql/eql` 这种重复段）；需要拆子包时再放 `src/<pkg>/moon.pkg`；跨包访问一律显式——消费方 `import` 全路径后用 `@短名` 限定访问（现有约定）；需要门面/facade 时由根包手写显式 re-export 包装函数（如 `pub fn hi() -> @sub.Hi { @sub.hi() }`：跨包函数调用用点语法委托，探针 `@facade.hi()` 形态 `[V]`）；类型层面的跨包别名用 `pub type` 别名或显式 newtype 包装。语法事实 `[V]`：`pub using` 不是合法语法（实测解析错误 "No 'public' visibility for \`using\`"，PB7b/PB7c）；合法的 `using @pkg { … }` 只是包内别名、不产生 re-export，下游访问报 `[4021]`（PB7a/PB7d）。示例/基准放 `examples/`（是否作为 workspace member 视需要）；
 - 参考/演示 module（根 `entropy-cloud/nop-moonbit`）保持现状：`src/lib`、`cmd/main`、`examples/...`。
 
 `moon.pkg` 写法约定：
