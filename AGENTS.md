@@ -42,7 +42,9 @@ Classify the task before acting; then read the matching guide/owner doc first:
 | look up coding / MoonBit / package conventions                          | `docs/architecture/coding-conventions.md` · `moonbit-dev-guide.md` · `nop-moonbit-naming-and-packaging.md`   |
 | follow the default development workflow                                 | `docs/age-guides/application-development-workflow.md`                                                          |
 | name/organise/publish MoonBit modules for the nop port · module map    | `docs/architecture/nop-moonbit-naming-and-packaging.md` · `docs/architecture/nop-moonbit-module-map.md`           |
-| decide what must stay compatible with Nop · migrate Nop tests / add parity tests in both repos | `docs/architecture/nop-compatibility-and-parity-testing.md` |
+| decide the Nop compatibility scope (external REST/GraphQL/DSL/config/data boundaries, not internal class APIs) | `docs/architecture/nop-compatibility-scope.md` |
+| design/extend the Nop compatibility test suite (nop-compat) · case format/runner/submodules | `docs/architecture/nop-compat-suite.md` |
+| contribute/run compatibility tests · audit nop-compat suite evidence | `docs/architecture/nop-compatibility-and-parity-testing.md` |
 
 ## Registered Exemptions
 
@@ -58,7 +60,7 @@ are registered, never hidden.
 2. **Route before code.** No jump from feature request to code while scope is unclear; ambiguity first becomes a requirement/discussion file.
 3. **Plan when the triggers apply** (contract/data/auth/integration/deployment surfaces, multi-module, multi-session, >5 files, ~200+ lines, staged risk). Plans run 2–6 phases, one result surface; a work item is never spread across multiple plans — split the work item instead.
 4. **Independence.** A plan is independently reviewed, executed by an independent subagent, and closure-audited by a different auditor (also distinct from the draft reviewer). Record actual actors in the plan; `node tools/plan-status.mjs --check <plan>` checks receipt pairing/declared independence, not identity authentication. Accepted-plan delivery follows the workflow guide.
-5. **Normative docs stay current-tense.** No changelogs, dated sections, or history narration in architecture/design/context/requirements/age-guides/skills — history goes to `docs/logs/` (enforced by `tools/check-doc-timeliness.mjs` when present).
+5. **Normative docs stay current-tense.** No changelogs, dated sections, or history narration in `AGENTS.md`, `docs/index.md`, architecture/design/context/requirements/age-guides/skills, and their `template/` counterparts — history goes to `docs/logs/` (enforced by `tools/check-doc-timeliness.mjs` when present).
 6. **One fact, one surface.** Work-item status lives only in roadmap checkboxes; plan status only in plan frontmatter; no parallel status ledgers.
 7. **Log after significant changes**, and update the owning doc in the same change — or record why no update was needed. File = `docs/logs/{year}/{month}-{day}.md` for mainline work; work delivered under a roadmap in its own worktree or branch writes `docs/logs/{year}/{month}-{day}-{roadmap-slug}.md` instead (parallel-worktree rule, `docs/age-guides/log-writing.md`). Reverse chronological, append-only.
 8. **Verification is real.** Commands come from `docs/context/project-context.md`; nothing is reported green that was not run; scoped passes are labeled as scoped; placeholders must be filled before any success claim.

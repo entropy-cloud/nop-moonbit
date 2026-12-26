@@ -39,13 +39,13 @@ Review dimensions (answer each explicitly):
 - whether proof and verification cover every acceptance criterion
 - protected areas: the plan must not touch blocked/research-only areas or invent untraceable knowledge
 
-Severity levels: `blocker` (format violation, dishonest closure gate, hidden dependency, downgraded defect), `major` (weak proof strategy, unclear boundary), `minor` (clarity).
+Severity uses the project scale (see `docs/age-guides/audit-execution.md` Finding Format And Disposition): `P0` blocker (format violation, dishonest closure gate, hidden dependency, downgraded defect) / `P1` major (weak proof strategy, unclear boundary) / `P2` minor (clarity) / `P3` nit. Every finding also carries why-new (dedup against existing findings, WIs, and bug notes) and a suggested carrier (roadmap WI / fixing plan / `docs/issues/` record).
 
 Output format (strict):
 - first line: `VERDICT: pass` or `VERDICT: issues`
 - for each issue: numbered, classified `blocking` or `non-blocking`, quoting the exact plan location it concerns
 - findings first, ordered by severity.
-- Severity uses the project scale (see `docs/age-guides/audit-execution.md` Finding Format And Disposition): `P0` blocker / `P1` major / `P2` minor / `P3` nit — keep the domain calibration above, mapped onto this scale. Every finding also carries why-new (dedup against existing findings, WIs, and bug notes) and a suggested carrier (roadmap WI / fixing plan / `docs/issues/` record).
+- Every finding also carries why-new (dedup against existing findings, WIs, and bug notes) and a suggested carrier (roadmap WI / fixing plan / `docs/issues/` record).
 Do not praise the plan unless it changes the risk assessment.
 Review is read-only: do not modify the plan; the coordinator (or you, only where
 the workflow assigns it) records the outcome.

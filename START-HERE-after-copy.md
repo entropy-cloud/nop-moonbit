@@ -1,19 +1,20 @@
 # Start Here After Copy
 
-> Manual fallback for environments without Node. The primary flow is `./install-age.sh /path/to/target "Project Name"` from a clone of the template repo (add `--profile frontend|java|all` for the skills shelf).
+> This repo is a working project, not a template checkout: no installer script
+> is vendored here, and there is nothing to copy further. Set up the toolchain
+> for the stack this project actually uses (MoonBit) with the commands below.
 
 Do this before asking AI to implement features.
 
 ## Required Before First AI Coding
 
-0. **Bootstrap a build skeleton first — earlier than everything below.** These docs
+0. **Bootstrap the real toolchain first — earlier than everything below.** These docs
    treat verification as real (AGENTS.md rule 8): no success may be claimed while
-   `project-context.md` still holds `<fill real command>` placeholders. A brand-new
-   empty project therefore cannot fill them yet, so create the minimum toolchain and
-   one green smoke test first (e.g. `mvn archetype:generate` + one passing JUnit
-   test, `dotnet new` + `dotnet test`, `npm init` + one passing test), then record
-   those real commands in step 1. Skipping this leaves the project stuck at step 1
-   with no legitimate way to report anything green.
+   `project-context.md` still holds placeholders. Install the MoonBit toolchain
+   (`curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash`, then
+   `export PATH="$HOME/.moon/bin:$PATH"`) and get one green check
+   (`moon check --deny-warn`) before recording commands in step 1. Skipping this
+   leaves the project stuck at step 1 with no legitimate way to report anything green.
 
 1. **Fill `docs/context/project-context.md`** — project identity, stack, and the REAL verification commands. As long as these are placeholders, no verification claim may be made (AGENTS.md Verification Baseline).
 2. **Fill `docs/context/codebase-map.md`** — entry points and change routing.
@@ -26,8 +27,8 @@ Do this before asking AI to implement features.
 
 - Follow `docs/age-guides/roadmap-goal-execution.md` for requirement → roadmap → host/agent execution → independent acceptance → one local delivery commit per plan. It also covers research/audit work and pending edits while an agent runs.
 - Write the first roadmap under `docs/roadmaps/` (guide: `docs/age-guides/roadmap-authoring.md`) and create its `docs/plans/<slug>/` directory.
-- Skim `docs/age-guides/change-handoff-checklist.md` — it encodes the historical audit findings this template is designed to prevent.
+- Skim `docs/age-guides/change-handoff-checklist.md` — it encodes the historical audit findings this workflow is designed to prevent.
 
 ## On-Demand Directories
 
-`docs/discussions/`, `docs/input/`, `docs/testing/`, `docs/references/`, `docs/retrospectives/`, `docs/examples/`, `docs/archive/` are NOT created by the copy. Create them when the first real content exists (rules in `doc-organization.md`). Empty shells are the historical root of "template does not match my project".
+`docs/discussions/`, `docs/input/`, `docs/testing/`, `docs/references/`, `docs/retrospectives/`, `docs/examples/`, `docs/archive/` are NOT created up front. Create them when the first real content exists (rules in `doc-organization.md`). Empty shells are the historical root of "template does not match my project".

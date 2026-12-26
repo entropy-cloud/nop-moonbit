@@ -1,7 +1,7 @@
 ---
 id: ISS-0031
 title: "引用守卫把本仓三个现行文档列入「退役基线跳过」名单"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["tools/check-doc-references.mjs"]
 ---
 Next action: 受保护区域（ask first）：删除本仓现行文档与不存在的条目。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+已 `exited`（exited (fixed): RETIRED_BASELINE_DOCS emptied (live docs get full strict checking; nonexistent template leftovers removed); examples/, nop-compat/, cmd/ added to the root-relative prefix tables; empirically 0 unresolvable refs surfaced）。证据：`docs/plans/standalone/2026-12-26-1600-age-tools-guards-plan.md` `## Verification`（无 git commit；交付为工作树，本计划 Non-Goals 声明 no commit/push）。

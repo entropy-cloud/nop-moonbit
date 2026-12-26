@@ -1,5 +1,5 @@
 ---
-name: grillme
+name: nop-grillme
 description: Relentless interview that stress-tests a requirement, plan, or design until every branch of the decision tree is resolved. Use when the user says "grill me", before finalizing a non-trivial plan, or when a requirement is too fuzzy to implement safely.
 ---
 

@@ -19,6 +19,8 @@ jobs:
 
       - name: Install MoonBit toolchain
         uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+        with:
+          version: 0.1.20261207
 
       - name: moon version
         run: moon version --all
@@ -49,3 +51,6 @@ jobs:
 
       - name: doc timeliness
         run: node tools/check-doc-timeliness.mjs
+
+      - name: garbled-text gate
+        run: node tools/check-docs-garbled.mjs --blocking

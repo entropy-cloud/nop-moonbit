@@ -225,27 +225,63 @@ function cmdRoadmap(roadmapPath) {
     process.exit(2);
   }
   const lines = content.split(/\r?\n/);
+  const rel = relative(REPO_ROOT, roadmapPath).split('\\').join('/');
   let inFence = false;
   const open = [];
   let done = 0;
-  for (const line of lines) {
+  // Structural checks promised by docs/age-guides/roadmap-authoring.md:
+  // (a) duplicate work-item ids (first token after the checkbox),
+  // (b) column-0 checkboxes outside `### M<n>` milestone blocks,
+  // (c) milestone headings parse and every work item sits inside a milestone.
+  // Code fences and indented lines never count (unchanged fence-aware rules).
+  const errors = [];
+  const seenWi = new Map();
+  let inMilestone = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (/^\s{0,3}(```|~~~)/.test(line)) {
       inFence = !inFence;
       continue;
     }
     if (inFence) continue;
-    if (/^- \[x\]/.test(line)) done++;
-    else if (/^- \[ \]/.test(line)) open.push(line.replace(/^- \[ \]\s*/, '').trim());
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (heading) {
+      // A milestone block runs from its `### M<n>` heading until the next
+      // heading of any level. Any other heading closes the current block.
+      const m = /^M(\d+)(?![.\d])/.exec(heading[2].trim());
+      inMilestone = Boolean(heading[1] === '###' && m);
+      if (heading[1] === '###' && heading[2].trim().toUpperCase().startsWith('M') && !m)
+        errors.push(`${rel}:${i + 1}: malformed milestone heading (expected "### M<n> — <title>"): ${heading[2].trim()}`);
+      continue;
+    }
+    const isDone = /^- \[x\]/.test(line);
+    const isOpen = !isDone && /^- \[ \]/.test(line);
+    if (!isDone && !isOpen) continue;
+    if (isDone) done++;
+    else open.push(line.replace(/^- \[ \]\s*/, '').trim());
+    const label = line.replace(/^- \[[ x]\]\s*/, '').trim();
+    const wiId = label.split(/\s+/)[0] || '(empty)';
+    if (!inMilestone)
+      errors.push(`${rel}:${i + 1}: work item outside a "### M<n>" milestone block: ${label}`);
+    const prev = seenWi.get(wiId);
+    if (prev !== undefined)
+      errors.push(`${rel}:${i + 1}: duplicate work-item id "${wiId}" (first seen line ${prev})`);
+    else seenWi.set(wiId, i + 1);
   }
   const total = open.length + done;
   const pct = total ? Math.round((done / total) * 100) : 0;
-  console.log(`roadmap: ${relative(REPO_ROOT, roadmapPath).split('\\').join('/')}`);
+  console.log(`roadmap: ${rel}`);
   console.log(
     `work items: ${done}/${total} done (${pct}%)${open.length === 0 && total > 0 ? ' — ALL COMPLETE (run the completion summary per docs/age-guides/roadmap-authoring.md)' : ''}`,
   );
   if (open.length) {
     console.log('remaining:');
     for (const o of open) console.log(`  - [ ] ${o}`);
+  }
+  if (errors.length) {
+    console.error(`structural errors: ${errors.length}`);
+    for (const e of errors) console.error(`  ${e}`);
+    process.exitCode = 2;
   }
 }
 

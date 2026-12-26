@@ -40,7 +40,7 @@ if [ -f tools/check-doc-timeliness.mjs ]; then
 fi
 
 if [ -f tools/check-docs-garbled.mjs ]; then
-  if out=$(node tools/check-docs-garbled.mjs 2>&1); then
+  if out=$(node tools/check-docs-garbled.mjs --blocking 2>&1); then
     printf '%s\n' "$out" | tail -5
   else
     echo "[pre-commit][garbled] DENY:"
@@ -55,7 +55,11 @@ while IFS= read -r -d '' f; do
   case "$f" in
     docs/plans/*.md)
       if [ "$(head -n 1 "$f")" != "---" ]; then
-        echo "[pre-commit][plans] legacy/non-ledger file skipped: $f"
+        echo "[pre-commit][plans] DENY: non-ledger plan file (no frontmatter): $f"
+        echo "  every plan under docs/plans/ must carry ledger frontmatter"
+        echo "  (docs/age-guides/plan-authoring-and-execution.md); legacy files"
+        echo "  are repaired by their carrier (ISS-0016), never silently skipped."
+        fail=1
         continue
       fi
       if [ -f tools/plan-status.mjs ]; then

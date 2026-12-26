@@ -212,6 +212,35 @@ function buildVerdict(occurrences) {
   return { status: 'needs-review', score };
 }
 
+// Adjudicated false positives: stored record files whose flagged occurrences
+// were individually reviewed and confirmed to be intentional text, so the
+// blocking gate starts from a clean baseline without editing frozen records.
+// Each entry carries the adjudication reason; add a file here ONLY after
+// reviewing its occurrences character by character (plan
+// docs/plans/standalone/2026-12-26-1600-age-tools-guards-plan.md Phase 5).
+const ADJUDICATED_FALSE_POSITIVES = new Map([
+  [
+    'docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md',
+    'Greek capital sigma (U+03A3) as summation notation in accounting assertions (U+03A3 debit/credit sums); intentional math semantics, recorded in the doc itself and in moonbit-guide m-6',
+  ],
+  [
+    'docs/logs/2026/12-23-porting-difficulties.md',
+    'Greek sigma (U+03A3) summation notation (U+03A3 debit/credit sums) in a stored log record; adjudicated as intentional math semantics (m-6)',
+  ],
+  [
+    'docs/moonbit-guide/07-porting-difficulties/index.md',
+    'Greek sigma (U+03A3) discussed as heuristic-exception documentation (m-6 备案); intentional content, not garbling',
+  ],
+  [
+    'docs/moonbit-guide/07-porting-difficulties/nop-app-erp/00-inventory.md',
+    'Greek sigma (U+03A3) summation notation in debit/credit balance assertions; intentional math semantics (m-6)',
+  ],
+  [
+    'docs/moonbit-guide/07-porting-difficulties/nop-app-erp/02-voucher-cost-inventory.md',
+    'Greek sigma (U+03A3) summation notation in voucher aggregation assertions; intentional math semantics (m-6)',
+  ],
+]);
+
 async function getTrackedDocFiles() {
   let stdout;
   try {
@@ -337,11 +366,12 @@ async function main() {
     .sort((left, right) => left.file.localeCompare(right.file));
 
   const verdicts = candidates.map((candidate) => {
+    const adjudicated = ADJUDICATED_FALSE_POSITIVES.get(candidate.file);
     const verdict = buildVerdict(candidate.occurrences);
     return {
       file: candidate.file,
       scannedFileCount: trackedFiles.length,
-      status: verdict.status,
+      status: adjudicated ? 'adjudicated-false-positive' : verdict.status,
       score: verdict.score,
       occurrenceCount: candidate.occurrenceCount,
       occurrenceTypes: candidate.occurrenceTypes,
@@ -359,10 +389,19 @@ async function main() {
     buildSummary(trackedFiles.length, candidates, verdicts),
   );
 
-  const likelyCount = verdicts.filter((item) => item.status === 'likely-garbled').length;
+  const likelyCount = verdicts.filter(
+    (item) =>
+      item.status === 'likely-garbled' && !ADJUDICATED_FALSE_POSITIVES.has(item.file),
+  ).length;
+  const adjudicatedCount = verdicts.filter(
+    (item) => item.status === 'adjudicated-false-positive',
+  ).length;
   console.log(`[check-docs-garbled] Scanned ${trackedFiles.length} docs files`);
   console.log(`[check-docs-garbled] Candidate files: ${candidates.length}`);
   console.log(`[check-docs-garbled] Likely garbled: ${likelyCount}`);
+  console.log(
+    `[check-docs-garbled] Adjudicated false positives (recorded allowlist): ${adjudicatedCount}`,
+  );
   console.log(`[check-docs-garbled] Reports written to ${toRelativePath(outputDir)}`);
   console.log(
     '[check-docs-garbled] Heuristic diagnostic, not proof of clean encoding. Blocking only with --blocking.',

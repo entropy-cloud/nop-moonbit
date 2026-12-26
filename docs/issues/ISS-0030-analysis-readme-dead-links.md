@@ -1,7 +1,7 @@
 ---
 id: ISS-0030
 title: "docs/analysis/README.md 两条死链，且该目录不在任何引用守卫范围内"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/analysis/README.md", "tools/check-doc-references.mjs"]
 ---
 Next action: 删除死链、补登现有分析；把 docs/analysis 加入 DOC_ROOTS（受保护区域，ask first）。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+已 `exited`（exited (fixed): the two dead links are removed from docs/analysis/README.md, 2026-12-22-moonbit-porting-candidates.md is indexed, and docs/analysis is in DOC_ROOTS (guard: 165 docs, 0 failures)）。证据：`docs/plans/standalone/2026-12-26-1600-age-tools-guards-plan.md` `## Verification`（无 git commit；交付为工作树，本计划 Non-Goals 声明 no commit/push）。

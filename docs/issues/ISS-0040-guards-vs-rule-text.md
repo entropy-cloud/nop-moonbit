@@ -1,7 +1,7 @@
 ---
 id: ISS-0040
 title: "守卫行为与规则表述不一致（garbled 永不阻断、Hard Rule 5 范围、consumer-ledger 未记载语法）"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["AGENTS.md", "tools/check-docs-garbled.mjs", "START-HERE-after-copy.md"]
 ---
 Next action: 逐条修订；garbled 是否改为阻断、Hard Rule 5 是否改写由人工裁决（受保护区域）。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+已 `exited`（exited (fixed): garbled gate is blocking at pre-commit and CI with a recorded adjudicated-false-positive allowlist (5 candidates adjudicated), pre-commit hard-rejects non-ledger plan files, consumer-ledger validates hold↔held, Hard Rule 5 scope aligned to the timeliness tool, and the listed nit drift fixed）。证据：`docs/plans/standalone/2026-12-26-1600-age-tools-guards-plan.md` `## Verification`（无 git commit；交付为工作树，本计划 Non-Goals 声明 no commit/push）。

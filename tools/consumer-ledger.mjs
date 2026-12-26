@@ -124,6 +124,12 @@ export function interpretPlan(text) {
   const structural = [...doc.errors];
   const rawStatus = typeof fm.status === 'string' ? fm.status : '(missing)';
   if (!STATUSES.includes(rawStatus)) structural.push('invalid status');
+  // `hold` is present exactly when `status: held`
+  // (docs/age-guides/plan-authoring-and-execution.md Frontmatter Field Table).
+  if (rawStatus === 'held' && typeof fm.hold !== 'string')
+    structural.push('held requires a hold reason string');
+  if (rawStatus !== 'held' && fm.hold !== undefined)
+    structural.push('hold field present without status held');
   for (const key of ['mission', 'work-item'])
     if (typeof fm[key] !== 'string' || !fm[key].trim())
       structural.push(`missing ${key} (standalone: mission=standalone, work-item=local:<task-id>)`);

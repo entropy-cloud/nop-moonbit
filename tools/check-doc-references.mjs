@@ -7,6 +7,7 @@ const ENGINE_ROOT = 'tools/mission-driver';
 export const DOC_ROOTS = [
   'docs/architecture',
   'docs/design',
+  'docs/analysis',
   'docs/references',
   'docs/context',
   'docs/age-guides',
@@ -16,48 +17,22 @@ export const DOC_ROOTS = [
   '.agents/skills',
 ];
 export const DOC_FILES = ['AGENTS.md', 'docs/index.md'];
-// Retired-baseline docs: these documents describe checkouts that are not part
-// of this template repo — the retired mission-driver engine baseline (see
-// docs/design/age-autonomy/06-engine-retirement-checklist.md), the external
-// nop-age plugin / DSH-host repositories, or as-designed bundles that were
-// never vendored here. References in these docs get one extra resolution root
+// Retired-baseline docs: documents that describe checkouts outside this repo
+// (an external engine/plugin/host checkout) get one extra resolution root
 // (ENGINE_ROOT) and, when they still cannot be resolved in-repo, are counted
 // as `retired` skips instead of failures. References that DO resolve (in the
 // repo or under ENGINE_ROOT) are still verified normally, and every other
 // doc keeps full strict checking — a broken first-party reference outside
 // this list still fails the check.
+//
+// This repo keeps the list EMPTY: every doc it used to carry is either a live
+// first-party document of THIS repo (full strict checking applies) or does
+// not exist here (nothing to exempt). An entry may be re-added only for a
+// file that exists in this repo AND whose unresolvable references point at a
+// genuinely external checkout, with a reason text describing THIS repo's
+// situation (docs/plans/standalone/2026-12-26-1600-age-tools-guards-plan.md
+// Phase 4).
 export const RETIRED_BASELINE_DOCS = {
-  'docs/architecture/dsh-plugin-packaging.md':
-    'describes the external nop-age plugin checkout layout (src/, scripts/, test/, packages/ of the DSH plugin repo), not this template',
-  'docs/architecture/module-boundaries.md':
-    'mixed engine/external-checkout baseline for the retired mission-driver engine',
-  'docs/architecture/system-baseline.md':
-    'retired engine system baseline; remaining unresolvable refs point at external DSH host checkout',
-  'docs/architecture/template-vs-realproject-boundary.md':
-    'references source-checkout-only files (template/ overlay) absent from this template repo',
-  'docs/context/codebase-map.md':
-    'maps engine + external DSH plugin checkouts alongside this template',
-  'docs/context/project-context.md':
-    'context snapshot references retired-engine and external DSH internals',
-  'docs/design/age-autonomy/02-rule-law.md': 'retired engine rule-law internals',
-  'docs/design/age-autonomy/03-supervisor.md':
-    'retired engine supervisor internals (external-plugin variant paths)',
-  'docs/design/age-autonomy/06-engine-retirement-checklist.md':
-    'historical retirement checklist pointing into the retired engine checkout',
-  'docs/design/dsh-plugin-integration.md':
-    'as-designed DSH plugin integration doc for the external plugin repo',
-  'docs/design/dsh-routing-with-failover.md':
-    'references external nop-age plugin frontend files (RunList.vue etc.)',
-  'docs/design/multi-plugin-dsh-architecture.md':
-    'as-designed multi-plugin architecture for the external plugin repo',
-  'docs/references/dsh-internals-guide.md':
-    'line refs into the external DSH host checkout (packages/core/... etc.), not vendored here',
-  'docs/references/dsh-plugin-development-guide.md':
-    'references the external nop-age plugin checkout',
-  'docs/requirements/mission-driver-convergence-and-cost-optimization.md':
-    'historical requirements doc for the retired engine',
-  'docs/skills/common/design-doc-audit-prompt.md':
-    'generic audit prompt example paths (not this repo)',
 };
 const retiredReason = (file) => RETIRED_BASELINE_DOCS[file];
 const lineRefPattern =
@@ -250,7 +225,7 @@ export async function checkReferences(root, options = {}) {
         const rootRelative =
           kind === 'source' ||
           target === 'AGENTS.md' ||
-          /^(?:docs|tools|template|src|lib|tests|packages|apps|plugin|missions|\.agents|\.github|\.githooks)\//.test(
+          /^(?:docs|tools|template|src|lib|tests|packages|apps|plugin|missions|examples|nop-compat|cmd|\.agents|\.github|\.githooks)\//.test(
             target,
           );
         const relative = target.startsWith('/')
@@ -269,9 +244,10 @@ export async function checkReferences(root, options = {}) {
         // First-party prefixes (docs/, tools/, template/, ...) resolve only
         // against the repo root so a genuinely broken first-party reference
         // can never be masked by an unrelated engine file with the same name.
-        const firstPartyPrefix = /^(?:docs|tools|template|\.agents|\.github|\.githooks)\//.test(
-          target,
-        );
+        const firstPartyPrefix =
+          /^(?:docs|tools|template|examples|nop-compat|cmd|\.agents|\.github|\.githooks)\//.test(
+            target,
+          );
         if (!found && !target.startsWith('/') && !firstPartyPrefix) {
           const engineHit = await resolveUnderEngineRoot(target);
           if (engineHit) {

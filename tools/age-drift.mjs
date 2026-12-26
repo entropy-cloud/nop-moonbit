@@ -37,8 +37,10 @@ export function readOrigin(target) {
   const path = safePath(target, ORIGIN_FILE);
   if (!existsSync(path)) return null;
   const origin = JSON.parse(readFileSync(path, 'utf8'));
+  // Schema 1 (AGE 0.1) and schema 2 (AGE 0.2, the shipped baseline) are both
+  // valid; anything else is rejected.
   if (
-    origin.schema !== 1 ||
+    (origin.schema !== 1 && origin.schema !== 2) ||
     !/^[a-f0-9]{64}$/.test(origin.sourceHash) ||
     !origin.options ||
     typeof origin.options.withPi !== 'boolean' ||
