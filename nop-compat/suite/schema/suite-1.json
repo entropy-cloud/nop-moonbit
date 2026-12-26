@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nop-compat-suite/schema/suite-1.json",
+  "title": "nop-compat suite manifest (suite.json), format nop-compat-suite/1",
+  "description": "Normative schema for the nop-compat suite manifest. Owner constraints: docs/architecture/nop-compat-suite.md §3.1 (layout), §5 (comparator catalogue), §7 (suiteVersion/digest). Strict JSON only: UTF-8, no comments, no JSON5 features, no trailing commas. The suite manifest never records per-case execution status; results live only in reports. suiteDigest is computed over every file under suite/ except suite.json itself: hex(SHA-256) over the concatenation, in lexicographic order of relative paths, of len(path) || 0x00 || path || 0x00 || len(bytes) || 0x00 || bytes, where len is the decimal ASCII byte count and relative paths use '/' separators.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "suiteVersion",
+    "caseSchema",
+    "surfaces",
+    "comparators",
+    "drivers",
+    "cases",
+    "suiteDigest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "nop-compat-suite/1",
+      "description": "Format discriminator of this manifest."
+    },
+    "suiteVersion": {
+      "$comment": "Independent SemVer of the suite corpus (owner §7).",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "caseSchema": {
+      "const": "nop-compat-case/1",
+      "description": "Case format version this suite binds its cases to."
+    },
+    "surfaces": {
+      "description": "Declared external surfaces of the suite (owner §1). Subset declaration must keep the frozen order.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "http",
+          "graphql",
+          "rpc",
+          "dsl",
+          "config",
+          "storage",
+          "format",
+          "protocol",
+          "cli"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "comparators": {
+      "description": "Comparator catalogue available to case steps (owner §5).",
+      "type": "array",
+      "items": {
+        "enum": [
+          "json-normalized",
+          "text-exact",
+          "bytes-exact",
+          "numeric-close"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "drivers": {
+      "description": "Driver contract entries, one per surface/feature; filled per-surface by later work items. No executable code belongs here.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["surface", "feature", "contract"],
+        "properties": {
+          "surface": { "$ref": "#/definitions/surface" },
+          "feature": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+            "description": "Feature name; for dsl this is the DSL type (e.g. xdef, xpl)."
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^drivers/[^/]+/[^/]+\\.md$",
+            "description": "Contract document path relative to suite/, must not escape suite/."
+          }
+        }
+      }
+    },
+    "cases": {
+      "description": "Authoritative registry of active cases. Must stay bidirectionally consistent with the cases/ directory tree: every cases/<surface>/<feature>/<scenario>/ directory with a case.json is listed here, and every listed path exists with a case.json. Paths are derived from and must equal the case id <surface>:<feature>#<scenario>.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path"],
+        "properties": {
+          "id": { "$ref": "#/definitions/caseId" },
+          "path": {
+            "type": "string",
+            "pattern": "^cases/[^\\0]+",
+            "description": "Directory path relative to suite/, must equal cases/<surface>/<feature>/<scenario> derived from id."
+          }
+        }
+      }
+    },
+    "suiteDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Content digest of all suite/ files except this manifest (frozen algorithm in the description of this schema)."
+    }
+  },
+  "definitions": {
+    "surface": {
+      "enum": [
+        "http",
+        "graphql",
+        "rpc",
+        "dsl",
+        "config",
+        "storage",
+        "format",
+        "protocol",
+        "cli"
+      ]
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^(http|graphql|rpc|dsl|config|storage|format|protocol|cli):[A-Za-z0-9_][A-Za-z0-9_.-]*#[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Frozen id shape <surface>:<feature>#<scenario>; scenario is lowercase kebab-case. Ids are stable once active and never renamed or reused."
+    }
+  }
+}

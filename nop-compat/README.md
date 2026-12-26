@@ -10,7 +10,7 @@
 
 ## 当前状态
 
-- 规范与目录骨架已建立：`suite/` 下 `schema/`、`drivers/`、`cases/`、`templates/case/` 四个目录已落位（各含一行职责 README）；**尚无 active cases、schema 实现或可运行 runner**（由 roadmap 追踪）。`suite.json` 与 case.json 模板内容由 WI2 冻结，暂不落盘。
+- 套件格式 v1 已冻结：`suite/schema/{suite-1,case-1,report-1}.json`（JSON Schema draft-07 规范文档）、`suite/suite.json`（v0.1.0，surface 全集、comparator 目录、`suite.json` 内容摘要）、孵化期校验器 `tools/validate-suite.mjs`（严格 JSON 诊断 + 结构/ID/路径/摘要校验 + `--test` 自测）已落地；**仍无 active cases、driver 契约实体或可运行 runner**（由 roadmap 追踪）。
 - 设计/契约：见 `docs/architecture/nop-compat-suite.md`（格式、子模块/目录、record/verify、迁移）。
 - 兼容范围：`docs/architecture/nop-compatibility-scope.md`。
 - 使用/贡献/审核流程：`docs/architecture/nop-compatibility-and-parity-testing.md`。
@@ -22,12 +22,13 @@
 ```text
 nop-compat/
 ├── README.md       # 本文件
-├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：schema/drivers/cases/templates 目录已落位（各含职责 README）；suite.json 与 case 模板由 roadmap WI2 冻结
-│   ├── schema/     # JSON Schema 区（WI2 冻结）
-│   ├── drivers/    # per-surface/feature driver 语义契约
+├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：suite.json v0.1.0、schema/{suite-1,case-1,report-1}.json 已落地；cases 仍为空
+│   ├── schema/     # JSON Schema draft-07 规范文档（WI2 冻结：suite/case/report）
+│   ├── drivers/    # per-surface/feature driver 语义契约（契约文档格式 §a–§d 已冻结，内容归 WI9/WI10/WI14）
 │   ├── inventories/ # 固定 Nop commit 内置模型/DSL 全量清单（WI14 交付）
 │   ├── cases/      # active cases 区（只放完整 active case；当前为空）
-│   └── templates/case/ # 新 case 空白模板区（模板内容归 WI2）
+│   └── templates/case/ # 新 case 空白模板区（格式指针已更新，模板实体按需复制手写）
+├── tools/          # 孵化期套件校验工具（validate-suite + 自测；不随语料迁入 Nop，见其 README）
 ├── runner/         # MoonBit 侧 suite runner 与 adapter（本仓消费实现，不随 corpus 迁入 Nop）
 └── recorder/nop/   # 孵化期临时 Nop 参考 record/verify 工具（生成候选 expected / 跑 Nop 基线；迁移后由 nop-compat-nop 接管）
 ```

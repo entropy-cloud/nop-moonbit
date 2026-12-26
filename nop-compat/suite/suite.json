@@ -1,0 +1,25 @@
+{
+  "schema": "nop-compat-suite/1",
+  "suiteVersion": "0.1.0",
+  "caseSchema": "nop-compat-case/1",
+  "surfaces": [
+    "http",
+    "graphql",
+    "rpc",
+    "dsl",
+    "config",
+    "storage",
+    "format",
+    "protocol",
+    "cli"
+  ],
+  "comparators": [
+    "json-normalized",
+    "text-exact",
+    "bytes-exact",
+    "numeric-close"
+  ],
+  "drivers": [],
+  "cases": [],
+  "suiteDigest": "adca8d57f8c30ee1417b6c7135e473a8eb1e940ff867e3dab7c926bcc4387423"
+}

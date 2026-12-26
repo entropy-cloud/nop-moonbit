@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nop-compat-suite/schema/report-1.json",
+  "title": "nop-compat verification report, format nop-compat-report/1",
+  "description": "Normative schema for suite verification reports (owner §7). Status vocabulary is closed: pass | fail | not-run | error. pass = executed and expected/assertions/codeChecks all satisfied; fail = executed and expectation not met; not-run = not executed, reason is mandatory and drawn from host-unavailable | unsupported-backend | missing-capability (optional detail); error = runner/adapter/schema failure, no valid verdict possible. not-run and error never count as passed. Case-level aggregation over steps, and suite-level aggregation over cases, use the frozen priority fail > error > not-run > pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "suiteVersion",
+    "suiteDigest",
+    "results",
+    "summary"
+  ],
+  "properties": {
+    "schema": { "const": "nop-compat-report/1" },
+    "suiteVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "suite.json suiteVersion this report was produced against (owner §7: consumers must record it)."
+    },
+    "suiteDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "suite.json suiteDigest of the corpus this report was produced against."
+    },
+    "results": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/caseResult" }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "fail", "not-run", "error", "status"],
+      "properties": {
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "not-run": { "type": "integer", "minimum": 0 },
+        "error": { "type": "integer", "minimum": 0 },
+        "status": {
+          "enum": ["pass", "fail", "not-run", "error"],
+          "description": "Aggregated suite status by frozen priority fail > error > not-run > pass; pass only when every result passed."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "status": {
+      "enum": ["pass", "fail", "not-run", "error"]
+    },
+    "reason": {
+      "enum": ["host-unavailable", "unsupported-backend", "missing-capability"],
+      "description": "Mandatory exactly when status is not-run; forbidden otherwise."
+    },
+    "caseResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(http|graphql|rpc|dsl|config|storage|format|protocol|cli):[A-Za-z0-9_][A-Za-z0-9_.-]*#[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "status": { "$ref": "#/definitions/status" },
+        "reason": { "$ref": "#/definitions/reason" },
+        "detail": {
+          "type": "string",
+          "description": "Optional human-readable detail (e.g. missing host, unsupported backend name)."
+        },
+        "steps": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/stepResult" }
+        }
+      }
+    },
+    "stepResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/definitions/status" },
+        "reason": { "$ref": "#/definitions/reason" },
+        "detail": { "type": "string" }
+      }
+    }
+  }
+}

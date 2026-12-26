@@ -14,7 +14,7 @@ audit-rounds: 0
 ### M1 — 套件内核与首期纵切
 
 - [x] WI1 建立 `nop-compat/` 孵化模块骨架与目录契约（`suite/`、`runner/`、`recorder/nop/`、README、与已发布 `nop-*` runtime module 的隔离边界；当前仅文档骨架，补实际目录/manifest 落位与仓库路由） (Owner: `docs/architecture/nop-compat-suite.md` §2–§3; Deliverable: `nop-compat/` 骨架)
-- [ ] WI2 冻结 `nop-compat` 套件格式 v1 与校验：严格 JSON 的 `suite.json`/`case.json`（ID `<surface>:<feature>#<scenario>`、目录映射、steps/bindings、输入/期望、断言、codeChecks、driver 契约、报告）schema + validator（含 ID/路径/摘要校验与错误诊断）；元数据不使用 JSON5 特性，输入/期望保持原格式可复用 (Owner: `docs/architecture/nop-compat-suite.md` §4–§7; Deliverable: `nop-compat/suite/schema/` + validator/self-tests; deps: WI1)
+- [x] WI2 冻结 `nop-compat` 套件格式 v1 与校验：严格 JSON 的 `suite.json`/`case.json`（ID `<surface>:<feature>#<scenario>`、目录映射、steps/bindings、输入/期望、断言、codeChecks、driver 契约、报告）schema + validator（含 ID/路径/摘要校验与错误诊断）；元数据不使用 JSON5 特性，输入/期望保持原格式可复用 (Owner: `docs/architecture/nop-compat-suite.md` §4–§7; Deliverable: `nop-compat/suite/schema/` + validator/self-tests; deps: WI1)
 - [ ] WI3 实现 MoonBit suite runner 核心：读取/校验固定套件、执行步骤与显式绑定、json/text/bytes 比较器与声明式断言、结果/报告模型、adapter SPI；不支持运行期文件的 后端提供由同一 suite 生成的编译期嵌入/表并校验 hash/ID（不手改） (Owner: `docs/architecture/nop-compat-suite.md` §3.2、§5、§7; Deliverable: `nop-compat/runner/`; deps: WI2)
 - [ ] WI4 首个可用纵切与孵化期 Nop 参考 record/verify 工具：固定 Nop commit/命令/配置/时钟，实现 `nop-compat/recorder/nop/` 的 record（候选 expected 录制/暂存/摘要，不直接覆盖 active expected）与 verify（只读 suite，按统一 comparator/assertion 合约跑 Nop 基线并输出统一状态报告）两模式，均不进端口 runner；选取 1 个 `dsl`（如 XDef 继承加载）+ 1 个 `graphql` 外部 case，审核后落 `input/`、`expected/` 与声明式断言；MoonBit runner adapter 只读 verify；形成可复制的 record/审核/锁定操作说明 (Owner: `docs/architecture/nop-compat-suite.md` §2、§4–§6; Deliverable: `nop-compat/recorder/nop/`（record+verify）+ `nop-compat/suite/cases/{dsl,graphql}/...` + Nop record 流程记录; deps: WI3)
 
@@ -67,7 +67,7 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- `nop-compat/` 已在 `nop-moonbit` 建立孵化目录骨架：`README.md`、`suite/README.md`（含 `inventories/README.md`）、`runner/README.md`、`recorder/nop/README.md`，以及 `suite/{schema,drivers,cases,templates/case}/` 四个已落位目录（各含一行职责 README；`suite.json` 与 case.json 模板内容由 WI2 冻结）；**尚无 active cases、schema/validator 或可运行 runner/record-verify 工具**，它们由本 roadmap 的 WIs 交付。
+- `nop-compat/` 已在 `nop-moonbit` 冻结套件格式 v1：`suite/schema/{suite-1,case-1,report-1}.json`（draft-07 规范文档）、`suite/suite.json`（v0.1.0 + 内容摘要）与孵化期校验器 `nop-compat/tools/validate-suite.mjs`（严格 JSON 诊断、结构/ID/路径/摘要/双向一致性校验 + `node --test` 自测）已落地；`drivers/README.md` 已冻结契约文档格式（§a–§d）；**仍无 active cases、driver 契约实体、runner 或 record-verify 工具**，它们由本 roadmap 的后续 WIs 交付。
 - `docs/architecture/nop-compat-suite.md` 已定义格式/目录/子模块/持续演进/迁移目标；`nop-compatibility-and-parity-testing.md` 已将验收权威切到 `nop-compat` 套件；`nop-compatibility-scope.md` 定义了只测外部边界（不含 `XNode`/内部类方法）。
 - `nop-entropy` 平台侧暂未修改（尚未在平台仓创建 Maven 模块或 roadmap）；套件成熟后按 WI20 迁移并创建 Nop 平台侧 roadmap/设计沉淀。
 - 当前现有 Nop 参考实现/原型资产见 `docs/moonbit-guide/` 与 `examples/`；兼容性 case 必须以固定 Nop 参考版本的 record 为准，不能把示例测试直接当兼容证据。
