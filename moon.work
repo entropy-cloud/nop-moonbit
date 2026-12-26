@@ -5,4 +5,5 @@ members = [
   "modules/nop-delta",
   "modules/nop-state-machine",
   "modules/nop-mqtt-codec",
+  "modules/nop-graphql-schema",
 ]

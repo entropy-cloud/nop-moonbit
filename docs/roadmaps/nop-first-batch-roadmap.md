@@ -23,7 +23,7 @@ audit-rounds: 0
 - [x] WI6 `nop-delta`：提升 schema 感知 Delta 合并（`ModelTable`/`FieldDef`/`DeltaLayer`/`merge_delta`/`check_write`） (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/01-domain-model-and-delta.md`; Deliverable: `modules/nop-delta/`; deps: WI2)
 - [x] WI7 `nop-state-machine`：提升数据驱动 `StateTable`、`PredicateRegistry`、`PermissionTable` (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-erp/03-state-machine-and-auth.md`, `docs/moonbit-guide/05-nop-platform/workflow-engine.md`; Deliverable: `modules/nop-state-machine/`; deps: WI4)
 - [x] WI8 `nop-mqtt-codec`：提升 MQTT v3.1.1 帧编解码、PUBLISH 负载校验与 topic 匹配/ACL (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing.md`; Deliverable: `modules/nop-mqtt-codec/`; deps: WI2)
-- [ ] WI9 `nop-graphql-schema`：提升 GraphQL SDL 子集 lexer/parser/AST/printer (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/08-web-frameworks/09-graphql-schema.md`; Deliverable: `modules/nop-graphql-schema/`; deps: WI2)
+- [x] WI9 `nop-graphql-schema`：提升 GraphQL SDL 子集 lexer/parser/AST/printer (Owner: `docs/architecture/nop-moonbit-module-map.md` §2; Evidence: `docs/moonbit-guide/08-web-frameworks/09-graphql-schema.md`; Deliverable: `modules/nop-graphql-schema/`; deps: WI2)
 
 ### M3 — 阶段审核与修复（离线核心）
 
