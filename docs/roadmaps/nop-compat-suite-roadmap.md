@@ -20,7 +20,7 @@ audit-rounds: 0
 
 ### M2 — 阶段审核与修复（内核/首期）
 
-- [ ] WI5 独立深度审核（阶段 1：M1 交付的格式/schema、runner、首期 case 与 Nop record 口径）：冷启动独立审计者（非本 roadmap 执行者）检查外部边界合规、输入/期望可复用性、comparator/断言语义、record/verify 单向性与 Nop order 事实；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI4)
+- [x] WI5 独立深度审核（阶段 1：M1 交付的格式/schema、runner、首期 case 与 Nop record 口径）：冷启动独立审计者（非本 roadmap 执行者）检查外部边界合规、输入/期望可复用性、comparator/断言语义、record/verify 单向性与 Nop order 事实；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI4)
 - [ ] WI6 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI5)
 - [ ] WI7 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对格式/runner/首期 case 做对抗式审查，专找标准清单之外的风险（格式歧义、跨语言比较漂移、record 污染、input/expected 不可复用、code check 泄漏）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI6)
 - [ ] WI8 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI7)
@@ -99,4 +99,6 @@ graph LR
 
 ## Deep Audit Record
 
-(empty)
+- dispatch audit #audit-20261227-2026-12-27-0800-wi5-stage1-deep-audit-plan-1-60a9d317 to wi5cs-auditor
+- accepted #audit-20261227-2026-12-27-0800-wi5-stage1-deep-audit-plan-1-60a9d317 findings=items: P2 1（F-1 recorder compare.mjs 经 JSON.parse Double 丢失数字词面——>2^53 词面在 Nop verify 路径违反 owner §5 词面精确口径 → carrier WI6）+ P3 4（断言短名 vs owner 全名（WI2）；numeric-close NaN/signed-zero/多容差分支未直测（WI3）；>9 位指数词面两实现均报 invalid（WI3）；record/verify exit-code 约定差异无 README 对照（WI4）——均既有登记现实确认，无新 carrier）；verdict pass（P0 0 / P1 0），报告冻结；WI5 按 accept-then-tick 勾选
+  > Provenance: docs/audits/2026/2026-12-27-0800-wi5-stage1-deep-audit.md（wi5cs-auditor 冷启动独立审计，未复用本仓其他审核 actor）。七面清单全绿：外部边界无泄漏（XNode 仅出现在 driver 契约禁止条款）；input xdef 与 Nop 上游逐字节一致（sha256 8acbb808…）；两实现 comparator/断言语义逐行比对除 F-1 外一致、自测抽样非 tautology；record 只写 staging（gitignored）、verify 只读 + digest 交叉核对、runner 零写路径；Nop 事实链真实（HEAD 7154bbd951、jar 在位、/tmp 基线报告 pass=2 + digest 628cd713… 一致、graphql 401 信封无时间戳/jwt/随机字段）；格式四面（suite.json/schema/validator/README）同口径、embed digest 同源实测；门禁独立复跑全 exit 0（wasm 543 / js 506 / wasm-gc 500+4 / native 546+2）。WI6 修复范围预判：recorder 词面保留解析（或显式裁决子范围 + 全测试注记）。
