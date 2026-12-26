@@ -45,7 +45,7 @@ audit-rounds: 0
 ### M6 — 集成、审核与修复
 
 - [x] WI18 把示例/原型切换到正式 module 的 import，并按 module map §7 的抽取清单移除重复的本地实现 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Deliverable: `examples/` 的 import/调用切换; deps: WI4, WI5, WI6, WI7, WI8, WI9, WI14, WI15, WI16, WI17)
-- [ ] WI19 跨模块一致性与发布就绪复核：逐 module 跑 `moon publish --dry-run`、核对支持后端矩阵与测试可迁移性口径，登记遗留项 (Owner: `docs/architecture/nop-moonbit-module-map.md` §7; Deliverable: 一致性与发布就绪复核记录; deps: WI1, WI3, WI18)
+- [x] WI19 跨模块一致性与发布就绪复核：逐 module 跑 `moon publish --dry-run`、核对支持后端矩阵与测试可迁移性口径，登记遗留项 (Owner: `docs/architecture/nop-moonbit-module-map.md` §7; Deliverable: 一致性与发布就绪复核记录; deps: WI1, WI3, WI18)
 - [ ] WI20 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 10 个 module、示例切换与发布基线，检查 owner-doc 契约保真、跨模块一致性、测试/验证真实性、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI19)
 - [ ] WI21 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI20)
 - [ ] WI22 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI21)
