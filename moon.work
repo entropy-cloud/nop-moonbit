@@ -4,4 +4,5 @@ members = [
   "modules/nop-eql",
   "modules/nop-delta",
   "modules/nop-state-machine",
+  "modules/nop-mqtt-codec",
 ]
