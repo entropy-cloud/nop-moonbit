@@ -7,4 +7,5 @@ members = [
   "modules/nop-mqtt-codec",
   "modules/nop-graphql-schema",
   "modules/nop-xlang",
+  "modules/nop-timeseries-query",
 ]
