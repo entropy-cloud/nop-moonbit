@@ -14,6 +14,10 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | Library package | `src/lib/` | `backoff.mbt` + blackbox `backoff_test.mbt` + whitebox `backoff_wbtest.mbt` | 2026-12-21 | high |
 | Executable package | `cmd/main/` | imports `entropy-cloud/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` | 2026-12-21 | high |
 | Verified examples | `examples/<topic>/` | `basics`, `traits`, `errors`, `testing`, `concurrency`, `js_interop`, `c_ffi`, `packages/{lib,app}` + 嵌套 module `registry`（`find examples -name moon.pkg` 为准）；每个都是带内联测试的包 | 2026-12-21 | high |
+| Web-framework packages | `examples/web/` | 6+ 包（minimal_http、pg_crud、graphql_exec、graphql_schema、http_router_wasm_probe、fullstack_notes/{server,browser,notes}）；真 PostgreSQL 集成测试（env 门控）+ wasm/js 探针；注意各 `moon.pkg` 的 `supported_targets` 声明 | 2026-12-26 | high |
+| Prototype packages | `examples/prototypes/` | 8+ 包（delta_merge、doc_meta、enum_vm、eql_subset、mqtt_codec、porting_verify、state_machine、ts_query、value_and_errors）；first-batch 提升源 | 2026-12-26 | high |
+| Parser walkthrough | `examples/parser_walkthrough/` | 分阶段解析器教学样例 | 2026-12-26 | high |
+| Compatibility suite | `nop-compat/` | recorder/runner/suite——跨实现 Nop 兼容套件孵化区；owner doc `docs/architecture/nop-compat-suite.md` | 2026-12-26 | high |
 | Audit probes | `examples/audit_probes/` | nested module (root `moon` commands skip it); 41 probes backing the docs/design deep audit, several intentionally broken; rerun with `../../examples/audit_probes/run-all.sh`; never `moon fmt` the whole module | 2026-12-26 | high |
 | AI development guide | `docs/architecture/moonbit-dev-guide.md` | normative MoonBit practice; rule ids G1–G30 | 2026-12-21 | high |
 | Guide verification | `docs/references/moonbit-guide-verification.md` | rule → example → command mapping | 2026-12-21 | high |
@@ -33,6 +37,7 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | Add a dependency | `moon add owner/pkg` | `moon.mod` import block | `moon check --deny-warn` | 2026-12-21 | high |
 | Change toolchain/backend assumptions | `moon.mod` (`preferred_target`) | `docs/context/project-context.md`, guide §7 | `moon test --target all` | 2026-12-21 | high |
 | Change AGE doc guards | `tools/*.mjs` | pre-commit hook, CI `age-docs` job | `node tools/check-doc-references.mjs` etc. | 2026-12-21 | high |
+| Add or change a nop-compat case | `nop-compat/suite/`（资源）+ `nop-compat/runner/`（消费） | owner doc `docs/architecture/nop-compat-suite.md`、`docs/roadmaps/nop-compat-suite-roadmap.md` | suite runner 实跑 + `node tools/check-doc-references.mjs` | 2026-12-26 | high |
 | Update roadmap/plan status | `docs/roadmaps/`, `docs/plans/` | `docs/age-guides/roadmap-authoring.md` | `node tools/plan-status.mjs --roadmap <file>` | 2026-12-21 | high |
 
 ## Large Or Fragile Files

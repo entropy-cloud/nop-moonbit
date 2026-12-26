@@ -12,7 +12,7 @@ AI-authored or AI-modified docs, including owner docs, cannot be used as evidenc
 
 ## Autonomy Levels
 
-Use these labels on backlog/roadmap work items (they are per-item, not a global field in `project-context.md`):
+Use these labels on roadmap work items (they are per-item inline annotations, not a global field in `project-context.md`):
 
 - `implement` - AI may implement after reading the listed requirement, owner doc, and verification commands.
 - `plan-first` - AI may draft or update the plan, but implementation waits for plan audit and any protected-area approval required by the table below.
@@ -21,6 +21,8 @@ Use these labels on backlog/roadmap work items (they are per-item, not a global 
 - `blocked` - AI must not proceed until the blocker is resolved in files or by human confirmation.
 
 The default level is `implement` for work items with no explicit label. The default is gated by documentation freshness (`project-context.md`) and the Protected Areas below. A human may tighten the project default by editing this file; AI may tighten (never loosen) it based on evidence.
+
+Sanctioned write slot for autonomy labels: an autonomy label is written as an inline annotation at the end of the roadmap work-item line — `autonomy: <label>`, same shape as the existing `deps:` annotation. Roadmaps carry no autonomy table column. A work item with no `autonomy:` annotation defaults to `implement`.
 
 ## Reviewer Availability
 
@@ -40,7 +42,6 @@ Rules:
 
 - the work item is marked `implement` (or has no label and defaults to `implement`) or the user directly requests a local low-risk change
 - a requirement or owner doc describes the work's intended behavior with concrete acceptance criteria
-- for backlog-selected work, the backlog row is `ready`, has no stale links, and does not require a missing plan
 - verification commands in `docs/context/project-context.md` are real commands, not placeholders
 - protected-area placeholders in this file have been replaced with real entries or explicit `none`
 - documentation freshness in `docs/context/project-context.md` is `fresh`, or the active slice has explicitly verified fresh requirement, owner doc, codebase-map route, and touched code area
@@ -67,7 +68,8 @@ Rules:
 | AGE 工作流引擎与门禁（`tools/*.mjs`、`.githooks/`） | ask first | owner doc + 对应 doc guard 实跑 |
 | roadmap/plan 状态面（复选框、receipt） | plan-first | 闭包审计结论 |
 | 对外发布（`moon publish`、注册表账号、mooncakes.io） | ask first | owner doc + 人工明确同意 |
-| 支付 / 数据删除 / 鉴权权限 | none（本项目不涉及） | — |
+| 鉴权/权限/授权面（nop-data-service WI10 `nop-auth`、nop-engines-formats WI18 `nop-credential` 及后续权限相关 WI 的实现） | plan-first | module map §6.3–§6.4 owner doc + pinned nop-compat suite parity evidence |
+| 支付 / 数据删除面 | plan-first | 立项该面的 WI 命名时同批把本行绑定到该 WI 的 owner doc + 测试策略 |
 
 Protected-area rule meanings:
 
@@ -89,7 +91,7 @@ If the user asks AI to continue work without naming a task:
 4. If every work item is blocked by an unmet dependency or an open decision,
    summarize the blocker per item and ask for a decision instead of inventing work.
 
-Roadmaps carry no autonomy or blocker columns — checkboxes, `deps:` annotations on
+Roadmaps carry no autonomy or blocker columns — checkboxes, inline `deps:`/`autonomy:` annotations on
 work items, and active plans under `docs/plans/<slug>/` are the only status inputs.
 Direct user requests for local low-risk edits need no roadmap row, but must still
 satisfy the no-plan path and verification rules.

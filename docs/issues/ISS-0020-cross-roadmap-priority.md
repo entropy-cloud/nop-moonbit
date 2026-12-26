@@ -1,7 +1,7 @@
 ---
 id: ISS-0020
 title: "十条 roadmap 没有跨 roadmap 优先序，WI37 与 first-batch WI14 的值谱系裁决抢跑"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/roadmaps/README.md", "docs/context/ai-autonomy-policy.md"]
 ---
 Next action: 在 roadmaps/README 声明当前优先 roadmap；给 WI37 加 deps 或注记指向 first-batch WI14 的裁决。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Disposition: `fixed`——`docs/roadmaps/README.md` 新增跨 roadmap 优先序段（nop-first-batch → nop-compat-suite → 表序），WI37 行已加值谱系先决注记不与 WI14 裁决抢跑；证据：`docs/plans/standalone/2026-12-26-1510-identity-owner-docs-rewrite-plan.md` Phase 2。记录冻结。

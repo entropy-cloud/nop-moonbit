@@ -17,7 +17,7 @@ Track the stable feature map for the application.
 | Async example | supported | `docs/architecture/moonbit-dev-guide.md` §7 | G17 verified | `examples/concurrency`; wasm-gc unsupported |
 | JS FFI example | supported | `docs/architecture/moonbit-dev-guide.md` §7 | G18 verified | `examples/js_interop` (js target only) |
 | Registry dependency example | supported | `docs/architecture/moonbit-dev-guide.md` §8 | G21 verified | `examples/registry`（嵌套 module，`moonbitlang/x@0.5.10`） |
-| Publishing flow | not started | `docs/architecture/system-baseline.md` | none | requires account + human approval |
+| Publishing flow | not started | `docs/architecture/system-baseline.md` | `docs/roadmaps/nop-first-batch-roadmap.md` WI1/WI3 | requires account + human approval（ask-first，止于发布就绪） |
 
 ## Rule
 

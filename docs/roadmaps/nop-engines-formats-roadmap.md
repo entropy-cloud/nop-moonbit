@@ -110,7 +110,7 @@ graph LR
 - **证据等级**：沿用 `[V]/[S]/[U]`；正文中文，代码/API/命令/关键字英文。
 - **审核与修复**：独立深度审核 → 按报告自动修复 → 独立开放式审核 → 按报告自动修复；报告冻结在 `docs/audits/`，findings 只归单一 carrier（本 roadmap WI / fixing plan / `docs/issues/`），复审回执写入 plan/receipt，不把进度抄回报告。
 - **最终复盘与清理**：最后一个 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
-- **Nop 兼容与对照测试**：每个 module 交付遵循 `docs/architecture/nop-compatibility-and-parity-testing.md`：上游 Nop 测试/向量为 oracle，在 Nop 仓库与本仓以同一 parity id 增加/保留同语义测试与共享向量；parity manifest、归一化比较、host-only/偏差 carrier 与两侧结果进入 plan 与审计证据；缺任一或只跑单侧不得算完成。
+- **Nop 兼容与对照测试**：对外兼容范围以 `docs/architecture/nop-compatibility-scope.md` 为准（REST/GraphQL/RPC 调用、加载的 DSL/模型/模板/配置文件、持久化与交换格式；不含 XNode 等内部类/方法 API）；有对外兼容声明的交付以固定版本 `nop-compat` 套件的全部适用 active cases 通过为验收（套件设计 `docs/architecture/nop-compat-suite.md`；使用/贡献/审核见 `docs/architecture/nop-compatibility-and-parity-testing.md`），Nop 参考侧生成输入/期望，端口只 verify；内部单测不要求 Nop 对照、不能冒充通过。
 
 ## Deep Audit Record
 

@@ -1,7 +1,7 @@
 ---
 id: ISS-0004
 title: "ai-autonomy-policy 把权限面标为「本项目不涉及」，并含不可判定的 backlog 条件"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/roadmaps/nop-data-service-roadmap.md"]
 ---
 Next action: 人工把权限面改为受控行；删除或改写 backlog 与 payment 残留；规定 autonomy 标签在 roadmap 工作项上的 sanctioned 元数据槽位。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Disposition: `fixed`——Protected Areas 权限面改为 plan-first 受控行、backlog 条件删除、autonomy 标签槽位（`autonomy: <label>` 行内注记）已有明文规定；证据：`docs/plans/standalone/2026-12-26-1510-identity-owner-docs-rewrite-plan.md` Phase 2。记录冻结。

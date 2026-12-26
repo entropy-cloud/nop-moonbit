@@ -1,4 +1,6 @@
-# nop/nop-moonbit
+# entropy-cloud/nop-moonbit
+
+Nop platform reference implementation on MoonBit + ecosystem seed.
 
 AGE-governed MoonBit development workspace.
 
@@ -24,5 +26,8 @@ moon.pkg            root package
 src/lib/            reusable library package (+ blackbox/whitebox tests)
 cmd/main/           executable package
 examples/           verified guide examples
+examples/prototypes/  first-batch promotion-source prototypes
+examples/web/       web-framework samples incl. live-PostgreSQL integration tests
+nop-compat/         cross-implementation compatibility suite (recorder/runner/suite)
 docs/               AGE workflow, research and the MoonBit dev guide
 ```

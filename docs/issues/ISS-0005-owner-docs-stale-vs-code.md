@@ -1,7 +1,7 @@
 ---
 id: ISS-0005
 title: "owner docs 滞后于已提交代码：system-baseline / module-boundaries / project-context / codebase-map / feature-inventory"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/architecture/system-baseline.md", "docs/architecture/module-bounda
 ---
 Next action: 一个文档同步切片内逐项更新；可并入 ISS-0002 的身份层改写。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Disposition: `fixed`——system-baseline / module-boundaries / project-context / codebase-map / feature-inventory 五个 stale 面已逐项与 live tree 对齐；证据：`docs/plans/standalone/2026-12-26-1510-identity-owner-docs-rewrite-plan.md` Phase 3。记录冻结。

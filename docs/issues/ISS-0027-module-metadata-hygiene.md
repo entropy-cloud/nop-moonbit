@@ -1,7 +1,7 @@
 ---
 id: ISS-0027
 title: "模块元数据卫生：多余依赖、改名混入 docs 提交、README 标题与嵌套模块的 org 不一致"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["moon.mod", "README.mbt.md", "examples/registry/moon.mod"]
 ---
 Next action: plan-first：移除多余依赖、统一 org、更新 README 标题。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Disposition: `fixed`——根 `moon.mod` 移除未使用的 `moonbitlang/x@0.5.10`（`moon check --deny-warn` exit 0）、`examples/registry/moon.mod` 改名 `entropy-cloud/registry-example`（scoped test 通过）、`README.mbt.md` 标题改 `entropy-cloud/nop-moonbit`；根 module 改名 `nop/nop-moonbit` → `entropy-cloud/nop-moonbit` 已在树内完成（记录为 already-fixed）。证据：`docs/plans/standalone/2026-12-26-1510-identity-owner-docs-rewrite-plan.md` Phase 1 + Phase 4。记录冻结。

@@ -1,7 +1,7 @@
 ---
 id: ISS-0002
 title: "身份层对 Nop 移植零记载，vision 的 non-goals 与 nop roadmap 家族正面冲突"
-status: open
+status: exited
 severity: critical
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/roadmaps/README.md", "docs/analysis/2026-12-24-2045-nop-platform-o
 ---
 Next action: 需人工裁决产品定义后一次性改写 vision、product-scope、mvp、app-overview、README.mbt.md、moon.mod description，并补家族级 done 定义（建议以 first-batch 的可测 done 为模板）。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Disposition: `fixed`——产品定位由 owner 裁决为「Nop 的 MoonBit 参考实现 + 生态种子」并已落进身份层（含家族级 done 定义）；证据：`docs/plans/standalone/2026-12-26-1510-identity-owner-docs-rewrite-plan.md` Phase 1。「需人工裁决」标记由 owner 定位裁决 + 该计划 Phase 1 关闭。记录冻结。
