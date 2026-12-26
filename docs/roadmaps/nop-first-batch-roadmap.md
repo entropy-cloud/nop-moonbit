@@ -27,7 +27,7 @@ audit-rounds: 0
 
 ### M3 — 阶段审核与修复（离线核心）
 
-- [ ] WI10 独立深度审核（阶段 1：M1 的 workspace/CI 基线与 M2 的 6 个离线核心 module）：冷启动独立审计者（非本 roadmap 执行者）复核 6 个离线核心 module 与 workspace/CI 基线，检查 owner-doc 契约保真、Value/error 单一谱系、跨模块一致性、测试/验证真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI3, WI4, WI5, WI6, WI7, WI8, WI9)
+- [x] WI10 独立深度审核（阶段 1：M1 的 workspace/CI 基线与 M2 的 6 个离线核心 module）：冷启动独立审计者（非本 roadmap 执行者）复核 6 个离线核心 module 与 workspace/CI 基线，检查 owner-doc 契约保真、Value/error 单一谱系、跨模块一致性、测试/验证真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI3, WI4, WI5, WI6, WI7, WI8, WI9)
 - [ ] WI11 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI11)
 - [ ] WI13 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
@@ -102,4 +102,6 @@ graph LR
 
 ## Deep Audit Record
 
-(empty)
+- dispatch audit #audit-2026-12-26-wi10-stage1-deep-audit-1-decbd815 to audit-wi10-1
+- accepted #audit-2026-12-26-wi10-stage1-deep-audit-1-decbd815 findings=items: minor 1 + nit 2（无 blocking）；P2 F-1 归既有 WI19 承接，无新增 WI / 无新增 issues 记录；WI10 按 accept-then-tick 勾选
+  > Provenance: docs/audits/2026/2026-12-26-2200-wi10-stage1-deep-audit.md（audit-wi10-1 冷启动独立审计，非本 roadmap 执行者）。结论 pass（P0 0 / P1 0 / P2 1 / P3 2）：owner-doc 契约保真、Value/error 单一谱系（`Value`/`Dec` 仅定义于 `nop-core/src/value`，eql/state-machine 经 `@vae` 绑定）、§3 依赖边与零 nop 依赖声明、CI 语义（garbled `--blocking`、package --list、tag 校验、凭据落盘）逐项实测吻合；验证真实——`moon clean` 后冷跑 `moon check --deny-warn`（exit 0）、`--target all`（exit 0）、`moon fmt --check`（exit 0）、`moon test --target all`（wasm 431/431、js 411/411、wasm-gc 405+4 unsupported、native 434+2 unsupported，与声明一致），六 module 逐包四后端全绿（core value 10+error 7、eql 13、delta 8、state-machine 11、mqtt 10、graphql-schema 20），测试抽样非 tautology；age-docs 三门 exit 0；CI YAML 解析通过。F-1（P2）：`moon test -p entropy-cloud/nop-core` module 前缀形态因包 id 不含 `src/` 未命中而退化为全 workspace 选择并报假失败——nop-core 逐 module 验证须用包级 `-p entropy-cloud/nop-core/value|error`，口径归 WI19 复核记录钉死。F-2/F-3 为 nit（`repository=""` 延迟项 owner doc 未注记；根 module 无 `source` 键属预期口径），纯记录。报告已冻结。
