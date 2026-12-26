@@ -1,0 +1,3 @@
+// PC2b: the same enum in the form the dev guide prescribes (G7 labelled fields,
+// `#derive` in front, `Debug` instead of `Show`).
+// no imports

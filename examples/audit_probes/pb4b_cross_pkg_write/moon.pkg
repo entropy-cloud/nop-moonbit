@@ -1,0 +1,7 @@
+// PB4b: cross-package WRITE to a `pub(all)` struct's `mut` field and
+// cross-package struct-literal CONSTRUCTION of a `pub(all)` struct.
+// INV-R4 of reflection-metadata-codegen.md only validates `access: write`
+// against `mut`; this probe shows what else the consumer package needs.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb4_mbti_surface" @surface,
+}

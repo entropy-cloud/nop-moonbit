@@ -1,0 +1,5 @@
+// PC4: core/async imported WITHOUT options("allow-experimental-packages", ...).
+// examples/concurrency declares the option; examples/web/minimal_http does not.
+import {
+  "moonbitlang/core/async" @asy,
+}

@@ -1,0 +1,6 @@
+// PB4c: cross-package struct-literal construction of a READ-ONLY (`pub`) struct.
+// INV-R4 says registration is "pub-only"; this probe shows that `pub` (without
+// `(all)`) is NOT enough for the `constructor: { fields: [...] }` product.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb4_mbti_surface" @surface,
+}

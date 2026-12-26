@@ -1,0 +1,3 @@
+// PC3a: `{}` as a function ARGUMENT with a known expected Map type —
+// examples/errors/errors.mbt does this and passes `--deny-warn` (dev guide G26 is broader).
+// no imports

@@ -1,0 +1,5 @@
+// PB4d: cross-package write to a NON-`mut` field of a `pub(all)` struct.
+// The generator's "access: write on a non-mut field fails" rule (INV-R4) mirrors this.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb4_mbti_surface" @surface,
+}

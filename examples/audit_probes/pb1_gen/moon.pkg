@@ -1,0 +1,7 @@
+// PB1 generated package: a THIRD package (neither the type's package nor the
+// trait's package) implements a foreign trait for a foreign type — the shape
+// prescribed by reflection-metadata-codegen.md §4 ("独立生成包 … impl BeanOps for T").
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb1_engine" @engine,
+  "entropy-cloud/nop-moonbit-audit-probes/pb1_owner" @owner,
+}

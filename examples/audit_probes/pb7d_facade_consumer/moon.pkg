@@ -1,0 +1,4 @@
+// PB7d: a consumer of the facade package tries to reach the aliased members.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb7a_using_alias" @facade,
+}

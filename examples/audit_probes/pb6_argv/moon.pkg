@@ -1,0 +1,7 @@
+// PB6: command-line arguments for a MoonBit CLI — the `moon run cmd/main -- reflect-gen`
+// entry point assumed by reflection-metadata-codegen.md §5.
+pkgtype(kind: "executable")
+
+import {
+  "moonbitlang/core/env" @env,
+}

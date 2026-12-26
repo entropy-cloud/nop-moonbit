@@ -14,6 +14,7 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | Library package | `src/lib/` | `backoff.mbt` + blackbox `backoff_test.mbt` + whitebox `backoff_wbtest.mbt` | 2026-12-21 | high |
 | Executable package | `cmd/main/` | imports `entropy-cloud/nop-moonbit/src/lib`; `pkgtype(kind: "executable")` | 2026-12-21 | high |
 | Verified examples | `examples/<topic>/` | `basics`, `traits`, `errors`, `testing`, `concurrency`, `js_interop`, `c_ffi`, `packages/{lib,app}` + 嵌套 module `registry`（`find examples -name moon.pkg` 为准）；每个都是带内联测试的包 | 2026-12-21 | high |
+| Audit probes | `examples/audit_probes/` | nested module (root `moon` commands skip it); 41 probes backing the docs/design deep audit, several intentionally broken; rerun with `../../examples/audit_probes/run-all.sh`; never `moon fmt` the whole module | 2026-12-26 | high |
 | AI development guide | `docs/architecture/moonbit-dev-guide.md` | normative MoonBit practice; rule ids G1–G30 | 2026-12-21 | high |
 | Guide verification | `docs/references/moonbit-guide-verification.md` | rule → example → command mapping | 2026-12-21 | high |
 | MoonBit research | `docs/references/moonbit-research.md` | evidence-graded research questions RQ1–RQ7 | 2026-12-21 | high |

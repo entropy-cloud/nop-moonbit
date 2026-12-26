@@ -1,0 +1,5 @@
+// PB2b plugin package: a third-party type implements a foreign OPEN trait
+// in its own package, with a `pub` impl (a non-pub impl is invisible outside).
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb2b_open_trait_engine" @engine,
+}

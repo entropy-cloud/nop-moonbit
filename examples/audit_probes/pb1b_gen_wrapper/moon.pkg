@@ -1,0 +1,7 @@
+// PB1b: the same "generated package" shape made legal — the generated package
+// wraps the owner type in a LOCAL newtype, so the trait impl is for a local type.
+// (Orphan rule: a package may implement a foreign open trait only for a local type.)
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb1_engine" @engine,
+  "entropy-cloud/nop-moonbit-audit-probes/pb1_owner" @owner,
+}

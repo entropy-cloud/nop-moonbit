@@ -1,0 +1,2 @@
+// sub-package with a trait, to show the real meaning of `using`: local ALIASES.
+// no imports

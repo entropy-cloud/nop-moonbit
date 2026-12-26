@@ -1,0 +1,3 @@
+// PB4: what does a generated .mbti (the "唯一校验通道" of INV-R4) actually expose?
+// One package carrying every declaration kind the reflect generator must classify.
+// no imports

@@ -1,0 +1,4 @@
+// PB2a plugin package: a third-party type tries to implement a read-only trait.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb2a_readonly_trait_engine" @engine,
+}

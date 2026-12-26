@@ -1,0 +1,5 @@
+// PB7a: the legal form of `using` in this toolchain: LOCAL aliases for another
+// package’s members (`using @pkg { value }` / `using @pkg { trait T }`).
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb7_sub" @sub,
+}

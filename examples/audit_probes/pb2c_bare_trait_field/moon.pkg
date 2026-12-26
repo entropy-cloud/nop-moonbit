@@ -1,0 +1,6 @@
+// PB2c: a BARE trait used as a field / parameter type (no `&`).
+// 07-porting-difficulties/nop-platform/05-persistence-boundary.md records that
+// MoonBit rejects this; `&Trait` (trait object) is the legal shape (see PB1b / PB2b).
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb2b_open_trait_engine" @engine,
+}

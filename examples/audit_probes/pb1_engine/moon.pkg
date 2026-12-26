@@ -1,0 +1,2 @@
+// PB1 engine package: owns the shared trait that ORM / serialization / IoC consume.
+// no imports

@@ -1,0 +1,4 @@
+// PC1b: the form the same section prescribes for multi-parameter properties (tuple).
+import {
+  "moonbitlang/core/quickcheck",
+}

@@ -1,0 +1,4 @@
+// PB3: raise-bearing function VALUES stored in data and dispatched dynamically —
+// the `(c) 表达式绑定` product shape of reflection-metadata-codegen.md §4:
+// Array[(String, (Value) -> Value raise EvalError)]
+// no imports

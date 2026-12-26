@@ -1,0 +1,5 @@
+// PB7c: `pub using <@alias>` — the literal form prescribed by
+// nop-moonbit-naming-and-packaging.md §3.3 ("根包可在 .mbt 源文件里用 `pub using` 选择性 re-export 子包").
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb7_sub" @sub,
+}

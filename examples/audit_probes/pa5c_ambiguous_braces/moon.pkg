@@ -1,0 +1,2 @@
+// PA5c: dev guide G26 claims `{}` triggers `ambiguous_braces` and fails under --deny-warn.
+// no imports

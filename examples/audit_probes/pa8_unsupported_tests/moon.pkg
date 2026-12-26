@@ -1,0 +1,9 @@
+// PA8: dev guide G17/G18: `async test` is unsupported on wasm-gc and
+// `test "panic ..."` is unsupported on native, yet `moon test --target all` exits 0.
+import {
+  "moonbitlang/core/async" @asy,
+}
+
+options(
+  "allow-experimental-packages": true,
+)

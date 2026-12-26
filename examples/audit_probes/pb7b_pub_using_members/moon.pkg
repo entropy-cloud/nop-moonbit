@@ -1,0 +1,4 @@
+// PB7b: `pub using <@alias>.{members}` — nop-moonbit-naming-and-packaging.md §3.3, variant 2.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb7_sub" @sub,
+}

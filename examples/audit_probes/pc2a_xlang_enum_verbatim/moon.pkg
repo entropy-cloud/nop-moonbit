@@ -1,0 +1,4 @@
+// PC2a: VERBATIM L1 AST enum of docs/moonbit-guide/01-parsing/xlang-porting.md
+// (lines 63-71): named positional fields (`op : BinaryOp`) and a trailing `} derive(Debug)`.
+// The helper types below only exist so that nothing but the syntax can fail.
+// no imports

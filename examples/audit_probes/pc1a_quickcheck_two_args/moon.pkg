@@ -1,0 +1,6 @@
+// PC1a: VERBATIM snippet of docs/moonbit-guide/03-engineering/testing.md §3
+// (`@quickcheck.check((x : Int32, y : Int32) => x + y == y + x)`, lines 55-59),
+// while the rule three lines below says the property must be single-parameter.
+import {
+  "moonbitlang/core/quickcheck",
+}

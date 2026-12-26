@@ -1,0 +1,2 @@
+///|
+pub using @sub.{hi}

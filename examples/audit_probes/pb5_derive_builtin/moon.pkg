@@ -1,0 +1,5 @@
+// PB5a: built-in derives only. `ToJson`/`FromJson` traits live in the prelude;
+// `@json.from_json` (the standalone decoder) is what needs the package import.
+import {
+  "moonbitlang/core/json",
+}

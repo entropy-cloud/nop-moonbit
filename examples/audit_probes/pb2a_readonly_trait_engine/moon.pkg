@@ -1,0 +1,2 @@
+// PB2a engine package: `pub trait` is READ-ONLY (sealed) — other packages cannot implement it.
+// no imports

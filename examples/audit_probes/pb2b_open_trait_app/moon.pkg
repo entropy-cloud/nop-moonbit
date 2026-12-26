@@ -1,0 +1,5 @@
+// PB2b app package: registers the third-party value as a trait object and dispatches.
+import {
+  "entropy-cloud/nop-moonbit-audit-probes/pb2b_open_trait_engine" @engine,
+  "entropy-cloud/nop-moonbit-audit-probes/pb2b_open_trait_plugin" @plugin,
+}
