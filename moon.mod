@@ -8,6 +8,8 @@ readme = "README.mbt.md"
 
 repository = ""
 
+license = "MIT"
+
 keywords = [ ]
 
 preferred_target = "wasm"

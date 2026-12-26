@@ -20,7 +20,7 @@
 | module 内布局 | `source = "src"`；**主包在 `src/`**（`src/moon.pkg` + 实现）；子包放 `src/<pkg>/`；跨包访问一律显式——消费方 `import` 全路径后用 `@短名` 限定访问；需要门面时由根包手写显式 re-export 包装函数（`pub fn hi() -> @sub.Hi { @sub.hi() }`），类型层面用 `pub type` 别名或显式 newtype 包装；`pub using` 不是合法语法，不用作 re-export 手段 `[V]` | 应当 |
 | 版本号 | SemVer 2.0.0；MoonBit 1.0 发布前**禁止** `>= 1.0.0`，一律 `0.x.y`；每个 module 独立版本；破坏性改动在 `0.x` 下 bump MINOR | 必须 |
 | 后端声明 | I/O 模块显式 `supported_targets`（`native` + classic `wasm`），纯算法模块不限制；每 module 写 `preferred_target`；矩阵落 README | 必须 |
-| License | **首次发布前**给仓库加 `LICENSE` 并在每个发布 `moon.mod` 写 SPDX `license`；建议 Apache-2.0（与 nop-entropy 一致），最终由 owner 决定 | 必须（人类决定） |
+| License | **首次发布前**给仓库加 `LICENSE` 并在每个发布 `moon.mod` 写 SPDX `license`；owner 已确认 MIT（2026-12-26）；仓库 `LICENSE` 与每个发布 `moon.mod` 的 SPDX `license` 必须与之一致 | 必须（人类决定） |
 | 第三方搬运代码 | 未核实许可证的 vendored 代码（如 `examples/web/http_router_wasm_probe/`）**禁止发布** | 必须 |
 | 稳定度标记 | 未定型的公开包标 `experimental = true`（消费者需显式 opt-in）；仅供内部使用的 module 才设 `moon.mod` 的 `private = true` | 应当 |
 | 发布前门禁 | `moon check --deny-warn`、支持后端测试矩阵全绿、`moon fmt --check`、`moon package --list` 审阅、`moon publish --dry-run`；CI 只从 tag 发布 | 必须 |
@@ -196,14 +196,14 @@ name = "entropy-cloud/nop-<component>"
 version = "0.x.y"
 readme = "README.mbt.md"
 repository = "https://github.com/entropy-cloud/nop-moonbit"   // 模块所在仓库（含子目录时可注明路径）
-license = "Apache-2.0"            // SPDX；需 owner 确认，与仓库 LICENSE 一致
+license = "MIT"                   // SPDX；owner 已确认 MIT（2026-12-26），与仓库 LICENSE 一致
 keywords = ["nop", "..."]
 description = "一句话用途"
 preferred_target = "wasm"         // 或 native，按 §4.1
 supported_targets = "native+wasm" // 仅 I/O 模块按需写；纯算法模块省略（= 不限制）
 ```
 
-- **许可证**：仓库目前**没有** `LICENSE` 文件——发布前必须由 owner 决定并落盘（建议 Apache-2.0，与 nop-entropy 的 LICENSE 一致；nop-entropy 为 Apache License 2.0）。`[V]`（仓库实测无 LICENSE）
+- **许可证**：仓库采用 **MIT**（owner 2026-12-26 确认），根目录 `LICENSE` 已落盘，根 `moon.mod` 已写 `license = "MIT"`；各发布 module 的 `moon.mod` 同样写 `license = "MIT"`。`[V]`（仓库实测）
 - 搬运/派生代码：来自 nop-entropy（Apache-2.0）的移植代码保留版权/许可声明；**vendored 第三方代码未核实许可证前不得进发布 module**（`http_router_wasm_probe/http_router.mbt` 来自语料 `http_router`，只作 probe 留在参考 module）。`[V]`
 - 打包：在发布 module 目录执行 `moon package --list` 审阅（`_build/`、`.gitignore` 规则生效；`.moonignore` 若存在则替换同目录 `.gitignore`）；确认 `docs/`、`_tmp/`、`*.mbti`、测试大 fixture 均不在包内（或必要的小 fixture 保留）；必要时为 module 添加 `.moonignore`。
 - README：module 根 `README.mbt.md`（含安装/导入片段），公开子包可加 `README.mbt.md`；mooncakes 页面展示 `README` 与 `moon.mod` 元数据。`[S]`
@@ -310,7 +310,7 @@ entropy-cloud/nop-moonbit/             # 仓库根
 | --- | --- | --- |
 | mooncakes 用户名 | 已注册 `entropy-cloud`（2026-12-24） | 已解决；本机 `moon whoami` 为 Not logged in，发布前维护者 `moon login`（`~/.moon/credentials.json`）或 CI 凭据 |
 | GitHub 仓库与 remote | 本地 checkout 无 git remote；`entropy-cloud/nop-moonbit` 当前 404（未创建）；`entropy-cloud` 是 User 账号 | owner 建仓、配 remote、推 main；若要组织级权限/团队治理，需把 `entropy-cloud` 升级/转为 GitHub Organization（或改用其他 Org） |
-| 许可证 | 仓库无 `LICENSE`；nop-entropy 为 Apache-2.0 | owner 确认采用 Apache-2.0 或其他 SPDX 许可，补 `LICENSE` 与各 module `license` |
+| 许可证 | 仓库无 `LICENSE`；nop-entropy 为 Apache-2.0 | 已收口：owner 确认 MIT，`LICENSE` + `license = "MIT"` 已落盘（2026-12-26） |
 | 首批发布 module 清单 | **已定稿**：10 个 module 见 `nop-moonbit-module-map.md` §2（`entropy-cloud/nop-core` 先行） | 按模块地图波次提升；`nop-xlang` 发布前先定值谱系（map §4） |
 | 拆仓时机 | 单仓起步 | 出现 §5.3 任一条件时评估 |
 | `moon.work` 成员发布行为（本地依赖版本解析） | 文档声明 workspace 忽略 `@version`；`moon publish` 以当前 `moon.mod` 版本为准 | 首次 dry-run 时实测：依赖方与本地成员版本一致性要求（`moon work sync` 先行） |
