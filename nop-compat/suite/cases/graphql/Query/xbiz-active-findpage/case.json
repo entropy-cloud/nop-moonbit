@@ -1,0 +1,32 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "graphql:Query#xbiz-active-findpage",
+  "title": "xbiz BizModel custom action active_findPage with ACTIVE status filter projects to the GraphQL face",
+  "surface": "graphql",
+  "feature": "Query",
+  "scenario": "xbiz-active-findpage",
+  "steps": [
+    {
+      "id": "request",
+      "action": "graphql.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/NopAuthUser__active_findPage/total", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/NopAuthUser__active_findPage/items/0/status", "value": 1 }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {}
+  }
+}

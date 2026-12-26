@@ -1,0 +1,39 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "http:REST#xbiz-active-findpage",
+  "title": "xbiz BizModel custom action active_findPage projects to the REST /r/ face",
+  "surface": "http",
+  "feature": "REST",
+  "scenario": "xbiz-active-findpage",
+  "steps": [
+    {
+      "id": "request",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/status", "value": 0 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/total", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/items/0/status", "value": 1 }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {},
+    "excludePointers": [
+      "/body/data/items/0/id",
+      "/body/data/items/0/userId",
+      "/body/data/items/0/createTime",
+      "/body/data/items/0/updateTime"
+    ]
+  }
+}

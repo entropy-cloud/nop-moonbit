@@ -1,0 +1,38 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "config:bootstrap#error-invalid-boolean-boot-fail",
+  "title": "non-boolean value for nop.graphql.schema-introspection.enabled fails the boot with a deterministic error signature",
+  "surface": "config",
+  "feature": "bootstrap",
+  "scenario": "error-invalid-boolean-boot-fail",
+  "steps": [
+    {
+      "id": "boot",
+      "action": "config.boot",
+      "input": {
+        "root": "input",
+        "entry": "boot.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/boot-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/ready", "value": false },
+        { "type": "json-pointer-equals", "pointer": "/errorCodes/0", "value": "nop.err.api.config.var-convert-to-type-fail" },
+        { "type": "array-length", "pointer": "/errorCodes", "value": 1 }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "config": {
+      "group": "invalid-boolean",
+      "sysProps": {
+        "nop.graphql.schema-introspection.enabled": "notabool"
+      },
+      "bootOutcome": "boot-fail"
+    }
+  }
+}

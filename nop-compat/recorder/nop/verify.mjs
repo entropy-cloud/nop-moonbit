@@ -29,6 +29,9 @@ import {
   suiteDigest,
   loadRecordMeta,
   cliJarPinMismatch,
+  configProfileOf,
+  configGroupOf,
+  configGroupMismatch,
   STAGING_DIR_DEFAULT,
   NOP_DIR_DEFAULT,
   BASE_URL_DEFAULT,
@@ -36,6 +39,7 @@ import {
 } from './core.mjs';
 import { createHttpDriver } from './driver-http.mjs';
 import { createCliDriver, cliJarPin } from './driver-cli.mjs';
+import { createConfigDriver } from './driver-config.mjs';
 import { pathExists } from './fs-util.mjs';
 
 const execFileImpl = promisify(execFile);
@@ -76,6 +80,7 @@ async function main() {
   const drivers = {
     http: createHttpDriver({ baseUrl: args['base-url'] }),
     cli: createCliDriver({ nopDir: args['nop-dir'] }),
+    config: createConfigDriver({ nopDir: args['nop-dir'], baseUrl: args['base-url'] }),
   };
   let caseInfos;
   let jarPin = null;
@@ -85,6 +90,10 @@ async function main() {
     caseInfos = await loadAllCases(suitePath);
   }
   const results = [];
+  // WI11 config driver boot batching: non-config cases travel on the
+  // operator's default boot first; config cases then run group by group,
+  // each group owning exactly one boot/stop cycle (drivers/config/bootstrap.md).
+  const configGroups = new Map();
   for (const info of caseInfos) {
     const driverName = SURFACE_DRIVER[info.manifest.surface];
     if (!driverName) {
@@ -94,6 +103,21 @@ async function main() {
         detail: `recorder has no driver channel for surface '${info.manifest.surface}'`,
         steps: [],
       });
+      continue;
+    }
+    if (driverName === 'config') {
+      const group = configGroupOf(info.manifest);
+      if (!group) {
+        results.push({
+          id: info.manifest.id,
+          status: 'error',
+          detail: 'config case declares no profile.config group',
+          steps: [],
+        });
+        continue;
+      }
+      if (!configGroups.has(group)) configGroups.set(group, []);
+      configGroups.get(group).push(info);
       continue;
     }
     // H-4 oracle trust check: when the staging record-meta pins a cli jar
@@ -114,6 +138,43 @@ async function main() {
     // verify is read-only: verifyCase only reads suite files and runs the driver
     const r = await verifyCase(info, drivers[driverName], contexts[driverName]);
     results.push(r);
+  }
+  for (const group of [...configGroups.keys()].sort()) {
+    const infos = configGroups.get(group);
+    const conflict = configGroupMismatch(infos);
+    if (conflict) {
+      for (const info of infos) {
+        results.push({ id: info.manifest.id, status: 'error', detail: conflict, steps: [] });
+      }
+      continue;
+    }
+    const driver = drivers.config;
+    try {
+      // config driver owns the port from here on: the operator's default
+      // boot is stopped by bootGroup before the group server starts.
+      await driver.bootGroup(configProfileOf(infos[0].manifest));
+      for (const info of infos) {
+        // verify is read-only: verifyCase only reads suite files and runs
+        // the driver; the group server was booted above.
+        results.push(await verifyCase(info, driver, contexts.http));
+      }
+    } catch (e) {
+      for (const info of infos) {
+        results.push(
+          e && e.notRun
+            ? {
+                id: info.manifest.id,
+                status: 'not-run',
+                reason: e.reason,
+                detail: e.message,
+                steps: [],
+              }
+            : { id: info.manifest.id, status: 'error', detail: String(e.message || e), steps: [] },
+        );
+      }
+    } finally {
+      await driver.stopServer();
+    }
   }
   // The report carries the suite.json digest as recorded; cross-check the
   // frozen digest algorithm so a stale suite.json is caught loudly.

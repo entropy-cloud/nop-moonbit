@@ -1,0 +1,39 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "config:bootstrap#error-invalid-integer-runtime",
+  "title": "non-integer nop.graphql.max-page-size boots lazily and rejects findPage at runtime with a deterministic error code",
+  "surface": "config",
+  "feature": "bootstrap",
+  "scenario": "error-invalid-integer-runtime",
+  "steps": [
+    {
+      "id": "probe",
+      "action": "config.probe",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 500 },
+        { "type": "json-pointer-equals", "pointer": "/body/code", "value": "nop.err.api.config.var-convert-to-type-fail" },
+        { "type": "json-pointer-equals", "pointer": "/body/status", "value": -1 }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {},
+    "config": {
+      "group": "invalid-integer",
+      "sysProps": {
+        "nop.graphql.max-page-size": "abc"
+      },
+      "bootOutcome": "ready"
+    }
+  }
+}

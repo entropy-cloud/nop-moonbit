@@ -1,0 +1,7 @@
+{
+  "boot": "boot-fail",
+  "ready": false,
+  "errorCodes": [
+    "nop.err.api.config.var-convert-to-type-fail"
+  ]
+}

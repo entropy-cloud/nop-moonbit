@@ -885,6 +885,10 @@ test "embed: unsorted or escaping file paths rejected" {
 /// WI10 update: the dsl corpus family lands (xdef/xdsl/xmeta/xpl; xlang has
 /// no reachable channel — see drivers/dsl/xlang.md) — the frozen list now
 /// covers all 30 active cases; MoonBit still has no DSL capability.
+/// WI11 update: the model/config corpus family lands (orm/api-model server
+/// projections via the WI10 degradation branch + config bootstrap driver
+/// cases) — the frozen list now covers all 38 active cases; MoonBit still
+/// has no DSL/config/Nop-platform capability.
 test "report: all registered cases are not-run(missing-capability) and aggregate as not-run" {
   let ids = [
     "dsl:xdef#extends-basic", "dsl:xdef#coder-record-file", "dsl:xdef#coder-prompts",
@@ -897,6 +901,10 @@ test "report: all registered cases are not-run(missing-capability) and aggregate
     "graphql:Query#find-page-selection", "graphql:Query#introspection-authed", "graphql:Query#undefined-field-error",
     "graphql:Query#undefined-field-arg-error", "rpc:jsonrpc#find-page", "rpc:jsonrpc#find-page-limit",
     "rpc:jsonrpc#unknown-id-error", "rpc:jsonrpc#unknown-method", "rpc:jsonrpc#anonymous-401",
+    "graphql:Query#orm-user-findpage", "graphql:Query#orm-user-type-introspection",
+    "graphql:Query#xbiz-active-findpage", "http:REST#xbiz-active-findpage", "config:bootstrap#sysprop-introspection-disabled",
+    "config:bootstrap#env-introspection-disabled", "config:bootstrap#error-invalid-boolean-boot-fail",
+    "config:bootstrap#error-invalid-integer-runtime",
   ]
   let results : Array[CaseResult] = []
   for id in ids {
@@ -927,12 +935,12 @@ test "report: all registered cases are not-run(missing-capability) and aggregate
     assert_eq(r.steps[0].reason, Some(MissingCapability))
   }
   let report : Report = {
-    suite_version: "0.3.0",
-    suite_digest: "52fc2ccf466a900a932e91e1e786b1fda1d0e3af451b71363d2def7d42669032",
+    suite_version: "0.4.0",
+    suite_digest: "d3da39c6b338a838d00f2086c487554d20835788648f04527d5b17abd6c0a870",
     results,
   }
   let summary = report_summary(report)
-  assert_eq(summary.not_run, 30)
+  assert_eq(summary.not_run, 38)
   assert_eq(summary.pass, 0)
   assert_eq(summary.fail, 0)
   assert_eq(summary.error, 0)

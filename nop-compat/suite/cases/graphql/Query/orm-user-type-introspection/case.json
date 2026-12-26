@@ -1,0 +1,31 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "graphql:Query#orm-user-type-introspection",
+  "title": "ORM entity NopAuthUser is exposed as a GraphQL schema type (server projection of the aggregate ORM model)",
+  "surface": "graphql",
+  "feature": "Query",
+  "scenario": "orm-user-type-introspection",
+  "steps": [
+    {
+      "id": "request",
+      "action": "graphql.request",
+      "input": {
+        "root": "input",
+        "entry": "request.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/__type/name", "value": "NopAuthUser" }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {}
+  }
+}

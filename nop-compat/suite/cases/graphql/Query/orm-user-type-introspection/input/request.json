@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/graphql",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "query": "query{__type(name:\"NopAuthUser\"){name}}"
+  }
+}

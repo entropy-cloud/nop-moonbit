@@ -1097,7 +1097,7 @@ async function validateCase(ctx, suiteDir, relPath, text, expectedRelDir, suiteI
   const profileEntry = prop(node, 'profile');
   if (profileEntry) {
     if (requireObject(ctx, file, profileEntry.value, "'profile'")) {
-      const allowedProfile = new Set(['login', 'excludePointers']);
+      const allowedProfile = new Set(['login', 'excludePointers', 'config']);
       for (const extra of profileEntry.value.props) {
         if (!allowedProfile.has(extra.key)) {
           ctx.diag(file, extra.keyLine, extra.keyCol, 'E-STRUCT', `case.json 'profile' has unknown key '${extra.key}'`);
@@ -1134,6 +1134,63 @@ async function validateCase(ctx, suiteDir, relPath, text, expectedRelDir, suiteI
               );
             }
           });
+        }
+      }
+      const configEntry = prop(profileEntry.value, 'config');
+      if (configEntry) {
+        if (requireObject(ctx, file, configEntry.value, "'profile.config'")) {
+          const allowedConfig = new Set(['group', 'sysProps', 'env', 'bootOutcome']);
+          if (prop(configEntry.value, 'group') === null) {
+            ctx.diag(
+              file,
+              configEntry.value.line,
+              configEntry.value.col,
+              'E-STRUCT',
+              "'profile.config' is missing required key 'group'",
+            );
+          }
+          for (const extra of configEntry.value.props) {
+            if (!allowedConfig.has(extra.key)) {
+              ctx.diag(
+                file,
+                extra.keyLine,
+                extra.keyCol,
+                'E-STRUCT',
+                `'profile.config' has unknown key '${extra.key}'`,
+              );
+            }
+          }
+          const groupEntry = prop(configEntry.value, 'group');
+          if (groupEntry && (groupEntry.value.kind !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(groupEntry.value.value))) {
+            ctx.diag(
+              file,
+              groupEntry.value.line,
+              groupEntry.value.col,
+              'E-STRUCT',
+              `'profile.config.group' must be a lowercase kebab-case string`,
+            );
+          }
+          for (const mapKey of ['sysProps', 'env']) {
+            const mapEntry = prop(configEntry.value, mapKey);
+            if (mapEntry) {
+              if (mapEntry.value.kind !== 'object') {
+                ctx.diag(file, mapEntry.value.line, mapEntry.value.col, 'E-TYPE', `'profile.config.${mapKey}' must be an object of string values`);
+              } else {
+                if (mapEntry.value.props.length === 0) {
+                  ctx.diag(file, mapEntry.value.line, mapEntry.value.col, 'E-STRUCT', `'profile.config.${mapKey}' must not be empty (omit the field instead)`);
+                }
+                for (const item of mapEntry.value.props) {
+                  if (item.value.kind !== 'string') {
+                    ctx.diag(file, item.value.line, item.value.col, 'E-TYPE', `'profile.config.${mapKey}.${item.key}' must be a string`);
+                  }
+                }
+              }
+            }
+          }
+          const outcomeEntry = prop(configEntry.value, 'bootOutcome');
+          if (outcomeEntry && (outcomeEntry.value.kind !== 'string' || !['ready', 'boot-fail'].includes(outcomeEntry.value.value))) {
+            ctx.diag(file, outcomeEntry.value.line, outcomeEntry.value.col, 'E-STRUCT', `'profile.config.bootOutcome' must be 'ready' or 'boot-fail'`);
+          }
         }
       }
     }

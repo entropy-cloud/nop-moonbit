@@ -342,8 +342,107 @@ pub fn parse_case(text : String) -> Result[CaseManifest, String] {
     Some(v) =>
       match v {
         Json::Object(_) => {
-          match unknown_key(v, ["login", "excludePointers"]) {
+          match unknown_key(v, ["login", "excludePointers", "config"]) {
             Some(k) => return Err(err_case("profile", "has unknown key '\{k}'"))
+            None => ()
+          }
+          match obj_get(v, "config") {
+            Some(cv) =>
+              match cv {
+                Json::Object(_) => {
+                  match
+                    unknown_key(cv, ["group", "sysProps", "env", "bootOutcome"]) {
+                    Some(k) =>
+                      return Err(
+                        err_case("profile.config", "has unknown key '\{k}'"),
+                      )
+                    None => ()
+                  }
+                  match obj_get(cv, "group") {
+                    Some(gv) =>
+                      match gv {
+                        Json::String(g) =>
+                          if g.length() == 0 {
+                            return Err(
+                              err_case(
+                                "profile.config.group", "must be a non-empty string",
+                              ),
+                            )
+                          }
+                        _ =>
+                          return Err(
+                            err_case("profile.config.group", "must be a string"),
+                          )
+                      }
+                    None =>
+                      return Err(
+                        err_case(
+                          "profile.config", "missing required key 'group'",
+                        ),
+                      )
+                  }
+                  for map_key in ["sysProps", "env"] {
+                    match obj_get(cv, map_key) {
+                      Some(mv) =>
+                        match mv {
+                          Json::Object(map_) => {
+                            let mut count = 0
+                            for _k, _val in map_ {
+                              count = count + 1
+                              match _val {
+                                Json::String(_) => ()
+                                _ =>
+                                  return Err(
+                                    err_case(
+                                      "profile.config.\{map_key}",
+                                      "must map string keys to string values",
+                                    ),
+                                  )
+                              }
+                            }
+                            if count == 0 {
+                              return Err(
+                                err_case(
+                                  "profile.config.\{map_key}",
+                                  "must not be empty (omit the field instead)",
+                                ),
+                              )
+                            }
+                          }
+                          _ =>
+                            return Err(
+                              err_case(
+                                "profile.config.\{map_key}",
+                                "must be an object of string values",
+                              ),
+                            )
+                        }
+                      None => ()
+                    }
+                  }
+                  match obj_get(cv, "bootOutcome") {
+                    Some(ov) =>
+                      match ov {
+                        Json::String(o) =>
+                          if o != "ready" && o != "boot-fail" {
+                            return Err(
+                              err_case(
+                                "profile.config.bootOutcome", "must be \"ready\" or \"boot-fail\"",
+                              ),
+                            )
+                          }
+                        _ =>
+                          return Err(
+                            err_case(
+                              "profile.config.bootOutcome", "must be a string",
+                            ),
+                          )
+                      }
+                    None => ()
+                  }
+                }
+                _ => return Err(err_case("profile.config", "must be an object"))
+              }
             None => ()
           }
           match obj_get(v, "login") {

@@ -1,0 +1,12 @@
+{
+  "status": 500,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "bizFatal": false,
+    "code": "nop.err.api.config.var-convert-to-type-fail",
+    "msg": "配置项(nop.graphql.max-page-size)类型转换失败：值=abc,目标类型=Integer",
+    "status": -1
+  }
+}

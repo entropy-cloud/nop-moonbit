@@ -82,6 +82,35 @@
           "minItems": 1,
           "items": { "$ref": "#/definitions/jsonPointer" },
           "description": "RFC 6901 pointers removed from BOTH comparison sides before the comparator runs (missing-after-exclusion compares equal). Only declared, per-case, reviewable paths: used for non-deterministic fields (accessToken/exp, boot-time timestamps, session ids); each list must carry its justification in the case checks/README. No global tolerance is implied."
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["group"],
+          "description": "WI11 config driver profile: declares the case's override group + boot semantics (drivers/config/bootstrap.md). All cases sharing a group must declare an identical block; verify boots exactly once per group.",
+          "properties": {
+            "group": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "description": "Override group identity: one boot per group."
+            },
+            "sysProps": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": { "type": "string" },
+              "description": "System-property overrides merged into JAVA_TOOL_OPTIONS as -D<key>=<value> after the fixed -Dnop.web.render-mode=flux prefix."
+            },
+            "env": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": { "type": "string" },
+              "description": "Environment overrides injected verbatim into the boot process env; names follow StringHelper.configVarToEnv ('.'->'_', '-'->'__', '_'->'___')."
+            },
+            "bootOutcome": {
+              "enum": ["ready", "boot-fail"],
+              "description": "ready (default): boot then probe. boot-fail: the boot is expected to fail; config.boot steps capture the deterministic boot-log error signature."
+            }
+          }
         }
       }
     },

@@ -35,7 +35,11 @@ import {
   assertOutOutsideSuite,
   loadRecordMeta,
   cliJarPinMismatch,
+  configProfileOf,
+  configGroupOf,
+  configGroupMismatch,
 } from './core.mjs';
+import { bootCommandOf, bootErrorCodes } from './driver-config.mjs';
 import {
   normalizeNumberLexeme,
   excludeJsonPointer,
@@ -937,6 +941,80 @@ test('WI9: http driver injects the runtime bearer token; explicit header wins', 
     );
     await driver.runStep({ caseDir: root, step, context: { authToken: 't1' } });
     assert.equal(sent[1].Authorization, 'Bearer explicit');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// WI11 config driver: profile normalization, group-batch consistency check,
+// boot-command composition, boot-log signature extraction.
+// ---------------------------------------------------------------------------
+
+test('config: configProfileOf normalizes the declared block with ready default', () => {
+  const manifest = {
+    profile: {
+      config: {
+        group: 'g1',
+        sysProps: { 'nop.graphql.max-page-size': 'abc' },
+        env: { NOP_X: 'false' },
+      },
+    },
+  };
+  const c = configProfileOf(manifest);
+  assert.deepEqual(c, {
+    group: 'g1',
+    sysProps: { 'nop.graphql.max-page-size': 'abc' },
+    env: { NOP_X: 'false' },
+    bootOutcome: 'ready',
+  });
+  assert.equal(configProfileOf({ profile: {} }), null);
+  assert.equal(configProfileOf({}), null);
+  assert.equal(configGroupOf(manifest), 'g1');
+  assert.equal(configGroupOf({ profile: { login: {} } }), null);
+});
+
+test('config: bootCommandOf merges the render-mode flag with sysProps', () => {
+  const cmd = bootCommandOf(
+    { group: 'g', sysProps: { 'a.b': '1', 'c-d': 'x' } },
+    8080,
+  );
+  assert.ok(cmd.includes('"-Dnop.web.render-mode=flux -Da.b=1 -Dc-d=x"'));
+  assert.ok(cmd.includes('ib-run-dev nop-auth/nop-auth-app ""'));
+  assert.ok(cmd.includes('--profile dev --port 8080 --start'));
+});
+
+test('config: configGroupMismatch enforces identical blocks within a batch', () => {
+  const mk = (id, config) => ({ manifest: { id, profile: { config } } });
+  const a = mk('config:bootstrap#a', { group: 'g', sysProps: { k: 'v' } });
+  const b = mk('config:bootstrap#b', { group: 'g', sysProps: { k: 'v' } });
+  assert.equal(configGroupMismatch([a, b]), null);
+  const c = mk('config:bootstrap#c', { group: 'g', sysProps: { k: 'other' } });
+  assert.match(configGroupMismatch([a, c]), /conflicting config blocks/);
+  const noCfg = { manifest: { id: 'config:bootstrap#d', profile: {} } };
+  assert.match(configGroupMismatch([a, noCfg]), /declares no profile.config/);
+});
+
+test('config: bootErrorCodes extracts the unique signature of the LAST boot segment', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'nop-config-test-'));
+  try {
+    const logRel = '_tmp/nop-ib/dev/nop-auth/nop-auth-app/app.log';
+    const logPath = path.join(root, logRel);
+    await mkdir(path.dirname(logPath), { recursive: true });
+    await writeFile(
+      logPath,
+      [
+        'Picked up JAVA_TOOL_OPTIONS: -Dx=1',
+        '2026-01-01 old boot errorCode=nop.err.old.a',
+        'errorCode=nop.err.old.b',
+        'Picked up JAVA_TOOL_OPTIONS: -Dx=2',
+        'ts ERROR errorCode=nop.err.api.config.var-convert-to-type-fail',
+        'ts ERROR ... errorCode=nop.err.api.config.var-convert-to-type-fail',
+      ].join('\n'),
+      'utf8',
+    );
+    const codes = await bootErrorCodes(root, logRel);
+    assert.deepEqual(codes, ['nop.err.api.config.var-convert-to-type-fail']);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

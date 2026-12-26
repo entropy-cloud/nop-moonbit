@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/graphql",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "query": "query{NopAuthUser__active_findPage(query:{limit:5}){total items{status}}}"
+  }
+}

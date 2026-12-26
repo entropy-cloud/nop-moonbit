@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "data": null,
+    "errors": [
+      {
+        "message": "没有开启GraphQL的introspection支持，不允许访问系统对象"
+      }
+    ],
+    "extensions": {
+      "nop-error-code": "nop.err.graphql.introspection-not-enabled",
+      "nop-status": 400
+    }
+  }
+}

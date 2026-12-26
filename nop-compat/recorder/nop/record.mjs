@@ -34,12 +34,14 @@ import {
   safeCaseDirName,
   loginProfileOf,
   excludePointersOf,
+  configProfileOf,
   NOP_DIR_DEFAULT,
   BASE_URL_DEFAULT,
   SURFACE_DRIVER,
 } from './core.mjs';
 import { createHttpDriver } from './driver-http.mjs';
 import { createCliDriver, cliJarPin } from './driver-cli.mjs';
+import { createConfigDriver, bootCommandOf, BASE_PORT } from './driver-config.mjs';
 
 const execFileImpl = promisify(execFile);
 
@@ -72,8 +74,8 @@ function parseArgs(argv) {
   for (const k of ['suite', 'case', 'driver', 'out']) {
     if (!args[k]) throw usageError(`missing required option '--${k}'`);
   }
-  if (args.driver !== 'http' && args.driver !== 'cli') {
-    throw usageError(`--driver must be http|cli, got '${args.driver}'`);
+  if (args.driver !== 'http' && args.driver !== 'cli' && args.driver !== 'config') {
+    throw usageError(`--driver must be http|cli|config, got '${args.driver}'`);
   }
   return args;
 }
@@ -95,12 +97,28 @@ async function main() {
     );
   }
   const context = { baseUrl: args['base-url'], nopDir: args['nop-dir'] };
+  const configProfile = configProfileOf(caseInfo.manifest);
+  if (args.driver === 'config' && !configProfile) {
+    throw usageError(`case '${args.case}' does not declare profile.config — config driver requires it`);
+  }
   const driver =
     args.driver === 'http'
       ? createHttpDriver({ baseUrl: args['base-url'] })
-      : createCliDriver({ nopDir: args['nop-dir'] });
+      : args.driver === 'cli'
+        ? createCliDriver({ nopDir: args['nop-dir'] })
+        : createConfigDriver({ nopDir: args['nop-dir'], baseUrl: args['base-url'] });
+
+  // WI11 config driver: the record run owns its boot (one boot per group).
+  const port = Number(new URL(args['base-url']).port) || BASE_PORT;
+  const bootCommand = args.driver === 'config' ? bootCommandOf(configProfile, port) : null;
+  if (args.driver === 'config') {
+    await driver.bootGroup(configProfile);
+  }
 
   const expectedFiles = await recordCase(caseInfo, driver, context);
+  if (args.driver === 'config') {
+    await driver.stopServer();
+  }
   const firstInput = caseInfo.manifest.steps[0].input;
   const envelopeRel = firstInput.entry || 'request.json';
   let endpoint = null;
@@ -151,7 +169,8 @@ async function main() {
     command:
       args.driver === 'cli'
         ? `java -jar <nopDir>/nop-kernel/nop-kernel-cli/target/nop-kernel-cli-*.jar validate <inputs> (cwd=<nopDir>)`
-        : null,
+        : bootCommand,
+    configGroup: configProfile ? configProfile.group : null,
     endpoint,
     timestampSource: 'fixed',
     recordedAt: new Date().toISOString(),

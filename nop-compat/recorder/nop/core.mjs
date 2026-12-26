@@ -34,6 +34,7 @@ export const SURFACE_DRIVER = {
   graphql: 'http',
   http: 'http', // WI9: /r/, /p/ faces over the http driver channel
   rpc: 'http', // WI9: /jsonrpc face over the http driver channel
+  config: 'config', // WI11: config driver = boot script + probe (drivers/config/bootstrap.md)
 };
 
 export function usageError(message) {
@@ -86,6 +87,54 @@ export function loginProfileOf(manifest) {
 export function excludePointersOf(manifest) {
   const ptrs = manifest && manifest.profile && manifest.profile.excludePointers;
   return Array.isArray(ptrs) ? ptrs : [];
+}
+
+// WI11 config driver profile: normalized profile.config block, or null when
+// the case declares none. Group identity = profile.config.group; all cases
+// sharing a group must declare an identical block (enforced by verify.mjs
+// batch grouping and record.mjs consistency check).
+export function configProfileOf(manifest) {
+  const config = manifest && manifest.profile && manifest.profile.config;
+  if (!config || typeof config !== 'object') return null;
+  const stringMap = (v) => {
+    const out = {};
+    for (const [k, val] of Object.entries(v || {})) out[k] = String(val);
+    return out;
+  };
+  return {
+    group: config.group,
+    sysProps: stringMap(config.sysProps),
+    env: stringMap(config.env),
+    bootOutcome: config.bootOutcome || 'ready',
+  };
+}
+
+// Group key of a config case for boot batching (null for non-config cases).
+export function configGroupOf(manifest) {
+  const config = configProfileOf(manifest);
+  return config ? config.group : null;
+}
+
+// Consistency check inside one override-group batch: every case must declare
+// an identical config block (a shared boot may only carry shared overrides).
+// Returns a non-empty detail string on the first mismatch, null otherwise.
+export function configGroupMismatch(infos) {
+  let first = null;
+  for (const info of infos) {
+    const config = configProfileOf(info.manifest);
+    if (!config) return `case '${info.manifest.id}' in group batch declares no profile.config`;
+    if (!first) {
+      first = { id: info.manifest.id, config };
+      continue;
+    }
+    if (JSON.stringify(first.config) !== JSON.stringify(config)) {
+      return (
+        `group '${config.group}' has conflicting config blocks: '${first.id}' vs ` +
+        `'${info.manifest.id}' — one boot per group may only carry shared overrides`
+      );
+    }
+  }
+  return null;
 }
 
 // Perform the login handshake against the fixed Nop server and return the

@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "data": {
+      "NopAuthUser__active_findPage": {
+        "total": 1,
+        "items": [
+          {
+            "status": 1
+          }
+        ]
+      }
+    }
+  }
+}

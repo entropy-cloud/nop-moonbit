@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.3.0",
+  "suiteVersion": "0.4.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -44,6 +44,21 @@
       "surface": "dsl",
       "feature": "xpl",
       "contract": "drivers/dsl/xpl.md"
+    },
+    {
+      "surface": "dsl",
+      "feature": "orm",
+      "contract": "drivers/dsl/orm.md"
+    },
+    {
+      "surface": "dsl",
+      "feature": "api-model",
+      "contract": "drivers/dsl/api-model.md"
+    },
+    {
+      "surface": "config",
+      "feature": "bootstrap",
+      "contract": "drivers/config/bootstrap.md"
     },
     {
       "surface": "graphql",
@@ -181,7 +196,39 @@
     {
       "id": "rpc:jsonrpc#anonymous-401",
       "path": "cases/rpc/jsonrpc/anonymous-401"
+    },
+    {
+      "id": "graphql:Query#orm-user-findpage",
+      "path": "cases/graphql/Query/orm-user-findpage"
+    },
+    {
+      "id": "graphql:Query#orm-user-type-introspection",
+      "path": "cases/graphql/Query/orm-user-type-introspection"
+    },
+    {
+      "id": "graphql:Query#xbiz-active-findpage",
+      "path": "cases/graphql/Query/xbiz-active-findpage"
+    },
+    {
+      "id": "http:REST#xbiz-active-findpage",
+      "path": "cases/http/REST/xbiz-active-findpage"
+    },
+    {
+      "id": "config:bootstrap#sysprop-introspection-disabled",
+      "path": "cases/config/bootstrap/sysprop-introspection-disabled"
+    },
+    {
+      "id": "config:bootstrap#env-introspection-disabled",
+      "path": "cases/config/bootstrap/env-introspection-disabled"
+    },
+    {
+      "id": "config:bootstrap#error-invalid-boolean-boot-fail",
+      "path": "cases/config/bootstrap/error-invalid-boolean-boot-fail"
+    },
+    {
+      "id": "config:bootstrap#error-invalid-integer-runtime",
+      "path": "cases/config/bootstrap/error-invalid-integer-runtime"
     }
   ],
-  "suiteDigest": "52fc2ccf466a900a932e91e1e786b1fda1d0e3af451b71363d2def7d42669032"
+  "suiteDigest": "d3da39c6b338a838d00f2086c487554d20835788648f04527d5b17abd6c0a870"
 }
