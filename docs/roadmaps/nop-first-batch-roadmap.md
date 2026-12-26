@@ -48,7 +48,7 @@ audit-rounds: 0
 - [x] WI19 跨模块一致性与发布就绪复核：逐 module 跑 `moon publish --dry-run`、核对支持后端矩阵与测试可迁移性口径，登记遗留项 (Owner: `docs/architecture/nop-moonbit-module-map.md` §7; Deliverable: 一致性与发布就绪复核记录; deps: WI1, WI3, WI18)
 - [x] WI20 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 10 个 module、示例切换与发布基线，检查 owner-doc 契约保真、跨模块一致性、测试/验证真实性、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI19)
 - [x] WI21 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI20)
-- [ ] WI22 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI21)
+- [x] WI22 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI21)
 - [ ] WI23 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI22)
 
 ### M7 — 经验沉淀与代码清理
@@ -102,6 +102,9 @@ graph LR
 
 ## Deep Audit Record
 
+- dispatch audit #audit-2026-12-27-wi22-open-audit-1-8d43c9be to wi22-auditor
+- accepted #audit-2026-12-27-wi22-open-audit-1-8d43c9be findings=items: P2 3（O-1 graphql_schema 删除后三处现状句滞后——ISS-0005 系第三次复发 → carrier WI23 一并裁决现状句 guard 升格；O-2 plan Draft Review 结论行格式破坏解析第三次复发 → 本 plan 实例 coordinator 移行已修、模式级裁决归 WI23；O-3 publish.yml 无 check/test 步且 tag 无 main-CI-green 强制 → carrier WI23 二选一裁决：workflow 加 check 步或 §4.5 登记人工纪律）+ P3 2（O-4 CI runner 拉外部 pin 无 cache 假设未登记 → 建议注记 ISS-0042；O-5 后端计数 delta 分解全可归因，纯记录）；verdict pass（P0 0 / P1 0），报告冻结；WI22 按 accept-then-tick 勾选
+  > Provenance: docs/audits/2026/2026-12-27-0330-wi22-open-audit.md（wi22-auditor 冷启动独立开放式审计，≠ wi20-auditor，非本 roadmap 执行者）。门禁独立复跑 exit 0 且计数与 G-4 逐位一致（wasm 486 / js 449 / wasm-gc 443+4 / native 489+2）；65 包 × 后端计数 delta 分解全可归因（js−wasm 37 = module 面 21 + examples 面 16；wasm-gc−js −2；native−wasm +5）无隐藏覆盖缺口；WI20 F-1/F-2/F-3 抽查吻合。WI23 修复范围预判：三处现状句 + O-2 模式级裁决（guard 升格候选 check-script）+ O-3 二选一 + O-4 注记。
 - dispatch audit #audit-2026-12-27-wi20-deep-audit-1-e77c30a2 to wi20-auditor
 - accepted #audit-2026-12-27-wi20-deep-audit-1-e77c30a2 findings=items: P2 1（F-1 publish.yml 无 sync/pin 守门步 → carrier WI21）+ P3 2（F-2 `repository=""` 已裁决延迟现状记录，无新 carrier；F-3 plan receipt 解析格式，coordinator 已修并复验 exit 0）；verdict pass（P0 0 / P1 0），报告冻结；WI20 按 accept-then-tick 勾选
   > Provenance: docs/audits/2026/2026-12-27-0240-wi20-deep-audit.md（wi20-auditor 冷启动独立深度审核，未复用 WI10/WI12/WI19 actor，非本 roadmap 执行者）。七面全绿：owner-doc 契约保真（10 module 元数据/布局/§3 依赖边逐边吻合）、值谱系单一（Value/Dec 仅 nop-core、SqlDesc 仅 nop-eql）、示例 import 全指发布面且零重复实现残留、门禁独立复跑计数与 G-4 逐位一致（wasm 486 / js 449 / wasm-gc 443+4 / native 489+2）且测试抽样非 tautology、后端矩阵两面一致（拒选实测）、发布基线语义吻合（LICENSE 11/11、CI 语义、dry-run 255 login-required 预期态）、ISS-0042/0043 open 前提实测成立。WI21 修复范围预判：publish.yml 一 workflow 步骤 + 复跑受影响验证。
