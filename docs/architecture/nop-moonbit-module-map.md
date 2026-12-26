@@ -16,7 +16,7 @@
 
 | # | module | 包布局（`source = "src"` 下） | 职责与主要导出 | nop 依赖 | 外部依赖 | 后端 | 来源（已有验证） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | `examples/prototypes/value_and_errors`（17 测试）；WI6 + WI8 契约 |
+| 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | **已提升为正式 module** `modules/nop-core`（value 10 + error 7 测试，四后端绿；来源原型 `examples/prototypes/value_and_errors` 保留不动，示例 import 切换归 WI18）；WI6 + WI8 契约 |
 | 2 | `entropy-cloud/nop-eql` | 根包（`src/`，单包） | EQL 子集 lexer/parser/AST + `SqlDesc` + `gen_sql`（MySQL/Postgres 方言）；`Driver` trait + `MockDriver`/`with_tx` 契约样例 | `nop-core`（`ast.mbt` 的 `Lit/In/SqlDesc.values` 用 `Value`） | — | 四后端 | `examples/prototypes/eql_subset`（13 测试）；WI10 W-1..W-4 |
 | 3 | `entropy-cloud/nop-xlang` | 根包（`src/`，单包） | XLang 语言前端：enum AST → 指令编译/VM 执行/树遍历对拍求值（lexer/parser 待补） | 目标 `nop-core`（INV-L6 绑定值经 `Value`；见 §4 注） | — | 四后端 | WI11 `06-language-frontend.md` 方案；`examples/prototypes/enum_vm`（10 测试）**仅当选 §4 方案①**（收敛到 nop-core Value）时才作来源与基线，方案②下不属 `nop-xlang`、当前 0 个已验证测试 |
 | 4 | `entropy-cloud/nop-delta` | 根包（`src/`，单包） | schema 感知 Delta 合并：`ModelTable`/`FieldDef`、`DeltaLayer`、`merge_delta`/`merge_with_report`、`check_write` | — | — | 四后端 | `examples/prototypes/delta_merge`（8 测试）；WI29 |
