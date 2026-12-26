@@ -22,7 +22,165 @@
 //
 // Strict-format corpus validation (comments/trailing commas/JSON5) is owned
 // by nop-compat/tools/validate-suite.mjs and intentionally NOT duplicated
-// here; this module reads corpus files with plain JSON.parse.
+// here. What IS duplicated here (DUPLICATION-OF-VERIFIED-SYNC, exercised by
+// recorder.test.mjs) is the lexeme-preserving JSON parse: plain JSON.parse
+// collapses number lexemes into IEEE doubles, which loses the source lexeme
+// that json-normalized number equality is defined on (WI5 audit finding F-1:
+// `9007199254740993` vs `9007199254740992` must compare unequal, exactly as
+// the MoonBit runner does with preserve_number_repr). parseJsonLexeme keeps
+// each number's source lexeme in a JsonNumber wrapper; it is strict JSON —
+// comments, trailing commas and JSON5 forms are still rejected, mirroring
+// JSON.parse's acceptance surface. Both recorder feed sites use it: the
+// corpus read (core.mjs readJsonFile) and compareByComparator's
+// expected/actual text parse (the verify-path main entry).
+
+// Number node carrying its source lexeme (no Double is ever consulted for
+// json-normalized equality — sync of runner compare.mbt semantics).
+export class JsonNumber {
+  constructor(lexeme) {
+    this.lexeme = lexeme;
+  }
+}
+
+// Strict-JSON parser that preserves number lexemes. Throws SyntaxError on
+// anything JSON.parse would reject (same acceptance surface: no comments, no
+// trailing commas, no JSON5 literals/hex/single quotes).
+export function parseJsonLexeme(text) {
+  let i = 0;
+  const fail = (msg) => {
+    throw new SyntaxError(`${msg} at position ${i}`);
+  };
+  const skipWs = () => {
+    while (i < text.length) {
+      const c = text[i];
+      if (c === '\t' || c === '\n' || c === '\r' || c === ' ') i += 1;
+      else break;
+    }
+  };
+  function parseString() {
+    i += 1; // opening quote
+    let out = '';
+    for (;;) {
+      if (i >= text.length) fail('unterminated string');
+      const c = text[i];
+      if (c === '"') {
+        i += 1;
+        return out;
+      }
+      if (c === '\\') {
+        i += 1;
+        const esc = text[i];
+        i += 1;
+        if (esc === 'u') {
+          const hex = text.slice(i, i + 4);
+          if (!/^[0-9a-fA-F]{4}$/u.test(hex)) fail('invalid \\u escape');
+          i += 4;
+          out += String.fromCharCode(parseInt(hex, 16));
+        } else if (esc === 'b') out += '\b';
+        else if (esc === 'f') out += '\f';
+        else if (esc === 'n') out += '\n';
+        else if (esc === 'r') out += '\r';
+        else if (esc === 't') out += '\t';
+        else if (esc === '"' || esc === '\\' || esc === '/') out += esc;
+        else fail(`invalid escape '\\${esc}'`);
+      } else {
+        const code = text.charCodeAt(i);
+        if (code < 0x20) fail('unescaped control character in string');
+        out += c;
+        i += 1;
+      }
+    }
+  }
+  function parseNumber() {
+    const start = i;
+    const m = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/u.exec(text.slice(i));
+    if (!m || m[0] === '') fail('invalid number literal');
+    i += m[0].length;
+    // Reject extensions the regex would otherwise leave partially consumed.
+    const after = text[i];
+    if (after !== undefined && /[0-9.eE+-]/u.test(after)) fail('invalid number literal');
+    return new JsonNumber(m[0]);
+  }
+  function parseArray() {
+    i += 1; // '['
+    const arr = [];
+    skipWs();
+    if (text[i] === ']') {
+      i += 1;
+      return arr;
+    }
+    for (;;) {
+      arr.push(parseValue());
+      skipWs();
+      if (text[i] === ',') {
+        i += 1;
+        skipWs();
+        if (text[i] === ']') fail('trailing comma in array');
+        continue;
+      }
+      if (text[i] === ']') {
+        i += 1;
+        return arr;
+      }
+      fail("expected ',' or ']'");
+    }
+  }
+  function parseObject() {
+    i += 1; // '{'
+    const obj = {};
+    skipWs();
+    if (text[i] === '}') {
+      i += 1;
+      return obj;
+    }
+    for (;;) {
+      skipWs();
+      if (text[i] !== '"') fail('expected string key');
+      const key = parseString();
+      skipWs();
+      if (text[i] !== ':') fail("expected ':'");
+      i += 1;
+      obj[key] = parseValue();
+      skipWs();
+      if (text[i] === ',') {
+        i += 1;
+        if (text[i] === '}') fail('trailing comma in object');
+        continue;
+      }
+      if (text[i] === '}') {
+        i += 1;
+        return obj;
+      }
+      fail("expected ',' or '}'");
+    }
+  }
+  function parseValue() {
+    skipWs();
+    if (i >= text.length) fail('unexpected end of input');
+    const c = text[i];
+    if (c === '{') return parseObject();
+    if (c === '[') return parseArray();
+    if (c === '"') return parseString();
+    if (c === '-' || (c >= '0' && c <= '9')) return parseNumber();
+    if (text.startsWith('true', i)) {
+      i += 4;
+      return true;
+    }
+    if (text.startsWith('false', i)) {
+      i += 5;
+      return false;
+    }
+    if (text.startsWith('null', i)) {
+      i += 4;
+      return null;
+    }
+    fail(`unexpected token '${c}'`);
+  }
+  const value = parseValue();
+  skipWs();
+  if (i !== text.length) fail('trailing content after JSON value');
+  return value;
+}
 
 // ---------------------------------------------------------------------------
 // Exact-rational number comparison (sync of runner normalize_number_lexeme).
@@ -95,15 +253,22 @@ export function normalizeNumberLexeme(lex) {
 // (non-evaluable), otherwise boolean.
 export function jsonNormalized(a, b) {
   if (a === null || b === null) return a === null && b === null;
-  const ta = typeof a;
-  const tb = typeof b;
-  if (ta !== tb) return false; // no implicit conversions; bool/string/number distinct
-  if (ta === 'boolean' || ta === 'string') return a === b;
-  if (ta === 'number') {
-    const ca = normalizeNumberLexeme(String(a));
-    const cb = normalizeNumberLexeme(String(b));
+  // Numbers (plain or lexeme-bearing) compare via their SOURCE lexeme —
+  // sync of runner compare.mbt: no implicit conversions, no Double in this
+  // path. For a plain JS number the only lexeme recoverable is String(n).
+  const na = a instanceof JsonNumber || typeof a === 'number';
+  const nb = b instanceof JsonNumber || typeof b === 'number';
+  if (na || nb) {
+    if (!na || !nb) return false; // number vs bool/string/null/array/object
+    const la = a instanceof JsonNumber ? a.lexeme : String(a);
+    const lb = b instanceof JsonNumber ? b.lexeme : String(b);
+    const ca = normalizeNumberLexeme(la);
+    const cb = normalizeNumberLexeme(lb);
     if (ca === null || cb === null) return null;
     return ca === cb;
+  }
+  if (typeof a === 'boolean' || typeof a === 'string') {
+    return typeof b === typeof a && a === b;
   }
   if (Array.isArray(a)) {
     if (!Array.isArray(b)) return false;
@@ -114,7 +279,7 @@ export function jsonNormalized(a, b) {
     }
     return true;
   }
-  if (ta === 'object') {
+  if (typeof a === 'object') {
     const ka = Object.keys(a);
     const kb = Object.keys(b);
     if (ka.length !== kb.length) return false;
@@ -204,7 +369,8 @@ export function evalAssertion(a, output) {
       else if (output !== null && typeof output === 'object' && !Array.isArray(output))
         v = output.status;
       if (typeof v !== 'number') return 'not-evaluable';
-      return v === a.value ? 'passed' : 'failed';
+      // a.value may be a lexeme-bearing JsonNumber from the corpus read.
+      return v === Number(a.value) ? 'passed' : 'failed';
     }
     case 'json-pointer-equals': {
       const r = resolvePointer(output, a.pointer);
@@ -242,7 +408,7 @@ export function evalAssertion(a, output) {
       if (r === null) return 'not-evaluable';
       if (!r.found) return 'failed';
       if (!Array.isArray(r.value)) return 'not-evaluable';
-      return r.value.length === a.value ? 'passed' : 'failed';
+      return r.value.length === Number(a.value) ? 'passed' : 'failed';
     }
     default:
       // unordered-set-equals / numeric-close: outside the recorder's
@@ -271,8 +437,8 @@ export function compareByComparator(comparator, expectedText, actualText) {
     let a;
     let b;
     try {
-      a = JSON.parse(expectedText);
-      b = JSON.parse(actualText);
+      a = parseJsonLexeme(expectedText);
+      b = parseJsonLexeme(actualText);
     } catch {
       return 'not-evaluable';
     }

@@ -29,7 +29,14 @@ node nop-compat/recorder/nop/verify.mjs \
 
 默认值（均可覆盖）：`--nop-dir /Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（固定参考 checkout；Nop commit 由 `git -C <nop-dir> rev-parse HEAD` 写入 record-meta）、`--base-url http://127.0.0.1:8080`。driver 路由按 surface 固定：`dsl → cli`、`graphql → http`；其余 surface 尚无孵化 driver，verify 报 `error`。verify 另行校验 `suite.json` 的 `suiteDigest`（与 `nop-compat/tools/validate-suite.mjs` 同一冻结算法的 duplicate-of-verified-sync 实现），失配即 exit 1。
 
-Exit code 约定：record `0`=候选已产出 / `1`=用法或驱动失败 / `2`=前提缺失（server 未 boot、cli jar 不在——not-run）；verify `0`=summary `pass` / `1`=fail|error|not-run 或 digest 失配 / `2`=用法错。
+Exit code 对照（record.mjs vs verify.mjs，各自内部一致；F-5 注记）：
+
+| 错误轴 | record.mjs | verify.mjs |
+| --- | --- | --- |
+| 用法错误（参数/ case id 形态/registry 未注册/suite 目录不存在） | exit 1 | exit 2 |
+| 前提缺失（server 未 boot、cli jar 不在、Nop commit 不可读——not-run） | exit 2（候选未产出） | exit 1（报告 summary 计 not-run/error） |
+| 语料/内容结果（comparator fail、case 判 fail/error/not-run、suiteDigest 失配） | exit 1（record 失败） | exit 1（`0` 仅当 summary `pass`） |
+| 全部成功 | exit 0（候选已写 staging） | exit 0（summary `pass`） |
 
 ## Driver 通道
 

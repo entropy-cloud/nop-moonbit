@@ -11,7 +11,7 @@
 import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { createHash } from 'crypto';
-import { compareByComparator, evalAssertions } from './compare.mjs';
+import { compareByComparator, evalAssertions, parseJsonLexeme } from './compare.mjs';
 
 export const NOP_DIR_DEFAULT = '/Volumes/data2/app/nop-entropy-wt/nop-entropy-master';
 export const BASE_URL_DEFAULT = 'http://127.0.0.1:8080';
@@ -48,7 +48,9 @@ export function safeCaseDirName(id) {
 export async function readJsonFile(file) {
   const text = await readFile(file, 'utf8');
   try {
-    return JSON.parse(text);
+    // Lexeme-preserving parse (F-1 fix): number lexemes stay exact for the
+    // json-normalized comparator; strict-JSON rejection surface unchanged.
+    return parseJsonLexeme(text);
   } catch (e) {
     throw usageError(`${file}: invalid JSON: ${e.message}`);
   }

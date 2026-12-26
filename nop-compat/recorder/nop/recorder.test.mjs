@@ -35,6 +35,8 @@ import {
   resolvePointer,
   evalAssertion,
   compareByComparator,
+  parseJsonLexeme,
+  JsonNumber,
 } from './compare.mjs';
 import { parseValidateOutput } from './driver-cli.mjs';
 
@@ -314,6 +316,87 @@ test('sync: comparators json-normalized / text-exact; unknown comparator refused
   assert.equal(compareByComparator('text-exact', 'abc', 'abd'), 'fail');
   assert.equal(compareByComparator('bytes-exact', 'a', 'a'), 'not-evaluable');
   assert.equal(compareByComparator('json-normalized', '{oops', '{}'), 'not-evaluable');
+});
+
+// --- F-1 regression: lexeme-preserving feeds (end-to-end through the feed
+// points, not just normalizeNumberLexeme — WI5 audit finding F-1 was exactly
+// that the feed sites collapsed lexemes into doubles before comparing). ---
+
+test('feed: adjacent >2^53 integers compare unequal via compareByComparator (F-1)', () => {
+  // Both lexemes collapse to the same IEEE double under JSON.parse; the
+  // lexeme-preserving feed must keep the runner's Ok(false) distinction
+  // (runner_tests.mbt preserve_number_repr).
+  assert.equal(
+    compareByComparator('json-normalized', '{"v":9007199254740993}', '{"v":9007199254740992}'),
+    'fail',
+  );
+  // End-to-end through jsonNormalized on the lexeme-preserving parse output.
+  const a = parseJsonLexeme('{"v":9007199254740993}');
+  const b = parseJsonLexeme('{"v":9007199254740992}');
+  assert.equal(jsonNormalized(a, b), false);
+  // Equal source lexemes still pass end-to-end.
+  assert.equal(compareByComparator('json-normalized', '{"v":9007199254740993}', '{"v":9007199254740993}'), 'pass');
+});
+
+test('feed: 1 / 1.0 / 1e0 equivalence preserved through compareByComparator', () => {
+  assert.equal(compareByComparator('json-normalized', '{"a":1}', '{"a":1.0}'), 'pass');
+  assert.equal(compareByComparator('json-normalized', '{"a":1.0}', '{"a":1e0}'), 'pass');
+  assert.equal(compareByComparator('json-normalized', '{"a":1e0}', '{"a":1}'), 'pass');
+  // nested inside arrays/objects, mixed lexeme forms
+  assert.equal(compareByComparator('json-normalized', '{"a":[1,{"b":1.0}]}', '{"a":[1.00,{"b":1e0}]}'), 'pass');
+});
+
+test('feed: 26-digit lexemes are distinguished (no Double in the equality path)', () => {
+  const lex1 = '12345678901234567890123456';
+  const lex2 = '12345678901234567890123457';
+  assert.equal(lex1.length, 26); // 26 digits, well beyond double precision
+  assert.equal(String(Number(lex1)), String(Number(lex2)), 'precondition: doubles collapse');
+  assert.equal(
+    compareByComparator('json-normalized', `{"n":${lex1}}`, `{"n":${lex2}}`),
+    'fail',
+    'distinct 26-digit lexemes must compare unequal end-to-end',
+  );
+  assert.equal(compareByComparator('json-normalized', `{"n":${lex1}}`, `{"n":${lex1}}`), 'pass');
+});
+
+test('feed: corpus read keeps number lexemes — verifyCase end-to-end with >2^53 expected', async () => {
+  const root = await makeTempRoot();
+  try {
+    // expected file and assertion value carry a >2^53 lexeme; the driver
+    // returns a DIFFERENT adjacent lexeme — verify must fail (F-1) instead of
+    // double-collapsing both to the same IEEE value and passing.
+    const bigExpected = '{\n  "exitCode": 0,\n  "id": 9007199254740993,\n  "files": [{ "file": "_vfs/test/xmeta-ext.xdef", "status": "OK" }],\n  "summary": "All 1 file(s) passed."\n}\n';
+    const { suiteDir } = await makeSuite(root, { expectedText: bigExpected });
+    const caseInfo = await loadCase(suiteDir, 'dsl:xdef#extends-basic');
+    const sameDoubleOtherLexeme = { exitCode: 0, id: 9007199254740992, files: [{ file: '_vfs/test/xmeta-ext.xdef', status: 'OK' }], summary: 'All 1 file(s) passed.' };
+    const r = await verifyCase(caseInfo, mockCliDriver(sameDoubleOtherLexeme), {});
+    assert.equal(r.status, 'fail', 'adjacent >2^53 lexemes must not double-collapse in verify');
+    // Pass half: equivalent lexemes (1e2 vs 100) still pass end-to-end. (The
+    // expected lexeme 9007199254740993 cannot be produced through a driver
+    // output object: any JS double literal with those digits IS 9007199254740992.)
+    const equivalent = '{\n  "exitCode": 0,\n  "id": 1e2,\n  "files": [{ "file": "_vfs/test/xmeta-ext.xdef", "status": "OK" }],\n  "summary": "All 1 file(s) passed."\n}\n';
+    const { suiteDir: dir2 } = await makeSuite(root + '-2', { expectedText: equivalent });
+    const caseInfo2 = await loadCase(dir2, 'dsl:xdef#extends-basic');
+    const rOk = await verifyCase(caseInfo2, mockCliDriver({ exitCode: 0, id: 100, files: [{ file: '_vfs/test/xmeta-ext.xdef', status: 'OK' }], summary: 'All 1 file(s) passed.' }), {});
+    assert.equal(rOk.status, 'pass');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+    await rm(`${root}-2`, { recursive: true, force: true });
+  }
+});
+
+test('feed: parseJsonLexeme keeps strict-JSON rejection surface', () => {
+  assert.throws(() => parseJsonLexeme('{ /* comment */ }'));
+  assert.throws(() => parseJsonLexeme('{"a":1,}'));
+  assert.throws(() => parseJsonLexeme("{'a':1}"));
+  assert.throws(() => parseJsonLexeme('{a:1}'));
+  assert.throws(() => parseJsonLexeme('{"a":01}'));
+  assert.throws(() => parseJsonLexeme('{"a":1.}'));
+  assert.throws(() => parseJsonLexeme('{"a":NaN}'));
+  assert.throws(() => parseJsonLexeme('{} {}'));
+  assert.deepEqual(parseJsonLexeme('{"a":[1,-2.5e10,null,true,"x\\n"]}'), {
+    a: [new JsonNumber('1'), new JsonNumber('-2.5e10'), null, true, 'x\n'],
+  });
 });
 
 // --- cli channel structured output parsing (pure function, no JVM) ---
