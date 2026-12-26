@@ -65,6 +65,10 @@
 | 把业务域移植成 MoonBit kernel | [06-applications/biz-domain-idioms.md](06-applications/biz-domain-idioms.md) ✅ |
 | 理解/移植页面渲染管线（Flux/AMIS） | [06-applications/frontend-rendering.md](06-applications/frontend-rendering.md) ✅ |
 | 调研 MoonBit Web/服务框架生态、做 HTTP/数据库/GraphQL 服务方案 | [08-web-frameworks/00-index.md](08-web-frameworks/00-index.md) ✅（11/11 完成） |
+| 把验证原型提升为可发布 module（流程/门禁/陷阱） | [09-nop-porting-practices.md](09-nop-porting-practices.md) ✅ |
+| 选定逐 module 验证命令口径（`-p` 包级形态） | [09-nop-porting-practices.md](09-nop-porting-practices.md) §2 |
+| 判断某后端缺测试是拒选还是覆盖缺口（`supported_targets`/计数口径） | [09-nop-porting-practices.md](09-nop-porting-practices.md) §3 |
+| 划分离线/live 测试边界、统一值谱系（第二套值模型收敛） | [09-nop-porting-practices.md](09-nop-porting-practices.md) §7/§8 |
 
 ## 2. 目录
 
@@ -132,11 +136,12 @@ docs/moonbit-guide/
 │   ├── nop-chaos-flux/              ✅ WI3、WI13–WI17（6 篇 + 00-inventory）
 │   ├── nop-app-erp/                 ✅ WI4、WI18–WI21（4 篇 + 00-inventory）
 │   └── nop-app-iot/                 ✅ WI5、WI22–WI25（4 篇 + 00-inventory）
-└── 08-web-frameworks/                Web/服务框架调研与实现（11/11 完成）
+├── 08-web-frameworks/                Web/服务框架调研与实现（11/11 完成）
     ├── 00-index.md                  ✅ 唯一入口：W1–W11 WI 映射、复用资产指针
     ├── 01…05                        ✅ 矩阵 / 服务端 / 数据访问 / GraphQL 裁决 / 架构总纲
     ├── 06…10                        ✅ minimal_http / pg_crud / fullstack / graphql_schema / graphql_exec
     └── 11-closeout.md               ✅ 完成快照、重开条件表
+└── 09-nop-porting-practices.md       ✅ nop 移植工程实践：原型→module 提升流程、验证口径、后端矩阵、测试边界（nop-first-batch WI24 沉淀）
 ```
 
 > 注：目录树中的 `graphql_schema` token 对应实存文档 `08-web-frameworks/09-graphql-schema.md`；其实现已提升为 `modules/nop-graphql-schema`，示例副本已删除。
@@ -211,6 +216,7 @@ docs/moonbit-guide/
 | [08-web-frameworks/09-graphql-schema.md](08-web-frameworks/09-graphql-schema.md) | GraphQL schema 子集 parser（四后端 20/20、EBNF、错误模型） | 解析 schema | [V] |
 | [08-web-frameworks/10-graphql-exec.md](08-web-frameworks/10-graphql-exec.md) | executor + resolver 注册表 + postgres resolver（真库 7/7、缺口裁决表） | 做查询执行 | [V] |
 | [08-web-frameworks/11-closeout.md](08-web-frameworks/11-closeout.md) | 完成快照、46 测试交付清单、11 行重开条件表、后续建议 | 收口/回顾 | [V] |
+| [09-nop-porting-practices.md](09-nop-porting-practices.md) | 原型→module 提升五步流程、包级 `-p` 验证口径、`supported_targets` 拒选语义与计数口径、pub impl 可见性、只读 suberror API 面、workspace 未发布成员 import/pin、离线/live 测试分拆、值模型单一谱系 | 提升/验证/移植适配层时 | [V] |
 
 ## 4. 关键词
 
@@ -256,6 +262,10 @@ docs/moonbit-guide/
 | 状态机 / 凭证引擎 / 成本引擎 / 库存三层 / 业务域移植 | [biz-domain-idioms.md](06-applications/biz-domain-idioms.md) |
 | Flux / AMIS / view.xml / page.yaml / layout DSL / GenPage | [frontend-rendering.md](06-applications/frontend-rendering.md) |
 | 移植难点 / 错误模型 / 原型 / 方案取舍 | [07-porting-difficulties/index.md](07-porting-difficulties/index.md) |
+| 原型提升 / module 发布 / `moon work sync` / pin 一致性 | [09-nop-porting-practices.md](09-nop-porting-practices.md), [packages-and-build.md](03-engineering/packages-and-build.md) |
+| `supported_targets` / 拒选 / unsupported 计数 / 后端矩阵 | [09-nop-porting-practices.md](09-nop-porting-practices.md), [ffi-and-backends.md](03-engineering/ffi-and-backends.md) |
+| 离线测试 / live 面 / `Row` / `GenericClient` / 值谱系 / `SqlValue` / `SqlDesc` | [09-nop-porting-practices.md](09-nop-porting-practices.md) |
+| `pub impl` / trait impl 可见性 / 只读 suberror | [09-nop-porting-practices.md](09-nop-porting-practices.md), [generics-traits-visibility.md](02-language/generics-traits-visibility.md), [errors-and-effects.md](02-language/errors-and-effects.md) |
 | React / zustand / Vitest / pnpm | [ts-react-to-moonbit.md](04-porting/ts-react-to-moonbit.md) |
 
 ## 5. 阅读路径

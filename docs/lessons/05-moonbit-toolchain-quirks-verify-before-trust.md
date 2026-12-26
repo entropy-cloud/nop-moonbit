@@ -30,14 +30,18 @@ nop-first-batch（WI1–WI14）与 porting-difficulties M8/M9（WI37–WI42）�
 
 - 需要确定性排序时**不信任** `Array::sort` 的字符串比较语义——自写比较器或先实测。
 - 后端裁剪只用**包级** `supported_targets`；任何「逐文件」配置写完必须用一个不匹配目标实测验证其生效。
+- 拒选语义要看清：声明 `native+wasm` 的 module 在 js/wasm-gc 后端整体不编译、不计测试——判断某后端缺测试先查 `supported_targets`，再怀疑覆盖；`unsupported` 计数（async 测试按通过口径计入）须对照钉死的四后端基线逐位核对，计数 delta 必须可归因（WI22 O-5 分解法：65 包逐包 probe），归因不了的 delta 是隐藏覆盖缺口的信号。矩阵语义与计数口径的展开见 `docs/moonbit-guide/09-nop-porting-practices.md` §3。
 - ledger/回执行写完后**必须跑** `node tools/plan-status.mjs --check <plan>`，把回执行当代码写（单行、精确 token、不带散注）。
 
 ## Preventive Checklist
 
 - 生成/排序输出要做「二次执行字节一致」断言（WI37 e2e 已内建，后续生成器沿用）。
 - 新 moon.pkg 门控/配置键写完立即构造负向 probe（目标裁剪是否真的裁了）。
+- 任何全树测试计数与已钉死基线不一致时，先做逐包 delta 分解再下结论；基线值以最新验证记录为准（当前 G-4：wasm 486 / js 449 / wasm-gc 443+4 / native 489+2）。
 - 回执行落盘后 plan-status --check 随手跑；红即修，不带病提交。
 
 ## Promotion Trigger
 
 同一「工具链暗坑」模式再复发 ≥2 次，则把对应检查升格为 `tools/` 下的常驻 guard（如排序确定性断言脚本、moon.pkg 门控生效性探针）。
+
+回执机器语法一条的触发条件已达成并升格完毕：Draft Review 结论行格式破坏 plan-status 解析第三次复发（WI20 F-3 → WI21 → WI22 O-2）后，WI23 交付常驻 guard `tools/check-plan-receipt-format.mjs`（扫描 plans 目录的 review conclusion 行形态，非规范形态即非零退出）。后续该面以 guard 承载，不再新增 lesson 文件。
