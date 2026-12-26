@@ -1,7 +1,7 @@
 ---
 id: ISS-0008
 title: "moonback 与 postgres.mbt 双调度器互斥（HTTP+DB 同进程不可行）没有任何 carrier"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/moonbit-guide/08-web-frameworks/11-closeout.md", "docs/architectur
 ---
 Next action: 在 nop-data-service 或 nop-compat-suite roadmap 立一个 WI（进程隔离原型或跟踪上游调度器统一），并登记套件 http surface 的运行时故事。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Exited（fixed，2026-12-26）：dual-scheduler 互斥的 carrier 落位 `docs/roadmaps/nop-data-service-roadmap.md` WI19（进程隔离原型 + 上游调度器统一跟踪，重开条件承袭 11-closeout §4）；`docs/architecture/nop-compatibility-scope.md` §4.1 登记 `http` surface 运行时故事。载体与证据：`docs/plans/standalone/2026-12-26-1540-compat-architecture-alignment-plan.md` Phase 1。

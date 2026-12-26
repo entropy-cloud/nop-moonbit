@@ -1,7 +1,7 @@
 ---
 id: ISS-0009
 title: "ORM 裁决两处相反且无取代链：采用 moonorm 不自研 vs 规划自研 nop-orm / nop-dao"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/moonbit-guide/08-web-frameworks/04-graphql-orm-status.md", "docs/a
 ---
 Next action: 给 04-graphql-orm-status 加「被 Nop 兼容目标取代」注记，并在 module map 登记否决理由。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Exited（fixed，2026-12-26）：`04-graphql-orm-status.md` §4.2 第 1 条补"Nop parity 取代收窄"注记，module map §6.3 补对偶投影层口径说明，两处互指成取代链。载体与证据：`docs/plans/standalone/2026-12-26-1540-compat-architecture-alignment-plan.md` Phase 2。

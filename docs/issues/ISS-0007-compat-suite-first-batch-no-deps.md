@@ -1,7 +1,7 @@
 ---
 id: ISS-0007
 title: "nop-compat 套件 roadmap 与 first-batch 互不设依赖，「套件是唯一验收权威」的义务无 carrier"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/roadmaps/nop-compat-suite-roadmap.md", "docs/architecture/nop-comp
 ---
 Next action: first-batch 各 module WI 增补「如声明兼容面则先落 case」子句或 deps；WI13 的 deps 指向 first-batch 的相应交付。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Exited（fixed，2026-12-26）：first-batch roadmap Cross-Cutting「Nop 兼容与对照测试」条目已增补套件贡献义务子句；nop-compat-suite roadmap WI13 `deps` 追加 `nop-first-batch WI9, WI16, WI17`，两条义务互指。载体与证据：`docs/plans/standalone/2026-12-26-1540-compat-architecture-alignment-plan.md` Phase 1。

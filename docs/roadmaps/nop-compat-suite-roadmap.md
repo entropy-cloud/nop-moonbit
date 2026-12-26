@@ -1,0 +1,102 @@
+---
+audit-rounds: 0
+---
+
+# Nop 兼容性测试套件（nop-compat）Roadmap
+
+> 目标：在 `nop-moonbit` 孵化语言中立的 `nop-compat` 测试套件（schema、runner、可复用输入/期望文件与语料、Nop 参考 record/verify 流程），持续把需要兼容的外部行为/测试整理成套件 case 并接受独立审核；成熟后迁移到 `nop-entropy` 的 `nop-compat` Maven 模块组，MoonBit 端口以只读 verify 方式消费固定套件版本。**通过固定版本套件的全部适用 active cases = 通过对应外部兼容性。**
+> 来源：用户 2026-12-26 指令（套件先放 `nop-moonbit`，成熟后迁移 `nop-entropy`；输入/期望文件可复用，微妙内容在代码中补校验；套件持续完善纳入兼容测试）。
+> Owner docs：`docs/architecture/nop-compat-suite.md`（套件设计/格式/子模块/目录/迁移）、`docs/architecture/nop-compatibility-scope.md`（外部兼容范围）、`docs/architecture/nop-compatibility-and-parity-testing.md`（使用/贡献/审计门）。
+> 执行：计划隔离于 `docs/plans/nop-compat-suite/`。
+
+## Work Item Status
+
+### M1 — 套件内核与首期纵切
+
+- [ ] WI1 建立 `nop-compat/` 孵化模块骨架与目录契约（`suite/`、`runner/`、`recorder/nop/`、README、与已发布 `nop-*` runtime module 的隔离边界；当前仅文档骨架，补实际目录/manifest 落位与仓库路由） (Owner: `docs/architecture/nop-compat-suite.md` §2–§3; Deliverable: `nop-compat/` 骨架)
+- [ ] WI2 冻结 `nop-compat` 套件格式 v1 与校验：严格 JSON 的 `suite.json`/`case.json`（ID `<surface>:<feature>#<scenario>`、目录映射、steps/bindings、输入/期望、断言、codeChecks、driver 契约、报告）schema + validator（含 ID/路径/摘要校验与错误诊断）；元数据不使用 JSON5 特性，输入/期望保持原格式可复用 (Owner: `docs/architecture/nop-compat-suite.md` §4–§7; Deliverable: `nop-compat/suite/schema/` + validator/self-tests; deps: WI1)
+- [ ] WI3 实现 MoonBit suite runner 核心：读取/校验固定套件、执行步骤与显式绑定、json/text/bytes 比较器与声明式断言、结果/报告模型、adapter SPI；不支持运行期文件的 后端提供由同一 suite 生成的编译期嵌入/表并校验 hash/ID（不手改） (Owner: `docs/architecture/nop-compat-suite.md` §3.2、§5、§7; Deliverable: `nop-compat/runner/`; deps: WI2)
+- [ ] WI4 首个可用纵切与孵化期 Nop 参考 record/verify 工具：固定 Nop commit/命令/配置/时钟，实现 `nop-compat/recorder/nop/` 的 record（候选 expected 录制/暂存/摘要，不直接覆盖 active expected）与 verify（只读 suite，按统一 comparator/assertion 合约跑 Nop 基线并输出统一状态报告）两模式，均不进端口 runner；选取 1 个 `dsl`（如 XDef 继承加载）+ 1 个 `graphql` 外部 case，审核后落 `input/`、`expected/` 与声明式断言；MoonBit runner adapter 只读 verify；形成可复制的 record/审核/锁定操作说明 (Owner: `docs/architecture/nop-compat-suite.md` §2、§4–§6; Deliverable: `nop-compat/recorder/nop/`（record+verify）+ `nop-compat/suite/cases/{dsl,graphql}/...` + Nop record 流程记录; deps: WI3)
+
+### M2 — 阶段审核与修复（内核/首期）
+
+- [ ] WI5 独立深度审核（阶段 1：M1 交付的格式/schema、runner、首期 case 与 Nop record 口径）：冷启动独立审计者（非本 roadmap 执行者）检查外部边界合规、输入/期望可复用性、comparator/断言语义、record/verify 单向性与 Nop order 事实；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI4)
+- [ ] WI6 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI5)
+- [ ] WI7 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对格式/runner/首期 case 做对抗式审查，专找标准清单之外的风险（格式歧义、跨语言比较漂移、record 污染、input/expected 不可复用、code check 泄漏）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI6)
+- [ ] WI8 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI7)
+
+### M3 — 兼容面语料扩展与端口接入
+
+- [ ] WI9 API 面语料与 driver 契约：`http`（`/r/`、`/p/` 及其 JSON/内容响应）、`graphql`（`/graphql` 的 schema/selection/variables/error envelope）、`rpc`（`/px/`、`/jsonrpc`/声明的 typed RPC）全走外部调用，覆盖正常/边界/拒绝与关键语义断言；expected 从固定 Nop 参考 record (Owner: `docs/architecture/nop-compat-suite.md` §3.1、§4; Deliverable: `nop-compat/suite/cases/{http,graphql,rpc}/` + `drivers/`; deps: WI8)
+- [ ] WI10 DSL 语法/求值面语料与 driver 契约：XDef/XDSL/XMeta、XLang 表达式/求值、XPL/XLib/XGen 模板等加载/校验/求值 case；直接复用原生 DSL 输入文件与 Nop record 的外部语义输出/错误；不记录 `XNode`/AST 内部方法 (Owner: `docs/architecture/nop-compat-suite.md` §1、§3–§5; Deliverable: `nop-compat/suite/cases/dsl/` + `drivers/`; deps: WI8)
+- [ ] WI11 模型与配置面语料：ORM/API/BizModel 等模型 DSL 的外部契约（GraphQL schema/REST 操作面/DDL 等）、配置/VFS 资源解析与覆盖优先级 case；能用外部输出文件/断言表达的不用代码 check (Owner: `docs/architecture/nop-compat-suite.md` §3–§5; Deliverable: `nop-compat/suite/cases/{dsl,config}/` + `drivers/`; deps: WI8)
+- [ ] WI12 存储、交换格式与协议面语料：数据库 schema/DDL/迁移与可观察效果、JSON/XML/YAML/Excel/OOXML/PDF/record 等格式、MQTT 等协议字节；含必须的边界/错误与可复用二进制夹具，真库/宿主依赖用例显式标 `requires` 并在报告中按 §7 reason 报 `not-run`（不算通过） (Owner: `docs/architecture/nop-compat-suite.md` §3–§6; Deliverable: `nop-compat/suite/cases/{storage,format,protocol}/` + `drivers/`; deps: WI8)
+- [ ] WI13 MoonBit 端口侧 adapter/接入与 CI 报告：按声明支持面把固定套件 adapter 接入 MoonBit runner/测试；纯逻辑支持面覆盖声明的目标后端，I/O 支持面按支持矩阵；不可执行时只报 `not-run` + §7 reason（不冒充通过）；报告按 case/step 输出 suite 版本/commit/摘要与 `pass/fail/not-run/error` 计数 (Owner: `docs/architecture/nop-compat-suite.md` §3、§7; Deliverable: `nop-compat/runner/` 接入与 CI/报告夹具; deps: WI9, WI10, WI11, WI12, nop-first-batch WI9, nop-first-batch WI16, nop-first-batch WI17)
+- [ ] WI14 Nop 内置模型/DSL 全量语料与数据库层兼容基线：从固定 Nop commit 生成并校验全部内置 `*.orm.xml` 及其引用的 xdef/xmeta/字典/常量等模型清单与 SHA-256（不得只挑样例）；为每个内置 ORM 模型建立加载/校验 case，并对每个声明支持的数据库方言建立 `storage` DDL/schema/迁移可观察语义 case（同引擎实际 schema 归一化对照）；其他内置模型/DSL/配置/模板文件（api/xbiz/xdef/xdsl/xpl/xwf/rules/reports/views 等，按支持面）同清单化纳入；仅自写样例通过不得宣称数据库层兼容 (Owner: `docs/architecture/nop-compatibility-scope.md` §3、§4.5、`nop-compat-suite.md` §3–§7; Deliverable: `nop-compat/suite/inventories/` + `cases/{dsl,storage}/` + drivers; deps: WI8, WI9, WI10, WI11, WI12)
+
+### M4 — 阶段审核与修复（全量语料）
+
+- [ ] WI15 独立深度审核（阶段 2：M3 语料/适配/报告与 Nop oracle 保真）：冷启动独立审计者检查覆盖的外部面与预期（含内置 ORM/模型清单全量性与数据库 schema 对照）、输入/期望可复用性、比较器/断言、record 溯源、`not-run`/reason 口径、是否泄漏内部类/方法约束；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record` (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI9, WI10, WI11, WI12, WI13, WI14)
+- [ ] WI16 按深度审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI15)
+- [ ] WI17 独立开放式审核（阶段 2）：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对全量语料/adapter/报告/内置模型清单做对抗式审查，找隐藏语义漂移、未覆盖的外部边界、不稳定比较器/数据、伪造通过路径；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI16)
+- [ ] WI18 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI17)
+
+### M5 — 成熟、版本化与迁移
+
+- [ ] WI19 套件 v1.0 冻结与迁移就绪：稳定 schema/driver/report 契约与语义规则、套件 SemVer 与内容摘要、`suiteVersion` 发布产物/消费说明、用孵化期 `recorder/nop` verify 跑通全量 active cases（含全部内置 ORM/模型清单与适用 runtime/host 矩阵）形成 Nop 参考基线、迁移清单/目标 Maven 子模块映射（`nop-compat-core`/`junit`/`suite`/`nop`）审查通过 (Owner: `docs/architecture/nop-compat-suite.md` §2、§7; Deliverable: `nop-compat` v1.0 套件/tag/digest 与迁移清单; deps: WI4, WI18)
+- [ ] WI20 迁移至 `nop-entropy` 并切换 canonical 归属：按迁移清单在 Nop 仓新增 `nop-compat` Maven 模块组与四个子模块（core/junit/suite/nop）；迁入 canonical `suite/` 语料、格式契约与 Nop 参考 adapter/基线；更新 Nop 侧设计/roadmap/module-groups 与本仓指针，使本仓保留固定版本只读 suite 消费与 MoonBit adapter（只 verify），不保留第二套 canonical expected (Owner: `docs/architecture/nop-compat-suite.md` §2; Deliverable: `nop-entropy/nop-compat/` + 两仓文档/配置更新 + digest 锁定; deps: WI19)
+
+### M6 — 迁移后最终审核与修复
+
+- [ ] WI21 独立深度审核（最终：M5 的 v1.0 冻结、迁移至 `nop-entropy` 的 Maven 模块/canonical 切换与参考基线）：冷启动独立审计者核对设计契约/迁移清单/双仓 canonical 唯一性、module-groups/设计/roadmap 同步、nop-compat-nop 基线与全部 active cases、本仓消费固定版本无镜像分叉；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 最终深度审核报告与 findings 清单; deps: WI20)
+- [ ] WI22 按最终深度审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI21)
+- [ ] WI23 独立开放式审核（最终）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对套件、迁移产物与双仓消费做对抗式审查，寻找隐藏漂移、双源/镜像不一致、遗留的旧路径或不充分的验证证据；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 最终开放式审核报告与 findings 清单; deps: WI22)
+- [ ] WI24 按最终开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI23)
+
+### M7 — 经验沉淀与代码清理
+
+- [ ] WI25 复盘 MoonBit 设计模式与开发经验并清理代码：提炼套件/runner/adapter 开发与审核中可复用的 MoonBit 设计模式、语言陷阱与工程经验，去重后写入 `docs/lessons/` 与 `docs/moonbit-guide/` 对应主题（必要时 `docs/architecture/moonbit-dev-guide.md`）；总结评审完善后再按 `docs/skills/common/code-refactor-discovery-prompt.md` → `docs/skills/common/code-refactor-prompt.md` 做一次行为保持的代码清理，复跑全量验证与适用的发布门禁，记录 roadmap 完成总结 (Owner: `docs/moonbit-guide/index.md`、`docs/lessons/README.md`; Deliverable: 经验总结更新 + 清理 diff + 验证记录 + `docs/logs/` 完成总结; deps: WI24)
+
+## Framework / Platform Reuse
+
+- **MoonBit 工具链**：`moon check --deny-warn`、`moon test --target all`、`moon fmt --check`；scope 内 runner 不自造语言工具链。
+- **Nop AutoTest 资产（语义借鉴）**：`JunitAutoTestCase`/`_cases` 的 input/output 快照、record/check 模式和显式断言三层验证（快照保护结构、断言保护语义）；不照搬其 Java/JUnit API、`@var:` 或测试类组织作为跨语言格式。
+- **既有 Nop 文档/测试**：Nop 上游 `docs-for-ai/` 的 API/GraphQL/测试/DSL owner docs 与测试源码仅作为外部语义/record 依据（只读；跨仓修改遵循 `nop-git` 的 Cross-Repo Fixes）。
+- **本仓既有规范**：`docs/architecture/nop-compatibility-scope.md`、`nop-compat-suite.md`、`nop-compatibility-and-parity-testing.md`、`docs/moonbit-guide/03-engineering/testing.md`。
+- **本仓工具**：文档检查 `tools/check-doc-references.mjs`、`tools/check-doc-timeliness.mjs`、`tools/plan-status.mjs`；不新增对 Nop Java 运行时模块的发布依赖；`nop-compat` 为测试资产，不加入 `nop-*` 发布 module 清单。
+
+## Current Baseline
+
+- `nop-compat/` 已在 `nop-moonbit` 建立孵化目录骨架：`README.md`、`suite/README.md`、`runner/README.md`、`recorder/nop/README.md`；**尚无 active cases、schema/validator 或可运行 runner/record-verify 工具**，它们由本 roadmap 的 WIs 交付。
+- `docs/architecture/nop-compat-suite.md` 已定义格式/目录/子模块/持续演进/迁移目标；`nop-compatibility-and-parity-testing.md` 已将验收权威切到 `nop-compat` 套件；`nop-compatibility-scope.md` 定义了只测外部边界（不含 `XNode`/内部类方法）。
+- `nop-entropy` 平台侧暂未修改（尚未在平台仓创建 Maven 模块或 roadmap）；套件成熟后按 WI20 迁移并创建 Nop 平台侧 roadmap/设计沉淀。
+- 当前现有 Nop 参考实现/原型资产见 `docs/moonbit-guide/` 与 `examples/`；兼容性 case 必须以固定 Nop 参考版本的 record 为准，不能把示例测试直接当兼容证据。
+- `nop-moonbit` 尚无 `moon.work`/`modules/` 正式发布布局；`nop-compat` 不依赖该布局即可独立迭代。
+
+## Dependency Graph
+
+节点为里程碑；工作项级依赖以各行 `deps:` 为准（冲突时以 Work Item Status 为准）。
+
+```mermaid
+graph LR
+  M1["M1 套件内核与首期纵切"] --> M2["M2 阶段审核与修复（内核/首期）"]
+  M2 --> M3["M3 兼容面语料扩展与端口接入"]
+  M3 --> M4["M4 阶段审核与修复（全量语料）"]
+  M4 --> M5["M5 成熟、版本化与迁移"]
+  M5 --> M6["M6 迁移后最终审核与修复"]
+  M6 --> M7["M7 经验沉淀与代码清理"]
+```
+
+## Cross-Cutting
+
+- **外部边界限定**：case 只能是 HTTP/REST/GraphQL/RPC、加载的 DSL/模型/模板/配置文件、持久化/交换格式或声明的 CLI 外部场景；`XNode`/AST/内部类/内部单测不进入套件。
+- **数据复用 & 单向 oracle**：输入/期望文件逐字节共享，严格 JSON 仅用于 metadata/expected JSON，不使用语言特有特性；expected 仅由固定 Nop 参考 record 产生并审核；端口只 verify，不改 expected/不删断言；覆盖的外部面/版本用 suiteVersion + 摘要记录。
+- **持续完善**：任何需要兼容的测试/行为都整理成套件格式加入（稳定 ID、input/expected/必要声明式断言；code check 最后手段），suite/schema/driver 优化通过修订与审核持续进行，不降期望语义。
+- **审计与修复**：M2/M4/M6 独立深度审核 → 自动修复 → 独立开放式审核 → 自动修复（M6 覆盖 v1.0 冻结与迁移后的双仓收口）；报告冻结、findings 单 carrier、不静默降级。
+- **内置模型/ORM 全量门槛**：固定 Nop 版本的全部内置 `*.orm.xml` 及其引用模型、其他内置模型/DSL 文件按支持面全量纳入（`inventories/` + case），数据库层兼容必须在每个声明方言的 schema/DDL/迁移对照通过；自写样例不能替代全量。
+- **最终复盘与清理**：最后 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue。
+- **迁移不双源**：孵化期 canonical 是本仓 `nop-compat/suite/`；WI19 后 canonical 归 `nop-entropy`，本仓只保留固定版本消费/adapter；端口/语言差异不得另建第二套 expected。
+
+## Deep Audit Record
+
+(empty)

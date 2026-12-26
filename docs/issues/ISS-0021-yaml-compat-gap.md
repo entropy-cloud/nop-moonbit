@@ -1,7 +1,7 @@
 ---
 id: ISS-0021
 title: "现有 MoonBit YAML 库不处理合并键、按 YAML 1.2 解析布尔，nop-config 的配置兼容路径未评估"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/roadmaps/nop-kernel-runtime-roadmap.md", "docs/architecture/nop-co
 ---
 Next action: kernel roadmap nop-config（WI22）开工前先做语料统计与语义对齐探针。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Exited（fixed，2026-12-26）：PB8 事实与语料统计结论（合并键/1.1 布尔零使用，watch-only）登记于 `docs/architecture/nop-compatibility-scope.md` §4.4；原始统计记录 `docs/analysis/2026-12-26-1600-yaml-merge-key-boolean-corpus-stats.md`；kernel roadmap WI22 行按零使用结论更新。载体与证据：`docs/plans/standalone/2026-12-26-1540-compat-architecture-alignment-plan.md` Phase 3。

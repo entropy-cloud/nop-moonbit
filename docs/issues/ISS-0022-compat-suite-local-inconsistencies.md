@@ -1,7 +1,7 @@
 ---
 id: ISS-0022
 title: "nop-compat / module map / 难点索引的局部不一致"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["nop-compat/recorder/nop/README.md", "docs/architecture/nop-compat-suite
 ---
 Next action: 逐项单行修订；nop-record-netty 在 WI24 立项时裁决改名。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Exited（fixed，2026-12-26）：8 项逐项落地——recorder README WI19、suite §2.2 补 `inventories/`、磁盘 `nop-compat/suite/inventories/` 骨架+README、难点索引计数重校（42 WI，M1–M9）、module map §6.7 脚注矛盾消除、kernel WI9 归类措辞修正、INV-F6 补出处链接、`nop-record-netty` 命名注记（改名本身按注记在 WI24 立项时裁决，非本 issue 遗留义务）。载体与证据：`docs/plans/standalone/2026-12-26-1540-compat-architecture-alignment-plan.md` Phase 4。

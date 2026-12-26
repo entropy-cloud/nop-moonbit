@@ -1,7 +1,7 @@
 # 07-porting-difficulties 索引
 
 > 这是移植难点文档集的唯一入口。目标：为把 **nop 平台**、**nop-chaos-flux**、**nop-app-erp**、**nop-app-iot** 移植到 MoonBit，逐个技术难点沉淀「调研 + 候选方案 + 推荐方案 + 可运行原型 + 验收标准」。
-> 配套 roadmap：[docs/roadmaps/porting-difficulties-roadmap.md](../../roadmaps/porting-difficulties-roadmap.md)（35 个 WI，M1–M7）。
+> 配套 roadmap：[docs/roadmaps/porting-difficulties-roadmap.md](../../roadmaps/porting-difficulties-roadmap.md)（42 个 WI，M1–M9）。
 
 ## 0. 60 秒用法
 
@@ -40,9 +40,9 @@
 | nop-app-erp（ERP 业务域） | [nop-app-erp/](nop-app-erp/README.md) | 领域模型与 Delta、凭证成本库存、状态机审批权限、数据规模（WI4、WI18–WI21） |
 | nop-app-iot（IoT 业务域） | [nop-app-iot/](nop-app-iot/README.md) | 协议解析、时序存储、CEP 规则引擎、多租户边缘同步（WI5、WI22–WI25） |
 
-## 3. 全量 WI→交付物映射（M1–M7，35 个 WI）
+## 3. 全量 WI→交付物映射（live roadmap：42 个 WI，M1–M9；下表已落盘映射 WI1–WI35，M1–M7）
 
-状态列与 roadmap Work Item Status 一致（勾选状态以 roadmap 为准，本表仅汇总；截至 2026-12-24：M1–M6 已收口，WI1–WI32 全部交付并在 roadmap 勾选、全 roadmap 已勾 33 项；M7 进行中——WI33 检查已交付且 roadmap 已勾选、行措辞「验收中」实链；WI34 深度审计已交付且回执已登记 roadmap Deep Audit Record、行实链审计文档；WI35 修复审计发现并记录完成总结「验收中」——该行状态保持 ⏳ 计划中，行内 ⏳ 与本前导「验收中」叙述为显式登记的并存口径而非矛盾，行的勾选状态以 roadmap 为准）。计数核对：35 行。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅已交付 WI 的 Owner 文档当前已存在。
+状态列与 roadmap Work Item Status 一致（勾选状态以 roadmap 为准，本表仅汇总；截至 2026-12-24：M1–M6 已收口，WI1–WI32 全部交付并在 roadmap 勾选、全 roadmap 已勾 33 项；M7 进行中——WI33 检查已交付且 roadmap 已勾选、行措辞「验收中」实链；WI34 深度审计已交付且回执已登记 roadmap Deep Audit Record、行实链审计文档；WI35 修复审计发现并记录完成总结「验收中」——该行状态保持 ⏳ 计划中，行内 ⏳ 与本前导「验收中」叙述为显式登记的并存口径而非矛盾，行的勾选状态以 roadmap 为准）。计数核对：本表 35 行对应 WI1–WI35（M1–M7）；live roadmap（2026-12-26 重数）现为 **42 个 WI、M1–M9**——M8 反射元数据规范与代码生成（WI36–WI38）、M9 注释元数据提取标准（WI39–WI42，并发会话新增），WI36–WI42 待交付后按 §5 维护规则补登本表。表中尚未落盘的文档路径省略 `.md` 后缀（落盘后改为实链并补全后缀）；仅已交付 WI 的 Owner 文档当前已存在。
 
 | WI | 里程碑 | 交付物 | Owner 路径 | 状态 |
 | --- | --- | --- | --- | --- |
@@ -79,10 +79,10 @@
 | WI31 | M6 | 原型：MQTT 报文 codec（[examples/prototypes/mqtt_codec/](../../../examples/prototypes/mqtt_codec/)） | `examples/prototypes/mqtt_codec/` | 🚧 验收中（原型已落盘，10 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI32 | M6 | 原型：时序查询模型（[examples/prototypes/ts_query/](../../../examples/prototypes/ts_query/)） | `examples/prototypes/ts_query/` | 🚧 验收中（原型已落盘，9 内联测试四后端实测通过；状态以 roadmap 验收为准，不声称 roadmap tick） |
 | WI33 | M7 | [交叉引用与索引一致性检查（本 index §3/§4/五份 README）](index.md) | `docs/moonbit-guide/07-porting-difficulties/index.md` | 🚧 验收中（检查已交付且 roadmap 已勾选；登记 5 项口径漂移见 §5） |
-| WI34 | M7 | [全部难点文档与原型的独立深度审计](../../audits/2026-12-24-porting-difficulties-deep-audit.md) | `docs/audits/` | 🚧 验收中（审计已交付，结论「需修复后接受」major:3 minor:6，回执已登记 roadmap Deep Audit Record） |
+| WI34 | M7 | [全部难点文档与原型的独立深度审计](../../audits/2026/2026-12-24-porting-difficulties-deep-audit.md) | `docs/audits/` | 🚧 验收中（审计已交付，结论「需修复后接受」major:3 minor:6，回执已登记 roadmap Deep Audit Record） |
 | WI35 | M7 | 修复审计发现并记录完成总结 | `docs/logs/` | ⏳ 计划中 |
 
-计数说明：上表共 35 行 = M1（WI1–WI5，5）+ M2（WI6–WI12，7）+ M3（WI13–WI17，5）+ M4（WI18–WI21，4）+ M5（WI22–WI25，4）+ M6（WI26–WI32，7）+ M7（WI33–WI35，3），与 roadmap Work Item Status 一一对应。
+计数说明：上表共 35 行 = M1（WI1–WI5，5）+ M2（WI6–WI12，7）+ M3（WI13–WI17，5）+ M4（WI18–WI21，4）+ M5（WI22–WI25，4）+ M6（WI26–WI32，7）+ M7（WI33–WI35，3），覆盖 WI1–WI35（M1–M7）；M8（WI36–WI38）与 M9（WI39–WI42）见 roadmap，交付后补登本表。
 
 ## 4. 原型索引（`examples/prototypes/`）
 
@@ -115,7 +115,7 @@ M6（WI26–WI32）启动前此目录不存在；每个原型落盘后在此登�
 
 ### 深度审计口径登记（2026-12-24，WI35；登记不回写——下列来源文档为已验收交付物/审计移交清单，正文维持验收时点口径）
 
-1. **原型验证口径（M-2，disposition b）**：`examples/prototypes/` 下 7 个原型包均为同一 `moon.mod`（worktree 根）内的包，非独立 module；`cd examples/prototypes/<pkg> && moon test --target all` 实际解析到模块根并运行全模块测试（字节级验证：任意包目录运行输出与根级一致，四后端 Total 同值——wasm 115 pass、wasm-gc 114+1 unsupported、js 117 pass、native 114+2 unsupported）。「逐包循环」若按包级隔离理解不成立：包级测试计数以包内 `^test` 块实数为准（`grep -c '^test'` 口径，7 包合计 78，全后端 ok）。各方案 plan verify 表中的「逐包循环」绑定注释为已废弃口径，保留命令仅作触发器（全模块测试仍等价执行）。
+1. **原型验证口径（M-2，disposition b）**：`examples/prototypes/` 下 7 个原型包均为同一 `moon.mod`（worktree 根）内的包，非独立 module；`cd examples/prototypes/<pkg> && moon test --target all` 实际解析到模块根并运行全模块测试（字节级验证：任意包目录运行输出与根级一致，四后端 Total 同值——wasm 115 pass、wasm-gc 114+1 unsupported、js 117 pass、native 114+2 unsupported）。「逐包循环」若按包级隔离理解不成立：包级测试计数以包内 `^test` 块实数为准（`grep -c '^test'` 口径，7 包合计 78，全后端 ok）。各方案 plan verify 表中的「逐包循环」绑定注释为已废弃口径，保留命令仅作触发器（全模块测试仍等价执行）。**快照口径（2026-12-26 增补）**：本条 wasm 115 / wasm-gc 114+1 / js 117 / native 114+2 为 2026-12-24 WI 基线快照；2026-12-26 porting_verify 20 包（157 个内联测试）迁移入库后整仓计数上移，现行计数以 `docs/references/moonbit-guide-verification.md`（唯一权威）表头日期的实跑为准。
 2. **ts_query SqlValue 绑定值面（M-3）**：`ts_query/model.mbt` 的 `SqlValue` 仅 SVStr/SVInt 两变体，为 WI8 `Value` 的 2 变体最小投影；INV-T5「契约同型」指 `SqlDesc { sql, values }` 的结构形状同型，非绑定值全域同型。WI10 五值全量绑定面（VInt/VDec/VStr/VNull/VBool）已在 eql_subset W-4 原型实测（`examples/prototypes/eql_subset/contract.mbt`）；金额/比率类绑定值超 ts_query 2 变体面时归 eql_subset 全量面承接，ts_query 正文不回写。
 3. **flux 测试计数 982→986（m-1）**：`nop-chaos-flux/00-inventory.md` 写「全仓 982 个 test 文件」；实测 `find packages -name "*.test.ts"` = 986（只读语料持续演进）。此后以 986 为准（本条为全仓最新校准，覆盖 WI17 对 flux-formula 16→18 的局部校准口径中的全仓计数），盘点正文不回写。
 4. **Value 双谱系终态口径（m-2）**：仓库现存两条 `Value` 谱系并存（各自服务 nop/flux 两 corpus，不合并）：value_and_errors 的 Java/BigDecimal 语义域（VNull/VBool/VInt/VDec/VStr/VList/VMap，承袭 WI8）为主谱系；enum_vm 的 JS 语义域（VNull/VUndef/VBool/VNum/VStr/VList/VObj，承袭 WI16 flux/JS scratch）为语义投影的隔离实例。终态统一（是否收敛）推迟至生产化阶段裁决，本 roadmap 内不做收敛改造。

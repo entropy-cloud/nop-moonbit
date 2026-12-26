@@ -116,7 +116,7 @@ GraphQL 规范要求错误以响应内 `errors` 数组返回而非异常中断�
 
 不做全功能 ORM 的理由 [S]：
 
-1. **生态已供给**：`~/ai/moonbit/ecosystem/moonbitstack/moonorm/`（0.13.0，SQLAlchemy 风格：`moon.mod` keywords `orm/migration/session/unit-of-work/sqlite+postgres+mysql/sqlalchemy`，`src/{schema,query,migrate,session,mapper,engine}/`）与 moongql 自带的 `src/orm/`（`Database[D]`/`AsyncDatabase[D]` 泛型数据库门面 + `attach`/`select`/`session`，`src/orm/pkg.generated.mbti` L20-47，依赖 `@moondb.Driver`）都已存在。自研全功能 ORM 是对已有开源成果的低质量重复；需要全功能 ORM 时正确动作是采用 moonorm/moongql-orm（并入 §2.4 W5 对比裁决），不是自研。
+1. **生态已供给**：`~/ai/moonbit/ecosystem/moonbitstack/moonorm/`（0.13.0，SQLAlchemy 风格：`moon.mod` keywords `orm/migration/session/unit-of-work/sqlite+postgres+mysql/sqlalchemy`，`src/{schema,query,migrate,session,mapper,engine}/`）与 moongql 自带的 `src/orm/`（`Database[D]`/`AsyncDatabase[D]` 泛型数据库门面 + `attach`/`select`/`session`，`src/orm/pkg.generated.mbti` L20-47，依赖 `@moondb.Driver`）都已存在。自研全功能 ORM 是对已有开源成果的低质量重复；需要全功能 ORM 时正确动作是采用 moonorm/moongql-orm（并入 §2.4 W5 对比裁决），不是自研。（取代注记，ISS-0009）该裁决的适用边界已被 Nop parity 目标取代收窄——在 Nop 兼容范围内，ORM 面的裁决以 `docs/architecture/nop-moonbit-module-map.md` §6.3 的 `nop-dao`/`nop-orm-model` 投影层范围为准；moonorm 采纳仅在"需要全功能 ORM 能力且不在声明兼容面内"时成立。
 2. **本仓库原型的目标不是产品化 ORM**：porting-difficulties WI26/WI27 交付的是「参数化投影 + 驱动无关执行」的最小契约，价值在契约本身（INV-S6、mock Driver 事件序列测试模式）；扩张成 ORM 会稀释该契约。
 3. **测试成本不对称**：SqlDesc 层可完全离线测试（§5.1），全功能 ORM 的 session/identity-map/迁移面无法离线闭环。
 

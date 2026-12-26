@@ -98,7 +98,7 @@ graph LR
 - 实际发布（mooncakes.io、tag、凭据）是受保护区动作，需人工明确批准；本 roadmap 的勾选只到「发布就绪」。
 - **审核与修复**：独立深度审核 → 按报告自动修复 → 独立开放式审核 → 按报告自动修复；报告冻结在 `docs/audits/`，findings 只归单一 carrier（本 roadmap WI / fixing plan / `docs/issues/`），复审回执写入 plan/receipt，不把进度抄回报告。
 - **最终复盘与清理**：最后一个 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
-- **Nop 兼容与对照测试**：每个 module 交付遵循 `docs/architecture/nop-compatibility-and-parity-testing.md`：上游 Nop 测试/向量为 oracle，在 Nop 仓库与本仓以同一 parity id 增加/保留同语义测试与共享向量；parity manifest、归一化比较、host-only/偏差 carrier 与两侧结果进入 plan 与审计证据；缺任一或只跑单侧不得算完成。
+- **Nop 兼容与对照测试**：对外兼容范围以 `docs/architecture/nop-compatibility-scope.md` 为准（REST/GraphQL/RPC 调用、加载的 DSL/模型/模板/配置文件、持久化与交换格式；不含 XNode 等内部类/方法 API）；有对外兼容声明的交付以固定版本 `nop-compat` 套件的全部适用 active cases 通过为验收（套件设计 `docs/architecture/nop-compat-suite.md`；使用/贡献/审核见 `docs/architecture/nop-compatibility-and-parity-testing.md`），Nop 参考侧生成输入/期望，端口只 verify；内部单测不要求 Nop 对照、不能冒充通过。凡声明对外兼容面的 WI（HTTP/GraphQL/RPC、DSL/模型/配置、持久化与交换格式、声明的 CLI），其交付动作包含按 `docs/architecture/nop-compatibility-and-parity-testing.md` §3 向 `nop-compat` 套件贡献对应 active case（Nop 参考侧 record → 审核 → 端口只 verify），验收按该文档 §5 口径执行——不能以无 active case 视为通过（对偶义务：`docs/roadmaps/nop-compat-suite-roadmap.md` WI13 `deps` 含本 roadmap 对应 module WI）。
 
 ## Deep Audit Record
 

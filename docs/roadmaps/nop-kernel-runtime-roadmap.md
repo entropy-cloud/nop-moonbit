@@ -23,7 +23,7 @@ audit-rounds: 0
 
 ### M2 — 阶段审核与修复（数据与序列化基础）
 
-- [ ] WI9 独立深度审核（阶段 1：M1 的 8 个数据/序列化 module）：冷启动独立审计者（非本 roadmap 执行者）复核 `nop-serialization`/`nop-vfs`/`nop-cache`/`nop-dataset`/`nop-graph`/`nop-jpath`/`nop-validate`/`nop-security`，检查 owner-doc 契约保真、Value/error 谱系、跨模块接口、测试/验证真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8)
+- [ ] WI9 独立深度审核（阶段 1：M1 的 8 个 module——数据/序列化 7 个 + `nop-security` 按 module map §6.2 属核心运行时 module）：冷启动独立审计者（非本 roadmap 执行者）复核 `nop-serialization`/`nop-vfs`/`nop-cache`/`nop-dataset`/`nop-graph`/`nop-jpath`/`nop-validate`/`nop-security`，检查 owner-doc 契约保真、Value/error 谱系、跨模块接口、测试/验证真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8)
 - [ ] WI10 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI9)
 - [ ] WI11 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI10)
 - [ ] WI12 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI11)
@@ -45,7 +45,7 @@ audit-rounds: 0
 ### M5 — 显式运行时
 
 - [ ] WI21 `nop-ioc`：显式注册表 DI/bean 容器、作用域/生命周期与 meta 表（无运行期反射） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md`; Deliverable: `modules/nop-ioc/`; deps: WI13, WI20)
-- [ ] WI22 `nop-config`：配置源/组合覆盖/profile/动态配置及变更应用 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-config/`; deps: WI20, nop-first-batch WI4)
+- [ ] WI22 `nop-config`：配置源/组合覆盖/profile/动态配置及变更应用 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-config/`; deps: WI20, nop-first-batch WI4)——YAML 合并键/1.1 布尔在语料中零使用（watch-only，见 `docs/architecture/nop-compatibility-scope.md` §4.4 统计结论），不设开工前探针约束
 - [ ] WI23 `nop-plugin`：插件定义、六态状态机、coeffect 与热更新边界 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-plugin/`; deps: WI21, WI20, nop-first-batch WI7)
 - [ ] WI24 `nop-boot`：启动/模块装配/生命周期 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-boot/`; deps: WI21, WI22, WI23, WI20)
 
@@ -103,7 +103,7 @@ graph LR
 - **正文中文**，代码/API/命令/关键字英文；计划必须复用既有难点方案与调研文档，不另起一套术语。
 - **审核与修复**：独立深度审核 → 按报告自动修复 → 独立开放式审核 → 按报告自动修复；报告冻结在 `docs/audits/`，findings 只归单一 carrier（本 roadmap WI / fixing plan / `docs/issues/`），复审回执写入 plan/receipt，不把进度抄回报告。
 - **最终复盘与清理**：最后一个 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
-- **Nop 兼容与对照测试**：每个 module 交付遵循 `docs/architecture/nop-compatibility-and-parity-testing.md`：上游 Nop 测试/向量为 oracle，在 Nop 仓库与本仓以同一 parity id 增加/保留同语义测试与共享向量；parity manifest、归一化比较、host-only/偏差 carrier 与两侧结果进入 plan 与审计证据；缺任一或只跑单侧不得算完成。
+- **Nop 兼容与对照测试**：对外兼容范围以 `docs/architecture/nop-compatibility-scope.md` 为准（REST/GraphQL/RPC 调用、加载的 DSL/模型/模板/配置文件、持久化与交换格式；不含 XNode 等内部类/方法 API）；有对外兼容声明的交付以固定版本 `nop-compat` 套件的全部适用 active cases 通过为验收（套件设计 `docs/architecture/nop-compat-suite.md`；使用/贡献/审核见 `docs/architecture/nop-compatibility-and-parity-testing.md`），Nop 参考侧生成输入/期望，端口只 verify；内部单测不要求 Nop 对照、不能冒充通过。
 
 ## Deep Audit Record
 

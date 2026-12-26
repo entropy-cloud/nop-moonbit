@@ -1,7 +1,7 @@
 ---
 id: ISS-0023
 title: "CLI 契约的跨后端 argv 偏移未登记"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,4 @@ links: ["docs/architecture/moonbit-dev-guide.md", "docs/architecture/reflection-
 ---
 Next action: 在 dev guide 与 nop-compatibility-scope 的 CLI 条目补记；reflect_gen 等 CLI 以「过滤 argv[0] 为脚本路径的项」方式取参。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+Exited（fixed，2026-12-26）：PB6 argv 偏移事实登记于 `docs/architecture/reflection-metadata-codegen.md` §5 与 `docs/architecture/nop-compatibility-scope.md` §2 CLI 条目，措辞一致，无代码行为变更。载体与证据：`docs/plans/standalone/2026-12-26-1540-compat-architecture-alignment-plan.md` Phase 2。
