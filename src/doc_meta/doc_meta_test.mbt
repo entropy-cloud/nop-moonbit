@@ -178,6 +178,27 @@ test "A-5 reflect pub target passes" {
 }
 
 ///|
+/// WI41: multiple `#custom.reflect` entries materialize as ONE artifact —
+/// only the first accepted entry claims the first delta slot (§4.2), the
+/// rest render as plain keys of the same `delta:` list.
+
+///|
+test "materialize multi-entry artifact claims first delta slot once" {
+  let src = "#custom.reflect(granularity=\"props\", access=\"read\")\npub struct A {\n  x : Int\n}\n\n///|\n#custom.reflect(granularity=\"full\")\npub struct B {\n  y : Int\n}"
+  let r = run_extract(src, false)
+  assert_eq(r.diagnostics.length(), 0)
+  assert_eq(r.reflects.length(), 2)
+  assert_true(r.reflects[0].first_delta)
+  assert_false(r.reflects[1].first_delta)
+  let text = @doc_meta.render_delta("docmeta_fixtures", r.reflects) catch {
+    _ => "ERR"
+  }
+  assert_true(@doc_meta.validate_delta(text))
+  assert_true(text.contains("key: A"))
+  assert_true(text.contains("key: B"))
+}
+
+///|
 /// materialize: GENERATED header, schema keys, conflict fail-fast.
 
 ///|

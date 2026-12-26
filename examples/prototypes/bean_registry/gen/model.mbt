@@ -18,6 +18,10 @@ pub(all) struct Document {
   mut file : String
   mut after : String
   mut module_name : String
+  /// WI41: true when this document was adapted from a docmeta delta artifact
+  /// (`<module>.docmeta.delta.reflect.yaml`, comment-metadata §4.2). Such
+  /// documents omit `after:` and claim the globally unique first delta slot.
+  mut docmeta : Bool
   types : Map[String, TypeEntry]
   functions : Map[String, FnEntry]
 }

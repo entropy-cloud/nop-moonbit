@@ -152,6 +152,8 @@ pub impl @engine.BeanOps for DeviceShadowOps with fn type_name(self) {
 ///|
 pub impl @engine.BeanOps for DeviceShadowOps with fn get_prop(self, name) {
   match name {
+    "desired" => @engine.VObj(@engine.map_projection(self.0.desired))
+    "reported" => @engine.VObj(@engine.map_projection(self.0.reported))
     "version" => @engine.VInt(self.0.version)
     _ => raise @engine.EvalError::UndefinedMember(name)
   }
@@ -239,9 +241,23 @@ pub fn t_meta() -> Array[@engine.PropMeta] {
     },
     {
       type_name: "DeviceShadow",
+      name: "desired",
+      access: @engine.PRead,
+      doc: "",
+      annotations: [],
+    },
+    {
+      type_name: "DeviceShadow",
+      name: "reported",
+      access: @engine.PRead,
+      doc: "",
+      annotations: [],
+    },
+    {
+      type_name: "DeviceShadow",
       name: "version",
       access: @engine.PRead,
-      doc: "乐观锁版本",
+      doc: "",
       annotations: [],
     },
   ]
@@ -250,20 +266,6 @@ pub fn t_meta() -> Array[@engine.PropMeta] {
 ///|
 pub fn t_bindings() -> Array[@engine.Binding] {
   [
-    {
-      key: "Config.region",
-      arity: 1,
-      f: fn(args) raise @engine.EvalError {
-        self_obj(args, "Config.region").get_prop("region")
-      },
-    },
-    {
-      key: "Config.retries",
-      arity: 1,
-      f: fn(args) raise @engine.EvalError {
-        self_obj(args, "Config.retries").get_prop("retries")
-      },
-    },
     {
       key: "Device.config",
       arity: 1,

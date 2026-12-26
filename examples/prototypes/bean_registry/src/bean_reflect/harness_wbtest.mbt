@@ -172,7 +172,9 @@ test "A-7 ToJson projection golden, delta-none field excluded" {
   inspect(
     buf.to_string(),
     content=(
-      #|config={"region":"cn-east","retries":3};id="";name="";shadow={"version":0}
+      // WI41: the docmeta access expansion surfaces shadow.reported/desired
+      // (read), so the projection now includes them alongside version
+      #|config={"region":"cn-east","retries":3};id="";name="";shadow={"desired":{},"reported":{},"version":0}
     ),
   )
   // delta-none exclusion is the load-bearing part of the golden

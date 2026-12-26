@@ -1,5 +1,6 @@
 ///|
 /// Bean (b): construction target with injected config.
+#custom.reflect(granularity="props", access="read", members="region,retries")
 pub(all) struct Config {
   mut region : String
   retries : Int32
@@ -7,6 +8,7 @@ pub(all) struct Config {
 
 ///|
 /// Nested projection target for Device.shadow (depth 1).
+#custom.reflect(granularity="props", access="read", members="reported,desired,version")
 pub(all) struct DeviceShadow {
   reported : Map[String, String]
   mut desired : Map[String, String]
@@ -20,6 +22,7 @@ pub(all) suberror DeviceError {
 
 ///|
 /// Owner bean (a): mut + non-mut fields, nested struct, delta-closed member.
+#custom.reflect(granularity="full", members="id,name,shadow,config,hidden_note")
 pub(all) struct Device {
   id : String
   mut name : String

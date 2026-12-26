@@ -1,0 +1,12 @@
+# GENERATED — DO NOT EDIT
+# docmeta reflect delta for module iot.device
+module: iot.device
+delta:
+  - key: Config
+    granularity: props
+    access: read
+  - key: DeviceShadow
+    granularity: props
+    access: read
+  - key: Device
+    granularity: full

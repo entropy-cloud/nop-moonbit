@@ -123,11 +123,14 @@ pub(all) struct ReflectGenArgs {
   mut spec : String
   mut mbti : String
   mut out : String
+  /// WI41: extra delta documents consumed at the first delta slot
+  /// (docmeta artifacts); repeatable.
+  mut delta : Array[String]
 }
 
 ///|
 pub fn ReflectGenArgs::default() -> ReflectGenArgs {
-  { spec: "", mbti: "", out: "", }
+  { spec: "", mbti: "", out: "", delta: [], }
 }
 
 ///|
@@ -156,6 +159,12 @@ pub fn parse_reflect_gen_args(args : Array[String]) -> ReflectGenArgs {
     } else if a == "--out" && i + 1 < n {
       out.out = args[i + 1]
       i += 2
+    } else if a.has_prefix("--delta=") {
+      out.delta.push(a[8:].to_owned())
+      i += 1
+    } else if a == "--delta" && i + 1 < n {
+      out.delta.push(args[i + 1])
+      i += 2
     } else {
       // unknown tokens are rejected (fail fast)
       out.spec = ""
@@ -172,16 +181,36 @@ pub fn parse_reflect_gen_args(args : Array[String]) -> ReflectGenArgs {
 /// job. `failures` is set when validation fails (fail-fast diagnostic).
 pub fn run_reflect_gen(
   spec_files : Array[(String, String)],
+  delta_files : Array[(String, String)],
   mbti_text : String,
   out_dir : String,
   spec_label : String,
 ) -> (Array[String], @reflect_gen.Diag?, String) {
   let lines : Array[String] = []
+  // parse the `.mbti` surface first: docmeta adaptation validates each
+  // referenced type against it (INV-R4 single channel)
+  let mbti = match
+    @reflect_gen.try_spec(fn() raise @reflect_gen.SpecError {
+      @reflect_gen.parse_mbti(mbti_text)
+    }) {
+    Err(d) => return (lines, Some(d), "")
+    Ok(m) => m
+  }
   // parse documents (fail-fast on the first schema error)
   let docs : Array[@reflect_gen.Document] = []
   for f in spec_files {
     let r = @reflect_gen.try_spec(fn() raise @reflect_gen.SpecError {
       @reflect_gen.parse_document(f.0, f.1)
+    })
+    match r {
+      Err(d) => return (lines, Some(d), "")
+      Ok(doc) => docs.push(doc)
+    }
+  }
+  // docmeta deltas are format-adapted, then merged at the first delta slot
+  for f in delta_files {
+    let r = @reflect_gen.try_spec(fn() raise @reflect_gen.SpecError {
+      @reflect_gen.adapt_docmeta(f.0, f.1, mbti)
     })
     match r {
       Err(d) => return (lines, Some(d), "")
@@ -194,13 +223,6 @@ pub fn run_reflect_gen(
       Some({ path: out_dir, message: "no reflect yaml found in spec dir", }),
       "",
     )
-  }
-  let mbti = match
-    @reflect_gen.try_spec(fn() raise @reflect_gen.SpecError {
-      @reflect_gen.parse_mbti(mbti_text)
-    }) {
-    Err(d) => return (lines, Some(d), "")
-    Ok(m) => m
   }
   let spec = match
     @reflect_gen.try_spec(fn() raise @reflect_gen.SpecError {
@@ -237,6 +259,21 @@ pub fn run_reflect_gen(
 
 ///|
 /// Manifest text: one repo-relative generated path per line (INV-R3).
-pub fn reflect_gen_manifest(gen_rel_path : String) -> String {
-  "\{gen_rel_path}\n"
+/// WI41: committed docmeta delta artifacts consumed via `--delta` are
+/// generated surfaces too (INV-R3) and are listed after the generated code.
+pub fn reflect_gen_manifest(
+  gen_rel_path : String,
+  delta_paths : Array[String],
+) -> String {
+  let buf = StringBuilder()
+  buf.write_string(gen_rel_path)
+  buf.write_string("\n")
+  for p in delta_paths {
+    if p.has_suffix(".docmeta.delta.reflect.yaml") {
+      let norm = if p.has_prefix("./") { p[2:].to_owned() } else { p }
+      buf.write_string(norm)
+      buf.write_string("\n")
+    }
+  }
+  buf.to_string()
 }

@@ -290,6 +290,7 @@ pub fn parse_document(
     file,
     after: "",
     module_name: "",
+    docmeta: false,
     types: Map([]),
     functions: Map([]),
   }

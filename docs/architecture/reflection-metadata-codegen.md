@@ -46,7 +46,7 @@ reflect/
   <module>.delta.reflect.yaml    # delta：只含增量/覆盖条目（多个 delta 按 after: 链定序）
 ```
 
-叠加规则（INV-R5）：基线 → delta 依次合并；键路径 `type.member` 级整体替换；`access: none` = 关闭成员（含关闭基线已开放成员），生成物中不出现。定序只用显式 `after:`；恰有一个省略 `after:` 的首 delta，多个 delta 同时省略 `after:` → 生成失败（与 after 链负例同组校验），字典序不参与。
+叠加规则（INV-R5）：基线 → delta 依次合并；键路径 `type.member` 级整体替换；`access: none` = 关闭成员（含关闭基线已开放成员），生成物中不出现。定序只用显式 `after:`；恰有一个省略 `after:` 的首 delta，多个 delta 同时省略 `after:` → 生成失败（与 after 链负例同组校验），字典序不参与。docmeta 物化产物（`<module>.docmeta.delta.reflect.yaml`，comment-metadata §4.2）经 `--delta` 参数格式适配后并入该首 delta 位，与手写省略 `after:` 的 delta 并存同样生成失败。
 
 ### 3.2 条目模式
 
@@ -115,11 +115,12 @@ functions:
 
 ```
 .mbti（唯一校验通道）──────┐
-reflect/*.yaml ────────────┴─→ tools/reflect_gen（外部生成器，cmd/main 子命令）
+reflect/*.yaml ────────────┴─→ tools/reflect_gen（外部生成器，cmd/main 子命令；
+                                     --delta 接入 docmeta 物化产物，格式适配后按首 delta 位合并）
                                      ├─→ src/<pkg>_reflect/gen_reflect.mbt（独立生成包：newtype 包装 + `pub impl BeanOps` + `&BeanOps` 注册项，提交入库）
                                      ├─→ _tmp/reflect_gen.manifest     （生成文件清单，不入库）
                                      └─→ 失败即非零退出（INV-R4/R5/R7 全部负例）
-CI drift check（INV-R3）：清单 vs 仓库文件集合双向比对 + git diff --exit-code -- <清单路径>
+CI drift check（INV-R3）：清单 vs 仓库文件集合双向比对 + git status --porcelain -- <清单路径>（覆盖手改与未提交/未入库生成面；清单同时含 gen_reflect.mbt 与 docmeta 物化产物）
 ```
 
 - 生成器首选 MoonBit 实现（`moon run cmd/main -- reflect-gen`）；成员校验只读 `.mbti` 摘要，无源码解析负担；YAML 解析库已实测可用（`moonbit-community/yaml@0.0.10`，PB8），规范文件维持 YAML 形态（R-3）。跨后端 argv 偏移事实（PB6，ISS-0023）：js 后端 `@env.args()` 用户参数从下标 2 开始（前两项为 node 与脚本路径），wasm/wasm-gc/native 从下标 1 开始；`reflect-gen` 取参按"过滤 argv 前导脚本路径项"的统一入口描述实现（文字注记，不改代码契约）。

@@ -12,13 +12,19 @@ async fn run_reflect_gen_cli(cli_args : Array[String]) -> Unit {
   let parsed = parse_reflect_gen_args(cli_args)
   if parsed.spec == "" || parsed.mbti == "" || parsed.out == "" {
     println(
-      "usage: reflect-gen --spec <reflect-dir> --mbti <pkg.generated.mbti> --out <gen-pkg-dir>",
+      "usage: reflect-gen --spec <reflect-dir> --mbti <pkg.generated.mbti> --out <gen-pkg-dir> [--delta <docmeta-delta-yaml>]...",
     )
     @env.exit(2)
   }
   let files : Array[String] = []
   if @fs.exists(parsed.spec) {
     for f in @fs.readdir(parsed.spec, sort=true) {
+      // docmeta delta artifacts in the spec dir are generated surfaces
+      // consumed only via --delta (comment-metadata §4.2); never loaded as
+      // handwritten spec documents here.
+      if f.has_suffix(".docmeta.delta.reflect.yaml") {
+        continue
+      }
       if f.has_suffix(".yaml") {
         files.push(f)
       }
@@ -35,8 +41,17 @@ async fn run_reflect_gen_cli(cli_args : Array[String]) -> Unit {
     spec_files.push((f, @fs.read_text(full)))
   }
   let mbti_text = @fs.read_text(parsed.mbti)
+  let delta_files : Array[(String, String)] = []
+  for d in parsed.delta {
+    if !@fs.exists(d) {
+      println("reflect-gen: delta file not found: \{d}")
+      @env.exit(2)
+    }
+    delta_files.push((d, @fs.read_text(d)))
+  }
   let (lines, failure, code) = run_reflect_gen(
     spec_files,
+    delta_files,
     mbti_text,
     parsed.out,
     parsed.spec,
@@ -67,9 +82,16 @@ async fn run_reflect_gen_cli(cli_args : Array[String]) -> Unit {
     Some(i) => "\{repo_rel_raw[:i]}/src/bean_reflect/gen_reflect.mbt"
     None => repo_rel_raw
   }
+  // committed docmeta delta artifacts are generated surfaces (INV-R3); the
+  // drift check needs them listed next to the generated code file
+  let delta_paths : Array[String] = []
+  for d in parsed.delta {
+    let norm = if d.has_prefix("./") { d[2:].to_owned() } else { d }
+    delta_paths.push(norm)
+  }
   @fs.write_text(
     "\{manifest_dir}/reflect_gen.manifest",
-    reflect_gen_manifest(repo_rel),
+    reflect_gen_manifest(repo_rel, delta_paths),
   )
   println(
     "reflect-gen: manifest written to \{manifest_dir}/reflect_gen.manifest",

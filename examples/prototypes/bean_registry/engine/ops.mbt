@@ -19,6 +19,49 @@ pub(open) trait BeanOps {
 }
 
 ///|
+/// WI41: read projection for `Map[String, String]` props surfaced by the
+/// docmeta access expansion; the emitter wraps map-typed prop reads in
+/// `@engine.map_projection(...)`. Keys project as VStr values.
+priv struct MapProjection {
+  m : Map[String, String]
+}
+
+///|
+impl BeanOps for MapProjection with fn type_name(self) {
+  ignore(self)
+  "Map"
+}
+
+///|
+impl BeanOps for MapProjection with fn get_prop(self, name) {
+  match self.m.get(name) {
+    Some(v) => VStr(v)
+    None => raise EvalError::UndefinedMember(name)
+  }
+}
+
+///|
+impl BeanOps for MapProjection with fn set_prop(self, name, v) {
+  match v {
+    VStr(s) => self.m[name] = s
+    _ => raise EvalError::TypeMismatch(name)
+  }
+}
+
+///|
+impl BeanOps for MapProjection with fn call_method(self, name, _args) {
+  ignore(self)
+  raise EvalError::UndefinedMember("\{name}")
+}
+
+///|
+/// WI41: wrap a string map as a BeanOps projection value.
+pub fn map_projection(m : Map[String, String]) -> &BeanOps {
+  let boxed : MapProjection = { m, }
+  boxed as &BeanOps
+}
+
+///|
 pub(all) enum Value {
   VNull
   VBool(Bool)

@@ -2,8 +2,12 @@
 // replacement + `access: none` removal.
 
 ///|
-/// Order documents: exactly one baseline (no `after`), then follow the
-/// explicit `after:` chain. Missing/cyclic/duplicate roots fail (INV-R5).
+/// Order documents: exactly one baseline (no `after`), then the docmeta delta
+/// (WI41, if present) occupies the first delta slot, then the explicit
+/// `after:` chain. Missing/cyclic/duplicate roots fail (INV-R5); a second
+/// claimant of the omitted-`after` first delta slot (docmeta + handwritten, or
+/// two docmeta artifacts) fails fast naming both file paths (comment-metadata
+/// §4.2, same rule as doc-extract's own materialization gate).
 pub fn order_documents(
   docs : Array[Document],
 ) -> Array[Document] raise SpecError {
@@ -14,11 +18,42 @@ pub fn order_documents(
     }
     by_file[d.file] = d
   }
-  let roots : Array[Document] = []
+  let meta : Array[Document] = []
+  let rest : Array[Document] = []
   for d in docs {
+    if d.docmeta {
+      meta.push(d)
+    } else {
+      rest.push(d)
+    }
+  }
+  // first delta slot is globally unique (§4.2 / INV-R5, one enforcement point)
+  if meta.length() > 1 {
+    raise Bad({
+      path: meta[1].file,
+      message: "first-delta slot conflict: docmeta delta '\{meta[0].file}' and docmeta delta '\{meta[1].file}' both omit after:",
+    })
+  }
+  let roots : Array[Document] = []
+  for d in rest {
     if d.after == "" {
       roots.push(d)
     }
+  }
+  if meta.length() == 1 && roots.length() > 1 {
+    // baseline is roots[0]; every further omitted-after document competes
+    // with the docmeta delta for the first delta slot
+    let mut names = ""
+    for i in 1..<roots.length() {
+      if i > 1 {
+        names = names + ", "
+      }
+      names = names + "'\{roots[i].file}'"
+    }
+    raise Bad({
+      path: "reflect/",
+      message: "first-delta slot conflict: docmeta delta '\{meta[0].file}' and handwritten delta(s) \{names} all omit after:",
+    })
   }
   if roots.length() != 1 {
     raise Bad({
@@ -27,7 +62,7 @@ pub fn order_documents(
     })
   }
   // every `after:` must reference an existing file
-  for d in docs {
+  for d in rest {
     if d.after != "" && !by_file.contains(d.after) {
       raise Bad({
         path: "\{d.file}.after",
@@ -36,6 +71,9 @@ pub fn order_documents(
     }
   }
   let ordered : Array[Document] = [roots[0]]
+  if meta.length() == 1 {
+    ordered.push(meta[0])
+  }
   let seen : Map[String, Bool] = Map([("", true)])
   seen.remove("")
   seen[roots[0].file] = true
@@ -44,7 +82,7 @@ pub fn order_documents(
     // find the document whose after == cursor.file
     let mut next : Document? = None
     let mut continuations = 0
-    for d in docs {
+    for d in rest {
       if d.after == cursor.file {
         continuations = continuations + 1
         next = Some(d)

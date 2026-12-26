@@ -123,6 +123,10 @@ pub fn validate_spec(spec : Merged, mbti : Mbti) -> Unit raise SpecError {
               let nested = leading_ident(f.ty)
               let nested_ok = if supported_scalar(f.ty) {
                 true
+              } else if f.ty.has_prefix("Map[") {
+                // Value-mappable maps are emitter-supported (bindings +
+                // default_lit); the docmeta access expansion surfaces them.
+                true
               } else {
                 match spec.types.get(nested) {
                   Some(nt) =>

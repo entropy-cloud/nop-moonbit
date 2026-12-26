@@ -258,7 +258,13 @@ pub fn emit(
           let expr = match read_expr(f.ty, acc) {
             Some(e) => e
             None =>
-              "@engine.VObj(\{leading_ident(f.ty)}Ops(\{acc}) as &@engine.BeanOps)"
+              if f.ty.has_prefix("Map[") {
+                // map-typed props project through the hand-written engine
+                // seam wrapper (WI41 docmeta access expansion surfaces them)
+                "@engine.VObj(@engine.map_projection(\{acc}))"
+              } else {
+                "@engine.VObj(\{leading_ident(f.ty)}Ops(\{acc}) as &@engine.BeanOps)"
+              }
           }
           self_used = true
           arms.push("    \"\{f.name}\" => \{expr}")

@@ -210,7 +210,11 @@ pub fn extract(
                     granularity: mm_str(m, "granularity"),
                     access,
                     span: attr.span,
-                    first_delta: true,
+                    // WI41: the materialized artifact as a whole occupies the
+                    // first delta slot (comment-metadata §4.2); within one
+                    // extraction only the first accepted entry claims it, so
+                    // multi-type registration materializes as one artifact.
+                    first_delta: reflects.length() == 0,
                   })
                 }
               Ok(_) => ()

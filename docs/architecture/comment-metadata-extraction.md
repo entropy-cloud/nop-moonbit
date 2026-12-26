@@ -142,6 +142,8 @@ fn install_custom(reg : AttrRegistry) {
 
 **物化规则（漂移裁决）**：`#custom.reflect` 提取产物写入专用生成文件 `<module>.docmeta.delta.reflect.yaml`——它是**生成物**，入反射规范 INV-R3 的 drift 清单、禁止手改；与 yaml 基线**键冲突即生成失败**（同键只允许一处书写），无冲突则作为 delta 参与 `after:` 链之首（省略 `after:` 的首 delta 位）——若手写 delta 已存在省略 `after:` 的首 delta，首位的全局唯一性（INV-R5）被破坏，物化同样生成失败，由作者改用手写 delta 补 `after:` 或删除重复面。
 
+物化产物由 `reflect_gen` 经 `--delta` 参数消费：格式适配（`key` → `types.<key>.reflect`，`access: read` 经 `.mbti` pub 面展开到该类型全部 pub prop）后按省略 `after:` 的首 delta 位并入 INV-R5 合并；条目中多次 `#custom.reflect` 登记物化为**同一**产物的多个键，首 delta 位由产物整体占据一次。
+
 ### 4.3 诊断
 
 ```moonbit

@@ -76,8 +76,8 @@ audit-rounds: 1
 
 - [x] WI39 Write and independently review the comment-metadata extraction design: declaration-AST extractor, `@tag` block-tag syntax with `ns:tag` namespacing, TagCodec registry for custom extensions, diagnostics model, and the `@reflect` → `reflect/*.yaml` materialization path (Owner: `docs/architecture/comment-metadata-extraction.md`; Deliverable: `docs/audits/` review record; deps: WI11, WI36)
 - [x] WI40 Prototype: doc lexer + declaration parser + tag/`#custom.*` attribute parser + builtin codecs in MoonBit (`src/doc_lexer/`, `src/doc_ast/`, `src/doc_meta/`, CLI in `cmd/main`; fixtures in `examples/prototypes/doc_meta/`; deps: WI39)
-- [ ] WI41 Integration: feature inventory report and `@reflect` materialization consumed by reflect_gen (deps: WI37, WI40)
-- [ ] WI42 Closure audit of the prototype and integration delivery (Deliverable: `docs/audits/`; deps: WI41)
+- [x] WI41 Integration: feature inventory report and `@reflect` materialization consumed by reflect_gen (deps: WI37, WI40)
+- [x] WI42 Closure audit of the prototype and integration delivery (Deliverable: `docs/audits/`; deps: WI41)
 
 ## Framework / Platform Reuse
 
@@ -128,6 +128,10 @@ audit-rounds: 1
 - 一个难点只写一篇文档；同一事实不在多处复制。
 
 ## Deep Audit Record
+
+- dispatch audit #audit-20261226-2026-12-26-2300-wi41-docmeta-reflectgen-integration-plan-1-c7e21a90 to wi41-closure-auditor
+- accepted #audit-20261226-2026-12-26-2300-wi41-docmeta-reflectgen-integration-plan-1-c7e21a90 findings=items: 0 blocking（偏差 ①–⑤ 全 accepted；drift 主运行提交前 exit 1 = INV-R3 已提交面语义，随本 WI 提交转绿）
+  > Provenance: docs/audits/2026/2026-12-26-2330-wi42-docmeta-integration-closure-audit.md（wi41-closure-auditor 冷启动：集成链字节幂等两轮复验、首 delta 位/INV-R4 单通道/INV-F6/A-7 golden 逐点核验；门禁 wasm 480/480、js 460/460、wasm-gc 454+4、native 483+2）。WI41/WI42 按 accept-then-tick 于本记录落盘后勾选——M9 doc-meta 链（WI39 设计→WI40 提取器→WI41 集成→WI42 闭环审计）完整闭环。
 
 - dispatch audit #audit-20261226-2026-12-26-2210-wi37-reflect-gen-prototype-plan-1-e98e2456 to wi37-closure-auditor
 - accepted #audit-20261226-2026-12-26-2210-wi37-reflect-gen-prototype-plan-1-e98e2456 findings=items: P2 2（均已带 carrier 裁决：P2-1 moon-test-bean 覆盖面注记失实已由 coordinator 修正 key 并重跑 34/34 ×4；P2-2 depth 降级投影缺位 → WI38 后续原型轮）

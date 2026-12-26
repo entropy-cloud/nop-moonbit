@@ -22,6 +22,14 @@ import { pathToFileURL } from "node:url";
 const DEFAULT_MANIFEST =
   "examples/prototypes/bean_registry/reflect/../_tmp/reflect_gen.manifest";
 const GEN_FILE_NAME = "gen_reflect.mbt";
+// WI41: doc-extract materialized delta artifacts are generated surfaces too
+// (comment-metadata-extraction.md §4.2: `<module>.docmeta.delta.reflect.yaml`,
+// 禁手改). Both generated kinds are manifest-listed and drift-checked.
+const DOCMETA_DELTA_SUFFIX = ".docmeta.delta.reflect.yaml";
+
+function isGeneratedFile(rel) {
+  return rel.endsWith(GEN_FILE_NAME) || rel.endsWith(DOCMETA_DELTA_SUFFIX);
+}
 
 function parseArgs(argv) {
   const out = { manifest: null, root: null, selftest: false };
@@ -67,7 +75,7 @@ export function checkDrift(rootDir, manifestPath) {
       );
       continue;
     }
-    if (!rel.endsWith(GEN_FILE_NAME)) {
+    if (!isGeneratedFile(rel)) {
       problems.push(`manifest lists a non-generated file: ${rel}`);
     }
     // compare against the freshly generated sibling if one exists next to the
@@ -82,15 +90,17 @@ export function checkDrift(rootDir, manifestPath) {
       `stray ${GEN_FILE_NAME} outside manifest: ${s} (INV-R3 drift class 2: 清单外残留)`,
     );
   }
-  // git diff --exit-code -- <listed paths> (explicit pathspec, no shell glob)
+  // git status --porcelain -- <listed paths>: catches hand edits AND
+  // uncommitted/untracked generated surfaces (WI41: the docmeta delta
+  // artifact starts untracked; a hand edit or a missing commit both show).
   const git = spawnSync(
     "git",
-    ["diff", "--exit-code", "--", ...listed],
+    ["status", "--porcelain", "--end-of-options", "--", ...listed],
     { cwd: rootDir, encoding: "utf8" },
   );
-  if (git.status !== 0) {
+  if (git.status !== 0 || git.stdout.trim().length > 0) {
     problems.push(
-      `git diff --exit-code -- ${listed.join(" ")} failed (hand-edited generated file, INV-R2): ${git.stdout.trim()}`,
+      `git status --porcelain -- ${listed.join(" ")} is non-empty (hand-edited or uncommitted generated surface, INV-R2): ${git.stdout.trim()}`,
     );
   }
   return problems;
@@ -106,7 +116,9 @@ const STRAY_ALLOWLIST = new Set([
 
 function findStrayGenFiles(rootDir, listed) {
   const strays = [];
-  const skipDirs = new Set([".git", "_build", "target", "node_modules", ".mooncakes", ".moonagent"]);
+  // _tmp is scratch output (e2e artifacts, manifests) and never a committed
+  // generated surface, so stray detection does not apply under it.
+  const skipDirs = new Set([".git", "_build", "target", "node_modules", ".mooncakes", ".moonagent", "_tmp"]);
   function walk(dir, depth) {
     if (depth > 12) return;
     let entries;
@@ -119,7 +131,7 @@ function findStrayGenFiles(rootDir, listed) {
       const abs = join(dir, e.name);
       if (e.isDir) {
         if (!skipDirs.has(e.name)) walk(abs, depth + 1);
-      } else if (e.name === GEN_FILE_NAME) {
+      } else if (e.name === GEN_FILE_NAME || e.name.endsWith(DOCMETA_DELTA_SUFFIX)) {
         const rel = relative(rootDir, abs);
         if (!listed.includes(rel) && !STRAY_ALLOWLIST.has(rel)) strays.push(rel);
       }
@@ -204,6 +216,23 @@ export function selftest(tmpBase) {
     results.push({
       name: "未生成 (empty manifest)",
       detected: p.some((x) => x.includes("manifest is empty")),
+      problems: p,
+      root,
+    });
+  }
+  // WI41 class: stray docmeta delta artifact outside the manifest
+  {
+    const root = makeTree((r) => {
+      mkdirSync(join(r, "pkg/reflect"), { recursive: true });
+      writeFileSync(
+        join(r, "pkg/reflect/iot.device.docmeta.delta.reflect.yaml"),
+        "module: iot.device\ndelta: []\n",
+      );
+    });
+    const p = checkDrift(root, join(root, DEFAULT_MANIFEST));
+    results.push({
+      name: "清单外残留 (stray docmeta delta outside manifest)",
+      detected: p.some((x) => x.includes("stray") && x.includes(".docmeta.delta.reflect.yaml")),
       problems: p,
       root,
     });

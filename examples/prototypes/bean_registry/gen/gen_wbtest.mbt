@@ -488,3 +488,98 @@ test "emit: meta/bindings/functions/registry content assertions" {
   // inject literals land as owner-typed expressions
   assert_true(code.contains("region: \"cn-east\", retries: 3"))
 }
+
+// WI41: docmeta delta adapter + first delta slot (comment-metadata §4.2).
+
+///|
+const DOCMETA_YAML =
+  #|module: iot.device
+  #|delta:
+  #|  - key: Device
+  #|    granularity: props
+  #|    access: read
+  #|  - key: DeviceShadow
+  #|    granularity: props
+  #|    access: read
+
+///|
+test "docmeta delta: adapted, merged at first delta slot, access expanded onto pub props" {
+  let mbti = parse_mbti(SPEC_MBTI)
+  let meta = adapt_docmeta(
+    "iot.device.docmeta.delta.reflect.yaml",
+    DOCMETA_YAML,
+    mbti,
+  )
+  assert_true(meta.docmeta)
+  assert_true(meta.after == "")
+  // docmeta entries carry no member names: the props come from `.mbti` (INV-R4)
+  assert_true(meta.types["Device"].props.contains("hidden_note"))
+  let spec = load_spec([
+    parse_document("iot-device.reflect.yaml", SPEC_YAML),
+    meta,
+  ])
+  validate_spec(spec, mbti)
+  // granularity lands as the reflect gate (key -> types.<key>.reflect)
+  assert_true(spec.types["Device"].reflect == "props")
+  assert_true(spec.types["DeviceShadow"].reflect == "props")
+  // access: read expanded onto every pub prop, incl. fields the handwritten
+  // baseline had closed or left unlisted
+  assert_true(spec.types["Device"].props["hidden_note"].access == "read")
+  assert_true(spec.types["DeviceShadow"].props["desired"].access == "read")
+  assert_true(spec.types["DeviceShadow"].props["reported"].access == "read")
+}
+
+///|
+test "docmeta delta: first-delta slot conflict with handwritten omitted-after delta names both paths" {
+  let mbti = parse_mbti(SPEC_MBTI)
+  let meta = adapt_docmeta(
+    "iot.device.docmeta.delta.reflect.yaml",
+    DOCMETA_YAML,
+    mbti,
+  )
+  let res = try_spec(fn() raise SpecError {
+    let _ = order_documents([
+      parse_document("iot-device.reflect.yaml", SPEC_YAML),
+      // handwritten delta that also omits after: — competes for the slot
+      parse_document(
+        "hand.delta.reflect.yaml", "module: iot.device\ntypes:\n  Device:\n    reflect: full\n",
+      ),
+      meta,
+    ])
+  })
+  assert_match(res, "first-delta slot conflict")
+  assert_match(res, "iot.device.docmeta.delta.reflect.yaml")
+  assert_match(res, "hand.delta.reflect.yaml")
+}
+
+///|
+test "docmeta delta: reflect target off pub surface rejected via .mbti channel" {
+  let mbti = parse_mbti(SPEC_MBTI)
+  let res = try_spec(fn() raise SpecError {
+    adapt_docmeta(
+      "iot.device.docmeta.delta.reflect.yaml", "module: iot.device\ndelta:\n  - key: Hidden\n    granularity: props\n    access: read\n",
+      mbti,
+    )
+  })
+  assert_match(res, "Hidden")
+  assert_match(res, "not on pub surface")
+}
+
+///|
+test "docmeta delta: granularity restricted to props|full, access restricted to read" {
+  let mbti = parse_mbti(SPEC_MBTI)
+  let bad_gate = try_spec(fn() raise SpecError {
+    adapt_docmeta(
+      "d.yaml", "module: iot.device\ndelta:\n  - key: Device\n    granularity: none\n",
+      mbti,
+    )
+  })
+  assert_match(bad_gate, "props|full")
+  let bad_access = try_spec(fn() raise SpecError {
+    adapt_docmeta(
+      "d.yaml", "module: iot.device\ndelta:\n  - key: Device\n    granularity: props\n    access: read_write\n",
+      mbti,
+    )
+  })
+  assert_match(bad_access, "restricted to read")
+}
