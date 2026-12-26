@@ -77,19 +77,20 @@ MoonBit 侧硬约束：语言构造以 `docs/moonbit-guide/02-language/` 记载�
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/no-reflection-scratch/`（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + 单包 `no_reflection.mbt`）。
+验证包（已入库，2026-12-26 迁移）：`examples/prototypes/porting_verify/no_reflection/`（根 moon.mod 内的包，复跑命令见下）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/no-reflection-scratch
+(repo root，逐包复跑) moon check --deny-warn -p examples/prototypes/porting_verify/no_reflection
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test                     # → Total tests: 6, passed: 6, failed: 0.
 moon test --target all        # → 6/6 passed on [wasm] [wasm-gc] [js] [native]（四后端全绿）
 ```
 
 无任何后端失败。[V]
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/no_reflection` → 四后端各 6/6，exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/no_reflection` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 核心代码（与 scratch 实跑版本一致，节选主干；内联测试 6 个见 scratch 文件）：
 
@@ -248,7 +249,7 @@ test "按类型查找（tryGetBeanByType 等价）" { /* 谓词命中/不命中�
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | 样例包编译零告警 | `cd _tmp/no-reflection-scratch && moon check --deny-warn` exit 0 |
+| A-1 | 样例包编译零告警 | `(repo root，逐包复跑) moon check --deny-warn -p examples/prototypes/porting_verify/no_reflection && moon check --deny-warn` exit 0 |
 | A-2 | 样例全后端测试通过（含 INV-1/2/3/4 覆盖点） | `moon test --target all` 输出 wasm/wasm-gc/js/native 各 `6, passed: 6` |
 | A-3 | registry 按名/按类型查找可单测 | scratch 测试 `"registry 按名查找"` + `"按类型查找（tryGetBeanByType 等价）"` 通过 |
 | A-4 | 缺失 bean 报错路径有测试 | scratch 测试 `"缺失 bean 报错路径"`（`UnknownBean` 变体 + 名字断言）与 `"属性不存在报错路径"`（`UnknownProp`）通过 |
@@ -261,6 +262,8 @@ test "按类型查找（tryGetBeanByType 等价）" { /* 谓词命中/不命中�
 - **§5 scratch 样例（[V]，四后端全绿）是当前最小可运行验证**——它已覆盖推荐方案的全部机制形状（registry/trait 分派/meta 表/错误路径）。
 - **完整原型推迟理由**：反射替代的完整原型（多类型 registry、xmeta 解释路线、AOP 包装器链、注解结构体族）**依赖 IoC 装配方案定型**——registry 形状（per-type 注册结构 vs enum 装箱）、注解承载结构、与 WI8 `Value`/WI11 解释器的接缝都要等本方案的推荐结论经后续 WI（WI8/WI11）校准后再固化，否则原型必然返工。建议 coordinator 在 roadmap 增补一个原型 WI（如「IoC registry + meta 表原型」），落地为 `examples/prototypes/bean_registry/`，其设计输入即本文档 §4/§5；落盘后在本目录登记原型索引。
 
+**规范载体**：候选 C 的落地规范已独立成文——`docs/architecture/reflection-metadata-codegen.md`（声明式元数据文件 + delta 叠加 + 粒度闸门 + 一次生成四类产物），roadmap M8 WI36–WI38 承接；本文档 §3/§4 的结论不变，该规范是其机制细化与工程化形态。
+
 后续增量验证计划：Java 侧既有 IoC/反射测试（`/Users/abc/app/nop-entropy/nop-kernel/nop-api-core/src/test/java/io/nop/api/core/ioc/TestBeanContainer.java`）可作为差分测试向量来源；热路径性能基准对比属性访问每千次分派成本（trait 静态分派 vs Java `MethodInvoker`）。
 
 ## 7. 风险与未决点
@@ -269,7 +272,7 @@ test "按类型查找（tryGetBeanByType 等价）" { /* 谓词命中/不命中�
 - **R-2 异构 bean 的开放扩展**：scratch 用 `enum BeanRef` 装箱，新增 bean 类型需改 enum——封闭但改点集中；Java 侧容器对类型开放。影响：插件式扩展（第三方注册 bean）需要 trait object（`&Trait`，guide 记载）或 codegen 重新生成注册清单。观察方式：原型 WI 验证 `&BeanOps` 形状的 four-backend 可用性与性能。
 - **R-3 注解语义深水面**：Java 注解有默认值、嵌套注解、`Class` 类型成员（如 `annotations/core/` 族的 `BeanClass`/`StaticFactoryMethod`）；MoonBit 显式结构体需逐个决定默认值表达（构造函数参数）与 `Class` 成员替代（类型级 token / 函数引用）。影响：注解结构体设计工作量随注解族增长。观察方式：原型 WI 选取 `@Inject`/`InjectValue`/`BeanMethod` 三个代表先验证，再批量。
 - **R-4 解释路线与 WI8/WI11 耦合**：xmeta 用户自定义模型的解释执行依赖 `Value` enum（WI8）与表达式解释器（WI11）的 API 定型。影响：本方案的两路线分界线（§4）在 WI8/WI11 落地前只锁定静态侧，解释侧形状可能调整。观察方式：WI8/WI11 方案评审时回查本文档 §4 分界线条款。
-- **R-5 MoonBit 工具链演进**：trait `raise` 方法、`impl ... with fn` 等处于快速演进期（WI6 scratch 已踩到 `derive()`→`#derive()`、`Show`→`Debug` 废弃）。影响：scratch/原型需随 moon 升级维护。观察方式：每次升级后在 `_tmp/no-reflection-scratch/` 复跑 `moon check --deny-warn && moon test --target all`。
+- **R-5 MoonBit 工具链演进**：trait `raise` 方法、`impl ... with fn` 等处于快速演进期（WI6 scratch 已踩到 `derive()`→`#derive()`、`Show`→`Debug` 废弃）。影响：scratch/原型需随 moon 升级维护。观察方式：每次升级后在 `examples/prototypes/porting_verify/no_reflection/` 复跑 `moon check --deny-warn && moon test --target all`。
 
 ## 8. 证据
 
@@ -296,6 +299,6 @@ test "按类型查找（tryGetBeanByType 等价）" { /* 谓词命中/不命中�
 
 - 语言构造依据：`docs/moonbit-guide/02-language/generics-traits-visibility.md`（trait/impl/extend/trait object/泛型约束）、`docs/moonbit-guide/02-language/errors-and-effects.md`（`suberror`/`raise`/`catch`/`noraise`）
 - 既有可运行样例：`examples/traits/traits.mbt`、`examples/errors/errors.mbt`
-- 本 WI scratch 包（[V] 实测）：`_tmp/no-reflection-scratch/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 6/6 通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/no_reflection/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 6/6 通过）
 - 盘点依据：`docs/moonbit-guide/07-porting-difficulties/nop-platform/00-inventory.md` D2
 - 先例文档：`docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md`（结构/标注风格基准；R-2 与本文档同范式）

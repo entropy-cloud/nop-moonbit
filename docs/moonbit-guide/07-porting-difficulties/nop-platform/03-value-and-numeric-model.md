@@ -95,18 +95,18 @@ MoonBit 侧硬约束：无运行时反射，`Object` 分派必须改为 enum `ma
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/value-numeric-scratch/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg`（import `moonbitlang/core/json`）+ 单包 `value_numeric.mbt`）。
+scratch 包：`examples/prototypes/porting_verify/value_numeric/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg`（import `moonbitlang/core/json`）+ 单包 `value_numeric.mbt`）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/value-numeric-scratch
-moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
-moon test --target all        # → Total tests: 8, passed: 8, failed: 0. [wasm] / [wasm-gc] / [js] / [native]
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/value_numeric
+(repo root) moon test --target all -p examples/prototypes/porting_verify/value_numeric        # → Total tests: 8, passed: 8, failed: 0. [wasm] / [wasm-gc] / [js] / [native]
 ```
 
 四后端（wasm/wasm-gc/js/native）全部 8/8 通过，无任何后端失败。[V]
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/value_numeric` → 四后端各 10/10，exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/value_numeric` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 核心代码（与 scratch 实跑版本一致，节选主干；内联测试 8 个见 scratch 文件）：
 
@@ -185,7 +185,7 @@ pub fn json_round_trip(text : String) -> String raise Error { /* 见 scratch */ 
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | 样例包编译零告警 | `cd _tmp/value-numeric-scratch && moon check --deny-warn` exit 0 |
+| A-1 | 样例包编译零告警 | `(repo root，逐包复跑) moon check --deny-warn -p examples/prototypes/porting_verify/value_numeric && moon check --deny-warn` exit 0 |
 | A-2 | 样例全后端测试通过 | `moon test --target all` 输出 wasm/wasm-gc/js/native 各 `8, passed: 8` |
 | A-3 | 定点字符串→定点→字符串 round-trip 100 组抽样 | scratch 测试 `"dec 定点解析与字符串往返（100 组抽样）"` 通过；WI26 扩为 100 组含负数/多位小数/前导零随机向量 |
 | A-4 | 提升表逐格对照 Java/MoonBit | scratch 测试 `"提升表：int+int→int，任一侧 dec→dec"` 通过；WI26 对 `MathHelper.getNumericType(t1, t2)` 全类型对（9×9 格）做逐格差分断言 |
@@ -224,5 +224,5 @@ pub fn json_round_trip(text : String) -> String raise Error { /* 见 scratch */ 
 
 - 语言构造依据：`docs/moonbit-guide/02-language/types-and-patterns.md`（内置类型清单、enum/match/derive、`Json::Number(n, ..)` 模式）、`docs/moonbit-guide/02-language/strings-bytes-json-xml.md`（`Json` 工厂与 `preserve_number_repr~`）、`docs/moonbit-guide/02-language/mutability-views-collections.md`（`Map([])`、`Map.get` Option 语义）
 - 上游衔接：`docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md`（R-3 params 载荷接 `Value`）、`docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md`（运行期分派 → 编译期 match 同范式）
-- 本 WI scratch 包（[V] 实测）：`_tmp/value-numeric-scratch/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 8/8 通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/value_numeric/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 8/8 通过）
 - 盘点依据：`docs/moonbit-guide/07-porting-difficulties/nop-platform/00-inventory.md` D3

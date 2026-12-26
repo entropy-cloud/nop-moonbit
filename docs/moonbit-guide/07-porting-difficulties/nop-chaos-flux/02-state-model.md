@@ -92,7 +92,7 @@ pub(all) struct ObserverSet { observers : Array[&StoreWriteObserver] }  // 宿�
 
 ## 5. MoonBit 代码（`[V]`，样例已验证）
 
-最小状态模型样例：`_tmp/state-model-scratch/`（独立 moon 包，自有 `moon.mod`/空 `moon.pkg`，不并入根 workspace；`_tmp/` 为 gitignore 目录，样例不进交付树）。核心骨架（`state_model.mbt`，完整 253 行以 scratch 为准）：
+最小状态模型样例：`examples/prototypes/porting_verify/state_model/`（2026-12-26 已迁移入库）（独立 moon 包，自有 `moon.mod`/空 `moon.pkg`，不并入根 workspace；`_tmp/` 为 gitignore 目录，样例不进交付树）。核心骨架（`state_model.mbt`，完整 253 行以 scratch 为准）：
 
 ```moonbit
 /// 状态树：分域不可变快照（候选 B）
@@ -129,19 +129,21 @@ pub fn apply_with_observers(self : StateTree, action : Action, observers : Obser
 
 | 命令 | 结果 |
 | --- | --- |
-| `cd _tmp/state-model-scratch && moon check --deny-warn` | exit 0，0 warnings 0 errors |
-| `cd _tmp/state-model-scratch && moon test --target all` | exit 0；wasm 4/4、wasm-gc 4/4、js 4/4、native 4/4，四后端全绿 |
+| `moon check --deny-warn -p examples/prototypes/porting_verify/state_model` | exit 0，0 warnings 0 errors |
+| `moon test --target all -p examples/prototypes/porting_verify/state_model` | exit 0；wasm 4/4、wasm-gc 4/4、js 4/4、native 4/4，四后端全绿 |
 
 内联测试 4 条：① 同一 action 序列两次重放 state 与通知序列全等（INV-S1）；② form 写入不推进 page/scope revision 且只发 1 条 form 域通知（INV-S2/INV-S4）；③ 写相同值零通知、state 恒等（INV-S2 短路）；④ 同一 `ObserverSet` 注入两个独立 `StateTree` 变换，两条通知均到达（INV-S3，per-instance 注入 + 宿主共享组合）。
 
 根工作区复跑：`moon check --deny-warn` 与 `moon test --target all` 均仍绿（见 §6 命令表）。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/state_model` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/state_model` → 四后端各 4/4，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 | # | 验收标准 | 可执行判据 |
 | --- | --- | --- |
-| A-1 | 序列确定性（INV-S1）：同一 action 序列重放 N 次，最终 state 与通知序列逐项全等 | `cd _tmp/state-model-scratch && moon test`（测试 ①）已通过；正式移植时同一向量入 kernel 包测试 |
-| A-2 | 四后端一致：变换语义在 wasm/wasm-gc/js/native 无分支 | `cd _tmp/state-model-scratch && moon test --target all` exit 0，四后端测试数一致（当前 4/4 ×4）[V] |
+| A-1 | 序列确定性（INV-S1）：同一 action 序列重放 N 次，最终 state 与通知序列逐项全等 | `(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/state_model && moon test`（测试 ①）已通过；正式移植时同一向量入 kernel 包测试 |
+| A-2 | 四后端一致：变换语义在 wasm/wasm-gc/js/native 无分支 | `moon test --target all -p examples/prototypes/porting_verify/state_model` exit 0，四后端测试数一致（当前 4/4 ×4）[V] |
 | A-3 | selector 等价粒度（INV-S2）：对现有 store 测试向量，MoonBit 通知的受影响域集合与路径集逐项等价于 TS 侧 `setState` 触发的订阅更新 | 移植期以 `form-store` 相关 Vitest 向量（如 `packages/flux-runtime/src/*.test.ts` 中的 fieldState 更新断言）为 golden，逐向量核对「域 + paths」集合（[V] 现状以 §5 测试 ②③ 为最小等价证据） |
 | A-4 | 19 处 `setState` 写入点全量映射：每个写入点有对应 `Action` 构造器与 `apply` 分支，无遗漏 | 移植期 checklist：按 §3 统计口径重跑 grep 计数，与 `Action` 分支表逐行对账 |
 | A-5 | observer 注入行为等价（INV-S3）：注入观察者收到的事件序列与 TS 全局注册表（`__NOP_FLUX_STORE_WRITE_REGISTRY__`）语义一致（domain/paths/revision/commit_id/runtimeId 对齐 `StoreWriteObserverEvent`） | §5 测试 ④ [V] 为最小证据；正式移植时以 `stability.ts` 事件字段表为 golden 差分 |
@@ -175,5 +177,5 @@ pub fn apply_with_observers(self : StateTree, action : Action, observers : Obser
 9. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-core/src/types/stability.ts` —— 第 15–37 行 `StoreWriteObserverEvent`/`StoreWriteObserver` 契约 [V]
 10. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-runtime/src/form-store-owned.ts` —— 第 20 行 `WeakMap<FormStoreApi, { baseStore, ownerId }>` owner 派生视图、第 149 行 `createOwnedFormStore` [V]
 11. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-runtime/src/form-store-summary.ts` —— 第 24 行 `diffSummaryCounters`、第 40–49 行 `addSummaryDelta`（五计数器增量）[V]
-12. 本仓库 scratch：`_tmp/state-model-scratch/`（`state_model.mbt` 状态树 + `apply` 纯变换 + `StoreWriteObserver` trait + 4 条内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 4/4 通过）
+12. 本仓库 scratch：`examples/prototypes/porting_verify/state_model/`（2026-12-26 已迁移入库）（`state_model.mbt` 状态树 + `apply` 纯变换 + `StoreWriteObserver` trait + 4 条内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 4/4 通过）
 13. 姊妹文档：[01-kernel-ui-split.md](01-kernel-ui-split.md)（INV-4 边界 + WI13 R-5 开放问题）、[../nop-platform/03-value-and-numeric-model.md](../nop-platform/03-value-and-numeric-model.md)（WI8 `Value`）、[00-inventory.md](00-inventory.md)（D2 + N1 + N2）

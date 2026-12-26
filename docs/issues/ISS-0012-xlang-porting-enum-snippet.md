@@ -1,7 +1,7 @@
 ---
 id: ISS-0012
 title: "xlang-porting.md 的 L1 AST 枚举整块解析失败"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,6 @@ links: ["docs/moonbit-guide/01-parsing/xlang-porting.md", "docs/architecture/moo
 ---
 Next action: 按 G7 改写为 label~ 字段 + 前置 #derive(Debug)（PC2b 即修正形）。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+## Disposition (exited 2026-12-26)
+
+`fixed`——L1 AST 块已改为 `label~` 标签字段 + 块前独立 `#derive(Debug)`（与 PC2b 修正形一致），块下规则列表保持自洽。证据：落地文本原样提取探针 `examples/audit_probes/scripts/l02_xlang_enum_fixed.sh` 实跑 exit 0（wasm/wasm-gc/js/native 四后端 `moon check --deny-warn`，2026-12-26）；既有 `pc2b_xlang_enum_corrected` 复跑确认基线无漂移。

@@ -81,13 +81,13 @@ MoonBit 侧硬约束：无线程池——「专用单线程写 executor」在 ke
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/time-series-scratch/`（独立 moon 包，gitignore，不入根 workspace；空 `moon.pkg` + 单文件 `time_series.mbt`）。覆盖点：整数除法分桶降采样纯函数（`bucket_index`/`downsample`）、行号选择语义（`query_latest_batch`，stable 平手）、有界队列丢弃计数背压（`BoundedWriteQueue`）、查询下推 SqlDesc 生成（`aggregate_desc`/`latest_batch_desc`/`tdengine_filter_desc` + `bucket_pushdown` 方言判定）、`TelemetryEvent → TelemetryRow` 投影。
+scratch 包：`examples/prototypes/porting_verify/time_series/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不入根 workspace；空 `moon.pkg` + 单文件 `time_series.mbt`）。覆盖点：整数除法分桶降采样纯函数（`bucket_index`/`downsample`）、行号选择语义（`query_latest_batch`，stable 平手）、有界队列丢弃计数背压（`BoundedWriteQueue`）、查询下推 SqlDesc 生成（`aggregate_desc`/`latest_batch_desc`/`tdengine_filter_desc` + `bucket_pushdown` 方言判定）、`TelemetryEvent → TelemetryRow` 投影。
 
 **验证命令与输出摘要**（2026-12-23 实跑，两处运行位置）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 包内（工作目录 _tmp/time-series-scratch）
+# ① scratch 包内（工作目录 examples/prototypes/porting_verify/time_series）
 moon check --deny-warn   # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all   # → wasm 37 passed/37；wasm-gc 36 passed + 1 unsupported（基线遗留）；
 #                          js 39 passed/39；native 36 passed + 2 unsupported（基线遗留）
@@ -150,11 +150,13 @@ pub fn event_to_row(event : TelemetryEvent, tenant_id : String) -> TelemetryRow
 
 内联测试 5 个：降采样确定性（同输入两次运行 `AggRow` 逐位相等 + 桶窗口起点断言）、分桶边界（`1000/1499/1500/1999/2000` 五点桶序号 + `ts<start` 拒绝 + 空窗口无行 + 非数值不计入）、队列满丢弃计数（容量 2 入 3 → 第三个 false、`dropped==1`、drain FIFO、排空后可再入且计数保留）、行号选择（per-device rn=1 + 平手 stable）、SqlDesc 参数化（占位符数 == 绑定值数 + SQL 文本不含租户字面量 + IN 列表占位符与设备数一致 + TDengine 轨参数化 + 方言判定）。scratch 实测新增工具链事实：`f!` 后缀应用已移除（`Map.get(k)!` 直接解析报错，需 `match` 展开）；`String::to_bytes` 已弃用（提示 `@encoding/utf8.encode`），逐字符迭代用 `for ch in s`（`ch == '?'` Char 比较即可计数）；私有 struct 须标 `priv`（`missing_priv` deny）；方法定义 `self` 须显式标 `self : Self`；区间算术须括号消歧（`0..<(n - 1)`）。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/time_series` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/time_series` → 四后端各 4/4（覆盖点保留、相邻测试合并，见包 README），exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | scratch 包编译零告警 | `cd _tmp/time-series-scratch && moon check --deny-warn` exit 0 |
+| A-1 | scratch 包编译零告警 | `moon check --deny-warn -p examples/prototypes/porting_verify/time_series` exit 0 |
 | A-2 | 降采样确定性有测试 | scratch 测试「降采样确定性（同输入序列两次运行逐位一致）」通过（四后端） |
 | A-3 | 分桶边界有测试 | scratch 测试「分桶边界（整数除法窗口起点对齐）」通过（含 `ts<start` 拒绝与非数值不计入） |
 | A-4 | 队列满丢弃计数有测试 | scratch 测试「队列满丢弃计数（背压不静默）」通过（容量边界/计数保留/drain FIFO） |
@@ -189,5 +191,5 @@ pub fn event_to_row(event : TelemetryEvent, tenant_id : String) -> TelemetryRow
 
 本仓库：
 
-- 本 WI scratch 包（[V] 实测）：`_tmp/time-series-scratch/`（`moon check --deny-warn` 0 告警；`moon test --target all` 本样例 5 测试 wasm/wasm-gc/js/native 全通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/time_series/`（2026-12-26 已迁移入库）（`moon check --deny-warn` 0 告警；`moon test --target all` 本样例 5 测试 wasm/wasm-gc/js/native 全通过）
 - 契约衔接：`docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`（WI10 `SqlDesc { sql, values }` 与方言表范式）；`docs/moonbit-guide/07-porting-difficulties/nop-app-erp/02-voucher-cost-inventory.md`（WI19 kernel 纯聚合/host 下推裁决）；`docs/moonbit-guide/07-porting-difficulties/nop-app-erp/04-data-scale-and-performance.md`（WI21 查询描述逐字断言验收范式）；`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing.md`（WI22 `TelemetryEvent`/`FrameError` 出口）

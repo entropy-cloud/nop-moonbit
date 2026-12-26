@@ -74,7 +74,7 @@ supported_targets = "native"
 - 内联 `test` 块属于包自身，看不到 `for "test"` 的导入 `[V]`。
 - `pkgtype(kind: "library" | "executable" | "foreign_library")`：默认 library；可执行入口用 executable。
 - `supported_targets = "native"`：整个包只在指定后端构建。
-- `options(...)`：链接参数（`"link"`）、C stub（`"native-stub"`）、实验包（`"allow-experimental-packages"`）等。
+- `options(...)`：链接参数（`"link"`）、C stub（`"native-stub"`）、实验包（`"allow-experimental-packages"`）等。`allow-experimental-packages` 在当前工具链导入 `moonbitlang/core/async` 时并非必需（不写该选项直接可用）`[V]`；它只在依赖声明的实验包被拒时才需要。
 
 ## 4. 标准库
 

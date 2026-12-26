@@ -197,6 +197,8 @@ docs/moonbit-guide/
 | [07-porting-difficulties/nop-chaos-flux/README.md](07-porting-difficulties/nop-chaos-flux/README.md) | flux 难点（WI3、WI13–WI17）WI 交付物路由（已交付） | 移植 flux | ✅ |
 | [07-porting-difficulties/nop-app-erp/README.md](07-porting-difficulties/nop-app-erp/README.md) | ERP 难点（WI4、WI18–WI21）WI 交付物路由（已交付） | 移植 ERP | ✅ |
 | [07-porting-difficulties/nop-app-iot/README.md](07-porting-difficulties/nop-app-iot/README.md) | IoT 难点（WI5、WI22–WI25）WI 交付物路由（已交付） | 移植 IoT | ✅ |
+| [08-web-frameworks/00-index.md](08-web-frameworks/00-index.md) | Web/服务框架调研总入口：WI→交付物映射、状态图例（已交付） | 进入 Web 框架调研 | ✅ |
+| [08-web-frameworks/01-ecosystem-matrix.md](08-web-frameworks/01-ecosystem-matrix.md) | MoonBit Web 生态能力矩阵：官方/社区/生态三域逐项取证 | 查生态库可用性 | ✅ |
 | [08-web-frameworks/02-server-models.md](08-web-frameworks/02-server-models.md) | async/http 两版 handler、moonback 路由/中间件/TypedKey、warren 工作流深读 | 选服务骨架 | [V] |
 | [08-web-frameworks/03-data-access.md](08-web-frameworks/03-data-access.md) | postgres.mbt client/pgpool/事务流语义、wasm-gc 切分线源码实证 | 选数据访问组件 | [V] |
 | [08-web-frameworks/04-graphql-orm-status.md](08-web-frameworks/04-graphql-orm-status.md) | moongql/moonorm 实证、自研范围与 ORM 复用裁决（重开条件在案） | GraphQL/ORM 选型 | [V] |

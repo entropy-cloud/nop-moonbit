@@ -62,13 +62,14 @@ Java 用类层次（`Expression` → `BinaryExpression` → …）。MoonBit 不
 
 ```moonbit
 ///|
+#derive(Debug)
 pub(all) enum Expr {
   Literal(Value)
   Identifier(Ident)
-  Binary(op : BinaryOp, left : Expr, right : Expr)
-  Call(callee : Expr, args : Array[Expr])
-  If(cond : Expr, then_ : Expr, else_ : Expr?)
-} derive(Debug)
+  Binary(op~ : BinaryOp, left~ : Expr, right~ : Expr)
+  Call(callee~ : Expr, args~ : Array[Expr])
+  If(cond~ : Expr, then_~ : Expr, else_~ : Expr?)
+}
 ```
 
 规则：

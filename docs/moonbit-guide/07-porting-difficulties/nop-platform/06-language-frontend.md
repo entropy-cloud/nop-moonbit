@@ -83,18 +83,18 @@ MoonBit 侧没有 ANTLR 运行时：ALL(*) 自适应预测、语义谓词（`{..
 
 推荐方案最小编译样例：小表达式文法（整数/标识符、`+ - * /`、括号、`;` 结尾语句）端到端 **lex → parse（含错误恢复）→ enum AST → 树遍历求值**。
 
-scratch 包：`_tmp/lang-frontend-scratch/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg`（`pkgtype(kind: "library")`，MoonML 格式）+ 单包 `lang_frontend.mbt`）。
+scratch 包：`examples/prototypes/porting_verify/lang_frontend/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg`（`pkgtype(kind: "library")`，MoonML 格式）+ 单包 `lang_frontend.mbt`）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/lang-frontend-scratch
-moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
-moon test --target all        # → Total tests: 7, passed: 7, failed: 0. [wasm] / [wasm-gc] / [js] / [native]
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/lang_frontend
+(repo root) moon test --target all -p examples/prototypes/porting_verify/lang_frontend        # → Total tests: 7, passed: 7, failed: 0. [wasm] / [wasm-gc] / [js] / [native]
 ```
 
 四后端（wasm/wasm-gc/js/native）全部 7/7 通过，无任何后端失败。[V]
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/lang_frontend` → 四后端各 7/7，exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/lang_frontend` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 核心代码（与 scratch 实跑版本一致，节选主干；完整代码含内联测试 7 个见 scratch 文件）：
 
@@ -190,4 +190,4 @@ pub fn eval_source(src : String, env : Env) -> Int64 raise EvalError { /* 见 sc
 - `/Users/abc/app/nop-entropy/nop-kernel/nop-core/src/main/java/io/nop/core/lang/eval/DefaultExpressionExecutor.java`（:15 `expr.execute(this, rt)` 双分派入口）、同目录 `IExecutableExpression.java`（:44/:46 `execute`/`visit` 双通道契约）、`IExecutableExpressionVisitor.java`（:8 `onVisitSimpleExpr` 默认实现）
 - `/Users/abc/app/nop-entropy/nop-kernel/nop-xlang/src/main/java/io/nop/xlang/backend/EvalStaticDegradedExecutable.java`（静态求值降级路径，C3 否决佐证）
 - 本仓库：`docs/moonbit-guide/01-parsing/parser-generators.md`（第 109-110 行谓词/生成器能力边界；第 100 行 moonyacc 错误恢复缺失）、`docs/moonbit-guide/01-parsing/parser-landscape.md`（第 24-25 行 moonlex/moonyacc、第 92 行词法机械迁移、第 75 行 MoonBit 编译器双路线先例）、`docs/moonbit-guide/01-parsing/vm-and-interpreter.md`（解释器/操作码取舍）
-- 原型：`_tmp/lang-frontend-scratch/`（本仓库 worktree 内，独立 moon 包，2026-12-23 四后端 7/7 通过）
+- 原型：`examples/prototypes/porting_verify/lang_frontend/`（本仓库 worktree 内，独立 moon 包，2026-12-23 四后端 7/7 通过）

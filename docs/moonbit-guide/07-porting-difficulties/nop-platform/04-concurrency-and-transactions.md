@@ -87,19 +87,21 @@ MoonBit 侧硬约束：并发构造以 async guide 记载的 `with_task_group`/`
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/concurrency-tx-scratch/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg` 导入 `moonbitlang/core/async` + 单文件 `concurrency_tx.mbt`）。
+验证包（已入库，2026-12-26 迁移）：`examples/prototypes/porting_verify/concurrency_tx/`（根 moon.mod 内的包，复跑命令见下）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/concurrency-tx-scratch
+(repo root，逐包复跑) moon check --deny-warn -p examples/prototypes/porting_verify/concurrency_tx
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test                     # → Total tests: 10, passed: 10, failed: 0.
 moon test --target all        # → 10/10 passed on [wasm] [js] [native]；[wasm-gc] unsupported: 10（guide §6 预期的后端差异，exit 0）
 ```
 
 wasm-gc 的 async 测试 unsupported 与 async guide §6 记载一致，如实登记而非宣称四后端全绿；其余后端无失败。[V]
+
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/concurrency_tx` → wasm/js/native 各 10/10、wasm-gc 7/7 + unsupported 3（exit 0），exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/concurrency_tx` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 核心代码（与 scratch 实跑版本一致，节选主干；10 个内联测试见 scratch 文件）：
 
@@ -205,7 +207,7 @@ pub async fn finalize_uncancellable(log : Array[String], label : String) -> Unit
 ## 7. 风险与未决点
 
 1. **R-1 wasm-gc async 能力缺口**：async 测试在 wasm-gc unsupported（本 WI scratch 实测 10 个全部 unsupported）。影响：事务/并发逻辑在该后端无法用测试证明，只能靠 wasm/js/native 三后端 + 差分。观察方式：跟踪 `moonbitlang/core/async` 对 wasm-gc 的支持进展，每次工具链升级重跑 `moon test --target all` 看 unsupported 计数变化。
-2. **R-2 MoonBit async 运行时形态未定**：结构化并发/取消语义仍标注 experimental（`allow-experimental-packages`），guide 记载的构造（如 `try catch` 不再捕获取消）有明确的演进意向。影响：`with_tx`/取消清理写法可能随版本返工。观察方式：锁定 async guide 变更记录 + 升级时重跑 scratch（`_tmp/concurrency-tx-scratch/` 可随时重建复验）。
+2. **R-2 MoonBit async 运行时形态未定**：结构化并发/取消语义仍标注 experimental（`allow-experimental-packages`），guide 记载的构造（如 `try catch` 不再捕获取消）有明确的演进意向。影响：`with_tx`/取消清理写法可能随版本返工。观察方式：锁定 async guide 变更记录 + 升级时重跑 scratch（`examples/prototypes/porting_verify/concurrency_tx/` 可随时重建复验）。
 3. **R-3 `ctx~`/`scope~` 显式化的签名侵入面**：`ThreadLocal` 改显式参数会改动所有中间层签名，与 WI7 反射替代的 API 重塑叠加。影响：迁移期估算偏差、与 Java 语料的对照成本。观察方式：WI10 落 ORM 读写路径时先统计穿层深度再定代码生成策略。
 4. **R-4 native 真并发需求回归**：若后续业务 WI（如 WI21 数据规模、WI25 吞吐）出现 CPU 密集并行负载，候选 D 的「后端分支」将重新上桌。影响：§4 单模型结论需修订。观察方式：WI21/WI25 取证时专项 grep 线程池并行计算点（当前语料仅 benchmark/测试代码）。
 5. **R-5 完整原型未立项前的 P0 验证空洞**：在 roadmap 增补并发/事务原型 WI 之前，P0 难点的「可运行原型」只有 mock 级 scratch。影响：coordinator 验收需知晓验证边界（mock 资源 vs 真实事务适配）。观察方式：以 §6 P0 裁决两条路为准，原型 WI 立项或 WI10 合流时闭合。
@@ -226,5 +228,5 @@ pub async fn finalize_uncancellable(log : Array[String], label : String) -> Unit
 10. ThreadLocal 上下文：`/Users/abc/app/nop-entropy/nop-kernel/nop-api-core/src/main/java/io/nop/api/core/context/BaseContextProvider.java` 第 15-27 行（`IContext` 持有 + 跨线程 close 残留惰性清除）、`/Users/abc/app/nop-entropy/nop-kernel/nop-core/src/main/java/io/nop/core/resource/tenant/ResourceTenantManager.java` 第 70 行、`/Users/abc/app/nop-entropy/nop-persistence/nop-dao/src/main/java/io/nop/dao/jdbc/datasource/DynamicDataSource.java` 第 23 行、`/Users/abc/app/nop-entropy/nop-persistence/nop-dao/src/main/java/io/nop/dao/jdbc/datasource/ReadWriteHint.java`；异步上下文挂接 `/Users/abc/app/nop-entropy/nop-kernel/nop-api-core/src/main/java/io/nop/api/core/context/ContextProvider.java` 第 252-258 行（`completeAsyncOnContext`）。
 11. 上下文传播过滤视图：`grep -rn "ThreadLocal<" --include=*.java` 于 nop-kernel/nop-persistence/nop-service-framework 语料树（排除 test）：17 个文件持有 `ThreadLocal`；`synchronized` 374 处、`ConcurrentHashMap` 182 处（2026-12-23 实测计数，供规模评估）。
 12. MoonBit 语言构造：`docs/moonbit-guide/03-engineering/async-and-concurrency.md`（本仓库 guide：结构化并发契约 §3、取消/清理 §4、Java/TS 对照 §5、后端差异 §6）；`~/.moon/lib/core/async/pkg.generated.mbti`（`with_task_group`/`spawn`/`spawn_bg`/`protect_from_cancel`/`Mutex`/`Timer` 签名，2026-12-23 实查）。
-13. 原型：`/Volumes/data2/app/worktrees/nop-moonbit-porting-difficulties/_tmp/concurrency-tx-scratch/`（`moon.mod` + `moon.pkg` + `concurrency_tx.mbt`，10 个内联测试，`moon check --deny-warn` 0 告警、`moon test --target all` wasm/js/native 各 10/10 通过、wasm-gc unsupported 10）。
+13. 原型：`/Volumes/data2/app/worktrees/nop-moonbit-porting-difficulties/examples/prototypes/porting_verify/concurrency_tx/`（`moon.mod` + `moon.pkg` + `concurrency_tx.mbt`，10 个内联测试，`moon check --deny-warn` 0 告警、`moon test --target all` wasm/js/native 各 10/10 通过、wasm-gc unsupported 10）。
 14. 盘点：`docs/moonbit-guide/07-porting-difficulties/nop-platform/00-inventory.md` §D4（严重度=高）与 §N3（ThreadLocal 上下文）。

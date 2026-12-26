@@ -85,7 +85,7 @@ flux 的包间契约本身就是 TS 类型：`packages/flux-core/src/types/` 33 
 
 ## 5. MoonBit 代码（`[V]`，样例已验证）
 
-最小样例集：`_tmp/ts-types-scratch/`（独立 moon 包，自有 `moon.mod`/空 `moon.pkg`，不并入根 workspace；`_tmp/` 为 gitignore 目录，样例不进交付树）。核心骨架（`ts_types.mbt`，完整以 scratch 为准）：
+最小样例集：`examples/prototypes/porting_verify/ts_types/`（2026-12-26 已迁移入库）（独立 moon 包，自有 `moon.mod`/空 `moon.pkg`，不并入根 workspace；`_tmp/` 为 gitignore 目录，样例不进交付树）。核心骨架（`ts_types.mbt`，完整以 scratch 为准）：
 
 ```moonbit
 // (a1) 字符串字面量 union → enum（`schema.ts` 第 40 行）
@@ -135,10 +135,12 @@ pub fn Value::as_int(self : Value) -> Int64?
 
 | 命令 | 结果 |
 | --- | --- |
-| `cd _tmp/ts-types-scratch && moon check --deny-warn` | exit 0，0 warnings 0 errors |
-| `cd _tmp/ts-types-scratch && moon test --target all` | exit 0；wasm 7/7、wasm-gc 7/7、js 7/7、native 7/7，四后端全绿 |
+| `moon check --deny-warn -p examples/prototypes/porting_verify/ts_types` | exit 0，0 warnings 0 errors |
+| `moon test --target all -p examples/prototypes/porting_verify/ts_types` | exit 0；wasm 7/7、wasm-gc 7/7、js 7/7、native 7/7，四后端全绿 |
 
 根工作区复跑：`moon check --deny-warn` exit 0、`moon test --target all` exit 0，仍全绿（§6 A-6）。[V]
+
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/ts_types` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/ts_types` → 四后端各 7/7，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 ## 6. 验证计划与验收标准
 
@@ -148,7 +150,7 @@ pub fn Value::as_int(self : Value) -> Int64?
 | A-2 | INV-T2 工具类型对账：每个手写展开 struct 的字段集与 TS 派生原型逐字段一致 | 移植期 checklist：对 `SchemaDefRule` 类站点重跑 TS 侧字段枚举（`keyof Omit<...>` 断言或人工枚举）与 MoonBit struct 声明对账；scratch 中以构造/字段访问测试为最小证据 [V] |
 | A-3 | INV-T4 双空坍缩规则：`T?` 字段 None 缺省、Some 显式值、JSON 往返 null 由 `VNull` 承载的规则各有测试 | §5 scratch 测试 ④ [V]；正式移植时以 schema JSON 往返向量（`packages/flux-core/src/types/schema*.test.ts`）为 golden |
 | A-4 | INV-T5 `Value` 叶子对齐 WI8：变体集与 [../nop-platform/03-value-and-numeric-model.md](../nop-platform/03-value-and-numeric-model.md) 的 `Value` 枚举一致（`VNull/VBool/VInt/VDec/VStr/VList/VMap`），per-site 例外仅三类（内部不变量/类型已知站点/`as_*` 逃逸口） | §5 scratch `Value` 声明比对（scratch 未含 `VDec` 因样例无定点运算需求，正式移植按 WI8 全集落地）；正式移植时枚举声明逐变体对账 |
-| A-5 | 映射规则表逐行有 scratch 可编译对应：§4 表中每一行能在 `_tmp/ts-types-scratch/ts_types.mbt` 找到对应构造或测试 | §5 样例 ①–⑦ 覆盖全部行为性行；纯类型行（`ReadOnlyArray`/`pub` 只读）以 guide 记载构造支撑 [S] |
+| A-5 | 映射规则表逐行有 scratch 可编译对应：§4 表中每一行能在 `examples/prototypes/porting_verify/ts_types/ts_types.mbt` 找到对应构造或测试 | §5 样例 ①–⑦ 覆盖全部行为性行；纯类型行（`ReadOnlyArray`/`pub` 只读）以 guide 记载构造支撑 [S] |
 | A-6 | scratch 不污染根工作区 | `cd <worktree-root> && moon check --deny-warn && moon test --target all` exit 0（本次复跑通过）[V] |
 
 ### 原型归置裁决（双分支写死）
@@ -176,5 +178,5 @@ pub fn Value::as_int(self : Value) -> Int64?
 6. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/tsconfig.base.json` —— 第 10 行 `"strict": true`，无 `exactOptionalPropertyTypes` [V]
 7. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-core/src/schema-diagnostics/manifest.ts` —— 第 37/44 行 `CapabilityBinding<Methods extends string, ...>`/`AssertTrue<T extends true>`（约束 + 类型级断言样点）[V]
 8. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-core/src/types/event-field-type.test.ts` —— 第 36–37 行 `expectTypeOf<... extends keyof CoreExports ? true : false>()`（条件类型在测试中的用法）[V]
-9. 本仓库 scratch：`_tmp/ts-types-scratch/`（`ts_types.mbt` 七类样例 + 7 条内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 7/7 通过）
+9. 本仓库 scratch：`examples/prototypes/porting_verify/ts_types/`（2026-12-26 已迁移入库）（`ts_types.mbt` 七类样例 + 7 条内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 7/7 通过）
 10. 本仓库 guide：[../../02-language/types-and-patterns.md](../../02-language/types-and-patterns.md)、[../../02-language/generics-traits-visibility.md](../../02-language/generics-traits-visibility.md)（enum/struct/trait/泛型约束/穷尽 match 构造依据）；姊妹文档：[02-state-model.md](02-state-model.md)（INV-S7 + `Value` 占位）、[../nop-platform/03-value-and-numeric-model.md](../nop-platform/03-value-and-numeric-model.md)（WI8 `Value` 全集）；盘点：[00-inventory.md](00-inventory.md)（D3 + N1）

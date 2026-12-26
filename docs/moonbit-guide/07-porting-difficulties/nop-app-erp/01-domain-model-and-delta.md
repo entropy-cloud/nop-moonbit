@@ -126,13 +126,13 @@ MoonBit 侧硬约束：语言构造以 `docs/moonbit-guide/02-language/` 记载�
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/domain-delta-scratch/`（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + 单包 `domain_delta.mbt`）。
+scratch 包：`examples/prototypes/porting_verify/domain_delta/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + 单包 `domain_delta.mbt`）。
 
 **验证命令与输出摘要**（2026-12-23 实跑；两处运行位置分别为 scratch 目录与 worktree 根）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/domain-delta-scratch
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/domain_delta
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all        # → Total tests: 7, passed: 7, failed: 0. [wasm] / [wasm-gc] / [js] / [native]（四后端全绿）
 
@@ -353,13 +353,15 @@ test "标准行为：mandatory 校验与受控写入（覆盖前后差异）" {
 
 样例覆盖点（7 个内联测试）：基础模型表还原 xmeta 字段面与 biz-gen 标准动作、覆盖前差异、delta 合并产生预期模型表、错误目标模型报错、生成 struct 字段与模型表对账、mandatory 校验与受控写入覆盖前后差异、重复新增/移除不存在字段报错。scratch 实测获得的新工具链事实：`not(expr)` 已废弃须用 `!expr`；`Array::new()` 已废弃须用 `[]`/`Array(capacity=...)`；`Array` 无 `indexOf` 方法（手写索引循环）；`Option` 的 `is_empty()` 已废弃须用 `is None`；struct 未写路径的字段加 `mut` 会报 `unused_mut`（不可变承载即可）。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/domain_delta` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/domain_delta` → 四后端各 7/7，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 可执行验收（每条对应一个可运行命令或测试名）：
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | scratch 样例编译零告警 | `cd _tmp/domain-delta-scratch && moon check --deny-warn` exit 0 |
+| A-1 | scratch 样例编译零告警 | `moon check --deny-warn -p examples/prototypes/porting_verify/domain_delta` exit 0 |
 | A-2 | scratch 全后端测试通过 | `moon test --target all` 输出 wasm/wasm-gc/js/native 各 `7, passed: 7` |
 | A-3 | delta 合并函数对样例覆盖产生预期模型表 | scratch 测试 `"delta 合并产生预期模型表（覆盖前后字段/行为差异）"`：doc_status 只读、total_credit 移除、动作 +1、基线不被修改 |
 | A-4 | 生成 struct 字段与模型表对账 | scratch 测试 `"生成 struct 字段与模型表对账"`：struct 按名读取字段全部存在于模型表、模型表字段计数与 struct 存储位一致（全量版为 manifest 对账，§4） |
@@ -382,7 +384,7 @@ test "标准行为：mandatory 校验与受控写入（覆盖前后差异）" {
 - **R-3 热更新语义损失**：运行期改模型即生效（Java 侧装载顺序 + 模型缓存刷新）在 MoonBit 侧改为按 env 装载 layering 集，改模型需重新生成/重启。影响：运维形态变化，需在交付文档向实施侧声明。观察方式：批次 3 交付评审确认 env 维度装载是否覆盖全部现存 `_delta/<env>` 用法（语料现仅 `default` 一层）。
 - **R-4 自定义动作脚本面**：xbiz `<source>` 内嵌 XPL 过程脚本（如 `ErpFinEmployeeAdvance.xbiz` 的 `inject('...Processor').submitForApproval(...)`）的 MoonBit 承接（服务层显式函数 + WI11 表达式前端）是批次 2 的最大不确定性；依赖 WI10 ORM 边界与 WI19 服务层拆解定型。观察方式：WI19/WI20 方案评审回查本文 §4 批次 2 条款。
 - **R-5 xmeta 边角语义**：`dict`/`stdDomain`/`precision/scale`/`i18n-en:` 内联/UI 绑定（`ui:show`）等属性的长尾语义未逐一建模（§5 只取 4 属性最小面）。影响：批次 1 生成器需补齐；漏项由 manifest 对账兜住（对账 manifest 覆盖 xmeta 全属性集）。观察方式：批次 1 完成条件（§4 规则 5）的 manifest 属性集覆盖审计。
-- **R-6 MoonBit 工具链演进**：本轮已踩 `not()`/`Array::new()`/`is_empty()` 废弃（§5 工具链事实）。影响：scratch/生成产物需随 moon 升级维护。观察方式：升级后在 `_tmp/domain-delta-scratch/` 复跑 `moon check --deny-warn && moon test --target all`。
+- **R-6 MoonBit 工具链演进**：本轮已踩 `not()`/`Array::new()`/`is_empty()` 废弃（§5 工具链事实）。影响：scratch/生成产物需随 moon 升级维护。观察方式：升级后在 `examples/prototypes/porting_verify/domain_delta/`（2026-12-26 已迁移入库） 复跑 `moon check --deny-warn && moon test --target all`。
 
 ## 8. 证据
 
@@ -406,5 +408,5 @@ test "标准行为：mandatory 校验与受控写入（覆盖前后差异）" {
 
 - 语言构造依据：`docs/moonbit-guide/02-language/types-and-patterns.md`、`docs/moonbit-guide/02-language/generics-traits-visibility.md`、`docs/moonbit-guide/02-language/errors-and-effects.md`（`suberror`/`raise`/`catch`/`noraise`）；工程链：`docs/moonbit-guide/03-engineering/packages-and-build.md`
 - 可复用方案：`docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md`（WI7 registry/meta 表范式、宏挂起先例）、`docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`（WI10）、`docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/05-test-migration.md`（WI17 oracle 纪律）
-- 本 WI scratch 包（[V] 实测）：`_tmp/domain-delta-scratch/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 7/7 通过；根工作区复跑仍绿）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/domain_delta/`（2026-12-26 已迁移入库）（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 7/7 通过；根工作区复跑仍绿）
 - 盘点依据：`docs/moonbit-guide/07-porting-difficulties/nop-app-erp/00-inventory.md` D1（模型计数 736×2 与本次实测一致）

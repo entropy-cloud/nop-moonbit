@@ -1,7 +1,7 @@
 ---
 id: ISS-0026
 title: "dev guide / 指南的四处精度问题（G26 边界、experimental 选项、wbtest 导入、派生 impl 的 extend）"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,6 @@ links: ["docs/architecture/moonbit-dev-guide.md", "docs/references/moonbit-guide
 ---
 Next action: 更新 dev guide G6/G26 与 §6、async-and-concurrency.md、testing.md 的对应句子。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+## Disposition (exited 2026-12-26)
+
+`fixed`——G26 规则句与映射表改为带边界表述（实参位置 `{}` 合法，引用 `examples/errors/errors.mbt`）；§6 异步测试行补 `for "wbtest"`；G6 补派生 impl 亦需 `extend`（L-11a）；`for a, b in xs` 首变量为下标（L-11b）入 dev guide；async-and-concurrency.md 与 testing.md 的 `allow-experimental-packages` 句改为实测口径（非必需）。证据：pc3a（实参 `{}` 通过）exit 0、pc3b（负例 `ambiguous_braces`）按基线 exit 1、pc4 exit 0、pb5_derive_builtin exit 0、新增 `scripts/l11b_for_pair.sh` 四后端 exit 0（2026-12-26）。

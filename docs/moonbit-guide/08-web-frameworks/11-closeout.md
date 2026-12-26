@@ -45,7 +45,7 @@
 | W10 | [10-graphql-exec.md](10-graphql-exec.md) | `examples/web/graphql_exec/` | check ✅；native/wasm `-p` → **7/7**（真库；W11 补 `check_root_resolvers` 测试 6→7，见 §4 表第 4 行） |
 | W11 | 本文（11-closeout.md） | — | 全部 6 包 `moon check --deny-warn` exit 0；`moon test` 循环全绿（primary `-p` 分支，无回退） |
 
-另有索引 [00-index.md](00-index.md)（状态台账）+ 本文 = 00–11 共 12 个文档。跨包累计本轮 native 面包级测试：5+1+9+4+20+7 = **46 tests, 0 failed**。
+另有索引 [00-index.md](00-index.md)（状态台账）+ 本文 = 00–11 共 12 个文档。跨包累计本轮 native 面包级测试：5+1+9+4+20+7 = **46 tests, 0 failed**（2026-12-24 交付时点快照，`moon test -p` 包级口径；与整仓台账计数无换算关系，现行口径以 `docs/references/moonbit-guide-verification.md` 表头日期实跑为准）。
 
 ## 3. 后端约束切分线总表（承袭 W5 §6 + W3 §4，dual-scheduler 修订并入）
 

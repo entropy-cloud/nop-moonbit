@@ -96,14 +96,13 @@ FrameError     = CrcError(Int,Int) | LengthError(Int,Int)
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/protocol-parsing-scratch/`（独立 moon 包，gitignore，不入根 workspace；空 `moon.pkg` + 单文件 `protocol_parsing.mbt`）。覆盖点：Modbus RTU 请求/响应构造与解析纯函数、CRC16（0xA001/0xFFFF/小端）、长度校验、异常功能码（0x03|0x80）分类、寄存器 → `TelemetryEvent`（`Value` 出口）、错误质量位映射。
+scratch 包：`examples/prototypes/porting_verify/protocol_parsing/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不入根 workspace；空 `moon.pkg` + 单文件 `protocol_parsing.mbt`）。覆盖点：Modbus RTU 请求/响应构造与解析纯函数、CRC16（0xA001/0xFFFF/小端）、长度校验、异常功能码（0x03|0x80）分类、寄存器 → `TelemetryEvent`（`Value` 出口）、错误质量位映射。
 
 **验证命令与输出摘要**（2026-12-23 实跑，两处运行位置）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 包内
-cd _tmp/protocol-parsing-scratch
+# ① 入库包逐包复跑（repo root）
 moon check --deny-warn   # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all   # → Total tests: 4, passed: 4, failed: 0. [wasm] [wasm-gc] [js] [native]
 # ② worktree 根（scratch 完成后复跑）
@@ -158,11 +157,13 @@ pub fn registers_to_telemetry(slave : Int, start_addr : Int,
 
 内联测试 4 个：请求/响应往返恒等（重编码逐字节相等）、CRC 破坏检出（数据区翻转一字节 → `CrcError`）、长度错（截断帧 → `LengthError`）与异常功能码（func=0x83 → `FuncCodeError(0x83)`）、解码产物 → 遥测事件 + 错误质量位出口。scratch 实测获得的工具链事实：整数字面量缺省 Double，Byte 需 `b'\xNN'` 字面量或显式 `to_byte`（`0.to_byte()` 不编译）；enum 构造器参数为位置参数（不支持标签）；`assert_false` 只收一个参数；`moon.pkg` 空包允许空文件。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/protocol_parsing` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/protocol_parsing` → 四后端各 4/4，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | scratch 包编译零告警 | `cd _tmp/protocol-parsing-scratch && moon check --deny-warn` exit 0 |
+| A-1 | scratch 包编译零告警 | `moon check --deny-warn -p examples/prototypes/porting_verify/protocol_parsing` exit 0 |
 | A-2 | Modbus RTU 帧往返恒等有测试 | scratch 测试 `"Modbus RTU 请求/响应帧往返恒等"` 通过（四后端） |
 | A-3 | CRC 破坏被检出并有测试 | scratch 测试 `"CRC 破坏被检出并归 CrcError"` 通过 |
 | A-4 | 长度错/异常功能码分类有测试 | scratch 测试 `"长度错误与异常功能码分类"` 通过 |
@@ -197,7 +198,7 @@ pub fn registers_to_telemetry(slave : Int, start_addr : Int,
 
 本仓库：
 
-- 本 WI scratch 包（[V] 实测）：`_tmp/protocol-parsing-scratch/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 4/4 通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/protocol_parsing/`（2026-12-26 已迁移入库）（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 4/4 通过）
 - 语言构造依据：`docs/moonbit-guide/02-language/strings-bytes-json-xml.md` §2（`Bytes`/`FixedArray[Byte]`/`b"..."` 字面量）、`docs/moonbit-guide/02-language/types-and-patterns.md`（enum/struct/match/derive）、`docs/moonbit-guide/02-language/errors-and-effects.md`（`Result`/checked errors）、`docs/moonbit-guide/03-engineering/testing.md`（内联 `test "name"`）
 - 上游衔接：`docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model.md`（WI8 `Value` enum，§4/§5 出口复用）、`docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md`（WI6 checked errors，`FrameError` 落位）、`docs/moonbit-guide/03-engineering/ffi-and-backends.md`（host 桥接边界）
 - 盘点依据：`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/00-inventory.md` D1（八面清单 + 切分线关键发现 + MQTT 形态 settled 证据）
@@ -212,4 +213,4 @@ pub fn registers_to_telemetry(slave : Int, start_addr : Int,
 | 4 | `.../coap/CoapTelemetryResource.java` + `.../coap/IotCoapServerManager.java` | `wc -l` = 79 / 68；javadoc 负载契约 | 存在 [V] |
 | 5 | `.../http/HttpTelemetryEndpoint.java` | `wc -l` = 144；`grep -n '@Path\|@POST\|Response'` 命中第 44/93–95/100/111/120 行 | 存在 [V] |
 | 6 | `.../snmp/SnmpPollingCollectorService.java` | `wc -l` = 858；`grep -n 'snmp-request-timeout'` 命中第 436 行 | 存在 [V] |
-| 7 | `_tmp/protocol-parsing-scratch/` | `moon check --deny-warn` + `moon test --target all` 实跑 | 四后端 4/4 [V] |
+| 7 | `examples/prototypes/porting_verify/protocol_parsing/`（2026-12-26 已迁移入库） | `moon check --deny-warn` + `moon test --target all` 实跑 | 四后端 4/4 [V] |

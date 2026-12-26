@@ -118,14 +118,13 @@ fsm `when` 在平台侧是 `xpl-predicate`（完整 XPL）。MoonBit 侧裁决�
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/state-machine-auth-scratch/`（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + `moon.pkg` + 单文件 `state_machine_auth.mbt`，10 个内联测试）。
+scratch 包：`examples/prototypes/porting_verify/state_machine_auth/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + `moon.pkg` + 单文件 `state_machine_auth.mbt`，10 个内联测试）。
 
 **验证命令与输出摘要**（2026-12-23 实跑，两处运行位置均如实记录）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 目录内实跑
-cd _tmp/state-machine-auth-scratch
+# ① 入库包逐包复跑（repo root）
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all        # → Total tests: 10, passed: 10, failed: 0. × [wasm] [wasm-gc] [js] [native]
 # ② 根工作区复跑（确认 scratch 未破坏根基线）
@@ -167,6 +166,8 @@ pub fn transition(table : StateTable, perms : PermissionTable, registry : Predic
 
 内联测试覆盖（10 个）：fin-voucher 合法过账（平衡 + 期间开放 → POSTED）；when 拒绝两分支（借贷不平衡 / `CLOSED_FINAL`）；权限拒绝（无 `ErpFinVoucher:post`）；终态无边（POSTED 上 post → `NoTransition`）；SoD 违反（审批人 == 创建人 → `GuardRejected`）；SoD 通过 + 反审链（approve→APPROVED→reverseApprove→REJECTED）；审批循环（REJECTED→resubmit→SUBMITTED）；fail-closed（未注册谓词 → `GuardRejected("unregistered:...")`）；初始状态投影（`initState` 写 `stateProp`）。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/state_machine_auth` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/state_machine_auth` → 四后端各 10/10，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 测试向量来源：Java/模型侧语义以 `fin-voucher.fsm.xml` 第 9–14 行（when 第 11 行 + final 第 14 行）、`sal-approval.fsm.xml` 第 8–35 行（审批链 + SoD 第 17 行 + reverseApprove 第 28 行）、`ErpFinExpenseClaim.xbiz` 的 5 个 `<auth>` 节点（第 6/17/28/39/50 行）为黄金参照；MoonBit 侧全部 `moon test` 内联测试（§5 scratch 10/10 × 4 后端已实测通过）。
@@ -180,7 +181,7 @@ pub fn transition(table : StateTable, perms : PermissionTable, registry : Predic
 - **A-5 fail-closed 语义有测试**：未注册谓词 → `GuardRejected("unregistered:...")`，不静默放行——scratch 已覆盖。[V]
 - **A-6 谓词注册表接入 WI19 平衡谓词**：WI30 落地时 `fin.balance_ok` 的生产实现替换为 WI19 `validate_balance` 的 `Dec` 定点布尔投影，并以 A-2 同款向量复验（金额换 `Dec` 表示，判定结论不变）。
 - **A-7 生成 fsm 覆盖面抽样**：WI30 以 /Users/abc/app/nop-app-erp/state-machines/generated/ 目录的 coverage-report.json / proof-report.json 报告为抽样基线，登记「when 均可归约为命名谓词合取」的复核记录；发现不可归约条件时走 §4 升级路径（谓词工厂）并回写本文档 §4。
-- **A-8 scratch 独立包全绿**：`cd _tmp/state-machine-auth-scratch && moon check --deny-warn && moon test --target all` exit 0，四后端 10/10（2026-12-23 实测）。[V]
+- **A-8 scratch 独立包全绿**：`moon check --deny-warn -p examples/prototypes/porting_verify/state_machine_auth && moon test --target all` exit 0，四后端 10/10（2026-12-23 实测）。[V]
 - **A-9 根工作区复跑仍绿**：根 `moon check --deny-warn` + `moon test --target all` exit 0，unsupported 计数与既有基线一致（wasm-gc 1、native 2）。[V]
 - **A-10 引用无悬空**：`node tools/check-doc-references.mjs` 等 age-docs 三命令 exit 0。
 
@@ -209,7 +210,7 @@ pub fn transition(table : StateTable, perms : PermissionTable, registry : Predic
 7. `/Users/abc/app/nop-entropy-r8base/nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/biz/state-machine.xdef`——fsm schema：`xdef:bean-package="io.nop.fsm.model"`、`when` 为 `xpl-predicate`、`invoke` 为 `xpl`、`final="!boolean=false"`、头注释「只支持单一状态表示，不支持并行状态和历史状态」。
 8. `/Users/abc/app/nop-entropy-r8base/nop-utils/nop-fsm/src/main/java/io/nop/fsm/execution/StateMachine.java`（244 行）——fsm 运行时解释器：模型驱动（`StateMachineModel` + `initState` 反射写 `stateProp`）+ `ERR_FSM_STATE_NO_TRANSITION_FOR_EVENT` 等错误分类；`IStateMachine`/`IStateActionInvoker` 同目录。
 9. `/Users/abc/app/nop-app-erp/module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinVoucherDocumentStateMachine.java`——实体级状态机 Bean 形态：严格无状态、唯一迁移边 DRAFT→POSTED、非法边直抛 `ERR_FIN_VOUCHER_ILLEGAL_TRANSITION`、CANCELLED 死状态登记、7 生成路径不接线 Bean。
-10. 原型：`_tmp/state-machine-auth-scratch/`（本仓库；独立 moon 包，`moon.mod` + `moon.pkg` + `state_machine_auth.mbt`，10 内联测试，四后端 10/10）。
+10. 原型：`examples/prototypes/porting_verify/state_machine_auth/`（2026-12-26 已迁移入库）（本仓库；独立 moon 包，`moon.mod` + `moon.pkg` + `state_machine_auth.mbt`，10 内联测试，四后端 10/10）。
 
 ### 口径说明（盘点 D3 与 plan 锚点的实测勘误）
 

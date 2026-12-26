@@ -1,0 +1,4 @@
+// 黑盒 golden 测试自导入被测包（G3：@alias 限定调用）
+import {
+  "entropy-cloud/nop-moonbit/examples/prototypes/porting_verify/test_migration",
+} for "test"

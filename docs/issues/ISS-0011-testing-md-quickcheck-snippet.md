@@ -1,7 +1,7 @@
 ---
 id: ISS-0011
 title: "testing.md §3 的 quickcheck 示例与其下规则互斥且不可编译"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -15,4 +15,6 @@ links: ["docs/moonbit-guide/03-engineering/testing.md", "docs/lessons/01-verify-
 ---
 Next action: 把示例改为单参或元组写法（PC1b 即修正形，四后端通过）。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+## Disposition (exited 2026-12-26)
+
+`fixed`——示例已改为单参元组写法（与 PC1b 修正形一致），与同节「属性必须是单参数」规则互洽。证据：落地文本原样提取探针 `examples/audit_probes/scripts/l01_testing_quickcheck_fixed.sh` 实跑 exit 0（`moon check --deny-warn` + `moon test --target all` wasm/wasm-gc/js/native 各 1/1 通过，2026-12-26）；既有 `pc1b_quickcheck_tuple` 复跑确认基线无漂移。

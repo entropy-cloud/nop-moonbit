@@ -111,6 +111,14 @@ moon test --target all pb1b_gen_wrapper
 - `yes` / `on`：按 YAML 1.2 核心模式解析为**字符串**（Java 侧 snakeyaml 按 YAML 1.1 解析为布尔）。
 - 块标量、`!!str` 标签、带引号的键、多文档：均支持。
 
+### C2. 修复后指南片段复验（lesson 01：编译落地文本而非平行副本）
+
+| 脚本 | 编译对象 | 结果 |
+| --- | --- | --- |
+| `scripts/l01_testing_quickcheck_fixed.sh` | 落地后的 `docs/moonbit-guide/03-engineering/testing.md` §3 quickcheck 示例（原样提取） | `moon check --deny-warn` + `moon test --target all`（wasm/wasm-gc/js/native）exit 0（2026-12-26） |
+| `scripts/l02_xlang_enum_fixed.sh` | 落地后的 `docs/moonbit-guide/01-parsing/xlang-porting.md` L1 `enum Expr` 块（原样提取；前置仅补同节引用的 `Value`/`Ident`/`BinaryOp` 支撑定义） | 四后端 `moon check --deny-warn` exit 0（2026-12-26） |
+| `scripts/l11b_for_pair.sh` | L-11b 事实：`for a, b in xs` 第一个变量是下标、第二个是元素 | 四后端 `moon check --deny-warn` + `moon test --target all` exit 0（2026-12-26） |
+
 ## 目录结构
 
 ```

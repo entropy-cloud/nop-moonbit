@@ -71,19 +71,20 @@ MoonBit 侧硬约束：错误处理构造以 `docs/moonbit-guide/02-language/err
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/error-model-scratch/`（独立 moon 包，gitignore，不入库；`moon.mod` + 单包 `error_model.mbt`）。
+验证包（已入库，2026-12-26 迁移）：`examples/prototypes/porting_verify/error_model/`（根 moon.mod 内的包，复跑命令见下）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/error-model-scratch
+(repo root，逐包复跑) moon check --deny-warn -p examples/prototypes/porting_verify/error_model
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test                     # → Total tests: 5, passed: 5, failed: 0.
 moon test --target all        # → 5/5 passed on [wasm] [wasm-gc] [js] [native]（四后端全绿）
 ```
 
 无任何后端失败。[V]
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/error_model` → 四后端各 5/5，exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/error_model` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 核心代码（与 scratch 实跑版本一致，节选主干；内联测试 5 个见 scratch 文件）：
 
@@ -192,7 +193,7 @@ pub fn resolve_prop_as_result(
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | 样例包编译零告警 | `cd _tmp/error-model-scratch && moon check --deny-warn` exit 0 |
+| A-1 | 样例包编译零告警 | `(repo root，逐包复跑) moon check --deny-warn -p examples/prototypes/porting_verify/error_model && moon check --deny-warn` exit 0 |
 | A-2 | 样例全后端测试通过（含 INV-1/3/4/5/8 覆盖点） | `moon test --target all` 输出 wasm/wasm-gc/js/native 各 `5, passed: 5` |
 | A-3 | 错误分类可单测 | scratch 测试 `"错误分类可判定"` / `"跨域错误宽化传播后分类仍可判定"` 通过 |
 | A-4 | 位置信息在 error 中保留并进入边界展示 | scratch 测试 `"位置信息与参数在 error 中保留"` + `"Result 边界转换：错误降级为 FailureBean 数据"`（`FailureBean.loc` 断言）通过 |
@@ -231,5 +232,5 @@ pub fn resolve_prop_as_result(
 
 - 语言构造依据：`docs/moonbit-guide/02-language/errors-and-effects.md`
 - 既有可运行样例：`examples/errors/errors.mbt`（`suberror` + `raise` + `try!` + `catch/noraise` 配方）
-- 本 WI scratch 包（[V] 实测）：`_tmp/error-model-scratch/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 5/5 通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/error_model/`（`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 5/5 通过）
 - 盘点依据：`docs/moonbit-guide/07-porting-difficulties/nop-platform/00-inventory.md` D1

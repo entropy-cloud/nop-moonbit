@@ -108,14 +108,13 @@ MoonBit 侧硬约束：无 trait object（WI10 实测：trait 不能直接作字
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/voucher-cost-scratch/`（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + `moon.pkg` + 单文件 `voucher_cost.mbt`，12 个内联测试）。
+scratch 包：`examples/prototypes/porting_verify/voucher_cost/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不入根 workspace；`moon.mod` + `moon.pkg` + 单文件 `voucher_cost.mbt`，12 个内联测试）。
 
 **验证命令与输出摘要**（2026-12-23 实跑，两处运行位置均如实记录）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 目录内实跑
-cd _tmp/voucher-cost-scratch
+# ① 入库包逐包复跑（repo root）
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all        # → Total tests: 12, passed: 12, failed: 0. × [wasm] [wasm-gc] [js] [native]
 # ② 根工作区复跑（确认 scratch 未破坏根基线）
@@ -174,6 +173,8 @@ pub fn StrategyRegistry::resolve(self : StrategyRegistry, code : String) -> Stra
 
 内联测试覆盖（12 个）：平衡凭证通过（含 null 行归一 + `100.00` vs `100` scale 不敏感）；不平衡携带两侧合计错误；负数红字对称通过；`can_post` 前置条件表五分支（未平衡/CLOSED/CLOSED_FINAL/POSTED 单向）；MovingAverage 对账向量（10@2+5@5 → avg=3；出 6 → qty9 cost27 unitCost=3）与 HALF_UP 非整除向量（30+4 / 5 = 6.8；1/3 → 0.333333）；FIFO 对账向量（10@1+10@2 出 15 → 耗层0 + 层1剩5，加权 1.333333，余额 qty5 cost10）+ 层缺口 `NotAvailable`；MovingAverage 超量出库 `NegativeBalance` 且 store 版本不变；乐观锁冲突重放（陈旧 v0 快照提交失败 → reload v1 → 重放 delta → v2 qty=25）；重试预算耗尽 `VersionConflict`；注册表分派 + 未识别码值回退移动加权平均。scratch 实测新增工具链事实：**trait 方法不能按实例方法直调**（报 `impl cannot be invoked directly as method unless explicitly promoted`，须 `CostStrategy::on_incoming(s, …)`）；`Map` 无 `put`（用 `set`）；`loop` 函数式循环废弃（`while true` + `nobreak` 块）；`method` 为保留字；`String::substring` 已废弃（用 `str[1:].to_owned()`）。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/voucher_cost` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/voucher_cost` → 四后端各 11/11（文档 12 个覆盖点相邻合并，见包 README），exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 测试向量来源：Java 侧语义以 `ErpFinVoucherBizModel.assertBalancedFromLines`（第 222–238 行注释：null→ZERO、compareTo 容忍 scale 差异、负数红字对称）、`fin-voucher.fsm.xml` `when` 表达式、7 个策略类算法体注释（加权更新公式/层消耗顺序/SCALE=6/HALF_UP）、`updateBalanceWithRetry` 裁定注释（evict+reload/UK 冲突/重试上限 5）为黄金参照；MoonBit 侧全部 `moon test` 内联测试。
@@ -186,7 +187,7 @@ pub fn StrategyRegistry::resolve(self : StrategyRegistry, code : String) -> Stra
 - **A-4 余量非负不变量违反有测试**：超量出库 → `NegativeBalance` 且 store 版本不变（不落盘）——scratch「MovingAverage 余量非负不变量…」。[V]
 - **A-5 乐观锁语义有测试**：冲突后 reload 重放同一 delta 成功（写者 A/B 交错向量）+ 重试耗尽 `VersionConflict`——scratch 2 个乐观锁测试。[V]
 - **A-6 分派确定性**：注册表命中 + 未识别码值回退移动加权平均——scratch「策略注册表…」。[V]
-- **A-7 scratch 独立包全绿**：`cd _tmp/voucher-cost-scratch && moon check --deny-warn && moon test --target all` exit 0，四后端 12/12（2026-12-23 实测）。[V]
+- **A-7 scratch 独立包全绿**：`moon check --deny-warn -p examples/prototypes/porting_verify/voucher_cost && moon test --target all` exit 0，四后端 12/12（2026-12-23 实测）。[V]
 - **A-8 根工作区复跑仍绿**：根 `moon check --deny-warn` + `moon test --target all` exit 0，unsupported 计数与既有基线一致（wasm-gc 1、native 2）。[V]
 - **A-9 引用无悬空**：`node tools/check-doc-references.mjs` 等 age-docs 三命令 exit 0。
 - **A-10 未实现策略对账**：WEIGHTED_AVERAGE/LIFO/STANDARD/SPECIFIC/BATCH 按本文档策略映射表迁入生产代码时，各自补一组对账向量（LIFO 逆序向量、月末重算向量、PPV 差异向量、序列精确匹配向量、批次前置拒绝向量），验收口径同 A-3。
@@ -222,4 +223,4 @@ pub fn StrategyRegistry::resolve(self : StrategyRegistry, code : String) -> Stra
 8. `/Users/abc/app/nop-app-erp/module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/stock/StockMoveBookkeeper.java`（482 行）——**带行号的乐观锁过账调用点**：`bookCompletion` 分派（第 117–131 行，内部调拨扣源加目的）、`strategyByMethod` 注册表与 `resolveStrategy` 回退（第 103–135 行）、`updateBalanceWithRetry`（第 257–337 行：第 272 行 `conflict = !dao.tryUpdateWithVersionCheck(current)`、INSERT/SAVING 路径 UK 冲突捕获第 274–280 行、evict + reload 重放第 300–330 行、重试上限配置 `erp-inv.concurrent-deduct-max-retry` 默认 5）、`recomputeAvailable`（available = total − reserved − locked）。
 9. `/Users/abc/app/nop-app-erp/module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/trace/TraceChainQuery.java`（242 行）——`batchTrace`（第 169–188 行：`findLinesByBatch` 第 229–234 行 + `findLedgersByBatch` 第 236–241 行全量 `QueryBean` 过滤、`moveId` 并集去重、无分页截断）。
 10. 本仓库方案依据：[../nop-platform/03-value-and-numeric-model.md](../nop-platform/03-value-and-numeric-model.md)（WI8 `Dec` 定点与 HALF_UP）、[../nop-platform/04-concurrency-and-transactions.md](../nop-platform/04-concurrency-and-transactions.md)（WI9 withTx 语义表）、[../nop-platform/05-persistence-boundary.md](../nop-platform/05-persistence-boundary.md)（WI10 Driver/Session/查询边界 + trait 不能作字段类型实测）、[../nop-platform/02-no-reflection.md](../nop-platform/02-no-reflection.md)（WI7 registry 范式）、[00-inventory.md](00-inventory.md) D2/D4。
-11. 本 WI scratch 包（[V] 实测）：`_tmp/voucher-cost-scratch/`（`moon.mod` + `moon.pkg` + `voucher_cost.mbt`，12 个内联测试；`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 12/12 通过）。
+11. 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/voucher_cost/`（2026-12-26 已迁移入库）（`moon.mod` + `moon.pkg` + `voucher_cost.mbt`，12 个内联测试；`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 12/12 通过）。

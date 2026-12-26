@@ -94,7 +94,7 @@ MoonBit 侧无数据库能力（WI10 已裁决真实驱动在 host）、无线�
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/data-scale-scratch
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/data_scale
 moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all        # → Total tests: 9, passed: 9, failed: 0. [wasm] [wasm-gc] [js] [native]（四后端全绿，无 unsupported）
 ```
@@ -103,7 +103,7 @@ moon test --target all        # → Total tests: 9, passed: 9, failed: 0. [wasm]
 
 根目录复验（worktree 根，scratch 后）：`moon check --deny-warn` → Finished（0 error 0 warning）；`moon test --target all` → wasm 32/32、wasm-gc 31/32（unsupported 1）、js 34/34、native 31/33（unsupported 2）——unsupported 为 WI9/WI10 既有基线（wasm-gc async、native 2 项），非本 WI 引入；scratch 独立包不并入根 workspace（`_tmp/` gitignore）。[V]
 
-核心代码（与 scratch 实跑版本一致，节选主干；9 个内联测试见 `_tmp/data-scale-scratch/data-scale.mbt`）：
+核心代码（与 scratch 实跑版本一致，节选主干；9 个内联测试见 `examples/prototypes/porting_verify/data_scale/data-scale.mbt`）：
 
 ```moonbit
 // 绑定值：WI8 Value 最小投影
@@ -161,6 +161,8 @@ pub fn batch_trace(lines : Array[TraceRow], ledgers : Array[TraceRow], stats : A
 
 scratch 实测获得的工具链事实（2026-12-23，moonc v1.0.0-rc2+ca74ebe6d）：`f!` 后缀应用已被移除（`inspect!`/`assert!` 编译失败，改 `inspect`/`assert_eq`）；`try?` 已移除（改 `try Ok(expr) catch { e => Err(e) }`）；受检 `raise` 要求 `suberror`（普通 `enum` + `raise` 报「not an error type」）；`StringBuilder::new()`/`Map::new()` 已废弃（改 `StringBuilder()`/`Map([])`）；`Map` 写入方法名为 `set`；`Bool` 无 `not()` 方法；`Result::unwrap` 对 raising 函数调用无效（错误直接传播）。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/data_scale` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/data_scale` → 四后端各 10/10，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 测试向量来源：Java 侧语义以 `TraceChainQuery.batchTrace`（第 169-188 行）、`ErpFinApDocRuleClassifier` 的 limit/排序/截断告警（第 128-142 行）、`ErpFinAccountingPeriodProcessor` 逐条循环（第 339-341 行）与 `StockMoveBookkeeper` 乐观锁循环（第 265-283 行）为黄金参照；MoonBit 侧全部 `moon test` 内联测试；方言两族参照 WI10 §8 证据 5（`LimitOffsetPaginationHandler`/`OffsetFetchPaginationHandler`）。
@@ -203,5 +205,5 @@ scratch 实测获得的工具链事实（2026-12-23，moonc v1.0.0-rc2+ca74ebe6d
 8. `/Users/abc/app/nop-app-erp/module-projects/erp-prj-service/src/main/java/app/erp/prj/service/cost/ProjectCostAggregator.java`——第 127-135 行：`findList(q, null, ctx)` 等价 `findAllByQuery` 与 `findPage`/`doFindPageByQueryDirectly` 短路语义（selection 缺 total/items 字段返回空 PageBean）的修正注记（分页语义坑的证据）。
 9. `/Users/abc/app/nop-app-erp/module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/ErpFinGlMappingResolver.java`——第 32-64 行进程内 `ConcurrentHashMap` 缓存（eager load + 配置开关 + TTL + mutation 全量失效，R-6 锚；语料同类模式 7 处主代码 / 46 文件含 cache 引用）。
 10. 语料 grep 计数（2026-12-23 实测）：主代码 `findAllByQuery` 754 处、`findPageByQuery` 2 处、`setLimit` 273 处、`setOffset` 0 处、`addOrderField` 类 122 处；**`CompletableFuture` 在语料全量 `grep -rln` 为 0 命中**（任务输入所称「部分 CompletableFuture 用法」未复现，如实登记为未证实；异步批量面在语料中不存在，不进入候选方案）。[V]
-11. 原型：`/Volumes/data2/app/worktrees/nop-moonbit-porting-difficulties/_tmp/data-scale-scratch/`（`data-scale.mbt`，9 内联测试，四后端 9/9 实测通过，命令与输出见 §5）。[V]
+11. 原型：`/Volumes/data2/app/worktrees/nop-moonbit-porting-difficulties/examples/prototypes/porting_verify/data_scale/`（`data-scale.mbt`，9 内联测试，四后端 9/9 实测通过，命令与输出见 §5）。[V]
 12. 平台契约复用：`/Volumes/data2/app/worktrees/nop-moonbit-porting-difficulties/docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`（`SqlDesc` §5、方言表与分页两族 §2-INV-S6、W-1～W-4 §7）、[04-concurrency-and-transactions.md](../nop-platform/04-concurrency-and-transactions.md)（`with_tx` 语义表）、[02-voucher-cost-inventory.md](02-voucher-cost-inventory.md)（WI19 §4-(d) 裁决与 §3-D4 候选 B）。

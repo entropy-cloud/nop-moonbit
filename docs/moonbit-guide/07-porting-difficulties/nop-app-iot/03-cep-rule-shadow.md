@@ -83,13 +83,13 @@ MoonBit 侧硬约束：无线程——条纹锁 64（`DeviceShadowService.java` 
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/cep-shadow-scratch/`（**独立 moon 模块**：自带 `moon.mod`（`nop/cep-shadow-scratch`）+ 空 `moon.pkg`，gitignore，不入根模块扫描——根目录复跑计数与 WI23 基线完全一致可证隔离）。单文件 `cep_shadow.mbt`。覆盖点：滚动/滑动窗口整数除法边界（对齐 WI23 分桶纪元）、事件时间窗口聚合（空窗 None / 乱序无关）、三模式判定（连续 within / 趋势严格邻接）、影子键级合并 + `expectedVersion` 冲突 + 注入观察者通知、有界队列丢弃计数管线。
+scratch 包：`examples/prototypes/porting_verify/cep_shadow/`（2026-12-26 已迁移入库）（**独立 moon 模块**：自带 `moon.mod`（`nop/cep-shadow-scratch`）+ 空 `moon.pkg`，gitignore，不入根模块扫描——根目录复跑计数与 WI23 基线完全一致可证隔离）。单文件 `cep_shadow.mbt`。覆盖点：滚动/滑动窗口整数除法边界（对齐 WI23 分桶纪元）、事件时间窗口聚合（空窗 None / 乱序无关）、三模式判定（连续 within / 趋势严格邻接）、影子键级合并 + `expectedVersion` 冲突 + 注入观察者通知、有界队列丢弃计数管线。
 
 **验证命令与输出摘要**（2026-12-23 实跑，两处运行位置）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 包内（工作目录 _tmp/cep-shadow-scratch，独立模块）
+# ① scratch 包内（工作目录 examples/prototypes/porting_verify/cep_shadow，独立模块）
 moon check --deny-warn   # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning，exit 0）
 moon test --target all   # → wasm 7 passed/7；wasm-gc 7 passed/7；js 7 passed/7；native 7 passed/7
 # ② worktree 根（scratch 完成后复跑）
@@ -149,11 +149,13 @@ pub fn run_window_pipeline(events : Array[TelemetryEvent], kind : AggKind,
 
 内联测试 7 个：窗口边界（`0/999/1000/1499/1999/2000` 六点滚动起点 + 空窗 None + 端点归属 `[1000,2000)`）、滑动窗口覆盖集（`{0,400,800}` 三窗成员 + slide≥size/≤0 退化滚动 + 重叠窗多成员聚合）、乱序事件（窗口归属按 ts、聚合与顺序无关、rep_ts 取段内末事件）、三模式（连续命中/谓词中断/超窗重启 + 趋势严格递增命中/平值断裂/反向不命中）、版本冲突（stale expected=0 vs current=1 → `ErrVersionConflict(0,1)` + 状态不变 + 观察者无通知 + 匹配版本成功递增 + 通知计数）、影子合并与 diff（JNull 删键 + 版本递增 + diff 三键输出 + 全等空 diff）、管线（容量 1000 无丢弃单窗触发 + 容量 2 第三事件 `dropped=1` 不静默）。scratch 实测新增工具链事实：`assert_eq!`/`fail!` 后缀 `!` 应用已移除（须 `assert_eq(...)`/`fail(...)`）；`pub(all)`/`priv` 与 `struct`/`enum` 必须同行（换行解析错）；enum 变体不支持括号内具名字段（须位置字段）；struct 字面量不支持 `...spread`（须逐字段展开）；`Map` 空构造须 `Map([])`（`Map[]` 是把构造器当高阶函数使用，禁止）；`Map.set` 返回 `Unit` 不可链式；`typealias` 关键字不可用，函数类型别名用 `type F = ...`（WI20 事实复现）。
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/cep_shadow` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/cep_shadow` → 四后端各 7/7，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 | # | 验收标准 | 判定方式 |
 | --- | --- | --- |
-| A-1 | scratch 包编译零告警 | `cd _tmp/cep-shadow-scratch && moon check --deny-warn` exit 0 |
+| A-1 | scratch 包编译零告警 | `moon check --deny-warn -p examples/prototypes/porting_verify/cep_shadow` exit 0 |
 | A-2 | 窗口边界有正反例 | scratch 测试「窗口边界」+「滑动窗口覆盖集」通过（含端点归属、空窗 None、退化滚动负例） |
 | A-3 | 乱序事件有测试 | scratch 测试「乱序事件」通过（窗口归属按 ts、聚合与顺序无关、rep_ts 段内末事件） |
 | A-4 | 版本冲突有测试 | scratch 测试「影子版本冲突」通过（stale 冲突携带 expected/current、状态不变、匹配版本成功） |
@@ -188,6 +190,6 @@ pub fn run_window_pipeline(events : Array[TelemetryEvent], kind : AggKind,
 
 本仓库：
 
-- 本 WI scratch 包（[V] 实测）：`_tmp/cep-shadow-scratch/`（独立 moon 模块 `nop/cep-shadow-scratch`；`moon check --deny-warn` 0 告警；`moon test --target all` 7 测试 wasm/wasm-gc/js/native 各 7/7 通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/cep_shadow/`（2026-12-26 已迁移入库）（独立 moon 模块 `nop/cep-shadow-scratch`；`moon check --deny-warn` 0 告警；`moon test --target all` 7 测试 wasm/wasm-gc/js/native 各 7/7 通过）
 - 契约衔接：`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing.md`（WI22 `TelemetryEvent` 出口）；`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series.md`（WI23 分桶纪元 INV-T2 + `BoundedWriteQueue` INV-T4 背压范式）；`docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/01-kernel-ui-split.md`（WI13 INV-4 无宿主全局注册表）；`docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/02-state-model.md`（WI14 显式通知 + 注入观察者）；`docs/moonbit-guide/07-porting-difficulties/nop-chaos-flux/04-expression-and-compiler.md`（WI16 表达式子集，§3b-C 否决引用）；`docs/moonbit-guide/07-porting-difficulties/nop-app-erp/03-state-machine-and-auth.md`（WI20 函数类型别名 + 谓词注入先例）；`docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md`（WI6 checked errors）
 - 语料只读取证根：`/Users/abc/app/nop-app-iot`（不修改；证据不含禁取副本目录）

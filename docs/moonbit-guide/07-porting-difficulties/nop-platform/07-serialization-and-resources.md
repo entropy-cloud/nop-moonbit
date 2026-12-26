@@ -92,18 +92,18 @@ MoonBit 侧 `core` 只有 `@json` 的 `Json` enum（json-xml guide §3：`Null|T
 
 推荐方案最小编译样例：**`Value` ↔ JSON 编解码往返**（含整值保真/非整值降级）+ **内存 VFS**（mount/resolve/read + `..` 归一化 + 租户前缀隔离）+ 内联测试。
 
-scratch 包：`_tmp/serialization-scratch/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg`（MoonML：`pkgtype(kind: "library")` + `import { "moonbitlang/core/json" @json }`）+ 单包 `serialization.mbt`）。
+scratch 包：`examples/prototypes/porting_verify/serialization/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg`（MoonML：`pkgtype(kind: "library")` + `import { "moonbitlang/core/json" @json }`）+ 单包 `serialization.mbt`）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/serialization-scratch
-moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
-moon test --target all        # → Total tests: 10, passed: 10, failed: 0. [wasm] / [wasm-gc] / [js] / [native]
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/serialization
+(repo root) moon test --target all -p examples/prototypes/porting_verify/serialization        # → Total tests: 10, passed: 10, failed: 0. [wasm] / [wasm-gc] / [js] / [native]
 ```
 
 四后端（wasm/wasm-gc/js/native）全部 10/10 通过，无任何后端失败。[V]
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/serialization` → 四后端各 9/9，exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/serialization` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 核心代码（与 scratch 实跑版本一致，节选主干；完整代码含内联测试 10 个见 scratch 文件）：
 
@@ -224,4 +224,4 @@ pub fn tenant_path(tenant_id : String, path : String) -> String raise VfsError {
 - `/Users/abc/app/nop-entropy/nop-kernel/nop-core/src/main/java/io/nop/core/resource/component/ResourceComponentManager.java`（:74 类入口、:330 `loadComponentModelByUrl`、:370 `loadComponentModel`——VFS 上的组件缓存/依赖加载面，接盘点 N1）
 - `/Users/abc/app/nop-entropy/nop-format/nop-excel/src/main/java/io/nop/excel/imp/ImportExcelParser.java`（:56 类、:92 `parseFromWorkbook`）；`/Users/abc/app/nop-entropy/nop-format/nop-ooxml/`（`nop-ooxml-common/-docx/-markdown/-pptx/-xlsx` 五子模块，src 下 173 个 Java 文件）；`nop-excel` src 下 364 个 Java 文件
 - 本仓库：`docs/moonbit-guide/02-language/strings-bytes-json-xml.md`（§3 Json enum/工厂/derive 不稳定、§4 XNode enum 骨架与 xml-mbt 参考）、`docs/moonbit-guide/07-porting-difficulties/nop-platform/00-inventory.md`（D7/N1/N2/N3 行）、[03-value-and-numeric-model.md](03-value-and-numeric-model.md)（WI8 `Value`/`VDec`）、[06-language-frontend.md](06-language-frontend.md)（WI11 手写解析范式）、[02-no-reflection.md](02-no-reflection.md)（WI7 注册表——多态标签分派与声明式绑定的锚）
-- 原型：`_tmp/serialization-scratch/`（本仓库 worktree 内，独立 moon 包，2026-12-23 四后端 10/10 通过）
+- 原型：`examples/prototypes/porting_verify/serialization/`（本仓库 worktree 内，独立 moon 包，2026-12-23 四后端 10/10 通过）

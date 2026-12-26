@@ -163,7 +163,7 @@
 ## 5. 验证计划与验收标准
 
 - 每条证据路径均已 `ls`/`grep` 核验存在（本文件撰写过程中逐条核验；抽查记录见 §6）。
-- 证据路径不落在 `_tmp/`、`_dump/`、`tmp/`、`test-results/`、`target/`、`dist/`、`node_modules/`、语料根 `_vfs/` 下——本文全部证据路径已满足（模型/资源类证据若需引用，只取各 module `src/main/resources/_vfs/` 原件；本文当前未引用模型 XML）。
+- 证据路径不落在 `_tmp/`、`_dump/`、`tmp/`、`test-results/`、`target/`、`dist/`、`node_modules/`、语料根 `_vfs/` 下——本文全部证据路径已满足（模型/资源类证据若需引用，只取各 module `src/main/resources/_vfs/` 原件；本文当前未引用模型 XML）。本仓可复现验证包位于 `examples/prototypes/porting_verify/`（根 moon.mod 内的包，不在上述排除目录）；原 gitignore 内的 cep-shadow / tenant-edge 验证 scratch 已于 2026-12-26 迁移入库为 `porting_verify/cep_shadow/`、`porting_verify/tenant_edge/`。
 - `node tools/check-doc-references.mjs`、`node tools/check-doc-timeliness.mjs`、`node tools/check-docs-garbled.mjs` 全部 exit 0（机械门）。
 - 后续 WI22–WI25 立项时，本文各难点的证据路径应可被其对应难点文档第 8 节直接复用。
 

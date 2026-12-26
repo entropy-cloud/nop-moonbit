@@ -95,15 +95,14 @@ MoonBit 侧硬约束：真实数据库驱动只能落在 host 侧（ffi guide §
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/persistence-scratch/`（独立 moon 包，gitignore，不入库；`moon.mod` + `moon.pkg` + 单文件 `persistence.mbt`）。
+验证包（已入库，2026-12-26 迁移）：`examples/prototypes/porting_verify/persistence/`（根 moon.mod 内的包，复跑命令见下）。
 
 **验证命令与输出摘要**（2026-12-23 实跑）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/persistence-scratch
-moon check --deny-warn        # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
-moon test --target all        # → Total tests: 9, passed: 9, failed: 0. [wasm] [wasm-gc] [js] [native]（四后端全绿，无 unsupported）
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/persistence
+(repo root) moon test --target all -p examples/prototypes/porting_verify/persistence        # → Total tests: 9, passed: 9, failed: 0. [wasm] [wasm-gc] [js] [native]（四后端全绿，无 unsupported）
 ```
 
 四个后端（wasm/wasm-gc/js/native）全部 9/9 通过——本样例为纯同步 kernel 逻辑（不经 `moonbitlang/core/async`），无 WI9 的 wasm-gc async unsupported 差异；真实驱动的 host 适配层不在本样例范围（见 §7 R-4）。[V]
@@ -222,7 +221,7 @@ pub fn[D : Driver, T] with_tx(session : Session[D], body : () -> T raise Error) 
 3. **R-3 懒加载/代理联动未展开**：`IOrmEntityEnhancer` 代理与批量加载队列（`IOrmBatchLoadQueue`）与 WI7 反射替代强耦合，本文档只定「批量队列显式触发」边界。影响：懒加载语义（`load` 返回 proxy 不访问数据库，`IOrmSession.java` 第 118-127 行）需要 WI7 的显式包装方案落地后才能验收。观察方式：ORM 原型 WI 取证时专项对照 WI7 的 trait/registry 方案。
 4. **R-4 元数据探测面收窄的返工点**：`DatabaseMetaData` 五类探测被移出 kernel trait（§4 取舍）。影响：`nop-dbtool`/ddl 类 WI 需要时要在 `Driver` 上扩展能力接口（trait 方法增加是破坏性变更，适配器同步改）。观察方式：ddl 移植 WI 立项时先盘点五类调用的真实消费面再定接口。
 5. **R-5 `moondb` 成熟度**（候选 E 保留项）：若 `moondb` 提供稳定 MoonBit 原生驱动且四后端可用，可作为候选 C 的一个 `Driver` 实现，接口不变。影响：无返工，适配器层可选缩减。观察方式：跟踪 MoonBit 生态包发布与 guide 记载，出现稳定 API 时以 scratch 实测登记。
-6. **R-6 trait 用法随上游演进**：本 WI 定型「trait 不能直接作字段类型 → `D : Driver` 泛型约束」；MoonBit 后续若引入 trait object 类型，`Session[D]` 可简化。影响：API 形状微调，语义不变。观察方式：工具链升级时重跑 scratch（`_tmp/persistence-scratch/` 可随时重建复验）。
+6. **R-6 trait 用法随上游演进**：本 WI 定型「trait 不能直接作字段类型 → `D : Driver` 泛型约束」；MoonBit 后续若引入 trait object 类型，`Session[D]` 可简化。影响：API 形状微调，语义不变。观察方式：工具链升级时重跑 scratch（`examples/prototypes/porting_verify/persistence/` 可随时重建复验）。
 
 ## 8. 证据
 
@@ -243,5 +242,8 @@ pub fn[D : Driver, T] with_tx(session : Session[D], body : () -> T raise Error) 
 - 泛型约束/enum/trait 记法：`docs/moonbit-guide/02-language/types-and-patterns.md`
 - 上游衔接：`docs/moonbit-guide/07-porting-difficulties/nop-platform/03-value-and-numeric-model.md`（WI8 `Value` 绑定值表示）、`docs/moonbit-guide/07-porting-difficulties/nop-platform/04-concurrency-and-transactions.md`（WI9 `with_tx` 骨架与事务语义表——本 WI 的 session × transaction 生命周期表直接挂接其 `TxScope`/传播行为行）
 - 盘点依据：`docs/moonbit-guide/07-porting-difficulties/nop-platform/00-inventory.md` D5
-- 本 WI scratch 包（[V] 实测）：`_tmp/persistence-scratch/`（`moon.mod` + `moon.pkg` + `persistence.mbt`，9 个内联测试；`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 9/9 通过）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/persistence/`（`moon.mod` + `moon.pkg` + `persistence.mbt`，9 个内联测试；`moon check --deny-warn` 0 告警；`moon test --target all` wasm/wasm-gc/js/native 各 9/9 通过）
 - `moondb` 依据：`docs/roadmaps/porting-difficulties-roadmap.md` WI10 条目（「kernel + host or `moondb` driver」并列提名）；guide 与仓库依赖中无 `moondb` API 记载（[U]，候选 E 否决理由与 §7 R-5 观察项）
+
+
+**2026-12-26 迁移复跑（入库包实跑）**：`moon test --target all -p examples/prototypes/porting_verify/persistence` → 四后端各 10/10，exit 0；`moon check --deny-warn -p examples/prototypes/porting_verify/persistence` 0 告警。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]

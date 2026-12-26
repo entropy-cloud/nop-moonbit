@@ -97,13 +97,13 @@ MoonBit 不能照搬的机制有三类：① JS 的动态值语义——`evaluat
 
 ## 5. MoonBit 代码（`[V]`，样例已验证）
 
-最小样例：`_tmp/expression-compiler-scratch/`（独立 moon 包，gitignore，不并入根 workspace；`moon.mod` + MoonML `moon.pkg`（`pkgtype(kind: "library")`）+ 单文件 `expression_compiler.mbt`）。覆盖子集文法端到端：**lexer（双字符长优先/字符串转义/小数）→ RD parser（9 层优先级 + 左结合二元链 + 右结合三元）→ enum AST（13 变体）→ 求值器（短路/提升/双空/内置函数小表/作用域变量/成员访问）→ 差分向量（26 正向 + 4 错误，每条求值规则 ≥1 例）**。
+最小样例：`examples/prototypes/porting_verify/expression_compiler/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不并入根 workspace；`moon.mod` + MoonML `moon.pkg`（`pkgtype(kind: "library")`）+ 单文件 `expression_compiler.mbt`）。覆盖子集文法端到端：**lexer（双字符长优先/字符串转义/小数）→ RD parser（9 层优先级 + 左结合二元链 + 右结合三元）→ enum AST（13 变体）→ 求值器（短路/提升/双空/内置函数小表/作用域变量/成员访问）→ 差分向量（26 正向 + 4 错误，每条求值规则 ≥1 例）**。
 
 **验证命令与输出摘要**（2026-12-23 实跑，moon 0.1.20261207）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-cd _tmp/expression-compiler-scratch
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/expression_compiler
 moon check --deny-warn   # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）
 moon test --target all   # → Total tests: 11, passed: 11, failed: 0.
                          #   [wasm] [wasm-gc] [js] [native] 四后端全绿
@@ -190,6 +190,8 @@ pub fn diff_vectors_err() -> Array[VecErr] // 4 条错误路径
 
 样例覆盖点（对应 §4.2 差分流程的可运行形态）：词法（非法字符/未闭合串）、优先级与结合性（`1+2*3=7`、`10-4-3=3`、三元右嵌套）、数值提升（`null+1=1`、`"3"*"4"=12`、`true+1=2`、`1/0>0`、`-undefined+0!=0`）、短路返回左值（`0&&1=0`、`"a"||"b"="a"`）、双空语义（`null==undefined`、`0??"d"=0`）、成员访问（`maybe?.name=undefined`、`maybe.name` 抛错、缺属性 undefined）、作用域变量与未定义变量、内置函数含 lazy IF、26+4 条向量表驱动比对、解析/词法错误穿透入口。scratch 实测新增工具链事实（WI11 记录之外）：`raise` 注解的 error 类型不支持 union（`raise (A | B)` 解析失败，多错误面用宽化 `raise` 或单一 suberror 承载）[V]；`let test = ...` 中 `test` 是保留字 [V]；match 分支动作为多条语句时必须加花括号块 [V]；`Double::NAN` 不可作构造器引用（用 `0.0/0.0`）[V]；`Map::new` 已废弃（`Map::from_array([])`）[V]；match 分支内的 `let` 后跟语句必须包块 [V]。[V]
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/expression_compiler` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/expression_compiler` → 四后端各 11/11，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 | # | 验收标准 | 可执行判据 |
@@ -227,5 +229,5 @@ pub fn diff_vectors_err() -> Array[VecErr] // 4 条错误路径
 6. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/compile/` —— `formula-compiler.ts`（第 135 行 `createFormulaCompiler`；第 153–228 行 LRU 1024 编译缓存 + 注册表 epoch；第 285–329 行 `compileExpression`：normalize → `rewriteFilterPipeSyntax` → `parseFormula` → `bindAst` → `emitSymbolDiagnostics` → `evaluateStaticAst` → `projectAstDependencyRoots`，exec 内第 310 行调 `evaluateAst`；第 330–428 行 `compileTemplate`）；`static-eval.ts` 第 14 行 `evaluateStaticAst`；`dependency-projection.ts` 第 25 行 `projectAstDependencyRoots`（静态依赖根投影，镜像运行期 recordPath）；`pipe-syntax.ts` `rewriteFilterPipeSyntax`（顶层 `\|` 管道重写）；`compile-node.ts`（值节点编译与编译错误降级 `static-node`）；`expression-compiler.ts` 第 18 行 `createExpressionCompiler`（compileValue/evaluateValue 门面）；`compile.ts` 第 1–2 行 re-export [V]
 7. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/scope.ts` —— 第 9 行 `createEvalContext`（resolve/has/materialize，作用域变量解析入口）；第 33–66 行 `createScopeDependencyCollector`（`recordPath`/`recordWildcard`/`finalize`，`paths` 排序输出） [V]
 8. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/`（16 个 `*.test.ts`，`ls | wc -l` 核验；向量组织样例：`evaluator.test.ts` 第 27–45 行 `createContext(data)` 的 resolve/has/materialize 手写 context + 手工 AST 构造辅助 `literal/identifier/binary/member`；`evaluator-characterisation.test.ts` 特征化矩阵；`lexer.test.ts`/`parser.test.ts`/`builtins.test.ts`/`template-exec.test.ts`/`scope.test.ts`/`registry.test.ts` 等） [V]
-9. 本仓库 scratch：`_tmp/expression-compiler-scratch/`（`expression_compiler.mbt`：13 变体 AST + 9 层 RD + 26+4 差分向量 + 11 内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 11/11 通过，2026-12-23 实跑）
+9. 本仓库 scratch：`examples/prototypes/porting_verify/expression_compiler/`（2026-12-26 已迁移入库）（`expression_compiler.mbt`：13 变体 AST + 9 层 RD + 26+4 差分向量 + 11 内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 11/11 通过，2026-12-23 实跑）
 10. 本仓库 guide：[../nop-platform/06-language-frontend.md](../nop-platform/06-language-frontend.md)（WI11 RD/enum AST/树遍历选型与工具链事实）、[../nop-platform/03-value-and-numeric-model.md](../nop-platform/03-value-and-numeric-model.md)（WI8 `Value`/定点方案）、[../nop-platform/01-error-model.md](../nop-platform/01-error-model.md)（WI6 checked errors）、[../../02-language/errors-and-effects.md](../../02-language/errors-and-effects.md)（`raise`/catch 构造依据）；姊妹文档：[03-ts-types.md](03-ts-types.md)（INV-T5 `Value` 叶子对齐）、[02-state-model.md](02-state-model.md)；盘点：[00-inventory.md](00-inventory.md) D4

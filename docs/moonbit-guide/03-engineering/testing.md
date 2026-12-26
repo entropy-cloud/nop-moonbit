@@ -54,7 +54,10 @@ test "snapshots" {
 ```moonbit
 ///|
 test "addition is commutative" {
-  @quickcheck.check((x : Int32, y : Int32) => x + y == y + x)
+  @quickcheck.check((xy : (Int32, Int32)) => {
+    let (x, y) = xy
+    x + y == y + x
+  })
 }
 ```
 
@@ -73,7 +76,7 @@ async test "sleep returns" {
 }
 ```
 
-- 包需在测试模式导入 `moonbitlang/core/async`（普通或 `for "test"`，视使用位置），并可能需要 `options("allow-experimental-packages": true)`。
+- 包需在测试模式导入 `moonbitlang/core/async`（普通或 `for "test"`，视使用位置）。当前工具链（moon 0.1.20261207）不写 `options("allow-experimental-packages": true)` 即可直接导入并写 `async test` `[V]`；该选项仅在依赖声明的实验包被拒时才需要。
 - `async test` 默认可以 raise；不要加 `raise`。
 - 异步测试并行执行：避免共享端口/文件/环境变量。
 - 后端支持不同：本仓库实测 `async test` 在 wasm-gc 被标 unsupported（不是失败）`[V]`。
@@ -116,7 +119,7 @@ moon coverage analyze          # 覆盖率
 
 ## 7. 移植 Java/TS 测试
 
-> Nop 平台移植的兼容面、双仓同语义 parity 测试、共享向量/比较器与偏差登记以 [nop-compatibility-and-parity-testing.md](../../architecture/nop-compatibility-and-parity-testing.md) 为准；本节只讲 MoonBit 测试写法。
+> Nop 平台移植的兼容范围（外部 REST/GraphQL/RPC、DSL/模型/模板/配置文件、持久化/交换格式；内部类/方法 API 与 `XNode` 方法集不属兼容契约）见 [nop-compatibility-scope.md](../../architecture/nop-compatibility-scope.md)；兼容性套件 `nop-compat` 的格式/子模块/runner 设计见 [nop-compat-suite.md](../../architecture/nop-compat-suite.md)；如何加入/运行/审核套件见 [nop-compatibility-and-parity-testing.md](../../architecture/nop-compatibility-and-parity-testing.md)。本节只讲 MoonBit 测试写法。
 
 | 原生态 | MoonBit |
 | --- | --- |

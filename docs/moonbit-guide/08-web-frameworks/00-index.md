@@ -9,7 +9,7 @@
 - 新会话冷启动：读本文件 + roadmap，即可知道每个 WI 的交付物路径与当前状态。
 - 想看生态现状（哪个库能用、什么后端可用）：读 [01-ecosystem-matrix.md](01-ecosystem-matrix.md)。
 - 领到某个 WI：查 §3「全量 WI→交付物映射」找到 Owner 路径。
-- 状态只在本文件与各文档中更新；roadmap 勾选由 coordinator 在验收后执行。
+- 状态只在本文件与各文档中更新；实现先验收，roadmap 勾选由 coordinator 侧流程在验收后执行（accept-then-tick）。
 
 ## 1. 状态图例
 

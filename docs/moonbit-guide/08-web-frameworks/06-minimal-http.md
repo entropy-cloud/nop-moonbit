@@ -75,7 +75,7 @@ cd examples/web/minimal_http && moon test --target native # 支持后端全绿
 
 | 后端 | `moon check --target <t>` | `moon test --target <t>` | 结果 |
 | --- | --- | --- | --- |
-| native | — | Total 117, passed 115, failed 0（2 unsupported 为仓库既有 `examples/basics` panic 示例用例；本包 6 测试全过） | ✅ 主开发/验收后端 |
+| native | — | Total 117, passed 115, failed 0（2 unsupported 为仓库既有 `examples/basics` panic 示例用例；本包 **5** 测试全过——§1 修正口径；整仓 Total 为 2026-12-24 快照，现行计数以验证台账为准） | ✅ 主开发/验收后端 |
 | classic wasm | exit 0 | Total 116, passed 116, failed 0 | ✅ 可部署备选（W5 §6 判定实测成立） |
 | wasm-gc | — | 编译失败 | ❌ 与 W5 §6 预判一致 |
 | js | — | 编译失败 | ❌ 与 W2 §6.9/§1.5 预判一致（js 无 HTTP 服务端） |

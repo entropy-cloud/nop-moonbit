@@ -104,13 +104,13 @@ MoonBit 侧硬约束：无线程——loader 单线程 + CHM/LongAdder 无锁面
 
 ## 5. MoonBit 代码（[V]）
 
-scratch 包：`_tmp/tenant-edge-scratch/`（**独立 moon 模块**：自带 `moon.mod`（`nop/tenant-edge-scratch`）+ 空 `moon.pkg`，gitignore，不入根模块扫描——根目录复跑计数与 WI24 基线完全一致可证隔离）。单文件 `tenant_edge.mbt`。覆盖点：固定 1 分钟窗口桶整数除法边界（INV-R1）、超额裁决枚举三路（fail-open 显式化 INV-R2 + `limit<0` 不限 INV-R3）、每租户桶隔离 + 过期桶清扫（INV-R4）、水位单调不减/回退拒绝/等值幂等 + UK 隔离（INV-W1/W2）、管线限流→队列→批预算联动断言 L1–L5（INV-B2/B3）。
+scratch 包：`examples/prototypes/porting_verify/tenant_edge/`（2026-12-26 已迁移入库）（**独立 moon 模块**：自带 `moon.mod`（`nop/tenant-edge-scratch`）+ 空 `moon.pkg`，gitignore，不入根模块扫描——根目录复跑计数与 WI24 基线完全一致可证隔离）。单文件 `tenant_edge.mbt`。覆盖点：固定 1 分钟窗口桶整数除法边界（INV-R1）、超额裁决枚举三路（fail-open 显式化 INV-R2 + `limit<0` 不限 INV-R3）、每租户桶隔离 + 过期桶清扫（INV-R4）、水位单调不减/回退拒绝/等值幂等 + UK 隔离（INV-W1/W2）、管线限流→队列→批预算联动断言 L1–L5（INV-B2/B3）。
 
 **验证命令与输出摘要**（2026-12-23 实跑，两处运行位置）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 包内（工作目录 _tmp/tenant-edge-scratch，独立模块）
+# ① scratch 包内（工作目录 examples/prototypes/porting_verify/tenant_edge，独立模块）
 moon check --deny-warn   # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning，exit 0）
 moon test --target all   # → wasm 9 passed/9；wasm-gc 9 passed/9；js 9 passed/9；native 9 passed/9（exit 0）
 # ② worktree 根（scratch 完成后复跑）
@@ -122,7 +122,7 @@ moon test --target all   # → wasm 37/37、wasm-gc 36 passed + 1 unsupported（
 
 说明：scratch 因自带 `moon.mod` 与根模块完全隔离，两处计数独立；**本样例 9 个内联测试在四后端全部通过、无一 unsupported、无任何后端失败**；根目录 unsupported 1/2 项为 WI19 之前既有基线遗留，与本样例无关。[V]
 
-核心代码（与 scratch 实跑版本一致，节选主干；9 个内联测试见 `_tmp/tenant-edge-scratch/tenant_edge.mbt`）：
+核心代码（与 scratch 实跑版本一致，节选主干；9 个内联测试见 `examples/prototypes/porting_verify/tenant_edge/tenant_edge.mbt`）：
 
 ```moonbit
 // 常量（语料实值）：WINDOW_MS=60_000L（TenantMessageRateLimiter.java 第 39 行）、
@@ -172,6 +172,8 @@ pub fn run_pipeline(events : Array[Int64], tenant : String, now_ms : Int64,
 pub fn check_linkage(pc : PipelineCounters) -> Bool
 ```
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/tenant_edge` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/tenant_edge` → 四后端各 9/9，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 测试向量来源：语料行为语义逐条投影（窗口边界 = `WINDOW_MS` 除法；fail-open = 第 80/173-174 行；回退拒绝 = 第 49-52 行；预算常量 = 第 42/149 行），无 Java 侧既有单测可直接迁移（语料测试目录不作证据），以 §2 不变量逐条对应 `moon test` 覆盖点。`moon test --target all` 覆盖点与可执行验收清单：
@@ -211,6 +213,6 @@ pub fn check_linkage(pc : PipelineCounters) -> Bool
 
 本仓库：
 
-- 本 WI scratch 包（[V] 实测）：`_tmp/tenant-edge-scratch/`（独立 moon 模块 `nop/tenant-edge-scratch`；`moon check --deny-warn` 0 告警；`moon test --target all` 9 测试 wasm/wasm-gc/js/native 各 9/9 通过；根模块复跑计数与 WI24 基线一致可证隔离）
+- 本 WI scratch 包（[V] 实测）：`examples/prototypes/porting_verify/tenant_edge/`（2026-12-26 已迁移入库）（独立 moon 模块 `nop/tenant-edge-scratch`；`moon check --deny-warn` 0 告警；`moon test --target all` 9 测试 wasm/wasm-gc/js/native 各 9/9 通过；根模块复跑计数与 WI24 基线一致可证隔离）
 - 契约衔接：`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/00-inventory.md`（D4 行）；`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/01-protocol-parsing.md`（WI22 `TelemetryEvent` 出口）；`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series.md`（WI23 `BoundedWriteQueue` INV-T4 队列容量 1000 范式）；`docs/moonbit-guide/07-porting-difficulties/nop-app-iot/03-cep-rule-shadow.md`（WI24 编排范式 + 版本冲突双版本回带先例）；`docs/moonbit-guide/07-porting-difficulties/nop-platform/04-concurrency-and-transactions.md`（WI9 host 串行化边界）；`docs/moonbit-guide/07-porting-difficulties/nop-platform/01-error-model.md`（WI6 checked errors）；`docs/moonbit-guide/07-porting-difficulties/nop-app-erp/04-data-scale-and-performance.md`（WI21 结构性断言验收先例）
 - 语料只读取证根：`/Users/abc/app/nop-app-iot`（不修改；证据不含禁取副本目录）

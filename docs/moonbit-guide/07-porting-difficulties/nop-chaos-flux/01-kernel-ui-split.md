@@ -104,7 +104,7 @@ flux 的「编译/运行时内核」与「React 渲染层」在 TS 仓库里靠�
 
 ## 5. MoonBit 代码（`[V]`，样例已验证）
 
-最小 kernel 接口样例：`_tmp/kernel-ui-scratch/`（独立 moon 包，自有 `moon.mod`/`moon.pkg`，不并入根 workspace；`_tmp/` 为 gitignore 目录，样例不进交付树）。
+最小 kernel 接口样例：`examples/prototypes/porting_verify/kernel_ui/`（2026-12-26 已迁移入库）（独立 moon 包，自有 `moon.mod`/`moon.pkg`，不并入根 workspace；`_tmp/` 为 gitignore 目录，样例不进交付树）。
 
 核心骨架（`kernel.mbt`）：
 
@@ -151,17 +151,19 @@ pub fn abi_kernel_render(handle : Int) -> String
 
 | 命令 | 结果 |
 | --- | --- |
-| `cd _tmp/kernel-ui-scratch && moon check --deny-warn` | exit 0，0 warnings 0 errors |
-| `cd _tmp/kernel-ui-scratch && moon test --target all` | exit 0；wasm 4/4、wasm-gc 4/4、js 4/4、native 4/4，四后端全绿 |
+| `moon check --deny-warn -p examples/prototypes/porting_verify/kernel_ui` | exit 0，0 warnings 0 errors |
+| `moon test --target all -p examples/prototypes/porting_verify/kernel_ui` | exit 0；wasm 4/4、wasm-gc 4/4、js 4/4、native 4/4，四后端全绿 |
 
 无后端失败；wasm 导出面（`#export_name` + foreign_library）在 wasm/wasm-gc/js/native 四后端均编译通过。
+
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/kernel_ui` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/kernel_ui` → 四后端各 4/4，exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
 
 ## 6. 验证计划与验收标准
 
 验收标准逐条可机械判定：
 
 - **A-1 差分等价（INV-1）**：同一输入序列（schema JSON + 事件批次）在 MoonBit kernel 与现 TS 实现（候选 B 保留的对照基线）产生逐项等价的渲染命令描述。执行：WI16 公式向量 + WI17 迁移的 golden 向量驱动双侧 runner，比较 `render_commands_to_str` 输出；命令不一致即 fail。
-- **A-2 四后端一致（INV-7）**：`cd _tmp/kernel-ui-scratch && moon test --target all` exit 0，四后端测试数一致。
+- **A-2 四后端一致（INV-7）**：`moon test --target all -p examples/prototypes/porting_verify/kernel_ui` exit 0，四后端测试数一致。
 - **A-3 ABI 签名变更检测（INV-2）**：ABI 快照测试——`kernel_abi_version` + 导出函数签名清单 golden 文件；任何签名/载荷 schema 变更导致 golden diff，必须在 plan 中登记 ABI 版本升级才可合入。
 - **A-4 跨界调用预算（INV-3）**：基准样例（n 字段 × n 次事件）断言跨界调用次数 = 2n + 1（dispatch+render+load），测试内计数桩验证。
 - **A-5 无全局可变状态（INV-4）**：kernel 源码 grep 零模块级 `let mut`/可变全局（scratch 已满足）；多实例测试——两个句柄独立 dispatch/render 互不串扰（已含于 §5 测试）。
@@ -192,5 +194,5 @@ pub fn abi_kernel_render(handle : Int) -> String
 5. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-core/src/types/schema.ts`（第 40 行 —— `export type ValidationTrigger = 'change' | 'blur' | 'submit'`（ABI event 编码表的对齐锚点，盘点 D3）
 6. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-react/src/use-sync-external-store-with-selector.ts` —— React 19 订阅 fork（第 28 行 import `useSyncExternalStore`），候选 A 否决理由「订阅语义无法入 wasm」的锚点（INV-8）
 7. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-renderers-scheduling/src/barcode-input/utils/prepare-wasm-utils.ts` —— **已核验否定项**：语料中唯一的 wasm 痕迹是 barcode 渲染器按需加载第三方 wasm 资源（经 `RendererEnv.fetcher` 注入的宿主 IO 边界，文件头注释 INV-1），**不存在 kernel wasm 构建，也不存在独立 kernel 包**（`ls packages | grep -i kernel` 零命中、packages/*/src 中无 kernel wasm 目标配置）——「无既有 wasm 构建 / 独立 kernel 包」为 verified negative [V]
-8. 本仓库 scratch：`_tmp/kernel-ui-scratch/`（`kernel.mbt` kernel 接口 + ABI 导出 + 4 条内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 4/4 通过）
+8. 本仓库 scratch：`examples/prototypes/porting_verify/kernel_ui/`（2026-12-26 已迁移入库）（`kernel.mbt` kernel 接口 + ABI 导出 + 4 条内联测试；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 4/4 通过）
 9. 本仓库依据文档：[../../03-engineering/ffi-and-backends.md](../../03-engineering/ffi-and-backends.md)（`#export_name`/foreign_library/四后端）、[../nop-platform/03-value-and-numeric-model.md](../nop-platform/03-value-and-numeric-model.md)（WI8 `Value` enum 与长整型 repr 规则）、[00-inventory.md](00-inventory.md)（D1/D2/D3/D4/N2）

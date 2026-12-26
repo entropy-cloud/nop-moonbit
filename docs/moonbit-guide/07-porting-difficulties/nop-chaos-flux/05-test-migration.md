@@ -109,14 +109,14 @@ MoonBit 不能照搬的机制有三类：① Vitest 的运行时生态——`des
 
 ## 5. MoonBit 代码（`[V]`，样例已验证）
 
-最小样例：`_tmp/test-migration-scratch/`（独立 moon 包，gitignore，不并入根 workspace；`moon.mod` + `moon.pkg`（`pkgtype(kind: "library")` + 黑盒自导入）+ `test_migration.mbt`（引擎 + golden 向量表 + 断言三件套 + 内联测试）+ `test_migration_test.mbt`（黑盒 golden 测试））。抽样向量全部取自 WI16 差分向量覆盖的 compile/evaluate 相关 formula 测试文件：`/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/template-exec.test.ts`（compileNode 求值向量）与 `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/compile/formula-compiler.test.ts`（静态折叠向量），共 4 条正向 + 1 条错误向量 + 2 条编译回显向量。
+最小样例：`examples/prototypes/porting_verify/test_migration/`（2026-12-26 已迁移入库）（独立 moon 包，gitignore，不并入根 workspace；`moon.mod` + `moon.pkg`（`pkgtype(kind: "library")` + 黑盒自导入）+ `test_migration.mbt`（引擎 + golden 向量表 + 断言三件套 + 内联测试）+ `test_migration_test.mbt`（黑盒 golden 测试））。抽样向量全部取自 WI16 差分向量覆盖的 compile/evaluate 相关 formula 测试文件：`/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/template-exec.test.ts`（compileNode 求值向量）与 `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-formula/src/compile/formula-compiler.test.ts`（静态折叠向量），共 4 条正向 + 1 条错误向量 + 2 条编译回显向量。
 
 **验证命令与输出摘要**（2026-12-23 实跑，moon 0.1.20261207）：
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
-# ① scratch 内验证（工作目录 _tmp/test-migration-scratch，独立包）
-cd _tmp/test-migration-scratch
+# ① scratch 内验证（工作目录 examples/prototypes/porting_verify/test_migration，独立包）
+(repo root) moon check --deny-warn -p examples/prototypes/porting_verify/test_migration
 moon check --deny-warn   # → Finished. moon: ran 3 tasks, now up to date（0 error 0 warning）exit 0
 moon test --target all   # → wasm/wasm-gc/js/native 四后端各 Total tests: 12, passed: 12, failed: 0. exit 0
 # ② 根工作区复跑（工作目录 worktree 根，确认 scratch 未污染根 workspace，仍全绿）
@@ -181,6 +181,8 @@ pub fn is_nan_value(v : Value) -> Bool
 
 样例实测新增工具链事实（WI16 记录之外）：MoonML `moon.pkg` 的自定义 import 别名写作 `"pkg/path" @alias`（`as` 与裸 `as name` 均解析失败），且 `for "test"` 写在 import 块 `}` 之后（testing.md G3 相关、本样例再次实测）[V]；黑盒 `_test.mbt` 需在 `moon.pkg` 显式自导入被测包（`"test-migration-scratch" @test_migration_scratch` + `for "test"`）后才能 `@pkg.` 限定调用 [V]；`String::trim()` 返回 `StringView`，接手写解析器需 `.to_owned()` [V]；`ends_with`/`StringBuilder::new`/`substring` 已废弃（改 `has_suffix`/`StringBuilder()`/`s[:n].to_owned()`）[V]；`pub(all) type` 别名不合法（用 `pub type`）[V]；泛型写法为 `pub fn[T : Eq + Debug] eq(...)`（`fn f[T]` 解析失败）[V]。
 
+**2026-12-26 迁移复跑（入库包实跑）**：`moon check --deny-warn -p examples/prototypes/porting_verify/test_migration` 0 告警；`moon test --target all -p examples/prototypes/porting_verify/test_migration` → 四后端各 12/12（8 内联 + 4 黑盒），exit 0。入库实现为依据本文档覆盖点描述重建的最小实现（重建依据与缺口见包内 README）。[V]
+
 ## 6. 验证计划与验收标准
 
 | # | 验收标准 | 可执行判据 |
@@ -228,5 +230,5 @@ pub fn is_nan_value(v : Value) -> Bool
 5. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-renderers-form/src/cron/__tests__/golden-vectors.test.ts` —— **第 2 行** 外部 JSON 向量表 import（`/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/docs/components/cron-editor/golden-vectors.json`）——存量 golden 通道形态（D3 候选的 TS 侧对照）[V]
 6. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/vitest.workspace.ts`、`/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/vitest.shared.ts`、`/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/package.json`（第 90 行 `"test": "turbo run test --concurrency=2"`）——Vitest 组织方式 [V]
 7. `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/tests/e2e/flux/`（259 个 `*.flux-spec.ts`，`ls | wc -l` 核验）+ `/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master/packages/flux-test-server/src/launcher.ts`（**第 77 行** `discoverBrowserExecutable`、第 136 行 `spawn(executablePath, args, ...)`）——e2e 浏览器依赖证据（INV-M5）；spec 内 `ft.expectWeb` 3836 / `ft.locator` 2006 / `ft.evaluate` 1800 处（grep 计数）[V]
-8. 本仓库 scratch：`_tmp/test-migration-scratch/`（`test_migration.mbt`：引擎子集 + 4+1+2 golden 向量 + 断言三件套 + 8 内联测试；`test_migration_test.mbt`：黑盒 golden 测试 4 个；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 12/12，2026-12-23 实跑）
+8. 本仓库 scratch：`examples/prototypes/porting_verify/test_migration/`（2026-12-26 已迁移入库）（`test_migration.mbt`：引擎子集 + 4+1+2 golden 向量 + 断言三件套 + 8 内联测试；`test_migration_test.mbt`：黑盒 golden 测试 4 个；`moon check --deny-warn` exit 0；`moon test --target all` 四后端各 12/12，2026-12-23 实跑）
 9. 本仓库 guide：[../../03-engineering/testing.md](../../03-engineering/testing.md)（四类测试/断言与快照/移植映射表 §7）；WI16 差分方法：[04-expression-and-compiler.md](04-expression-and-compiler.md) §4.2（向量格式与三类偏差裁决的承袭来源）；对账清单结构：[03-ts-types.md](03-ts-types.md)（WI15）；盘点：[00-inventory.md](00-inventory.md) D5

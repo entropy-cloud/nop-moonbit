@@ -1,7 +1,7 @@
 ---
 id: ISS-0025
 title: "验证台账的权威关系自相矛盾，测试计数有三套过期值"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -15,4 +15,6 @@ links: ["docs/references/moonbit-guide-verification.md", "docs/input/project-sca
 ---
 Next action: 台账改为「历史快照 + 指向现行口径」，或重跑后更新；修正 06-minimal-http.md §4。
 
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+## Disposition (exited 2026-12-26)
+
+`fixed`——台账（`docs/references/moonbit-guide-verification.md`）定为唯一权威：保留「不一致时以本文件为准」，补「计数表为带日期的历史快照，现行口径以表头日期实跑为准，引用方随数字标注快照日期」；删除「计数以 `docs/input/project-scan.md` 为准」第二权威句（project-scan 改记为输入侧扫描记录，非计数 owner）。三套过期计数各自带日期口径：07-porting-difficulties/index.md M-2 条补 2026-12-24 基线快照标注 + porting_verify 20 包迁移增量指向台账；`06-minimal-http.md` §4「本包 6 测试全过」改为 5 并标 2026-12-24 快照（§1/§4 同文件矛盾消除）；`11-closeout.md` 的 46 tests 补交付时点快照口径。Carrier：docs/plans/standalone/2026-12-26-1550-guide-language-facts-plan.md Phase 6。

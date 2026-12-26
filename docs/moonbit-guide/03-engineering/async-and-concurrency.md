@@ -46,8 +46,6 @@ MoonBit 的系统能力不在 core 顶层，而是集中在 `moonbitlang/core/as
 import {
   "moonbitlang/core/async" @asy,
 } for "test"
-
-options("allow-experimental-packages": true)
 ```
 
 ```moonbit
@@ -58,6 +56,7 @@ async test "sleep is called without await" {
 }
 ```
 
+注：当前工具链（moon 0.1.20261207）如上直接导入 `moonbitlang/core/async` 并写 `async test` 即可通过，**无需** `options("allow-experimental-packages": true)` `[V]`；该选项仅在依赖声明的实验包被拒时才需要。
 可执行程序里用 `fn main`，内部：
 
 ```moonbit
