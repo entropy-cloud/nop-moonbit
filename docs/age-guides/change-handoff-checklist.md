@@ -49,4 +49,4 @@ Each item cites the historical failure class it prevents.
 ## After Closure
 
 - [ ] A recurring defect pattern was evaluated for promotion: lesson → reusable prompt under `docs/skills/` → check script (`tools/check-*.mjs`) when it keeps recurring. *(Prevents: the same audit finding reappearing every round because only prose lessons were written.)*
-- [ ] Roadmap checkbox ticked exactly once, by the audit-pass step. *(Prevents: stale/double status surfaces.)*
+- [ ] Roadmap checkbox ticked exactly once, by the coordinator after closure acceptance (see `docs/age-guides/roadmap-goal-execution.md`). *(Prevents: stale/double status surfaces.)*

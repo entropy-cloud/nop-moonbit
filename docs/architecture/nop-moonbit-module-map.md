@@ -1,6 +1,6 @@
 # Nop 平台 MoonBit 移植：目标模块与包清单（模块地图 v2）
 
-> 配套规范：[nop-moonbit-naming-and-packaging.md](nop-moonbit-naming-and-packaging.md)（命名 / 包管理 / 仓库 / 发布规则）、[nop-compatibility-and-parity-testing.md](nop-compatibility-and-parity-testing.md)（Nop 兼容面与双仓对照测试）；本文只回答**有哪些 module/package 要实现、谁依赖谁**。
+> 配套规范：[nop-moonbit-naming-and-packaging.md](nop-moonbit-naming-and-packaging.md)（命名 / 包管理 / 仓库 / 发布规则）、[nop-compatibility-scope.md](nop-compatibility-scope.md)（外部兼容范围）、[nop-compatibility-and-parity-testing.md](nop-compatibility-and-parity-testing.md)（外部边界的双仓对照测试）；本文只回答**有哪些 module/package 要实现、谁依赖谁**。
 > 依据：本仓库源码 import 实测（`examples/prototypes/*/moon.pkg`、`examples/web/{graphql_schema,graphql_exec,pg_crud}/moon.pkg`）、`docs/moonbit-guide/07-porting-difficulties/`（WI6–WI12 方案 + 7 原型）、`docs/moonbit-guide/08-web-frameworks/`（W6–W10 示例）。证据等级沿用 `[S]`/`[V]`/`[U]`。
 > 变更：v1（2026-12-25）修订首批命名与依赖（旧草案 `entropy-cloud/value` 等见 §5 纠偏表）；v2（2026-12-25）补全平台目标模块版图（§6：首批 10 个只是已验证的第一批，不是 nop 平台全部功能）。
 
@@ -81,7 +81,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 ## 4. `nop-xlang` 值谱系说明（重要）
 
 - `06-language-frontend.md` 的 INV-L6 要求「求值环境绑定值/运算结果经 `nop-core` 的 `Value`」；因此**目标态** `nop-xlang` 依赖 `nop-core`。
-- 现有 `examples/prototypes/enum_vm` 是一个**零 import** 的 JS 语义投影（自带 `VUndef`/`VNum(Double)`/`VList`/`VObj`），这是深审计登记的双 `Value` 谱系之一（`docs/audits/2026-12-24-porting-difficulties-deep-audit.md` m-2：终态是否收敛推迟，原型期不合并）。
+- 现有 `examples/prototypes/enum_vm` 是一个**零 import** 的 JS 语义投影（自带 `VUndef`/`VNum(Double)`/`VList`/`VObj`），这是深审计登记的双 `Value` 谱系之一（`docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md` m-2：终态是否收敛推迟，原型期不合并）。
 - 提升为 `nop-xlang` 时二选一并登记：① 按 INV-L6 将绑定值/结果收敛到 `nop-core` 的 `Value`（推荐，`nop-xlang` 依赖 `nop-core`）；② 若保留 JS 语义求值，则它属于 flux 表达式投影，不纳入 `nop-xlang` 的 nop 平台语义。未决前 `nop-xlang` 不发布 0.1.0。
 
 ## 5. 旧草案纠偏表（本次核查）
@@ -142,6 +142,8 @@ nop-graphql-schema ◄── nop-graphql-exec
 | `nop-dbtool` | 数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（JDBC 连接属宿主） | `nop-core`、`nop-eql`、`nop-dao` | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、WI10 `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`；盘点 |
 
 > 数据库驱动按厂商立 module：`nop-postgres` 为首批；后续按需 `nop-sqlite`/`nop-mysql` 等（依赖 `nop-core`/`nop-eql`/`nop-dao` 同族）。JDBC/连接传输属宿主（postgres.mbt 等）。
+>
+> ORM 规划口径（ISS-0009 取代链）：本表 `nop-dao`/`nop-orm-model` 规划为投影层范围（SqlDesc + DDL 生成，不含运行时 ORM 全功能面），与 `docs/moonbit-guide/08-web-frameworks/04-graphql-orm-status.md` §4.2 的 moonorm 采纳裁决不矛盾——全功能 ORM 能力按该裁决采 moonorm，取代链已在两处互指。
 
 ### 6.4 服务框架/查询/权限
 
@@ -177,7 +179,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
 | `nop-record` | 记录/表格数据模型 + record-mapping 字段变换与条件校验 | `nop-core`、`nop-xlang` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点 |
-| `nop-record-netty` | 二进制 record 编解码（可移植核心=字节编解码；Netty 传输属宿主） | `nop-core`、`nop-record` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
+| `nop-record-netty` | 二进制 record 编解码（可移植核心=字节编解码；Netty 传输属宿主） | `nop-core`、`nop-record` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高）。命名注记（ISS-0022）：名称含实现细节（Netty 属宿主），与 [nop-moonbit-naming-and-packaging.md](nop-moonbit-naming-and-packaging.md) §3.2"名字表达领域/能力，不表达实现细节"相抵；WI24 立项时按命名原则 §3.2 裁决改名（候选 `nop-record-codec` 或并入 `nop-record`） |
 | `nop-excel` | Excel 读写 | `nop-core`、`nop-record` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
 | `nop-ooxml` | OOXML 包（docx/xlsx/pptx）解析/生成 | `nop-core` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；盘点（高） |
 | `nop-pdf` | PDF 解析/抽取/生成模型（渲染可宿主） | `nop-core` | `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`、`remaining-modules.md`；盘点（中-高） |
@@ -195,7 +197,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 | `nop-http` | HTTP 请求/响应协议模型、文件上传/断点续传协议语义（传输宿主 `moonback`/`async`） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`；盘点（中） |
 | `nop-duckdb` | DuckDB 分析层可移植面：SQL 文本生成、CSV/Parquet 解析、结果集模型（引擎宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/remaining-modules.md`；盘点（中，部分可移植） |
 
-> 协议编解码：`nop-mqtt-codec` 首批；后续 IoT 协议（Modbus/OPC-UA/CoAP 等）按各自需求另立 `nop-<proto>` 或并入协议域 module（尚未立项）。`nop-tools` 的 AST lint/refactor/tree-sitter 运行时、`nop-code` 的代码索引均在平台工具链候选，按优先级另行立项。
+> 协议编解码：`nop-mqtt-codec` 首批；后续 IoT 协议（Modbus/OPC-UA/CoAP 等）按各自需求另立 `nop-<proto>` 或并入协议域 module（尚未立项）。`nop-tools` 的 AST lint/refactor/tree-sitter 运行时仍在平台工具链候选，按优先级另行立项（上表 `nop-code` 已列规划行，不再"另行立项"表述）。
 
 ### 6.8 宿主绑定面（不单独立 MoonBit module）
 

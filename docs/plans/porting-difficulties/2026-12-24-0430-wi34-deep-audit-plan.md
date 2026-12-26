@@ -8,13 +8,13 @@ verify: [age-docs, moon-check, moon-test]
 # 2026-12-24-0430-wi34-deep-audit-plan 独立深度审计：全部难点文档与原型
 
 > Source: `docs/roadmaps/porting-difficulties-roadmap.md` M7-WI34（用户 2026-12-23 目标；deps WI26–WI32 已满足）
-> Related: 全部已交付盘点（4 份 `00-inventory.md`）、方案（20 份：nop-platform 01–07、nop-chaos-flux 01–05、nop-app-erp 01–04、nop-app-iot 01–04）、原型（7 包 `examples/prototypes/`）、`docs/audits/2026-12-22-moonbit-guide-audit.md`（格式先例）
+> Related: 全部已交付盘点（4 份 `00-inventory.md`）、方案（20 份：nop-platform 01–07、nop-chaos-flux 01–05、nop-app-erp 01–04、nop-app-iot 01–04）、原型（7 包 `examples/prototypes/`）、`docs/audits/2026/2026-12-22-moonbit-guide-audit.md`（格式先例）
 
 ## Current Baseline
 
 - WI1–WI33 已交付（HEAD 待核对=WI33 提交）：32 个 WI 全部勾选；每份方案经独立草案评审 + 独立闭环审计；7 原型包四后端测试通过。
 - 审计深度基线：各 WI 的闭环审计为「交付物核对 + 抽查」；本 WI 要求一次**全量深度审计**——语义层面（方案间的语义一致性、与语料事实的偏差、原型的设计缺陷）、横向（20 份方案间接口/术语/承诺冲突）、纵向（方案 → 原型实现的契约保真）。
-- 审计交付物：`docs/audits/2026-12-24-porting-difficulties-deep-audit.md`（按 docs/audits 先例格式：范围/方法/发现分级 blocking·major·minor/处置建议）。
+- 审计交付物：`docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md`（按 docs/audits 先例格式：范围/方法/发现分级 blocking·major·minor/处置建议）。
 - 语料（只读取证复核）：`/Users/abc/app/nop-entropy`、`/Users/abc/app/nop-entropy-r8base`、`/Volumes/data2/app/nop-chaos-flux-wt/nop-chaos-flux-master`、`/Users/abc/app/nop-app-erp`、`/Users/abc/app/nop-app-iot`（只读；禁取副本目录）。
 - MoonBit 基线全绿（原型测试四后端通过）。
 
@@ -33,7 +33,7 @@ verify: [age-docs, moon-check, moon-test]
 ## Task Route
 
 - Type: `verification or audit work`
-- Owner Docs: `docs/audits/2026-12-22-moonbit-guide-audit.md`（格式先例）、`docs/roadmaps/porting-difficulties-roadmap.md`
+- Owner Docs: `docs/audits/2026/2026-12-22-moonbit-guide-audit.md`（格式先例）、`docs/roadmaps/porting-difficulties-roadmap.md`
 - Skill Selection Basis: Skill: none（深度审计；审计执行者为独立子代理）。
 
 ## Infrastructure And Config Prereqs
@@ -50,7 +50,7 @@ verify: [age-docs, moon-check, moon-test]
 
 ## Phase 1 — 独立深度审计执行
 
-Targets: `docs/audits/2026-12-24-porting-difficulties-deep-audit.md`
+Targets: `docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md`
 Skill: none
 
 - [x] Add: 冷启动子代理（与本会话、与各 WI 执行者/审计者均独立）执行深度审计，产出审计文档：范围（**24 份文档 = 4 盘点 + 20 方案** + 7 原型包 + index/template 路由核对）、方法（横向对比 + 语料抽查 + 原型逐包测试复现）、发现分级清单（每条含位置/描述/严重度/建议）、结论（可接受/需修复后接受）。审计章程写于审计文档头部（独立性声明：审计者未参与任何 WI 的起草/执行/闭环审计）。

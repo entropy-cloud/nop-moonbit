@@ -100,6 +100,8 @@ Findings are the product of every audit. Their format and disposition path are f
 
 Verdict calibration: `pass` = zero P0 and zero unadjudicated P1. Minors never block.
 
+The `P0`–`P3` levels map onto issue severity values one-to-one (`P0 → critical`, `P1 → major`, `P2 → minor`, `P3 → low`); see `docs/age-guides/issue-writing.md` Severity Mapping.
+
 ### Finding Entry Format
 
 Every finding carries: **anchor** (file + section/symbol — not bare line numbers), **evidence** (quoted or reproduced), **severity + rating rationale** (why this level), **why-new** (checked against existing findings, bug notes, and work items — dedup), and a **suggested carrier**. A finding without these fields is incomplete.

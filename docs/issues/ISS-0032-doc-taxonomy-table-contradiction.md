@@ -1,7 +1,7 @@
 ---
 id: ISS-0032
 title: "doc-organization.md 两分类表自相矛盾"
-status: open
+status: exited
 severity: minor
 source:
   kind: auto-discovered
@@ -13,6 +13,4 @@ expected: "「每文档必属一类」的总则与表格一致，且覆盖 AGENT
 evidence: "报告 §4.6 G-09；发现编号 G-09。"
 links: ["docs/age-guides/doc-organization.md"]
 ---
-Next action: 修订两分类表；为 docs 根级规范文件指明类别与守卫覆盖。
-
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+处置（2026-12-26，exited (fixed)，承运计划 `docs/plans/standalone/2026-12-26-1610-age-guides-skills-plan.md` Phase 3）：`docs/age-guides/doc-organization.md` 两分类表——`docs/roadmaps/` 移出 Normative 行（仅存 Timeliness 行并注明 stable/undated living status surface）；Naming quick-copy 的 dated requirements 示例替换为 stable-name 基线示例（`docs/requirements/README.md` 本就区分 baseline stable 名与 one-off dated 名）；`docs/debt-register.md` 与 `docs/registered-exemptions.md` 加入 Normative 行。现每份 AGENTS.md 引用的规范文件恰属一类。已冻结。

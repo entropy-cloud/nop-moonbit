@@ -34,12 +34,10 @@ The serial rule "plans within a roadmap serialize in one worktree" is replaced w
 
 ### Per-Worktree Dev-Server Port (mandatory in fast mode)
 
-Every concurrently running dev server (app preview, monitor dashboard, e2e target) must bind a port derived from its own worktree, never a fixed one:
+Under fast mode, every long-running dev server or e2e target runs from its own worktree and binds a port unique to that worktree — never a fixed one shared across worktrees:
 
-- Tool: `node tools/dev-port.mjs [--json] [startDir]` — resolves the worktree root (nearest `.git`/`pnpm-workspace.yaml` ancestor) and allocates a stable port: hash-derived preference, machine-level registry (`~/.age/dev-port-registry.json`) so a worktree keeps its port across restarts, and a live bind-probe so two worktrees never share a port. `AGE_DEV_PORT` overrides; `AGE_DEV_PORT_REGISTRY` relocates the registry.
-- Wire servers to it: vite configs call `allocateDevServerPort` (async `defineConfig`) instead of hardcoding `port`; the mission-driver web dashboard does this already.
-- Never attach an e2e run or a probe to another worktree's dev server. A shared long-running dev server receives every session's HMR edits, so the page under test is a moving target (geometry drift, half-applied module graphs) — verify against your own worktree's instance only.
-- When a port is occupied by a stale server, free the stale server rather than overriding `AGE_DEV_PORT`; the override is for one-off conflicts, not a workaround for hoarded ports.
+- Never verify against another worktree's server instance. A shared long-running dev server receives every session's live edits, so the page under test is a moving target (geometry drift, half-applied module graphs) — verify against your own worktree's instance only.
+- When a port is occupied by a stale server, free the stale server instead of overriding the port assignment; overrides are for one-off conflicts, not a workaround for hoarded ports.
 
 
 ## Coordinator Scheduling Loop

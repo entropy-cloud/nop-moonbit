@@ -8,7 +8,7 @@ verify: [age-docs, moon-check, moon-test]
 # 2026-12-24-0520-wi35-fix-findings-completion-plan 修复深度审计发现并记录完成总结
 
 > Source: `docs/roadmaps/porting-difficulties-roadmap.md` M7-WI35（用户 2026-12-23 目标；deps WI34 已满足——Deep Audit Record 已登记 rejected + findings=major:3 minor:6）
-> Related: `docs/audits/2026-12-24-porting-difficulties-deep-audit.md`（移交清单）、`docs/moonbit-guide/07-porting-difficulties/index.md`（§3/§5）、`docs/logs/2026/12-23-porting-difficulties.md`
+> Related: `docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md`（移交清单）、`docs/moonbit-guide/07-porting-difficulties/index.md`（§3/§5）、`docs/logs/2026/12-23-porting-difficulties.md`
 
 ## Current Baseline
 
@@ -30,7 +30,7 @@ verify: [age-docs, moon-check, moon-test]
 ## Task Route
 
 - Type: `bug investigation` → `implementation-only change`（审计发现修复 + 完成总结）
-- Owner Docs: `docs/moonbit-guide/07-porting-difficulties/index.md`、`docs/audits/2026-12-24-porting-difficulties-deep-audit.md`（移交清单）、`docs/roadmaps/porting-difficulties-roadmap.md`
+- Owner Docs: `docs/moonbit-guide/07-porting-difficulties/index.md`、`docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md`（移交清单）、`docs/roadmaps/porting-difficulties-roadmap.md`
 - Skill Selection Basis: Skill: none（修复 + 登记 + 总结）。
 
 ## Infrastructure And Config Prereqs

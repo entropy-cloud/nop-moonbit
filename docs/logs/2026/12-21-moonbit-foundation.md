@@ -9,7 +9,7 @@
 - Repeat: 计划评审连续两次 reject（多 WI 单 plan、executor 非独立、receipt 语法）→ 已修正客观错误并记录结构性偏离；未伪造 review pass，也未勾选 roadmap。独立闭包审计另行派发。
 - Verification: `moon check --deny-warn` / `moon build` / `moon test --target all` / `moon fmt --check` / AGE doc guards full-green（30 tests，js 32；wasm-gc 1 个 async unsupported、native 2 个 panic 测试 unsupported）。细节：`docs/plans/moonbit-foundation/`、`docs/references/moonbit-guide-verification.md`。
 - Bug/lesson assessment: lesson 候选——“receipt 语法必须用仓库自带工具校验后再写入，不能凭想象手写”。是否正式写入 `docs/lessons/` 等独立审计结论。
-- Audit: 独立闭包审计 `#audit-2026-12-21-moonbit-foundation-1-3f9c2a7e` 给出 **reject**（4 blocking：指南事实错误 ×3、计划机械门）。已修复指南 §5/§14/§泛型/§external/空 trait，统一计数与规则编号，补 wbtest/mut/空 Map/本地 import 样例；roadmap 未勾选，plan 保持 open。记录：`docs/audits/2026-12-21-closure-audit.md`，lesson：`docs/lessons/01-verify-normative-claims-with-the-compiler.md`。
+- Audit: 独立闭包审计 `#audit-2026-12-21-moonbit-foundation-1-3f9c2a7e` 给出 **reject**（4 blocking：指南事实错误 ×3、计划机械门）。已修复指南 §5/§14/§泛型/§external/空 trait，统一计数与规则编号，补 wbtest/mut/空 Map/本地 import 样例；roadmap 未勾选，plan 保持 open。记录：`docs/audits/2026/2026-12-21-closure-audit.md`，lesson：`docs/lessons/01-verify-normative-claims-with-the-compiler.md`。
 - Audit round 2: `closure-auditor-2` 再次 reject，唯一 blocking 是 §5 测试配方 `partial_match`；已修复，并把 G18b 并入 G18、清理 Plan B 嵌入小节、修正计数/样例/`moon install` 等 minor。重要确认：G1–G30 断言逐条与编译器一致。计划状态面仍等待 draft review 接受，roadmap 仍未勾选。
 - Coverage: 补上两个此前 `[U]` 的证据——`examples/c_ffi`（`extern "C"` + `native-stub` + `supported_targets="native"`，native 1 passed）与 `examples/registry`（嵌套 module，`moon add moonbitlang/x@0.5.10`，1 passed）。剩余 `[U]` 只有 `foreign_library` 与发布流程。
 - Closure: 第三轮独立审计 `closure-auditor-3` 给出 **pass**（0 P0/P1；receipt 已写入两份计划的 `## Closure`）。roadmap 已勾选 WI1–WI7；WI8 的 delivery commit 待用户确认后执行。

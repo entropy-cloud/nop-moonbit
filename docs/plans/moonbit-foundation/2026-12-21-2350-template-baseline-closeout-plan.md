@@ -14,7 +14,7 @@ verify: [moon-check, moon-test, age-docs]
 
 - context 三件套已填（project-context 有真实验证命令；codebase-map 有真实入口；ai-autonomy-policy 有 Reviewer Availability=`subagent` 与 Protected Areas）。
 - `docs/architecture/*`、`docs/design/*`、`docs/requirements/*` 已填，无 `## Fill In` 残留；不适用的两个通用骨架文件已删除。
-- `docs/audits/2026-12-21-closure-audit.md` 与 `docs/logs/2026/12-21-moonbit-foundation.md` 已落地；`docs/roadmaps/README.md` 指向本 roadmap。
+- `docs/audits/2026/2026-12-21-closure-audit.md` 与 `docs/logs/2026/12-21-moonbit-foundation.md` 已落地；`docs/roadmaps/README.md` 指向本 roadmap。
 - 独立审计已跑两轮，均为 reject；计划仍未激活，roadmap 仍未勾选。
 
 ## Goals
@@ -136,7 +136,7 @@ Exit Criteria:
 ## Closure
 
 - dispatch audit #audit-2026-12-21-moonbit-foundation-1-3f9c2a7e to closure-auditor
-- rejected #audit-2026-12-21-moonbit-foundation-1-3f9c2a7e: 见 `docs/audits/2026-12-21-closure-audit.md`（F1–F17；blocking F1–F4）。
+- rejected #audit-2026-12-21-moonbit-foundation-1-3f9c2a7e: 见 `docs/audits/2026/2026-12-21-closure-audit.md`（F1–F17；blocking F1–F4）。
 - dispatch audit #audit-2026-12-21-2026-12-21-2350-template-baseline-closeout-plan-2-a91d3f07 to closure-auditor-2
 - rejected #audit-2026-12-21-2026-12-21-2350-template-baseline-closeout-plan-2-a91d3f07: 第二轮审计 reject（唯一 blocking 为 §5 配方；计划状态面仍未接受）。
 - dispatch audit #audit-2026-12-21-2026-12-21-2350-template-baseline-closeout-plan-3-62d4f8a0 to closure-auditor-3

@@ -19,7 +19,7 @@
 | 机制可行性 | **已实证**（可编译原型 + 测试） | `examples/prototypes/` 7 包 78 个内联测试，四后端通过；`examples/web/` 6 包 46 个 native 测试（含真 PostgreSQL、graphql_exec 7/7 native+wasm） |
 | 架构选型 | **已裁决**（含否决理由 + 重开条件） | `../moonbit-guide/08-web-frameworks/05-recommended-architecture.md`、`11-closeout.md` §4（11 行重开条件表） |
 | 数据层与框架 | **已实测** | 真 PostgreSQL 17.9：`07-pg-crud.md`、`10-graphql-exec.md`；moonback 0.10 / rabbita 0.20 / warren 0.6.1：`06-minimal-http.md`、`08-fullstack-notes.md` |
-| 难点方案覆盖 | **已覆盖 4 项目 20 难点** | `../moonbit-guide/07-porting-difficulties/`（4 盘点 + 20 方案 + 独立深审计 `../audits/2026-12-24-porting-difficulties-deep-audit.md`） |
+| 难点方案覆盖 | **已覆盖 4 项目 20 难点** | `../moonbit-guide/07-porting-difficulties/`（4 盘点 + 20 方案 + 独立深审计 `../audits/2026/2026-12-24-porting-difficulties-deep-audit.md`） |
 | 生产化能力 | **未开始**（认证/会话、观测性、多租户运行时、集群、审计…） | `11-closeout.md` §4 与 §6 |
 | 规模与性能基准 | **未测**（无与 JVM 的吞吐/延迟/内存对比） | `[U]` |
 
@@ -35,7 +35,7 @@
 
 调研口径下的 MoonBit 生态（`00-introduction.md` §1：mooncakes 4,637 modules / 41,856 packages；`01-ecosystem-matrix.md`）：强在语言、编译器、parser/算法库与少量 web 组件（`moonback`、`rabbita`、`warren`、`postgres.mbt`、`sqlite3.mbt`、`moongql`、`moonhttp`），但这些服务/框架组件全部处于 **0.x / pre-1.0**，且**没有一整套可运行的企业业务框架**：没有 ORM/EQL 层、没有工作流/规则/报表/批处理引擎、没有多租户与权限体系、没有模型驱动的低代码定制机制。
 
-Nop 平台覆盖的正是这一层（`05-nop-platform/platform-landscape.md`）：
+Nop 平台覆盖的正是这一层（`docs/moonbit-guide/05-nop-platform/platform-landscape.md`）：
 
 - **领域层**：ORM/EQL、状态机与工作流、规则引擎、报表（Excel/OOXML/PDF/记录映射）、批处理、流处理 CEP、AI 子系统；
 - **工程层**：模型驱动 codegen、xdef/xmeta 元数据、Delta 定制（不改源码做定制）、IoC/配置/插件/启动；
@@ -94,7 +94,7 @@ Nop 的文档体系本身为 AI 编码设计（`docs-for-ai/`、SSOT、模型唯
 Nop 已有 GraalVM native 编译路径（README 明示）；MoonBit 提供的是**另一条更小、更静态、带 GC 值语义的运行时栈**：
 
 - **native 单二进制**：warren `--bundle` 已实跑出单可执行文件并从异目录运行返回 200（`08-fullstack-notes.md` §4）；启动快、无 JVM 预热、部署物简单——对 serverless/边缘网关冷启动友好；
-- **classic wasm**：可嵌入 IoT 边缘网关/设备/浏览器侧计算层（Nop 的 IoT 项目本身就有边缘计算、协议处理、CEP 规则诉求，见 `06-applications/iot-landscape.md`）；
+- **classic wasm**：可嵌入 IoT 边缘网关/设备/浏览器侧计算层（Nop 的 IoT 项目本身就有边缘计算、协议处理、CEP 规则诉求，见 `docs/moonbit-guide/06-applications/iot-landscape.md`）；
 - **wasm-gc/js 离线面**：纯计算内核（规则、协议、校验、解析）可在浏览器或受限宿主里运行。
 
 注意边界：live DB 连接目前只 native + classic wasm（wasm-gc 无 socket/TLS）；所以现实组合是「native 服务端 + classic wasm 边缘 + 离线 wasm-gc 内核」，不是「wasm-gc 上跑完整后端」。`[V]`（分发实测）
@@ -125,7 +125,7 @@ MoonBit 侧的缺口（调度器互斥、numeric/time codec、wasm-gc socket/TLS
 
 诚实的一面：
 
-- **不是可平移的**：Nop 是约 2.44 万 Java 文件的完整平台（`05-nop-platform/platform-landscape.md`）；MoonBit 侧目前只完成机制级原型，没有生产运行时。要跑真实业务，还缺认证/会话/观测性/全量 ORM（INSERT/UPDATE/JOIN 超出 SqlDesc 子集）/多租户运行时/任务调度/流处理生产化。
+- **不是可平移的**：Nop 是约 2.44 万 Java 文件的完整平台（`docs/moonbit-guide/05-nop-platform/platform-landscape.md`）；MoonBit 侧目前只完成机制级原型，没有生产运行时。要跑真实业务，还缺认证/会话/观测性/全量 ORM（INSERT/UPDATE/JOIN 超出 SqlDesc 子集）/多租户运行时/任务调度/流处理生产化。
 - **双栈维护成本**：Java 与 MoonBit 两套实现并行、codegen 需双目标、既懂 Nop 又懂 MoonBit 的人稀缺。
 - **生态 0.x 的 API 断代成本**：本仓库已实测遇到 rabbita 0.20 的资产 API 断代（`Server(assets?)` 从 `Map[String, Bytes]` 改为 async path reader）与 warren 0.6.1 的 bundle 机制变更（`moon.pkg.in` + `bundle@0.1.0`）——三角依赖的升级与适配成本会持续发生（见 `docs/lessons/03-mooncakes-coordinate-upgrade-api-break-check.md`）。
 - **性能未知**：没有与 JVM/GraalVM 的吞吐/延迟/内存基准；不能假设 MoonBit 一定更快（GC、FFI 边界、生态库成熟度都会影响）。`[U]`
@@ -170,7 +170,7 @@ MoonBit 侧的缺口（调度器互斥、numeric/time codec、wasm-gc socket/TLS
 - dual-scheduler 实证：`../moonbit-guide/08-web-frameworks/08-fullstack-notes.md` §3
 - 缺口裁决表：`../moonbit-guide/08-web-frameworks/10-graphql-exec.md` §5.1、`../moonbit-guide/08-web-frameworks/03-data-access.md` §6
 - 难点方案总入口：`../moonbit-guide/07-porting-difficulties/index.md`
-- 独立深度审计：`../audits/2026-12-24-porting-difficulties-deep-audit.md`
+- 独立深度审计：`../audits/2026/2026-12-24-porting-difficulties-deep-audit.md`
 - 平台全景：`../moonbit-guide/05-nop-platform/platform-landscape.md`；应用：`../moonbit-guide/06-applications/erp-landscape.md`、`iot-landscape.md`
 - 迁移教训：`../lessons/03-mooncakes-coordinate-upgrade-api-break-check.md`
 - 原型与示例：`examples/prototypes/`（7 包）、`examples/web/`（6 包）

@@ -241,7 +241,7 @@
 ## WI35 修复深度审计发现并记录完成总结（2026-12-24，wi35-executor）
 
 - WI35 完成深度审计移交清单全部处置（major 3 + minor 6 = 9 项逐项处置，plan 2026-12-24-0520；草案评审 iteration 2 pass）。修复与登记（登记制承袭 WI33，落 `07-porting-difficulties/index.md` §5 新增「深度审计口径登记」节，不回写已验收盘点/方案正文）：
-  - M-1 index 状态过期：§3 前导更新（roadmap 已勾 33 项；WI33 闭环、WI34 审计已交付回执登记、WI35 验收中）+ WI33 行改「验收中」实链（本 index）+ WI34 行实链审计文档（`docs/audits/2026-12-24-porting-difficulties-deep-audit.md`）；WI35 行保持 ⏳ 计划中，行 ⏳ 与前导「验收中」并存为显式登记口径（勾选状态以 roadmap 为准）。
+  - M-1 index 状态过期：§3 前导更新（roadmap 已勾 33 项；WI33 闭环、WI34 审计已交付回执登记、WI35 验收中）+ WI33 行改「验收中」实链（本 index）+ WI34 行实链审计文档（`docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md`）；WI35 行保持 ⏳ 计划中，行 ⏳ 与前导「验收中」并存为显式登记口径（勾选状态以 roadmap 为准）。
   - M-2 原型验证口径（disposition b）：§5 登记 7 原型包共享根 `moon.mod`、逐包命令实为全模块运行（字节级验证输出一致，四后端 Total 同值 115/114+1/117/114+2），包级计数以 `grep -c '^test'` 计（7 包合计 78）；各方案 plan「逐包循环」verify 注释为已废弃口径，保留为触发器。
   - M-3 ts_query SqlValue：§5 登记为 WI8 `Value` 的 2 变体最小投影（SVStr/SVInt），INV-T5 同型指 SqlDesc 结构形状；五值全量面在 eql_subset W-4 已验证。
   - minor 6 项：m-1 flux 测试计数 986 最新校准入 §5（覆盖 WI17 校准，实测 `find packages -name "*.test.ts"` = 986 复核一致）；m-2 Value 双谱系终态口径入 §5（value_and_errors 主谱系 / enum_vm WI16 语义投影隔离实例，并存不合并）；m-3 ErrorKind::Other 收敛责任入 §5（value_and_errors 拥有错误分类收敛责任，其他包新错误类登记宿主例外不回写）；m-4 template.md 状态枚举与 index §1 图例统一（补「🚧 验收中」过渡态）；m-5 index §1 图例补「🚧 验收中」用法说明；m-6 garbled Σ heuristic 备案入 §5（Σdebit/Σcredit 数学语义正当，非乱码）。

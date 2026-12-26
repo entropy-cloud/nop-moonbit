@@ -33,13 +33,13 @@ Task-document content access uses built-in Read/Edit/Write-class tools and their
 
 ### Backend Boundary
 
-Engine-style backends (batched plan drafting, run-scoped session handles reused across steps, engine terminal state as completion) are **not equivalent** to this single-plan coordinator contract without separately arranged independent actors and delivery; engine step names alone never provide independent audit. `tools/` refers to this repository's root `tools/` directory — the standalone helpers are the only execution machinery here.
+An engine — an automation backend that drives plan stages (batched plan drafting, run-scoped session handles reused across steps, engine terminal state as completion) — is **not equivalent** to this single-plan coordinator contract without separately arranged independent actors and delivery; engine step names alone never provide independent audit. `tools/` refers to this repository's root `tools/` directory — the standalone helpers are the only execution machinery here.
 
 ## Standalone Plans And Checks
 
 No engine is required. Put a roadmap plan under `docs/plans/<slug>/`; use its slug as `mission` and `M<n>-WI<n>` as `work-item`. A qualifying roadmap-free task uses `docs/plans/standalone/`, `mission: standalone`, `work-item: local:<stable-task-id>`. These local bindings do not extend the engine schema.
 
-Every consumer delivery plan declares explicit, nonempty `verify: [keys]` and maps each key to an exact real command in its prerequisites/project context. For example, `verify: [test]` can bind `node --test test/*.test.mjs` in a consumer whose tests actually live there. Run those commands and record their results; no mission defaults are assumed.
+Every consumer delivery plan declares explicit, nonempty `verify: [keys]` and maps each key to an exact real command in its prerequisites/project context. A consumer — a repository consuming the AGE method whose plan delivery is gated by `tools/consumer-ledger.mjs` — never assumes plan-guide defaults: for example, `verify: [test]` can bind `node --test test/*.test.mjs` in a repository whose tests actually live there. Run those commands and record their results.
 
 ```bash
 node tools/plan-status.mjs --list
@@ -49,7 +49,7 @@ node tools/plan-status.mjs --check docs/plans/<slug>/<plan>.md
 
 `--check` checks receipt pairing and declared independence, not Git delivery. An in-flight plan can pass it while reporting **not delivery-ready**. Shared `consumer-ledger.mjs` derives `deliveryReady` from legal nonempty Phase checkboxes, explicit successful verification and latest paired review/audit acceptance, with reviewer ≠ auditor and executor ≠ auditor. Actor provenance comes from coordinator dispatch/execution records; text/session ids are evidence, not authentication. Missing actors block automatic delivery. There is no solo self-acceptance fallback.
 
-`rawStatus` remains visible. Historical explicit `completed` alone is not proof; engine completed shortcuts and mission-default verification differ from this consumer check. Inventory does not reopen or enqueue historical records. New plans keep `status: active` and derive acceptance; held/cancelled/superseded/deferred are not deliverable.
+The plan's recorded frontmatter status remains visible as-is. Historical explicit `completed` text alone is not proof; engine completed shortcuts and plan-guide-default verification differ from this consumer check. Inventory does not reopen or enqueue historical records. New plans keep `status: active` and derive acceptance; held/cancelled/superseded/deferred are not deliverable.
 
 ## Roadmap Execution Worktrees
 

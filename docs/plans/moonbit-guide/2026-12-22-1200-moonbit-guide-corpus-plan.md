@@ -1,5 +1,5 @@
 ---
-status: draft
+status: superseded
 mission: moonbit-guide
 work-item: M1-WI1+WI2+WI3+M2-WI4+WI5+WI6+WI7+WI8+M3-WI9+WI10
 verify: [moon-check, moon-test, age-docs]
@@ -8,7 +8,7 @@ verify: [moon-check, moon-test, age-docs]
 # 2026-12-22-1200-moonbit-guide-corpus-plan MoonBit 惯用法文档集与深度审计
 
 > Source: 用户 2026-12-22 目标 + `docs/roadmaps/moonbit-guide-roadmap.md`
-> Related: `docs/moonbit-guide/index.md`、`docs/audits/2026-12-22-moonbit-guide-audit.md`
+> Related: `docs/moonbit-guide/index.md`、`docs/audits/2026/2026-12-22-moonbit-guide-audit.md`
 
 ## Current Baseline
 
@@ -16,6 +16,7 @@ verify: [moon-check, moon-test, age-docs]
 - `docs/moonbit-guide` 已纳入 `tools/check-doc-references.mjs` 的 DOC_ROOTS。
 - 独立深度审计已执行两轮：第一轮 reject（4 major + 5 minor，无 blocking），修复后第二轮 reject（仅 roadmap 记账 + 3 条 P2）。
 - 本轮修复了第二轮的全部 P2，并完成 roadmap 记账。
+- 终态裁决（2026-12-26，exec-s01，per `docs/plans/standalone/2026-12-26-1520-status-truth-receipts-plan.md` Phase 1）：本计划翻 `superseded`。理由：M1–M3 交付已由 `docs/roadmaps/moonbit-guide-roadmap.md` `## Deep Audit Record` 第 1–7 轮 mission 级回执真实承载（第 7 轮结论 + `docs/logs/2026/12-22-moonbit-guide.md` 收口裁定），本计划本体缺激活所需的配对 draft-review 回执，原始 actor 不可再派发，补造即虚构；Phase 勾选历史保持原样。Residual risk：本计划自身无独立验收回执，其交付保证完全依赖 roadmap 级审计链；按终态规则永不复活，如需重启同类工作须新建计划。
 
 ## Goals
 

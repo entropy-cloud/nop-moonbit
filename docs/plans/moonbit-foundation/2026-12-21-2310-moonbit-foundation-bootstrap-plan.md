@@ -163,7 +163,7 @@ Exit Criteria:
 ## Closure
 
 - dispatch audit #audit-2026-12-21-moonbit-foundation-1-3f9c2a7e to closure-auditor
-- rejected #audit-2026-12-21-moonbit-foundation-1-3f9c2a7e: 共享审计（与 Plan B）发现 4 条 blocking；记录见 `docs/audits/2026-12-21-closure-audit.md`。
+- rejected #audit-2026-12-21-moonbit-foundation-1-3f9c2a7e: 共享审计（与 Plan B）发现 4 条 blocking；记录见 `docs/audits/2026/2026-12-21-closure-audit.md`。
 - dispatch audit #audit-2026-12-21-2026-12-21-2310-moonbit-foundation-bootstrap-plan-2-5b2e8c41 to closure-auditor-2
 - rejected #audit-2026-12-21-2026-12-21-2310-moonbit-foundation-bootstrap-plan-2-5b2e8c41: 第二轮审计 reject（唯一 blocking 是 §5 预期失败配方 partial_match；G1–G30 断言逐条重测与编译器一致；M-2/M-3 与 minor 已修复）。
 - dispatch audit #audit-2026-12-21-2026-12-21-2310-moonbit-foundation-bootstrap-plan-3-e7b1c904 to closure-auditor-3

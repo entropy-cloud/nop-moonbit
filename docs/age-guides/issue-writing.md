@@ -48,6 +48,10 @@ links: []
 
 `in-progress` and `fixed` are not statuses. There is no second ledger and no "rotated to history" copy: after exit the record stays in place, frozen. Route progress and completion live only at the carrier (roadmap checkbox or plan receipt), never mirrored back into the issue.
 
+### Severity Mapping
+
+The audit severity scale (`P0`–`P3`, `docs/age-guides/audit-execution.md`) maps one-to-one onto the issue severity values: `P0 → critical`, `P1 → major`, `P2 → minor`, `P3 → low`. Audit reports and issue records use this single correspondence.
+
 ## Disposition And Carrier Rule
 
 - **One carrier per finding.** An audit finding is recorded in `docs/issues/` only when no roadmap work item or fixing plan carries it. If a carrier already exists, point to it instead of opening a duplicate issue.
@@ -67,7 +71,7 @@ links: []
 ---
 id: ISS-0007
 title: Checkout retry leaves duplicate reservation
-status: routed
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -80,5 +84,5 @@ evidence: "Reproduced in CheckoutRetryTest with two identical idempotency keys."
 links: [M2-WI4]
 ---
 
-Routed to roadmap work item M2-WI4. Progress lives at the roadmap checkbox.
+处置：`routed → M2-WI4`（一次性写入终态处置后冻结）。进度只活在 roadmap checkbox。
 ```

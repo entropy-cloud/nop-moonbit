@@ -1,7 +1,7 @@
 ---
 id: ISS-0016
 title: "两份 standalone 计划脱离 ledger 格式，pre-commit 对其静默跳过"
-status: open
+status: exited
 severity: major
 source:
   kind: auto-discovered
@@ -13,6 +13,4 @@ expected: "plans 目录下的每个 .md 都满足 plan guide 的格式法；绕�
 evidence: "报告 §4.6 G-03；node tools/plan-status.mjs --list / --unfinished 输出；.githooks/pre-commit 的 plans 分支；发现编号 G-03。"
 links: ["docs/age-guides/plan-authoring-and-execution.md", ".githooks/pre-commit"]
 ---
-Next action: 把两份计划补成 ledger 格式或转 superseded 并说明；report.md 移到 audits/；hook 的 skip 分支改为 DENY（受保护区域，ask first）。
-
-状态 `open`：等人工 triage。进度只在本 issue 的 carrier（roadmap 复选框或 fixing plan）上体现。
+处置（2026-12-26，exited (fixed)，承运计划 `docs/plans/standalone/2026-12-26-1610-age-guides-skills-plan.md` Phase 1）：两份 standalone 计划（`2026-12-25-0900-guides-to-age-guides-migration-plan.md`、`2026-12-25-1700-age-docs-v2-refactor-plan.md`）转 ledger 合法终态 `superseded`（含 Supersede Rationale，四个 receipt 区域保持为空、不虚构 provenance）；执行报告移出 plans 树至 `docs/audits/2026/2026-12-25-1700-age-docs-v2-refactor-report.md`，`node tools/plan-status.mjs --list` 零 `invalid-yaml` 行。hook 的 DENY 分支由 sibling 1600 计划落地（`.githooks/pre-commit` 现对无 frontmatter 计划文件硬拒）。已冻结。

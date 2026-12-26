@@ -11,8 +11,8 @@ Every document is one of two categories. Decide with this rule of thumb:
 
 | Category | Directories | Naming | Update style |
 | --- | --- | --- | --- |
-| Normative | `docs/architecture/`, `docs/design/`, `docs/context/`, `docs/requirements/` (baseline files), `docs/age-guides/`, `docs/handbook/`, `docs/skills/`, `docs/registries/`, `docs/roadmaps/`, `AGENTS.md` | stable name, no date | update in place; must match or lead the implementation |
-| Timeliness | `docs/plans/`, `docs/roadmaps/` (roadmap files), `docs/audits/`, `docs/logs/`, `docs/bugs/`, `docs/issues/`, `docs/analysis/`, `docs/lessons/`, `docs/testing/`, `docs/discussions/` | dated or numbered name (see Naming Conventions) | append-oriented; never rewritten to look like history did not happen |
+| Normative | `docs/architecture/`, `docs/design/`, `docs/context/`, `docs/requirements/` (baseline files), `docs/age-guides/`, `docs/handbook/`, `docs/skills/`, `docs/registries/`, `docs/debt-register.md`, `docs/registered-exemptions.md`, `AGENTS.md` | stable name, no date | update in place; must match or lead the implementation |
+| Timeliness | `docs/plans/`, `docs/roadmaps/` (roadmap files — stable, undated living status surfaces; see Naming Conventions), `docs/audits/`, `docs/logs/`, `docs/bugs/`, `docs/issues/`, `docs/analysis/`, `docs/lessons/`, `docs/testing/`, `docs/discussions/` | dated or numbered name (see Naming Conventions) | append-oriented; never rewritten to look like history did not happen |
 
 ## AGE Guides vs Architecture Standards
 
@@ -54,7 +54,7 @@ Status/bookkeeping surfaces are the files that historically caused merge conflic
 
 1. **Work-item status lives only in the roadmap checkbox.** No status table, no per-item status suffix, no icons, no "current progress" fields in `AGENTS.md`, `docs/index.md`, or `project-context.md`.
 2. **Plan status lives only in the plan's own frontmatter and checkboxes.** No external plan-status ledger.
-3. **The roadmap is written by exactly one step**: the closure-audit pass of the delivering plan ticks the checkbox. Drafting/review do not touch the roadmap.
+3. **The roadmap is written by exactly one step**: the coordinator ticks the work-item checkbox after closure acceptance (owner rule: `docs/age-guides/plan-authoring-and-execution.md` When Closing step 9 + `docs/age-guides/roadmap-goal-execution.md`); subagents never edit shared surfaces directly. Drafting/review do not touch the roadmap.
    An issue's own file owns only its intake/triage/exit record; after routing, progress lives only at the carrier (roadmap work item or fixing plan) and is not copied back into the issue.
 4. **Logs are append-only and per-day.** Mainline work writes `docs/logs/{year}/{month}-{day}.md`; work delivered under a roadmap in its own worktree/branch writes `docs/logs/{year}/{month}-{day}-{roadmap-slug}.md` (see `docs/age-guides/log-writing.md`). Never edit an old day's file to "update" it; append today.
 5. **Plans of one roadmap live in their own directory** `docs/plans/<roadmap-slug>/` — this is the structural isolation that prevents cross-roadmap file collisions.
@@ -165,7 +165,7 @@ docs/analysis/2026-05-21-1030-auth-strategy-comparison.md
 docs/audits/2026/2026-05-21-1410-document-audit-user-management.md
 docs/roadmaps/frontend-ui-roadmap.md              # stable name — no date prefix (roadmapPath references it)
 docs/plans/frontend-ui/2026-05-21-1530-user-list-plan.md
-docs/requirements/2026-05-21-1100-order-refund-flow.md
+docs/requirements/order-refund-flow.md               # stable name — baseline requirement file
 docs/retrospectives/2026-05-21-1630-checkout-prototype-gap.md
 docs/bugs/01-order-status-double-submit.md        # numbered library style
 docs/bugs/2026-05-21-0000-login-token-loop.md     # dated style — either is fine, pick one per repo
@@ -193,3 +193,7 @@ Three fleet-reality rules that keep classification unambiguous:
 
 - The only sanctioned scratch directory is `_tmp/` (gitignored). Do not create `tmp/`, `.tmp/`, or root-level scratch files; do not leave crash logs or generated data files at the repo root.
 - One-off scripts used by a change live in the plan directory or `_tmp/`, never at the root.
+
+### Provenance Metadata
+
+`AGE_VERSION` records the AGE version this tree was installed from, and `.age-origin.json` carries the install-time provenance metadata (schema version, source hash, install options, per-file digests). `node tools/age-drift.mjs` reads that metadata read-only and reports which recorded files are missing or modified since installation; exit 0 means no drift, exit 1 means reported drift, exit 2 means unreadable/invalid origin metadata. The metadata files are installed artifacts: update them only by re-running the installer, never by hand-editing digests.
