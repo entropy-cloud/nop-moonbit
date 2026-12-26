@@ -1,0 +1,28 @@
+// W17 (M5-WI17): nop-postgres 正式 module 根包（自 examples/web/graphql_exec
+// adapter.mbt + graphql_exec/db.mbt + pg_crud/{db.mbt, sqldesc_demo.mbt 通用部分}
+// 三源合并去重提升）。
+// 后端面（W7 口径，moon.pkg 上游声明）：native + classic wasm（moonrun 宿主
+// socket/TLS）；wasm-gc/js 不编译 live-I/O 链——见
+// docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md 后端矩阵。
+// import 裁决：@vae → entropy-cloud/nop-core/value（统一值模型，别名 @value）、
+// @eql → entropy-cloud/nop-eql（SqlDesc gen_sql/Dialect/Select）；postgres
+// client/pgpool/protocol 子包 + moonbitlang/async（with_pool/with_client 的
+// standalone 调度器，W7 §8.1）。演示 env 常量（DEFAULT_PG_URL/PG_EXEC_URL/
+// PG_CRUD_URL）不进：调用方显式传 URL；core/env 不再被使用，不声明。
+// core/buffer 仅供 wbtest 构造 ToSql to_sql 的写入缓冲（离线 codec 往返）。
+supported_targets = "native+wasm"
+
+import {
+  "moonbit-community/postgres/client",
+  "moonbit-community/postgres/pgpool",
+  "moonbit-community/postgres/protocol",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/async",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-eql" @eql,
+}
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/test",
+} for "wbtest"

@@ -40,7 +40,7 @@ audit-rounds: 0
 ### M5 — 执行与持久化
 
 - [x] WI16 `nop-graphql-exec`：提升通用 query/mutation parser、schema 校验、`ResolverRegistry` 与 executor（剔除示例 `users.mbt`/`db.mbt`） (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Evidence: `docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md`; Deliverable: `modules/nop-graphql-exec/`; deps: WI4, WI9, WI13)
-- [ ] WI17 `nop-postgres`：按 module map §2 抽取清单合并适配函数与连接助手，统一 `PgAdapterError`，通用化 URL/Config 入参 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Evidence: `docs/moonbit-guide/08-web-frameworks/07-pg-crud.md`, `docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md`; Deliverable: `modules/nop-postgres/`; deps: WI4, WI5, WI13)
+- [x] WI17 `nop-postgres`：按 module map §2 抽取清单合并适配函数与连接助手，统一 `PgAdapterError`，通用化 URL/Config 入参 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§7; Evidence: `docs/moonbit-guide/08-web-frameworks/07-pg-crud.md`, `docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md`; Deliverable: `modules/nop-postgres/`; deps: WI4, WI5, WI13)
 
 ### M6 — 集成、审核与修复
 

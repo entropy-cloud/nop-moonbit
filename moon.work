@@ -9,4 +9,5 @@ members = [
   "modules/nop-xlang",
   "modules/nop-timeseries-query",
   "modules/nop-graphql-exec",
+  "modules/nop-postgres",
 ]
