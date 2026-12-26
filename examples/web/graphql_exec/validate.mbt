@@ -36,7 +36,10 @@ pub(all) struct ValError {
 
 ///|
 /// 校验入口。根类型约定：query → `Query`、mutation → `Mutation`（W4 §2.2）。
-pub fn validate(doc : @gql.GDocument, q : QOperation) -> Result[VOperation, Array[ValError]] {
+pub fn validate(
+  doc : @gql.GDocument,
+  q : QOperation,
+) -> Result[VOperation, Array[ValError]] {
   let types : Map[String, @gql.GTypeDef] = Map([])
   let enums : Map[String, @gql.GEnumDef] = Map([])
   for def in doc.defs {
@@ -53,12 +56,15 @@ pub fn validate(doc : @gql.GDocument, q : QOperation) -> Result[VOperation, Arra
   let root = match types.get(root_name) {
     Some(t) => validate_fields("", t.name, t, q.root, types, enums, errs)
     None => {
-      errs.push({ path: root_name, message: "root type `\{root_name}` not defined in schema" })
+      errs.push({
+        path: root_name,
+        message: "root type `\{root_name}` not defined in schema",
+      })
       []
     }
   }
   if errs.is_empty() {
-    Ok({ op: q.op, root })
+    Ok({ op: q.op, root, })
   } else {
     Err(errs)
   }
@@ -77,7 +83,7 @@ priv enum NamedKind {
 fn named_kind(
   name : String,
   types : Map[String, @gql.GTypeDef],
-  enums : Map[String, @gql.GEnumDef]
+  enums : Map[String, @gql.GEnumDef],
 ) -> NamedKind {
   if is_builtin_scalar(name) {
     return KScalar
@@ -113,7 +119,11 @@ fn is_non_null(t : @gql.GType) -> Bool {
 ///|
 /// 参数字面量与 schema 参数类型匹配（子集规则：GValue 六变体 ↔ 内建标量；
 /// 列表/输入对象字面量不在心形面，直接不匹配）。
-fn literal_matches(v : @gql.GValue, t : @gql.GType, enums : Map[String, @gql.GEnumDef]) -> Bool {
+fn literal_matches(
+  v : @gql.GValue,
+  t : @gql.GType,
+  enums : Map[String, @gql.GEnumDef],
+) -> Bool {
   match t {
     @gql.TNonNull(inner) =>
       match v {
@@ -171,7 +181,7 @@ fn validate_fields(
   fields : Array[QField],
   types : Map[String, @gql.GTypeDef],
   enums : Map[String, @gql.GEnumDef],
-  errs : Array[ValError]
+  errs : Array[ValError],
 ) -> Array[VField] {
   let out : Array[VField] = []
   for f in fields {
@@ -183,7 +193,10 @@ fn validate_fields(
     let schema_field = match find_field(type_def.fields, f.name) {
       Some(fd) => fd
       None => {
-        errs.push({ path, message: "unknown field `\{f.name}` on type `\{type_name}`" })
+        errs.push({
+          path,
+          message: "unknown field `\{f.name}` on type `\{type_name}`",
+        })
         continue
       }
     }
@@ -235,12 +248,18 @@ fn validate_fields(
     let named = base_named(schema_field.field_type)
     match named_kind(named, types, enums) {
       KUnknown => {
-        errs.push({ path, message: "unknown type `\{named}` referenced by field `\{f.name}`" })
+        errs.push({
+          path,
+          message: "unknown type `\{named}` referenced by field `\{f.name}`",
+        })
         continue
       }
       KScalar | KEnum(_) =>
-        if !(f.sel.is_empty()) {
-          errs.push({ path, message: "leaf field `\{f.name}` (`\{named}`) takes no selection set" })
+        if !f.sel.is_empty() {
+          errs.push({
+            path,
+            message: "leaf field `\{f.name}` (`\{named}`) takes no selection set",
+          })
           continue
         }
       KObject(child_def) => {
@@ -251,7 +270,15 @@ fn validate_fields(
           })
           continue
         }
-        let children = validate_fields(path, named, child_def, f.sel, types, enums, errs)
+        let children = validate_fields(
+          path,
+          named,
+          child_def,
+          f.sel,
+          types,
+          enums,
+          errs,
+        )
         out.push({
           parent_type: type_name,
           name: f.name,

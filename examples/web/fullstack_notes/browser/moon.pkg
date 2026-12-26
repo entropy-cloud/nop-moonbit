@@ -6,6 +6,6 @@ pkgtype(kind: "executable")
 supported_targets = "js"
 
 import {
-  "moonbit-community/rabbita" @rabbita,
-  "entropy-cloud/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
+  "moonbit-community/rabbita",
+  "entropy-cloud/nop-moonbit/examples/web/fullstack_notes/notes",
 }

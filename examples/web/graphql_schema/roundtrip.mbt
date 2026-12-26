@@ -21,7 +21,9 @@ fn roundtrip_ok(src : String) -> Bool raise Error {
 ///|
 test "round-trip：单 type 带默认值参数" {
   assert_eq(
-    roundtrip_ok("type Query { user(id: ID!, active: Boolean = true): [User!]! }"),
+    roundtrip_ok(
+      "type Query { user(id: ID!, active: Boolean = true): [User!]! }",
+    ),
     true,
   )
 }

@@ -43,7 +43,7 @@ pub(all) struct FsmContext {
   mut credit_total : @vae.Dec?
   mut period_status : String
   mut approver : String
-  mut predicate_evals : Int
+  mut predicate_evals : Int32
 }
 
 ///|
@@ -65,20 +65,23 @@ pub(all) struct PredicateRegistry {
 ///|
 /// 装配：宿主装载时显式构造（WI13 INV-4，非全局单例）
 pub fn PredicateRegistry::new() -> PredicateRegistry {
-  PredicateRegistry::{ preds: Map([]) }
+  PredicateRegistry::{ preds: Map([]), }
 }
 
 ///|
 pub fn PredicateRegistry::register(
   self : PredicateRegistry,
   name : String,
-  fn_ : PredicateFn
+  fn_ : PredicateFn,
 ) -> Unit {
   self.preds.set(name, fn_)
 }
 
 ///|
-pub fn PredicateRegistry::lookup(self : PredicateRegistry, name : String) -> PredicateFn? {
+pub fn PredicateRegistry::lookup(
+  self : PredicateRegistry,
+  name : String,
+) -> PredicateFn? {
   self.preds.get(name)
 }
 
@@ -90,11 +93,15 @@ pub(all) struct PermissionTable {
 
 ///|
 pub fn PermissionTable::new() -> PermissionTable {
-  PermissionTable::{ by_event: Map([]) }
+  PermissionTable::{ by_event: Map([]), }
 }
 
 ///|
-pub fn PermissionTable::put(self : PermissionTable, event : String, permission : String) -> Unit {
+pub fn PermissionTable::put(
+  self : PermissionTable,
+  event : String,
+  permission : String,
+) -> Unit {
   self.by_event.set(event, permission)
 }
 
@@ -112,7 +119,7 @@ pub(all) enum FsmError {
 fn dec_or_zero(d : @vae.Dec?) -> @vae.Dec {
   match d {
     Some(v) => v
-    None => @vae.Dec::{ unscaled: 0L, scale: 0 }
+    None => @vae.Dec::{ unscaled: 0L, scale: 0, }
   }
 }
 
@@ -122,7 +129,8 @@ fn dec_or_zero(d : @vae.Dec?) -> @vae.Dec {
 /// 求值计数供 A-4 顺序断言（权限拒绝时本谓词不得被求值）。
 fn balance_ok(ctx : FsmContext, _entity : EntitySnapshot) -> Bool {
   ctx.predicate_evals = ctx.predicate_evals + 1
-  @vae.dec_compare(dec_or_zero(ctx.debit_total), dec_or_zero(ctx.credit_total)) == 0
+  @vae.dec_compare(dec_or_zero(ctx.debit_total), dec_or_zero(ctx.credit_total)) ==
+  0
 }
 
 ///|
@@ -172,7 +180,7 @@ pub fn fin_voucher_table() -> StateTable {
           ],
         },
       ),
-      ("POSTED", StateSpec::{ id: "POSTED", is_final: true, transitions: [] }),
+      ("POSTED", StateSpec::{ id: "POSTED", is_final: true, transitions: [], }),
     ]),
   }
 }
@@ -193,7 +201,7 @@ pub fn fin_voucher_perms() -> PermissionTable {
 pub fn check_permission(
   table : PermissionTable,
   event : String,
-  user_permissions : Set[String]
+  user_permissions : Set[String],
 ) -> Result[Unit, FsmError] {
   match table.by_event.get(event) {
     Some(required) =>
@@ -202,8 +210,7 @@ pub fn check_permission(
       } else {
         Err(FsmError::PermissionDenied(event, required))
       }
-    None =>
-      Err(FsmError::PermissionDenied(event, "unregistered:\{event}"))
+    None => Err(FsmError::PermissionDenied(event, "unregistered:\{event}"))
   }
 }
 
@@ -219,7 +226,7 @@ pub fn transition(
   event : String,
   ctx : FsmContext,
   entity : EntitySnapshot,
-  user_permissions : Set[String]
+  user_permissions : Set[String],
 ) -> Result[String, FsmError] {
   // ① 未知状态（含词表外值）→ 无边
   let spec = match table.states.get(state) {

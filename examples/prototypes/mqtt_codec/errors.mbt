@@ -13,15 +13,15 @@
 #derive(Eq, Debug)
 pub(all) enum MqttError {
   /// 帧长度错（期望长度, 实际可用长度）
-  LengthError(Int, Int)
+  LengthError(Int32, Int32)
   /// Remaining Length varint 超 4 字节上限（268435455）
-  VarintOverflow(Int)
+  VarintOverflow(Int32)
   /// 字节流提前截断（仍需字节数）
-  TruncatedFrame(Int)
+  TruncatedFrame(Int32)
   /// MQTT 协议违规（包类型未知/QoS 越界/保留位错等）
   ProtocolViolation(String)
   /// QoS1 packetId 非零约束被违反（spec 规则，携带实际值）
-  InvalidPacketId(Int)
+  InvalidPacketId(Int32)
   /// topic 不合法（携带 topic 文本）
   InvalidTopic(String)
   /// 负载不是合法 JSON 对象（对齐 IotMqttHandler.parseJsonPayload：解析异常 → null → 拒收）
@@ -50,7 +50,7 @@ pub(all) enum PacketType {
 
 ///|
 /// 包类型 → 线上类型码（固定头高 4 位）
-pub fn packet_type_code(t : PacketType) -> Int {
+pub fn packet_type_code(t : PacketType) -> Int32 {
   match t {
     Connect => 1
     ConnAck => 2
@@ -66,7 +66,7 @@ pub fn packet_type_code(t : PacketType) -> Int {
 
 ///|
 /// 线上类型码 → 包类型（未知码 = 协议违规）
-pub fn packet_type_from_code(code : Int) -> Result[PacketType, MqttError] {
+pub fn packet_type_from_code(code : Int32) -> Result[PacketType, MqttError] {
   match code {
     1 => Ok(Connect)
     2 => Ok(ConnAck)
@@ -83,11 +83,11 @@ pub fn packet_type_from_code(code : Int) -> Result[PacketType, MqttError] {
 
 ///|
 /// MQTT v3.1.1 varint 上限：4 字节 × 7 位 = 268435455（0xFF,0xFF,0xFF,0x7F）。
-const VARINT_MAX : Int = 268435455
+const VARINT_MAX : Int32 = 268435455
 
 ///|
 /// Remaining Length 变长编码长度（1–4 字节；越界返回 5 供调用方判越界）
-pub fn varint_len(value : Int) -> Int {
+pub fn varint_len(value : Int32) -> Int32 {
   let mut v = value
   let mut n = 0
   while v > 0 {
@@ -105,10 +105,10 @@ pub fn varint_len(value : Int) -> Int {
 /// Remaining Length varint 编码写入 buf[offset..]，返回写入字节数。
 /// 超过 4 字节上限 → VarintOverflow（编码侧越界拒绝）。
 pub fn encode_varint(
-  value : Int,
+  value : Int32,
   buf : FixedArray[Byte],
-  offset : Int
-) -> Result[Int, MqttError] {
+  offset : Int32,
+) -> Result[Int32, MqttError] {
   if value < 0 || value > VARINT_MAX {
     return Err(VarintOverflow(value))
   }
@@ -136,8 +136,8 @@ pub fn encode_varint(
 /// 显式展开 4 级（无 loop-continuation，2.1 工具链最稳形态）。
 pub fn decode_varint(
   buf : FixedArray[Byte],
-  offset : Int
-) -> Result[(Int, Int), MqttError] {
+  offset : Int32,
+) -> Result[(Int32, Int32), MqttError] {
   let mut value = 0
   let mut mult = 1
   for k in 0..<4 {
@@ -159,11 +159,11 @@ pub fn decode_varint(
 /// 返回写入字节数。flags 为包类型专属标志位（PUBLISH 为 dup<<3|qos<<1|retain）。
 pub fn encode_fixed_header(
   t : PacketType,
-  flags : Int,
-  remaining : Int,
+  flags : Int32,
+  remaining : Int32,
   buf : FixedArray[Byte],
-  offset : Int
-) -> Result[Int, MqttError] {
+  offset : Int32,
+) -> Result[Int32, MqttError] {
   buf[offset] = ((packet_type_code(t) << 4) | (flags & 0x0F)).to_byte()
   encode_varint(remaining, buf, offset + 1)
 }
@@ -173,8 +173,8 @@ pub fn encode_fixed_header(
 /// 需要至少 offset+2 字节可用（类型字节 + 至少 1 字节 varint）。
 pub fn decode_fixed_header(
   buf : FixedArray[Byte],
-  offset : Int
-) -> Result[(PacketType, Int, Int, Int), MqttError] {
+  offset : Int32,
+) -> Result[(PacketType, Int32, Int32, Int32), MqttError] {
   if offset + 1 >= buf.length() {
     return Err(TruncatedFrame(offset + 2))
   }

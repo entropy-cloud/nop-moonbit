@@ -18,13 +18,16 @@ fn user_shape() -> Array[@vae.Value] {
     @vae.VStr(""),
     @vae.VInt(0L),
     @vae.VBool(true),
-    @vae.VDec(@vae.Dec::{ unscaled: 0L, scale: 0 }),
+    @vae.VDec(@vae.Dec::{ unscaled: 0L, scale: 0, }),
   ]
 }
 
 ///|
 /// 幂等建表（每测试唯一表名，先 drop 后 create——W7 隔离口径）。
-pub async fn ensure_users_schema(c : &@pgpool.GenericClient, table : String) -> Unit raise {
+pub async fn ensure_users_schema(
+  c : &@pgpool.GenericClient,
+  table : String,
+) -> Unit {
   ignore(
     c.execute(
       "create table if not exists \{table} (id bigserial primary key, name text not null, age int8 not null, active boolean not null default true, balance numeric(12,2) not null default 0)",
@@ -34,13 +37,13 @@ pub async fn ensure_users_schema(c : &@pgpool.GenericClient, table : String) -> 
 }
 
 ///|
-pub async fn drop_table(c : &@pgpool.GenericClient, table : String) -> Unit raise {
+pub async fn drop_table(c : &@pgpool.GenericClient, table : String) -> Unit {
   ignore(c.execute("drop table if exists \{table}"))
   ()
 }
 
 ///|
-pub async fn count_users(c : &@pgpool.GenericClient, table : String) -> Int64 raise {
+pub async fn count_users(c : &@pgpool.GenericClient, table : String) -> Int64 {
   let row = c.query_one("select count(*)::int8 as n from \{table}")
   row.get(0)
 }
@@ -82,18 +85,24 @@ fn g_double(args : Map[String, @gql.GValue], name : String) -> Double? {
 ///|
 /// 解箱后单行 cells → User VMap（Value 出口树叶子对象）。
 fn user_value(cells : Array[@vae.Value]) -> @vae.Value {
-  @vae.VMap(Map([
-    ("id", cells[0]),
-    ("name", cells[1]),
-    ("age", cells[2]),
-    ("active", cells[3]),
-    ("balance", cells[4]),
-  ]))
+  @vae.VMap(
+    Map([
+      ("id", cells[0]),
+      ("name", cells[1]),
+      ("age", cells[2]),
+      ("active", cells[3]),
+      ("balance", cells[4]),
+    ]),
+  )
 }
 
 ///|
 /// SqlDesc 投影 get：where id = ?（绑定值）→ 单行 VMap 或 VNull。
-async fn user_get(c : &@pgpool.GenericClient, table : String, id : Int64) -> Result[@vae.Value, String] raise {
+async fn user_get(
+  c : &@pgpool.GenericClient,
+  table : String,
+  id : Int64,
+) -> Result[@vae.Value, String] {
   let sel : @eql.Select = {
     distinct: false,
     columns: ["id", "name", "age", "active", "balance"],
@@ -122,15 +131,15 @@ async fn user_list(
   c : &@pgpool.GenericClient,
   table : String,
   limit : Int64,
-  offset : Int64
-) -> Result[@vae.Value, String] raise {
+  offset : Int64,
+) -> Result[@vae.Value, String] {
   let sel : @eql.Select = {
     distinct: false,
     columns: ["id", "name", "age", "active", "balance"],
     entity: table,
     where_cond: None,
-    order_by: [{ col: "id", desc: false }],
-    limit: Some({ limit: limit.to_int(), offset: offset.to_int() }),
+    order_by: [{ col: "id", desc: false, }],
+    limit: Some({ limit: limit.to_int(), offset: offset.to_int(), }),
   }
   let rows = query_sqldesc(c, sel, user_shape())
   let items : Array[@vae.Value] = []
@@ -148,15 +157,15 @@ async fn user_insert(
   name : String,
   age : Int64,
   active : Bool,
-  balance : @vae.Dec
-) -> Result[@vae.Value, String] raise {
+  balance : @vae.Dec,
+) -> Result[@vae.Value, String] {
   let row = c.query_one(
     "insert into \{table} (name, age, active, balance) values ($1, $2, $3, $4) returning id",
     params=[
       name as &@client.ToSql,
       age as &@client.ToSql,
       active as &@client.ToSql,
-      DecText::{ value: balance } as &@client.ToSql,
+      DecText::{ value: balance, } as &@client.ToSql,
     ],
   )
   let id : Int64 = row.get(0)
@@ -170,8 +179,8 @@ async fn user_update(
   table : String,
   id : Int64,
   name : String?,
-  age : Int64?
-) -> Result[@vae.Value, String] raise {
+  age : Int64?,
+) -> Result[@vae.Value, String] {
   let sets : Array[String] = []
   let values : Array[@vae.Value] = []
   match name {
@@ -192,7 +201,11 @@ async fn user_update(
     return Err("updateUser requires at least one of name/age")
   }
   values.push(@vae.VInt(id))
-  let affected = exec_values(c, "update \{table} set \{join_comma(sets)} where id = ?", values)
+  let affected = exec_values(
+    c,
+    "update \{table} set \{join_comma(sets)} where id = ?",
+    values,
+  )
   if affected == 0UL {
     return Err("user not found: id=\{id}")
   }
@@ -213,14 +226,24 @@ fn join_comma(parts : Array[String]) -> String {
 
 ///|
 /// 写路径 delete；affected 计数直出（UInt64 计数面，见裁决表）。
-async fn user_delete(c : &@pgpool.GenericClient, table : String, id : Int64) -> Result[@vae.Value, String] raise {
-  let affected = exec_values(c, "delete from \{table} where id = ?", [@vae.VInt(id)])
+async fn user_delete(
+  c : &@pgpool.GenericClient,
+  table : String,
+  id : Int64,
+) -> Result[@vae.Value, String] {
+  let affected = exec_values(c, "delete from \{table} where id = ?", [
+    @vae.VInt(id),
+  ])
   Ok(@vae.VBool(affected == 1UL))
 }
 
 ///|
 /// resolver 本体（命名 async fn；注册表内以单表达式闭包适配 ResolverFn）。
-async fn resolve_user_get(c : &@pgpool.GenericClient, args : Map[String, @gql.GValue], table : String) -> Result[@vae.Value, String] raise {
+async fn resolve_user_get(
+  c : &@pgpool.GenericClient,
+  args : Map[String, @gql.GValue],
+  table : String,
+) -> Result[@vae.Value, String] {
   match g_int(args, "id") {
     Some(id) => user_get(c, table, id)
     None => Err("missing argument `id`")
@@ -228,7 +251,11 @@ async fn resolve_user_get(c : &@pgpool.GenericClient, args : Map[String, @gql.GV
 }
 
 ///|
-async fn resolve_user_list(c : &@pgpool.GenericClient, args : Map[String, @gql.GValue], table : String) -> Result[@vae.Value, String] raise {
+async fn resolve_user_list(
+  c : &@pgpool.GenericClient,
+  args : Map[String, @gql.GValue],
+  table : String,
+) -> Result[@vae.Value, String] {
   let limit = match g_int(args, "limit") {
     Some(l) => l
     None => 10L
@@ -244,7 +271,11 @@ async fn resolve_user_list(c : &@pgpool.GenericClient, args : Map[String, @gql.G
 }
 
 ///|
-async fn resolve_user_create(c : &@pgpool.GenericClient, args : Map[String, @gql.GValue], table : String) -> Result[@vae.Value, String] raise {
+async fn resolve_user_create(
+  c : &@pgpool.GenericClient,
+  args : Map[String, @gql.GValue],
+  table : String,
+) -> Result[@vae.Value, String] {
   let name = match g_string(args, "name") {
     Some(n) => n
     None => return Err("missing argument `name`")
@@ -259,13 +290,17 @@ async fn resolve_user_create(c : &@pgpool.GenericClient, args : Map[String, @gql
   }
   let balance = match g_double(args, "balance") {
     Some(d) => double_to_dec2(d)
-    None => @vae.Dec::{ unscaled: 0L, scale: 0 }
+    None => @vae.Dec::{ unscaled: 0L, scale: 0, }
   }
   user_insert(c, table, name, age, active, balance)
 }
 
 ///|
-async fn resolve_user_update(c : &@pgpool.GenericClient, args : Map[String, @gql.GValue], table : String) -> Result[@vae.Value, String] raise {
+async fn resolve_user_update(
+  c : &@pgpool.GenericClient,
+  args : Map[String, @gql.GValue],
+  table : String,
+) -> Result[@vae.Value, String] {
   let id = match g_int(args, "id") {
     Some(i) => i
     None => return Err("missing argument `id`")
@@ -274,7 +309,11 @@ async fn resolve_user_update(c : &@pgpool.GenericClient, args : Map[String, @gql
 }
 
 ///|
-async fn resolve_user_delete(c : &@pgpool.GenericClient, args : Map[String, @gql.GValue], table : String) -> Result[@vae.Value, String] raise {
+async fn resolve_user_delete(
+  c : &@pgpool.GenericClient,
+  args : Map[String, @gql.GValue],
+  table : String,
+) -> Result[@vae.Value, String] {
   match g_int(args, "id") {
     Some(id) => user_delete(c, table, id)
     None => Err("missing argument `id`")
@@ -282,7 +321,11 @@ async fn resolve_user_delete(c : &@pgpool.GenericClient, args : Map[String, @gql
 }
 
 ///|
-fn must_register(reg : ResolverRegistry, key : String, fn_ : ResolverFn) -> Unit raise {
+fn must_register(
+  reg : ResolverRegistry,
+  key : String,
+  fn_ : ResolverFn,
+) -> Unit raise {
   match reg.register(key, fn_) {
     Ok(_) => ()
     Err(m) => raise GqlExecError::Invalid(m)
@@ -295,10 +338,20 @@ fn must_register(reg : ResolverRegistry, key : String, fn_ : ResolverFn) -> Unit
 pub fn make_users_registry(table : String) -> ResolverRegistry raise {
   let reg = ResolverRegistry::new()
   let t = table
-  must_register(reg, "Query.user", async fn(c, args) { resolve_user_get(c, args, t) })
-  must_register(reg, "Query.users", async fn(c, args) { resolve_user_list(c, args, t) })
-  must_register(reg, "Mutation.createUser", async fn(c, args) { resolve_user_create(c, args, t) })
-  must_register(reg, "Mutation.updateUser", async fn(c, args) { resolve_user_update(c, args, t) })
-  must_register(reg, "Mutation.deleteUser", async fn(c, args) { resolve_user_delete(c, args, t) })
+  must_register(reg, "Query.user", async fn(c, args) {
+    resolve_user_get(c, args, t)
+  })
+  must_register(reg, "Query.users", async fn(c, args) {
+    resolve_user_list(c, args, t)
+  })
+  must_register(reg, "Mutation.createUser", async fn(c, args) {
+    resolve_user_create(c, args, t)
+  })
+  must_register(reg, "Mutation.updateUser", async fn(c, args) {
+    resolve_user_update(c, args, t)
+  })
+  must_register(reg, "Mutation.deleteUser", async fn(c, args) {
+    resolve_user_delete(c, args, t)
+  })
   reg
 }

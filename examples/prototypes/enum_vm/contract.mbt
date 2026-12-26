@@ -6,7 +6,7 @@
 ///|
 /// ① W-1：全部 13 个 AST 变体可构造且穷尽 match（无 default 兜底，
 /// 漏变体由 moon check --deny-warn 拦截）
-fn variant_tag(e : Expr) -> Int {
+fn variant_tag(e : Expr) -> Int32 {
   match e {
     ENum(_) => 1
     EStr(_) => 2
@@ -55,8 +55,20 @@ test "W-2 differential vectors ok: tree vs vm" {
   let env = diff_env()
   for v in diff_vectors_ok() {
     let (tree, vm) = run_pair(v.ast, env)
-    assert_eq(match tree { Ok(t) => t; Err(_) => VNull }, v.expected)
-    assert_eq(match vm { Ok(m) => m; Err(_) => VNull }, v.expected)
+    assert_eq(
+      match tree {
+        Ok(t) => t
+        Err(_) => VNull
+      },
+      v.expected,
+    )
+    assert_eq(
+      match vm {
+        Ok(m) => m
+        Err(_) => VNull
+      },
+      v.expected,
+    )
   }
 }
 
@@ -66,8 +78,20 @@ test "W-2 differential vectors err: tree vs vm" {
   let env = diff_env()
   for v in diff_vectors_err() {
     let (tree, vm) = run_pair(v.ast, env)
-    assert_eq(match tree { Err(e) => eval_err_eq(e, v.err); Ok(_) => false }, true)
-    assert_eq(match vm { Err(e) => eval_err_eq(e, v.err); Ok(_) => false }, true)
+    assert_eq(
+      match tree {
+        Err(e) => eval_err_eq(e, v.err)
+        Ok(_) => false
+      },
+      true,
+    )
+    assert_eq(
+      match vm {
+        Err(e) => eval_err_eq(e, v.err)
+        Ok(_) => false
+      },
+      true,
+    )
   }
 }
 
@@ -92,18 +116,66 @@ test "W-3 short-circuit at instruction level" {
   // 值返回语义：左假返回左值 0（非 false），左真 or 返回左值
   let env = diff_env()
   let (t0, m0) = run_pair(ELog("&&", ENum(0.0), ENum(1.0)), env)
-  assert_eq(match t0 { Ok(v) => v; Err(_) => VNull }, VNum(0.0))
-  assert_eq(match m0 { Ok(v) => v; Err(_) => VNull }, VNum(0.0))
+  assert_eq(
+    match t0 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(0.0),
+  )
+  assert_eq(
+    match m0 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(0.0),
+  )
   let (t1, m1) = run_pair(ELog("||", EStr("a"), EStr("b")), env)
-  assert_eq(match t1 { Ok(v) => v; Err(_) => VNull }, VStr("a"))
-  assert_eq(match m1 { Ok(v) => v; Err(_) => VNull }, VStr("a"))
+  assert_eq(
+    match t1 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VStr("a"),
+  )
+  assert_eq(
+    match m1 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VStr("a"),
+  )
   // 惰性：右支未定义变量 ghost 不触发错误（指令层跳转实现短路）
   let (t2, m2) = run_pair(ELog("&&", EBool(false), EVar("ghost")), env)
-  assert_eq(match t2 { Ok(v) => v; Err(_) => VNull }, VBool(false))
-  assert_eq(match m2 { Ok(v) => v; Err(_) => VNull }, VBool(false))
+  assert_eq(
+    match t2 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VBool(false),
+  )
+  assert_eq(
+    match m2 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VBool(false),
+  )
   let (t3, m3) = run_pair(ELog("||", EBool(true), EVar("ghost")), env)
-  assert_eq(match t3 { Ok(v) => v; Err(_) => VNull }, VBool(true))
-  assert_eq(match m3 { Ok(v) => v; Err(_) => VNull }, VBool(true))
+  assert_eq(
+    match t3 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VBool(true),
+  )
+  assert_eq(
+    match m3 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VBool(true),
+  )
 }
 
 ///|
@@ -112,11 +184,35 @@ test "W-3 short-circuit at instruction level" {
 test "W-3 member access retains pos field" {
   let env = diff_env()
   let (tree, vm) = run_pair(EMember(EVar("maybe"), "name", false), env)
-  assert_eq(match tree { Err(e) => eval_err_eq(e, EUnpopulatedAccess("name")); Ok(_) => false }, true)
-  assert_eq(match vm { Err(e) => eval_err_eq(e, EUnpopulatedAccess("name")); Ok(_) => false }, true)
+  assert_eq(
+    match tree {
+      Err(e) => eval_err_eq(e, EUnpopulatedAccess("name"))
+      Ok(_) => false
+    },
+    true,
+  )
+  assert_eq(
+    match vm {
+      Err(e) => eval_err_eq(e, EUnpopulatedAccess("name"))
+      Ok(_) => false
+    },
+    true,
+  )
   let (t_opt, m_opt) = run_pair(EMember(EVar("maybe"), "name", true), env)
-  assert_eq(match t_opt { Ok(v) => v; Err(_) => VNull }, VUndef)
-  assert_eq(match m_opt { Ok(v) => v; Err(_) => VNull }, VUndef)
+  assert_eq(
+    match t_opt {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VUndef,
+  )
+  assert_eq(
+    match m_opt {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VUndef,
+  )
   // 指令层：optional 与非 optional 是两条不同指令，prop 字面量随指令携带
   let safe_code = compile(EMember(EVar("maybe"), "deep", true))
   assert_eq(safe_code[1], LoadMemberSafe("deep"))
@@ -130,20 +226,71 @@ test "W-4 error classes aligned and div-by-zero is a value" {
   let env = diff_env()
   // 未知变量：两引擎同报 EUndefinedVar
   let (t1, m1) = run_pair(EVar("ghost"), env)
-  assert_eq(match t1 { Err(e) => eval_err_eq(e, EUndefinedVar("ghost")); Ok(_) => false }, true)
-  assert_eq(match m1 { Err(e) => eval_err_eq(e, EUndefinedVar("ghost")); Ok(_) => false }, true)
+  assert_eq(
+    match t1 {
+      Err(e) => eval_err_eq(e, EUndefinedVar("ghost"))
+      Ok(_) => false
+    },
+    true,
+  )
+  assert_eq(
+    match m1 {
+      Err(e) => eval_err_eq(e, EUndefinedVar("ghost"))
+      Ok(_) => false
+    },
+    true,
+  )
   // 除零：Infinity 值，可继续参与比较（1/0 > 0 = true）
-  let (t2, m2) = run_pair(EBin(">", EBin("/", ENum(1.0), ENum(0.0)), ENum(0.0)), env)
-  assert_eq(match t2 { Ok(v) => v; Err(_) => VNull }, VBool(true))
-  assert_eq(match m2 { Ok(v) => v; Err(_) => VNull }, VBool(true))
+  let (t2, m2) = run_pair(
+    EBin(">", EBin("/", ENum(1.0), ENum(0.0)), ENum(0.0)),
+    env,
+  )
+  assert_eq(
+    match t2 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VBool(true),
+  )
+  assert_eq(
+    match m2 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VBool(true),
+  )
   // 除零结果本身：正无穷值
   let (t3, m3) = run_pair(EBin("/", ENum(1.0), ENum(0.0)), env)
-  assert_eq(match t3 { Ok(v) => v; Err(_) => VNull }, VNum(1.0 / 0.0))
-  assert_eq(match m3 { Ok(v) => v; Err(_) => VNull }, VNum(1.0 / 0.0))
+  assert_eq(
+    match t3 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(1.0 / 0.0),
+  )
+  assert_eq(
+    match m3 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(1.0 / 0.0),
+  )
   // 未注册调用目标：两引擎同报 EBadCallTarget（VM 运行期对齐树遍历）
   let (t4, m4) = run_pair(ECall("nope", [ENum(1.0)]), env)
-  assert_eq(match t4 { Err(e) => eval_err_eq(e, EBadCallTarget("nope")); Ok(_) => false }, true)
-  assert_eq(match m4 { Err(e) => eval_err_eq(e, EBadCallTarget("nope")); Ok(_) => false }, true)
+  assert_eq(
+    match t4 {
+      Err(e) => eval_err_eq(e, EBadCallTarget("nope"))
+      Ok(_) => false
+    },
+    true,
+  )
+  assert_eq(
+    match m4 {
+      Err(e) => eval_err_eq(e, EBadCallTarget("nope"))
+      Ok(_) => false
+    },
+    true,
+  )
 }
 
 ///|
@@ -160,7 +307,10 @@ test "VM structural: constants, concat, comparison" {
   assert_eq(code[3], Halt)
   // 2 <= 2 → [PushConst, PushConst, OpLte, Halt]
   assert_eq(compile(EBin("<=", ENum(2.0), ENum(2.0))), [
-    PushConst(VNum(2.0)), PushConst(VNum(2.0)), OpLte, Halt,
+    PushConst(VNum(2.0)),
+    PushConst(VNum(2.0)),
+    OpLte,
+    Halt,
   ])
   // 变量 → LoadVar + Halt
   assert_eq(compile(EVar("count")), [LoadVar("count"), Halt])
@@ -188,9 +338,24 @@ test "VM structural: ternary and IF jump group" {
   assert_eq(if2_code[5], Halt)
   // lazy IF：未选中分支含未定义变量不触发错误，两引擎一致
   let env = diff_env()
-  let (t, m) = run_pair(ECall("IF", [EBool(false), EVar("ghost"), EStr("ok")]), env)
-  assert_eq(match t { Ok(v) => v; Err(_) => VNull }, VStr("ok"))
-  assert_eq(match m { Ok(v) => v; Err(_) => VNull }, VStr("ok"))
+  let (t, m) = run_pair(
+    ECall("IF", [EBool(false), EVar("ghost"), EStr("ok")]),
+    env,
+  )
+  assert_eq(
+    match t {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VStr("ok"),
+  )
+  assert_eq(
+    match m {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VStr("ok"),
+  )
 }
 
 ///|
@@ -206,7 +371,11 @@ test "VM structural: call table" {
   assert_eq(len_code, [PushConst(VStr("abcd")), Call("LEN", 1), Halt])
   // 一元负号与 Not 指令形状
   assert_eq(compile(EUn("-", ENum(3.0))), [PushConst(VNum(3.0)), OpNeg, Halt])
-  assert_eq(compile(EUn("!", EBool(false))), [PushConst(VBool(false)), OpNot, Halt])
+  assert_eq(compile(EUn("!", EBool(false))), [
+    PushConst(VBool(false)),
+    OpNot,
+    Halt,
+  ])
 }
 
 ///|
@@ -218,13 +387,37 @@ test "stress deep nesting tree vs vm" {
   let code = compile(deep)
   assert_eq(code.length(), 26)
   let (t1, m1) = run_pair(deep, env)
-  assert_eq(match t1 { Ok(v) => v; Err(_) => VNull }, VNum(13.0))
-  assert_eq(match m1 { Ok(v) => v; Err(_) => VNull }, VNum(13.0))
+  assert_eq(
+    match t1 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(13.0),
+  )
+  assert_eq(
+    match m1 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(13.0),
+  )
   // 10 层右嵌套三元（cond 全真）：取最内 consequent 1.0
   let deep_t = deep_ternary(10)
   let code_t = compile(deep_t)
   assert_eq(code_t.length(), 42) // 每层 2 常量 + JumpIfFalse + Jump，加最内常量 + Halt
   let (t2, m2) = run_pair(deep_t, env)
-  assert_eq(match t2 { Ok(v) => v; Err(_) => VNull }, VNum(1.0))
-  assert_eq(match m2 { Ok(v) => v; Err(_) => VNull }, VNum(1.0))
+  assert_eq(
+    match t2 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(1.0),
+  )
+  assert_eq(
+    match m2 {
+      Ok(v) => v
+      Err(_) => VNull
+    },
+    VNum(1.0),
+  )
 }

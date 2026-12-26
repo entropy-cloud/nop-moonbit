@@ -85,5 +85,11 @@ pub fn bucket_pushdown(d : Dialect) -> Bool {
 /// 投影：WI22 TelemetryEvent → 存储行（写入口 ITelemetryIngestMessage →
 /// writeAsync(TelemetryRecord) 的对应；owner §4 命名表面 event_to_row）。
 pub fn event_to_row(event : TelemetryEvent, tenant_id : String) -> TelemetryRow {
-  { tenant_id, device_id: event.device_id, metric_name: event.metric_name, ts: event.ts, value: event.value }
+  {
+    tenant_id,
+    device_id: event.device_id,
+    metric_name: event.metric_name,
+    ts: event.ts,
+    value: event.value,
+  }
 }

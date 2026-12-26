@@ -17,7 +17,7 @@ pub(all) enum GType {
 /// 默认值/字面量值：白名单面 = Int/Float/String/布尔/null/enum 值
 #derive(Eq, Debug)
 pub(all) enum GValue {
-  VInt(Int)
+  VInt(Int32)
   VFloat(Double)
   VString(String)
   VBool(Bool)

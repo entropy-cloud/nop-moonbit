@@ -55,7 +55,7 @@ pub fn Env::from_array(entries : Array[(String, Value)]) -> Env {
   for e in entries {
     m.set(e.0, e.1)
   }
-  { vars: m }
+  { vars: m, }
 }
 
 ///|
@@ -71,10 +71,14 @@ fn truthy(v : Value) -> Bool {
 }
 
 ///|
-fn is_ws(c : Char) -> Bool { c == ' ' || c == '\t' || c == '\n' || c == '\r' }
+fn is_ws(c : Char) -> Bool {
+  c == ' ' || c == '\t' || c == '\n' || c == '\r'
+}
 
 ///|
-fn is_digit(c : Char) -> Bool { c >= '0' && c <= '9' }
+fn is_digit(c : Char) -> Bool {
+  c >= '0' && c <= '9'
+}
 
 ///|
 /// JS Number(value) 提升规则：Number(null)=0、Number(undefined)=NaN、
@@ -82,7 +86,7 @@ fn is_digit(c : Char) -> Bool { c >= '0' && c <= '9' }
 fn to_num(v : Value) -> Double {
   match v {
     VNull => 0.0
-    VUndef => (0.0 / 0.0)
+    VUndef => 0.0 / 0.0
     VBool(b) => if b { 1.0 } else { 0.0 }
     VNum(n) => n
     VStr(s) => {
@@ -92,11 +96,11 @@ fn to_num(v : Value) -> Double {
       } else {
         match parse_double(t) {
           Some(n) => n
-          None => (0.0 / 0.0)
+          None => 0.0 / 0.0
         }
       }
     }
-    VList(_) | VObj(_) => (0.0 / 0.0)
+    VList(_) | VObj(_) => 0.0 / 0.0
   }
 }
 
@@ -118,7 +122,8 @@ fn str_trim(s : String) -> String {
 /// customEquals 子集：== 与 === 同义；null/undefined 互等；同类型内比较；其余 false
 fn value_eq(l : Value, r : Value) -> Bool {
   match (l, r) {
-    (VNull, VNull) | (VNull, VUndef) | (VUndef, VNull) | (VUndef, VUndef) => true
+    (VNull, VNull) | (VNull, VUndef) | (VUndef, VNull) | (VUndef, VUndef) =>
+      true
     (VBool(a), VBool(b)) => a == b
     (VNum(a), VNum(b)) => a == b
     (VStr(a), VStr(b)) => a == b
@@ -196,21 +201,25 @@ fn js_plus(l : Value, r : Value) -> Value {
 fn compare_values(op : String, l : Value, r : Value) -> Value {
   match (l, r) {
     (VStr(a), VStr(b)) =>
-      VBool(match op {
-        "<" => a < b
-        "<=" => a <= b
-        ">" => a > b
-        _ => a >= b
-      })
+      VBool(
+        match op {
+          "<" => a < b
+          "<=" => a <= b
+          ">" => a > b
+          _ => a >= b
+        },
+      )
     _ => {
       let ln = to_num(l)
       let rn = to_num(r)
-      VBool(match op {
-        "<" => ln < rn
-        "<=" => ln <= rn
-        ">" => ln > rn
-        _ => ln >= rn
-      })
+      VBool(
+        match op {
+          "<" => ln < rn
+          "<=" => ln <= rn
+          ">" => ln > rn
+          _ => ln >= rn
+        },
+      )
     }
   }
 }
@@ -218,7 +227,11 @@ fn compare_values(op : String, l : Value, r : Value) -> Value {
 ///|
 /// 成员读取：null/undefined base → optional 链 undefined / 非 optional
 /// EUnpopulatedAccess（定位字段 = prop 名，W-3）；缺属性/原始类型成员 → undefined
-fn member_get(base : Value, prop : String, optional : Bool) -> Value raise EvalError {
+fn member_get(
+  base : Value,
+  prop : String,
+  optional : Bool,
+) -> Value raise EvalError {
   match base {
     VNull | VUndef =>
       if optional {

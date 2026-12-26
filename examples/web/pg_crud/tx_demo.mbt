@@ -11,7 +11,7 @@ pub async fn tx_commit_ok(
   table : String,
   name : String,
   age : Int64,
-) -> Result[Int64, String] raise {
+) -> Result[Int64, String] {
   pool.with_transaction(tx => {
     let row = tx.query_one(
       "insert into \{table} (name, age, active, balance) values ($1, $2, true, 0) returning id::int8 as id",
@@ -28,9 +28,9 @@ pub async fn tx_rollback_err(
   table : String,
   name : String,
   age : Int64,
-) -> Result[Int64, String] raise {
+) -> Result[Int64, String] {
   pool.with_transaction(tx => {
-      let row = tx.query_one(
+    let row = tx.query_one(
       "insert into \{table} (name, age, active, balance) values ($1, $2, true, 0) returning id::int8 as id",
       params=[name as &@client.ToSql, age as &@client.ToSql],
     )
@@ -46,12 +46,14 @@ pub async fn tx_client_raise_rollback(
   client : @client.Client,
   table : String,
   name : String,
-) -> Unit raise {
+) -> Unit {
   client.with_transaction(tx => {
-    ignore(tx.execute(
-      "insert into \{table} (name, age, active, balance) values ($1, 1, true, 0)",
-      params=[name as &@client.ToSql],
-    ))
+    ignore(
+      tx.execute(
+        "insert into \{table} (name, age, active, balance) values ($1, 1, true, 0)",
+        params=[name as &@client.ToSql],
+      ),
+    )
     raise PgCrudError::Invalid("intentional rollback trigger (W7 demo)")
   })
 }
@@ -66,14 +68,16 @@ pub async fn tx_client_commit_rolled_back(
   client : @client.Client,
   table : String,
   name : String,
-) -> Unit raise {
+) -> Unit {
   let tx = client.transaction()
-  ignore(tx.execute(
-    "insert into \{table} (name, age, active, balance) values ($1, 2, true, 0)",
-    params=[name as &@client.ToSql],
-  ))
+  ignore(
+    tx.execute(
+      "insert into \{table} (name, age, active, balance) values ($1, 2, true, 0)",
+      params=[name as &@client.ToSql],
+    ),
+  )
   // Abort the transaction: division by zero raises a Database error.
-  try ignore(tx.execute("select 1::int8 / 0 as boom")) catch {
+  ignore(tx.execute("select 1::int8 / 0 as boom")) catch {
     _ => ()
   }
   // COMMIT over the aborted transaction → server answers ROLLBACK tag.

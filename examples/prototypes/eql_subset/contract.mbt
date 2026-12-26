@@ -12,7 +12,7 @@ fn parse_ok(src : String) -> Select raise Error {
 }
 
 ///|
-fn count_qmarks(sql : String) -> Int {
+fn count_qmarks(sql : String) -> Int32 {
   let mut qmarks = 0
   for i in 0..<sql.length() {
     match sql.get_char(i) {
@@ -37,8 +37,11 @@ test "W-1 典型查询解析与 SqlDesc 文本/值分离" {
     Some(_) => ()
     None => fail("expected where")
   }
-  assert_eq(sel.order_by, [OrderItem::{ col: "age", desc: true }, OrderItem::{ col: "name", desc: false }])
-  assert_eq(sel.limit, Some(Limit::{ limit: 10, offset: 20 }))
+  assert_eq(sel.order_by, [
+    OrderItem::{ col: "age", desc: true, },
+    OrderItem::{ col: "name", desc: false, },
+  ])
+  assert_eq(sel.limit, Some(Limit::{ limit: 10, offset: 20, }))
   let desc = gen_sql(sel, MySql)
   // 文本/值分离：占位符计数 == 绑定值个数；字面量文本不出现在 SQL
   assert_eq(count_qmarks(desc.sql), desc.values.length())
@@ -48,7 +51,14 @@ test "W-1 典型查询解析与 SqlDesc 文本/值分离" {
     desc.sql,
     "SELECT `name`, `age` FROM `User` WHERE (`status` = ? AND `age` > ? OR `dept_id` IN (?, ?, ?) AND `note` IS NULL AND `name` LIKE ?) ORDER BY `age` DESC, `name` ASC LIMIT 10 OFFSET 20",
   )
-  assert_eq(desc.values, [VInt(1L), VInt(18L), VInt(10L), VInt(20L), VInt(30L), VStr("A%")])
+  assert_eq(desc.values, [
+    VInt(1L),
+    VInt(18L),
+    VInt(10L),
+    VInt(20L),
+    VInt(30L),
+    VStr("A%"),
+  ])
 }
 
 ///|
@@ -66,7 +76,10 @@ test "W-2 同一 AST 两方言分页尾缀分派" {
   // 仅 LIMIT 无 OFFSET 时两方言各自的单边尾缀
   let only = parse_ok("SELECT id FROM Order LIMIT 5")
   assert_eq(gen_sql(only, MySql).sql.has_suffix("LIMIT 5"), true)
-  assert_eq(gen_sql(only, Postgres).sql.has_suffix("FETCH FIRST 5 ROWS ONLY"), true)
+  assert_eq(
+    gen_sql(only, Postgres).sql.has_suffix("FETCH FIRST 5 ROWS ONLY"),
+    true,
+  )
 }
 
 ///|
@@ -82,10 +95,12 @@ test "W-3 mock Driver 执行序列与 SqlDesc 确定性" {
   assert_eq(d1.values, d2.values)
   // with_tx 作用域内的执行序列
   let d = MockDriver::new()
-  with_tx(d, fn() {
-    let _ = Driver::execute(d, d1)
-    let _ = Driver::execute(d, d2)
-  }) catch {
+  try
+    with_tx(d, fn() {
+      let _ = Driver::execute(d, d1)
+      let _ = Driver::execute(d, d2)
+    })
+  catch {
     _ => fail("unexpected error")
   } noraise {
     _ => ()
@@ -94,7 +109,11 @@ test "W-3 mock Driver 执行序列与 SqlDesc 确定性" {
   assert_eq(events.length(), 4)
   assert_eq(events[0], TxBegin)
   match events[1] {
-    Exec(desc) => assert_eq(desc.sql, "SELECT \"name\" FROM \"User\" WHERE \"id\" = ? FETCH FIRST 1 ROWS ONLY")
+    Exec(desc) =>
+      assert_eq(
+        desc.sql,
+        "SELECT \"name\" FROM \"User\" WHERE \"id\" = ? FETCH FIRST 1 ROWS ONLY",
+      )
     _ => fail("expected Exec")
   }
   match events[2] {
@@ -114,10 +133,12 @@ priv suberror TxTestError {
 /// ③ W-3 补充：body 失败 → rollback 序列（事务语义反例）
 test "W-3 body 失败记录 rollback" {
   let d = MockDriver::new()
-  let raised = with_tx(d, fn() -> Unit raise Error {
-    let _ = Driver::execute(d, SqlDesc::{ sql: "SELECT 1", values: [] })
-    raise TxTestError::Abort
-  }) catch {
+  let raised = try
+    with_tx(d, fn() -> Unit raise Error {
+      let _ = Driver::execute(d, SqlDesc::{ sql: "SELECT 1", values: [], })
+      raise TxTestError::Abort
+    })
+  catch {
     _ => true
   } noraise {
     _ => false
@@ -136,17 +157,14 @@ test "W-4 绑定值五类 Value 覆盖" {
     "SELECT id FROM T WHERE a = 42 AND b = 3.14 AND c = 'txt' AND d = NULL AND e = TRUE AND f = FALSE",
   )
   let desc = gen_sql(sel, MySql)
-  assert_eq(
-    desc.values,
-    [
-      VInt(42L),
-      VDec(@vae.Dec::{ unscaled: 314L, scale: 2 }),
-      VStr("txt"),
-      VNull,
-      VBool(true),
-      VBool(false),
-    ],
-  )
+  assert_eq(desc.values, [
+    VInt(42L),
+    VDec(@vae.Dec::{ unscaled: 314L, scale: 2, }),
+    VStr("txt"),
+    VNull,
+    VBool(true),
+    VBool(false),
+  ])
   assert_eq(count_qmarks(desc.sql), 6)
 }
 
@@ -164,7 +182,9 @@ test "⑤ 三类解析错误可区分" {
 ///|
 /// ⑤ RD 错误恢复一例：单条语法错误后解析继续收集并报告，仍产出部分 AST（INV-L4）
 test "⑤ RD 错误恢复：单错后继续解析收集多错误" {
-  let out = parse("SELECT name, #, age FROM User WHERE broken = AND age > 1 AND dept IN ('x') ORDER BY age LIMIT 3")
+  let out = parse(
+    "SELECT name, #, age FROM User WHERE broken = AND age > 1 AND dept IN ('x') ORDER BY age LIMIT 3",
+  )
   // 至少两处错误被收集：非法 '#' + 不完整比较（= 后缺操作数）
   assert_eq(out.errors.length() >= 2, true)
   assert_eq(out.errors[0].kind, IllegalToken)
@@ -174,7 +194,7 @@ test "⑤ RD 错误恢复：单错后继续解析收集多错误" {
       assert_eq(sel.entity, "User")
       assert_eq(sel.columns.contains("age"), true)
       assert_eq(sel.order_by.length(), 1)
-      assert_eq(sel.limit, Some(Limit::{ limit: 3, offset: 0 }))
+      assert_eq(sel.limit, Some(Limit::{ limit: 3, offset: 0, }))
       match sel.where_cond {
         Some(c) =>
           match c {
@@ -195,7 +215,9 @@ test "⑤ RD 错误恢复：单错后继续解析收集多错误" {
 ///|
 /// ⑥ 注入防护：字符串值含引号/分号，参数化后不破坏 SQL
 test "⑥ 注入防护：恶意字面量走参数通道" {
-  let sel = parse_ok("SELECT id FROM User WHERE name = 'a''; DROP TABLE User; --'")
+  let sel = parse_ok(
+    "SELECT id FROM User WHERE name = 'a''; DROP TABLE User; --'",
+  )
   let desc = gen_sql(sel, MySql)
   // 值完整保留为绑定参数（含转义还原后的引号与分号）
   assert_eq(desc.values, [VStr("a'; DROP TABLE User; --")])
@@ -212,6 +234,9 @@ test "补充：DISTINCT 与 OR 条件生成" {
   let sel = parse_ok("SELECT DISTINCT a, b FROM T WHERE x = 1 OR y = 2")
   assert_eq(sel.distinct, true)
   let desc = gen_sql(sel, Postgres)
-  assert_eq(desc.sql, "SELECT DISTINCT \"a\", \"b\" FROM \"T\" WHERE (\"x\" = ? OR \"y\" = ?)")
+  assert_eq(
+    desc.sql,
+    "SELECT DISTINCT \"a\", \"b\" FROM \"T\" WHERE (\"x\" = ? OR \"y\" = ?)",
+  )
   assert_eq(desc.values, [VInt(1L), VInt(2L)])
 }

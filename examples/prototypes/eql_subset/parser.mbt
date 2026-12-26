@@ -17,7 +17,7 @@ pub(all) enum ParseErrKind {
 pub(all) struct ParseError {
   kind : ParseErrKind
   message : String
-  pos : Int
+  pos : Int32
 }
 
 ///|
@@ -30,13 +30,18 @@ pub(all) struct ParseOutcome {
 ///|
 priv struct Parser {
   toks : Array[Tok]
-  mut pos : Int
+  mut pos : Int32
   errs : Array[ParseError]
 }
 
 ///|
-fn Parser::report(self : Parser, kind : ParseErrKind, message : String, pos : Int) -> Unit {
-  self.errs.push(ParseError::{ kind, message, pos })
+fn Parser::report(
+  self : Parser,
+  kind : ParseErrKind,
+  message : String,
+  pos : Int32,
+) -> Unit {
+  self.errs.push(ParseError::{ kind, message, pos, })
 }
 
 ///|
@@ -49,7 +54,7 @@ fn Parser::peek(self : Parser) -> Token {
 }
 
 ///|
-fn Parser::peek_pos(self : Parser) -> Int {
+fn Parser::peek_pos(self : Parser) -> Int32 {
   if self.pos < self.toks.length() {
     self.toks[self.pos].pos
   } else {
@@ -76,14 +81,18 @@ fn Parser::expect(self : Parser, t : Token, what : String) -> Bool {
 }
 
 ///|
-fn Parser::expect_int(self : Parser, what : String) -> Int {
+fn Parser::expect_int(self : Parser, what : String) -> Int32 {
   match self.peek() {
     TInt(v) => {
       self.advance()
       v.to_int()
     }
     _ => {
-      self.report(UnexpectedToken, "期望 \{what}（整数）", self.peek_pos())
+      self.report(
+        UnexpectedToken,
+        "期望 \{what}（整数）",
+        self.peek_pos(),
+      )
       0
     }
   }
@@ -93,7 +102,8 @@ fn Parser::expect_int(self : Parser, what : String) -> Int {
 /// 同步点集合：错误后跳到此集合中的 token（不消费），交给外层循环继续
 fn is_sync(t : Token) -> Bool {
   match t {
-    TAnd | TOr | TRParen | TComma | TOrder | TLimit | TFrom | TWhere | TEOF => true
+    TAnd | TOr | TRParen | TComma | TOrder | TLimit | TFrom | TWhere | TEOF =>
+      true
     _ => false
   }
 }
@@ -108,7 +118,11 @@ fn Parser::skip_to_sync(self : Parser) -> Unit {
 ///|
 /// 函数调用超出子集：报告 UnknownFunction 后跳过整个实参括号，解析继续
 fn Parser::skip_function_call(self : Parser, name : String) -> Unit {
-  self.report(UnknownFunction, "未知函数 '\{name}'（函数调用超出 EQL 子集）", self.peek_pos())
+  self.report(
+    UnknownFunction,
+    "未知函数 '\{name}'（函数调用超出 EQL 子集）",
+    self.peek_pos(),
+  )
   let mut depth = 0
   while self.peek() != TEOF {
     match self.peek() {
@@ -167,7 +181,11 @@ fn Parser::parse_operand(self : Parser) -> Expr {
       Expr::Lit(@vae.VNull)
     }
     _ => {
-      self.report(IncompleteExpr, "不完整表达式：期望操作数", self.peek_pos())
+      self.report(
+        IncompleteExpr,
+        "不完整表达式：期望操作数",
+        self.peek_pos(),
+      )
       Expr::Lit(@vae.VNull)
     }
   }
@@ -203,7 +221,11 @@ fn Parser::parse_in_list(self : Parser) -> Array[@vae.Value] {
         items.push(@vae.VNull)
       }
       _ => {
-        self.report(UnexpectedToken, "IN 列表期望字面量", self.peek_pos())
+        self.report(
+          UnexpectedToken,
+          "IN 列表期望字面量",
+          self.peek_pos(),
+        )
         self.skip_to_sync()
         return items
       }
@@ -215,7 +237,11 @@ fn Parser::parse_in_list(self : Parser) -> Array[@vae.Value] {
     }
   }
   if self.expect(TRParen, "')'") == false {
-    self.report(IncompleteExpr, "不完整表达式：IN 列表未闭合", self.peek_pos())
+    self.report(
+      IncompleteExpr,
+      "不完整表达式：IN 列表未闭合",
+      self.peek_pos(),
+    )
   }
   items
 }
@@ -256,7 +282,11 @@ fn Parser::parse_comparison(self : Parser) -> Cond {
         negated = true
       }
       if self.expect(TNull, "NULL") == false {
-        self.report(IncompleteExpr, "不完整表达式：IS 后期望 NULL", self.peek_pos())
+        self.report(
+          IncompleteExpr,
+          "不完整表达式：IS 后期望 NULL",
+          self.peek_pos(),
+        )
         self.skip_to_sync()
       }
       if negated {
@@ -268,7 +298,11 @@ fn Parser::parse_comparison(self : Parser) -> Cond {
     TIn => {
       self.advance()
       if self.expect(TLParen, "'('") == false {
-        self.report(IncompleteExpr, "不完整表达式：IN 后期望 '('", self.peek_pos())
+        self.report(
+          IncompleteExpr,
+          "不完整表达式：IN 后期望 '('",
+          self.peek_pos(),
+        )
         self.skip_to_sync()
         return Cond::In(lhs, [])
       }
@@ -279,7 +313,11 @@ fn Parser::parse_comparison(self : Parser) -> Cond {
       Cond::Like(lhs, self.parse_operand())
     }
     _ => {
-      self.report(UnexpectedToken, "期望比较运算符 / IN / IS NULL / LIKE", self.peek_pos())
+      self.report(
+        UnexpectedToken,
+        "期望比较运算符 / IN / IS NULL / LIKE",
+        self.peek_pos(),
+      )
       self.skip_to_sync()
       Cond::Compare(lhs, CmpEq, Expr::Lit(@vae.VNull))
     }
@@ -292,7 +330,11 @@ fn Parser::parse_primary_cond(self : Parser) -> Cond {
     self.advance()
     let c = self.parse_or_cond()
     if self.expect(TRParen, "')'") == false {
-      self.report(IncompleteExpr, "不完整表达式：条件括号未闭合", self.peek_pos())
+      self.report(
+        IncompleteExpr,
+        "不完整表达式：条件括号未闭合",
+        self.peek_pos(),
+      )
     }
     c
   } else {
@@ -357,7 +399,11 @@ fn Parser::parse_select(self : Parser) -> Select? {
   }
   let mut entity = ""
   if self.expect(TFrom, "FROM") == false {
-    self.report(IncompleteExpr, "不完整表达式：缺少 FROM 子句", self.peek_pos())
+    self.report(
+      IncompleteExpr,
+      "不完整表达式：缺少 FROM 子句",
+      self.peek_pos(),
+    )
   }
   match self.peek() {
     TIdent(name) => {
@@ -388,7 +434,7 @@ fn Parser::parse_select(self : Parser) -> Select? {
           } else if self.peek() == TAsc {
             self.advance()
           }
-          order_by.push(OrderItem::{ col, desc })
+          order_by.push(OrderItem::{ col, desc, })
         }
         _ => {
           self.report(UnexpectedToken, "ORDER BY 期望列名", self.peek_pos())
@@ -412,7 +458,7 @@ fn Parser::parse_select(self : Parser) -> Select? {
       self.advance()
       offset = self.expect_int("OFFSET 数量")
     }
-    limit = Some(Limit::{ limit: n, offset })
+    limit = Some(Limit::{ limit: n, offset, })
   }
   if self.peek() != TEOF {
     self.report(UnexpectedToken, "语句末尾多余 token", self.peek_pos())
@@ -420,7 +466,7 @@ fn Parser::parse_select(self : Parser) -> Select? {
   if columns.length() == 0 || entity == "" {
     None
   } else {
-    Some(Select::{ distinct, columns, entity, where_cond, order_by, limit })
+    Some(Select::{ distinct, columns, entity, where_cond, order_by, limit, })
   }
 }
 
@@ -429,9 +475,9 @@ fn Parser::parse_select(self : Parser) -> Select? {
 pub fn parse(src : String) -> ParseOutcome {
   let errs : Array[ParseError] = []
   let toks = lex(src, errs)
-  let p = Parser::{ toks, pos: 0, errs }
+  let p = Parser::{ toks, pos: 0, errs, }
   let ast = p.parse_select()
-  { ast, errors: errs }
+  { ast, errors: errs, }
 }
 
 ///|

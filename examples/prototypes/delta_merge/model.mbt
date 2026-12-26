@@ -23,7 +23,7 @@ pub enum FieldType {
 #derive(Eq, Debug)
 pub enum FieldDefault {
   NoDefault
-  DefInt(Int)
+  DefInt(Int32)
   DefBool(Bool)
 }
 
@@ -56,7 +56,10 @@ pub enum WriteError {
 
 ///|
 /// 受控写入检查：非 updatable 字段拒绝写入（正反例供清单 ⑥ 断言）
-pub fn check_write(table : ModelTable, field : String) -> Result[Unit, WriteError] {
+pub fn check_write(
+  table : ModelTable,
+  field : String,
+) -> Result[Unit, WriteError] {
   match table.fields.get(field) {
     Some(fd) =>
       if fd.updatable {
@@ -72,24 +75,138 @@ pub fn check_write(table : ModelTable, field : String) -> Result[Unit, WriteErro
 /// 基线字段集取样登记（语料锚点：`module-finance/erp-fin-meta/src/main/resources/_vfs/erp/fin/model/ErpFinVoucher/_ErpFinVoucher.xmeta`，plan 枚举 18 标量字段 + xmeta 旗标/类型/默认值逐项对齐）
 fn baseline_field_entries() -> Array[(String, FieldDef)] {
   [
-    ("id", { ftype: Str, required: true, updatable: false, default_value: NoDefault }),
-    ("code", { ftype: Str, required: true, updatable: true, default_value: NoDefault }),
-    ("voucherType", { ftype: Str, required: true, updatable: true, default_value: NoDefault }),
-    ("postingType", { ftype: Str, required: false, updatable: true, default_value: NoDefault }),
-    ("voucherDate", { ftype: Date, required: true, updatable: true, default_value: NoDefault }),
-    ("voucherNo", { ftype: Str, required: false, updatable: true, default_value: NoDefault }),
-    ("orgId", { ftype: Str, required: true, updatable: true, default_value: NoDefault }),
-    ("acctSchemaId", { ftype: Str, required: true, updatable: true, default_value: NoDefault }),
-    ("periodId", { ftype: Str, required: true, updatable: true, default_value: NoDefault }),
-    ("totalDebit", { ftype: Amount, required: false, updatable: true, default_value: DefInt(0) }),
-    ("totalCredit", { ftype: Amount, required: false, updatable: true, default_value: DefInt(0) }),
-    ("isReversed", { ftype: Bool, required: false, updatable: true, default_value: DefBool(false) }),
-    ("docStatus", { ftype: Str, required: true, updatable: true, default_value: NoDefault }),
-    ("postedBy", { ftype: Str, required: false, updatable: false, default_value: NoDefault }),
-    ("postedAt", { ftype: Timestamp, required: false, updatable: false, default_value: NoDefault }),
-    ("remark", { ftype: Str, required: false, updatable: true, default_value: NoDefault }),
-    ("version", { ftype: Int, required: true, updatable: false, default_value: DefInt(0) }),
-    ("delVersion", { ftype: Long, required: true, updatable: false, default_value: DefInt(0) }),
+    (
+      "id",
+      {
+        ftype: Str,
+        required: true,
+        updatable: false,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "code",
+      { ftype: Str, required: true, updatable: true, default_value: NoDefault, },
+    ),
+    (
+      "voucherType",
+      { ftype: Str, required: true, updatable: true, default_value: NoDefault, },
+    ),
+    (
+      "postingType",
+      {
+        ftype: Str,
+        required: false,
+        updatable: true,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "voucherDate",
+      {
+        ftype: Date,
+        required: true,
+        updatable: true,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "voucherNo",
+      {
+        ftype: Str,
+        required: false,
+        updatable: true,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "orgId",
+      { ftype: Str, required: true, updatable: true, default_value: NoDefault, },
+    ),
+    (
+      "acctSchemaId",
+      { ftype: Str, required: true, updatable: true, default_value: NoDefault, },
+    ),
+    (
+      "periodId",
+      { ftype: Str, required: true, updatable: true, default_value: NoDefault, },
+    ),
+    (
+      "totalDebit",
+      {
+        ftype: Amount,
+        required: false,
+        updatable: true,
+        default_value: DefInt(0),
+      },
+    ),
+    (
+      "totalCredit",
+      {
+        ftype: Amount,
+        required: false,
+        updatable: true,
+        default_value: DefInt(0),
+      },
+    ),
+    (
+      "isReversed",
+      {
+        ftype: Bool,
+        required: false,
+        updatable: true,
+        default_value: DefBool(false),
+      },
+    ),
+    (
+      "docStatus",
+      { ftype: Str, required: true, updatable: true, default_value: NoDefault, },
+    ),
+    (
+      "postedBy",
+      {
+        ftype: Str,
+        required: false,
+        updatable: false,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "postedAt",
+      {
+        ftype: Timestamp,
+        required: false,
+        updatable: false,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "remark",
+      {
+        ftype: Str,
+        required: false,
+        updatable: true,
+        default_value: NoDefault,
+      },
+    ),
+    (
+      "version",
+      {
+        ftype: Int,
+        required: true,
+        updatable: false,
+        default_value: DefInt(0),
+      },
+    ),
+    (
+      "delVersion",
+      {
+        ftype: Long,
+        required: true,
+        updatable: false,
+        default_value: DefInt(0),
+      },
+    ),
   ]
 }
 
@@ -114,7 +231,7 @@ pub fn voucher_base_table() -> ModelTable {
   for a in biz_gen_actions() {
     ignore(actions.insert(a))
   }
-  { entity: "ErpFinVoucher", fields, actions }
+  { entity: "ErpFinVoucher", fields, actions, }
 }
 
 ///|
@@ -125,10 +242,7 @@ pub fn table_field_eq(a : ModelTable, b : ModelTable) -> Bool {
   }
   for name, fd in a.fields {
     match b.fields.get(name) {
-      Some(other) =>
-        if fd != other {
-          return false
-        }
+      Some(other) => if fd != other { return false }
       None => return false
     }
   }

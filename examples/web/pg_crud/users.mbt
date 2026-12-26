@@ -13,15 +13,17 @@ pub(all) struct User {
 
 ///|
 /// CREATE TABLE IF NOT EXISTS — idempotent schema bootstrap.
-pub async fn ensure_schema(c : &@pgpool.GenericClient, table : String) -> Unit raise {
-  ignore(c.execute(
-    "create table if not exists \{table} (id serial primary key, name text not null, age int8 not null, active boolean not null default true, balance numeric(12,2) not null)",
-  ))
+pub async fn ensure_schema(c : &@pgpool.GenericClient, table : String) -> Unit {
+  ignore(
+    c.execute(
+      "create table if not exists \{table} (id serial primary key, name text not null, age int8 not null, active boolean not null default true, balance numeric(12,2) not null)",
+    ),
+  )
   ()
 }
 
 ///|
-pub async fn drop_table(c : &@pgpool.GenericClient, table : String) -> Unit raise {
+pub async fn drop_table(c : &@pgpool.GenericClient, table : String) -> Unit {
   ignore(c.execute("drop table if exists \{table}"))
   ()
 }
@@ -36,14 +38,14 @@ pub async fn insert_user(
   age : Int64,
   active : Bool,
   balance : @vae.Dec,
-) -> Int64 raise {
+) -> Int64 {
   let row = c.query_one(
     "insert into \{table} (name, age, active, balance) values ($1, $2, $3, $4) returning id::int8 as id",
     params=[
       name as &@client.ToSql,
       age as &@client.ToSql,
       active as &@client.ToSql,
-      DecText::{ value: balance } as &@client.ToSql,
+      DecText::{ value: balance, } as &@client.ToSql,
     ],
   )
   row.get(0)
@@ -71,7 +73,7 @@ pub async fn get_user_by_id(
   c : &@pgpool.GenericClient,
   table : String,
   id : Int64,
-) -> User? raise {
+) -> User? {
   let row = c.query_opt(
     "select id::int8 as id, name, age, active, balance::text as balance from \{table} where id = $1::int8",
     params=[id as &@client.ToSql],
@@ -89,7 +91,7 @@ pub async fn list_paged(
   table : String,
   limit : Int64,
   offset : Int64,
-) -> Array[User] raise {
+) -> Array[User] {
   let rows = c.query_all(
     "select id::int8 as id, name, age, active, balance::text as balance from \{table} order by id limit $1::int8 offset $2::int8",
     params=[limit as &@client.ToSql, offset as &@client.ToSql],
@@ -109,21 +111,28 @@ pub async fn update_user_name_and_age(
   id : Int64,
   name : String,
   age : Int64,
-) -> UInt64 raise {
-  c.execute(
-    "update \{table} set name = $1, age = $2 where id = $3::int8",
-    params=[name as &@client.ToSql, age as &@client.ToSql, id as &@client.ToSql],
-  )
+) -> UInt64 {
+  c.execute("update \{table} set name = $1, age = $2 where id = $3::int8", params=[
+    name as &@client.ToSql,
+    age as &@client.ToSql,
+    id as &@client.ToSql,
+  ])
 }
 
 ///|
 /// Parameterized delete; returns the affected-row count.
-pub async fn delete_user(c : &@pgpool.GenericClient, table : String, id : Int64) -> UInt64 raise {
-  c.execute("delete from \{table} where id = $1::int8", params=[id as &@client.ToSql])
+pub async fn delete_user(
+  c : &@pgpool.GenericClient,
+  table : String,
+  id : Int64,
+) -> UInt64 {
+  c.execute("delete from \{table} where id = $1::int8", params=[
+    id as &@client.ToSql,
+  ])
 }
 
 ///|
-pub async fn count_users(c : &@pgpool.GenericClient, table : String) -> Int64 raise {
+pub async fn count_users(c : &@pgpool.GenericClient, table : String) -> Int64 {
   let row = c.query_one("select count(*)::int8 as n from \{table}")
   row.get(0)
 }

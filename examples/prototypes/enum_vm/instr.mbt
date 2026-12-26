@@ -27,12 +27,12 @@ pub(all) enum Instr {
   OpPos // 一元 +（Number 提升）
   Dup // 复制栈顶（值返回短路用）
   Pop // 弹出并丢弃（短路丢弃左值副本）
-  Jump(Int) // 无条件跳转（绝对地址）
-  JumpIfFalse(Int) // 弹栈，假值跳转（and 短路 / 三元 / IF 分派）
-  JumpIfTrue(Int) // 弹栈，真值跳转（or 短路路径）
-  JumpIfNotNullish(Int) // 弹栈，非 null/undefined 跳转（?? 穿透）
+  Jump(Int32) // 无条件跳转（绝对地址）
+  JumpIfFalse(Int32) // 弹栈，假值跳转（and 短路 / 三元 / IF 分派）
+  JumpIfTrue(Int32) // 弹栈，真值跳转（or 短路路径）
+  JumpIfNotNullish(Int32) // 弹栈，非 null/undefined 跳转（?? 穿透）
   LoadMember(String) // a.b：null base → EUnpopulatedAccess(prop)
   LoadMemberSafe(String) // a?.b：null base → VUndef
-  Call(String, Int) // 内置函数表调用（name, argc）；IF 不经此指令（跳转组 lazy）
+  Call(String, Int32) // 内置函数表调用（name, argc）；IF 不经此指令（跳转组 lazy）
   Halt // 停机
 }

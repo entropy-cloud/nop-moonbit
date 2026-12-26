@@ -64,7 +64,7 @@ moon version --all
 | --- | --- |
 | 新建项目 | `moon new my_project` |
 | 类型检查 | `moon check --deny-warn`（会生成 `pkg.generated.mbti`） |
-| 全后端检查 | `moon check --target all` |
+| 全后端检查 | `moon check --deny-warn --target all`（本仓库 exit 0：不支持的后端由包级 `supported_targets` 声明裁剪） |
 | 构建 | `moon build`（产物在 `_build/<target>/<mode>/`） |
 | 运行 | `moon run cmd/main`；`moon run -` 从 stdin；`moon run -e 'fn main { println("hi") }'` |
 | 测试 | `moon test`；`moon test --target all`；`moon test --update`；`moon test -v`；`moon test <dir> --filter 'glob'` |
@@ -99,7 +99,7 @@ moon ide analyze [path]              # 公共 API 使用分析
 - **G13 命名**：值/函数 `lower_snake`，类型/枚举构造器 `UpperCamel`；大写开头的变量/函数是编译错误。
 - **可见性**：函数默认私有；类型默认 abstract（只露名字），`pub` = 只读（可读不可构造），`pub(all)` = 完全公开，`priv` = 完全隐藏。`pub` 类型不能暴露私有类型。
 - **G5 方法**：`fn Type::name(self : Type, ...)` 才是方法；`fn name(self : Type)` 只是普通函数。方法只能在类型所在包定义（本地私有方法除外）。
-- **G6 trait 的 dot 语法要显式挂接**：`impl Trait for Type with m(...) {...}` 只是实现；要 `x.m()` 还得 `extend Type with Trait::{m}`（`pub extend` 才对其他包可见）。否则报 E4015。
+- **G6 trait 的 dot 语法要显式挂接**：`impl Trait for Type with m(...) {...}` 只是实现；要 `x.m()` 还得 `extend Type with Trait::{m}`（`pub extend` 才对其他包可见）。否则报 E4015。`#derive(...)` 派生的 impl 同样需要 `extend` 才能点语法调用（实现 ≠ 挂接，PB5a `[V]`）。
 - **G7 标签字段**：构造器/结构体里写 `name~ : Type`（调用/匹配 `name=value`），不是 `name : Type`。可选参数：`x~ : T`（必填标签）、`x~ : T = d`（默认值）、`x? : T`（可省略 → `T?`）。不要写 `x? : T?`（双重 Option）。枚举/错误构造器的位置参数只写类型（`Case(label~ : T, T)`），写成 `Case(label~ : T, name : T)` 是解析错误；匹配位置参数时直接绑名字（`Case(label~, value)`）。
 - **G8 错误自动传播**：`raise` 函数里调用会抛错的函数，直接调用即可；不要加 `try` 标记（那是别的语言的习惯）。
 - **G9 `try!` 是 abort**：它把错误变成 panic，不是传播；只有“确定不可能失败”时才用。
@@ -107,8 +107,9 @@ moon ide analyze [path]              # 公共 API 使用分析
 - **G16 视图零拷贝**：`StringView` / `BytesView` / `ArrayView[T]` 由 `s[...]`、`a[...]` 得到；物化用 `.to_owned()`（`to_string` / `to_bytes` / `to_array` 已弃用）。切片越界会 clamp；要严格边界用 `exact_view`，要 Option 用 `get_view`。
 - **G19 整数定宽且回绕**：`Byte/Int16/Int32/UInt16/UInt32/Int64/UInt64`（`Int`/`UInt` 是 RC2 别名）。字面量按上下文重载。溢出不会报错，需要更大范围就换更宽类型或 BigInt。
 - **G10 不支持 `++`/`--`**：写 `i += 1`。死循环写 `for ;; { ... }`，不要 `for { ... }`。
+- **`for a, b in xs` 双变量迭代**：第一个变量是**下标**（index），第二个才是元素（与「第一个是元素」的直觉相反）`[V]`。
 - **G11 索引会 panic**：`a[i]` 越界直接 abort；安全访问用 `a.get(i)` 得 `Option`。Map 同理：`m[k]` 缺 key 是 panic，不是 raise。
-- **G26 空 Map 字面量有歧义**：`let m : Map[K, V] = {}` 触发 `ambiguous_braces`（`--deny-warn` 下失败）；空 Map 写 `Map([])`，空 struct 写 `Type::{}`，空 JSON 对象写 `Json::empty_object()`。
+- **G26 空 Map 字面量的歧义边界**：带注解的 `let m : Map[K, V] = {}` 触发 `ambiguous_braces`（`--deny-warn` 下失败）；空 Map 写 `Map([])`，空 struct 写 `Type::{}`，空 JSON 对象写 `Json::empty_object()`。边界：**期望类型已知的实参位置**空 `{}` 合法（如 `read_port_or({}, 3000)`，见 `examples/errors/errors.mbt`）`[V]`。
 - **G17 async 没有 `await`**：调用 async 函数直接写；`async fn` 默认可 raise，不要加 `raise`，只在绝不抛错时加 `noraise`。已用 `async test` 验证（`examples/concurrency`）；注意 async 测试在 wasm-gc 后端目前是 unsupported，不是失败。
 - **G20 match 必须穷尽**：`match` 可以用 `guard`、区间、数组/位串/Map/Json 模式、`is` 表达式；不可达分支用 `_` 或 `guard ... else`。
 - **G12 调试输出**：派生 `Debug` 用 `debug_inspect`；`Show` 是给人看的显示格式，不要为了调试派生。
@@ -197,19 +198,20 @@ test "invalid port is reported" {
 | 黑盒测试文件 | `*_test.mbt` | 只能访问 public，必须 `@alias.` 限定（G3） |
 | 文档测试 | docstring / `README.mbt.md` 里的 `mbt check` 代码块 | 随 `moon check` / `moon test` 执行 |
 | 属性测试 | `test` 块内用 core 自带 `quickcheck` | 类型需 `Arbitrary + Shrink + Debug` |
-| 异步测试 | `async test "name" { ... }` | 包需在 `for "test"` 中导入 `moonbitlang/core/async` |
+| 异步测试 | `async test "name" { ... }` | 包需在 `for "test"`（黑盒）或 `for "wbtest"`（白盒）中导入 `moonbitlang/core/async` |
 
 - `.mbti` 被 gitignore 时，`moon info` 前后的接口变化用工作树文件对比（或临时保存基线），不依赖 `git diff`。
 - 快照：`inspect`（Show）、`debug_inspect`（Debug）、`json_inspect`（ToJson）；省略 `content=` 后跑 `moon test --update` 自动填充。更新后要 review diff。
 - **G23** `import { ... } for "test"` 必须写在 import 块的 `}` 之后，且只对 `_test.mbt` 生效；内联 `test` 块属于包自身，需要普通 import。`for "wbtest"` 只对 `_wbtest.mbt` 生效。
 - 属性测试的 `@quickcheck.check` 接收单参数属性 `(A) -> Bool`；多参数用元组或结构体。
+- 规范性代码片段必须先经编译验证再入指南（`docs/lessons/01-verify-normative-claims-with-the-compiler.md`）；交付验收先于 roadmap 勾选（`docs/lessons/02-accept-before-roadmap-tick.md`）。
 - 测试的工作目录是 module 根目录，相对路径从根目录解析。
 - `test "panic ..."` 前缀表示期望 panic。
 - 覆盖率：`moon coverage analyze`。
 
 ## 7. 后端与 FFI
 
-- 四个后端：`wasm`、`wasm-gc`、`js`、`native`（本仓库 `moon test --target all` exit 0；但 wasm-gc 有 1 个 async 测试 unsupported、native 有 2 个 panic 测试 unsupported —— exit 0 不等于全部执行）。
+- 四个后端：`wasm`、`wasm-gc`、`js`、`native`（本仓库 `moon test --target all` 在 `NOP_PG_LIVE_TESTS` 未设置时 exit 0——12 个真库测试在此默认门下直接跳过、不建连接；置 `NOP_PG_LIVE_TESTS=1` 并按 `docs/context/project-context.md` 的 PostgreSQL 前置条件运行时才执行；另 wasm-gc 有 1 个 async 测试 unsupported、native 有 2 个 panic 测试 unsupported —— exit 0 不等于全部执行）。
 - 默认后端由 `moon.mod` 的 `preferred_target` 决定（本仓库是 `wasm`）；包级可用 `supported_targets` 限定。
 - **G18 跨后端代码必须用 `--target all` 验证**；宿主 I/O API 可能只在部分后端可用，先 `moon ide doc "@async"` 查。JS FFI 边界用 `FixedArray[T]`，不要假设可变的 `Array[T]` 在 JS 侧的表示稳定（`FixedArray` 已在 `examples/js_interop` 验证；`Array` 表示不稳定是官方文档结论）。
 - 外部类型（G28）：`#external` 单独一行，下一行才是 `type ExternalRef`（写在一行是解析错误）；表示形式 wasm: externref、js: JS value、C: `void*`。
@@ -234,7 +236,7 @@ test "invalid port is reported" {
 | G3 | 黑盒测试里直接写 `foo()` | `@pkg.foo()` | `test_unqualified_package` 警告，`--deny-warn` 失败 |
 | G4 | 白盒测试里也加 `@pkg.` | `_wbtest.mbt` 用包内作用域 | 白盒测试就在包内 |
 | G5 | `fn area(self : Circle)` 后写 `c.area()` | `fn Circle::area(self : Circle)` | 只有 `Type::` 才是方法 |
-| G6 | `impl T for X with m()` 后写 `x.m()` | 再加 `extend X with T::{m}` | 实现 ≠ 挂接，否则 E4015 |
+| G6 | `impl T for X with m()`（或 `#derive` 派生 impl）后写 `x.m()` | 再加 `extend X with T::{m}` | 实现（含派生）≠ 挂接，否则 E4015 |
 | G7 | `Case(name : String)` | `Case(name~ : String)` | 标签字段语法；匹配时 `name=value` |
 | G8 | 每个调用都加 `try` | 直接调用，函数签名声明 `raise` | 自动传播 |
 | G9 | 用 `try!` 传播错误 | `try!` 只在确实要 abort 时用 | 它转成 panic |
@@ -254,7 +256,7 @@ test "invalid port is reported" {
 | G23 | `import { "x" for "test" }` | `import { "x", } for "test"` | `for` 修饰整个 import 块，写在 `}` 之后 |
 | G24 | `fn(x) => x` | `(x) => x` 或 `fn(x) { x }` | 两种 lambda 语法不能混用 |
 | G25 | 用 `Point(...)` 构造普通 struct | `Point::{ ... }` 或期望类型下的 `{ ... }` | `T(...)` 只调用显式定义的构造函数 |
-| G26 | `let m : Map[K, V] = {}` | `Map([])` | 空花括号有歧义（ambiguous_braces） |
+| G26 | `let m : Map[K, V] = {}` | `Map([])` | 空花括号有歧义（ambiguous_braces）；期望类型已知的实参位置 `{}` 合法 |
 | G27 | `fn max_of[T : Compare] (a, b)` | `fn[T : Compare] max_of(...)` | 类型参数在函数名之前 |
 | G28 | `#external type X`（一行） | `#external` 换行 `type X` | 单行是解析错误 |
 | G29 | 假设空 trait 会自动实现 | 显式 `impl Empty for S` | RC2 实测报 E4018 |
@@ -272,7 +274,7 @@ test "invalid port is reported" {
 ## 11. 交付前检查清单
 
 - [ ] `moon check --deny-warn` 通过
-- [ ] `moon test --target all` 通过（或说明只跑了哪些后端）
+- [ ] `moon test --target all` 通过（默认门 off：真库测试跳过；如设 `NOP_PG_LIVE_TESTS=1` 需 PostgreSQL 前置，或说明只跑了哪些后端）
 - [ ] `moon fmt --check` 通过
 - [ ] `moon info` 后 `.mbti` diff 已审
 - [ ] 公共 API 变更有对应文档/测试

@@ -107,14 +107,7 @@ async test "middlewares run in declaration order (first declared outermost)" {
     assert_eq(resp.code, 200)
     serving.cancel()
   })
-  assert_eq(
-    order,
-    [
-      "outer:before",
-      "inner:before",
-      "handler",
-      "inner:after",
-      "outer:after",
-    ],
-  )
+  assert_eq(order, [
+    "outer:before", "inner:before", "handler", "inner:after", "outer:after",
+  ])
 }

@@ -10,18 +10,20 @@
 /// 有界写队列（owner §4 语义规格 3）：capacity 缺省 1000（语料
 /// DEFAULT_WRITE_QUEUE_CAPACITY 同值）；dropped 丢弃计数，drain 不清零（INV-T4）。
 pub(all) struct BoundedWriteQueue {
-  capacity : Int
+  capacity : Int32
   priv buf : Array[TelemetryRow]
   mut dropped : Int64
 }
 
 ///|
 /// 构造（capacity <= 0 显式拒绝：容量必须为正，无隐式钳制）。
-pub fn BoundedWriteQueue::new(capacity : Int) -> Result[BoundedWriteQueue, String] {
+pub fn BoundedWriteQueue::new(
+  capacity : Int32,
+) -> Result[BoundedWriteQueue, String] {
   if capacity <= 0 {
     return Err("BoundedWriteQueue capacity must be positive")
   }
-  Ok({ capacity, buf: [], dropped: 0L })
+  Ok({ capacity, buf: [], dropped: 0L, })
 }
 
 ///|

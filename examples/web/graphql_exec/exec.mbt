@@ -20,14 +20,14 @@ pub(all) struct GqlResponse {
 
 ///|
 fn errors_response(errs : Array[GqlError]) -> GqlResponse {
-  { data: None, errors: errs }
+  { data: None, errors: errs, }
 }
 
 ///|
 fn val_errors_to_gql(errs : Array[ValError]) -> Array[GqlError] {
   let out : Array[GqlError] = []
   for e in errs {
-    out.push({ message: e.message, path: e.path })
+    out.push({ message: e.message, path: e.path, })
   }
   out
 }
@@ -39,17 +39,22 @@ pub async fn execute_query(
   c : &@pgpool.GenericClient,
   doc : @gql.GDocument,
   q : QOperation,
-  reg : ResolverRegistry
-) -> GqlResponse raise {
+  reg : ResolverRegistry,
+) -> GqlResponse {
   if q.op is OpMutation {
-    return errors_response([{ message: "mutation document must run via execute_mutation_tx", path: "" }])
+    return errors_response([
+      {
+        message: "mutation document must run via execute_mutation_tx",
+        path: "",
+      },
+    ])
   }
   let vop = match validate(doc, q) {
     Ok(v) => v
     Err(errs) => return errors_response(val_errors_to_gql(errs))
   }
   let (data, errs) = eval_fields(c, reg, vop.root, None)
-  { data: Some(@vae.VMap(data)), errors: errs }
+  { data: Some(@vae.VMap(data)), errors: errs, }
 }
 
 ///|
@@ -60,10 +65,12 @@ pub async fn execute_mutation_tx(
   pool : @pgpool.Pool,
   doc : @gql.GDocument,
   q : QOperation,
-  reg : ResolverRegistry
-) -> GqlResponse raise {
+  reg : ResolverRegistry,
+) -> GqlResponse {
   if q.op is OpQuery {
-    return errors_response([{ message: "query document must run via execute_query", path: "" }])
+    return errors_response([
+      { message: "query document must run via execute_query", path: "", },
+    ])
   }
   let vop = match validate(doc, q) {
     Ok(v) => v
@@ -72,7 +79,7 @@ pub async fn execute_mutation_tx(
   let outcome = pool.with_transaction(tx => {
     let (data, errs) = eval_fields(tx, reg, vop.root, None)
     if errs.is_empty() {
-      Ok({ data: Some(@vae.VMap(data)), errors: [] })
+      Ok({ data: Some(@vae.VMap(data)), errors: [], })
     } else {
       // 根字段错误 → 整文档回滚（mutation 原子性口径）
       let sb = StringBuilder()
@@ -87,7 +94,10 @@ pub async fn execute_mutation_tx(
   })
   match outcome {
     Ok(resp) => resp
-    Err(msg) => errors_response([{ message: "transaction rolled back: \{msg}", path: "" }])
+    Err(msg) =>
+      errors_response([
+        { message: "transaction rolled back: \{msg}", path: "", },
+      ])
   }
 }
 
@@ -97,8 +107,8 @@ async fn eval_fields(
   c : &@pgpool.GenericClient,
   reg : ResolverRegistry,
   fields : Array[VField],
-  parent : @vae.Value?
-) -> (Map[String, @vae.Value], Array[GqlError]) raise {
+  parent : @vae.Value?,
+) -> (Map[String, @vae.Value], Array[GqlError]) {
   let data : Map[String, @vae.Value] = Map([])
   let errs : Array[GqlError] = []
   for vf in fields {
@@ -118,8 +128,8 @@ async fn eval_field(
   c : &@pgpool.GenericClient,
   reg : ResolverRegistry,
   vf : VField,
-  parent : @vae.Value?
-) -> (@vae.Value, Array[GqlError]) raise {
+  parent : @vae.Value?,
+) -> (@vae.Value, Array[GqlError]) {
   let key = "\{vf.parent_type}.\{vf.name}"
   // 可空 miss 短路：父值为 VNull（可空字段直通）→ 子树整体 VNull、无错误
   match parent {
@@ -133,7 +143,10 @@ async fn eval_field(
         Some(@vae.VMap(m)) =>
           match m.get(vf.name) {
             Some(v) => Ok(v)
-            None => Err("field `\{vf.name}` missing in parent value (no resolver for `\{key}`)")
+            None =>
+              Err(
+                "field `\{vf.name}` missing in parent value (no resolver for `\{key}`)",
+              )
           }
         _ => Err("no resolver registered for `\{key}`")
       }
@@ -145,7 +158,12 @@ async fn eval_field(
         if v is @vae.VNull && is_non_null(vf.field_type) {
           return (
             @vae.VNull,
-            [{ message: "null value on non-null field `\{vf.path}`", path: vf.path }],
+            [
+              {
+                message: "null value on non-null field `\{vf.path}`",
+                path: vf.path,
+              },
+            ],
           )
         }
         return (v, [])
@@ -153,7 +171,7 @@ async fn eval_field(
       // 子选择集：投影到 VMap / VList(VMap)
       match project(c, reg, v, vf.children) {
         Ok(projected) => (projected, [])
-        Err(msg) => (@vae.VNull, [{ message: msg, path: vf.path }])
+        Err(msg) => (@vae.VNull, [{ message: msg, path: vf.path, }])
       }
     }
     Err(msg) => {
@@ -162,7 +180,7 @@ async fn eval_field(
       } else {
         msg
       }
-      (@vae.VNull, [{ message, path: vf.path }])
+      (@vae.VNull, [{ message, path: vf.path, }])
     }
   }
 }
@@ -174,8 +192,8 @@ async fn project(
   c : &@pgpool.GenericClient,
   reg : ResolverRegistry,
   v : @vae.Value,
-  children : Array[VField]
-) -> Result[@vae.Value, String] raise {
+  children : Array[VField],
+) -> Result[@vae.Value, String] {
   match v {
     // null 直通：可空 miss 的子树整体 VNull（无错误）
     @vae.VNull => Ok(@vae.VNull)
@@ -214,7 +232,7 @@ async fn project(
 pub fn check_root_resolvers(
   doc : @gql.GDocument,
   q : QOperation,
-  reg : ResolverRegistry
+  reg : ResolverRegistry,
 ) -> Array[ValError] {
   match validate(doc, q) {
     Err(errs) => errs
@@ -223,7 +241,7 @@ pub fn check_root_resolvers(
       for vf in vop.root {
         let key = "\{vf.parent_type}.\{vf.name}"
         if reg.lookup(key) is None {
-          errs.push({ path: vf.path, message: "unregistered resolver: \{key}" })
+          errs.push({ path: vf.path, message: "unregistered resolver: \{key}", })
         }
       }
       errs

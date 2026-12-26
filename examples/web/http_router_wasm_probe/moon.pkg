@@ -12,8 +12,13 @@
 //   import { "moonbitlang/core/async", "moonbitlang/core/async/http",
 //            "moonbitlang/core/async/io" }
 //   options(targets: { "http_router.mbt": ["native"], "http_router_test.mbt": ["native"] })
+
+// This package exists to package the vendored corpus source for probe builds
+// on native + classic wasm (the same live-I/O chain as minimal_http).
+supported_targets = "native+wasm"
+
 import {
-  "moonbitlang/core/async" @async,
-  "moonbitlang/core/async/http" @http,
-  "moonbitlang/core/async/io" @io,
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http",
+  "moonbitlang/core/async/io",
 }

@@ -46,8 +46,8 @@ pub(all) struct OrderItem {
 /// LIMIT/OFFSET 子句（offset 允许为 0 表示未给出）
 #derive(Eq, Debug)
 pub(all) struct Limit {
-  limit : Int
-  offset : Int
+  limit : Int32
+  offset : Int32
 }
 
 ///|

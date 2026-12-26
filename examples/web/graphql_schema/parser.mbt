@@ -17,7 +17,7 @@ pub(all) enum ParseErrKind {
 pub(all) struct ParseError {
   kind : ParseErrKind
   message : String
-  pos : Int
+  pos : Int32
 }
 
 ///|
@@ -30,13 +30,18 @@ pub(all) struct ParseOutcome {
 ///|
 priv struct Parser {
   toks : Array[Tok]
-  mut pos : Int
+  mut pos : Int32
   errs : Array[ParseError]
 }
 
 ///|
-fn Parser::report(self : Parser, kind : ParseErrKind, message : String, pos : Int) -> Unit {
-  self.errs.push(ParseError::{ kind, message, pos })
+fn Parser::report(
+  self : Parser,
+  kind : ParseErrKind,
+  message : String,
+  pos : Int32,
+) -> Unit {
+  self.errs.push(ParseError::{ kind, message, pos, })
 }
 
 ///|
@@ -49,7 +54,7 @@ fn Parser::peek(self : Parser) -> Token {
 }
 
 ///|
-fn Parser::peek_pos(self : Parser) -> Int {
+fn Parser::peek_pos(self : Parser) -> Int32 {
   if self.pos < self.toks.length() {
     self.toks[self.pos].pos
   } else {
@@ -179,7 +184,7 @@ fn Parser::parse_arg(self : Parser) -> GArg {
     self.advance()
     default = Some(self.parse_default())
   }
-  { name, arg_type: t, default }
+  { name, arg_type: t, default, }
 }
 
 ///|
@@ -195,7 +200,11 @@ fn Parser::parse_field(self : Parser) -> GField {
       args.push(self.parse_arg())
       // 进度保证：错误分支可能不消耗 token（如 TIllegal），强制前进防死循环
       if self.pos == before {
-        self.report(UnexpectedToken, "argument 解析无进展", self.peek_pos())
+        self.report(
+          UnexpectedToken,
+          "argument 解析无进展",
+          self.peek_pos(),
+        )
         self.advance()
       }
       if self.peek() == TComma {
@@ -206,7 +215,7 @@ fn Parser::parse_field(self : Parser) -> GField {
   }
   ignore(self.expect(TColon, ":"))
   let t = self.parse_type()
-  { name, args, field_type: t }
+  { name, args, field_type: t, }
 }
 
 ///|
@@ -217,25 +226,37 @@ fn Parser::parse_typedef(self : Parser) -> GTypeDef {
   let fields : Array[GField] = []
   // implements/interface 在 type 名后即拒绝（§2.3 排除清单），先于 `{` 期望
   if self.peek() == TIdent("implements") || self.peek() == TIdent("interface") {
-    self.report(UnexpectedToken, "白名单外语法: implements/interface（排除清单 §2.3）", self.peek_pos())
+    self.report(
+      UnexpectedToken,
+      "白名单外语法: implements/interface（排除清单 §2.3）",
+      self.peek_pos(),
+    )
     self.sync_to_def()
-    return { name, fields }
+    return { name, fields, }
   }
   if self.expect(TLCurly, "{") == false {
     self.sync_to_def()
-    return { name, fields }
+    return { name, fields, }
   }
   while self.peek() != TRCurly && self.peek() != TEOF {
     match self.peek() {
       TIdent("implements") => {
-        self.report(UnexpectedToken, "白名单外语法: implements（排除清单 §2.3）", self.peek_pos())
+        self.report(
+          UnexpectedToken,
+          "白名单外语法: implements（排除清单 §2.3）",
+          self.peek_pos(),
+        )
         self.sync_to_def()
-        return { name, fields }
+        return { name, fields, }
       }
       TIdent("interface") => {
-        self.report(UnexpectedToken, "白名单外语法: interface（排除清单 §2.3）", self.peek_pos())
+        self.report(
+          UnexpectedToken,
+          "白名单外语法: interface（排除清单 §2.3）",
+          self.peek_pos(),
+        )
         self.sync_to_def()
-        return { name, fields }
+        return { name, fields, }
       }
       _ => {
         let before = self.pos
@@ -252,7 +273,7 @@ fn Parser::parse_typedef(self : Parser) -> GTypeDef {
     }
   }
   ignore(self.expect(TRCurly, "}"))
-  { name, fields }
+  { name, fields, }
 }
 
 ///|
@@ -263,7 +284,7 @@ fn Parser::parse_enumdef(self : Parser) -> GEnumDef {
   let values : Array[String] = []
   if self.expect(TLCurly, "{") == false {
     self.sync_to_def()
-    return { name, values }
+    return { name, values, }
   }
   while self.peek() != TRCurly && self.peek() != TEOF {
     match self.peek() {
@@ -279,7 +300,7 @@ fn Parser::parse_enumdef(self : Parser) -> GEnumDef {
     }
   }
   ignore(self.expect(TRCurly, "}"))
-  { name, values }
+  { name, values, }
 }
 
 ///|
@@ -289,9 +310,7 @@ fn Parser::parse_document(self : Parser) -> GDocument {
   let defs : Array[GDef] = []
   while self.peek() != TEOF {
     match self.peek() {
-      TIllegal => {
-        self.advance()
-      }
+      TIllegal => self.advance()
       TIdent("type") => defs.push(DType(self.parse_typedef()))
       TIdent("enum") => defs.push(DEnum(self.parse_enumdef()))
       TIdent(other) => {
@@ -304,13 +323,17 @@ fn Parser::parse_document(self : Parser) -> GDocument {
         self.sync_to_def()
       }
       _ => {
-        self.report(UnexpectedToken, "定义首（type/enum）", self.peek_pos())
+        self.report(
+          UnexpectedToken,
+          "定义首（type/enum）",
+          self.peek_pos(),
+        )
         self.advance()
         self.sync_to_def()
       }
     }
   }
-  GDocument::{ defs }
+  GDocument::{ defs, }
 }
 
 ///|
@@ -319,12 +342,8 @@ fn Parser::parse_document(self : Parser) -> GDocument {
 pub fn parse(src : String) -> ParseOutcome {
   let errs : Array[ParseError] = []
   let toks = lex(src, errs)
-  let p = Parser::{ toks, pos: 0, errs }
+  let p = Parser::{ toks, pos: 0, errs, }
   let doc = p.parse_document()
-  let ast = if errs.is_empty() {
-    Some(doc)
-  } else {
-    None
-  }
-  { ast, errors: errs }
+  let ast = if errs.is_empty() { Some(doc) } else { None }
+  { ast, errors: errs, }
 }

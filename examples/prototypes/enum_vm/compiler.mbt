@@ -12,7 +12,7 @@ pub fn compile(e : Expr) -> Array[Instr] raise EvalError {
 }
 
 ///|
-fn patch_jump(code : Array[Instr], at : Int, to : Int) -> Unit {
+fn patch_jump(code : Array[Instr], at : Int32, to : Int32) -> Unit {
   code[at] = match code[at] {
     Jump(_) => Jump(to)
     JumpIfFalse(_) => JumpIfFalse(to)

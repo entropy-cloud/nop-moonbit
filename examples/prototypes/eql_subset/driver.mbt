@@ -14,11 +14,11 @@ pub(all) enum DriverEvent {
 ///|
 /// Driver trait：with_tx 作用域内 execute（W-3 底座面）
 pub trait Driver {
-  begin(Self) -> Unit
-  commit(Self) -> Unit
-  rollback(Self) -> Unit
-  execute(Self, SqlDesc) -> Int
-  events(Self) -> Array[DriverEvent]
+  fn begin(Self) -> Unit
+  fn commit(Self) -> Unit
+  fn rollback(Self) -> Unit
+  fn execute(Self, SqlDesc) -> Int32
+  fn events(Self) -> Array[DriverEvent]
 }
 
 ///|
@@ -30,32 +30,32 @@ pub struct MockDriver {
 
 ///|
 pub fn MockDriver::new() -> MockDriver {
-  { log: [] }
+  { log: [], }
 }
 
 ///|
-impl Driver for MockDriver with begin(self) -> Unit {
+impl Driver for MockDriver with fn begin(self) -> Unit {
   self.log.push(TxBegin)
 }
 
 ///|
-impl Driver for MockDriver with commit(self) -> Unit {
+impl Driver for MockDriver with fn commit(self) -> Unit {
   self.log.push(TxCommit)
 }
 
 ///|
-impl Driver for MockDriver with rollback(self) -> Unit {
+impl Driver for MockDriver with fn rollback(self) -> Unit {
   self.log.push(TxRollback)
 }
 
 ///|
-impl Driver for MockDriver with execute(self, desc : SqlDesc) -> Int {
+impl Driver for MockDriver with fn execute(self, desc : SqlDesc) -> Int32 {
   self.log.push(Exec(desc))
   1
 }
 
 ///|
-impl Driver for MockDriver with events(self) -> Array[DriverEvent] {
+impl Driver for MockDriver with fn events(self) -> Array[DriverEvent] {
   self.log
 }
 
@@ -73,10 +73,8 @@ pub fn with_tx(d : &Driver, body : () -> Unit raise Error) -> Unit raise Error {
 ///|
 test "with_tx 正常路径记录 begin→execute→commit 顺序" {
   let d = MockDriver::new()
-  let desc = SqlDesc::{ sql: "SELECT 1", values: [] }
-  with_tx(d, fn() {
-    let _rows = Driver::execute(d, desc)
-  }) catch {
+  let desc = SqlDesc::{ sql: "SELECT 1", values: [], }
+  try with_tx(d, fn() { let _rows = Driver::execute(d, desc) }) catch {
     _ => fail("unexpected error")
   } noraise {
     _ => ()

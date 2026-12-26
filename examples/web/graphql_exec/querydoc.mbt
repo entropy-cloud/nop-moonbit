@@ -42,7 +42,7 @@ pub fn parse_query_doc(src : String) -> DocOutcome {
   for e in errs {
     return reject(e.message, e.pos)
   }
-  let p = DocParser::{ toks, i: 0 }
+  let p = DocParser::{ toks, i: 0, }
   match p.parse_operation() {
     Ok(op) => DocOk(op)
     Err((msg, pos)) => reject(msg, pos)
@@ -57,7 +57,7 @@ fn reject(msg : String, pos : Int32) -> DocOutcome {
 ///|
 priv struct DocParser {
   toks : Array[@gql.Tok]
-  mut i : Int
+  mut i : Int32
 }
 
 ///|
@@ -78,7 +78,9 @@ fn DocParser::advance(self : DocParser) -> Unit {
 }
 
 ///|
-fn DocParser::parse_operation(self : DocParser) -> Result[QOperation, (String, Int32)] {
+fn DocParser::parse_operation(
+  self : DocParser,
+) -> Result[QOperation, (String, Int32)] {
   let kw = match self.peek() {
     @gql.TIdent(s) => s
     _ => return Err(("expected `query` or `mutation` keyword", self.pos()))
@@ -86,13 +88,22 @@ fn DocParser::parse_operation(self : DocParser) -> Result[QOperation, (String, I
   let op = match kw {
     "query" => OpQuery
     "mutation" => OpMutation
-    _ => return Err(("expected `query` or `mutation` keyword, got `\{kw}`", self.pos()))
+    _ =>
+      return Err(
+        ("expected `query` or `mutation` keyword, got `\{kw}`", self.pos()),
+      )
   }
   self.advance()
   match self.peek() {
     // 操作名 `query Foo { … }` 不在心形内：显式拒绝
-    @gql.TIdent(_) => return Err(("operation name not supported (heart shape only)", self.pos()))
-    @gql.TLParen => return Err(("variables not supported (fragment/variable excluded)", self.pos()))
+    @gql.TIdent(_) =>
+      return Err(
+        ("operation name not supported (heart shape only)", self.pos()),
+      )
+    @gql.TLParen =>
+      return Err(
+        ("variables not supported (fragment/variable excluded)", self.pos()),
+      )
     @gql.TLCurly => ()
     @gql.TIllegal => return Err((illegal_message(), self.pos()))
     _ => return Err(("expected `{` after operation keyword", self.pos()))
@@ -105,7 +116,7 @@ fn DocParser::parse_operation(self : DocParser) -> Result[QOperation, (String, I
     return Err(("empty selection set", self.pos()))
   }
   match self.peek() {
-    @gql.TEOF => Ok({ op, root })
+    @gql.TEOF => Ok({ op, root, })
     @gql.TIllegal => Err((illegal_message(), self.pos()))
     _ => Err(("trailing content after selection set", self.pos()))
   }
@@ -120,9 +131,9 @@ fn illegal_message() -> String {
 
 ///|
 fn DocParser::parse_selection_set(
-  self : DocParser
+  self : DocParser,
 ) -> Result[Array[QField], (String, Int32)] {
-  guard(self.peek() is @gql.TLCurly) else {
+  guard self.peek() is @gql.TLCurly else {
     return Err(("expected `{`", self.pos()))
   }
   self.advance()
@@ -188,11 +199,13 @@ fn DocParser::parse_field(self : DocParser) -> Result[QField, (String, Int32)] {
   } else {
     []
   }
-  Ok({ name, args, sel })
+  Ok({ name, args, sel, })
 }
 
 ///|
-fn DocParser::parse_value(self : DocParser) -> Result[@gql.GValue, (String, Int32)] {
+fn DocParser::parse_value(
+  self : DocParser,
+) -> Result[@gql.GValue, (String, Int32)] {
   match self.peek() {
     @gql.TInt(v) => {
       self.advance()

@@ -20,6 +20,19 @@ pub fn pg_url() -> String {
 }
 
 ///|
+/// Environment gate for the real-PostgreSQL tests (ISS-0001 / V-03): the live
+/// tests only run when `NOP_PG_LIVE_TESTS` is exactly `1`. With the gate off
+/// they return before any connection work, so default `moon test --target all`
+/// never opens a socket (no DNS, no pool, no hang against a non-PostgreSQL
+/// listener on 5432).
+pub fn pg_live_tests_enabled() -> Bool {
+  match @env.get_env_var("NOP_PG_LIVE_TESTS") {
+    Some("1") => true
+    _ => false
+  }
+}
+
+///|
 /// Pool config for the resolved URL (`ssl_mode = Disable` REQUIRED, W7 §1.2).
 pub fn pool_config(url : String) -> @pgpool.Config raise {
   let target = parse_pg_url(url)
@@ -38,38 +51,41 @@ pub fn pool_config(url : String) -> @pgpool.Config raise {
 pub fn parse_pg_url(url : String) -> PgTarget raise {
   let prefix = "postgres://"
   let segs : Array[StringView] = url.split(prefix).collect()
-  guard(segs.length() == 2) else {
-    raise GqlExecError::Invalid("PG_EXEC_URL must start with postgres://, got: \{url}")
+  guard segs.length() == 2 else {
+    raise GqlExecError::Invalid(
+      "PG_EXEC_URL must start with postgres://, got: \{url}",
+    )
   }
   let rest = segs[1]
   let at_parts : Array[StringView] = rest.split("@").collect()
-  guard(at_parts.length() == 2) else {
-    raise GqlExecError::Invalid("PG_EXEC_URL must be postgres://user@host:port/db, got: \{url}")
+  guard at_parts.length() == 2 else {
+    raise GqlExecError::Invalid(
+      "PG_EXEC_URL must be postgres://user@host:port/db, got: \{url}",
+    )
   }
   let user = at_parts[0].to_owned()
   let colon_parts : Array[StringView] = at_parts[1].split(":").collect()
-  guard(colon_parts.length() == 2) else {
-    raise GqlExecError::Invalid("PG_EXEC_URL must be postgres://user@host:port/db, got: \{url}")
+  guard colon_parts.length() == 2 else {
+    raise GqlExecError::Invalid(
+      "PG_EXEC_URL must be postgres://user@host:port/db, got: \{url}",
+    )
   }
   let host = colon_parts[0].to_owned()
   let slash_parts : Array[StringView] = colon_parts[1].split("/").collect()
-  guard(slash_parts.length() == 2) else {
-    raise GqlExecError::Invalid("PG_EXEC_URL must be postgres://user@host:port/db, got: \{url}")
+  guard slash_parts.length() == 2 else {
+    raise GqlExecError::Invalid(
+      "PG_EXEC_URL must be postgres://user@host:port/db, got: \{url}",
+    )
   }
   let mut port = 0
   let digits = slash_parts[0].to_owned()
   for ch in digits {
-    guard(ch >= '0' && ch <= '9') else {
+    guard ch >= '0' && ch <= '9' else {
       raise GqlExecError::Invalid("bad port in PG_EXEC_URL: \{url}")
     }
     port = port * 10 + (ch.to_int() - '0'.to_int())
   }
-  {
-    user,
-    host,
-    port,
-    database: slash_parts[1].to_owned(),
-  }
+  { user, host, port, database: slash_parts[1].to_owned(), }
 }
 
 ///|
@@ -83,10 +99,7 @@ pub(all) struct PgTarget {
 ///|
 /// Open a pool, wait for readiness, run `body`, then close (W7 with_pool 同款;
 /// standalone async 任务组与 postgres 同源调度器, W7 §8.1).
-pub async fn[T] with_pool(
-  url : String,
-  body : async (@pgpool.Pool) -> T raise,
-) -> T raise {
+pub async fn[T] with_pool(url : String, body : async (@pgpool.Pool) -> T) -> T {
   let (pool, executor) = @pgpool.Pool::create(pool_config(url))
   let cell : Array[T] = []
   @async.with_task_group(group => {

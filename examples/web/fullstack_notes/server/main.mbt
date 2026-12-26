@@ -18,18 +18,19 @@
 /// cross-scheduler I/O primitive — so this example keeps the in-memory stub
 /// source from @notes.
 
+///|
 /// Prod port: warren dev overrides it via WARREN_PORT inside @server_rbt.
 #warnings("-alert_experimental")
-const DEFAULT_PORT : Int = 4300
+const DEFAULT_PORT : Int32 = 4300
 
 ///|
 fn server_port() -> UInt16 {
   match @env.get_env_var("NOTES_PORT") {
     Some(text) => {
-      let parsed : UInt? = try Some(@string.parse_uint(text)) catch { _ => None }
-      parsed.map(fn(value : UInt) { value.to_uint16() }).unwrap_or(
-        DEFAULT_PORT.to_uint16(),
-      )
+      let parsed : UInt32? = Some(@string.parse_uint(text)) catch { _ => None }
+      parsed
+      .map(fn(value : UInt32) { value.to_uint16() })
+      .unwrap_or(DEFAULT_PORT.to_uint16())
     }
     None => DEFAULT_PORT.to_uint16()
   }
@@ -37,7 +38,7 @@ fn server_port() -> UInt16 {
 
 ///|
 #warnings("-alert_experimental")
-async fn main raise {
+async fn main {
   let dist = @core_path.Path(@env.args()[0]).resolve().dirname()
   // Warren bundle integration (installed warren flow, "server" template):
   // `warren build --bundle` embeds the static assets into the executable via
@@ -47,16 +48,10 @@ async fn main raise {
   let bundle = if dev { None } else { @bundle.open_self() }
   let assets = match bundle {
     Some(files) =>
-      Some(
-        async fn(rel_path : String) -> Bytes? { files.read(rel_path) },
-      )
+      Some(async fn(rel_path : String) -> Bytes? { files.read(rel_path) })
     None => None
   }
-  defer {
-    if bundle is Some(files) {
-      files.close()
-    }
-  }
+  defer (if bundle is Some(files) { files.close() })
   let server = @server_rbt.Server(
     api=api_module(),
     component=@notes.notes_page,

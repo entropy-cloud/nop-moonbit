@@ -5,14 +5,14 @@
 #derive(Eq, Debug)
 pub(all) struct Dec {
   unscaled : Int64
-  scale : Int
+  scale : Int32
 }
 
 ///|
 let digit_chars : String = "0123456789"
 
 ///|
-fn pow10(n : Int) -> Int64 {
+fn pow10(n : Int32) -> Int64 {
   let mut r : Int64 = 1
   for _i in 0..<n {
     r = r * 10
@@ -48,18 +48,8 @@ pub fn dec_parse(s : String) -> Dec? {
   let len = s.length()
   for i in 0..<len {
     match s.get_char(i) {
-      Some('.') =>
-        if dot {
-          return None
-        } else {
-          dot = true
-        }
-      Some('-') =>
-        if i != 0 {
-          return None
-        } else {
-          digits = digits + "-"
-        }
+      Some('.') => if dot { return None } else { dot = true }
+      Some('-') => if i != 0 { return None } else { digits = digits + "-" }
       Some(c) if c >= '0' && c <= '9' => {
         digits = digits + c.to_string()
         if dot {
@@ -70,7 +60,7 @@ pub fn dec_parse(s : String) -> Dec? {
     }
   }
   match int64_from_digits(digits) {
-    Some(u) => Some(Dec::{ unscaled: u, scale })
+    Some(u) => Some(Dec::{ unscaled: u, scale, })
     None => None
   }
 }
@@ -95,7 +85,7 @@ pub fn dec_to_string(d : Dec) -> String {
     for j in 0..<d.scale {
       let k = d.scale - j
       let p = pow10(k - 1)
-      let digit = (rem / p) % 10
+      let digit = rem / p % 10
       match digit_chars.get_char(digit.to_int()) {
         Some(c) => sb.write_char(c)
         None => sb.write_char('?')
@@ -120,7 +110,7 @@ fn dec_aligned(a : Dec, b : Dec) -> (Int64, Int64) {
 
 ///|
 /// 数值比较：compareTo 语义（scale 不敏感）
-pub fn dec_compare(a : Dec, b : Dec) -> Int {
+pub fn dec_compare(a : Dec, b : Dec) -> Int32 {
   let (ua, ub) = dec_aligned(a, b)
   if ua < ub {
     -1
@@ -136,7 +126,7 @@ pub fn dec_compare(a : Dec, b : Dec) -> Int {
 pub fn dec_add(a : Dec, b : Dec) -> Dec {
   let (ua, ub) = dec_aligned(a, b)
   let scale = if a.scale > b.scale { a.scale } else { b.scale }
-  Dec::{ unscaled: ua + ub, scale }
+  Dec::{ unscaled: ua + ub, scale, }
 }
 
 ///|
@@ -144,13 +134,13 @@ pub fn dec_add(a : Dec, b : Dec) -> Dec {
 pub fn dec_sub(a : Dec, b : Dec) -> Dec {
   let (ua, ub) = dec_aligned(a, b)
   let scale = if a.scale > b.scale { a.scale } else { b.scale }
-  Dec::{ unscaled: ua - ub, scale }
+  Dec::{ unscaled: ua - ub, scale, }
 }
 
 ///|
 /// 乘法：scale 为两者之和（BigDecimal.multiply 语义）
 pub fn dec_mul(a : Dec, b : Dec) -> Dec {
-  Dec::{ unscaled: a.unscaled * b.unscaled, scale: a.scale + b.scale }
+  Dec::{ unscaled: a.unscaled * b.unscaled, scale: a.scale + b.scale, }
 }
 
 ///|
@@ -197,19 +187,19 @@ fn div_half_even(num : Int64, den : Int64) -> Int64 {
 
 ///|
 /// 除法：结果舍入到目标 scale，HALF_UP（等价 BigDecimal.divide(bd, scale, RoundingMode.HALF_UP)）
-pub fn dec_div(a : Dec, b : Dec, scale~ : Int) -> Dec {
+pub fn dec_div(a : Dec, b : Dec, scale~ : Int32) -> Dec {
   // a/b = a.unscaled * 10^b.scale / (b.unscaled * 10^a.scale)，再放大 10^scale
   let num = a.unscaled * pow10(b.scale) * pow10(scale)
   let den = b.unscaled * pow10(a.scale)
-  Dec::{ unscaled: div_half_up(num, den), scale }
+  Dec::{ unscaled: div_half_up(num, den), scale, }
 }
 
 ///|
 /// 除法：结果舍入到目标 scale，HALF_EVEN（等价 divide(bd, scale, RoundingMode.HALF_EVEN)）
-pub fn dec_div_half_even(a : Dec, b : Dec, scale~ : Int) -> Dec {
+pub fn dec_div_half_even(a : Dec, b : Dec, scale~ : Int32) -> Dec {
   let num = a.unscaled * pow10(b.scale) * pow10(scale)
   let den = b.unscaled * pow10(a.scale)
-  Dec::{ unscaled: div_half_even(num, den), scale }
+  Dec::{ unscaled: div_half_even(num, den), scale, }
 }
 
 ///|
@@ -258,7 +248,7 @@ pub fn promote(a : Value, b : Value) -> NumKind? {
 /// Value → Dec（VInt 提升 scale=0；非数值 None）
 pub fn to_dec(v : Value) -> Dec? {
   match v {
-    VInt(i) => Some(Dec::{ unscaled: i, scale: 0 })
+    VInt(i) => Some(Dec::{ unscaled: i, scale: 0, })
     VDec(d) => Some(d)
     _ => None
   }
@@ -284,14 +274,15 @@ pub fn value_add(a : Value, b : Value) -> Value? {
 
 ///|
 /// 数值比较：数值按提升后 compareTo；字符串按字典序；不可比 → None
-pub fn value_compare(a : Value, b : Value) -> Int? {
+pub fn value_compare(a : Value, b : Value) -> Int32? {
   match (a, b) {
     (VStr(x), VStr(y)) => Some(if x < y { -1 } else if x > y { 1 } else { 0 })
     _ =>
       match promote(a, b) {
         Some(KInt) =>
           match (a, b) {
-            (VInt(x), VInt(y)) => Some(if x < y { -1 } else if x > y { 1 } else { 0 })
+            (VInt(x), VInt(y)) =>
+              Some(if x < y { -1 } else if x > y { 1 } else { 0 })
             _ => None
           }
         Some(KDec) =>
@@ -352,7 +343,7 @@ pub fn Value::to_json(self : Value) -> Json {
 
 ///|
 fn dec_to_double(d : Dec) -> Double {
-  (d.unscaled.to_double()) / (pow10(d.scale).to_double())
+  d.unscaled.to_double() / pow10(d.scale).to_double()
 }
 
 ///|
@@ -371,7 +362,7 @@ fn number_from_text(s : String, d : Double) -> Value {
   if has_frac {
     match dec_parse(s) {
       Some(dec) => VDec(dec)
-      None => VDec(Dec::{ unscaled: (d * 1000000.0).to_int64(), scale: 6 })
+      None => VDec(Dec::{ unscaled: (d * 1000000.0).to_int64(), scale: 6, })
     }
   } else {
     match int64_from_digits(s) {
@@ -414,7 +405,9 @@ pub fn value_from_json(j : Json) -> Value {
 ///|
 /// JSON 文本 → Value → JSON 文本 完整往返
 pub fn json_round_trip(text : String) -> String raise Error {
-  value_from_json(@json.parse(text, preserve_number_repr=true)).to_json().stringify()
+  value_from_json(@json.parse(text, preserve_number_repr=true))
+  .to_json()
+  .stringify()
 }
 
 ///|
@@ -442,7 +435,7 @@ test "dec 定点解析与字符串往返（100 组含负数/多位小数/前导�
   }
   assert_eq(dec_to_string(dec_parse("123.45").unwrap()), "123.45")
   assert_eq(dec_to_string(dec_parse("-0.5").unwrap()), "-0.5")
-  assert_eq(dec_to_string(Dec::{ unscaled: 1500, scale: 2 }), "15.00")
+  assert_eq(dec_to_string(Dec::{ unscaled: 1500, scale: 2, }), "15.00")
 }
 
 ///|
@@ -455,7 +448,10 @@ test "定点四则运算与对齐" {
   // scale 不同的对齐加法
   let c = dec_parse("1").unwrap()
   assert_eq(dec_to_string(dec_add(a, c)), "2.50")
-  assert_eq(dec_compare(dec_parse("1.0").unwrap(), dec_parse("1.00").unwrap()), 0)
+  assert_eq(
+    dec_compare(dec_parse("1.0").unwrap(), dec_parse("1.00").unwrap()),
+    0,
+  )
 }
 
 ///|
@@ -494,7 +490,10 @@ test "HALF_EVEN 银行家舍入差分 vs HALF_UP" {
   let one_two_four = dec_parse("0.124").unwrap()
   let one = dec_parse("1").unwrap()
   assert_eq(dec_to_string(dec_div(one_two_four, one, scale=2)), "0.12")
-  assert_eq(dec_to_string(dec_div_half_even(one_two_four, one, scale=2)), "0.12")
+  assert_eq(
+    dec_to_string(dec_div_half_even(one_two_four, one, scale=2)),
+    "0.12",
+  )
   let one_two_six = dec_parse("0.126").unwrap()
   assert_eq(dec_to_string(dec_div(one_two_six, one, scale=2)), "0.13")
   assert_eq(dec_to_string(dec_div_half_even(one_two_six, one, scale=2)), "0.13")
@@ -587,7 +586,7 @@ test "scale 保留输出与长整型精确输出（2^53+1 repr）" {
   let text = big.to_json().stringify()
   assert_eq(text, "9007199254740993")
   assert_eq(value_from_json(@json.parse(text, preserve_number_repr=true)), big)
-  let d : Value = VDec(Dec::{ unscaled: 100, scale: 2 })
+  let d : Value = VDec(Dec::{ unscaled: 100, scale: 2, })
   assert_eq(d.to_json().stringify(), "1.00")
 }
 

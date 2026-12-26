@@ -36,7 +36,7 @@ impl @client.ToSql for DecText with fn to_sql(self, _, buf) {
 }
 
 ///|
-const NUMERIC_OID : UInt = 1700U
+const NUMERIC_OID : UInt32 = 1700U
 
 ///|
 /// FromSql carrier for PostgreSQL `numeric` (oid 1700): no builtin codec
@@ -63,25 +63,25 @@ impl @client.FromSql for NumericDec with fn from_sql(_, format, raw) {
     @client.WireFormat::Text => {
       let text = @utf8.decode(raw)
       match @vae.dec_parse(text) {
-        Some(d) => { value: d }
+        Some(d) => { value: d, }
         None => raise PgCrudError::Invalid("bad numeric text: \{text}")
       }
     }
-    @client.WireFormat::Binary => { value: numeric_binary_to_dec(raw) }
+    @client.WireFormat::Binary => { value: numeric_binary_to_dec(raw), }
   }
 }
 
 ///|
 fn numeric_binary_to_dec(raw : BytesView) -> @vae.Dec raise {
-  fn u16_at(pos : Int) -> Int {
+  fn u16_at(pos : Int32) -> Int32 {
     raw[pos].to_int() * 256 + raw[pos + 1].to_int()
   }
 
-  fn group_text(group : Int, first : Bool) -> String {
+  fn group_text(group : Int32, first : Bool) -> String {
     // one base-10000 group → decimal digits; no leading zeros except "0"
     let d0 = group / 1000
-    let d1 = (group / 100) % 10
-    let d2 = (group / 10) % 10
+    let d1 = group / 100 % 10
+    let d2 = group / 10 % 10
     let d3 = group % 10
     if first {
       let sb = StringBuilder()
@@ -111,14 +111,10 @@ fn numeric_binary_to_dec(raw : BytesView) -> @vae.Dec raise {
   // the standard numeric binary header.
   let ndigits = u16_at(0)
   let weight_raw = u16_at(2)
-  let weight = if weight_raw >= 32768 {
-    weight_raw - 65536
-  } else {
-    weight_raw
-  }
+  let weight = if weight_raw >= 32768 { weight_raw - 65536 } else { weight_raw }
   let sign = u16_at(4)
   let dscale = u16_at(6)
-  let digits : Array[Int] = []
+  let digits : Array[Int32] = []
   for i in 0..<ndigits {
     digits.push(u16_at(8 + i * 2))
   }
@@ -133,7 +129,7 @@ fn numeric_binary_to_dec(raw : BytesView) -> @vae.Dec raise {
   let first_len = chars.length() - (ndigits - 1) * 4
   let point = 4 * weight + first_len
   let total = chars.length()
-  fn take(range_start : Int, range_end : Int) -> String {
+  fn take(range_start : Int32, range_end : Int32) -> String {
     // chars of mantissa in [range_start, range_end); out-of-range → '0'
     let sb = StringBuilder()
     for i in range_start..<range_end {
@@ -145,11 +141,7 @@ fn numeric_binary_to_dec(raw : BytesView) -> @vae.Dec raise {
     }
     sb.to_string()
   }
-  let int_part = if point <= 0 {
-    "0"
-  } else {
-    take(0, point)
-  }
+  let int_part = if point <= 0 { "0" } else { take(0, point) }
   let frac_sb = StringBuilder()
   let mut frac_len = 0
   while frac_len < dscale {
@@ -161,11 +153,7 @@ fn numeric_binary_to_dec(raw : BytesView) -> @vae.Dec raise {
     }
     frac_len += 1
   }
-  let sign_str = if sign == 0x4000 {
-    "-"
-  } else {
-    ""
-  }
+  let sign_str = if sign == 0x4000 { "-" } else { "" }
   let text = if dscale > 0 {
     "\{sign_str}\{int_part}.\{frac_sb.to_string()}"
   } else {
@@ -173,13 +161,20 @@ fn numeric_binary_to_dec(raw : BytesView) -> @vae.Dec raise {
   }
   match @vae.dec_parse(text) {
     Some(d) => d
-    None => raise PgCrudError::Invalid("numeric binary decode produced bad text: \{text}")
+    None =>
+      raise PgCrudError::Invalid(
+        "numeric binary decode produced bad text: \{text}",
+      )
   }
 }
 
 ///|
 /// Build a Select over the users table filtered by age/balance bound values.
-pub fn build_select(table : String, min_age : Int64, min_balance : @vae.Dec) -> @eql.Select {
+pub fn build_select(
+  table : String,
+  min_age : Int64,
+  min_balance : @vae.Dec,
+) -> @eql.Select {
   {
     distinct: false,
     columns: ["name", "age", "active", "balance"],
@@ -199,7 +194,7 @@ pub fn build_select(table : String, min_age : Int64, min_balance : @vae.Dec) -> 
       ),
     ),
     order_by: [],
-    limit: Some({ limit: 100, offset: 0 }),
+    limit: Some({ limit: 100, offset: 0, }),
   }
 }
 
@@ -237,11 +232,15 @@ pub fn box_value(v : @vae.Value) -> &@client.ToSql raise {
     @vae.VBool(b) => b as &@client.ToSql
     @vae.VInt(i) => i as &@client.ToSql
     @vae.VStr(s) => s as &@client.ToSql
-    @vae.VDec(d) => DecText::{ value: d } as &@client.ToSql
+    @vae.VDec(d) => DecText::{ value: d, } as &@client.ToSql
     @vae.VList(_) =>
-      raise PgCrudError::Invalid("VList boxing unsupported (W3 §6.3 gap ②, W10)")
+      raise PgCrudError::Invalid(
+        "VList boxing unsupported (W3 §6.3 gap ②, W10)",
+      )
     @vae.VMap(_) =>
-      raise PgCrudError::Invalid("VMap boxing unsupported (W3 §6.3 gap ③, W10)")
+      raise PgCrudError::Invalid(
+        "VMap boxing unsupported (W3 §6.3 gap ③, W10)",
+      )
   }
 }
 
@@ -268,7 +267,9 @@ pub fn unbox_to_value(
     }
     @vae.VNull => @vae.VNull
     @vae.VList(_) | @vae.VMap(_) =>
-      raise PgCrudError::Invalid("VList/VMap unboxing unsupported (W3 §6.3 gaps ②③)")
+      raise PgCrudError::Invalid(
+        "VList/VMap unboxing unsupported (W3 §6.3 gaps ②③)",
+      )
   }
 }
 
@@ -280,7 +281,7 @@ pub async fn sqldesc_read_demo(
   table : String,
   min_age : Int64,
   min_balance : @vae.Dec,
-) -> Array[@vae.Value] raise {
+) -> Array[@vae.Value] {
   let sel = build_select(table, min_age, min_balance)
   let desc = @eql.gen_sql(sel, @eql.Dialect::Postgres)
   let dollar_sql = qmarks_to_dollars(desc.sql)
@@ -297,7 +298,7 @@ pub async fn sqldesc_read_demo(
     @vae.VStr(""),
     @vae.VInt(0),
     @vae.VBool(true),
-    @vae.VDec(@vae.Dec::{ unscaled: 0L, scale: 0 }),
+    @vae.VDec(@vae.Dec::{ unscaled: 0L, scale: 0, }),
   ]
   let first = rows[0]
   let out : Array[@vae.Value] = []

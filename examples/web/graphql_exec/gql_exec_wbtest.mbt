@@ -2,6 +2,9 @@
 /// 隔离策略（W7 口径）：每测试唯一表名，先 drop 后 create；跨测试持久数据
 /// 只进专表 `gql_exec_proof`（供 psql 侧独立复核一条 mutation 落库）。
 /// 离线面（parser/validator/registry）不触网；live 面走 with_pool。
+///
+/// Gate（ISS-0001 / V-03）：3 个 live 测试在 `NOP_PG_LIVE_TESTS` ≠ `1` 时于
+/// `with_pool` 之前提前返回；默认 `moon test --target all` 不建任何连接。
 
 ///|
 fn[T] fail(msg : String) -> T raise {
@@ -18,9 +21,10 @@ fn user_schema() -> @gql.GDocument raise {
 
 ///|
 fn nested_schema() -> @gql.GDocument raise {
-  match @gql.parse(
-    "type User { id: Int! name: String! notes: [Note!] } type Note { title: String! } type Query { user(id: Int!): User } type Mutation { noop: Boolean! }",
-  ) {
+  match
+    @gql.parse(
+      "type User { id: Int! name: String! notes: [Note!] } type Note { title: String! } type Query { user(id: Int!): User } type Mutation { noop: Boolean! }",
+    ) {
     { ast: Some(doc), .. } => doc
     _ => fail("nested schema must parse")
   }
@@ -37,9 +41,10 @@ fn parse_ok(src : String) -> QOperation raise {
 ///|
 async test "querydoc parser: heart shape accepted; fragment/variable/alias explicitly rejected" {
   // 正例：query + mutation 心形，含参数与子选择集
-  match parse_query_doc("query { user(id: 1) { id name } users(limit: 2) { id } }") {
+  match
+    parse_query_doc("query { user(id: 1) { id name } users(limit: 2) { id } }") {
     DocOk(op) => {
-      guard(op.op is OpQuery) else { fail("expected query op") }
+      guard op.op is OpQuery else { fail("expected query op") }
       assert_eq(op.root.length(), 2)
       assert_eq(op.root[0].name, "user")
       assert_eq(op.root[0].args.length(), 1)
@@ -48,15 +53,18 @@ async test "querydoc parser: heart shape accepted; fragment/variable/alias expli
     }
     DocErr(msg, pos) => fail("expected ok, got @\{pos}: \{msg}")
   }
-  match parse_query_doc("mutation { createUser(name: \"bob\", age: 3) { id } }") {
+  match
+    parse_query_doc("mutation { createUser(name: \"bob\", age: 3) { id } }") {
     DocOk(op) => {
-      guard(op.op is OpMutation) else { fail("expected mutation op") }
+      guard op.op is OpMutation else { fail("expected mutation op") }
       assert_eq(op.root[0].name, "createUser")
     }
     DocErr(msg, pos) => fail("expected ok, got @\{pos}: \{msg}")
   }
   // 负例 ①：变量（$）→ 词法面 IllegalToken → 显式拒绝
-  assert_true(parse_query_doc("query ($x: Int) { users { id } }") is DocErr(_, _))
+  assert_true(
+    parse_query_doc("query ($x: Int) { users { id } }") is DocErr(_, _),
+  )
   // 负例 ②：fragment spread（...）→ 同路径拒绝
   assert_true(parse_query_doc("query { users { id ...f } }") is DocErr(_, _))
   // 负例 ③：别名（alias: field）→ 选择集上下文显式拒绝
@@ -91,7 +99,8 @@ async test "validator: pos/neg with dotted paths" {
   }
   // 负例 ②：必填参数缺失（user 无 id）
   match validate(schema, parse_ok("query { user { id } }")) {
-    Err(errs) => assert_true(errs[0].message.contains("missing required argument `id`"))
+    Err(errs) =>
+      assert_true(errs[0].message.contains("missing required argument `id`"))
     Ok(_) => fail("missing required arg must fail")
   }
   // 负例 ③：未知参数 + 类型不匹配（id: "str"）
@@ -105,9 +114,13 @@ async test "validator: pos/neg with dotted paths" {
   }
   // 负例 ④：对象字段缺子选择集 / 叶子带子选择集
   assert_true(validate(schema, parse_ok("query { user(id: 1) }")) is Err(_))
-  assert_true(validate(schema, parse_ok("query { user(id: 1) { id { deep } } }")) is Err(_))
+  assert_true(
+    validate(schema, parse_ok("query { user(id: 1) { id { deep } } }"))
+    is Err(_),
+  )
   // 负例 ⑤：嵌套点分路径 user.notes.titel（嵌套对象 schema）
-  match validate(nested, parse_ok("query { user(id: 1) { notes { titel } } }")) {
+  match
+    validate(nested, parse_ok("query { user(id: 1) { notes { titel } } }")) {
     Err(errs) => {
       assert_true(errs[0].message.contains("unknown field"))
       assert_true(errs[0].path.contains("notes"))
@@ -116,7 +129,8 @@ async test "validator: pos/neg with dotted paths" {
   }
   // 正例 3：嵌套对象路径成立
   assert_true(
-    validate(nested, parse_ok("query { user(id: 1) { notes { title } } }")) is Ok(_),
+    validate(nested, parse_ok("query { user(id: 1) { notes { title } } }"))
+    is Ok(_),
   )
 }
 
@@ -143,7 +157,11 @@ async test "check_root_resolvers: fail-closed root反查 + 子对象字段投影
   let reg = ResolverRegistry::new()
   let stub : ResolverFn = fn(_c, _args) { Ok(@vae.VNull) }
   // 未注册任何 resolver → 每个根字段一条 unregistered 错误（fail-closed）
-  let errs = check_root_resolvers(doc, parse_ok("query { user(id: 1) { id } }"), reg)
+  let errs = check_root_resolvers(
+    doc,
+    parse_ok("query { user(id: 1) { id } }"),
+    reg,
+  )
   assert_eq(errs.length(), 1)
   assert_true(errs[0].message.contains("unregistered resolver: Query.user"))
   // 注册 Query.user 后反查通过
@@ -175,6 +193,9 @@ async test "check_root_resolvers: fail-closed root反查 + 子对象字段投影
 
 ///|
 async test "end-to-end query: get + list paging edges over real pool" {
+  if !pg_live_tests_enabled() {
+    return
+  }
   let table = "wb_gql_users_q"
   let schema = user_schema()
   let reg = make_users_registry(table)
@@ -200,7 +221,10 @@ async test "end-to-end query: get + list paging edges over real pool" {
             assert_eq(u.get("name"), Some(@vae.VStr("u0")))
             assert_eq(u.get("age"), Some(@vae.VInt(20L)))
             assert_eq(u.get("active"), Some(@vae.VBool(true)))
-            assert_eq(u.get("balance"), Some(@vae.VDec(@vae.Dec::{ unscaled: 150L, scale: 2 })))
+            assert_eq(
+              u.get("balance"),
+              Some(@vae.VDec(@vae.Dec::{ unscaled: 150L, scale: 2, })),
+            )
           }
           _ => fail("user row missing")
         }
@@ -215,8 +239,13 @@ async test "end-to-end query: get + list paging edges over real pool" {
       _ => fail("data missing")
     }
     // e2e list 分页边界：limit=2 offset=0 → 2 行；offset=4 → 1 行；offset=100 → 空
-    let p1 = execute_query(pool, schema, parse_ok("query { users(limit: 2, offset: 0) { id name } }"), reg)
-    if !(p1.errors.is_empty()) {
+    let p1 = execute_query(
+      pool,
+      schema,
+      parse_ok("query { users(limit: 2, offset: 0) { id name } }"),
+      reg,
+    )
+    if !p1.errors.is_empty() {
       fail("list p1 errors: \{p1.errors[0].path} \{p1.errors[0].message}")
     }
     match p1.data {
@@ -233,7 +262,12 @@ async test "end-to-end query: get + list paging edges over real pool" {
         }
       _ => fail("data missing")
     }
-    let p3 = execute_query(pool, schema, parse_ok("query { users(limit: 2, offset: 4) { id } }"), reg)
+    let p3 = execute_query(
+      pool,
+      schema,
+      parse_ok("query { users(limit: 2, offset: 4) { id } }"),
+      reg,
+    )
     match p3.data {
       Some(@vae.VMap(m)) =>
         match m.get("users") {
@@ -242,7 +276,12 @@ async test "end-to-end query: get + list paging edges over real pool" {
         }
       _ => fail("data missing")
     }
-    let p_end = execute_query(pool, schema, parse_ok("query { users(limit: 2, offset: 100) { id } }"), reg)
+    let p_end = execute_query(
+      pool,
+      schema,
+      parse_ok("query { users(limit: 2, offset: 100) { id } }"),
+      reg,
+    )
     match p_end.data {
       Some(@vae.VMap(m)) =>
         match m.get("users") {
@@ -252,7 +291,12 @@ async test "end-to-end query: get + list paging edges over real pool" {
       _ => fail("data missing")
     }
     // 校验负例端到端：未知字段 → data None + errors 带 path（不触 resolver）
-    let resp_bad = execute_query(pool, schema, parse_ok("query { user(id: 1) { wat } }"), reg)
+    let resp_bad = execute_query(
+      pool,
+      schema,
+      parse_ok("query { user(id: 1) { wat } }"),
+      reg,
+    )
     assert_true(resp_bad.data is None)
     assert_eq(resp_bad.errors.length(), 1)
     assert_eq(resp_bad.errors[0].path, "user.wat")
@@ -267,6 +311,9 @@ async test "end-to-end query: get + list paging edges over real pool" {
 
 ///|
 async test "mutation: one with_transaction per document; rollback leaves data unchanged" {
+  if !pg_live_tests_enabled() {
+    return
+  }
   let table = "wb_gql_users_m"
   let schema = user_schema()
   let reg = make_users_registry(table)
@@ -282,7 +329,8 @@ async test "mutation: one with_transaction per document; rollback leaves data un
       Some(@vae.VMap(m)) => {
         assert_eq(m.get("deleteUser"), Some(@vae.VBool(true)))
         match m.get("updateUser") {
-          Some(@vae.VMap(u)) => assert_eq(u.get("name"), Some(@vae.VStr("tx-a2")))
+          Some(@vae.VMap(u)) =>
+            assert_eq(u.get("name"), Some(@vae.VStr("tx-a2")))
           _ => fail("updateUser missing")
         }
       }
@@ -296,10 +344,14 @@ async test "mutation: one with_transaction per document; rollback leaves data un
     let doc_rb = "mutation { createUser(name: \"rb\", age: 9) { id } updateUser(id: 424242, name: \"ghost\") { name } }"
     let resp_rb = execute_mutation_tx(pool, schema, parse_ok(doc_rb), reg)
     if !(resp_rb.data is None) {
-      fail("rollback resp should have data=None, errors=\{resp_rb.errors.length()}")
+      fail(
+        "rollback resp should have data=None, errors=\{resp_rb.errors.length()}",
+      )
     }
     if resp_rb.errors.length() != 1 {
-      fail("rollback errors expected 1, got \{resp_rb.errors.length()}: \{resp_rb.errors[0].path} \{resp_rb.errors[0].message}")
+      fail(
+        "rollback errors expected 1, got \{resp_rb.errors.length()}: \{resp_rb.errors[0].path} \{resp_rb.errors[0].message}",
+      )
     }
     assert_true(resp_rb.errors[0].message.contains("transaction rolled back"))
     assert_eq(count_users(pool, table), before)
@@ -309,15 +361,25 @@ async test "mutation: one with_transaction per document; rollback leaves data un
     assert_true(resp_ok2.errors.is_empty())
     assert_eq(count_users(pool, table), before + 1L)
     // query 文档误入 mutation 通道 → 显式拒绝
-    let resp_wrong = execute_mutation_tx(pool, schema, parse_ok("query { users { id } }"), reg)
+    let resp_wrong = execute_mutation_tx(
+      pool,
+      schema,
+      parse_ok("query { users { id } }"),
+      reg,
+    )
     assert_eq(resp_wrong.errors.length(), 1)
-    assert_true(resp_wrong.errors[0].message.contains("must run via execute_query"))
+    assert_true(
+      resp_wrong.errors[0].message.contains("must run via execute_query"),
+    )
     drop_table(pool, table)
   })
 }
 
 ///|
 async test "mutation persists to gql_exec_proof table for psql cross-check" {
+  if !pg_live_tests_enabled() {
+    return
+  }
   let table = "gql_exec_proof"
   let schema = user_schema()
   let reg = make_users_registry(table)
@@ -327,7 +389,9 @@ async test "mutation persists to gql_exec_proof table for psql cross-check" {
     let resp = execute_mutation_tx(
       pool,
       schema,
-      parse_ok("mutation { createUser(name: \"w10-gql-exec-proof\", age: 42, balance: 7.25) { id name } }"),
+      parse_ok(
+        "mutation { createUser(name: \"w10-gql-exec-proof\", age: 42, balance: 7.25) { id name } }",
+      ),
       reg,
     )
     assert_true(resp.errors.is_empty())

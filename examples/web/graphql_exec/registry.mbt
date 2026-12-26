@@ -9,7 +9,10 @@
 /// 每个操作文档一次 with_transaction，文档内全部根 mutation 字段同一事务）；
 /// 二参 = 参数包（schema 校验后的具名 GValue，含默认值回填）；返回 async
 /// Result[Value, String]（Err = 字段级错误，进响应 errors 数组）。
-pub type ResolverFn = async (&@pgpool.GenericClient, Map[String, @gql.GValue]) -> Result[@vae.Value, String] raise
+pub type ResolverFn = async (&@pgpool.GenericClient, Map[String, @gql.GValue]) -> Result[
+  @vae.Value,
+  String,
+]
 
 ///|
 pub(all) struct ResolverRegistry {
@@ -18,7 +21,7 @@ pub(all) struct ResolverRegistry {
 
 ///|
 pub fn ResolverRegistry::new() -> ResolverRegistry {
-  ResolverRegistry::{ resolvers: Map([]) }
+  ResolverRegistry::{ resolvers: Map([]), }
 }
 
 ///|
@@ -27,7 +30,7 @@ pub fn ResolverRegistry::new() -> ResolverRegistry {
 pub fn ResolverRegistry::register(
   self : ResolverRegistry,
   key : String,
-  fn_ : ResolverFn
+  fn_ : ResolverFn,
 ) -> Result[Unit, String] {
   match self.resolvers.get(key) {
     Some(_) => Err("duplicate resolver registration: \{key}")
@@ -40,11 +43,14 @@ pub fn ResolverRegistry::register(
 
 ///|
 /// fail-closed 查表：miss 由 executor 上报字段错误（schema 校验阶段亦反查）。
-pub fn ResolverRegistry::lookup(self : ResolverRegistry, key : String) -> ResolverFn? {
+pub fn ResolverRegistry::lookup(
+  self : ResolverRegistry,
+  key : String,
+) -> ResolverFn? {
   self.resolvers.get(key)
 }
 
 ///|
-pub fn ResolverRegistry::size(self : ResolverRegistry) -> Int {
+pub fn ResolverRegistry::size(self : ResolverRegistry) -> Int32 {
   self.resolvers.length()
 }

@@ -32,7 +32,7 @@ pub(all) struct NotesStore {
 
 ///|
 fn NotesStore::from_seed() -> NotesStore {
-  { items: @notes.stub_notes().iter().collect() }
+  { items: @notes.stub_notes().iter().collect(), }
 }
 
 ///|
@@ -41,7 +41,7 @@ fn NotesStore::list(self : NotesStore) -> Array[@notes.Note] {
 }
 
 ///|
-fn NotesStore::count(self : NotesStore) -> Int {
+fn NotesStore::count(self : NotesStore) -> Int32 {
   self.items.length()
 }
 

@@ -3,9 +3,9 @@
 // can depend on this package without dragging the server-side async stack
 // into the client build (core/async http server has no js backend, W2 §1.5).
 import {
-  "moonbit-community/rabbita" @rabbita,
-  "moonbit-community/rabbita/html" @html,
-  "moonbitlang/core/immut/vector" @vector,
+  "moonbit-community/rabbita",
+  "moonbit-community/rabbita/html",
+  "moonbitlang/core/immut/vector",
 }
 
 supported_targets = "js+native+wasm"

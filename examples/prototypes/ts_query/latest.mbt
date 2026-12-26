@@ -9,8 +9,10 @@
 /// 同 device 同 ts 平手取输入序先出现者（stable，INV-T3）；devices 参数限定
 /// 输出面（等价 SQL `device_id in (?, ?, …)`），按 devices 传入序输出，
 /// 无数据的设备跳过、不在 devices 内的行排除。
-pub fn query_latest_batch(rows : Array[TelemetryRow],
-                          devices : Array[String]) -> Array[TelemetryRow] {
+pub fn query_latest_batch(
+  rows : Array[TelemetryRow],
+  devices : Array[String],
+) -> Array[TelemetryRow] {
   let best : Map[String, TelemetryRow] = Map([])
   let best_ts : Map[String, Int64] = Map([])
   for r in rows {

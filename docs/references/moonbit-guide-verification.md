@@ -2,30 +2,33 @@
 
 > 对应 `docs/architecture/moonbit-dev-guide.md` 的规则编号 G1–G30。每条规则给出样例或证据；无法在本地验证的明确标注。
 > 验证环境：`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`，MoonBit 核心库随工具链分发。
-> 本文件的计数是本仓库实测值；其他文档若复制这些数字，必须与本文件一致（不一致时以本文件为准）。
+> 真库测试门控：`examples/web/pg_crud`（9）与 `examples/web/graphql_exec`（3）的 12 个真 PostgreSQL 测试仅在 `NOP_PG_LIVE_TESTS=1` 时执行（前置条件见 `docs/context/project-context.md`）；门 off 时它们在建立任何连接前返回，默认 `moon test --target all` 因此 exit 0。
+> 本文件的计数是本仓库实测值；其他文档若复制这些数字，必须与本文件一致（不一致时以本文件为准）。计数表为**带日期的历史快照**：现行口径以表头日期的实跑为准；引用方必须随数字标注快照日期。
 
-## 验证命令与结果（2026-12-21，本仓库实跑）
+## 验证命令与结果（2026-12-26，本仓库实跑；`NOP_PG_LIVE_TESTS` 未设置）
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
 moon check --deny-warn     # exit 0
-moon build                # exit 0
-moon test --target all    # exit 0
-moon fmt --check          # exit 0
+moon test --target wasm    # exit 0（195 passed）
+moon test --target native  # exit 0（198 passed, 2 unsupported）
 moon run examples/packages/app   # 输出 42
-(cd examples/registry && moon update && moon test)   # 嵌套 module：1 passed（注册表依赖）
 ```
 
-`moon test --target all` 的计数：
+`moon test --target all` 的计数（门 off，2026-12-26 实测；wasm-gc/js 两行为 scoped 实测——`cmd/main` 不含测试，剔除后计数与整仓运行一致；仅后端不支持的包按 `supported_targets` 正常裁剪）：
 
 | 后端 | 结果 |
 | --- | --- |
-| wasm | 32 passed, 0 failed |
-| wasm-gc | 31 passed, 0 failed, 1 unsupported（`async test` 在 wasm-gc 后端被标记 unsupported） |
-| js | 34 passed, 0 failed（含只在 js 后端构建的 `examples/js_interop` 的 2 个用例） |
-| native | 31 passed, 0 failed, 2 unsupported（两个 `test "panic ..."` 用例在 native 后端被标记 unsupported；`examples/c_ffi` 只在 native 构建） |
+| wasm | 195 passed, 0 failed |
+| wasm-gc | 172 passed, 0 failed, 1 unsupported（`async test` 在 wasm-gc 后端被标记 unsupported） |
+| js | 175 passed, 0 failed（含只在 js 后端构建的 `examples/js_interop` 的用例） |
+| native | 198 passed, 0 failed, 2 unsupported（两个 `test "panic ..."` 用例在 native 后端被标记 unsupported；`examples/c_ffi` 只在 native 构建） |
 
-计数以 `docs/input/project-scan.md` 为准（本表同步自该文件）。
+其中含 12 个门控 no-op 的真库测试（pg_crud 9 + graphql_exec 3 live，门 off 时立即返回）；置 `NOP_PG_LIVE_TESTS=1` 并满足 `docs/context/project-context.md` 的 PostgreSQL 前置条件后才真连库。
+
+**快照口径**：上表为 2026-12-26 迁移前快照。2026-12-26 porting_verify 20 包（157 个内联测试）入库后整仓计数上移，上表数字不再反映当前树；现行口径以重跑时点的实跑为准（引用方带日期）。
+
+计数权威：本文件（规则→证据映射与验证命令结果的唯一权威）。`docs/input/project-scan.md` 只作输入侧扫描记录，不作为测试计数 owner。
 
 `moon test --target all` 的 exit code 是 0，但 **exit 0 不等于全部执行**：必须同时看 passed/unsupported 计数。
 
@@ -88,4 +91,4 @@ moon run examples/packages/app   # 输出 42
 ## 结论
 
 - 指南中“必须/禁止”的规则里，`foreign_library` 与发布流程仍未验证，指南中标注 `[U]`；G21（注册表依赖）与 C FFI / `native-stub` 已分别由 `examples/registry`、`examples/c_ffi` 验证。其余规则有通过样例或编译器反例。
-- 后端差异是真实存在的：`panic` 期望测试在 native 上不被支持、`async test` 在 wasm-gc 上不被支持，但 `moon test --target all` 仍然 exit 0；因此“全绿”必须同时看计数与 unsupported。
+- 后端差异是真实存在的：`panic` 期望测试在 native 上不被支持、`async test` 在 wasm-gc 上不被支持，但 `moon test --target all` 在 `NOP_PG_LIVE_TESTS` 未设置（门 off，真库测试不建连接跳过）时仍然 exit 0；因此“全绿”必须同时看计数与 unsupported。

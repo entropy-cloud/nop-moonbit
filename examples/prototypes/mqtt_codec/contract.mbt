@@ -69,34 +69,37 @@ test "① publish round-trip qos0/qos1" {
 ///|
 /// ① 其余帧型往返恒等：CONNECT/CONNACK/PUBACK/PINGREQ/PINGRESP/DISCONNECT
 test "① other frames round-trip identity" {
-  let e = encode_frame(FConnect({ client_id: "dev-1", keepalive: 60 }))
+  let e = encode_frame(FConnect({ client_id: "dev-1", keepalive: 60, }))
   match e {
-    Ok(b) => match decode_frame(b) {
-      Ok(FConnect(got)) => {
-        assert_eq(got.client_id, "dev-1")
-        assert_eq(got.keepalive, 60)
+    Ok(b) =>
+      match decode_frame(b) {
+        Ok(FConnect(got)) => {
+          assert_eq(got.client_id, "dev-1")
+          assert_eq(got.keepalive, 60)
+        }
+        _ => fail("connect round-trip wrong frame")
       }
-      _ => fail("connect round-trip wrong frame")
-    }
     Err(_) => fail("connect encode failed: Err(..)")
   }
-  let ea = encode_frame(FConnAck({ session_present: false, return_code: 0 }))
+  let ea = encode_frame(FConnAck({ session_present: false, return_code: 0, }))
   match ea {
-    Ok(b) => match decode_frame(b) {
-      Ok(FConnAck(got)) => {
-        assert_eq(got.session_present, false)
-        assert_eq(got.return_code, 0)
+    Ok(b) =>
+      match decode_frame(b) {
+        Ok(FConnAck(got)) => {
+          assert_eq(got.session_present, false)
+          assert_eq(got.return_code, 0)
+        }
+        _ => fail("connack round-trip wrong frame")
       }
-      _ => fail("connack round-trip wrong frame")
-    }
     Err(_) => fail("connack encode failed: Err(..)")
   }
-  let ep = encode_frame(FPubAck({ packet_id: 7 }))
+  let ep = encode_frame(FPubAck({ packet_id: 7, }))
   match ep {
-    Ok(b) => match decode_frame(b) {
-      Ok(FPubAck(got)) => assert_eq(got.packet_id, 7)
-      _ => fail("puback round-trip wrong frame")
-    }
+    Ok(b) =>
+      match decode_frame(b) {
+        Ok(FPubAck(got)) => assert_eq(got.packet_id, 7)
+        _ => fail("puback round-trip wrong frame")
+      }
     Err(_) => fail("puback encode failed: Err(..)")
   }
   let ping = encode_frame(FPingReq)
@@ -145,21 +148,19 @@ test "② varint boundaries and overflow rejection" {
   // 编码侧越界：268435456 超 4 字节上限 → VarintOverflow
   assert_eq(encode_varint(268435456, buf, 0), Err(VarintOverflow(268435456)))
   // 解码侧越界：4 字节全部带 continuation 位 → VarintOverflow（>4 字节拒绝）
-  let four_cont : FixedArray[Byte] = FixedArray::make(
-    4,
-    b'\xFF',
-  )
+  let four_cont : FixedArray[Byte] = FixedArray::make(4, b'\xFF')
   assert_eq(decode_varint(four_cont, 0), Err(VarintOverflow(-1)))
   // PUBLISH 携带 16383 字节 payload 的帧级 varint 往返（2 字节边界落实体）
   let big : FixedArray[Byte] = FixedArray::make(16383, b'\x41')
   let ep = encode_frame(
-    FPublish({ qos: 0, topic: "t", packet_id: 0, payload: big }),
+    FPublish({ qos: 0, topic: "t", packet_id: 0, payload: big, }),
   )
   match ep {
-    Ok(b) => match decode_frame(b) {
-      Ok(FPublish(got)) => assert_eq(got.payload.length(), 16383)
-      _ => fail("big payload round-trip wrong frame")
-    }
+    Ok(b) =>
+      match decode_frame(b) {
+        Ok(FPublish(got)) => assert_eq(got.payload.length(), 16383)
+        _ => fail("big payload round-trip wrong frame")
+      }
     Err(_) => fail("big payload encode failed: Err(..)")
   }
 }
@@ -168,7 +169,9 @@ test "② varint boundaries and overflow rejection" {
 /// ③ 负载校验：合法 JSON 通过（metric + value）；非法 JSON → PayloadNotJson
 /// （对齐 IotMqttHandler.parseJsonPayload :357-365 JSON.parse 异常 → null → 拒收语义）
 test "③ payload json valid/invalid" {
-  let ok = validate_payload(payload_bytes("{\"metric\":\"temp\",\"value\":25.5,\"ts\":1}"))
+  let ok = validate_payload(
+    payload_bytes("{\"metric\":\"temp\",\"value\":25.5,\"ts\":1}"),
+  )
   match ok {
     Ok(c) => {
       assert_eq(c.metric, "temp")
@@ -176,17 +179,11 @@ test "③ payload json valid/invalid" {
     }
     Err(_) => fail("valid payload rejected: Err(..)")
   }
-  assert_eq(
-    validate_payload(payload_bytes("not-json{")),
-    Err(PayloadNotJson),
-  )
+  assert_eq(validate_payload(payload_bytes("not-json{")), Err(PayloadNotJson))
   // 非 JSON 对象（合法 JSON 标量）同样拒收（parseJsonPayload 只收 Map）
   assert_eq(validate_payload(payload_bytes("[1,2]")), Err(PayloadNotJson))
   // 空负载拒收（parseJsonPayload 对空字节数组返回 null）
-  assert_eq(
-    validate_payload(FixedArray::make(0, b'\x00')),
-    Err(PayloadNotJson),
-  )
+  assert_eq(validate_payload(FixedArray::make(0, b'\x00')), Err(PayloadNotJson))
 }
 
 ///|
@@ -225,14 +222,8 @@ test "④ subscribe wildcard validation" {
     Err(InvalidTopic("sport/#/score1")),
   )
   // `#`/`+` 不独占一级拒绝
-  assert_eq(
-    validate_subscribe_topic("sport#"),
-    Err(InvalidTopic("sport#")),
-  )
-  assert_eq(
-    validate_subscribe_topic("sp+ort/x"),
-    Err(InvalidTopic("sp+ort/x")),
-  )
+  assert_eq(validate_subscribe_topic("sport#"), Err(InvalidTopic("sport#")))
+  assert_eq(validate_subscribe_topic("sp+ort/x"), Err(InvalidTopic("sp+ort/x")))
   // 空 filter 拒绝
   assert_eq(validate_subscribe_topic(""), Err(InvalidTopic("")))
 }
@@ -245,10 +236,7 @@ test "④ publish wildcard forbidden" {
     validate_publish_topic("devices/+/telemetry"),
     Err(InvalidTopic("devices/+/telemetry")),
   )
-  assert_eq(
-    validate_publish_topic("devices/#"),
-    Err(InvalidTopic("devices/#")),
-  )
+  assert_eq(validate_publish_topic("devices/#"), Err(InvalidTopic("devices/#")))
   assert_eq(validate_publish_topic(""), Err(InvalidTopic("")))
 }
 
@@ -293,10 +281,7 @@ test "⑥ error classification distinguishable" {
   // varint 长度越界：4 字节 continuation → VarintOverflow（≠ 截断帧）
   let overflow : FixedArray[Byte] = FixedArray::make(8, b'\xFF')
   overflow[0] = b'\x30'
-  assert_eq(
-    decode_frame(overflow),
-    Err(VarintOverflow(-1)),
-  )
+  assert_eq(decode_frame(overflow), Err(VarintOverflow(-1)))
   // 协议违规：未知类型码 0x0 → ProtocolViolation（≠ 上两类）
   let badtype : FixedArray[Byte] = FixedArray::make(2, b'\x00')
   badtype[0] = b'\x00'
@@ -315,18 +300,29 @@ test "⑥ error classification distinguishable" {
   )
   // QoS1 packetId 非零约束：packetId=0 编码 → InvalidPacketId（≠ 协议违规字符串类）
   assert_eq(
-    encode_frame(FPublish({ qos: 1, topic: "t", packet_id: 0, payload: FixedArray::make(0, b'\x00') })),
+    encode_frame(
+      FPublish({
+        qos: 1,
+        topic: "t",
+        packet_id: 0,
+        payload: FixedArray::make(0, b'\x00'),
+      }),
+    ),
     Err(InvalidPacketId(0)),
   )
   // QoS2 超子集 → ProtocolViolation（QoS/会话归 host，差异登记）
   assert_eq(
-    encode_frame(FPublish({ qos: 2, topic: "t", packet_id: 1, payload: FixedArray::make(0, b'\x00') })),
+    encode_frame(
+      FPublish({
+        qos: 2,
+        topic: "t",
+        packet_id: 1,
+        payload: FixedArray::make(0, b'\x00'),
+      }),
+    ),
     Err(ProtocolViolation("qos 2 out of subset")),
   )
   // 三类错误构造器互异（分类可判定，INV-4）
   assert_eq(VarintOverflow(-1) == TruncatedFrame(12), false)
-  assert_eq(
-    ProtocolViolation("x") == ProtocolViolation("x"),
-    true,
-  )
+  assert_eq(ProtocolViolation("x") == ProtocolViolation("x"), true)
 }

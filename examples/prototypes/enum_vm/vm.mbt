@@ -3,7 +3,9 @@
 /// 保证 W-2/W-4 的错误分类与值语义逐位一致。
 
 ///|
-fn stack_top(stack : Array[Value]) -> Value { stack[stack.length() - 1] }
+fn stack_top(stack : Array[Value]) -> Value {
+  stack[stack.length() - 1]
+}
 
 ///|
 fn stack_pop(stack : Array[Value]) -> Value {
@@ -13,7 +15,7 @@ fn stack_pop(stack : Array[Value]) -> Value {
 }
 
 ///|
-fn stack_popn(stack : Array[Value], n : Int) -> Array[Value] {
+fn stack_popn(stack : Array[Value], n : Int32) -> Array[Value] {
   let args : Array[Value] = []
   let mut i = n
   while i > 0 {

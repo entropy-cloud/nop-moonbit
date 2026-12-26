@@ -1,12 +1,12 @@
+///|
 /// W8 fullstack_notes: shared notes view model + stub seed + SSR component.
 /// The same `notes_page` component is used by the server (rabbita SSR via
 /// `rabbita/server`) and by the browser entry (`App::hydrate`), which is the
 /// fullstack-moonbit corpus shape (shared/components) with upgraded
 /// coordinates (moonbit-community/rabbita 0.20.0).
-
 #derive(Eq, ToJson)
 pub(all) struct Note {
-  id : Int
+  id : Int32
   title : String
 }
 
@@ -26,9 +26,10 @@ pub fn stub_notes() -> @vector.Vector[Note] {
 /// Render the notes list items as <li> children (used by the SSR component;
 /// kept separate so tests can assert the item rendering shape).
 fn note_items(notes : @vector.Vector[Note]) -> Array[@html.Html] {
-  notes.iter().collect().map(note => {
-    @html.li(id="note-\{note.id}", @html.text(note.title))
-  })
+  notes
+  .iter()
+  .collect()
+  .map(note => @html.li(id="note-\{note.id}", @html.text(note.title)))
 }
 
 ///|
@@ -38,12 +39,9 @@ fn note_items(notes : @vector.Vector[Note]) -> Array[@html.Html] {
 pub fn notes_page() -> @rabbita.Val[@html.Html] {
   let list = @html.ul(id="notes-list", note_items(stub_notes()))
   @rabbita.Val::constant(
-    @html.html(
-      lang="en",
-      [
-        @html.head(@html.title("Fullstack Notes (W8)")),
-        @html.body([@html.h1(id="page-title", "Notes"), list]),
-      ],
-    ),
+    @html.html(lang="en", [
+      @html.head(@html.title("Fullstack Notes (W8)")),
+      @html.body([@html.h1(id="page-title", "Notes"), list]),
+    ]),
   )
 }

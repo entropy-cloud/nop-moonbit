@@ -6,22 +6,26 @@
 ///|
 /// CONNECT 可变头：协议名 "MQTT"（2B 长度 + 4 字节）+ level 4 + connect flags +
 /// keepalive(2B) + clientId（2B 长度前缀）。固定部分 10 字节。
-const CONNECT_FIXED_LEN : Int = 10
-const PROTOCOL_LEVEL : Int = 4
-const CONNECT_FLAGS_CLEAN_SESSION : Int = 0x02
+const CONNECT_FIXED_LEN : Int32 = 10
+
+///|
+const PROTOCOL_LEVEL : Int32 = 4
+
+///|
+const CONNECT_FLAGS_CLEAN_SESSION : Int32 = 0x02
 
 ///|
 #derive(Eq, Debug)
 pub(all) struct ConnectFrame {
   client_id : String
-  keepalive : Int
+  keepalive : Int32
 }
 
 ///|
 #derive(Eq, Debug)
 pub(all) struct ConnAckFrame {
   session_present : Bool
-  return_code : Int
+  return_code : Int32
 }
 
 ///|
@@ -29,16 +33,16 @@ pub(all) struct ConnAckFrame {
 /// QoS0 时 packet_id 恒为 0。
 #derive(Eq, Debug)
 pub(all) struct PublishFrame {
-  qos : Int
+  qos : Int32
   topic : String
-  packet_id : Int
+  packet_id : Int32
   payload : FixedArray[Byte]
 }
 
 ///|
 #derive(Eq, Debug)
 pub(all) struct PubAckFrame {
-  packet_id : Int
+  packet_id : Int32
 }
 
 ///|
@@ -55,24 +59,24 @@ pub(all) enum MqttFrame {
 }
 
 ///|
-fn u16_hi(v : Int) -> Byte {
+fn u16_hi(v : Int32) -> Byte {
   ((v >> 8) & 0xFF).to_byte()
 }
 
 ///|
-fn u16_lo(v : Int) -> Byte {
+fn u16_lo(v : Int32) -> Byte {
   (v & 0xFF).to_byte()
 }
 
 ///|
-fn write_u16(buf : FixedArray[Byte], offset : Int, v : Int) -> Int {
+fn write_u16(buf : FixedArray[Byte], offset : Int32, v : Int32) -> Int32 {
   buf[offset] = u16_hi(v)
   buf[offset + 1] = u16_lo(v)
   2
 }
 
 ///|
-fn read_u16(buf : FixedArray[Byte], offset : Int) -> Result[Int, MqttError] {
+fn read_u16(buf : FixedArray[Byte], offset : Int32) -> Result[Int32, MqttError] {
   if offset + 1 >= buf.length() {
     return Err(TruncatedFrame(offset + 2))
   }
@@ -80,7 +84,7 @@ fn read_u16(buf : FixedArray[Byte], offset : Int) -> Result[Int, MqttError] {
 }
 
 ///|
-fn utf8_len(s : String) -> Int {
+fn utf8_len(s : String) -> Int32 {
   @utf8.encode(s).length()
 }
 
@@ -89,9 +93,9 @@ fn utf8_len(s : String) -> Int {
 /// 长度超 u16 上限 → ProtocolViolation（v3.1.1 字符串长度域约束）。
 fn write_mqtt_string(
   buf : FixedArray[Byte],
-  offset : Int,
-  s : String
-) -> Result[Int, MqttError] {
+  offset : Int32,
+  s : String,
+) -> Result[Int32, MqttError] {
   let blen = utf8_len(s)
   if blen > 65535 {
     return Err(ProtocolViolation("string too long"))
@@ -108,8 +112,8 @@ fn write_mqtt_string(
 /// MQTT 字符串读取：返回 (字符串, 消耗字节数)。
 fn read_mqtt_string(
   buf : FixedArray[Byte],
-  offset : Int
-) -> Result[(String, Int), MqttError] {
+  offset : Int32,
+) -> Result[(String, Int32), MqttError] {
   let r = read_u16(buf, offset)
   let blen = match r {
     Ok(v) => v
@@ -132,8 +136,8 @@ fn read_mqtt_string(
 /// CONNECT 可变头+载荷编码进 body，返回消耗字节数（调用方保证容量）。
 fn encode_connect_body(
   frame : ConnectFrame,
-  body : FixedArray[Byte]
-) -> Result[Int, MqttError] {
+  body : FixedArray[Byte],
+) -> Result[Int32, MqttError] {
   let r1 = write_mqtt_string(body, 0, "MQTT")
   let n1 = match r1 {
     Ok(v) => v
@@ -153,8 +157,8 @@ fn encode_connect_body(
 /// PUBLISH 可变头编码进 body，返回消耗字节数。
 fn encode_publish_body(
   frame : PublishFrame,
-  body : FixedArray[Byte]
-) -> Result[Int, MqttError] {
+  body : FixedArray[Byte],
+) -> Result[Int32, MqttError] {
   let r1 = write_mqtt_string(body, 0, frame.topic)
   let n1 = match r1 {
     Ok(v) => v
@@ -185,7 +189,8 @@ fn check_publish_frame(frame : PublishFrame) -> Result[Unit, MqttError] {
 ///|
 /// 帧编码：算 body → 定容量 → 固定头 + body。
 pub fn encode_frame(frame : MqttFrame) -> Result[FixedArray[Byte], MqttError] {
-  let packed : Result[(PacketType, Int, FixedArray[Byte], Int), MqttError] = match frame {
+  let packed : Result[(PacketType, Int32, FixedArray[Byte], Int32), MqttError] = match
+    frame {
     FConnect(f) => {
       let body : FixedArray[Byte] = FixedArray::make(
         CONNECT_FIXED_LEN + 2 + utf8_len(f.client_id),
@@ -207,7 +212,10 @@ pub fn encode_frame(frame : MqttFrame) -> Result[FixedArray[Byte], MqttError] {
       match c {
         Err(e) => Err(e)
         Ok(_) => {
-          let cap = 2 + utf8_len(f.topic) + (if f.qos > 0 { 2 } else { 0 }) + f.payload.length()
+          let cap = 2 +
+            utf8_len(f.topic) +
+            (if f.qos > 0 { 2 } else { 0 }) +
+            f.payload.length()
           let body : FixedArray[Byte] = FixedArray::make(cap, b'\x00')
           match encode_publish_body(f, body) {
             Ok(n) => Ok((Publish, f.qos << 1, body, n))
@@ -216,7 +224,7 @@ pub fn encode_frame(frame : MqttFrame) -> Result[FixedArray[Byte], MqttError] {
         }
       }
     }
-    FPubAck(f) => {
+    FPubAck(f) =>
       if f.packet_id <= 0 {
         Err(InvalidPacketId(f.packet_id))
       } else {
@@ -224,7 +232,6 @@ pub fn encode_frame(frame : MqttFrame) -> Result[FixedArray[Byte], MqttError] {
         let _ = write_u16(body, 0, f.packet_id)
         Ok((PubAck, 0, body, 2))
       }
-    }
     FPingReq => Ok((PingReq, 0, FixedArray::make(0, b'\x00'), 0))
     FPingResp => Ok((PingResp, 0, FixedArray::make(0, b'\x00'), 0))
     FDisconnect => Ok((Disconnect, 0, FixedArray::make(0, b'\x00'), 0))
@@ -298,7 +305,7 @@ pub fn decode_frame(buf : FixedArray[Byte]) -> Result[MqttFrame, MqttError] {
         Err(e) => return Err(e)
       }
       let (client_id, _) = cid_res
-      Ok(FConnect({ client_id, keepalive }))
+      Ok(FConnect({ client_id, keepalive, }))
     }
     ConnAck => {
       if flags != 0 || remaining != 2 {
@@ -309,7 +316,7 @@ pub fn decode_frame(buf : FixedArray[Byte]) -> Result[MqttFrame, MqttError] {
         return Err(ProtocolViolation("connack session-present \{sp}"))
       }
       let rc = buf[body_at + 1].to_int()
-      Ok(FConnAck({ session_present: sp == 1, return_code: rc }))
+      Ok(FConnAck({ session_present: sp == 1, return_code: rc, }))
     }
     Publish => decode_publish(buf, body_at, flags, remaining)
     PubAck => {
@@ -324,7 +331,7 @@ pub fn decode_frame(buf : FixedArray[Byte]) -> Result[MqttFrame, MqttError] {
       if pid == 0 {
         return Err(InvalidPacketId(0))
       }
-      Ok(FPubAck({ packet_id: pid }))
+      Ok(FPubAck({ packet_id: pid, }))
     }
     PingReq => {
       if flags != 0 || remaining != 0 {
@@ -353,9 +360,9 @@ pub fn decode_frame(buf : FixedArray[Byte]) -> Result[MqttFrame, MqttError] {
 /// PUBLISH body 解析：topic（发布禁通配符）→ QoS>0 packetId（非零约束）→ payload。
 fn decode_publish(
   buf : FixedArray[Byte],
-  body_at : Int,
-  flags : Int,
-  remaining : Int
+  body_at : Int32,
+  flags : Int32,
+  remaining : Int32,
 ) -> Result[MqttFrame, MqttError] {
   let qos = (flags >> 1) & 0x03
   if qos == 3 {
@@ -397,5 +404,5 @@ fn decode_publish(
   for i in 0..<plen {
     payload[i] = buf[at + i]
   }
-  Ok(FPublish({ qos, topic, packet_id: pid, payload }))
+  Ok(FPublish({ qos, topic, packet_id: pid, payload, }))
 }

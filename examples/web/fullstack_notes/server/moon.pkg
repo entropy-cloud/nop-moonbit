@@ -7,17 +7,17 @@ pkgtype(kind: "executable")
 supported_targets = "native"
 
 import {
-  "moonbitlang/moonback" @moonback,
-  "moonbit-community/bundle" @bundle,
+  "moonbitlang/moonback",
+  "moonbit-community/bundle",
   "moonbit-community/rabbita/server" @server_rbt,
-  "moonbitlang/core/env" @env,
-  "moonbitlang/core/json" @json,
-  "moonbitlang/core/string" @string,
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
   "moonbitlang/core/path" @core_path,
-  "entropy-cloud/nop-moonbit/examples/web/fullstack_notes/notes" @notes,
+  "entropy-cloud/nop-moonbit/examples/web/fullstack_notes/notes",
 }
 
 import {
-  "moonbitlang/core/async" @async,
-  "moonbitlang/core/async/http" @http,
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http",
 } for "wbtest"

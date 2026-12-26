@@ -36,7 +36,7 @@ When facts conflict or it is unclear which doc is authoritative, read `docs/age-
 
 - Frontend stack: none (no web UI); MoonBit CLI/library packages only
 - Backend stack: MoonBit toolchain (`moon` 0.1.20261207, `moonc` v1.0.0-rc2), multi-backend output (wasm / wasm-gc / js / native)
-- Database/model source: none
+- Database/model source: live PostgreSQL only via the env-gated example tests (see prerequisite below); no production database layer
 
 ## Verification Commands
 
@@ -47,10 +47,15 @@ All commands run from the project root. The toolchain is not on `PATH` by defaul
 | Install dependencies      | 工具链：`curl -fsSL https://cli.moonbitlang.com/install/unix.sh \| bash`；MoonBit 依赖：`moon add <pkg>` |
 | Run app locally           | `moon run cmd/main` |
 | Typecheck / compile check | `moon check --deny-warn` |
+| Full-backend typecheck    | `moon check --deny-warn --target all` |
 | Build                     | `moon build` |
-| Lint / static check       | `moon check --deny-warn` + `moon fmt --check` + `node tools/plan-status.mjs --roadmap docs/roadmaps/moonbit-foundation-roadmap.md` |
-| Unit tests                | `moon test --target all` |
-| E2E / integration tests   | none (no e2e surface yet) |
+| Lint / static check       | `moon check --deny-warn` + `moon fmt --check` + `node tools/plan-status.mjs --roadmap docs/roadmaps/nop-first-batch-roadmap.md` + `node tools/plan-status.mjs --list` |
+| Unit tests                | `moon test --target all` — passes with no PostgreSQL when `NOP_PG_LIVE_TESTS` is unset; set `NOP_PG_LIVE_TESTS=1` with the PostgreSQL prerequisite below to run the 12 live-database tests (pg_crud 9 + graphql_exec 3) |
+| E2E / integration tests   | 真库集成测试：`examples/web/pg_crud`（9）+ `examples/web/graphql_exec`（3），native target，需本地 PostgreSQL（见下方前置条件）；当前 `moon test --target all` / `moon fmt --check` 门禁状态由 ISS-0001 carrier 承接 |
+
+### PostgreSQL prerequisite (live-database tests only)
+
+The 12 live tests in `examples/web/pg_crud` (9) and `examples/web/graphql_exec` (3) run only when `NOP_PG_LIVE_TESTS` is exactly `1`; otherwise they return before opening any connection, so the default `moon test --target all` needs no database and never hangs. When the gate is on they require a local PostgreSQL on host `127.0.0.1:5432`, database `web_frameworks_w7`, user `abc`, trust auth (no password). Connection URLs can be overridden via `PG_CRUD_URL` / `PG_EXEC_URL`. TLS is explicitly disabled (`ssl_mode=Disable`) because the local server is plaintext; against the default `VerifyFull` mode the driver fails `ready()` immediately. Residual risk: with the gate on and a non-PostgreSQL listener on 5432, `pgpool` blocks on connect (upstream has no bounded connect timeout) — the gate guarantees the default run only.
 
 ## Optional Layers Currently In Use
 
@@ -60,7 +65,7 @@ Mark only the optional layers this project actually maintains.
 - [x] `docs/audits/`
 - [ ] `docs/testing/`
 - [x] `docs/skills/`
-- [ ] `docs/analysis/`
+- [x] `docs/analysis/` (on-demand directory, in active use: 2026-12-24 value analysis, 2026-12-26 docs/design deep audit as normative inputs)
 - [ ] `docs/retrospectives/`
 - [x] `docs/lessons/`
 - [x] `docs/references/` (on-demand directory, created for MoonBit research notes)
@@ -72,7 +77,7 @@ AI MUST stop and wait for human input before proceeding when:
 
 - verification commands are all placeholders and cannot be inferred from the project
 - any change touches payment or data-deletion paths with no existing test coverage and no owner doc describing expected behavior
-- no requirement or owner doc describes the intended behavior of the change — do not implement into a vacuum (this replaces the old "active requirement is none" gate; whether a requirement/owner doc exists is checked against `docs/requirements/` and `docs/design/`, not a field here)
+- no requirement or owner doc describes the intended behavior of the change — do not implement into a vacuum (whether a requirement/owner doc exists is checked against `docs/requirements/` and `docs/design/`, not a field here)
 
 These are project-specific hard stops in addition to `AGENTS.md`, `docs/context/ai-autonomy-policy.md`, source-of-truth conflict rules, and required plan/closure audit rules.
 
@@ -82,6 +87,6 @@ For ambiguity that does not affect user-visible behavior, contracts, protected a
 
 - If this file is empty or stale, ask for or create a context update before large implementation work.
 - **Current work in progress**: inspect unfinished plans in `docs/plans/`, not this file.
-- AI autonomy defaults to `implement`; it is gated by freshness (above) and Protected Areas (`ai-autonomy-policy.md`). No per-slice autonomy value is maintained here — autonomy labels live on backlog/roadmap work items, not in this file.
+- AI autonomy defaults to `implement`; it is gated by freshness (above) and Protected Areas (`ai-autonomy-policy.md`). No per-slice autonomy value is maintained here — autonomy labels are written as inline `autonomy: <label>` annotations at the end of roadmap work-item lines (same slot as `deps:`; no annotation means `implement`), per `docs/context/ai-autonomy-policy.md`.
 - AI may correct factual context from live repo evidence, but must not mark stale docs fresh or downgrade protected areas without human confirmation.
 - Do not report verification success while the verification command table still holds placeholders.

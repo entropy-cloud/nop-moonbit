@@ -8,7 +8,7 @@
 #derive(Eq, Debug)
 pub(all) enum Token {
   TIdent(String)
-  TInt(Int)
+  TInt(Int32)
   TFloat(Double)
   TString(String)
   TBang
@@ -30,7 +30,7 @@ pub(all) enum Token {
 #derive(Eq, Debug)
 pub(all) struct Tok {
   tok : Token
-  pos : Int
+  pos : Int32
 }
 
 ///|
@@ -49,7 +49,7 @@ fn is_digit(c : Char) -> Bool {
 }
 
 ///|
-fn digits_to_int(src : String, start : Int, end : Int) -> Int {
+fn digits_to_int(src : String, start : Int32, end : Int32) -> Int32 {
   let mut v = 0
   for i in start..<end {
     match src.get_char(i) {
@@ -61,7 +61,7 @@ fn digits_to_int(src : String, start : Int, end : Int) -> Int {
 }
 
 ///|
-fn digits_to_float(src : String, start : Int, end : Int) -> Double {
+fn digits_to_float(src : String, start : Int32, end : Int32) -> Double {
   let mut v = 0.0
   let mut dot_seen = false
   let mut scale = 1.0
@@ -71,7 +71,7 @@ fn digits_to_float(src : String, start : Int, end : Int) -> Double {
       Some(c) =>
         if dot_seen {
           scale = scale / 10.0
-          v = v + ((c.to_int() - 48).to_double() * scale)
+          v = v + (c.to_int() - 48).to_double() * scale
         } else {
           v = v * 10.0 + (c.to_int() - 48).to_double()
         }
@@ -106,7 +106,7 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
         }
       }
       let word = src[i:j].to_owned()
-      toks.push(Tok::{ tok: TIdent(word), pos: i })
+      toks.push(Tok::{ tok: TIdent(word), pos: i, })
       i = j
       continue
     }
@@ -135,9 +135,9 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
         }
       }
       if is_float {
-        toks.push(Tok::{ tok: TFloat(digits_to_float(src, i, j)), pos: i })
+        toks.push(Tok::{ tok: TFloat(digits_to_float(src, i, j)), pos: i, })
       } else {
-        toks.push(Tok::{ tok: TInt(digits_to_int(src, i, j)), pos: i })
+        toks.push(Tok::{ tok: TInt(digits_to_int(src, i, j)), pos: i, })
       }
       i = j
       continue
@@ -145,8 +145,12 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
     if c == '"' {
       // 块字符串白名单外：先于普通字符串检测
       if src.get_char(i + 1) == Some('"') && src.get_char(i + 2) == Some('"') {
-        errs.push(ParseError::{ kind: IllegalToken, message: "块字符串/description 不在文法面", pos: i })
-        toks.push(Tok::{ tok: TIllegal, pos: i })
+        errs.push(ParseError::{
+          kind: IllegalToken,
+          message: "块字符串/description 不在文法面",
+          pos: i,
+        })
+        toks.push(Tok::{ tok: TIllegal, pos: i, })
         i = i + 3
         continue
       }
@@ -196,16 +200,20 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
         }
       }
       if closed == false {
-        errs.push(ParseError::{ kind: UnterminatedString, message: "未终止的字符串", pos: i })
-        toks.push(Tok::{ tok: TIllegal, pos: i })
+        errs.push(ParseError::{
+          kind: UnterminatedString,
+          message: "未终止的字符串",
+          pos: i,
+        })
+        toks.push(Tok::{ tok: TIllegal, pos: i, })
         i = j
         continue
       }
-      toks.push(Tok::{ tok: TString(sb.to_string()), pos: i })
+      toks.push(Tok::{ tok: TString(sb.to_string()), pos: i, })
       i = j
       continue
     }
-    let (tok, width) : (Token, Int) = match c {
+    let (tok, width) : (Token, Int32) = match c {
       '!' => (TBang, 1)
       '(' => (TLParen, 1)
       ')' => (TRParen, 1)
@@ -216,13 +224,17 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
       '[' => (TLBracket, 1)
       ']' => (TRBracket, 1)
       _ => {
-        errs.push(ParseError::{ kind: IllegalToken, message: "非法字符: \{c}", pos: i })
+        errs.push(ParseError::{
+          kind: IllegalToken,
+          message: "非法字符: \{c}",
+          pos: i,
+        })
         (TIllegal, 1)
       }
     }
-    toks.push(Tok::{ tok, pos: i })
+    toks.push(Tok::{ tok, pos: i, })
     i = i + width
   }
-  toks.push(Tok::{ tok: TEOF, pos: len })
+  toks.push(Tok::{ tok: TEOF, pos: len, })
   toks
 }

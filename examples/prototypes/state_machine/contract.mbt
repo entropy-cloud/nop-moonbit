@@ -7,8 +7,8 @@
 ///|
 fn open_ctx() -> FsmContext {
   FsmContext::{
-    debit_total: Some(@vae.Dec::{ unscaled: 10010L, scale: 2 }),
-    credit_total: Some(@vae.Dec::{ unscaled: 10010L, scale: 2 }),
+    debit_total: Some(@vae.Dec::{ unscaled: 10010L, scale: 2, }),
+    credit_total: Some(@vae.Dec::{ unscaled: 10010L, scale: 2, }),
     period_status: "OPEN",
     approver: "alice",
     predicate_evals: 0,
@@ -22,7 +22,7 @@ fn run_post(
   reg : PredicateRegistry,
   state : String,
   event : String,
-  user_perms : Set[String]
+  user_perms : Set[String],
 ) -> Result[String, FsmError] {
   transition(
     fin_voucher_table(),
@@ -31,7 +31,7 @@ fn run_post(
     state,
     event,
     ctx,
-    EntitySnapshot::{ created_by: "bob" },
+    EntitySnapshot::{ created_by: "bob", },
     user_perms,
   )
 }
@@ -80,7 +80,7 @@ test "① positive: DRAFT + post balanced + period open -> POSTED" {
 /// ① 反例（A-2）：不平衡 → when 拒绝携带谓词名；计数器证明谓词确被求值
 test "① negative: unbalanced -> GuardRejected(fin.balance_ok), predicate evaluated" {
   let ctx = open_ctx()
-  ctx.credit_total = Some(@vae.Dec::{ unscaled: 9900L, scale: 2 })
+  ctx.credit_total = Some(@vae.Dec::{ unscaled: 9900L, scale: 2, })
   let res = run_post(
     ctx,
     fin_voucher_perms(),
@@ -142,10 +142,7 @@ test "① negative: POSTED has zero out-edges -> NoTransition (post / reverse)" 
     "reverse",
     Set(["ErpFinVoucher:post", "ErpFinVoucher:reverse"]),
   )
-  assert_eq(
-    res2,
-    Err(FsmError::NoTransition("POSTED", "reverse")),
-  )
+  assert_eq(res2, Err(FsmError::NoTransition("POSTED", "reverse")))
 }
 
 ///|
@@ -156,14 +153,32 @@ test "② SoD: approver_not_creator positive/negative" {
     Some(p) => p
     None => fail("sod predicate missing")
   }
-  let entity = EntitySnapshot::{ created_by: "bob" }
+  let entity = EntitySnapshot::{ created_by: "bob", }
   // 正例：审批人 != 创建人
   assert_true(
-    sod(FsmContext::{ debit_total: None, credit_total: None, period_status: "OPEN", approver: "alice", predicate_evals: 0 }, entity),
+    sod(
+      FsmContext::{
+        debit_total: None,
+        credit_total: None,
+        period_status: "OPEN",
+        approver: "alice",
+        predicate_evals: 0,
+      },
+      entity,
+    ),
   )
   // 反例：审批人 == 创建人（SoD 违反）
   assert_false(
-    sod(FsmContext::{ debit_total: None, credit_total: None, period_status: "OPEN", approver: "bob", predicate_evals: 0 }, entity),
+    sod(
+      FsmContext::{
+        debit_total: None,
+        credit_total: None,
+        period_status: "OPEN",
+        approver: "bob",
+        predicate_evals: 0,
+      },
+      entity,
+    ),
   )
   // 经引擎全链路：合成 sal 形态边（guards=[sod.approver_not_creator]）正反例
   let table = StateTable::{
@@ -184,7 +199,10 @@ test "② SoD: approver_not_creator positive/negative" {
           ],
         },
       ),
-      ("APPROVED", StateSpec::{ id: "APPROVED", is_final: true, transitions: [] }),
+      (
+        "APPROVED",
+        StateSpec::{ id: "APPROVED", is_final: true, transitions: [], },
+      ),
     ]),
   }
   let perms = PermissionTable::new()
@@ -226,7 +244,14 @@ test "③ permission: grant / deny / fail-closed missing table entry" {
   let reg = default_registry()
   // 有权限放行
   assert_eq(
-    run_post(open_ctx(), fin_voucher_perms(), reg, "DRAFT", "post", Set(["ErpFinVoucher:post"])),
+    run_post(
+      open_ctx(),
+      fin_voucher_perms(),
+      reg,
+      "DRAFT",
+      "post",
+      Set(["ErpFinVoucher:post"]),
+    ),
     Ok("POSTED"),
   )
   // 无权限拒绝：携带 event 与 required permission
@@ -237,7 +262,14 @@ test "③ permission: grant / deny / fail-closed missing table entry" {
   // fail-closed：权限表缺事件（装配不完整）→ 拒绝而非静默放行
   let empty_perms = PermissionTable::new()
   assert_eq(
-    run_post(open_ctx(), empty_perms, reg, "DRAFT", "post", Set(["ErpFinVoucher:post"])),
+    run_post(
+      open_ctx(),
+      empty_perms,
+      reg,
+      "DRAFT",
+      "post",
+      Set(["ErpFinVoucher:post"]),
+    ),
     Err(FsmError::PermissionDenied("post", "unregistered:post")),
   )
 }
@@ -247,7 +279,7 @@ test "③ permission: grant / deny / fail-closed missing table entry" {
 /// 且即使 ctx 不平衡也报权限错而非谓词错（无权限者不得探测业务条件）
 test "③ A-4 ordering: permission denied -> balance predicate NOT evaluated (counter == 0)" {
   let ctx = open_ctx()
-  ctx.credit_total = Some(@vae.Dec::{ unscaled: 1L, scale: 0 })
+  ctx.credit_total = Some(@vae.Dec::{ unscaled: 1L, scale: 0, })
   let res = run_post(
     ctx,
     fin_voucher_perms(),
@@ -256,10 +288,7 @@ test "③ A-4 ordering: permission denied -> balance predicate NOT evaluated (co
     "post",
     Set([]),
   )
-  assert_eq(
-    res,
-    Err(FsmError::PermissionDenied("post", "ErpFinVoucher:post")),
-  )
+  assert_eq(res, Err(FsmError::PermissionDenied("post", "ErpFinVoucher:post")))
   assert_eq(ctx.predicate_evals, 0)
 }
 
@@ -271,11 +300,15 @@ test "④ fail-closed: unregistered balance_ok -> GuardRejected(unregistered:...
   reg.register("fin.period_open", fn(ctx, _e) {
     ctx.period_status != "CLOSED" && ctx.period_status != "CLOSED_FINAL"
   })
-  let res = run_post(open_ctx(), fin_voucher_perms(), reg, "DRAFT", "post", Set(["ErpFinVoucher:post"]))
-  assert_eq(
-    res,
-    Err(FsmError::GuardRejected("unregistered:fin.balance_ok")),
+  let res = run_post(
+    open_ctx(),
+    fin_voucher_perms(),
+    reg,
+    "DRAFT",
+    "post",
+    Set(["ErpFinVoucher:post"]),
   )
+  assert_eq(res, Err(FsmError::GuardRejected("unregistered:fin.balance_ok")))
 }
 
 ///|
@@ -283,22 +316,23 @@ test "④ fail-closed: unregistered balance_ok -> GuardRejected(unregistered:...
 /// A-2 同款平衡/不平衡向量（金额换 Dec 表示，判定结论不变）+ null→ZERO 归一
 test "④ A-6: Dec fixed-point projection of WI19 validate_balance (balance/unbalanced vectors)" {
   let reg = default_registry()
-  let entity = EntitySnapshot::{ created_by: "bob" }
+  let entity = EntitySnapshot::{ created_by: "bob", }
   let checks : Array[@vae.Dec?] = []
   // 向量 1：等值等 scale 平衡（100.10 == 100.10）
-  checks.push(Some(@vae.Dec::{ unscaled: 10010L, scale: 2 }))
+  checks.push(Some(@vae.Dec::{ unscaled: 10010L, scale: 2, }))
   // 向量 2：等值异 scale 平衡（100.1 scale1 == 100.10 scale2，compareTo 语义 scale 不敏感）
-  checks.push(Some(@vae.Dec::{ unscaled: 1001L, scale: 1 }))
+  checks.push(Some(@vae.Dec::{ unscaled: 1001L, scale: 1, }))
   // 向量 3：不平衡（99.99 vs 100.00）
-  checks.push(Some(@vae.Dec::{ unscaled: 9999L, scale: 2 }))
+  checks.push(Some(@vae.Dec::{ unscaled: 9999L, scale: 2, }))
   // 向量 4：双侧 null → ZERO 归一后平衡
   checks.push(None)
-  for pair in [
-    (checks[0], checks[0], true),
-    (checks[1], checks[0], true),
-    (checks[2], checks[0], false),
-    (checks[3], checks[3], true),
-  ] {
+  for
+    pair in [
+      (checks[0], checks[0], true),
+      (checks[1], checks[0], true),
+      (checks[2], checks[0], false),
+      (checks[3], checks[3], true),
+    ] {
     let (debit, credit, expected) = pair
     let ctx = FsmContext::{
       debit_total: debit,
@@ -307,7 +341,14 @@ test "④ A-6: Dec fixed-point projection of WI19 validate_balance (balance/unba
       approver: "alice",
       predicate_evals: 0,
     }
-    let res = run_post(ctx, fin_voucher_perms(), reg, "DRAFT", "post", Set(["ErpFinVoucher:post"]))
+    let res = run_post(
+      ctx,
+      fin_voucher_perms(),
+      reg,
+      "DRAFT",
+      "post",
+      Set(["ErpFinVoucher:post"]),
+    )
     if expected {
       assert_eq(res, Ok("POSTED"))
     } else {

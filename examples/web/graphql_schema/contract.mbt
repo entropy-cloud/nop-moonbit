@@ -17,17 +17,17 @@ fn parse_ok(src : String) -> GDocument raise Error {
 /// ① type 定义：最小 + 多 field + Query 根约定
 test "type 定义正例（最小 / 多 field / Query 根约定）" {
   let d = parse_ok("type Point { x: Int y: Int }")
-  assert_eq(
-    d,
-    { defs: [
-        DType(
-          { name: "Point", fields: [
-              { name: "x", args: [], field_type: TNamed("Int") },
-              { name: "y", args: [], field_type: TNamed("Int") },
-            ] },
-        ),
-      ] },
-  )
+  assert_eq(d, {
+    defs: [
+      DType({
+        name: "Point",
+        fields: [
+          { name: "x", args: [], field_type: TNamed("Int"), },
+          { name: "y", args: [], field_type: TNamed("Int"), },
+        ],
+      }),
+    ],
+  })
   let q = parse_ok("type Query { user(id: String!): User }")
   match q.defs[0] {
     DType(t) => {
@@ -43,7 +43,7 @@ test "type 定义正例（最小 / 多 field / Query 根约定）" {
 /// ② enum 定义：单值 + 多值（含逗号分隔变体）
 test "enum 定义正例" {
   let d = parse_ok("enum Color { RED }")
-  assert_eq(d, { defs: [DEnum({ name: "Color", values: ["RED"] })] })
+  assert_eq(d, { defs: [DEnum({ name: "Color", values: ["RED"], })], })
   let s = parse_ok("enum Status { ACTIVE, INACTIVE PENDING }")
   match s.defs[0] {
     DEnum(e) => assert_eq(e.values, ["ACTIVE", "INACTIVE", "PENDING"])
@@ -89,7 +89,8 @@ test "类型包装正例（Named/NonNull/List/嵌套）" {
   }
   let d2 = parse_ok("type T { e: [String!] }")
   match d2.defs[0] {
-    DType(t) => assert_eq(t.fields[0].field_type, TList(TNonNull(TNamed("String"))))
+    DType(t) =>
+      assert_eq(t.fields[0].field_type, TList(TNonNull(TNamed("String"))))
     _ => fail("expected type def")
   }
 }
@@ -122,7 +123,9 @@ test "默认值字面量正例（六类全覆盖）" {
 ///|
 /// ⑥ 混合文档：type + enum 并存；标量引用面（内建五标量 + 对象类型）
 test "混合文档正例" {
-  let d = parse_ok("enum Role { ADMIN USER } type User { id: ID! name: String role: Role }")
+  let d = parse_ok(
+    "enum Role { ADMIN USER } type User { id: ID! name: String role: Role }",
+  )
   assert_eq(d.defs.length(), 2)
   let d2 = parse_ok("type A { x: Float } type B { y: [A!]! }")
   assert_eq(d2.defs.length(), 2)

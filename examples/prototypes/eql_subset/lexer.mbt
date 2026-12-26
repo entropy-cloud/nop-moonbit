@@ -46,7 +46,7 @@ pub(all) enum Token {
 #derive(Eq, Debug)
 pub(all) struct Tok {
   tok : Token
-  pos : Int
+  pos : Int32
 }
 
 ///|
@@ -129,7 +129,7 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
         }
       }
       let word = src[i:j].to_owned()
-      toks.push(Tok::{ tok: keyword_or_ident(word), pos: i })
+      toks.push(Tok::{ tok: keyword_or_ident(word), pos: i, })
       i = j
       continue
     }
@@ -160,13 +160,23 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
       let raw = src[i:j].to_owned()
       if is_dec {
         match @vae.dec_parse(raw) {
-          Some(d) => toks.push(Tok::{ tok: TDec(d), pos: i })
-          None => errs.push(ParseError::{ kind: IllegalToken, message: "非法数字字面量: \{raw}", pos: i })
+          Some(d) => toks.push(Tok::{ tok: TDec(d), pos: i, })
+          None =>
+            errs.push(ParseError::{
+              kind: IllegalToken,
+              message: "非法数字字面量: \{raw}",
+              pos: i,
+            })
         }
       } else {
         match int_from_digits(raw) {
-          Some(v) => toks.push(Tok::{ tok: TInt(v), pos: i })
-          None => errs.push(ParseError::{ kind: IllegalToken, message: "非法整数字面量: \{raw}", pos: i })
+          Some(v) => toks.push(Tok::{ tok: TInt(v), pos: i, })
+          None =>
+            errs.push(ParseError::{
+              kind: IllegalToken,
+              message: "非法整数字面量: \{raw}",
+              pos: i,
+            })
         }
       }
       i = j
@@ -192,64 +202,67 @@ pub fn lex(src : String, errs : Array[ParseError]) -> Array[Tok] {
               sb.write_char(ch)
               j = j + 1
             }
-            None => {
-              j = j + 1
-            }
+            None => j = j + 1
           }
         }
         if closed == false {
-          errs.push(ParseError::{ kind: IncompleteExpr, message: "字符串字面量未闭合", pos: i })
+          errs.push(ParseError::{
+            kind: IncompleteExpr,
+            message: "字符串字面量未闭合",
+            pos: i,
+          })
         }
-        toks.push(Tok::{ tok: TStr(sb.to_string()), pos: i })
+        toks.push(Tok::{ tok: TStr(sb.to_string()), pos: i, })
         i = j
       }
       '(' => {
-        toks.push(Tok::{ tok: TLParen, pos: i })
+        toks.push(Tok::{ tok: TLParen, pos: i, })
         i = i + 1
       }
       ')' => {
-        toks.push(Tok::{ tok: TRParen, pos: i })
+        toks.push(Tok::{ tok: TRParen, pos: i, })
         i = i + 1
       }
       ',' => {
-        toks.push(Tok::{ tok: TComma, pos: i })
+        toks.push(Tok::{ tok: TComma, pos: i, })
         i = i + 1
       }
       '=' => {
-        toks.push(Tok::{ tok: TEq, pos: i })
+        toks.push(Tok::{ tok: TEq, pos: i, })
         i = i + 1
       }
       '<' =>
-        if i + 1 < len && (src.get_char(i + 1) == Some('=') || src.get_char(i + 1) == Some('>')) {
+        if i + 1 < len &&
+          (src.get_char(i + 1) == Some('=') || src.get_char(i + 1) == Some('>')) {
           let ne = src.get_char(i + 1) == Some('>')
-          toks.push(Tok::{ tok: if ne { TNe } else { TLe }, pos: i })
+          toks.push(Tok::{ tok: if ne { TNe } else { TLe }, pos: i, })
           i = i + 2
         } else {
-          toks.push(Tok::{ tok: TLt, pos: i })
+          toks.push(Tok::{ tok: TLt, pos: i, })
           i = i + 1
         }
       '>' =>
         if i + 1 < len && src.get_char(i + 1) == Some('=') {
-          toks.push(Tok::{ tok: TGe, pos: i })
+          toks.push(Tok::{ tok: TGe, pos: i, })
           i = i + 2
         } else {
-          toks.push(Tok::{ tok: TGt, pos: i })
+          toks.push(Tok::{ tok: TGt, pos: i, })
           i = i + 1
         }
       '!' =>
         if i + 1 < len && src.get_char(i + 1) == Some('=') {
-          toks.push(Tok::{ tok: TNe, pos: i })
+          toks.push(Tok::{ tok: TNe, pos: i, })
           i = i + 2
         } else {
-          toks.push(Tok::{ tok: TIllegal, pos: i })
+          toks.push(Tok::{ tok: TIllegal, pos: i, })
           i = i + 1
         }
       _ => {
-        toks.push(Tok::{ tok: TIllegal, pos: i })
+        toks.push(Tok::{ tok: TIllegal, pos: i, })
         i = i + 1
       }
     }
   }
-  toks.push(Tok::{ tok: TEOF, pos: len })
+  toks.push(Tok::{ tok: TEOF, pos: len, })
   toks
 }

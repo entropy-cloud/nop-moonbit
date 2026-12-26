@@ -8,7 +8,7 @@
 /// listener private (the OS-assigned port of port=0 cannot be discovered from
 /// outside) and a cancelled `run_forever` may leave the socket in a state
 /// where an immediate rebind still loses the race, so tests never share one.
-fn test_base(port : Int) -> String {
+fn test_base(port : Int32) -> String {
   "http://127.0.0.1:\{port}"
 }
 
@@ -17,13 +17,13 @@ fn test_base(port : Int) -> String {
 /// `run_forever`, so a request fired right after `spawn` can race the bind.
 async fn get_when_ready(
   url : String,
-) -> (@http.ResponseHeader, @http.MessageBody) raise {
+) -> (@http.ResponseHeader, @http.MessageBody) {
   for _i in 0..<100 {
-    let result : (@http.ResponseHeader, @http.MessageBody)? = try Some(
-        @http.get(url),
-      ) catch {
-        _ => None
-      }
+    let result : (@http.ResponseHeader, @http.MessageBody)? = Some(
+      @http.get(url),
+    ) catch {
+      _ => None
+    }
     match result {
       Some(pair) => return pair
       None => @async.sleep(20)
@@ -36,12 +36,11 @@ async fn get_when_ready(
 /// Start the full server (rabbita/server over our api_module + SSR component)
 /// on `port`; blocks in `run_forever` — spawn under a task group and cancel.
 #warnings("-alert_experimental")
-async fn start_server(port : Int) -> Unit raise {
+async fn start_server(port : Int32) -> Unit {
   let server = @server_rbt.Server(
     api=api_module(),
     component=@notes.notes_page,
     port=port.to_uint16(),
-
   )
   server.run_forever()
 }

@@ -22,7 +22,7 @@ fn contains_chars(s : Array[Char], pat : Array[Char]) -> Bool {
   if s.length() < pat.length() {
     return false
   }
-  for i in 0..=(s.length() - pat.length()) {
+  for i in 0..<=(s.length() - pat.length()) {
     let mut ok = true
     for j in 0..<pat.length() {
       if s[i + j] != pat[j] {
@@ -64,7 +64,11 @@ pub fn bucket_index(ts : Int64, start : Int64, interval_ms : Int64) -> Int64? {
 ///|
 /// 窗口起点：start + bucket*intervalMs（窗口终点 = 窗口起点 + intervalMs；
 /// 语料 PgTelemetryStore.java:383-385 setWindowStart/setWindowEnd 同构）。
-pub fn window_start(bucket : Int64, start : Int64, interval_ms : Int64) -> Int64 {
+pub fn window_start(
+  bucket : Int64,
+  start : Int64,
+  interval_ms : Int64,
+) -> Int64 {
   start + bucket * interval_ms
 }
 
@@ -74,13 +78,17 @@ pub fn window_start(bucket : Int64, start : Int64, interval_ms : Int64) -> Int64
 /// 计入（INV-T7）；`.agg_` 指标排除（INV-T7）；ts < start / ts >= end 的行排除
 /// （与 SQL 轨 `ts >= ? and ts < ?` 同一面）；输出按 deviceId/metricName/bucket
 /// 升序（语料 aggregate order by 同构，PgTelemetryStore.java:380）。
-pub fn downsample(rows : Array[TelemetryRow], start : Int64, end : Int64,
-                  interval_ms : Int64) -> Array[AggRow] {
+pub fn downsample(
+  rows : Array[TelemetryRow],
+  start : Int64,
+  end : Int64,
+  interval_ms : Int64,
+) -> Array[AggRow] {
   let out : Array[AggRow] = []
   if interval_ms <= 0L || end <= start {
     return out
   }
-  let index : Map[String, Int] = Map([])
+  let index : Map[String, Int32] = Map([])
   for r in rows {
     if r.ts < start || r.ts >= end {
       continue
@@ -98,9 +106,17 @@ pub fn downsample(rows : Array[TelemetryRow], start : Int64, end : Int64,
       Some(i) => i
       None => {
         let ws = window_start(b, start, interval_ms)
-        out.push({ device_id: r.device_id, metric_name: r.metric_name, bucket: b,
-                   window_start: ws, window_end: ws + interval_ms,
-                   count: 0L, sum: 0.0, max: v, min: v })
+        out.push({
+          device_id: r.device_id,
+          metric_name: r.metric_name,
+          bucket: b,
+          window_start: ws,
+          window_end: ws + interval_ms,
+          count: 0L,
+          sum: 0.0,
+          max: v,
+          min: v,
+        })
         index.set(key, out.length() - 1)
         out.length() - 1
       }
@@ -148,7 +164,15 @@ fn agg_less(x : AggRow, y : AggRow) -> Bool {
 /// AggRow 逐位相等（bucket Int64 精确相等；count/sum/max/min Double 逐位相等，
 /// INV-T1 对拍面；无 avg 列——R-1 口径见 model.mbt 注记）。
 fn agg_eq_bits(a : AggRow, b : AggRow) -> Bool {
-  a.device_id == b.device_id && a.metric_name == b.metric_name && a.bucket == b.bucket && a.window_start == b.window_start && a.window_end == b.window_end && a.count == b.count && a.sum == b.sum && a.max == b.max && a.min == b.min
+  a.device_id == b.device_id &&
+  a.metric_name == b.metric_name &&
+  a.bucket == b.bucket &&
+  a.window_start == b.window_start &&
+  a.window_end == b.window_end &&
+  a.count == b.count &&
+  a.sum == b.sum &&
+  a.max == b.max &&
+  a.min == b.min
 }
 
 ///|
@@ -157,7 +181,7 @@ fn agg_array_eq_bits(a : Array[AggRow], b : Array[AggRow]) -> Bool {
     return false
   }
   for i in 0..<a.length() {
-    if !(agg_eq_bits(a[i], b[i])) {
+    if !agg_eq_bits(a[i], b[i]) {
       return false
     }
   }
@@ -166,7 +190,7 @@ fn agg_array_eq_bits(a : Array[AggRow], b : Array[AggRow]) -> Bool {
 
 ///|
 /// 占位符计数（'?' 逐字符统计；INV-T5：占位符个数恒等于 values.length()）。
-fn count_placeholders(sql : String) -> Int {
+fn count_placeholders(sql : String) -> Int32 {
   let mut n = 0
   for ch in sql {
     if ch == '?' {
@@ -211,14 +235,14 @@ fn int64_to_text(v : Int64) -> String {
     digits.push((48 + int64_to_int(rest % 10L)).unsafe_to_char())
     rest = rest / 10L
   }
-  for i in 1..=digits.length() {
+  for i in 1..<=digits.length() {
     sb.write_char(digits[digits.length() - i])
   }
   sb.to_string()
 }
 
 ///|
-fn int64_to_int(v : Int64) -> Int {
+fn int64_to_int(v : Int64) -> Int32 {
   v.to_int()
 }
 

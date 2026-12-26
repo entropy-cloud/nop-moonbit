@@ -44,10 +44,16 @@ test "① delta merge: three-layer priority, same-field conflict resolved by hig
   let vn = table.fields.get("voucherNo")
   assert_eq(
     vn,
-    Some({ ftype: Str, required: true, updatable: false, default_value: NoDefault }),
+    Some({
+      ftype: Str,
+      required: true,
+      updatable: false,
+      default_value: NoDefault,
+    }),
   )
   // 冲突登记：voucherNo 被两层触达一次
-  let report = match merge_with_report(base, [thin_override_layer(), voucher_delta_layer()]) {
+  let report = match
+    merge_with_report(base, [thin_override_layer(), voucher_delta_layer()]) {
     Ok(r) => r
     Err(_) => fail("unexpected branch")
   }
@@ -67,7 +73,8 @@ test "① delta merge: three-layer priority, same-field conflict resolved by hig
 /// ② 对账：合并后模型表字段集与「生成 struct」字段清单逐字段（名字 + 类型）对账
 test "② reconciliation: merged table vs generated struct field list" {
   let base = voucher_base_table()
-  let table = match merge_delta(base, [thin_override_layer(), voucher_delta_layer()]) {
+  let table = match
+    merge_delta(base, [thin_override_layer(), voucher_delta_layer()]) {
     Ok(t) => t
     Err(_) => fail("unexpected branch")
   }
@@ -89,10 +96,20 @@ test "③ rejection: unknown field vs unknown action distinguishable" {
   let bad_field = make_layer(
     3,
     true,
-    [("memo", { ftype: Str, required: false, updatable: true, default_value: NoDefault })],
+    [
+      (
+        "memo",
+        {
+          ftype: Str,
+          required: false,
+          updatable: true,
+          default_value: NoDefault,
+        },
+      ),
+    ],
     [],
   )
-  let bad_action = make_layer(3, true, [], [("void", { target: "void2" })])
+  let bad_action = make_layer(3, true, [], [("void", { target: "void2", })])
   let err_field = match merge_delta(base, [bad_field]) {
     Err(e) => e
     Ok(_) => fail("unknown field not rejected")
@@ -115,7 +132,10 @@ test "③ rejection: unknown field vs unknown action distinguishable" {
 /// ④ 幂等：同一层重复应用结果不变（逐字段相等断言）
 test "④ idempotency: re-applying the same layer leaves result unchanged" {
   let base = voucher_base_table()
-  let once = merge_with_report(base, [thin_override_layer(), voucher_delta_layer()])
+  let once = merge_with_report(base, [
+    thin_override_layer(),
+    voucher_delta_layer(),
+  ])
   let twice = merge_with_report(base, [
     thin_override_layer(),
     voucher_delta_layer(),
@@ -143,34 +163,59 @@ test "⑤ corpus alignment: baseline fields sampled from xmeta props" {
   // voucherType: propId 3, schema type java.lang.String, mandatory="true"
   assert_eq(
     base.fields.get("voucherType"),
-    Some({ ftype: Str, required: true, updatable: true, default_value: NoDefault }),
+    Some({
+      ftype: Str,
+      required: true,
+      updatable: true,
+      default_value: NoDefault,
+    }),
   )
   // orgId: propId 7, schema type java.lang.String, mandatory="true"
   assert_eq(
     base.fields.get("orgId"),
-    Some({ ftype: Str, required: true, updatable: true, default_value: NoDefault }),
+    Some({
+      ftype: Str,
+      required: true,
+      updatable: true,
+      default_value: NoDefault,
+    }),
   )
   // totalDebit: propId 10, schema type java.math.BigDecimal (domain amount), defaultValue="0"
   assert_eq(
     base.fields.get("totalDebit"),
-    Some({ ftype: Amount, required: false, updatable: true, default_value: DefInt(0) }),
+    Some({
+      ftype: Amount,
+      required: false,
+      updatable: true,
+      default_value: DefInt(0),
+    }),
   )
   // isReversed: propId 12, schema type java.lang.Boolean, defaultValue="false"
   assert_eq(
     base.fields.get("isReversed"),
-    Some({ ftype: Bool, required: false, updatable: true, default_value: DefBool(false) }),
+    Some({
+      ftype: Bool,
+      required: false,
+      updatable: true,
+      default_value: DefBool(false),
+    }),
   )
   // postedAt: propId 16, schema type java.sql.Timestamp, updatable="false"
   assert_eq(
     base.fields.get("postedAt"),
-    Some({ ftype: Timestamp, required: false, updatable: false, default_value: NoDefault }),
+    Some({
+      ftype: Timestamp,
+      required: false,
+      updatable: false,
+      default_value: NoDefault,
+    }),
   )
   // delVersion/version 系统字段不可更新
-    match base.fields.get("delVersion") {
+  match base.fields.get("delVersion") {
     Some(fd) => assert_false(fd.updatable)
     None => fail("delVersion missing")
   }
-    match base.fields.get("version") {
+  match base.fields.get("version") {
     Some(fd) => assert_false(fd.updatable)
     None => fail("version missing")
   }
@@ -190,7 +235,17 @@ test "⑥ A-5/INV-6: mandatory flag preserved, controlled-write relaxation rejec
   let legal = make_layer(
     3,
     true,
-    [("remark", { ftype: Str, required: true, updatable: true, default_value: NoDefault })],
+    [
+      (
+        "remark",
+        {
+          ftype: Str,
+          required: true,
+          updatable: true,
+          default_value: NoDefault,
+        },
+      ),
+    ],
     [],
   )
   let merged = match merge_delta(base, [legal]) {
@@ -205,7 +260,17 @@ test "⑥ A-5/INV-6: mandatory flag preserved, controlled-write relaxation rejec
   let relax_id = make_layer(
     3,
     true,
-    [("id", { ftype: Str, required: true, updatable: true, default_value: NoDefault })],
+    [
+      (
+        "id",
+        {
+          ftype: Str,
+          required: true,
+          updatable: true,
+          default_value: NoDefault,
+        },
+      ),
+    ],
     [],
   )
   match merge_delta(voucher_base_table(), [relax_id]) {
@@ -242,7 +307,11 @@ test "⑦ A-6 merge purity: baseline unchanged field-by-field across merge" {
   for act in base.actions {
     ignore(snapshot_actions.insert(act))
   }
-  let snapshot = { entity: base.entity, fields: snapshot_fields, actions: snapshot_actions }
+  let snapshot = {
+    entity: base.entity,
+    fields: snapshot_fields,
+    actions: snapshot_actions,
+  }
   let _ = merge_delta(base, [thin_override_layer(), voucher_delta_layer()])
   assert_true(table_field_eq(base, snapshot))
 }

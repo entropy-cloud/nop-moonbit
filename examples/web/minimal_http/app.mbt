@@ -37,9 +37,7 @@ fn logging_middleware() -> @moonback.Middleware {
       let start = @async.now()
       next(req, res)
       let elapsed_ms = @async.now() - start
-      eprintln(
-        "[logreq] \{req.meth.to_string()} \{req.path} (\{elapsed_ms}ms)",
-      )
+      eprintln("[logreq] \{req.meth.to_string()} \{req.path} (\{elapsed_ms}ms)")
     }
   })
 }
@@ -54,15 +52,13 @@ fn logging_middleware() -> @moonback.Middleware {
 fn json_404_middleware() -> @moonback.Middleware {
   @moonback.Middleware(next => {
     (req, res) => {
-      let wrapped : @moonback.Responder = @moonback.Responder(
-        (status, headers) => {
-          if status == 404 {
-            res.send_json(not_found_payload(req.path), status=404)
-            return NullWriter::{ controller: @io.BinaryWriterController() }
-          }
-          (res.0)(status, headers)
-        },
-      )
+      let wrapped : @moonback.Responder = @moonback.Responder((status, headers) => {
+        if status == 404 {
+          res.send_json(not_found_payload(req.path), status=404)
+          return NullWriter::{ controller: @io.BinaryWriterController(), }
+        }
+        (res.0)(status, headers)
+      })
       next(req, wrapped)
     }
   })
@@ -116,12 +112,14 @@ impl @io.BinaryWriterImpl for NullWriter with fn raw_write_impl(
 ///|
 /// Builds the example app: middleware declared first runs outermost
 /// (`Middleware::chain` applies in declaration order, W2 §3.3).
-pub async fn build_app() -> @moonback.App raise {
+pub async fn build_app() -> @moonback.App {
   @moonback.App(ctx => {
     ctx.add_middleware(logging_middleware())
     ctx.add_middleware(json_404_middleware())
     ctx.get("/hello", (_, res) => res.send_json(hello_payload()))
-    ctx.get("/users/:id", (req, res) => res.send_json(user_payload(req.params["id"])))
+    ctx.get("/users/:id", (req, res) => {
+      res.send_json(user_payload(req.params["id"]))
+    })
     ctx.post("/echo", (req, res) => {
       let body = req.body.text()
       res.send_text(echo_payload(body))

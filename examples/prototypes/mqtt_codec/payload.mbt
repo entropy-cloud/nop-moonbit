@@ -20,7 +20,7 @@ pub(all) struct PayloadCheck {
 /// - 缺 `value`（或为 Null）→ MissingValue
 /// 空负载：parseJsonPayload 对空字节数组返回 null → 同为拒收（PayloadNotJson）。
 pub fn validate_payload(
-  payload : FixedArray[Byte]
+  payload : FixedArray[Byte],
 ) -> Result[PayloadCheck, MqttError] {
   if payload.length() == 0 {
     return Err(PayloadNotJson)
@@ -28,9 +28,7 @@ pub fn validate_payload(
   let text = @utf8.decode(Bytes::from_array(payload)) catch {
     _ => return Err(PayloadNotJson)
   }
-  let json = @json.parse(text) catch {
-    _ => return Err(PayloadNotJson)
-  }
+  let json = @json.parse(text) catch { _ => return Err(PayloadNotJson) }
   let obj = match json {
     @json.Object(map) => map
     _ => return Err(PayloadNotJson)
@@ -43,5 +41,5 @@ pub fn validate_payload(
     Some(@json.Null) | None => return Err(MissingValue)
     Some(v) => v
   }
-  Ok({ metric, value })
+  Ok({ metric, value, })
 }

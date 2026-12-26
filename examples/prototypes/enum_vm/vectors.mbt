@@ -31,8 +31,8 @@ pub fn diff_env() -> Env {
 pub fn diff_vectors_ok() -> Array[VecOk] {
   [
     // 数值提升（Number 强转规则）
-    { src: "1 + 2", ast: EBin("+", ENum(1.0), ENum(2.0)), expected: VNum(3.0) },
-    { src: "null + 1", ast: EBin("+", ENull, ENum(1.0)), expected: VNum(1.0) },
+    { src: "1 + 2", ast: EBin("+", ENum(1.0), ENum(2.0)), expected: VNum(3.0), },
+    { src: "null + 1", ast: EBin("+", ENull, ENum(1.0)), expected: VNum(1.0), },
     {
       src: "\"3\" * \"4\"",
       ast: EBin("*", EStr("3"), EStr("4")),
@@ -44,8 +44,16 @@ pub fn diff_vectors_ok() -> Array[VecOk] {
       expected: VNum(2.0),
     },
     // 字符串拼接（任一操作数为 string）
-    { src: "\"a\" + 1", ast: EBin("+", EStr("a"), ENum(1.0)), expected: VStr("a1") },
-    { src: "1 + \"a\"", ast: EBin("+", ENum(1.0), EStr("a")), expected: VStr("1a") },
+    {
+      src: "\"a\" + 1",
+      ast: EBin("+", EStr("a"), ENum(1.0)),
+      expected: VStr("a1"),
+    },
+    {
+      src: "1 + \"a\"",
+      ast: EBin("+", ENum(1.0), EStr("a")),
+      expected: VStr("1a"),
+    },
     // 短路求值（返回值语义，非布尔化）
     {
       src: "0 || \"fallback\"",
@@ -84,7 +92,11 @@ pub fn diff_vectors_ok() -> Array[VecOk] {
       expected: VNum(0.0),
     },
     // 比较与相等
-    { src: "\"a\" < \"b\"", ast: EBin("<", EStr("a"), EStr("b")), expected: VBool(true) },
+    {
+      src: "\"a\" < \"b\"",
+      ast: EBin("<", EStr("a"), EStr("b")),
+      expected: VBool(true),
+    },
     {
       src: "2 <= 2",
       ast: EBin("<=", ENum(2.0), ENum(2.0)),
@@ -100,7 +112,11 @@ pub fn diff_vectors_ok() -> Array[VecOk] {
       ast: EBin("==", EStr("1"), ENum(1.0)),
       expected: VBool(false),
     },
-    { src: "1 != 2", ast: EBin("!=", ENum(1.0), ENum(2.0)), expected: VBool(true) },
+    {
+      src: "1 != 2",
+      ast: EBin("!=", ENum(1.0), ENum(2.0)),
+      expected: VBool(true),
+    },
     // 三元（条件短路）
     {
       src: "1 > 0 ? \"yes\" : \"no\"",
@@ -177,7 +193,7 @@ pub fn diff_vectors_err() -> Array[VecErr] {
 
 ///|
 /// 深嵌套样例：n 层左结合 Concat 链（⑥ 压力样例）
-pub fn deep_concat(levels : Int) -> Expr {
+pub fn deep_concat(levels : Int32) -> Expr {
   let mut e : Expr = ENum(1.0)
   for _i in 0..<levels {
     e = EBin("+", e, ENum(1.0))
@@ -187,7 +203,7 @@ pub fn deep_concat(levels : Int) -> Expr {
 
 ///|
 /// 深嵌套样例：n 层右嵌套三元（cond 全真 → 取最内 consequent）
-pub fn deep_ternary(levels : Int) -> Expr {
+pub fn deep_ternary(levels : Int32) -> Expr {
   let mut e : Expr = ENum(0.0)
   for _i in 0..<levels {
     e = ETernary(EBool(true), ENum(1.0), e)
@@ -209,11 +225,12 @@ pub fn eval_err_eq(got : Error, want : EvalError) -> Bool {
 
 ///|
 /// 双引擎对拍入口：同一 AST → 树遍历结果 与 VM 结果（compile + exec）同向返回
-pub fn run_pair(ast : Expr, env : Env) -> (Result[Value, Error], Result[Value, Error]) {
-  let tree : Result[Value, Error] = try Ok(eval(ast, env)) catch {
-    e => Err(e)
-  }
-  let vm : Result[Value, Error] = try Ok(exec(compile(ast), env)) catch {
+pub fn run_pair(
+  ast : Expr,
+  env : Env,
+) -> (Result[Value, Error], Result[Value, Error]) {
+  let tree : Result[Value, Error] = Ok(eval(ast, env)) catch { e => Err(e) }
+  let vm : Result[Value, Error] = Ok(exec(compile(ast), env)) catch {
     e => Err(e)
   }
   (tree, vm)

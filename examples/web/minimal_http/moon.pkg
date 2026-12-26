@@ -2,15 +2,20 @@
 // Follows the module-less import-block style of examples/prototypes/value_and_errors.
 pkgtype(kind: "executable")
 
+// Backend matrix (PA4-probed 2026-12-26): moonback + core/async compile on
+// native and classic wasm; wasm-gc/js do not compile the live-I/O chain.
+
+supported_targets = "native+wasm"
+
 import {
-  "moonbitlang/core/json" @json,
-  "moonbitlang/core/async" @async,
-  "moonbitlang/core/async/io" @io,
-  "moonbitlang/moonback" @moonback,
+  "moonbitlang/core/json",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/io",
+  "moonbitlang/moonback",
 }
 
 import {
-  "moonbitlang/core/async/http" @http,
+  "moonbitlang/core/async/http",
 } for "wbtest"
 
 // http_router probe note (W2 §6.4 / W5 §6.1): the probe is NOT declared here.

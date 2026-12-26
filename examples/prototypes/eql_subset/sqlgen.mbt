@@ -37,7 +37,12 @@ fn emit_value(values : Array[@vae.Value], v : @vae.Value) -> Unit {
 }
 
 ///|
-fn emit_expr(sb : StringBuilder, values : Array[@vae.Value], d : Dialect, e : Expr) -> Unit {
+fn emit_expr(
+  sb : StringBuilder,
+  values : Array[@vae.Value],
+  d : Dialect,
+  e : Expr,
+) -> Unit {
   match e {
     Expr::Col(name) => sb.write_string(Dialect::quote_ident(d, name))
     Expr::Lit(v) => {
@@ -48,7 +53,12 @@ fn emit_expr(sb : StringBuilder, values : Array[@vae.Value], d : Dialect, e : Ex
 }
 
 ///|
-fn emit_cond(sb : StringBuilder, values : Array[@vae.Value], d : Dialect, c : Cond) -> Unit {
+fn emit_cond(
+  sb : StringBuilder,
+  values : Array[@vae.Value],
+  d : Dialect,
+  c : Cond,
+) -> Unit {
   match c {
     Cond::Compare(lhs, op, rhs) => {
       emit_expr(sb, values, d, lhs)
@@ -164,5 +174,5 @@ pub fn gen_sql(sel : Select, d : Dialect) -> SqlDesc {
     Some(l) => emit_pagination(sb, d, l)
     None => ()
   }
-  SqlDesc::{ sql: sb.to_string(), values }
+  SqlDesc::{ sql: sb.to_string(), values, }
 }

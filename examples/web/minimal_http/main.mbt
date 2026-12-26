@@ -13,7 +13,7 @@
 /// handlers should be wrapped with `@moonback.cancel_on_shutdown().apply(...)`
 /// so they are cancelled as soon as shutdown begins. This example registers no
 /// OS signal handling — stop it by cancelling the process/task.
-async fn main raise {
+async fn main {
   let app = build_app()
   defer app.close()
   let server = @moonback.listen(port=3000)

@@ -19,7 +19,7 @@ pub struct ActionDef {
 /// delta 覆盖层（= `_delta/default/` 一个整文件 `x:extends="super"` 覆盖 或 薄 `x:extends` 覆盖；
 /// extends_super 如实登记语料继承形态，合并语义不因该旗标分支——继承即整表承接后做重写）
 pub struct DeltaLayer {
-  priority : Int
+  priority : Int32
   extends_super : Bool
   field_rewrites : Map[String, FieldDef]
   action_rewrites : Map[String, ActionDef]
@@ -84,7 +84,7 @@ pub fn merge_with_report(
     ignore(actions.insert(act))
   }
   let conflicts : Array[String] = []
-  let touched : Map[String, Int] = Map([])
+  let touched : Map[String, Int32] = Map([])
   let ordered = sort_layers_by_priority(layers)
   for i, layer in ordered {
     for name, fd in layer.field_rewrites {
@@ -116,13 +116,13 @@ pub fn merge_with_report(
       // 源缺失而目标已在 = 同一重写已应用过（幂等重入），跳过
     }
   }
-  Ok({ table: { entity: base.entity, fields, actions }, conflicts })
+  Ok({ table: { entity: base.entity, fields, actions, }, conflicts, })
 }
 
 ///|
 /// 样例层构造辅助
 pub fn make_layer(
-  priority : Int,
+  priority : Int32,
   extends_super : Bool,
   field_rewrites : Array[(String, FieldDef)],
   action_rewrites : Array[(String, ActionDef)],
@@ -137,7 +137,7 @@ pub fn make_layer(
     let (name, ad) = entry
     actions.set(name, ad)
   }
-  { priority, extends_super, field_rewrites: fields, action_rewrites: actions }
+  { priority, extends_super, field_rewrites: fields, action_rewrites: actions, }
 }
 
 ///|
@@ -147,7 +147,17 @@ pub fn thin_override_layer() -> DeltaLayer {
   make_layer(
     1,
     false,
-    [("voucherNo", { ftype: Str, required: true, updatable: true, default_value: NoDefault })],
+    [
+      (
+        "voucherNo",
+        {
+          ftype: Str,
+          required: true,
+          updatable: true,
+          default_value: NoDefault,
+        },
+      ),
+    ],
     [],
   )
 }
@@ -159,7 +169,17 @@ pub fn voucher_delta_layer() -> DeltaLayer {
   make_layer(
     2,
     true,
-    [("voucherNo", { ftype: Str, required: true, updatable: false, default_value: NoDefault })],
-    [("update", { target: "saveOrUpdate" })],
+    [
+      (
+        "voucherNo",
+        {
+          ftype: Str,
+          required: true,
+          updatable: false,
+          default_value: NoDefault,
+        },
+      ),
+    ],
+    [("update", { target: "saveOrUpdate", })],
   )
 }

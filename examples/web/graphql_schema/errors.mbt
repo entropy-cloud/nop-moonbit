@@ -52,11 +52,9 @@ test "畸形嵌套列表错误路径" {
 ///|
 /// 排除面：union / interface / schema{} / directive / scalar / input（§2.3 逐类 ≥1）
 test "白名单外顶层语法定义被拒绝" {
-  for src in [
-      "interface Node { id: ID! }",
-      "schema { query: Query }",
-      "scalar Date",
-      "input NewUser { name: String }",
+  for
+    src in [
+      "interface Node { id: ID! }", "schema { query: Query }", "scalar Date", "input NewUser { name: String }",
     ] {
     let out = parse(src)
     assert_eq(out.ast, None)

@@ -13,14 +13,34 @@
 /// 另有结构面 1 测试（分桶辅助：占位符计数与 Int64 文本化，bucket.mbt 内）。
 
 ///|
-fn row(device : String, metric : String, ts : Int64, v : Double?) -> TelemetryRow {
-  { tenant_id: "tenant-a", device_id: device, metric_name: metric, ts, value: v }
+fn row(
+  device : String,
+  metric : String,
+  ts : Int64,
+  v : Double?,
+) -> TelemetryRow {
+  {
+    tenant_id: "tenant-a",
+    device_id: device,
+    metric_name: metric,
+    ts,
+    value: v,
+  }
 }
 
 ///|
-fn assert_agg(got : AggRow, device : String, metric : String, bucket : Int64,
-              ws : Int64, we : Int64, count : Int64, sum : Double,
-              max : Double, min : Double) -> Unit raise {
+fn assert_agg(
+  got : AggRow,
+  device : String,
+  metric : String,
+  bucket : Int64,
+  ws : Int64,
+  we : Int64,
+  count : Int64,
+  sum : Double,
+  max : Double,
+  min : Double,
+) -> Unit raise {
   assert_eq(got.device_id, device)
   assert_eq(got.metric_name, metric)
   assert_eq(got.bucket, bucket)
@@ -51,7 +71,8 @@ fn assert_agg(got : AggRow, device : String, metric : String, bucket : Int64,
 /// R-1 口径登记：对拍逐位面 = bucket/count/sum/max/min（本包 AggRow 无 avg 列，
 /// avg=sum/count 允许 ULP 级偏差）；真连对拍归生产化后续（A-7 偏离已登记 Deferred）。
 fn vector_rows() -> Array[TelemetryRow] {
-  [ row("dev1", "temp", 1000L, Some(1.5)),
+  [
+    row("dev1", "temp", 1000L, Some(1.5)),
     row("dev1", "temp", 1499L, Some(2.5)),
     row("dev1", "temp", 1500L, Some(3.0)),
     row("dev1", "temp", 2000L, Some(4.0)),
@@ -59,7 +80,8 @@ fn vector_rows() -> Array[TelemetryRow] {
     row("dev1", "temp", 1600L, None),
     row("dev1", "temp.agg_1h", 1200L, Some(100.0)),
     row("dev2", "hum", 1400L, Some(10.0)),
-    row("dev1", "temp", 3000L, Some(5.0)) ]
+    row("dev1", "temp", 3000L, Some(5.0)),
+  ]
 }
 
 ///|
@@ -101,9 +123,9 @@ test "② 分桶边界：ts==start/start+intervalMs/截断语义/窗口末尾归
   assert_eq(window_start(0L, 1000L, 500L), 1000L)
   assert_eq(window_start(2L, 1000L, 500L), 2000L)
   // 窗口末尾归属正反例：ts==end 排除（半开 [start,end)）
-  let only_end = [ row("dev1", "temp", 3000L, Some(7.0)) ]
+  let only_end = [row("dev1", "temp", 3000L, Some(7.0))]
   assert_eq(downsample(only_end, 1000L, 3000L, 500L).length(), 0)
-  let in_window = [ row("dev1", "temp", 2999L, Some(7.0)) ]
+  let in_window = [row("dev1", "temp", 2999L, Some(7.0))]
   let got = downsample(in_window, 1000L, 3000L, 500L)
   assert_eq(got.length(), 1)
   assert_agg(got[0], "dev1", "temp", 3L, 2500L, 3000L, 1L, 7.0, 7.0, 7.0)
@@ -118,7 +140,7 @@ test "② A-3 显式拒绝：ts<start/非数值/空窗口/.agg_/interval<=0" {
     Some(_) => fail("ts<start must be rejected")
     None => ()
   }
-  let before = [ row("dev1", "temp", 999L, Some(9.9)) ]
+  let before = [row("dev1", "temp", 999L, Some(9.9))]
   assert_eq(downsample(before, 1000L, 3000L, 500L).length(), 0)
   // interval_ms <= 0 显式拒绝（无除零/负窗口）
   match bucket_index(2000L, 1000L, 0L) {
@@ -131,17 +153,17 @@ test "② A-3 显式拒绝：ts<start/非数值/空窗口/.agg_/interval<=0" {
   }
   assert_eq(downsample(vector_rows(), 1000L, 3000L, 0L).length(), 0)
   // 空窗口不产生结果行（区间内无数据 + end<=start）
-  let none_in_range = [ row("dev1", "temp", 500L, Some(1.0)) ]
+  let none_in_range = [row("dev1", "temp", 500L, Some(1.0))]
   assert_eq(downsample(none_in_range, 1000L, 3000L, 500L).length(), 0)
   assert_eq(downsample(vector_rows(), 3000L, 3000L, 500L).length(), 0)
   assert_eq(downsample(vector_rows(), 3000L, 1000L, 500L).length(), 0)
   // 非数值排除（INV-T7：仅数值计入聚合）
-  let non_numeric = [ row("dev1", "temp", 1200L, None) ]
+  let non_numeric = [row("dev1", "temp", 1200L, None)]
   assert_eq(downsample(non_numeric, 1000L, 3000L, 500L).length(), 0)
   // `.agg_` 排除（INV-T7：防重复聚合）
-  let agg_rows = [ row("dev1", "temp.agg_1h", 1200L, Some(100.0)) ]
+  let agg_rows = [row("dev1", "temp.agg_1h", 1200L, Some(100.0))]
   assert_eq(downsample(agg_rows, 1000L, 3000L, 500L).length(), 0)
-  let agg_suffix = [ row("dev1", "xx.agg_5m", 1200L, Some(1.0)) ]
+  let agg_suffix = [row("dev1", "xx.agg_5m", 1200L, Some(1.0))]
   assert_eq(downsample(agg_suffix, 1000L, 3000L, 500L).length(), 0)
 }
 
@@ -154,7 +176,9 @@ test "③ A-5 最新值查询：per-device rn=1 + stable 平手" {
   let r2_dup = row("dev1", "temp", 200L, Some(3.0))
   let r3 = row("dev2", "hum", 50L, Some(4.0))
   let r4 = row("dev4", "pres", 999L, Some(5.0))
-  let got = query_latest_batch([ r1, r2, r2_dup, r3, r4 ], [ "dev1", "dev2", "dev3" ])
+  let got = query_latest_batch([r1, r2, r2_dup, r3, r4], [
+    "dev1", "dev2", "dev3",
+  ])
   // dev1：rn=1 = ts 最大（200）；平手取输入序先出现者（value=2.0，非 3.0）
   assert_eq(got.length(), 2)
   assert_eq(got[0].device_id, "dev1")
@@ -165,7 +189,7 @@ test "③ A-5 最新值查询：per-device rn=1 + stable 平手" {
   assert_eq(got[1].ts, 50L)
   // dev3 无数据 → 跳过；dev4 不在 devices → 排除
   // 平手裁决与传入序无关（stable 钉死）：逆转输入序后仍取先出现者=后输入的 r2
-  let got_rev = query_latest_batch([ r1, r2_dup, r2, r3 ], [ "dev1" ])
+  let got_rev = query_latest_batch([r1, r2_dup, r2, r3], ["dev1"])
   assert_eq(got_rev.length(), 1)
   assert_eq(got_rev[0].value, Some(3.0))
 }
@@ -175,9 +199,15 @@ test "③ A-5 最新值查询：per-device rn=1 + stable 平手" {
 /// TDengine 拉回分桶过滤形态；参数化——占位符数==绑定值数，值不进 SQL 文本；
 /// 方言判定 bucket_pushdown 一位收敛。
 test "④ 下推 SQL：PG ROW_NUMBER 子查询（参数化，值不进文本）" {
-  let desc = latest_pushdown_pg("tenant-a", [ "d1", "d2" ], "temp")
+  let desc = latest_pushdown_pg("tenant-a", ["d1", "d2"], "temp")
   // ANSI ROW_NUMBER rn=1 子查询形态（PgTelemetryStore.java:263-271 同构，非 DISTINCT ON）
-  assert_eq(contains_str(desc.sql, "row_number() over (partition by o.device_id order by o.ts desc) as rn"), true)
+  assert_eq(
+    contains_str(
+      desc.sql,
+      "row_number() over (partition by o.device_id order by o.ts desc) as rn",
+    ),
+    true,
+  )
   assert_eq(contains_str(desc.sql, "where t.rn = 1"), true)
   assert_eq(contains_str(desc.sql, "DISTINCT ON"), false)
   // IN 列表占位符与设备数一致 + 绑定值序 = tenant, d1, d2, metric
@@ -190,7 +220,7 @@ test "④ 下推 SQL：PG ROW_NUMBER 子查询（参数化，值不进文本）"
   assert_eq(contains_str(desc.sql, "d1"), false)
   assert_eq(contains_str(desc.sql, "temp"), false)
   // 同设备数 → 同 SQL 形态（生成纯函数确定性）
-  let desc2 = latest_pushdown_pg("tenant-a", [ "d1", "d2" ], "temp")
+  let desc2 = latest_pushdown_pg("tenant-a", ["d1", "d2"], "temp")
   assert_eq(desc.sql == desc2.sql, true)
 }
 
@@ -286,7 +316,10 @@ test "⑥ 逐位一致对拍向量：kernel vs PG/TDengine 两族 SQL 语义预�
   // window_end = window_start + intervalMs（两族共同的窗口起点对齐语义，INV-T2）
   for agg in kernel {
     assert_eq(agg.window_start, window_start(agg.bucket, start, interval))
-    assert_eq(agg.window_end, window_start(agg.bucket, start, interval) + interval)
+    assert_eq(
+      agg.window_end,
+      window_start(agg.bucket, start, interval) + interval,
+    )
     assert_eq(agg.bucket, (agg.window_start - start) / interval)
   }
   // TDengine 轨语义面：拉回行集 = tdengine_filter_desc 过滤语义
@@ -303,5 +336,8 @@ test "⑥ 逐位一致对拍向量：kernel vs PG/TDengine 两族 SQL 语义预�
   let td_rail = downsample(pulled_back, start, end, interval)
   assert_eq(agg_array_eq_bits(td_rail, kernel), true)
   // kernel 侧再跑一遍（模拟对拍基准复现）：逐位恒等（INV-T6）
-  assert_eq(agg_array_eq_bits(downsample(rows, start, end, interval), kernel), true)
+  assert_eq(
+    agg_array_eq_bits(downsample(rows, start, end, interval), kernel),
+    true,
+  )
 }
