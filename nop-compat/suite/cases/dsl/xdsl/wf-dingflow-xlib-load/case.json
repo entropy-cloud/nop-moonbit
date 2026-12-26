@@ -1,0 +1,51 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xdsl#wf-dingflow-xlib-load",
+  "title": "xdsl xlib dingflow-gen.xlib loads and validates via registered xlib type",
+  "surface": "dsl",
+  "feature": "xdsl",
+  "scenario": "wf-dingflow-xlib-load",
+  "steps": [
+    {
+      "id": "validate",
+      "action": "xdsl.validate",
+      "input": {
+        "root": "input",
+        "entry": "_vfs/nop/wf/xlib/dingflow-gen.xlib",
+        "params": {
+          "files": [
+            "_vfs/nop/wf/xlib/dingflow-gen.xlib"
+          ],
+          "verbose": false
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 0
+        },
+        {
+          "type": "array-length",
+          "pointer": "/files",
+          "value": 1
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/status",
+          "value": "OK"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/file",
+          "value": "_vfs/nop/wf/xlib/dingflow-gen.xlib"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

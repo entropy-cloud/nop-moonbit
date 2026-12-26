@@ -1,0 +1,58 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xpl#render-text-loop",
+  "title": "xpl text template with c:for loop renders deterministic text via gen channel",
+  "surface": "dsl",
+  "feature": "xpl",
+  "scenario": "render-text-loop",
+  "steps": [
+    {
+      "id": "render",
+      "action": "xpl.render",
+      "input": {
+        "root": "input",
+        "entry": "model/prompts.xdef",
+        "params": {
+          "files": [
+            "model/prompts.xdef",
+            "tpl/tpl-text.xpl",
+            "tpl/render.xgen"
+          ],
+          "template": "out=/tpl"
+        }
+      },
+      "expected": {
+        "file": "expected/render-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 0
+        },
+        {
+          "type": "array-length",
+          "pointer": "/outputs",
+          "value": 2
+        },
+        {
+          "type": "array-length",
+          "pointer": "/errorCodes",
+          "value": 0
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/outputs/0/file",
+          "value": "out/render"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/outputs/0/text",
+          "value": "a1a2"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

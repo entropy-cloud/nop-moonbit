@@ -41,7 +41,9 @@
     "login": {},
     "excludePointers": [
       "/body/data/items/0/createTime",
-      "/body/data/items/0/updateTime"
+      "/body/data/items/0/updateTime",
+      "/body/data/items/0/id",
+      "/body/data/items/0/userId"
     ]
   }
 }

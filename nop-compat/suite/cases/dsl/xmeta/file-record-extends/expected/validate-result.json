@@ -1,0 +1,14 @@
+{
+  "exitCode": 0,
+  "files": [
+    {
+      "file": "_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      "status": "OK"
+    },
+    {
+      "file": "_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "status": "OK"
+    }
+  ],
+  "summary": "All 2 file(s) passed."
+}

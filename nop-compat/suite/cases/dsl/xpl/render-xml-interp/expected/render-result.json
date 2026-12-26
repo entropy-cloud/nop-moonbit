@@ -1,0 +1,16 @@
+{
+  "exitCode": 0,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "out/render",
+      "sha256": "527419cfed044082c43404befbe71682df76d8635cabc0e49507a894617b874e",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<div a=\"1\" b=\"5\">x</div>"
+    },
+    {
+      "file": "out/tpl-xml.xpl",
+      "sha256": "a81d3907e567f3dca9a52f7806e6f2ef499807b41ce21df79ee2cc01f50d5f8c",
+      "text": "<div a='1' b='${2+3}'>x</div>\n"
+    }
+  ]
+}

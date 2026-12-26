@@ -1,0 +1,62 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xmeta#file-record-extends",
+  "title": "xmeta NopFileRecord.xmeta resolves x:extends to sibling _NopFileRecord.xmeta and validates",
+  "surface": "dsl",
+  "feature": "xmeta",
+  "scenario": "file-record-extends",
+  "steps": [
+    {
+      "id": "validate",
+      "action": "xmeta.validate",
+      "input": {
+        "root": "input",
+        "entry": "_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+        "params": {
+          "files": [
+            "_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+            "_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta"
+          ],
+          "verbose": false
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 0
+        },
+        {
+          "type": "array-length",
+          "pointer": "/files",
+          "value": 2
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/status",
+          "value": "OK"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/1/status",
+          "value": "OK"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/file",
+          "value": "_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/1/file",
+          "value": "_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

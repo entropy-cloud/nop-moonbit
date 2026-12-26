@@ -1,0 +1,54 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xpl#render-error-bad-template",
+  "title": "xpl render of an unknown tag fails with a deterministic error code",
+  "surface": "dsl",
+  "feature": "xpl",
+  "scenario": "render-error-bad-template",
+  "steps": [
+    {
+      "id": "render",
+      "action": "xpl.render",
+      "input": {
+        "root": "input",
+        "entry": "model/prompts.xdef",
+        "params": {
+          "files": [
+            "model/prompts.xdef",
+            "tpl/render.xgen"
+          ],
+          "template": "out=/tpl"
+        }
+      },
+      "expected": {
+        "file": "expected/render-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 1
+        },
+        {
+          "type": "array-length",
+          "pointer": "/outputs",
+          "value": 0
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/errorCodes/0",
+          "value": "nop.err.xlang.xpl.not-allow-unknown-tag"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/errorCodes",
+          "value": [
+            "nop.err.xlang.xpl.not-allow-unknown-tag"
+          ]
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xdef#error-unknown-schema",
+  "title": "xdef with x:schema pointing to a missing base schema is rejected",
+  "surface": "dsl",
+  "feature": "xdef",
+  "scenario": "error-unknown-schema",
+  "steps": [
+    {
+      "id": "validate",
+      "action": "xdef.validate",
+      "input": {
+        "root": "input",
+        "entry": "_vfs/test/unknown-base.xdef",
+        "params": {
+          "files": [
+            "_vfs/test/unknown-base.xdef"
+          ],
+          "verbose": false
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 1
+        },
+        {
+          "type": "array-length",
+          "pointer": "/files",
+          "value": 1
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/status",
+          "value": "FAIL"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/file",
+          "value": "_vfs/test/unknown-base.xdef"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

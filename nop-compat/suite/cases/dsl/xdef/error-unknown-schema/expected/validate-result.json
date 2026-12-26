@@ -1,0 +1,10 @@
+{
+  "exitCode": 1,
+  "files": [
+    {
+      "file": "_vfs/test/unknown-base.xdef",
+      "status": "FAIL"
+    }
+  ],
+  "summary": "1 of 1 file(s) failed."
+}

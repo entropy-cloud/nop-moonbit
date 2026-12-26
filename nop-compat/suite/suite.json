@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.2.0",
+  "suiteVersion": "0.3.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -26,6 +26,26 @@
       "contract": "drivers/dsl/xdef.md"
     },
     {
+      "surface": "dsl",
+      "feature": "xdsl",
+      "contract": "drivers/dsl/xdsl.md"
+    },
+    {
+      "surface": "dsl",
+      "feature": "xmeta",
+      "contract": "drivers/dsl/xmeta.md"
+    },
+    {
+      "surface": "dsl",
+      "feature": "xlang",
+      "contract": "drivers/dsl/xlang.md"
+    },
+    {
+      "surface": "dsl",
+      "feature": "xpl",
+      "contract": "drivers/dsl/xpl.md"
+    },
+    {
       "surface": "graphql",
       "feature": "Query",
       "contract": "drivers/graphql/Query.md"
@@ -45,6 +65,50 @@
     {
       "id": "dsl:xdef#extends-basic",
       "path": "cases/dsl/xdef/extends-basic"
+    },
+    {
+      "id": "dsl:xdef#coder-record-file",
+      "path": "cases/dsl/xdef/coder-record-file"
+    },
+    {
+      "id": "dsl:xdef#coder-prompts",
+      "path": "cases/dsl/xdef/coder-prompts"
+    },
+    {
+      "id": "dsl:xdef#error-malformed-xml",
+      "path": "cases/dsl/xdef/error-malformed-xml"
+    },
+    {
+      "id": "dsl:xdef#error-unknown-schema",
+      "path": "cases/dsl/xdef/error-unknown-schema"
+    },
+    {
+      "id": "dsl:xdsl#wf-dingflow-xlib-load",
+      "path": "cases/dsl/xdsl/wf-dingflow-xlib-load"
+    },
+    {
+      "id": "dsl:xdsl#wf-conditional-branch-cli-gap",
+      "path": "cases/dsl/xdsl/wf-conditional-branch-cli-gap"
+    },
+    {
+      "id": "dsl:xmeta#file-record-extends",
+      "path": "cases/dsl/xmeta/file-record-extends"
+    },
+    {
+      "id": "dsl:xmeta#file-record-delta",
+      "path": "cases/dsl/xmeta/file-record-delta"
+    },
+    {
+      "id": "dsl:xpl#render-text-loop",
+      "path": "cases/dsl/xpl/render-text-loop"
+    },
+    {
+      "id": "dsl:xpl#render-xml-interp",
+      "path": "cases/dsl/xpl/render-xml-interp"
+    },
+    {
+      "id": "dsl:xpl#render-error-bad-template",
+      "path": "cases/dsl/xpl/render-error-bad-template"
     },
     {
       "id": "graphql:Query#introspection-auth-gate",
@@ -119,5 +183,5 @@
       "path": "cases/rpc/jsonrpc/anonymous-401"
     }
   ],
-  "suiteDigest": "cad010e9713e633e9c98e0c5000e07a2ae8d966fa6f2bdb20902fe4d27ab8aed"
+  "suiteDigest": "52fc2ccf466a900a932e91e1e786b1fda1d0e3af451b71363d2def7d42669032"
 }

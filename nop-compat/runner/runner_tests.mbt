@@ -882,15 +882,21 @@ test "embed: unsorted or escaping file paths rejected" {
 /// WI9 update: the frozen not-run(missing-capability) list now covers every
 /// active case registered since WI4 (http REST /r/ + /p/, graphql Query,
 /// rpc jsonrpc faces) — the MoonBit adapter still has no Nop platform layer.
+/// WI10 update: the dsl corpus family lands (xdef/xdsl/xmeta/xpl; xlang has
+/// no reachable channel — see drivers/dsl/xlang.md) — the frozen list now
+/// covers all 30 active cases; MoonBit still has no DSL capability.
 test "report: all registered cases are not-run(missing-capability) and aggregate as not-run" {
   let ids = [
-    "dsl:xdef#extends-basic", "graphql:Query#introspection-auth-gate", "http:REST#find-page-default",
-    "http:REST#find-page-limit-1", "http:REST#find-page-post-filter", "http:REST#find-page-p-face",
-    "http:REST#find-page-anonymous-401", "http:REST#find-page-bad-param-type", "http:REST#unknown-biz-obj",
-    "http:REST#get-unknown-id", "graphql:Query#find-page-selection", "graphql:Query#introspection-authed",
-    "graphql:Query#undefined-field-error", "graphql:Query#undefined-field-arg-error",
-    "rpc:jsonrpc#find-page", "rpc:jsonrpc#find-page-limit", "rpc:jsonrpc#unknown-id-error",
-    "rpc:jsonrpc#unknown-method", "rpc:jsonrpc#anonymous-401",
+    "dsl:xdef#extends-basic", "dsl:xdef#coder-record-file", "dsl:xdef#coder-prompts",
+    "dsl:xdef#error-malformed-xml", "dsl:xdef#error-unknown-schema", "dsl:xdsl#wf-dingflow-xlib-load",
+    "dsl:xdsl#wf-conditional-branch-cli-gap", "dsl:xmeta#file-record-extends", "dsl:xmeta#file-record-delta",
+    "dsl:xpl#render-text-loop", "dsl:xpl#render-xml-interp", "dsl:xpl#render-error-bad-template",
+    "graphql:Query#introspection-auth-gate", "http:REST#find-page-default", "http:REST#find-page-limit-1",
+    "http:REST#find-page-post-filter", "http:REST#find-page-p-face", "http:REST#find-page-anonymous-401",
+    "http:REST#find-page-bad-param-type", "http:REST#unknown-biz-obj", "http:REST#get-unknown-id",
+    "graphql:Query#find-page-selection", "graphql:Query#introspection-authed", "graphql:Query#undefined-field-error",
+    "graphql:Query#undefined-field-arg-error", "rpc:jsonrpc#find-page", "rpc:jsonrpc#find-page-limit",
+    "rpc:jsonrpc#unknown-id-error", "rpc:jsonrpc#unknown-method", "rpc:jsonrpc#anonymous-401",
   ]
   let results : Array[CaseResult] = []
   for id in ids {
@@ -921,12 +927,12 @@ test "report: all registered cases are not-run(missing-capability) and aggregate
     assert_eq(r.steps[0].reason, Some(MissingCapability))
   }
   let report : Report = {
-    suite_version: "0.2.0",
-    suite_digest: "cad010e9713e633e9c98e0c5000e07a2ae8d966fa6f2bdb20902fe4d27ab8aed",
+    suite_version: "0.3.0",
+    suite_digest: "52fc2ccf466a900a932e91e1e786b1fda1d0e3af451b71363d2def7d42669032",
     results,
   }
   let summary = report_summary(report)
-  assert_eq(summary.not_run, 19)
+  assert_eq(summary.not_run, 30)
   assert_eq(summary.pass, 0)
   assert_eq(summary.fail, 0)
   assert_eq(summary.error, 0)

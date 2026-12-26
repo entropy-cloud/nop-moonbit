@@ -1,0 +1,51 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xdef#coder-record-file",
+  "title": "xdef coder record-file.xdef loads through classpath VFS base record schema",
+  "surface": "dsl",
+  "feature": "xdef",
+  "scenario": "coder-record-file",
+  "steps": [
+    {
+      "id": "validate",
+      "action": "xdef.validate",
+      "input": {
+        "root": "input",
+        "entry": "_vfs/nop/ai/schema/coder/record-file.xdef",
+        "params": {
+          "files": [
+            "_vfs/nop/ai/schema/coder/record-file.xdef"
+          ],
+          "verbose": false
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 0
+        },
+        {
+          "type": "array-length",
+          "pointer": "/files",
+          "value": 1
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/status",
+          "value": "OK"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/files/0/file",
+          "value": "_vfs/nop/ai/schema/coder/record-file.xdef"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

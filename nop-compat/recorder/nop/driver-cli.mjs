@@ -20,8 +20,20 @@
 //   command prints per file, and `summary` is the final
 //   `Validation completed:` line. Missing marker/summary lines yield
 //   not-evaluable errors, not silent passes.
+//
+// WI10 gen render channel (driver contract drivers/dsl/xpl.md §b): step
+// action `xpl.render` runs `nop-kernel-cli gen` inside the same gitignored
+// work root. The template tree is mounted as the VFS override dir via
+// `-Dnop.core.resource.dir-override-vfs=<absWorkRoot>` (XCodeGenerator
+// requires a '/'-rooted VFS template path; relative disk paths are rejected
+// by the resource-path validator — live verified WI10). Structured output:
+// { exitCode, errorCodes: [...], outputs: [{file, sha256, text}...] } where
+// `outputs` captures every file under the gen output directory sorted by
+// output-relative path, `sha256` pins rendered bytes, `text` carries the
+// UTF-8 text (null for non-text), and `errorCodes` is the deterministic
+// `errorCode=<token>` extraction from command output (render failures).
 
-import { readFile, mkdir, writeFile, rm } from 'fs/promises';
+import { readFile, mkdir, writeFile, rm, readdir } from 'fs/promises';
 import path from 'path';
 import { execFile as execFileCb } from 'child_process';
 import { promisify } from 'util';
@@ -100,9 +112,30 @@ export function parseValidateOutput(stdout, exitCode, workPrefix) {
   return { exitCode, files, summary };
 }
 
+// Extract the deterministic `errorCode=<token>` occurrences from combined
+// command output. Nop error envelopes print `errorCode=nop.err.*` with a
+// `,`/`}`/whitespace terminator; ordering follows first occurrence.
+export function parseErrorCodes(combinedOutput) {
+  const codes = [];
+  const seen = new Set();
+  const re = /errorCode=([^,}\s]+)/g;
+  let m;
+  while ((m = re.exec(combinedOutput)) !== null) {
+    const code = m[1];
+    if (!seen.has(code)) {
+      seen.add(code);
+      codes.push(code);
+    }
+  }
+  return codes;
+}
+
 export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execFile } = {}) {
   return {
     async runStep({ caseDir, step, caseId }) {
+      if (step.action === 'xpl.render') {
+        return runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
+      }
       const jar = await resolveCliJar(nopDir);
       const inputFiles = (step.input.params && step.input.params.files) || [step.input.entry];
       if (!Array.isArray(inputFiles) || inputFiles.length === 0 || inputFiles.includes(undefined)) {
@@ -159,4 +192,97 @@ export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execF
       }
     },
   };
+}
+
+// `xpl.render` step implementation (drivers/dsl/xpl.md §b). Everything runs
+// inside the gitignored work root; the work root itself doubles as the VFS
+// override dir so case templates resolve at '/'-rooted VFS paths.
+async function runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId }) {
+  const jar = await resolveCliJar(nopDir);
+  const params = step.input.params || {};
+  const inputFiles = params.files || [step.input.entry];
+  if (!Array.isArray(inputFiles) || inputFiles.length === 0 || inputFiles.includes(undefined)) {
+    throw new Error(`step '${step.id}': cli driver needs input.entry / params.files`);
+  }
+  if (typeof params.template !== 'string' || !params.template.includes('=')) {
+    throw new Error(`step '${step.id}': xpl.render needs params.template '<name>=/<dir>'`);
+  }
+  const safeId = safeCaseDirName(caseId);
+  const workRoot = path.join(nopDir, WORK_ROOT_REL, safeId);
+  const outputDir = path.join(workRoot, 'output');
+  const inputRoot = path.join(caseDir, step.input.root || 'input');
+  try {
+    for (const rel of inputFiles) {
+      const src = path.join(inputRoot, rel);
+      let bytes;
+      try {
+        bytes = await readFile(src);
+      } catch (e) {
+        throw new Error(`step '${step.id}': cannot read input file '${rel}': ${e.message}`);
+      }
+      const dest = path.join(workRoot, rel);
+      await mkdir(path.dirname(dest), { recursive: true });
+      await writeFile(dest, bytes);
+    }
+    const modelRel = path.join(WORK_ROOT_REL, safeId, step.input.entry);
+    const args = [
+      `-Dnop.core.resource.dir-override-vfs=${workRoot}`,
+      '-jar',
+      jar,
+      'gen',
+      modelRel,
+      '-t',
+      params.template,
+      '-o',
+      outputDir,
+      '-F',
+    ];
+    if (params.input !== undefined && params.input !== null) {
+      args.push('-i', JSON.stringify(params.input));
+    }
+    const pairs = params.pairs || {};
+    for (const key of Object.keys(pairs).sort()) {
+      args.push(`-P${key}=${pairs[key]}`);
+    }
+    let combined = '';
+    let exitCode = 0;
+    try {
+      const r = await execFileImpl(javaBin, args, { cwd: nopDir, maxBuffer: 64 * 1024 * 1024 });
+      combined = (r.stdout || '') + (r.stderr || '');
+    } catch (e) {
+      combined = (e.stdout || '') + (e.stderr || '');
+      exitCode = typeof e.code === 'number' ? e.code : 1;
+    }
+    const outputs = [];
+    const outFiles = (await walkFiles(outputDir)).sort();
+    for (const abs of outFiles) {
+      const rel = path.relative(outputDir, abs).split(path.sep).join('/');
+      const bytes = await readFile(abs);
+      const text = bytes.includes(0) ? null : bytes.toString('utf8');
+      outputs.push({
+        file: rel,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        text,
+      });
+    }
+    return { exitCode, errorCodes: parseErrorCodes(combined), outputs };
+  } finally {
+    await rm(workRoot, { recursive: true, force: true });
+  }
+}
+
+async function walkFiles(dir) {
+  const acc = [];
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return acc;
+  }
+  for (const e of entries) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) acc.push(...(await walkFiles(full)));
+    else if (e.isFile()) acc.push(full);
+  }
+  return acc;
 }

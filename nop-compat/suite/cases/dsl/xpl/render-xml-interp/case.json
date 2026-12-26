@@ -1,0 +1,58 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xpl#render-xml-interp",
+  "title": "xpl xml template with ${2+3} interpolation renders xml via gen channel",
+  "surface": "dsl",
+  "feature": "xpl",
+  "scenario": "render-xml-interp",
+  "steps": [
+    {
+      "id": "render",
+      "action": "xpl.render",
+      "input": {
+        "root": "input",
+        "entry": "model/prompts.xdef",
+        "params": {
+          "files": [
+            "model/prompts.xdef",
+            "tpl/tpl-xml.xpl",
+            "tpl/render.xgen"
+          ],
+          "template": "out=/tpl"
+        }
+      },
+      "expected": {
+        "file": "expected/render-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 0
+        },
+        {
+          "type": "array-length",
+          "pointer": "/outputs",
+          "value": 2
+        },
+        {
+          "type": "array-length",
+          "pointer": "/errorCodes",
+          "value": 0
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/outputs/0/file",
+          "value": "out/render"
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/outputs/0/text",
+          "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<div a=\"1\" b=\"5\">x</div>"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

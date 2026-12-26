@@ -12,6 +12,8 @@
   - 执行通道：driver 把输入逐字节复制进 Nop checkout 的 gitignored 工作区（`_tmp/nop-compat-record/<safe-case-id>/`，运行后清理），在 Nop checkout 下执行 `java -jar nop-kernel/nop-kernel-cli/target/nop-kernel-cli-*.jar validate <work-rel-paths> [-v]`；`/nop/schema/*.xdef` 等 base 文件经 jar 内置 classpath VFS 解析，case 输入不遮蔽内置 VFS，**不随 case 携带 base 副本**。
   - `expected` 文件：结构化结果 JSON `{exitCode, files:[{file,status}...], summary}`，comparator 用 `json-normalized`。`file` 归一为 case 相对路径（工作区前缀剥离），`status` 为命令逐文件打印的 `[OK]`/`[FAIL]`/`[ERROR]`，`summary` 为 `Validation completed:` 汇总行；日志时间戳等易变输出不入 expected。
 
+  **全口径（WI10 扩充）**：validate 的完整外部语义 = 接受形态 + 拒绝形态。accept（`[OK]`、exit 0）钉住加载链接受语义（含 `x:extends` 经 classpath VFS 解析 base）；reject（`[FAIL]`、exit 1、summary 计数）钉住两类错误形态——**格式错**（非 XML/词法错误，XNode parse 失败）与**未知/缺失 base**（`x:schema` 指向不存在的元模型 → 加载链报错）。错误详情（异常类名/堆栈）走日志不入 expected；结构化结果只钉 exitCode/逐文件 status/summary 计数。多文件一次 validate 的逐文件 status 混合形态（同批 OK+FAIL）属正常外部输出，可直接落 case。
+
 ## §c 断言/codeChecks 适用面
 
 本面可用的声明式断言子集：`json-pointer-equals`、`array-length`、`exists`、`absent`、`error-code`（对结构化结果 JSON 求值；`error-code` 语义通常不适用，除非未来契约给输出加错误码字段）。`http-status`、`numeric-close`、`unordered-set-equals` 不适用。无本面定义的 code check ID；能外部化的不变量一律落 expected 文件 + 断言。

@@ -1,0 +1,10 @@
+{
+  "exitCode": 1,
+  "files": [
+    {
+      "file": "_vfs/nop/wf/examples/conditional-branch/v1.xwf",
+      "status": "FAIL"
+    }
+  ],
+  "summary": "1 of 1 file(s) failed."
+}

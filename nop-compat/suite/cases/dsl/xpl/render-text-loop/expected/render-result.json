@@ -1,0 +1,16 @@
+{
+  "exitCode": 0,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "out/render",
+      "sha256": "709c9c22a96505f3d247d7bf181d01be47917bb60c0c93aa25efe7a8b77b05bc",
+      "text": "a1a2"
+    },
+    {
+      "file": "out/tpl-text.xpl",
+      "sha256": "99585c11cbef8ad2cf7380fd6138a1e18df3a99322b2d7f317e0000b28e4039f",
+      "text": "<c:for var='v' items='${[1,2]}'>a${v}</c:for>\n"
+    }
+  ]
+}
