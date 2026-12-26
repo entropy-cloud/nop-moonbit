@@ -216,7 +216,7 @@ supported_targets = "native+wasm" // 仅 I/O 模块按需写；纯算法模块�
    - `moon fmt --check`、`age-docs`（`node tools/check-doc-references.mjs && node tools/check-doc-timeliness.mjs`；`node tools/check-docs-garbled.mjs` 默认只是诊断（exit 0），要作硬门需加 `--blocking`——`.github/workflows/check.yml` 的 age-docs job 以 `--blocking` 运行该脚本，与 references/timeliness 同为硬门）
    - `moon package --list` 人工审阅
 2. 版本号 bump 与 release notes；git tag 约定（多 module 单仓）：`<module-short>-v<version>`，如 `nop-core-v0.1.0`。`module-short` = module 名最后一段 = `modules/<dir>` 目录名（`modules/nop-core` ↔ `nop-core-v…`）；根 `nop-moonbit` 不在发布 tag 空间内。新增的发布 workflow 必须实现：对解析不到成员的 tag 显式失败，并校验 tag 版本与成员 `moon.mod` 的 version 一致。
-3. 发布（仅在 CI 中、仅在 tag 时、仅有 token 的 job）：`moon -C modules/nop-<component> publish --dry-run` → `moon -C modules/nop-<component> publish`。
+3. 发布（仅在 CI 中、仅在 tag 时、仅有 token 的 job）：publish job 先 `moon work sync` 并以 `git diff --exit-code` 断言 pin 一致（不一致即 fail），随后 `moon -C modules/nop-<component> publish --dry-run` → `moon -C modules/nop-<component> publish`。
 4. 发布后：`moon view entropy-cloud/nop-<component>@<version> --versions` 复核；出问题按 §4.3 发新 PATCH 或 MINOR，必要时 `moon deprecate`。
 5. 未定型前的选项：`moon.pkg` 的 `experimental = true` 标记（消费者需 `options("allow-experimental-packages": true)`）；或 `moon.mod` 的 `private = true`（受限可见性，registry 权限检查通过才可见）。默认公开发布。`[S]`
 

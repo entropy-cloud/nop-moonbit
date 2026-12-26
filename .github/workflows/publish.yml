@@ -67,6 +67,18 @@ jobs:
           printf '%s' "$MOON_CREDENTIALS" > "$HOME/.moon/credentials.json"
           chmod 600 "$HOME/.moon/credentials.json"
 
+      - name: Sync workspace manifests and assert pin consistency
+        run: |
+          # Aligns member import pins in every moon.mod to workspace member
+          # versions (naming doc §4.5: sync must run before publish). A fresh
+          # checkout is clean, so any diff after sync means the committed
+          # manifests are out of sync with workspace member versions.
+          moon work sync
+          if ! git diff --exit-code; then
+            echo "::error::moon work sync produced changes — committed manifests are out of sync with workspace member versions; run moon work sync and commit before tagging"
+            exit 1
+          fi
+
       - name: moon publish --dry-run
         run: moon -C modules/${{ env.module_short }} publish --dry-run
 
