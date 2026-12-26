@@ -1,0 +1,4 @@
+members = [
+  ".",
+  "modules/nop-core",
+]

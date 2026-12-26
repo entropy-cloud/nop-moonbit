@@ -13,7 +13,7 @@ audit-rounds: 0
 ### M1 — 发布基线
 
 - [x] WI1 确认许可证（人类决定）并补齐 `LICENSE` 与所有发布 module 的 `license` 字段 (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §4.4、§7; Deliverable: `LICENSE` + module 元数据)
-- [ ] WI2 建立 `moon.work` 与 `modules/` 正式 module 布局，根 module 继续作为参考/示例 module (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §5.4; Deliverable: `moon.work`、`modules/`)
+- [x] WI2 建立 `moon.work` 与 `modules/` 正式 module 布局，根 module 继续作为参考/示例 module (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §5.4; Deliverable: `moon.work`、`modules/`)
 - [ ] WI3 接入 workspace CI 与逐 module 发布门禁（check/fmt/test 矩阵、package 清单审阅、`moon publish --dry-run`） (Owner: `docs/architecture/nop-moonbit-naming-and-packaging.md` §4.5、§5.4; Deliverable: `.github/workflows/`; deps: WI2)
 
 ### M2 — 离线核心
