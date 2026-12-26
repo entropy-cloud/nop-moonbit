@@ -34,7 +34,7 @@ audit-rounds: 0
 
 ### M4 — 语言与查询
 
-- [ ] WI14 `nop-xlang`：先按 module map §4 裁决并记录值谱系（推荐收敛到 `nop-core` 的 `Value`），再提升 XLang AST → 编译/VM/树遍历求值 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§4; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md`; Deliverable: `modules/nop-xlang/`; deps: WI4, WI13)
+- [x] WI14 `nop-xlang`：先按 module map §4 裁决并记录值谱系（推荐收敛到 `nop-core` 的 `Value`），再提升 XLang AST → 编译/VM/树遍历求值 (Owner: `docs/architecture/nop-moonbit-module-map.md` §2、§4; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/06-language-frontend.md`; Deliverable: `modules/nop-xlang/`; deps: WI4, WI13)
 - [ ] WI15 `nop-timeseries-query`：提升分桶聚合、最新值 `rn=1` 与 PG/TDengine 下推；统一到 `nop-eql` 的 `SqlDesc` 与 `nop-core` 的 `Value` (Owner: `docs/architecture/nop-moonbit-module-map.md` §2 注; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-app-iot/02-time-series.md`; Deliverable: `modules/nop-timeseries-query/`; deps: WI4, WI5, WI13)
 
 ### M5 — 执行与持久化

@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | **已提升为正式 module** `modules/nop-core`（value 10 + error 7 测试，四后端绿；来源原型 `examples/prototypes/value_and_errors` 保留不动，示例 import 切换归 WI18）；WI6 + WI8 契约 |
 | 2 | `entropy-cloud/nop-eql` | 根包（`src/`，单包） | EQL 子集 lexer/parser/AST + `SqlDesc` + `gen_sql`（MySQL/Postgres 方言）；`Driver` trait + `MockDriver`/`with_tx` 契约样例 | `nop-core`（`ast.mbt` 的 `Lit/In/SqlDesc.values` 用 `Value`） | — | 四后端 | **已提升为正式 module** `modules/nop-eql`（13 测试，四后端绿；来源原型 `examples/prototypes/eql_subset` 保留不动，示例 import 切换归 WI18）；WI10 W-1..W-4 |
-| 3 | `entropy-cloud/nop-xlang` | 根包（`src/`，单包） | XLang 语言前端：enum AST → 指令编译/VM 执行/树遍历对拍求值（lexer/parser 待补） | 目标 `nop-core`（INV-L6 绑定值经 `Value`；见 §4 注） | — | 四后端 | WI11 `06-language-frontend.md` 方案；`examples/prototypes/enum_vm`（10 测试）**仅当选 §4 方案①**（收敛到 nop-core Value）时才作来源与基线，方案②下不属 `nop-xlang`、当前 0 个已验证测试 |
+| 3 | `entropy-cloud/nop-xlang` | 根包（`src/`，单包） | XLang 语言前端：enum AST → 指令编译/VM 执行/树遍历对拍求值（lexer/parser 待补） | `nop-core`（INV-L6 绑定值经 `Value`；§4 方案①已登记） | — | 四后端 | WI11 `06-language-frontend.md` 方案；`examples/prototypes/enum_vm`（10 测试）按 §4 方案①（已登记）作来源与基线，测试向量按 §4 收敛映射表改写为 nop 语义 |
 | 4 | `entropy-cloud/nop-delta` | 根包（`src/`，单包） | schema 感知 Delta 合并：`ModelTable`/`FieldDef`、`DeltaLayer`、`merge_delta`/`merge_with_report`、`check_write` | — | — | 四后端 | **已提升为正式 module** `modules/nop-delta`（8 测试，四后端绿；来源原型 `examples/prototypes/delta_merge` 保留不动，示例 import 切换归 WI18）；WI29 |
 | 5 | `entropy-cloud/nop-state-machine` | 根包（`src/`，单包） | 数据驱动 `StateTable` + `PredicateRegistry` + `PermissionTable`，业务转移/权限检查 | `nop-core`（只用 `value` 子包：`@vae.Dec` 13 处、`@vae.dec_compare` 1 处；不依赖 `error` 子包） | — | 四后端 | **已提升为正式 module** `modules/nop-state-machine`（11 测试，四后端绿；来源原型 `examples/prototypes/state_machine` 保留不动，示例 import 切换归 WI18）；WI30 |
 | 6 | `entropy-cloud/nop-timeseries-query` | 根包（`src/`，单包） | IoT 时序查询模型：分桶聚合、最新值 `rn=1`、PG/TDengine 下推 `SqlDesc`、有界写队列背压 | `nop-core`、`nop-eql`（**目标态**：原型零 nop import、自持 `SqlDesc`/2 变体 `SqlValue`/含 Tdengine 的 `Dialect`；提升时统一到 `nop-eql` 的 `SqlDesc` + `nop-core` 的 `Value`，见 §2 注） | — | 四后端 | `examples/prototypes/ts_query`（9 测试）；WI32 |
@@ -36,7 +36,7 @@
   - **错误类型**：示例 `adapter.mbt` raise `GqlExecError::Invalid`（定义在 `graphql_exec/db.mbt`），`sqldesc_demo.mbt` raise `PgCrudError::Invalid`（定义在 `pg_crud/db.mbt`）——两套示例错误类型不进发布 API；`nop-postgres` 自有统一 `PgAdapterError`（如 `Invalid(String)`），示例调用处转为它。示例的 `adapter.mbt`/`sqldesc_demo.mbt`/`users.mbt`/`main.mbt`/测试保留在参考 module，改 import `entropy-cloud/nop-postgres` 的适配函数与 `PgAdapterError`。
 - **`nop-timeseries-query` 的 SqlDesc 统一（提升前必做）**：原型零 import、自持 `SqlDesc`/2 变体 `SqlValue`/`Dialect{Postgres,Tdengine}`；直接发布会与 `nop-eql` 形成两套同名 SQL 描述模型。提升时改用 `nop-eql` 的 `SqlDesc` 与 `nop-core` 的 `Value`，并去掉 `SqlValue`；Tdengine 是否下推的判定保留为本包内部类型（或扩展 `nop-eql.Dialect` 并实现 Tdengine 引用规则）。因此**目标依赖**为 `nop-core` + `nop-eql`（§3 边表已计入）。
 - **`nop-graphql-exec` 只收通用执行器**：examples 里的 `users.mbt`、`db.mbt`、测试中的示例 live 场景不进发布 module（见 §7 基线可移植列）。
-- **`nop-xlang` 来源条件**：`enum_vm` 只有选 §4 方案①（收敛到 `nop-core` `Value`）时才作为 `nop-xlang` 的源码/测试基线；方案②下它不是 `nop-xlang` 资产，`nop-xlang` 在 WI11 的 lexer/parser + value 收敛落地前没有已验证测试。
+- **`nop-xlang` 来源条件**：§4 方案①（收敛到 `nop-core` `Value`）已登记（见下裁决行），`enum_vm` 作为 `nop-xlang` 的源码/测试基线；`nop-xlang` 的 lexer/parser 属后续 WI（§2 表行 3「待补」）。
 - **`nop-eql` 的 `Driver`/`MockDriver`**：当前作为 W-3 事务契约样例随 EQL 包；当持久化边界（`nop-dao`，见 §6）立项时再迁出为独立 module。
 - 单包 module 主包放在 `src/` 本身（包 id = `entropy-cloud/nop-<component>`）。因为 module 名末段含 `-`，导入方必须写显式别名（如 `import { "entropy-cloud/nop-eql" @eql }`）；`nop-core` 的子包末段合法，可默认 `@value`/`@error`。
 - 所有 `entropy-cloud/nop-<x>` 都归属 Nop 产品族；不采用 `entropy-cloud/value`、`entropy-cloud/delta` 这类无产品前缀的泛名（旧草案已废）。
@@ -82,7 +82,25 @@ nop-graphql-schema ◄── nop-graphql-exec
 
 - `06-language-frontend.md` 的 INV-L6 要求「求值环境绑定值/运算结果经 `nop-core` 的 `Value`」；因此**目标态** `nop-xlang` 依赖 `nop-core`。
 - 现有 `examples/prototypes/enum_vm` 是一个**零 import** 的 JS 语义投影（自带 `VUndef`/`VNum(Double)`/`VList`/`VObj`），这是深审计登记的双 `Value` 谱系之一（`docs/audits/2026/2026-12-24-porting-difficulties-deep-audit.md` m-2：终态是否收敛推迟，原型期不合并）。
-- 提升为 `nop-xlang` 时二选一并登记：① 按 INV-L6 将绑定值/结果收敛到 `nop-core` 的 `Value`（推荐，`nop-xlang` 依赖 `nop-core`）；② 若保留 JS 语义求值，则它属于 flux 表达式投影，不纳入 `nop-xlang` 的 nop 平台语义。未决前 `nop-xlang` 不发布 0.1.0。
+- **裁决（已登记）：采纳方案①**——`nop-xlang` 绑定值/运算结果按 INV-L6 收敛到 `entropy-cloud/nop-core/value` 的 `Value`，`nop-xlang` 依赖 `nop-core`；方案②（JS 语义投影不纳入 `nop-xlang`）不采纳。原型 `examples/prototypes/enum_vm` 保留为 JS 语义投影对照资产（示例 import 切换归 WI18）。
+- **收敛映射表**（JS 投影 → nop-core `Value`）：
+  | JS 投影 | nop-core `Value` | 说明 |
+  | --- | --- | --- |
+  | `VNull` | `VNull` | 直接映射 |
+  | `VUndef` | `VNull` | **undefined/null 合一**：JS 的 undefined/null 区分是 JS 语义投影细节，nop 平台语义合为 `VNull`，不进 nop 投影 |
+  | `VBool(b)` | `VBool(b)` | 直接映射 |
+  | `VStr(s)` | `VStr(s)` | 直接映射 |
+  | `VNum(Double)` | `VInt(Int64)` / `VDec(Dec)` | **数值面收敛**：字面量按 `dec_parse` 解析——无小数点入 `VInt`，带小数点入 `VDec`；JS double 语义 → nop Int/Dec 精确算术语义（NaN/Infinity 不可表示） |
+  | `VList` | `VList` | 直接映射 |
+  | `VObj(assoc-list)` | `VMap(Map[String, Value])` | 关联表 → 哈希表 |
+- **算术收敛语义声明**（OpAdd/OpSub/OpMul/OpDiv/OpMod 在收敛值域上的确定语义）：
+  - **OpAdd / OpConcat**：任一操作数为 `VStr` → **拼接分支本地实现**（非 `value_add`）：两操作数各按字符串投影（`null`→`"null"`、`true/false`→`"true"/"false"`、`VInt`/`VDec`→定点文本、`VStr`→原文、`VList`/`VMap`→`"[object]"`）拼接为 `VStr`；两侧均非 `VStr` → 数值分支走 `value_add`，返回 `None`（任一侧非数值）→ **求值错误 `EBadOperand`**（**不做 JS `Number()` 强转**——`null+1`、`"3"*"4"`、`true+1` 这类 JS 强转结果在 nop 语义下不存在）。
+  - **OpSub / OpMul**：纯数值指令——两侧均数值（`VInt`/`VDec`）时经 `to_dec` 提升后走 `dec_sub`/`dec_mul`（结果 scale=0 时投影回 `VInt`）；任一侧非数值 → 求值错误 `EBadOperand`。
+  - **OpDiv / OpMod**：除法/取模收敛语义——**除零 → 求值错误（专用 `EDivZero`），Infinity 不可表示**（JS 的 `1/0=Infinity` 值语义不进 nop 投影）。OpDiv：两侧 `VInt` → `VInt` 截断除；任一侧 `VDec` → `to_dec` 提升后 `dec_div`（scale=12）；任一侧非数值 → `EBadOperand`。OpMod：两侧 `VInt` → `VInt` 截断取余；含 `VDec` 或非数值 → `EBadOperand`（保留指令完整性，WI16 文法差分向量 0 条）。
+  - **一元 `-`/`+`**：仅数值操作数——`VInt` 取负/原样，`VDec` 经 `dec` 取负/原样；非数值 → `EBadOperand`。
+  - **比较/相等**：`< <= > >=` 走 `value_compare`（string-string 字典序分支为 `value_compare` 自身语义）；`None` → `EBadOperand`。`==/!=` 走 `value_eq`；`VUndef` 合一后 `null == undefined → true` 自然成立（无需特殊处置）。
+- **truthiness 保留声明**：JS truthiness 规则（`false`、数值零、空串、`null` 为假；列表/映射为真）在收敛后的 `Value` 上**原样保留**——收敛的是值的表示与运算结果类型，不是分支判定语义；`&&`/`||`/`?:`/`??`/`IF` 的值返回与短路语义不变，`??`/`JumpIfNotNullish` 的「nullish」在收敛值域上即 `VNull`。
+- **测试向量处置**：原型正向/错误向量按上表逐条改写为 nop 语义（数值期望按 Int/Dec 精确语义重算、依赖 JS 强转的向量改为错误向量、`?.` 成员结果 `VUndef`→`VNull`）；被删除的向量在测试注释与本表登记删除理由；无理由静默删除禁止。
 
 ## 5. 旧草案纠偏表（本次核查）
 
@@ -90,7 +108,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 | --- | --- | --- |
 | `entropy-cloud/value` | `entropy-cloud/nop-core` | 内容含 Value+Dec+**错误模型**，`value` 名字漏了 `error` 半壁；改 `nop-core` 两子包 `value`/`error` |
 | `entropy-cloud/eql` | `entropy-cloud/nop-eql` | 加 `nop-` 产品前缀；依赖 `nop-core` 实证一致（`ast.mbt` `@vae.Value`） |
-| `entropy-cloud/xlang` | `entropy-cloud/nop-xlang` | 旧表写依赖 `value` 是**目标态**而非原型现状：`enum_vm` 当前零 import、自持 JS `Value`；提升前按 §4 处理（方案①才作来源/基线） |
+| `entropy-cloud/xlang` | `entropy-cloud/nop-xlang` | 旧表写依赖 `value` 是**目标态**而非原型现状：`enum_vm` 当前零 import、自持 JS `Value`；§4 已裁决采纳方案①（收敛映射表 + 算术收敛语义已登记），`enum_vm` 作为来源/基线、测试向量按收敛语义改写 |
 | `entropy-cloud/delta` | `entropy-cloud/nop-delta` | 旧表错误写依赖 `value`：`delta_merge/moon.pkg` 无任何外部/nop import（零依赖）；名字只保留概念 nop-delta |
 | `entropy-cloud/state-machine` | `entropy-cloud/nop-state-machine` | 依赖 `nop-core` 实证一致（`@vae` 14 处） |
 | `entropy-cloud/ts-query` | `entropy-cloud/nop-timeseries-query` | 旧表写依赖 `value`+`eql` 与原型实际（`ts_query/moon.pkg` 零 import）不符；但作为**目标态**与本次统一 SqlDesc 的决定一致（提升时接 `nop-core`+`nop-eql`，见 §2 注）；名字 `ts` 有歧义（TypeScript/time-series），改全称 |
@@ -219,7 +237,7 @@ Spring/Quarkus 宿主适配、HTTP server/gateway、Netty/Vert.x/socket、JDBC/S
 | --- | --- | --- |
 | `examples/prototypes/value_and_errors` | 无（仅 `moonbitlang/core/json`） | 零 nop 依赖 → `nop-core` 自立 |
 | `examples/prototypes/eql_subset` | `@vae`（`entropy-cloud/nop-moonbit/examples/prototypes/value_and_errors`） | → 依赖 `nop-core` |
-| `examples/prototypes/enum_vm` | 无 | 现零依赖；目标 `nop-xlang` 见 §4 |
+| `examples/prototypes/enum_vm` | 无 | 现零依赖；目标 `nop-xlang` 按 §4 方案①收敛落地（依赖 `nop-core/value`） |
 | `examples/prototypes/delta_merge` | 无 | → 零 nop 依赖 |
 | `examples/prototypes/state_machine` | `@vae` | → 依赖 `nop-core` |
 | `examples/prototypes/ts_query` | 无 | → 零 nop 依赖（自持 SqlDesc/SqlValue/Dialect） |
@@ -243,7 +261,7 @@ grep -rn "@vae\.\|@eql\.\|@gql\." examples/prototypes examples/web | head
 | --- | --- | --- | --- |
 | `value_and_errors` | 17 | 四后端通过 | 17 个可迁入 `nop-core`（按 §2 拆到 `value`/`error` 子包） |
 | `eql_subset` | 13 | 四后端通过 | 13 个可迁入 `nop-eql`（`@vae` import 改指 `nop-core`） |
-| `enum_vm` | 10 | 四后端通过 | **条件性**：选 §4 方案①才作为 `nop-xlang` 基线；方案②下不属 `nop-xlang` |
+| `enum_vm` | 10 | 四后端通过 | §4 方案①已登记：作为 `nop-xlang` 基线，测试向量按 §4 收敛映射表改写为 nop 语义 |
 | `delta_merge` | 8 | 四后端通过 | 8 个可迁入 `nop-delta` |
 | `state_machine` | 11 | 四后端通过 | 11 个可迁入 `nop-state-machine` |
 | `ts_query` | 9 | 四后端通过 | 9 个可作 `nop-timeseries-query` 起点；按 §2 注统一 SqlDesc/Value 时更新断言类型 |
