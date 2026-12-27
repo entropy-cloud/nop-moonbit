@@ -17,7 +17,7 @@ audit-rounds: 0
 - [x] WI3 `nop-cache`：缓存契约（putIfAbsent/computeIfAbsent 原子性、两级/多级、失效/穿透/雪崩防护）与本地缓存算法 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/resources-and-cache.md`; Deliverable: `modules/nop-cache/`; deps: nop-first-batch WI4)
 - [x] WI4 `nop-dataset`：DataSet/DataTable 行列类型、聚合、排序与数据集模型 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/platform-landscape.md`; Deliverable: `modules/nop-dataset/`; deps: nop-first-batch WI4)
 - [x] WI5 `nop-graph`：图算法（BFS/PageRank/Tarjan SCC 等） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/platform-landscape.md`; Deliverable: `modules/nop-graph/`)
-- [ ] WI6 `nop-jpath`：JPath 路径查询/属性访问（JSON/对象树） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/platform-landscape.md`; Deliverable: `modules/nop-jpath/`; deps: WI1)
+- [x] WI6 `nop-jpath`：JPath 路径查询/属性访问（JSON/对象树） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/platform-landscape.md`; Deliverable: `modules/nop-jpath/`; deps: WI1)
 - [ ] WI7 `nop-validate`：分层校验模型、collect-all 错误与可执行不变式门禁 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/validation-and-invariants.md`; Deliverable: `modules/nop-validate/`; deps: nop-first-batch WI4)
 - [ ] WI8 `nop-security`：密钥/证书/签名校验纯算法（加密宿主边界） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-security/`; deps: nop-first-batch WI4)
 
