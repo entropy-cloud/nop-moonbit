@@ -11,4 +11,5 @@ members = [
   "modules/nop-graphql-exec",
   "modules/nop-postgres",
   "modules/nop-serialization",
+  "modules/nop-vfs",
 ]
