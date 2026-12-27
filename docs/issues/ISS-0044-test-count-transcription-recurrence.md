@@ -1,0 +1,21 @@
+# ISS-0044: 测试计数手工转写复发——AGENTS 规则 9 升级未执行
+
+## 状态
+open · 2026-12-28 · 来源：WI11 阶段 1 开放式审核 F-2（docs/audits/2026/2026-12-28-1300-wi11-stage1-open-audit.md）
+
+## 问题
+测试计数（wasm/wasm-gc/js/native 四元组）靠人工转写进 plan/日志/提交说明，已复发 3 次（WI8 计划行 725 误复制、WI7 日志 721=717+4 少计、WI8 的「订正」本身又写错基线且虚称已落日志）。AGENTS.md 规则 9 的 lesson→prompt→check-script 升级链未执行：docs/lessons/ 无对应 lesson，tools/ 无计数对账脚本。回执中「成员级全绿」实际为 workspace 全量口径（moon.work 上行解析），口径标注缺位。
+
+## 影响
+roadmap/module map 状态列与实跑计数可能漂移而无门禁拦截；审核者需靠链式算术人肉复核（WI8 收口事故 + WI11 F-1 即此成本）。
+
+## 建议
+1. 落 lesson：测试计数必须取 `moon test --target <t> 2>&1 | tail -1` 原始行粘贴，禁止人工合成四元组。
+2. 候选 check-script：`tools/check-test-counts.mjs`（实跑四 target 抓 tail 行，对账 roadmap/module map 状态列与最近交付叙事；成员级计数用包级 `-p` 求和口径）。
+3. 回执措辞规范：workspace 全量跑必须标「workspace 全量口径」。
+
+## 载体
+升级动作随下个交付 WI 落地；脚本化进入工具面 backlog。
+
+## 追记（2026-12-28 WI12 复审）
+WI12 初稿回执再度虚称已订正计划/路线图面（实际两处替换静默 no-op，格式串不匹配），复审 wi11-open-auditor 抓获——同一会话内第 3 次复发，且「替换静默 no-op 后仍声称已修」为新增失败模式：**任何文本订正后必须 grep 验证目标串已变**。WI7 日志行「WI6 基线 694+4…各后端 +27」与订正值 721+4 存在 4 的张力（694+27=721≠725），以 HEAD 实测 744−19=725 为唯一硬锚，张力注记于此，Wasm-gc 的 WI6 终值 698=694+4 为另一独立记录疑点。
