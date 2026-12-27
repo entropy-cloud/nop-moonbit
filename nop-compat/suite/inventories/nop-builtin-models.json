@@ -1,8 +1,8 @@
 {
   "schema": "nop-compat-inventory/1",
-  "pinnedCommit": "820abc8e1334f98dc75c79c91aa8daf3e5806f22",
+  "pinnedCommit": "74cb4db6c17f93c02c6016001fd26a62fda11585",
   "nopDir": "../nop-entropy-wt/nop-entropy-master",
-  "generatedAt": "2026-12-27T07:45:15.406Z",
+  "generatedAt": "2026-12-27T09:02:04.085Z",
   "caliber": {
     "builtinBoundary": "every regular file under a `_vfs` path segment of the pinned Nop worktree (src/test `_vfs` fixtures and target/_tmp resource copies included; non-_vfs resources excluded)",
     "familyRule": "curated extension map (orm/xdef/xmeta/xbiz/xdsl-family/dict/double-extension xml families); semantic yaml suffix tokens (amis-page/prompt/i18n/flux); fallback by plain extension",
@@ -4814,7 +4814,7 @@
       "path": "nop-ai/nop-ai-gateway/src/main/resources/_vfs/nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "relPath": "nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "family": "beans",
-      "sha256": "06f5df4bfb490a3a5238d0e83e4dc9e81faec97edefabfa4057a21b891698b35"
+      "sha256": "e12500edd516f443c1c543d3cb7905215e3cbba5e594165c8df2f9a2b50d8a55"
     },
     {
       "path": "nop-ai/nop-ai-gateway/src/main/resources/_vfs/nop/autoconfig/nop-ai-gateway.beans",
@@ -5078,7 +5078,7 @@
       "path": "nop-ai/nop-ai-gateway/target/classes/_vfs/nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "relPath": "nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "family": "beans",
-      "sha256": "06f5df4bfb490a3a5238d0e83e4dc9e81faec97edefabfa4057a21b891698b35"
+      "sha256": "e12500edd516f443c1c543d3cb7905215e3cbba5e594165c8df2f9a2b50d8a55"
     },
     {
       "path": "nop-ai/nop-ai-gateway/target/classes/_vfs/nop/autoconfig/nop-ai-gateway.beans",
