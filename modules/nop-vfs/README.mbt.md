@@ -10,7 +10,7 @@
 - `tenant`（`entropy-cloud/nop-vfs/tenant`）：`tenant_path` 纯函数 + `TenantStore` wrapper——租户隔离为显式路径前缀 `/tenant:<id>/…` 组合，非全局状态（INV-R3；Java `ResourceTenantManager` ThreadLocal 形态标注为宿主面降级）。
 - `vfs`（`entropy-cloud/nop-vfs/vfs`）：组合入口 `LayeredVfs`——`TenantStore(DeltaResourceStore(InMemoryResourceStore))` 装配 + `get_raw_resource`/`exists`/`list` 门面；有效查找形 `/tenant:<id>/_delta/app/<path> → /tenant:<id>/_delta/product/<path> → /tenant:<id>/_delta/platform/<path> → /tenant:<id>/<path>`。
 
-依赖方向：`store`/`delta`/`tenant`/`vfs` 均依赖 `path`（error 域 + 归一化）；`delta`/`tenant`/`vfs` 面向 `store` 的 trait 编程；module 显式 `import entropy-cloud/nop-core@0.1.0`（module map §6.1 dep）。无真实文件系统 IO，四后端可用。
+依赖方向：`store`/`delta`/`tenant`/`vfs` 均依赖 `path`（error 域 + 归一化）；`delta`/`tenant`/`vfs` 面向 `store` 的 trait 编程；module 显式 `import entropy-cloud/nop-core@0.1.0`（module map §6.1 dep；本期五包未消费其面——包级依赖经 `path` 包内聚承载，保留 module 图谱一致性，与 nop-security/nop-jpath 披露口径统一）。无真实文件系统 IO，四后端可用。
 
 ## 契约来源
 
