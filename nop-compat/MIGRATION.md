@@ -1,6 +1,6 @@
 # nop-compat → `nop-entropy` Maven 迁移清单（WI19 / v1.0 冻结基线）
 
-Owner: [docs/architecture/nop-compat-suite.md](../architecture/nop-compat-suite.md) §2（迁移形态）、§7（版本/消费/CI）。本文件是逐目录/逐文件的迁移映射与执行顺序清单；迁移执行本体属 WI20，本清单是其验收输入。冻结基线：`suite/suite.json` **v1.0.0**、digest `3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256`、220 active case、Nop 参考基线 `reports/baseline-wi18.json`（220/220 pass @ Nop pin `820abc8e1334f98dc75c79c91aa8daf3e5806f22`，tag `nop-compat-v1.0.0` 指向本仓冻结 commit）。
+Owner: [docs/architecture/nop-compat-suite.md](../architecture/nop-compat-suite.md) §2（迁移形态）、§7（版本/消费/CI）。本文件是逐目录/逐文件的迁移映射与执行顺序清单；迁移执行本体属 WI20，本清单是其验收输入。冻结基线：`suite/suite.json` **v1.0.0**、digest `df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3`、220 active case、Nop 参考基线 `reports/baseline-wi18.json`（220/220 pass @ Nop 录制 pin `820abc8e1334f98dc75c79c91aa8daf3e5806f22`，tag `nop-compat-v1.0.0` 指向本仓冻结 commit，WI24 已重锚至现行 digest 语料）。
 
 ## 1. 迁移目标形态（对照真实 nop-entropy 布局）
 
@@ -45,7 +45,7 @@ Owner: [docs/architecture/nop-compat-suite.md](../architecture/nop-compat-suite.
 2. **core 次之**：`nop-compat-core` Java 化 validate/comparator/assertion/report 模型，负例集（validate-suite/embed-suite/check-support-matrix/ci-report self-test 的全部拒收场景）逐条转写为单测；与 Node 校验器对本仓 corpus 双跑对齐（exit code 与诊断词汇一致）后才算迁移合格。
 3. **junit 挂接**：`nop-compat-junit` 动态测试入口按 `nop-autotest-core/junit` 先例接线，suite 资源经 classpath 消费。
 4. **nop adapter 收口**：`nop-compat-nop` 重写 record/verify + 三 driver，跑全量 220 active case，产出与 `baseline-wi18.json` 同构的报告并逐 case 对齐（220/220 pass @ 同一 Nop 基线）。
-5. **canonical 切换（WI20 canonical switch point）**：`nop-compat-nop` 基线测试通过并通过独立复审后，canonical 归属从本仓 `nop-compat/suite/` 切至 `nop-entropy` `nop-compat-suite`；本仓 `nop-compat/README.md` 指针改写，`nop-compat/suite/` 退为固定版本只读镜像（不再在本仓新增/修改 case）。
+5. **canonical 切换（WI20 canonical switch point）**：`nop-compat-nop` 基线测试通过并通过独立复审后，canonical 归属从本仓 `nop-compat/suite/` 切至 `nop-entropy` `nop-compat-suite`；本仓 `nop-compat/README.md` 指针改写，`nop-compat/suite/` 退为固定版本只读镜像（不再在本仓新增/修改 case）。（WI24 切换门裁决注记：canonical 切换门 = digest 恒等 + 独立复审（WI20 评审裁决）；本清单第 5 步原「adapter-baseline 先决门」已被该裁决替代——record 权威在 `nop-compat-nop` Java adapter 落地前仍属本仓 `nop-moonbit` recorder/nop（owner §2）。）
 
 ## 4. 本仓收敛形态（迁移后）
 
@@ -55,6 +55,6 @@ Owner: [docs/architecture/nop-compat-suite.md](../architecture/nop-compat-suite.
 
 ## 5. 验收口径
 
-- 迁移后 `nop-compat-nop` 全量 active suite（220 case @ v1.0.0/digest `3b07d385…`）在 Nop 参考实现上 220/220 pass，且报告与 `baseline-wi18.json` 逐 case 对齐。
+- 迁移后 `nop-compat-nop` 全量 active suite（220 case @ v1.0.0/digest `df0e242a…`）在 Nop 参考实现上 220/220 pass，且报告与 `baseline-wi18.json` 逐 case 对齐。
 - `nop-compat-core` 校验器对本仓 corpus 与 Java corpus 双跑一致（220 case、digest、`E-*` 拒收负例全数复现）。
 - 五 schema + 14 driver 契约 + report 词汇零语义变化；任何差异按 owner §7 SemVer 判定升版并记录。

@@ -34,4 +34,4 @@ docs/               AGE workflow, research and the MoonBit dev guide
 
 ## nop-compat suite canonical pointer
 
-The nop-compat suite canonical corpus lives in the `nop-entropy` repo, branch `feat/nop-compat-migration` @ `d93239574060baa4ec21ada005e334bcc80734bd` (digest `df0e242a…` locked). `nop-compat/suite/` in this repo is a fixed-version (v1.0.0) read-only mirror consumed by the MoonBit adapter; see `docs/architecture/nop-compat-suite.md` §2 and `nop-compat/README.md`.
+The nop-compat suite canonical corpus lives in the `nop-entropy` repo, branch `feat/nop-compat-migration` @ `687ec179fcbf999b92843bb4d24daececff0eaea` (WI24 F-3 docs sync commit; corpus-carrier commit `d9323957…`) (digest `df0e242a…` locked). `nop-compat/suite/` in this repo is a fixed-version (v1.0.0) read-only mirror consumed by the MoonBit adapter; see `docs/architecture/nop-compat-suite.md` §2 and `nop-compat/README.md`.

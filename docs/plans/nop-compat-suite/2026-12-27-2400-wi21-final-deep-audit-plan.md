@@ -93,8 +93,6 @@ Exit Criteria:
 
 - 2026-12-27：交付门前 F5 清单再生（coordinator 派 wi21-pinregen-executor，机械维护）：共享 Nop worktree 上游推进至 `74cb4db6c17f`（WI18 录制 pin `820abc8e1334` 失守 HEAD==pin 守卫），按既定 F5 口径再生 `suite/inventories/nop-builtin-models.json`——items 11168 / orm 166（`EXPECTED_ORM_COUNT` 维持）/ 49 族，计数与上轮完全一致（仅 pin/generatedAt 及个别 sha256 字节漂移）；清单被 digest 覆盖，套件 digest 重算 `3b07d385…`→`df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3`，digest 链一次收口（suite.json、registry_generated.mbt、runner_tests 断言、support-matrix 注记、nop-compat README、owner doc §3.1/§3.3 摘要提及、reports/baseline-wi18.json suiteDigest 字段；baseline 的 pinnedCommit/mtime 证据仍钉 `820abc8e1334` 录制时刻——即 suiteDigest 字段现为清单再生后 digest 而录制证据保持旧 pin，validate-suite --report 实测接受该组合）。门禁全绿：check-inventory exit 0 @74cb4db6、validate-suite corpus+--digest+--report、4 工具自测、recorder 59/59、moon check --deny-warn / fmt --check / test --target all（wasm 551·wasm-gc 508+4·js 514·native 554+2）、ci-report exit 0、age-docs 三检、cli spot 2 case 相对 --nop-dir pass、live verify 220/220 pass（NOP_PG_LIVE_TESTS unset，dev/H2 按 recorder 口径）。双仓同步：Nop 侧 `feat/nop-compat-migration` @ `d93239574060baa4ec21ada005e334bcc80734bd`（新清单 + suite.json digest，diff -r 镜像恒等复验，未 push，master 未触碰）。本段为审计后的机械维护，不改动上述审计 findings/verdict；WI19 frontmatter、roadmap 等 carrier 归 WI22 维持原状。
 
-（审计者按 gate key 落 `- pass <key> <runId> exit=<code> payload=<hash>` 行；守卫类如实 `- fail` + 说明）
-
 ## Independence Record
 
 - Plan author: lead · Plan review: wi21cs-plan-reviewer · Executor（审计者）: wi21cs-auditor（须异于既往全部审计/复审 actor）· Closure audit: wi21cs-closure-auditor（互异、冷启动）
