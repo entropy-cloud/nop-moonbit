@@ -1,0 +1,8 @@
+import {
+  "entropy-cloud/nop-codegen/render",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-xlang" @xlang,
+  "entropy-cloud/nop-xpl/ast",
+  "entropy-cloud/nop-xpl/parse",
+}

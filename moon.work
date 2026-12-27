@@ -20,4 +20,5 @@ members = [
   "modules/nop-security",
   "modules/nop-xdefs",
   "modules/nop-codegen",
+  "modules/nop-xpl",
 ]

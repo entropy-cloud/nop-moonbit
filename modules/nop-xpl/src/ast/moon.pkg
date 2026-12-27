@@ -1,0 +1,4 @@
+import {
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-xlang" @xlang,
+}
