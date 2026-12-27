@@ -39,7 +39,7 @@ audit-rounds: 0
 - [x] WI15 独立深度审核（阶段 2：M3 语料/适配/报告与 Nop oracle 保真）：冷启动独立审计者检查覆盖的外部面与预期（含内置 ORM/模型清单全量性与数据库 schema 对照）、输入/期望可复用性、比较器/断言、record 溯源、`not-run`/reason 口径、是否泄漏内部类/方法约束；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record` (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI9, WI10, WI11, WI12, WI13, WI14)
 - [x] WI16 按深度审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI15)
 - [x] WI17 独立开放式审核（阶段 2）：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对全量语料/adapter/报告/内置模型清单做对抗式审查，找隐藏语义漂移、未覆盖的外部边界、不稳定比较器/数据、伪造通过路径；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI16)
-- [ ] WI18 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI17)
+- [x] WI18 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI17)
 
 ### M5 — 成熟、版本化与迁移
 

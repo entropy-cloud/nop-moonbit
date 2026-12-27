@@ -76,6 +76,7 @@ suite/
 - **生成物** `nop-compat/runner/registry_generated.mbt`：`nop-compat/tools/embed-suite.mjs --matrix` 产出的嵌入 registry + 矩阵表（suiteVersion/suiteDigest/case IDs/矩阵 JSON），不手改，由 `nop-compat/tools/ci-report.sh` 的再生同步检查防漂移。
 - **报告入口** `nop-compat/report-cli/`：runner 专用机器可读报告入口（`moon run nop-compat/report-cli` 打印完整 `nop-compat-report/1` JSON），报告逐 case 状态由矩阵派生；不依赖 `moon test` stdout。
 - **报告目录** `nop-compat/reports/`：`nop-compat/reports/latest.json` 为 committed 汇总报告（runner 报告的完整 `nop-compat-report/1` 内容，随 corpus/矩阵变化由 `nop-compat/tools/ci-report.sh` 重新生成并入库）；`nop-compat/reports/runs/` 为逐次捕获的明细运行产物，gitignore 不入库——committed 汇总足以复核逐 case/step 状态、reason 与四态计数。
+- **钉定基线报告（recorder）** `nop-compat/reports/baseline-*.json` 为 committed 的 recorder 重钉基线 artifact 类：每次全量 `nop-record-verify` 重验（或含据实重录的 31 FAIL 形态重审）产出一份 `baseline-<wi>.json`，逐 case 状态 + summary 之外**显式钉 `pinnedCommit`（Nop `git rev-parse HEAD`）、`suiteDigest`（钉定时刻的冻结语料 digest）与 `mtime`**——live-verify 证据的身份由报告自身锚定，不再依赖 `/tmp` 替代文件（该形态无归属、无 digest 纪律，已废弃）。新基线取代旧基线时旧文件保留原样（append-only 证据链），matrix evidence note 引用与之一致。
 
 ## 4. Case 格式（`nop-compat-case/1`）
 

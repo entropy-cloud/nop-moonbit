@@ -24,7 +24,7 @@ node nop-compat/recorder/nop/record.mjs \
 # verify（全量注册 case；只读；报告落盘）
 node nop-compat/recorder/nop/verify.mjs \
   --suite nop-compat/suite \
-  --report /tmp/nop-baseline-report.json
+  --report nop-compat/reports/baseline-wi18.json
 ```
 
 默认值（均可覆盖）：`--nop-dir /Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（固定参考 checkout；Nop commit 由 `git -C <nop-dir> rev-parse HEAD` 写入 record-meta）、`--base-url http://127.0.0.1:8080`。driver 路由按 surface 固定：`dsl → cli`、`graphql → http`、`http → http`（/r/、/p/ 面）、`rpc → http`（/jsonrpc 面）、`config → config`（WI11：boot 脚本 + 探活/签名，驱动自管 boot 生命周期）；其余 surface 尚无孵化 driver，verify 报 `error`。verify 另行校验 `suite.json` 的 `suiteDigest`（与 `nop-compat/tools/validate-suite.mjs` 同一冻结算法的 duplicate-of-verified-sync 实现），失配即 exit 1；verify 还消费 staging record-meta 的 cli oracle pin（H-4）：当前 resolve 的 cli jar 与 `meta.cliJar`（path+sha256）不一致 → 该 case 报 `error`（oracle 不可信），绝不静默继续；pre-WI8 无 pin 的 meta 不强制（无从核对），录制后不 rebuild cli jar，否则重录。
@@ -51,7 +51,7 @@ Exit code 对照（record.mjs vs verify.mjs，各自内部一致；F-5 注记）
 2. **语义审核（人工/独立）**：审阅候选 expected——①对照原始输出形态（cli 通道可重跑命令抽查；http 通道可重放请求）；②确认无时间戳/会话 ID/环境路径等易变数据混入（`record-summary.txt` 有检查单）；③确认 case 的声明式断言仍钉住业务语义（防快照漂移）。审核结论记入 `docs/logs/` 当日日志。
 3. **拷入 active expected**：审核通过后将 `staging/<safe-case-id>/expected/` 拷入 `nop-compat/suite/cases/<surface>/<feature>/<scenario>/expected/`，补齐/复核 `case.json` 断言与 `checks/` 说明；**禁止静默重录掩盖回归**。
 4. **提交摘要 + bump**：跑 `node nop-compat/tools/validate-suite.mjs nop-compat/suite --digest` 重算并写入 `suite.json` 的 `suiteDigest`；新增/变更 active case 或语义需按 owner §7 bump `suiteVersion`，并在 `docs/logs/` 记录相对上一版的 case/契约差异（版本、digest、case 清单）。
-5. **复跑 verify**：`node nop-compat/recorder/nop/verify.mjs --suite nop-compat/suite --report /tmp/nop-baseline-report.json` 全 pass 后，套件回到基线态。
+5. **复跑 verify**：`node nop-compat/recorder/nop/verify.mjs --suite nop-compat/suite --report nop-compat/reports/baseline-wi18.json` 全 pass 后，套件回到基线态。重钉基线报告是 **committed artifact**（owner doc §3.3）：逐 case 状态 + summary + `pinnedCommit`（Nop HEAD）+ `suiteDigest`（钉定时刻冻结值）+ `mtime` 一并入库；`/tmp` 一次性报告不再是任何基线声明的证据载体。
 
 ## 自测与边界
 

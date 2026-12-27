@@ -97,6 +97,18 @@ const PLAIN_FAMILIES = {
   '.graphql': 'asset-graphql',
 };
 
+// F-2 (WI17 audit): semantic YAML suffix tokens split the heterogeneous
+// `yaml-config` bucket BEFORE the plain `.yaml` fallback — AMIS pages,
+// prompt templates, i18n bundles and flux configs are distinct resource
+// kinds even though they all end in `.yaml`. Plain `.yaml` (and every
+// non-listed suffix) stays in `yaml-config`.
+const YAML_SUFFIX_FAMILIES = [
+  ['.page.yaml', 'amis-page'],
+  ['.prompt.yaml', 'prompt'],
+  ['.i18n.yaml', 'i18n'],
+  ['.flux.yaml', 'flux'],
+];
+
 export function classify(relPath) {
   const lower = relPath.toLowerCase();
   for (const [ext, family] of Object.entries(EXT_FAMILIES)) {
@@ -104,6 +116,9 @@ export function classify(relPath) {
   }
   const sub = /\.([a-z0-9-]+)\.(xml|yaml|yml|json|json5)$/.exec(lower);
   if (sub && SUBEXT_FAMILIES.has(sub[1])) return sub[1];
+  for (const [suffix, family] of YAML_SUFFIX_FAMILIES) {
+    if (lower.endsWith(suffix)) return family;
+  }
   const plain = path.extname(lower);
   if (PLAIN_FAMILIES[plain]) return PLAIN_FAMILIES[plain];
   if (plain === '.xml') return 'xml-model';
@@ -300,7 +315,7 @@ export async function main(argv) {
       builtinBoundary:
         'every regular file under a `_vfs` path segment of the pinned Nop worktree (src/test `_vfs` fixtures and target/_tmp resource copies included; non-_vfs resources excluded)',
       familyRule:
-        'curated extension map (orm/xdef/xmeta/xbiz/xdsl-family/dict/double-extension xml families); fallback by plain extension',
+        'curated extension map (orm/xdef/xmeta/xbiz/xdsl-family/dict/double-extension xml families); semantic yaml suffix tokens (amis-page/prompt/i18n/flux); fallback by plain extension',
       referenceEdges:
         'orm items only: statically detectable x:extends + dict= first-hop edges from raw model text; NOT a transitive closure (the production loader resolves the full closure in the booted VFS context at record/verify time)',
     },

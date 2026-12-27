@@ -50,7 +50,7 @@
     "recorder-nop": {
       "default": {
         "status": "pass",
-        "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass, recorded at Nop commit ec71fe496785 and re-frozen at pin 1efa1c25e398 by the WI16 inventory regeneration (F-1: repo-relative nopDir, corpus floor orm 171→166, upstream reshaped the orm tree; live re-verify at the new pin lands with the next record/verify cycle). Inventory nop-compat-inventory/1 at pin 1efa1c25e398, 11168 items / orm 166; corpus digest 1437144fc9f25d0e74e8f1dbdaf9bdfc829bfd3d1fa1a989601e8dd131cf8e69"
+        "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass, re-pinned at Nop commit 820abc8e1334 by WI18 (committed baseline report nop-compat/reports/baseline-wi18.json, pins commit + suiteDigest + mtime; run executed with a RELATIVE --nop-dir, the WI17 F-1 fix proving caller-cwd independence; 31 deterministic load-fail shapes re-audited with ZERO drift — frozen oracles all hold, no re-record needed). Inventory nop-compat-inventory/1 at pin 820abc8e1334 (WI18 drift regen + WI17 F-2 yaml-config bucket split into amis-page/prompt/i18n/flux; xml-model mixed bucket deferred), 11168 items / orm 166 / 49 families; corpus digest 3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256"
       },
       "surfaces": {},
       "caseOverrides": {}

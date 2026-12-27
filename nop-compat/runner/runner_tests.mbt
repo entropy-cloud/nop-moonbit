@@ -889,7 +889,7 @@ test "report: embedded registry + support matrix generate all not-run(missing-ca
   assert_eq(registry.suite_version, "0.6.0")
   assert_eq(
     registry.suite_digest,
-    "1437144fc9f25d0e74e8f1dbdaf9bdfc829bfd3d1fa1a989601e8dd131cf8e69",
+    "3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256",
   )
   assert_eq(registry.case_ids.length(), 220)
   assert_eq(validate_registry_table(registry) is Ok(_), true)

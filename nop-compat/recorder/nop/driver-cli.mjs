@@ -178,19 +178,30 @@ export function parseErrorCodes(combinedOutput) {
   return codes;
 }
 
+// F-1 (WI17 audit): nopDir is resolved to an ABSOLUTE path once at driver
+// entry. Every derived path (work root, -o output, -jar oracle, -D VFS
+// override, H2 file URL, gen-migration -f) is built from this absolute form,
+// so a RELATIVE --nop-dir (the repo-relative shape recorded in the inventory)
+// behaves identically to an absolute one: the CLI child resolves `cwd:
+// nopDir`, and any work-root-relative argument the child resolves against its
+// own cwd is passed in absolute form — caller-cwd independent. The recorded
+// oracle pin (cliJar.path) keeps the nopDir-relative form, and the structured
+// outputs keep stripping the work-root prefix, so recorded shapes are
+// unchanged.
 export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execFile } = {}) {
+  const absNopDir = path.resolve(nopDir);
   return {
     async runStep({ caseDir, step, caseId }) {
       if (step.action === 'xpl.render') {
-        return runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
+        return runGenStep({ nopDir: absNopDir, javaBin, execFileImpl, caseDir, step, caseId });
       }
       if (step.action === 'cli.migrate.h2') {
-        return runMigrateH2Step({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
+        return runMigrateH2Step({ nopDir: absNopDir, javaBin, execFileImpl, caseDir, step, caseId });
       }
       if (step.action === 'cli.convert' || step.action === 'cli.genmigration') {
-        return runConvertStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
+        return runConvertStep({ nopDir: absNopDir, javaBin, execFileImpl, caseDir, step, caseId });
       }
-      const jar = await resolveCliJar(nopDir);
+      const jar = path.join(absNopDir, await resolveCliJar(absNopDir));
       const inputFiles = (step.input.params && step.input.params.files) || [step.input.entry];
       if (!Array.isArray(inputFiles) || inputFiles.length === 0 || inputFiles.includes(undefined)) {
         throw new Error(`step '${step.id}': cli driver needs input.entry / params.files`);
@@ -225,7 +236,7 @@ export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execF
         let stdout = '';
         let exitCode = 0;
         try {
-          const r = await execFileImpl(javaBin, args, { cwd: nopDir, maxBuffer: 64 * 1024 * 1024 });
+          const r = await execFileImpl(javaBin, args, { cwd: absNopDir, maxBuffer: 64 * 1024 * 1024 });
           stdout = r.stdout || '';
         } catch (e) {
           // nonzero exit: capture what was printed, keep the real exit code

@@ -1363,6 +1363,75 @@ test('WI12: cli.genmigration composes gen-migration args and pins old/new inputs
   }
 });
 
+// F-1 (WI17 audit): a RELATIVE --nop-dir (the repo-relative inventory shape)
+// must behave exactly like an absolute one — every child-facing path derived
+// from the nopDir (work root, -jar oracle, -o output, -f migration file, -D
+// override-vfs) is passed in ABSOLUTE form so the CLI child (which resolves
+// cwd: nopDir and its own -o/-f against it) cannot land artifacts in the
+// caller's cwd.
+test('F-1: relative nopDir derives absolute workRoot/-o/-jar/-D/-f child paths', async () => {
+  const base = await makeTempRoot();
+  const prevCwd = process.cwd();
+  try {
+    const nopTarget = path.join(base, 'nopwt', 'nop-runner/nop-cli/target');
+    await mkdir(nopTarget, { recursive: true });
+    await writeFile(path.join(nopTarget, 'nop-cli-2.0.0-BETA.1.jar'), Buffer.from('quarkus-jar'));
+    const inputDir = path.join(base, 'nopwt', 'case', 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(path.join(inputDir, 'old.orm.xml'), '<orm/>\n', 'utf8');
+    await writeFile(path.join(inputDir, 'new.orm.xml'), '<orm/>\n', 'utf8');
+    process.chdir(base);
+    const seen = [];
+    const driver = createCliDriver({
+      nopDir: 'nopwt', // RELATIVE form
+      execFileImpl: async (javaBin, args, opts) => {
+        seen.push({ javaBin, args, cwd: opts.cwd });
+        const out = args[args.indexOf('-f') + 1];
+        await mkdir(path.dirname(out), { recursive: true });
+        await writeFile(out, '<migration version="wi18-0.6.0"/>\n', 'utf8');
+        return { stdout: '', stderr: '' };
+      },
+    });
+    const out = await driver.runStep({
+      caseDir: path.join(base, 'nopwt', 'case'),
+      caseId: 'cli:db-migration#orm-diff-add-column',
+      step: {
+        id: 'gen-migration',
+        action: 'cli.genmigration',
+        input: {
+          root: 'input',
+          entry: 'old.orm.xml',
+          params: { old: 'old.orm.xml', new: 'new.orm.xml', version: 'wi18-0.6.0' },
+        },
+      },
+      context: {},
+    });
+    assert.equal(out.exitCode, 0);
+    assert.deepEqual(out.outputs.map((o) => o.file), ['migration.xml']);
+    const { realpath } = await import('fs/promises');
+    const nopwtReal = await realpath(path.join(base, 'nopwt'));
+    for (const call of seen) {
+      assert.equal(await realpath(call.cwd), nopwtReal, 'child cwd stays the (resolved) nopDir');
+      const i = call.args.indexOf('-jar');
+      assert.ok(i >= 0, 'genmigration runs via -jar');
+      assert.ok(path.isAbsolute(call.args[i + 1]), `-jar oracle must be absolute: ${call.args[i + 1]}`);
+      const fi = call.args.indexOf('-f');
+      assert.ok(path.isAbsolute(call.args[fi + 1]), `-f migration output must be absolute: ${call.args[fi + 1]}`);
+      const oi = call.args.indexOf('-o');
+      // gen-migration -o/-n name the old/new INPUT models by VFS path — they
+      // keep the work-root-relative form; the artifact channel is -f.
+      assert.ok(oi >= 0 && !path.isAbsolute(call.args[oi + 1]), '-o input stays VFS-relative');
+    }
+    // the work root lives under the nopDir (not the caller cwd) and is cleaned up
+    const workRoot = path.join(base, 'nopwt', '_tmp/nop-compat-record', safeCaseDirName('cli:db-migration#orm-diff-add-column'));
+    await assert.rejects(() => readdir(workRoot), /ENOENT/);
+    await assert.rejects(() => readdir(path.join(base, '_tmp')), /ENOENT/, 'no work root leaks into the caller cwd');
+  } finally {
+    process.chdir(prevCwd);
+    await rm(base, { recursive: true, force: true });
+  }
+});
+
 test('WI14: cli.migrate.h2 composes the gen-migration + migrate + schema-projection chain', async () => {
   const root = await makeTempRoot();
   try {

@@ -1,7 +1,7 @@
 {
   "schema": "nop-compat-report/1",
   "suiteVersion": "0.6.0",
-  "suiteDigest": "1437144fc9f25d0e74e8f1dbdaf9bdfc829bfd3d1fa1a989601e8dd131cf8e69",
+  "suiteDigest": "3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256",
   "results": [
     {
       "id": "dsl:xdef#extends-basic",
