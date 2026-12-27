@@ -886,7 +886,7 @@ test "embed: unsorted or escaping file paths rejected" {
 test "report: embedded registry + support matrix generate all not-run(missing-capability)" {
   let registry = embed_registry_table()
   // matrix↔registry consistency against the REAL embedded corpus
-  assert_eq(registry.suite_version, "0.6.0")
+  assert_eq(registry.suite_version, "1.0.0")
   assert_eq(
     registry.suite_digest,
     "3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256",

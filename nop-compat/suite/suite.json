@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.6.0",
+  "suiteVersion": "1.0.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",

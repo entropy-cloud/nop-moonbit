@@ -24,6 +24,7 @@
 - `nop-compat/runner/`：当前 MoonBit runner/adapter 消费实现（读取 suite、驱动 MoonBit 实现、输出报告）；属于本仓消费方，不随资源语料原样迁入 Nop Java 模块。
 - `nop-compat/recorder/nop/`：孵化期临时 Nop 参考 `record/verify` 工具。`record` 在固定 Nop checkout/命令下从外部边界生成候选 `expected/` 与语义摘要（写到暂存目录，由套件维护者审核后拷入 `suite/cases/.../expected/`）；`verify` 只读 `suite/` 的输入/期望/断言，驱动 Nop 参考实现并按同一 comparator/assertion/codeCheck 合约核对，产出统一状态报告（用于迁移前 Nop 参考基线）。两者都不是端口 runner；迁移后其逻辑由 `nop-compat-nop` 接管。
 - [nop-compat/README.md](../../nop-compat/README.md) 是孵化入口并声明当前 canonical 归属；完成迁移后指针改为 Nop 侧 canonical 套件。
+- **v1.0 冻结状态**：套件语料处于 `suiteVersion` `1.0.0` 冻结（digest `3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256`，220 active case；Nop 参考基线 [reports/baseline-wi18.json](../../nop-compat/reports/baseline-wi18.json)，220/220 pass @ Nop pin `820abc8e1334`）。冻结含义与消费口径见 §7；逐目录 Maven 映射与迁移顺序见 [nop-compat/MIGRATION.md](../../nop-compat/MIGRATION.md)。
 
 ### 2.2 成熟后迁移至 `nop-entropy`
 
@@ -161,6 +162,8 @@ cases/
 
 ## 7. 版本、消费与 CI
 
+- **v1.0 冻结语义**：`suiteVersion` 以 `1.0.0` 为首个冻结版本。自 `1.0.0` 起契约面按 SemVer 语义演进：`minor` bump = 纯加法（新增 case/driver/schema 字段/comparator，既有 case 语义不变）；`major` bump = 破坏性变更（改/废 case 语义、schema 不兼容、comparator 语义变化）；`patch` = 纯元数据修正。`suiteDigest` 是内容不变量：摘要计算排除 `suite.json`（collectFiles），因此 `suiteVersion` bump 不改变 digest——任何 digest 变化都意味着 220 case 语义发生变化，必须伴随对应的 SemVer major/minor 判定与审核，不得作为元数据变更静默通过。`suite.json` 的 `suiteDigest` 字段始终等于按同一算法重算的值，`validate-suite` 守卫此一致性。
+- **固定版本消费口径**：消费方（端口 runner/adapter、迁移后的 Nop Maven 模块）以固定 digest + tag 消费套件——本仓以 git tag `nop-compat-v<MAJOR>.<MINOR>.<PATCH>`（当前 `nop-compat-v1.0.0`）指向冻结 commit，语料 digest 以 tag 指向 commit 中 `suite.json` 的 `suiteDigest` 字段为准；迁移后 `nop-compat-suite` 以带版本 Maven artifact 等价承载。报告/矩阵校验口径：端口报告 `nop-compat-report/1` 的 `suiteVersion` 必须与所消费 [suite.json](../../nop-compat/suite/suite.json) 的 `suiteVersion` 一致（`E-REPORT-SUITE-VERSION`），`suiteDigest` 必须与该版本的 digest 一致；支持矩阵 `suiteVersion` 同样必须一致。版本不匹配的报告一律拒绝，不得解释性放行。
 - `suite.json` 声明 `suiteVersion`（独立 SemVer）、case schema 版本、支持的 surface/driver 与 comparator 目录；case ID 稳定；新增/废弃 active case、改变 schema/driver 契约或语义/expected 必须 bump 套件版本并保留变更记录（git + log/plan）。端口必须记录其验证所用的 suiteVersion 与内容摘要（commit/digest）到验证报告。每次 suiteVersion 升级应记录相对于上一版的 active case/契约差异，便于端口重跑。
 - **报告状态词汇**统一为 case/step 级 `pass | fail | not-run | error`：`pass` 表示实际执行且 expected/assertions/codeChecks 全通过；`fail` 表示执行后不满足期望；`not-run` 表示未执行，必须附 `reason` ∈ `host-unavailable | unsupported-backend | missing-capability`（并可带 detail）；`error` 表示 runner/adapter/schema 异常，无法得出有效判定。`not-run` 与 `error` 均不得计为通过。多 step case 的汇总优先级：任一 `fail` → `fail`；否则任一 `error` → `error`；否则任一 `not-run` → `not-run`；全 `pass` → `pass`。
 - 当前孵化阶段（`nop-moonbit`）：suite 作为仓库内资源；MoonBit runner 读文件（或为了避免 wasm/js 后端无运行期文件系统，将同一 suite 数据编译期嵌入测试并带 case ID/摘要；嵌入物必须由 suite 生成且不可手改）。test 结果按 case/step 汇总，报告遵循 `schema/` 下的 report 约定。

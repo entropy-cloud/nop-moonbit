@@ -43,7 +43,7 @@ audit-rounds: 0
 
 ### M5 — 成熟、版本化与迁移
 
-- [ ] WI19 套件 v1.0 冻结与迁移就绪：稳定 schema/driver/report 契约与语义规则、套件 SemVer 与内容摘要、`suiteVersion` 发布产物/消费说明、用孵化期 `recorder/nop` verify 跑通全量 active cases（含全部内置 ORM/模型清单与适用 runtime/host 矩阵）形成 Nop 参考基线、迁移清单/目标 Maven 子模块映射（`nop-compat-core`/`junit`/`suite`/`nop`）审查通过 (Owner: `docs/architecture/nop-compat-suite.md` §2、§7; Deliverable: `nop-compat` v1.0 套件/tag/digest 与迁移清单; deps: WI4, WI18)
+- [x] WI19 套件 v1.0 冻结与迁移就绪：稳定 schema/driver/report 契约与语义规则、套件 SemVer 与内容摘要、`suiteVersion` 发布产物/消费说明、用孵化期 `recorder/nop` verify 跑通全量 active cases（含全部内置 ORM/模型清单与适用 runtime/host 矩阵）形成 Nop 参考基线、迁移清单/目标 Maven 子模块映射（`nop-compat-core`/`junit`/`suite`/`nop`）审查通过 (Owner: `docs/architecture/nop-compat-suite.md` §2、§7; Deliverable: `nop-compat` v1.0 套件/tag/digest 与迁移清单; deps: WI4, WI18)
 - [ ] WI20 迁移至 `nop-entropy` 并切换 canonical 归属：按迁移清单在 Nop 仓新增 `nop-compat` Maven 模块组与四个子模块（core/junit/suite/nop）；迁入 canonical `suite/` 语料、格式契约与 Nop 参考 adapter/基线；更新 Nop 侧设计/roadmap/module-groups 与本仓指针，使本仓保留固定版本只读 suite 消费与 MoonBit adapter（只 verify），不保留第二套 canonical expected (Owner: `docs/architecture/nop-compat-suite.md` §2; Deliverable: `nop-entropy/nop-compat/` + 两仓文档/配置更新 + digest 锁定; deps: WI19)
 
 ### M6 — 迁移后最终审核与修复
