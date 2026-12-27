@@ -18,4 +18,5 @@ members = [
   "modules/nop-jpath",
   "modules/nop-validate",
   "modules/nop-security",
+  "modules/nop-xdefs",
 ]

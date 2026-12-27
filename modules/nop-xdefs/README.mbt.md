@@ -1,0 +1,110 @@
+// nop-xdefs
+
+`entropy-cloud/nop-xdefs` 是 nop 平台 MoonBit 移植的 xdef 元模型定义/解析/校验
+纯数据+树 module：`XDefinition/XDefNode/XDefAttribute/XDefProp` 元模型 structs
+（绑定①BodyType = 上游 XDefBodyType 实态三值 list/union/map、SchemaKind 独立
+五值枚举 simple/list/map/obj/union；绑定②Override 全 8 值 remove/replace/
+prepend/append/merge/merge-replace/bounded-merge/merge-super 不裁剪；绑定③
+XDefinition 字段 = 上游实态 xdslSchema/xdslTransform/refSchemas/xdefVersion/
+rootNode/xdefDefines/checkNs/propNs/defaultExtends + doc 级约束表
+checkUniques/CheckRefs/CheckMutexs/CheckRequires/DefTypes——无
+targetXdslType/schemaKind 字段）+ XNode→元模型解析（绑定④schema 绑定命名空间
+解析，绝不硬编码 `xdef:` 字面——`<xdef-meta:unknown-tag>` 自举形态天然支持；
+绑定⑤属性类型声明前缀语法 `~`deprecated/`!`mandatory/`&`internal/`#`cp-expr
+前缀 + stdDomain[domain] + :options + =default + @attr: 逐面移植）+ 编译
+（xdef-ref 引用解析排程：本地 define / 外部路径经注入 RefSchemaRegistry）+
+实例校验引擎（结构匹配按 body type/schema kind、属性 required/type/值域、
+std-domain 注入 handler 契约 + 内置最小子集 string/int/bool、unknown-tag/attr
++ checkNs 语义、check 五族 unique/ref/require/mutex/doc 级 + def-types），
+collect-all 经 nop-validate ValidationCollector（点分节点路径）。
+
+上游来源：`nop-kernel/nop-xlang/src/main/java/io/nop/xlang/xdef/`（只读探针
+逐文件核实；探针时点 worktree `nop-entropy-master` HEAD =
+`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）——
+根面 `IXDefinition/IXDefNode/IXDefAttribute/IXDefProp/XDefBodyType/SchemaKind/
+XDefOverride/XDefTypeDecl/XDefConstants/XDefKeys/XDefCheckScope` +
+`impl/{XDefinition,XDefNode,XDefAttribute,XDefProp,XDefCheckRef,
+XDefCheckRequire,XDefCheckUnique,XDefCheckMutex,XDefAbstractCheck,XDefTypeDecl,
+XDefTypeModel,XDefRefResolver,XDefHelper}`（impl 实为 16 文件，含 `_gen/` 生成
+基类与 XDefComment/XDefSubComment/XDefToObjMeta 宿主面）+
+`parse/{XDefinitionLoader,XDefinitionParser,XDefTypeDeclParser}` + 自举 schema
+`nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xdef.xdef`；
+校验语义面另探针 `xdsl/XDefConstraintValidator.java`（doc 级 check 族执行器）。
+WI1-WI12 先例（moon.work 第 19 member、suberror 错误面、INV/README/mbti 发布
+要件）。
+
+## 包布局（`source = "src"`）
+
+- `model`（`entropy-cloud/nop-xdefs/model`）：元模型 structs/枚举（绑定①②③）
+  + XDefTypeDecl 前缀语法 text 面 + XDefNode 派生面（schema_kind 分类 =
+  上游 isSimple 族投影、get_child unknown-tag 回落、is_only_ref）+
+  `local_ref`（上游 XDefHelper.getLocalRef）+ XDefinition 定义表/引用集面。
+- `parse`（`entropy-cloud/nop-xdefs/parse`）：`XDefError` suberror
+  （PSyntax/PRef/PUnsupported）+ `resolve_keys`（xmlns→schema URL 前缀绑定，
+  绑定④）+ `parse_type_decl`（前缀语法五族，绑定⑤）+ `parse_definition`
+  （根处理/define 递归收集/doc 级 check 五表/def-type/业务属性子声明，
+  XDefinitionParser 面投影）。
+- `check`（`entropy-cloud/nop-xdefs/check`）：注入契约三 trait
+  （RefSchemaRegistry/RefIndex/StdDomainHandler，INV-X6/7/8）+ 内置最小
+  std-domain 子集（string/int/bool）+ `compile`（引用解析排程 →
+  CompiledXDef 就绪态）+ `validate_instance`（结构/属性/值域/unknown 策略/
+  check 五族走查，collect-all 经 `@validate.ValidationCollector`，点分路径）。
+
+依赖方向：`parse` → `model`；`check` → `model` + `parse` +
+`nop-serialization`（XNode）+ `nop-validate`（collect-all 面）；moon.mod 声明
+nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-validate。
+四后端可用。
+
+## 保真/降级表（上游 xdef 面逐项 owner 归属）
+
+| 面 | 上游机制 | 本 module 归属 | 判定 |
+| --- | --- | --- | --- |
+| BodyType | `XDefBodyType.java`（list/union/map 三值 + fromText） | `model` 全保真（节点无 body-type 以 Option 缺省 = 上游可空实态） | ✅ 本期落地面 |
+| SchemaKind | `SchemaKind.java`（SIMPLE/LIST/MAP/OBJ/UNION 独立枚举） | `model` 全保真 + `XDefNode::schema_kind` 分类投影（isSimple 族语义） | ✅ 本期落地面 |
+| Override | `XDefOverride.java`（全 8 值 + getText/fromText） | `model` 全保真（绑定②不裁剪） | ✅ 本期落地面 |
+| XDefinition 字段 | `IXDefinition`/`_XDefinition`（xdslSchema/…/doc 级约束表） | `model` 全保真（绑定③，无 targetXdslType/schemaKind 字段） | ✅ 本期落地面 |
+| 类型声明前缀语法 | `XDefTypeDeclParser.parseFromText` + `XDefConstants` 前缀 | `parse` 全保真（~/!/&/# 任序、[domain]、:options、=@attr:、=default） | ✅ 本期落地面 |
+| 默认值简单 JSON 面 | `JsonTool.parseSimpleJsonValue`（严格 JSON） | `parse` null/bool/整数/小数全落；**偏差**：裸词默认值宽化为 VStr（上游严格 JSON 面失败，README 声明的本地裁决）；小数承载 VDec（上游 Double → 十进值面投影） | ✅ 落地 + labeled 偏差 |
+| 元模型命名空间 | `XDefKeys.of(node)`（getXmlnsForUrl） | `parse` `resolve_keys`（xmlns:value == schema_url 注入判别；无绑定 fail-loud PSyntax） | ✅ 本期落地面（绑定④，无 `xdef:` 字面） |
+| 文档解析 | `XDefinitionParser`（parseNode/parseChildren/parseDefinitions/parseConstraintChecks） | `parse` `parse_definition` + 递归 define 收集 + doc 级五表/def-type + 重复子声明 PSyntax（ERR_XDEF_DUPLICATE_CHILD 面） | ✅ 本期落地面 |
+| doc 级 check 执行 | `XDefConstraintValidator`（unique 桶/require 条件/mutex/atLeastOne） | `check` `run_doc_checks`（scope document/siblings 分桶、prop→unique-attr→父 key-attr 解析链、空 key 跳过语义全保真） | ✅ 本期落地面 |
+| check-ref 执行 | 上游 P1 规划 fail-loud（ERR_XDEF_CHECK_NOT_IMPLEMENTED） | `check` 注入 `RefIndex.lookup` 解析面（超出上游 P1 fail-loud 的注入化落地） | ✅ 本期落地面（注入契约） |
+| xdef-ref 引用解析排程 | `XDefRefResolver.resolve`（namedNodes/loadRefNode/mergeNode） | `check` `compile`：本地 define 查找（PRef fail-loud = ERR_XDEF_UNKNOWN_DEFINITION_REF 面）+ 外部路径注入 `RefSchemaRegistry` 装载 + allRefSchemas 累积；**merge 合并体不落**（见下） | ✅ 排程落地 / ⬇ merge 降级 |
+| ref merge/extends 继承合并 | `XDefRefResolver.mergeDefNode`/`XDefMergeLoader` | **不落**——delta/X-def merge 算法 = 后续 WI（Non-Goals），compile 仅做解析排程不合并 | ⬇ Deferred（计划裁决行） |
+| std-domain 处理器本体 | `IStdDomainHandler` 注册表族（date/enum/xpl 等全域） | 注入 `StdDomainHandler` 契约 + 内置最小子集 string/int/bool；未注册 handler → 上游 handler==null → ANY 放行语义 | ✅ 契约 + 最小子集（计划口径） |
+| unknown-tag/attr + checkNs | `IXDefNode.isAllowUnknown*` + `IXDefinition.getXdefCheckNs`（checkNs 内不豁免） | `check` walk 策略面全保真（check-ns 前缀属性/标签必须显式声明，unknown 面不豁免） | ✅ 本期落地面 |
+| 文档级选择器 | `XPathHelper.parseXSelector`（完整 XPath） | 最小子集：'/' 分段子标签路径（首段=根 tag 命中根自身）；完整 XPath = 宿主降级 | ⬇ 子集降级（声明） |
+| require condition 表达式 | `compileSimpleExpr` + IEvalAction（XLang 表达式） | 条件文本保留 + 注入 `(String) -> Bool` 求值器契约；表达式编译本体 = 宿主降级 | ⬇ 宿主降级（注入契约） |
+| XDefTypeModel def-types | `_XDefTypeModel`（min/max/items/length/pattern/dict） | `check` `check_def_type`：数值/长度/条目（csv 计数投影）+ pattern ^前缀/字面包含子集投影；完整 regex/dict = 宿主降级 | ✅ 骨架落地 / ⬇ regex 降级 |
+| 自举 schema xdef.xdef | `<xdef-meta:unknown-tag>` 重映射命名空间自举 | `parse` 天然支持（前缀绑定注入）；parse 测试含自描述 fixture | ✅ 本期落地面（绑定④） |
+| xmeta/XDefToObjMeta 实体映射 | `impl/XDefToObjMeta.java` | **不落**——对接后续 WI（Deferred + 降级表裁决行） | ⬇ Deferred |
+| xui/展示面 | —（上游 xui 模块消费面） | **不落**——后续 | ⬇ Deferred |
+| XDSL 运行时执行器 | xlang 面（IXDslModel 加载/执行） | **不落**——XDSL face 属 xlang 面（Deferred + 降级表裁决行） | ⬇ Deferred |
+| XDefMergeLoader/delta 合并 | `XDefMergeLoader.java` + X-def extends 合并 | **不落**——后续 WI（Non-Goals） | ⬇ Deferred |
+| bean-*/prop 代码生成面 | `XDefKeys` BEAN_* 族 + `_gen` 生成基类 | **不落**——宿主 Java 反射/代码生成面（节点元属性 parse 期忽略） | ⬇ 宿主降级 |
+| comment/xdefComment 注释面 | `IXDefComment`/`XDefCommentParser` | **不落**——parse-keep-comment 面 = 宿主后续 | ⬇ Deferred |
+
+## 教义核查清单（复审用）
+
+- 元模型命名空间前缀全库无 `xdef:` 字面（绑定④）：`grep -rn '"xdef' src/` 仅
+  SCHEMA_URL 注入值出现。
+- BodyType 仅三值、SchemaKind 独立五值、Override 全 8 值（绑定①②）：枚举 +
+  from_text 负例测试在案。
+- XDefinition 无 targetXdslType/schemaKind 字段（绑定③）：struct 字段面 +
+  schema_kind 派生面注释钉定。
+- 前缀语法五族（绑定⑤）：`parse_type_decl` 任序前缀/domain/options/default/
+  @attr: 测试矩阵 + 负例在案。
+- collect-all 经 nop-validate：`validate_instance` 只经
+  `@validate.ValidationCollector.add_error` 报错（fail_fast 模式语义随
+  collector 注入保留）。
+
+## 验证基线（探针 commit 钉，ISS-0045）
+
+- 上游只读探针：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`
+  （HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，2026-12-28 探针时点）。
+- 本 module 门禁：`moon check --deny-warn` / `--target all` / `moon fmt --check`
+  / `moon test --target all` 全绿（测试计数见 plan Execution 回执行）。
+
+## 保真/降级补充
+
+- `XDefinition` 宿主/meta-prop 标量字段（xdefAllowUnknownStdDomain/xdefBase/xdefBeanPackage/xdefModelNameProp/xdefModelVersionProp/xdefParseForHtml/xdefParserClass/xdefTransformerClass/xdefPreParse/xdefPostParse/defaultExtendsNode/defKeys）= 宿主降级，未移植（复审 P2 补行）。
