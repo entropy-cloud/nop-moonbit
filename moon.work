@@ -22,4 +22,5 @@ members = [
   "modules/nop-codegen",
   "modules/nop-xpl",
   "modules/nop-xpath",
+  "modules/nop-ioc",
 ]

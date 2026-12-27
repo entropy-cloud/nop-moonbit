@@ -143,7 +143,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
-| `nop-ioc` | 显式注册表 DI/bean 容器、作用域/生命周期、meta 表（无运行期反射） | `nop-core`、`nop-xdefs` | WI7 `02-no-reflection.md`；方案+scratch |
+| `nop-ioc` | 显式注册表 DI/bean 容器、作用域/生命周期、meta 表（无运行期反射） | `nop-core`、`nop-xdefs` | WI7 `02-no-reflection.md`；**已提升为正式 module** `modules/nop-ioc`（meta/registry/dyn 三包 24 测试，四后端绿；INV-1 按名查找缺 bean 显式 `BeanError::UnknownBean`、INV-2 类型谓词 findAutowireCandidate NoCandidate/AmbiguousCandidate 消歧、INV-3 `assemble` 依赖序纯函数 + MissingDependency/CycleDetected、INV-4 非泛型 `pub(open) trait BeanOps` + `fn[T : BeanOps]` 泛型自由函数（跨包 impl 需 `pub impl`——工具链事实）、INV-5/6 注解信息结构体字段 + AnnotationKind 闭合枚举查询、INV-7 `DynBean` 运行期描述符→模型对象→nop-core Value 解释存取与静态 registry 端到端协同；BeanRef closed enum Static/Dyn；降级行 containsBean/getBeanScope/injectTo/prototype 逐次新建/init-method/start-stop/task scope；bean XML 模型族/loader=对接 WI、AOP=显式包装器组合范式声明、GraalVM reflect-config=范式消失、宿主容器适配=退役、xmeta 完整面=nop-xdefs 对接）；M5-WI21 |
 | `nop-config` | 配置源/组合覆盖/profile/动态配置及变更应用 | `nop-core` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
 | `nop-plugin` | 插件定义、六态状态机、coeffect、热更新边界 | `nop-state-machine`、`nop-ioc` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
 | `nop-boot` | 启动/模块装配/生命周期 | `nop-ioc`、`nop-config`、`nop-plugin` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
