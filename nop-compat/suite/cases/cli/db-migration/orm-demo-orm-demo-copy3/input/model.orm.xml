@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef">
+
+    <entities>
+        <!-- 订单主表 -->
+        <entity name="demo.entity.DemoOrder" tableName="demo_order"
+                className="demo.entity.DemoOrder" registerShortName="true">
+            <comment>演示订单</comment>
+            <columns>
+                <column name="id" code="id" propId="1" primary="true"
+                        stdSqlType="BIGINT"/>
+                <column name="orderNo" code="order_no" propId="2"
+                        stdSqlType="VARCHAR" precision="64" mandatory="true"/>
+                <column name="amount" code="amount" propId="3"
+                        stdSqlType="DOUBLE"/>
+                <column name="status" code="status" propId="4"
+                        stdSqlType="INTEGER"/>
+                <column name="createTime" code="create_time" propId="5"
+                        stdSqlType="TIMESTAMP"/>
+            </columns>
+
+            <relations>
+                <!-- 主子表关系：一个订单包含多个订单明细 -->
+                <to-many name="items" displayName="订单明细"
+                         refEntityName="demo.entity.DemoOrderItem"
+                         refPropName="order"
+                         tagSet="pub,cascade-delete,insertable,updatable">
+                    <join>
+                        <on leftProp="id" rightProp="orderId"/>
+                    </join>
+                </to-many>
+            </relations>
+        </entity>
+
+        <!-- 订单明细子表 -->
+        <entity name="demo.entity.DemoOrderItem" tableName="demo_order_item"
+                className="demo.entity.DemoOrderItem" registerShortName="true">
+            <comment>演示订单明细</comment>
+            <columns>
+                <column name="id" code="id" propId="1" primary="true"
+                        stdSqlType="BIGINT"/>
+                <column name="orderId" code="order_id" propId="2"
+                        stdSqlType="BIGINT" mandatory="true"/>
+                <column name="productName" code="product_name" propId="3"
+                        stdSqlType="VARCHAR" precision="255"/>
+                <column name="qty" code="qty" propId="4"
+                        stdSqlType="INTEGER"/>
+            </columns>
+
+            <relations>
+                <to-one name="order" displayName="所属订单"
+                        refEntityName="demo.entity.DemoOrder"
+                        refPropName="items">
+                    <join>
+                        <on leftProp="orderId" rightProp="id"/>
+                    </join>
+                </to-one>
+            </relations>
+        </entity>
+    </entities>
+
+</orm>

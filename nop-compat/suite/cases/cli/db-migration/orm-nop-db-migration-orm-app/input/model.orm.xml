@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef"
+     ext:appName="nop-db-migration" ext:entityPackageName="io.nop.db.migration.entity"
+     ext:basePackageName="io.nop.db.migration" ext:mavenGroupId="io.github.entropy-cloud"
+     ext:mavenArtifactId="nop-db-migration" ext:mavenVersion="2.0.0-SNAPSHOT">
+
+    <!--
+      The migration ledger is owned by this single ORM model (design 01 §6.1).
+      Runtime DDL/DML is rendered from these entity models (DdlSqlCreator /
+      IEntityModel column codes); the generated entity classes are only used as
+      transient typed row carriers. Only the primary key columns are mandatory:
+      every other column stays nullable so old rows can be imported, dialects
+      can add columns, and later WIs can extend the model additively.
+    -->
+    <domains>
+        <domain name="version" precision="200" stdSqlType="VARCHAR"/>
+        <domain name="description" precision="500" stdSqlType="VARCHAR"/>
+        <domain name="checksum" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="checksumVersion" precision="20" stdSqlType="VARCHAR"/>
+        <domain name="migrationType" precision="20" stdSqlType="VARCHAR"/>
+        <domain name="state" precision="32" stdSqlType="VARCHAR"/>
+        <domain name="runKind" precision="20" stdSqlType="VARCHAR"/>
+        <domain name="changeId" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="scriptLocation" precision="500" stdSqlType="VARCHAR"/>
+        <domain name="installedBy" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="errorCode" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="errorMessage" stdSqlType="CLOB"/>
+        <domain name="context" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="labels" precision="500" stdSqlType="VARCHAR"/>
+        <domain name="createTime" stdSqlType="TIMESTAMP" stdDataType="datetime"/>
+        <!-- Before-image header (always readable) and content (only read by the inverse
+             generator). The header is the single source of truth; the CLOB document carries
+             only identity and payload. -->
+        <domain name="beforeImageStatus" precision="32" stdSqlType="VARCHAR"/>
+        <domain name="beforeImageKind" precision="32" stdSqlType="VARCHAR"/>
+        <domain name="beforeImageReason" precision="500" stdSqlType="VARCHAR"/>
+        <domain name="beforeImageContent" stdSqlType="CLOB"/>
+    </domains>
+
+    <entities>
+        <entity name="io.nop.db.migration.entity.NopDbMigrationHistory"
+                className="io.nop.db.migration.entity.NopDbMigrationHistory"
+                displayName="Migration History"
+                tableName="nop_db_migration_history"
+                registerShortName="true"
+                tagSet="mapper">
+            <columns>
+                <column name="version" code="VERSION" stdSqlType="VARCHAR" domain="version" primary="true" mandatory="true"
+                        stdDataType="string" displayName="Version"/>
+                <column name="state" code="STATE" stdSqlType="VARCHAR" domain="state"
+                        stdDataType="string" displayName="State"/>
+                <column name="attempt" code="ATTEMPT"
+                        stdDataType="int" stdSqlType="INTEGER" displayName="Attempt"/>
+                <column name="attemptKind" code="ATTEMPT_KIND" stdSqlType="VARCHAR" domain="runKind"
+                        stdDataType="string" displayName="Attempt Kind"/>
+                <column name="applyAttempt" code="APPLY_ATTEMPT"
+                        stdDataType="int" stdSqlType="INTEGER" displayName="Apply Attempt"/>
+                <column name="type" code="TYPE" stdSqlType="VARCHAR" domain="migrationType"
+                        stdDataType="string" displayName="Type"/>
+                <column name="description" code="DESCRIPTION" stdSqlType="VARCHAR" domain="description"
+                        stdDataType="string" displayName="Description"/>
+                <column name="scriptLocation" code="SCRIPT_LOCATION" stdSqlType="VARCHAR" domain="scriptLocation"
+                        stdDataType="string" displayName="Script Location"/>
+                <column name="checksum" code="CHECKSUM" stdSqlType="VARCHAR" domain="checksum"
+                        stdDataType="string" displayName="Checksum"/>
+                <column name="checksumVersion" code="CHECKSUM_VERSION" stdSqlType="VARCHAR" domain="checksumVersion"
+                        stdDataType="string" displayName="Checksum Version"/>
+                <column name="installedOn" code="INSTALLED_ON" stdSqlType="TIMESTAMP" domain="createTime"
+                        stdDataType="datetime" displayName="Installed On"/>
+                <column name="installedBy" code="INSTALLED_BY" stdSqlType="VARCHAR" domain="installedBy"
+                        stdDataType="string" displayName="Installed By"/>
+                <column name="executionTime" code="EXECUTION_TIME"
+                        stdDataType="long" stdSqlType="BIGINT" displayName="Execution Time"/>
+                <column name="errorCode" code="ERROR_CODE" stdSqlType="VARCHAR" domain="errorCode"
+                        stdDataType="string" displayName="Error Code"/>
+                <column name="errorMessage" code="ERROR_MESSAGE" stdSqlType="CLOB" domain="errorMessage"
+                        stdDataType="string" displayName="Error Message"/>
+                <column name="context" code="CONTEXT" stdSqlType="VARCHAR" domain="context"
+                        stdDataType="string" displayName="Context"/>
+                <column name="labels" code="LABELS" stdSqlType="VARCHAR" domain="labels"
+                        stdDataType="string" displayName="Labels"/>
+                <column name="baseline" code="BASELINE"
+                        stdDataType="boolean" stdSqlType="BOOLEAN" displayName="Baseline"/>
+                <column name="fake" code="FAKE"
+                        stdDataType="boolean" stdSqlType="BOOLEAN" displayName="Fake"/>
+                <column name="createTime" code="CREATE_TIME" stdSqlType="TIMESTAMP" domain="createTime"
+                        stdDataType="datetime" displayName="Create Time"/>
+                <column name="updateTime" code="UPDATE_TIME" stdSqlType="TIMESTAMP" domain="createTime"
+                        stdDataType="datetime" displayName="Update Time"/>
+            </columns>
+            <indexes>
+                <!-- D3: the identity uniqueness must be observable through
+                     IDataSetMeta, which cannot see the primary key, so the
+                     unique index is declared explicitly as an index (not as a
+                     <unique-key> constraint). -->
+                <index name="uk_nop_db_migration_history_version" unique="true">
+                    <column name="version"/>
+                </index>
+                <index name="idx_nop_db_migration_history_installed_on">
+                    <column name="installedOn"/>
+                </index>
+            </indexes>
+        </entity>
+
+        <entity name="io.nop.db.migration.entity.NopDbMigrationChange"
+                className="io.nop.db.migration.entity.NopDbMigrationChange"
+                displayName="Migration Change"
+                tableName="nop_db_migration_change"
+                registerShortName="true">
+            <columns>
+                <column name="version" code="VERSION" stdSqlType="VARCHAR" domain="version" primary="true" mandatory="true"
+                        stdDataType="string" displayName="Version"/>
+                <column name="attempt" code="ATTEMPT" primary="true" mandatory="true"
+                        stdDataType="int" stdSqlType="INTEGER" displayName="Attempt"/>
+                <column name="changeId" code="CHANGE_ID" stdSqlType="VARCHAR" domain="changeId" primary="true" mandatory="true"
+                        stdDataType="string" displayName="Change ID"/>
+                <column name="runKind" code="RUN_KIND" stdSqlType="VARCHAR" domain="runKind"
+                        stdDataType="string" displayName="Run Kind"/>
+                <column name="applyAttempt" code="APPLY_ATTEMPT"
+                        stdDataType="int" stdSqlType="INTEGER" displayName="Apply Attempt"/>
+                <column name="changeOrder" code="CHANGE_ORDER"
+                        stdDataType="int" stdSqlType="INTEGER" displayName="Change Order"/>
+                <column name="changeType" code="CHANGE_TYPE" stdSqlType="VARCHAR" domain="migrationType"
+                        stdDataType="string" displayName="Change Type"/>
+                <column name="state" code="STATE" stdSqlType="VARCHAR" domain="state"
+                        stdDataType="string" displayName="State"/>
+                <column name="checksum" code="CHECKSUM" stdSqlType="VARCHAR" domain="checksum"
+                        stdDataType="string" displayName="Checksum"/>
+                <column name="checksumVersion" code="CHECKSUM_VERSION" stdSqlType="VARCHAR" domain="checksumVersion"
+                        stdDataType="string" displayName="Checksum Version"/>
+                <column name="executionTime" code="EXECUTION_TIME"
+                        stdDataType="long" stdSqlType="BIGINT" displayName="Execution Time"/>
+                <column name="errorCode" code="ERROR_CODE" stdSqlType="VARCHAR" domain="errorCode"
+                        stdDataType="string" displayName="Error Code"/>
+                <column name="errorMessage" code="ERROR_MESSAGE" stdSqlType="CLOB" domain="errorMessage"
+                        stdDataType="string" displayName="Error Message"/>
+                <column name="compensatedByAttempt" code="COMPENSATED_BY_ATTEMPT"
+                        stdDataType="int" stdSqlType="INTEGER" displayName="Compensated By Attempt"/>
+                <column name="installedOn" code="INSTALLED_ON" stdSqlType="TIMESTAMP" domain="createTime"
+                        stdDataType="datetime" displayName="Installed On"/>
+                <!-- before-image storage of this change row (plan D5). The header columns are
+                     read alone; the content CLOB is excluded from every standard projection. -->
+                <column name="beforeImageStatus" code="BEFORE_IMAGE_STATUS" stdSqlType="VARCHAR"
+                        domain="beforeImageStatus" stdDataType="string" displayName="Before Image Status"/>
+                <column name="beforeImageKind" code="BEFORE_IMAGE_KIND" stdSqlType="VARCHAR"
+                        domain="beforeImageKind" stdDataType="string" displayName="Before Image Kind"/>
+                <column name="beforeImageReason" code="BEFORE_IMAGE_REASON" stdSqlType="VARCHAR"
+                        domain="beforeImageReason" stdDataType="string" displayName="Before Image Reason"/>
+                <column name="beforeImage" code="BEFORE_IMAGE" stdSqlType="CLOB"
+                        domain="beforeImageContent" stdDataType="string" displayName="Before Image"/>
+            </columns>
+        </entity>
+
+        <!--
+          Auxiliary entity of the staged upgrade-ledger protocol (D6). It is not
+          one of the two ledger data tables (history + change): it only records
+          the stage of an explicit upgrade of a v1 ledger, so the upgrade is
+          re-entrant after a crash. A single row is kept for audit after DONE;
+          the explicit cleanup option deletes it together with the *_v1 backup
+          table.
+        -->
+        <entity name="io.nop.db.migration.entity.NopDbMigrationLedgerUpgrade"
+                className="io.nop.db.migration.entity.NopDbMigrationLedgerUpgrade"
+                displayName="Migration Ledger Upgrade"
+                tableName="nop_db_migration_ledger_upgrade"
+                registerShortName="true">
+            <columns>
+                <column name="id" code="ID" stdSqlType="VARCHAR" precision="100" primary="true" mandatory="true"
+                        stdDataType="string" displayName="Upgrade ID"/>
+                <column name="stage" code="STAGE" stdSqlType="VARCHAR" domain="state"
+                        stdDataType="string" displayName="Stage"/>
+                <column name="sourceTableName" code="SOURCE_TABLE_NAME" stdSqlType="VARCHAR" precision="100"
+                        stdDataType="string" displayName="Source Table Name"/>
+                <column name="sourceShape" code="SOURCE_SHAPE" stdSqlType="VARCHAR" precision="32"
+                        stdDataType="string" displayName="Source Shape"/>
+                <column name="startedOn" code="STARTED_ON" stdSqlType="TIMESTAMP" domain="createTime"
+                        stdDataType="datetime" displayName="Started On"/>
+                <column name="updatedOn" code="UPDATED_ON" stdSqlType="TIMESTAMP" domain="createTime"
+                        stdDataType="datetime" displayName="Updated On"/>
+                <column name="sourceRowCount" code="SOURCE_ROW_COUNT" stdSqlType="INTEGER"
+                        stdDataType="int" displayName="Source Row Count"/>
+                <column name="mappedRowCount" code="MAPPED_ROW_COUNT" stdSqlType="INTEGER"
+                        stdDataType="int" displayName="Mapped Row Count"/>
+                <column name="detail" code="DETAIL" stdSqlType="CLOB" domain="errorMessage"
+                        stdDataType="string" displayName="Detail"/>
+            </columns>
+        </entity>
+    </entities>
+</orm>

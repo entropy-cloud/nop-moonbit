@@ -1,0 +1,22 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migrations/wi14-0.6.0.migration.xml",
+      "sha256": "17f3cc8f731a11f8be074252195aa34aa03882ffc7d425494eb58062960ed245",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <addColumn id=\"gen-add-column-sys_user-EMAIL\" tableName=\"sys_user\">\n            <columns>\n                <column name=\"EMAIL\" size=\"64\" type=\"VARCHAR\"/>\n            </columns>\n        </addColumn>\n        <addColumn id=\"gen-add-column-sys_customer-EMAIL\" tableName=\"sys_customer\">\n            <columns>\n                <column name=\"EMAIL\" size=\"64\" type=\"VARCHAR\"/>\n            </columns>\n        </addColumn>\n    </changeset>\n    <properties/>\n</migration>"
+    },
+    {
+      "file": "migrations/wi14.migration.xml",
+      "sha256": "aa5ff4b8c40037ef7534e44b16e4c8889a86ec12668aecdd7e42933967caf395",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\" version=\"wi14\"\n           x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-sys_user\" name=\"sys_user\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"CODE\" size=\"16\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-sys_customer\" name=\"sys_customer\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"CODE\" size=\"16\" type=\"VARCHAR\"/>\n                <column name=\"NAME\" size=\"16\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-sys_order\" name=\"sys_order\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"NAME\" size=\"16\" type=\"VARCHAR\"/>\n                <column name=\"CUSTOMER_ID\" type=\"INTEGER\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    },
+    {
+      "file": "schema.txt",
+      "sha256": "86e2be7e29bd738ca1ba87491702e57d341af4885ba0db4eb0e517875894ad13",
+      "text": "# columns\nTABLE_NAME   | COLUMN_NAME | ORDINAL_POSITION | IS_NULLABLE | DATA_TYPE         | CHARACTER_MAXIMUM_LENGTH\nSYS_CUSTOMER | ID          | 1                | NO          | INTEGER           | null\nSYS_CUSTOMER | CODE        | 2                | YES         | CHARACTER VARYING | 16\nSYS_CUSTOMER | NAME        | 3                | YES         | CHARACTER VARYING | 16\nSYS_CUSTOMER | EMAIL       | 4                | YES         | CHARACTER VARYING | 64\nSYS_ORDER    | ID          | 1                | NO          | INTEGER           | null\nSYS_ORDER    | NAME        | 2                | YES         | CHARACTER VARYING | 16\nSYS_ORDER    | CUSTOMER_ID | 3                | YES         | INTEGER           | null\nSYS_USER     | ID          | 1                | NO          | INTEGER           | null\nSYS_USER     | CODE        | 2                | YES         | CHARACTER VARYING | 16\nSYS_USER     | EMAIL       | 3                | YES         | CHARACTER VARYING | 64\n# primary-key / unique constraints\nTABLE_NAME   | CONSTRAINT_NAME | CONSTRAINT_TYPE\nSYS_CUSTOMER | PK_SYS_CUSTOMER | PRIMARY KEY\nSYS_ORDER    | PK_SYS_ORDER    | PRIMARY KEY\nSYS_USER     | PK_SYS_USER     | PRIMARY KEY\n"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "9d763b3421d3b7190d5f8d8be77b79872d9f0560684bc00992157c3c3c8559a6",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-t_base\" name=\"t_base\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-t_a\" name=\"t_a\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-t_b\" name=\"t_b\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"LABEL\" nullable=\"false\" size=\"50\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<orm x:extends="super" x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef">
+    <entities>
+        <entity name="io.nop.sys.dao.entity.NopSysNoticeTemplate">
+            <aliases>
+                <alias name="extFldA" propPath="extFields.fldA.string" type="String"/>
+                <alias name="extFldB" propPath="extFields.fldB.int" type="Integer"/>
+                <alias name="extCode" propPath="extFields.fldC.string" type="String"/>
+            </aliases>
+        </entity>
+
+        <!-- tagSet=audit 仅用于测试环境启用审计拦截器（check2 审计 P2/P3 修复验证） -->
+        <entity name="io.nop.sys.dao.entity.NopSysTag" tagSet="audit"/>
+
+        <entity name="io.nop.sys.dao.entity.NopSysCodeRule" tagSet="use-ext-field">
+            <aliases>
+                <alias name="extFldC" propPath="extFields.fldA.string" type="String"/>
+            </aliases>
+        </entity>
+    </entities>
+</orm>

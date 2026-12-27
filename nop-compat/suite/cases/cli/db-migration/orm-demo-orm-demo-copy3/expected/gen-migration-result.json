@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "c2612b86c0e8ee95a36c4f8f8cd59101cea887d9bd874f77819d7af79e1b635a",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-demo_order\" name=\"demo_order\">\n            <columns>\n                <column name=\"id\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"order_no\" nullable=\"false\" size=\"64\" type=\"VARCHAR\"/>\n                <column name=\"amount\" type=\"DOUBLE\"/>\n                <column name=\"status\" type=\"INTEGER\"/>\n                <column name=\"create_time\" type=\"TIMESTAMP\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-demo_order_item\" name=\"demo_order_item\">\n            <columns>\n                <column name=\"id\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"order_id\" nullable=\"false\" type=\"BIGINT\"/>\n                <column name=\"product_name\" size=\"255\" type=\"VARCHAR\"/>\n                <column name=\"qty\" type=\"INTEGER\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

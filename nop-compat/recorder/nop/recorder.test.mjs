@@ -1306,3 +1306,100 @@ test('WI12: cli.genmigration composes gen-migration args and pins old/new inputs
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test('WI14: cli.migrate.h2 composes the gen-migration + migrate + schema-projection chain', async () => {
+  const root = await makeTempRoot();
+  try {
+    const nopTarget = path.join(root, 'nop-runner/nop-cli/target');
+    await mkdir(nopTarget, { recursive: true });
+    await writeFile(path.join(nopTarget, 'nop-cli-2.0.0-BETA.1.jar'), Buffer.from('quarkus-jar'));
+    const inputDir = path.join(root, 'case', 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(path.join(inputDir, 'empty.orm.xml'), '<orm/>\n', 'utf8');
+    await writeFile(path.join(inputDir, 'old.orm.xml'), '<orm/>\n', 'utf8');
+    await writeFile(path.join(inputDir, 'new.orm.xml'), '<orm/>\n', 'utf8');
+    const genCommands = [];
+    const migrateArgs = [];
+    const shellArgs = [];
+    const driver = createCliDriver({
+      nopDir: root,
+      execFileImpl: async (javaBin, args) => {
+        const list = args.map(String);
+        if (list.includes('gen-migration')) {
+          genCommands.push(list);
+          const out = list[list.indexOf('-f') + 1];
+          await mkdir(path.dirname(out), { recursive: true });
+          await writeFile(out, `<migration version="${list[list.indexOf('-v') + 1]}"/>\n`, 'utf8');
+          return { stdout: '', stderr: '' };
+        }
+        if (list.includes('db-migration')) {
+          migrateArgs.push(list);
+          return { stdout: '[db-migration] executed=2 success=true', stderr: '' };
+        }
+        if (list.includes('org.h2.tools.Shell')) {
+          shellArgs.push(list);
+          return { stdout: 'ROWS\n(3 rows, 12 ms)\n', stderr: '' };
+        }
+        throw new Error(`unexpected command: ${list.join(' ')}`);
+      },
+    });
+    const out = await driver.runStep({
+      caseDir: path.join(root, 'case'),
+      caseId: 'cli:db-migration#h2-migrate-observable',
+      step: {
+        id: 'migrate-h2',
+        action: 'cli.migrate.h2',
+        input: {
+          root: 'input',
+          entry: 'new.orm.xml',
+          params: {
+            empty: 'empty.orm.xml',
+            baseline: 'old.orm.xml',
+            model: 'new.orm.xml',
+            version: 'wi14-0.6.0',
+          },
+        },
+      },
+      context: {},
+    });
+    assert.equal(out.exitCode, 0);
+    // baseline migration version = first dotted segment of params.version
+    const baseGen = genCommands.find((c) => c[c.indexOf('-v') + 1].length < 7);
+    assert.ok(baseGen, 'baseline gen command present');
+    assert.equal(baseGen[baseGen.indexOf('-v') + 1], 'wi14');
+    const deltaGen = genCommands.find((c) => c[c.indexOf('-v') + 1] === 'wi14-0.6.0');
+    assert.ok(deltaGen, 'delta gen command present');
+    assert.ok(migrateArgs.length === 1, 'exactly one migrate invocation');
+    const mig = migrateArgs[0];
+    assert.ok(mig.some((a) => String(a).startsWith('-Dnop.db.migration.enabled=true')));
+    assert.ok(mig.some((a) => String(a).startsWith('-Dnop.datasource.jdbc-url=jdbc:h2:file:')));
+    assert.equal(mig[mig.indexOf('--locations') + 1], '/migrations');
+    assert.ok(shellArgs.length === 2, 'columns + constraints projection dumps');
+    assert.equal(
+      out.outputs.map((o) => o.file).join(','),
+      'migrations/wi14-0.6.0.migration.xml,migrations/wi14.migration.xml,schema.txt',
+    );
+    const schema = out.outputs.find((o) => o.file === 'schema.txt');
+    assert.equal(schema.text, '# columns\nROWS\n# primary-key / unique constraints\nROWS\n');
+    assert.ok(!schema.text.includes('rows,'), 'non-deterministic footer stripped');
+    // scratch DB files never enter the frozen oracle
+    assert.ok(!out.outputs.some((o) => o.file.startsWith('db.')));
+    // missing params are loud
+    await assert.rejects(
+      () =>
+        driver.runStep({
+          caseDir: path.join(root, 'case'),
+          caseId: 'cli:db-migration#h2-migrate-observable',
+          step: {
+            id: 'migrate-h2',
+            action: 'cli.migrate.h2',
+            input: { root: 'input', entry: 'x', params: { baseline: 'a', model: 'b', version: 'v' } },
+          },
+          context: {},
+        }),
+      /needs params.empty/,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

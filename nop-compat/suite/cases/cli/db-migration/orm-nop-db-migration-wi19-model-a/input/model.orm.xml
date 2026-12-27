@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef">
+  <entities>
+    <entity name="demo.t_base" tableName="t_base">
+      <columns>
+        <column name="id" code="ID" propId="1" stdSqlType="INTEGER" mandatory="true" primary="true"/>
+        <column name="name" code="NAME" propId="2" stdSqlType="VARCHAR" precision="100"/>
+      </columns>
+    </entity>
+    <entity name="demo.t_a" tableName="t_a">
+      <columns>
+        <column name="id" code="ID" propId="1" stdSqlType="INTEGER" mandatory="true" primary="true"/>
+        <column name="name" code="NAME" propId="2" stdSqlType="VARCHAR" precision="100"/>
+      </columns>
+      <indexes>
+        <index name="idx_t_a_name"><column name="name"/></index>
+      </indexes>
+    </entity>
+  </entities>
+</orm>

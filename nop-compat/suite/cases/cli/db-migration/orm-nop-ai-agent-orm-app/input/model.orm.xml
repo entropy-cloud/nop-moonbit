@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef"
+     xmlns:ext="ext">
+
+    <domains>
+        <domain name="messageId" precision="32" stdSqlType="VARCHAR"/>
+        <domain name="topic" precision="200" stdSqlType="VARCHAR"/>
+        <domain name="messageStatus" stdSqlType="INTEGER"/>
+        <domain name="consumerId" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="createTime" stdSqlType="TIMESTAMP"/>
+        <domain name="denialId" precision="32" stdSqlType="VARCHAR"/>
+        <domain name="sessionId" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="toolName" precision="200" stdSqlType="VARCHAR"/>
+        <domain name="layerSource" precision="50" stdSqlType="VARCHAR"/>
+        <domain name="denialReason" precision="500" stdSqlType="VARCHAR"/>
+        <domain name="matchedRule" precision="200" stdSqlType="VARCHAR"/>
+        <domain name="denialTimestamp" stdSqlType="BIGINT"/>
+        <domain name="agentName" precision="200" stdSqlType="VARCHAR"/>
+        <domain name="sessionStatus" precision="30" stdSqlType="VARCHAR"/>
+        <domain name="epochMillis" stdSqlType="BIGINT"/>
+        <domain name="watermark" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="callId" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="checkpointType" precision="30" stdSqlType="VARCHAR"/>
+        <domain name="seqNumber" stdSqlType="INTEGER"/>
+        <domain name="tenantId" precision="100" stdSqlType="VARCHAR"/>
+        <domain name="idempotencyKey" precision="100" stdSqlType="VARCHAR"/>
+    </domains>
+
+    <entities>
+        <entity name="io.nop.ai.agent.message.AiAgentMessage" tableName="ai_agent_message"
+                displayName="AI Agent Message" registerShortName="true">
+            <columns>
+                <column name="sid" code="SID" propId="1" primary="true" mandatory="true"
+                        domain="messageId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Message SID"/>
+                <column name="topic" code="TOPIC" propId="2" mandatory="true"
+                        domain="topic" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Topic"/>
+                <column name="messageBody" code="MESSAGE_BODY" propId="3" mandatory="true"
+                        stdDataType="string" stdSqlType="CLOB"
+                        displayName="Message Body"/>
+                <column name="status" code="STATUS" propId="4" mandatory="true"
+                        domain="messageStatus" stdDataType="int" stdSqlType="INTEGER"
+                        displayName="Status"/>
+                <column name="consumerId" code="CONSUMER_ID" propId="5"
+                        domain="consumerId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Consumer ID"/>
+                <column name="createdAt" code="CREATED_AT" propId="6" mandatory="true"
+                        domain="createTime" stdDataType="timestamp" stdSqlType="TIMESTAMP"
+                        displayName="Created At"/>
+                <column name="claimedAt" code="CLAIMED_AT" propId="7"
+                        domain="createTime" stdDataType="timestamp" stdSqlType="TIMESTAMP"
+                        displayName="Claimed At"/>
+                <column name="consumedAt" code="CONSUMED_AT" propId="8"
+                        domain="createTime" stdDataType="timestamp" stdSqlType="TIMESTAMP"
+                        displayName="Consumed At"/>
+                <column name="tenantId" code="TENANT_ID" propId="9"
+                        domain="tenantId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Tenant ID"/>
+            </columns>
+        </entity>
+        <entity name="io.nop.ai.agent.security.AiAgentDenial" tableName="ai_agent_denial"
+                displayName="AI Agent Denial Record" registerShortName="true">
+            <columns>
+                <column name="sid" code="SID" propId="1" primary="true" mandatory="true"
+                        domain="denialId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Denial SID"/>
+                <column name="sessionId" code="SESSION_ID" propId="2" mandatory="true"
+                        domain="sessionId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Session ID"/>
+                <column name="toolName" code="TOOL_NAME" propId="3"
+                        domain="toolName" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Tool Name"/>
+                <column name="layerSource" code="LAYER_SOURCE" propId="4" mandatory="true"
+                        domain="layerSource" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Layer Source"/>
+                <column name="reason" code="REASON" propId="5"
+                        domain="denialReason" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Denial Reason"/>
+                <column name="matchedRule" code="MATCHED_RULE" propId="6"
+                        domain="matchedRule" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Matched Rule"/>
+                <column name="denialTimestamp" code="DENIAL_TIMESTAMP" propId="7" mandatory="true"
+                        domain="denialTimestamp" stdDataType="long" stdSqlType="BIGINT"
+                        displayName="Denial Timestamp"/>
+                <column name="createdAt" code="CREATED_AT" propId="8" mandatory="true"
+                        domain="createTime" stdDataType="timestamp" stdSqlType="TIMESTAMP"
+                        displayName="Created At"/>
+                <column name="tenantId" code="TENANT_ID" propId="9"
+                        domain="tenantId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Tenant ID"/>
+            </columns>
+        </entity>
+        <entity name="io.nop.ai.agent.session.AiAgentSession" tableName="ai_agent_session"
+                displayName="AI Agent Session" registerShortName="true">
+            <columns>
+                <column name="sessionId" code="SESSION_ID" propId="1" primary="true" mandatory="true"
+                        domain="sessionId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Session ID"/>
+                <column name="agentName" code="AGENT_NAME" propId="2"
+                        domain="agentName" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Agent Name"/>
+                <column name="status" code="STATUS" propId="3"
+                        domain="sessionStatus" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Session Status"/>
+                <column name="sessionData" code="SESSION_DATA" propId="4" mandatory="true"
+                        stdDataType="string" stdSqlType="CLOB"
+                        displayName="Session Data (JSON)"/>
+                <column name="createdAt" code="CREATED_AT" propId="5" mandatory="true"
+                        domain="epochMillis" stdDataType="long" stdSqlType="BIGINT"
+                        displayName="Created At"/>
+                <column name="updatedAt" code="UPDATED_AT" propId="6" mandatory="true"
+                        domain="epochMillis" stdDataType="long" stdSqlType="BIGINT"
+                        displayName="Updated At"/>
+                <column name="tenantId" code="TENANT_ID" propId="7"
+                        domain="tenantId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Tenant ID"/>
+            </columns>
+        </entity>
+        <entity name="io.nop.ai.agent.reliability.AiAgentCheckpoint" tableName="ai_agent_checkpoint"
+                displayName="AI Agent Checkpoint" registerShortName="true">
+            <columns>
+                <column name="watermark" code="WATERMARK" propId="1" primary="true" mandatory="true"
+                        domain="watermark" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Watermark"/>
+                <column name="sessionId" code="SESSION_ID" propId="2"
+                        domain="sessionId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Session ID"/>
+                <column name="seq" code="SEQ" propId="3" mandatory="true"
+                        domain="seqNumber" stdDataType="int" stdSqlType="INTEGER"
+                        displayName="Sequence"/>
+                <column name="checkpointTimestamp" code="CHECKPOINT_TIMESTAMP" propId="4" mandatory="true"
+                        domain="epochMillis" stdDataType="long" stdSqlType="BIGINT"
+                        displayName="Checkpoint Timestamp"/>
+                <column name="checkpointType" code="CHECKPOINT_TYPE" propId="5" mandatory="true"
+                        domain="checkpointType" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Checkpoint Type"/>
+                <column name="toolName" code="TOOL_NAME" propId="6"
+                        domain="toolName" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Tool Name"/>
+                <column name="callId" code="CALL_ID" propId="7"
+                        domain="callId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Call ID"/>
+                <column name="inputSummary" code="INPUT_SUMMARY" propId="8"
+                        stdDataType="string" stdSqlType="CLOB"
+                        displayName="Input Summary"/>
+                <column name="outputSummary" code="OUTPUT_SUMMARY" propId="9"
+                        stdDataType="string" stdSqlType="CLOB"
+                        displayName="Output Summary"/>
+                <column name="messageCount" code="MESSAGE_COUNT" propId="10" mandatory="true"
+                        domain="seqNumber" stdDataType="int" stdSqlType="INTEGER"
+                        displayName="Message Count"/>
+                <column name="tokenEstimate" code="TOKEN_ESTIMATE" propId="11" mandatory="true"
+                        domain="epochMillis" stdDataType="long" stdSqlType="BIGINT"
+                        displayName="Token Estimate"/>
+                <column name="tenantId" code="TENANT_ID" propId="12"
+                        domain="tenantId" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Tenant ID"/>
+                <column name="idempotencyKey" code="IDEMPOTENCY_KEY" propId="13"
+                        domain="idempotencyKey" stdDataType="string" stdSqlType="VARCHAR"
+                        displayName="Idempotency Key"/>
+                <column name="waitFor" code="WAIT_FOR" propId="14"
+                        stdDataType="string" stdSqlType="CLOB"
+                        displayName="Wait For"/>
+            </columns>
+        </entity>
+    </entities>
+</orm>

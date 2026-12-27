@@ -1,0 +1,35 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "cli:db-migration#h2-migrate-observable",
+  "title": "gen-migration chain applied to a real H2 file database via db-migration migrate, with a normalized information_schema projection as the observable result",
+  "surface": "cli",
+  "feature": "db-migration",
+  "scenario": "h2-migrate-observable",
+  "steps": [
+    {
+      "id": "migrate-h2",
+      "action": "cli.migrate.h2",
+      "input": {
+        "root": "input",
+        "entry": "new.orm.xml",
+        "params": {
+          "empty": "empty.orm.xml",
+          "baseline": "old.orm.xml",
+          "model": "new.orm.xml",
+          "files": ["empty.orm.xml", "old.orm.xml", "new.orm.xml"],
+          "version": "wi14-0.6.0"
+        }
+      },
+      "expected": {
+        "file": "expected/migrate-h2-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 0 },
+        { "type": "json-pointer-equals", "pointer": "/errorMessage", "value": null },
+        { "type": "json-pointer-equals", "pointer": "/outputs/2/file", "value": "schema.txt" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "acfcd9b738cd4bd510f8d35bf3d0f1a3fff352bb450cc22f1e00edc599f87cbe",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-test_fx_parent\" name=\"test_fx_parent\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"CODE\" nullable=\"false\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-test_fx_child\" name=\"test_fx_child\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"PARENT_ID\" type=\"BIGINT\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "c866c3c3c86e21388e575883ae0d7998f3aa724fd60b250602ee22854efab7f4",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-parity_row\" name=\"parity_row\">\n            <columns>\n                <column name=\"id\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"grp\" size=\"8\" type=\"VARCHAR\"/>\n                <column decimalDigits=\"4\" name=\"dec_val\" size=\"12\" type=\"DECIMAL\"/>\n                <column name=\"big\" type=\"BIGINT\"/>\n                <column name=\"name\" size=\"64\" type=\"VARCHAR\"/>\n                <column name=\"flag\" type=\"BOOLEAN\"/>\n                <column name=\"d\" type=\"DATE\"/>\n                <column name=\"ts\" type=\"TIMESTAMP\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-parity_row_h2\" name=\"parity_row_h2\">\n            <columns>\n                <column name=\"id\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"grp\" size=\"8\" type=\"VARCHAR\"/>\n                <column decimalDigits=\"4\" name=\"dec_val\" size=\"12\" type=\"DECIMAL\"/>\n                <column name=\"big\" type=\"BIGINT\"/>\n                <column name=\"name\" size=\"64\" type=\"VARCHAR\"/>\n                <column name=\"flag\" type=\"BOOLEAN\"/>\n                <column name=\"d\" type=\"DATE\"/>\n                <column name=\"ts\" type=\"TIMESTAMP\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-parity_ref\" name=\"parity_ref\">\n            <columns>\n                <column name=\"id\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"link_id\" type=\"BIGINT\"/>\n                <column name=\"ref_name\" size=\"32\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-pipeline_result\" name=\"pipeline_result\">\n            <columns>\n                <column name=\"rid\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"cnt\" type=\"BIGINT\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

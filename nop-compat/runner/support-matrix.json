@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-support-matrix/1",
-  "suiteVersion": "0.5.0",
+  "suiteVersion": "0.6.0",
   "backends": {
     "moonbit": {
       "default": {
@@ -50,7 +50,7 @@
     "recorder-nop": {
       "default": {
         "status": "pass",
-        "note": "Nop reference baseline: nop-record-verify 48/48 active cases pass (Nop commit 799ecd1e4fc9); evidence semantics per /tmp/nop-baseline-report.json (WI12 recording era, corpus digest 598e7ce13099b1ebe1c73918aa5f4984525069953301d41b09db0ab2eb315d9f; corpus inputs re-landed byte-exact in 04c56c7, current digest 4343e8559aea4c99e9dbc129b2a9e8e6d8fcdfa3dfecc7a284c263b02199e89e, no semantic expected change)"
+        "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass (Nop commit ec71fe496785; WI14 full builtin-orm corpus: inventory nop-compat-inventory/1 at the same pin, 171 per-model gen-migration cases (140 clean load+diff, 31 deterministic load-failure shapes) + cli.migrate.h2 real-JDBC-H2 migrate case; corpus digest c0ae83fe778f7cec9c5d2004df836d81bf1134ed1927ac954a2ac745c42c81f5)"
       },
       "surfaces": {},
       "caseOverrides": {}

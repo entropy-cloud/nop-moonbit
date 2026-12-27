@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "ae87d29355a8aae941a3fa7b2151976ce0af5284a45a4b332447067990d496a0",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-nop_file_record\" name=\"nop_file_record\">\n            <columns>\n                <column name=\"FILE_ID\" nullable=\"false\" primaryKey=\"true\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"FILE_NAME\" size=\"300\" type=\"VARCHAR\"/>\n                <column name=\"FILE_PATH\" nullable=\"false\" size=\"2000\" type=\"VARCHAR\"/>\n                <column name=\"FILE_EXT\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"MIME_TYPE\" nullable=\"false\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"FILE_LENGTH\" type=\"BIGINT\"/>\n                <column name=\"FILE_LAST_MODIFIED\" type=\"TIMESTAMP\"/>\n                <column name=\"BIZ_OBJ_NAME\" size=\"200\" type=\"VARCHAR\"/>\n                <column name=\"BIZ_OBJ_ID\" size=\"200\" type=\"VARCHAR\"/>\n                <column name=\"FIELD_NAME\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"FILE_HASH\" size=\"200\" type=\"VARCHAR\"/>\n                <column name=\"ORIGIN_FILE_ID\" nullable=\"false\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"IS_PUBLIC\" nullable=\"false\" type=\"BOOLEAN\"/>\n                <column name=\"DEL_FLAG\" nullable=\"false\" type=\"TINYINT\"/>\n                <column name=\"CREATED_BY\" nullable=\"false\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"CREATE_TIME\" nullable=\"false\" type=\"TIMESTAMP\"/>\n                <column name=\"REMARK\" size=\"200\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "98f449c7ee545f510f19bcada1180ce5a9581845a1a831e6a1f539d9ecf5f2a8",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-test_simple_a\" name=\"test_simple_a\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" size=\"32\" type=\"VARCHAR\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"VALUE\" type=\"BIGINT\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-test_simple_b\" name=\"test_simple_b\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" size=\"32\" type=\"VARCHAR\"/>\n                <column name=\"LABEL\" size=\"200\" type=\"VARCHAR\"/>\n                <column name=\"REF_A_ID\" size=\"32\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

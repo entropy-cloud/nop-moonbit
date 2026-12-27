@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.5.0",
+  "suiteVersion": "0.6.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -283,7 +283,695 @@
     {
       "id": "storage:entity-storage#password-policy-rejection",
       "path": "cases/storage/entity-storage/password-policy-rejection"
+    },
+    {
+      "id": "cli:db-migration#h2-migrate-observable",
+      "path": "cases/cli/db-migration/h2-migrate-observable"
+    },
+    {
+      "id": "cli:db-migration#orm-app-demo-orm-app",
+      "path": "cases/cli/db-migration/orm-app-demo-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-auth-orm-app",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-auth-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-auth-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-auth-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-db-migration-orm-app",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-db-migration-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-db-migration-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-db-migration-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-dyn-orm-app",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-dyn-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-dyn-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-dyn-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-dyn-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-dyn-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-dyn-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-dyn-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-sys-orm-app",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-sys-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-sys-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-sys-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-sys-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-sys-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-delta-default-nop-sys-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-delta-default-nop-sys-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-ddd-orm-app",
+      "path": "cases/cli/db-migration/orm-demo-ddd-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-ddd-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-demo-ddd-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-ddd-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-demo-ddd-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-ddd-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-demo-ddd-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-orm-demo",
+      "path": "cases/cli/db-migration/orm-demo-orm-demo"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-orm-demo-copy2",
+      "path": "cases/cli/db-migration/orm-demo-orm-demo-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-orm-demo-copy3",
+      "path": "cases/cli/db-migration/orm-demo-orm-demo-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-demo-orm-demo-copy4",
+      "path": "cases/cli/db-migration/orm-demo-orm-demo-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-main-orm-app",
+      "path": "cases/cli/db-migration/orm-main-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-main-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-main-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-moduleid-orm-app",
+      "path": "cases/cli/db-migration/orm-moduleid-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-moduleid-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-moduleid-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ai-agent-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-ai-agent-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ai-agent-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-ai-agent-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ai-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-ai-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ai-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-ai-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ai-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-ai-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ai-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-ai-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-auth-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-auth-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-auth-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-auth-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-auth-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-auth-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-auth-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-auth-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-batch-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-batch-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-batch-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-batch-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-batch-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-batch-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-batch-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-batch-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-code-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-code-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-code-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-code-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-code-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-code-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-code-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-code-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-credential-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-credential-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-credential-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-credential-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-credential-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-credential-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-credential-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-credential-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-datav-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-datav-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-datav-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-datav-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-datav-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-datav-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-datav-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-datav-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-diff-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-db-diff-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-diff-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-db-diff-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-diff-orm-new-app",
+      "path": "cases/cli/db-migration/orm-nop-db-diff-orm-new-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-diff-orm-new-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-db-diff-orm-new-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-test-orm-biz-customer",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-test-orm-biz-customer"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-test-orm-biz-customer-copy2",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-test-orm-biz-customer-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-wi19-model-a",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-wi19-model-a"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-wi19-model-b",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-wi19-model-b"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-wi19-model-c",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-wi19-model-c"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-wi19-model-d",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-wi19-model-d"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-db-migration-wi19-model0",
+      "path": "cases/cli/db-migration/orm-nop-db-migration-wi19-model0"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dbtool-test-enc-upgrade",
+      "path": "cases/cli/db-migration/orm-nop-dbtool-test-enc-upgrade"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dbtool-test-enc-upgrade-copy2",
+      "path": "cases/cli/db-migration/orm-nop-dbtool-test-enc-upgrade-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dbtool-test-shard-upgrade",
+      "path": "cases/cli/db-migration/orm-nop-dbtool-test-shard-upgrade"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dbtool-test-shard-upgrade-copy2",
+      "path": "cases/cli/db-migration/orm-nop-dbtool-test-shard-upgrade-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dbtool-test-shard-upgrade-copy3",
+      "path": "cases/cli/db-migration/orm-nop-dbtool-test-shard-upgrade-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dbtool-test-shard-upgrade-copy4",
+      "path": "cases/cli/db-migration/orm-nop-dbtool-test-shard-upgrade-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-demo-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-demo-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-demo-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-demo-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-duckdb-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-duckdb-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-duckdb-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-duckdb-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dyn-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-dyn-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dyn-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-dyn-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dyn-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-dyn-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-dyn-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-dyn-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-e2e-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-e2e-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-e2e-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-e2e-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-file-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-file-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-file-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-file-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-file-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-file-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-file-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-file-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-job-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-job-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-job-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-job-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-job-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-job-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-job-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-job-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-metadata-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-metadata-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-metadata-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-metadata-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-metadata-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-metadata-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-metadata-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-metadata-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-oauth-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-oauth-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-oauth-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-oauth-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-oauth-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-oauth-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-oauth-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-oauth-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ofbiz-base-ofbiz-base",
+      "path": "cases/cli/db-migration/orm-nop-ofbiz-base-ofbiz-base"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-ofbiz-base-ofbiz-base-copy2",
+      "path": "cases/cli/db-migration/orm-nop-ofbiz-base-ofbiz-base-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-orm-defaults-crud-defaults",
+      "path": "cases/cli/db-migration/orm-nop-orm-defaults-crud-defaults"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-orm-defaults-crud-defaults-copy2",
+      "path": "cases/cli/db-migration/orm-nop-orm-defaults-crud-defaults-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-orm-defaults-default",
+      "path": "cases/cli/db-migration/orm-nop-orm-defaults-default"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-orm-defaults-default-copy2",
+      "path": "cases/cli/db-migration/orm-nop-orm-defaults-default-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-orm-defaults-dsl-default",
+      "path": "cases/cli/db-migration/orm-nop-orm-defaults-dsl-default"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-orm-defaults-dsl-default-copy2",
+      "path": "cases/cli/db-migration/orm-nop-orm-defaults-dsl-default-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-report-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-report-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-report-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-report-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-report-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-report-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-report-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-report-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-report-orm-test",
+      "path": "cases/cli/db-migration/orm-nop-report-orm-test"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-report-orm-test-copy2",
+      "path": "cases/cli/db-migration/orm-nop-report-orm-test-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-retry-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-retry-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-retry-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-retry-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-retry-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-retry-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-retry-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-retry-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-rule-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-rule-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-rule-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-rule-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-rule-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-rule-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-rule-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-rule-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-sys-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-sys-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-sys-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-sys-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-sys-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-sys-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-sys-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-sys-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-task-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-task-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-task-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-task-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-task-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-task-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-task-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-task-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-tcc-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-tcc-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-tcc-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-tcc-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-tcc-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-tcc-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-tcc-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-tcc-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app-copy5",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app-copy5"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app-copy6",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app-copy6"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-app-copy7",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-app-copy7"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-base",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-base"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-base-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-base-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-bigint-string",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-bigint-string"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-bigint-string-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-bigint-string-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-sql-defect",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-sql-defect"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-sql-defect-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-sql-defect-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-test",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-test"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-test-collection-filter",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-test-collection-filter"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-test-collection-filter-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-test-collection-filter-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-test-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-test-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-triple-combo",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-triple-combo"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-test-orm-triple-combo-copy2",
+      "path": "cases/cli/db-migration/orm-nop-test-orm-triple-combo-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-wf-orm-app",
+      "path": "cases/cli/db-migration/orm-nop-wf-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-wf-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-nop-wf-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-wf-orm-app-copy3",
+      "path": "cases/cli/db-migration/orm-nop-wf-orm-app-copy3"
+    },
+    {
+      "id": "cli:db-migration#orm-nop-wf-orm-app-copy4",
+      "path": "cases/cli/db-migration/orm-nop-wf-orm-app-copy4"
+    },
+    {
+      "id": "cli:db-migration#orm-orm-demo-orm-app",
+      "path": "cases/cli/db-migration/orm-orm-demo-orm-app"
+    },
+    {
+      "id": "cli:db-migration#orm-orm-demo-orm-app-copy2",
+      "path": "cases/cli/db-migration/orm-orm-demo-orm-app-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-demo",
+      "path": "cases/cli/db-migration/orm-test-demo"
+    },
+    {
+      "id": "cli:db-migration#orm-test-demo-copy2",
+      "path": "cases/cli/db-migration/orm-test-demo-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-icons-invalid-basic",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-icons-invalid-basic"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-icons-invalid-basic-copy2",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-icons-invalid-basic-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-icons-valid-clean",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-icons-valid-clean"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-icons-valid-clean-copy2",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-icons-valid-clean-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-unique-key-invalid-basic",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-unique-key-invalid-basic"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-unique-key-invalid-basic-copy2",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-unique-key-invalid-basic-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-unique-key-valid-clean",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-unique-key-valid-clean"
+    },
+    {
+      "id": "cli:db-migration#orm-test-lint-suites-nop-nop-orm-unique-key-valid-clean-copy2",
+      "path": "cases/cli/db-migration/orm-test-lint-suites-nop-nop-orm-unique-key-valid-clean-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-orm-delta-base-one-entity",
+      "path": "cases/cli/db-migration/orm-test-orm-delta-base-one-entity"
+    },
+    {
+      "id": "cli:db-migration#orm-test-orm-delta-base-one-entity-copy2",
+      "path": "cases/cli/db-migration/orm-test-orm-delta-base-one-entity-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-orm-delta-partial-override",
+      "path": "cases/cli/db-migration/orm-test-orm-delta-partial-override"
+    },
+    {
+      "id": "cli:db-migration#orm-test-orm-delta-partial-override-copy2",
+      "path": "cases/cli/db-migration/orm-test-orm-delta-partial-override-copy2"
+    },
+    {
+      "id": "cli:db-migration#orm-test-orm-simple",
+      "path": "cases/cli/db-migration/orm-test-orm-simple"
+    },
+    {
+      "id": "cli:db-migration#orm-test-orm-simple-copy2",
+      "path": "cases/cli/db-migration/orm-test-orm-simple-copy2"
     }
   ],
-  "suiteDigest": "4343e8559aea4c99e9dbc129b2a9e8e6d8fcdfa3dfecc7a284c263b02199e89e"
+  "suiteDigest": "c0ae83fe778f7cec9c5d2004df836d81bf1134ed1927ac954a2ac745c42c81f5"
 }

@@ -184,6 +184,9 @@ export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execF
       if (step.action === 'xpl.render') {
         return runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
       }
+      if (step.action === 'cli.migrate.h2') {
+        return runMigrateH2Step({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
+      }
       if (step.action === 'cli.convert' || step.action === 'cli.genmigration') {
         return runConvertStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
       }
@@ -332,6 +335,186 @@ async function runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId
 // { exitCode, errorMessage, errorCodes, outputs: [{file, sha256, text}...] }
 // where outputs captures every work-root file that is NOT a copied case
 // input (i.e. the produced artifact(s)), sorted by relative path.
+// WI14 `cli.migrate.h2` step implementation (driver contract
+// drivers/cli/db-migration.md §b migrate channel). One deterministic chain
+// against a scratch H2 file DB inside the gitignored work root:
+// 1. gen-migration empty.orm -> baseline   -> migrations/<version-base>.migration.xml
+// 2. gen-migration baseline -> model       -> migrations/<version>.migration.xml
+// 3. db-migration migrate --locations /migrations against the H2 file DB
+//    (-Dnop.db.migration.enabled=true, VFS override = work root, datasource =
+//    work-root H2 file; the quarkus nop-cli jar carries the H2 driver and the
+//    booted VFS context so dict/xdef/xmeta reference closure resolves)
+// 4. normalized schema projection: org.h2.tools.Shell (same uber jar) dumps
+//    INFORMATION_SCHEMA columns + PK constraints of the PUBLIC schema
+//    (migration-ledger tables NOP_DB_MIGRATION% excluded); footer "(N rows,
+//    N ms)" lines are stripped — machine-independent normalized projection.
+// Structured output: { exitCode, errorMessage, errorCodes,
+// outputs: [{file, sha256, text}...] } — outputs carry both migration files
+// and the schema projection, sorted by relative path.
+const EMPTY_ORM_XML =
+  '<?xml version="1.0" encoding="UTF-8" ?>\n' +
+  '<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef" />\n';
+
+async function runMigrateH2Step({ nopDir, javaBin, execFileImpl, caseDir, step, caseId }) {
+  const jarAbs = path.join(nopDir, await resolveNopCliJar(nopDir));
+  const params = step.input.params || {};
+  for (const key of ['empty', 'baseline', 'model', 'version']) {
+    const v = params[key];
+    if (typeof v !== 'string' || v.length === 0) {
+      throw new Error(`step '${step.id}': cli.migrate.h2 needs params.${key}`);
+    }
+  }
+  let inputFiles = params.files;
+  if (!Array.isArray(inputFiles) || inputFiles.length === 0) {
+    inputFiles = [params.empty, params.baseline, params.model];
+  }
+  for (const key of ['empty', 'baseline', 'model']) {
+    if (!inputFiles.includes(params[key])) {
+      throw new Error(
+        `step '${step.id}': params.${key} '${params[key]}' must be one of the copied input files`,
+      );
+    }
+  }
+  const safeId = safeCaseDirName(caseId);
+  const workRoot = path.join(nopDir, WORK_ROOT_REL, safeId);
+  const inputRoot = path.join(caseDir, step.input.root || 'input');
+  const migrationsDir = path.join(workRoot, 'migrations');
+  const copiedRels = new Set();
+  try {
+    for (const rel of inputFiles) {
+      const src = path.join(inputRoot, rel);
+      let bytes;
+      try {
+        bytes = await readFile(src);
+      } catch (e) {
+        throw new Error(`step '${step.id}': cannot read input file '${rel}': ${e.message}`);
+      }
+      const dest = path.join(workRoot, rel);
+      await mkdir(path.dirname(dest), { recursive: true });
+      await writeFile(dest, bytes);
+      copiedRels.add(rel.split(path.sep).join('/'));
+    }
+    await mkdir(migrationsDir, { recursive: true });
+    const workRel = (rel) => path.join(WORK_ROOT_REL, safeId, rel);
+    const runJava = async (args) => {
+      let combined = '';
+      let exitCode = 0;
+      try {
+        const r = await execFileImpl(javaBin, args, { cwd: nopDir, maxBuffer: 64 * 1024 * 1024 });
+        combined = (r.stdout || '') + (r.stderr || '');
+      } catch (e) {
+        combined = (e.stdout || '') + (e.stderr || '');
+        exitCode = typeof e.code === 'number' ? e.code : 1;
+      }
+      return { combined, exitCode };
+    };
+    // Base-version derivation (WI14): the first dotted segment of
+    // params.version (e.g. 'wi14-0.6.0' -> 'wi14'). MigrationVersionComparator
+    // treats a version prefix as strictly smaller than its extensions, so the
+    // baseline migration always orders before the delta migration.
+    const baseVersion = params.version.split(/[.-]/)[0] || `${params.version}-base`;
+    const genArgs = (fromRel, toRel, version, outFile) => [
+      '-jar',
+      jarAbs,
+      'gen-migration',
+      '-o',
+      workRel(fromRel),
+      '-n',
+      workRel(toRel),
+      '-v',
+      version,
+      '-f',
+      outFile,
+    ];
+    const v1File = path.join(migrationsDir, `${baseVersion}.migration.xml`);
+    const v2File = path.join(migrationsDir, `${params.version}.migration.xml`);
+    const gen1 = await runJava(genArgs(params.empty, params.baseline, baseVersion, v1File));
+    const gen2 = await runJava(genArgs(params.baseline, params.model, params.version, v2File));
+    const dbUrl = `jdbc:h2:file:${workRoot}/db`;
+    const migrate = await runJava([
+      '-Dnop.db.migration.enabled=true',
+      `-Dnop.core.resource.dir-override-vfs=${workRoot}`,
+      `-Dnop.datasource.jdbc-url=${dbUrl}`,
+      '-jar',
+      jarAbs,
+      'db-migration',
+      'migrate',
+      '--locations',
+      '/migrations',
+      '--query-space',
+      'default',
+    ]);
+    const combined = `${gen1.combined}\n${gen2.combined}\n${migrate.combined}`;
+    const exitCode =
+      migrate.exitCode !== 0 ? migrate.exitCode : gen1.exitCode !== 0 ? gen1.exitCode : gen2.exitCode;
+    // normalized schema projection (public schema, ledger excluded, footer stripped)
+    const projectionSql =
+      "select table_name, column_name, ordinal_position, is_nullable, data_type, character_maximum_length" +
+      " from information_schema.columns where table_schema='PUBLIC' and table_name not like 'NOP_DB_MIGRATION%'" +
+      " order by table_name, ordinal_position";
+    const constraintsSql =
+      "select table_name, constraint_name, constraint_type" +
+      " from information_schema.table_constraints where constraint_schema='PUBLIC'" +
+      " and table_name not like 'NOP_DB_MIGRATION%'" +
+      " order by table_name, constraint_name, constraint_type";
+    let projection = '';
+    for (const [label, sql] of [
+      ['# columns', projectionSql],
+      ['# primary-key / unique constraints', constraintsSql],
+    ]) {
+      const dump = await runJava([
+        '-cp',
+        jarAbs,
+        'org.h2.tools.Shell',
+        '-url',
+        dbUrl,
+        '-user',
+        'sa',
+        '-password',
+        '',
+        '-sql',
+        sql,
+      ]);
+      const normalized = dump.combined
+        .split('\n')
+        .filter((line) => !/^\(\d+ rows?, .*ms\)\s*$/.test(line.trim()))
+        .map((line) => line.replace(/\s+$/, ''))
+        .join('\n')
+        .replace(/\n+$/, '\n');
+      projection += `${label}\n${normalized}`;
+    }
+    const outputs = [];
+    const allFiles = (await walkFiles(workRoot)).sort();
+    for (const abs of allFiles) {
+      const rel = path.relative(workRoot, abs).split(path.sep).join('/');
+      // the scratch H2 database files are engine bookkeeping with
+      // non-deterministic bytes — never part of the frozen oracle
+      if (copiedRels.has(rel) || rel === 'db.mv.db' || rel === 'db.trace.db') continue;
+      const bytes = await readFile(abs);
+      const text = bytes.includes(0) ? null : bytes.toString('utf8');
+      outputs.push({
+        file: rel,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        text,
+      });
+    }
+    outputs.push({
+      file: 'schema.txt',
+      sha256: createHash('sha256').update(projection, 'utf8').digest('hex'),
+      text: projection,
+    });
+    outputs.sort((a, b) => (a.file < b.file ? -1 : 1));
+    return {
+      exitCode,
+      errorMessage: parseErrorMessage(combined),
+      errorCodes: parseErrorCodes(combined),
+      outputs,
+    };
+  } finally {
+    await rm(workRoot, { recursive: true, force: true });
+  }
+}
+
 async function runConvertStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId }) {
   const isMigration = step.action === 'cli.genmigration';
   const jar = isMigration

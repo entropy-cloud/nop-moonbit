@@ -35,7 +35,7 @@ wasm/js 后端无运行期文件系统：同一 suite 由 `nop-compat/tools/embe
 
 `runner_tests.mbt`（白盒内联字符串夹具，零运行期 FS 读取）64 例，四后端全绿：
 
-- WI4 裁决固化 + WI13 矩阵驱动：48 个注册 case 的 `not-run(missing-capability)` 报告由真实嵌入 registry + `support-matrix.json` 经 `report_from_registry` 逐 case 派生（digest `4343e855…`/v0.5.0/summary not-run=48 断言），手改 not-run ID 清单已移除；矩阵解析/一致性（覆盖、悬空 override、词汇、pass+reason 拒绝、suiteVersion 失配）内联夹具负例；
+- WI4 裁决固化 + WI13 矩阵驱动：220 个注册 case 的 `not-run(missing-capability)` 报告由真实嵌入 registry + `support-matrix.json` 经 `report_from_registry` 逐 case 派生（digest `9f89b472…`/v0.6.0/summary not-run=220 断言；WI14 全量内置 ORM corpus），手改 not-run ID 清单已移除；矩阵解析/一致性（覆盖、悬空 override、词汇、pass+reason 拒绝、suiteVersion 失配）内联夹具负例；
 
 - suite/case 合法解析 + 逐类拒绝（schema 常量、semver、surface 枚举/顺序、comparator、ID↔path、digest 形态、未知键、ID↔目录不一致、路径逃逸/绝对路径、断言词表外、numeric-close 无容差、binding 引用非更早 step、重复 step id、非法 Pointer）；
 - comparator 正/负例：`1`=`1.0`=`1e0`、大整数词面区分、键序无关、数组有序负例、null/缺失/""/[] 互不等、bool vs `"true"` 等严格类型负例、numeric-close absolute/relative/ULP/Nan-Inf 语义；

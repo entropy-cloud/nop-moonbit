@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "5dfbd568e4f968a14dba55a2ca094d163b45e80391729d5bb6e7331f4d18da2e",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-base_e\" name=\"base_e\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" size=\"32\" type=\"VARCHAR\"/>\n                <column name=\"EXTRA\" nullable=\"false\" size=\"32\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

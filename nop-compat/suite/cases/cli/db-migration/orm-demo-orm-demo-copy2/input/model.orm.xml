@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<orm xmlns:x="/nop/schema/xdsl.xdef" x:schema="/nop/schema/orm/orm.xdef"
+     xmlns:demo="demo">
+
+    <entities>
+        <!-- 主表：演示订单 -->
+        <entity className="demo.entity.DemoOrder" name="demo.entity.DemoOrder"
+                displayName="演示订单" tableName="demo_order">
+            <columns>
+                <column name="id" code="ID" displayName="ID" propId="1" primary="true" mandatory="true"
+                        stdSqlType="BIGINT" stdDataType="long"/>
+                <column name="orderNo" code="ORDER_NO" displayName="订单编号" propId="2" mandatory="true"
+                        stdSqlType="VARCHAR" precision="64" stdDataType="string"/>
+                <column name="amount" code="AMOUNT" displayName="金额" propId="3"
+                        stdSqlType="DOUBLE" stdDataType="double"/>
+                <column name="status" code="STATUS" displayName="状态" propId="4"
+                        stdSqlType="INTEGER" stdDataType="int"/>
+                <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="5"
+                        stdSqlType="TIMESTAMP" stdDataType="timestamp"/>
+            </columns>
+            <relations>
+                <!-- 主子表关系：一个订单包含多个订单明细 -->
+                <to-many name="items" refEntityName="demo.entity.DemoOrderItem"
+                         displayName="订单明细">
+                    <join>
+                        <on leftProp="id" rightProp="orderId"/>
+                    </join>
+                </to-many>
+            </relations>
+        </entity>
+
+        <!-- 子表：订单明细 -->
+        <entity className="demo.entity.DemoOrderItem" name="demo.entity.DemoOrderItem"
+                displayName="订单明细" tableName="demo_order_item">
+            <columns>
+                <column name="id" code="ID" displayName="ID" propId="1" primary="true" mandatory="true"
+                        stdSqlType="BIGINT" stdDataType="long"/>
+                <column name="orderId" code="ORDER_ID" displayName="订单ID" propId="2" mandatory="true"
+                        stdSqlType="BIGINT" stdDataType="long"/>
+                <column name="productName" code="PRODUCT_NAME" displayName="产品名称" propId="3"
+                        stdSqlType="VARCHAR" precision="200" stdDataType="string"/>
+                <column name="qty" code="QTY" displayName="数量" propId="4"
+                        stdSqlType="INTEGER" stdDataType="int"/>
+            </columns>
+            <relations>
+                <!-- 明细反向关联订单 -->
+                <to-one name="order" refEntityName="demo.entity.DemoOrder"
+                        displayName="所属订单">
+                    <join>
+                        <on leftProp="orderId" rightProp="id"/>
+                    </join>
+                </to-one>
+            </relations>
+        </entity>
+    </entities>
+</orm>

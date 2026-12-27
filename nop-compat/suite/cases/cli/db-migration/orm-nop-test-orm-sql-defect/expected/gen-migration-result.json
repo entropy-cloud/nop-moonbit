@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "65a09b27ee226bc39411f8d25746340d1191ba3c776a8fb851c6d2cccd457736",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-TEST_NO_UPD_ENTITY\" name=\"TEST_NO_UPD_ENTITY\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

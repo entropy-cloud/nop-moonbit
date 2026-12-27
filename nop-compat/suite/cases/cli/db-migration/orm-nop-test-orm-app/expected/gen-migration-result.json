@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "309f7baef32e53749b04ab62ef22c59d4bd01635185c839f2a2a1d9fb149e772",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-sys_user\" name=\"sys_user\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"CODE\" size=\"16\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-sys_customer\" name=\"sys_customer\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"CODE\" size=\"16\" type=\"VARCHAR\"/>\n                <column name=\"NAME\" size=\"16\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-sys_order\" name=\"sys_order\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"INTEGER\"/>\n                <column name=\"NAME\" size=\"16\" type=\"VARCHAR\"/>\n                <column name=\"CUSTOMER_ID\" type=\"INTEGER\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

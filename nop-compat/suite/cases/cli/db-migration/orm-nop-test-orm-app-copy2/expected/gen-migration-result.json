@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "40967e55aa637073f0016267704201488b619cc3cbd4f549fe65742ebd194bc3",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-test_index\" name=\"test_index\">\n            <columns>\n                <column name=\"sid\" primaryKey=\"true\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"name\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"parent_id\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"unit\" size=\"10\" type=\"VARCHAR\"/>\n                <column name=\"value\" type=\"INTEGER\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-test_geo\" name=\"test_geo\">\n            <columns>\n                <column name=\"sid\" primaryKey=\"true\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"name\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"location\" type=\"GEOMETRY\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

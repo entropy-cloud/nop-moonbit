@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "c2bd546ba5a315c09cd107b02d5579b5c7abd067ef507fdbf5982e09915f3af5",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-T_ENC_UPG\" name=\"T_ENC_UPG\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"EXAM_NAME\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"EXAM_NAME_ASSISTED\" size=\"64\" type=\"VARCHAR\"/>\n                <column name=\"EXAM_NAME_LIKE\" size=\"2048\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

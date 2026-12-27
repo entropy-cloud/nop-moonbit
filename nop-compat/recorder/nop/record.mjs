@@ -155,7 +155,8 @@ async function main() {
   // (cli.genmigration channel), pin its identity separately from the
   // kernel-cli jar.
   const usesNopCli =
-    args.driver === 'cli' && caseInfo.manifest.steps.some((s) => s.action === 'cli.genmigration');
+    args.driver === 'cli' &&
+    caseInfo.manifest.steps.some((s) => s.action === 'cli.genmigration' || s.action === 'cli.migrate.h2');
   const nopJarPin = usesNopCli ? await nopCliJarPin(args['nop-dir']) : null;
   const login = loginProfileOf(caseInfo.manifest);
   const meta = {

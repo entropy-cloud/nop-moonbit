@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "1748fe1cd47ed54a129ecebc5a129b4009658a289f3ebda277d9853c23cd09cd",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-nop_default_cols\" name=\"nop_default_cols\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" size=\"32\" type=\"VARCHAR\"/>\n                <column name=\"DEL_FLAG\" nullable=\"false\" type=\"TINYINT\"/>\n                <column name=\"VERSION\" nullable=\"false\" type=\"INTEGER\"/>\n                <column name=\"CREATED_BY\" nullable=\"false\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"CREATE_TIME\" nullable=\"false\" type=\"TIMESTAMP\"/>\n                <column name=\"UPDATED_BY\" nullable=\"false\" size=\"50\" type=\"VARCHAR\"/>\n                <column name=\"UPDATE_TIME\" nullable=\"false\" type=\"TIMESTAMP\"/>\n                <column name=\"REMARK\" size=\"200\" type=\"VARCHAR\"/>\n                <column name=\"DEL_VERSION\" nullable=\"false\" type=\"BIGINT\"/>\n                <column name=\"EXT_CONFIG\" size=\"4000\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

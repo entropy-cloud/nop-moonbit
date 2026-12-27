@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef">
+  <entities>
+    <entity name="demo.t_base" tableName="t_base">
+      <columns>
+        <column name="id" code="ID" propId="1" stdSqlType="INTEGER" mandatory="true" primary="true"/>
+        <column name="name" code="NAME" propId="2" stdSqlType="VARCHAR" precision="100"/>
+      </columns>
+    </entity>
+    <entity name="demo.t_a" tableName="t_a">
+      <columns>
+        <column name="id" code="ID" propId="1" stdSqlType="INTEGER" mandatory="true" primary="true"/>
+        <column name="name" code="NAME" propId="2" stdSqlType="VARCHAR" precision="100"/>
+      </columns>
+      <indexes>
+        <index name="idx_t_a_name"><column name="name"/></index>
+      </indexes>
+      <unique-keys>
+        <unique-key name="uk_t_a_name" columns="name" constraint="uk_t_a_name"/>
+      </unique-keys>
+    </entity>
+    <entity name="demo.t_b" tableName="t_b">
+      <columns>
+        <column name="id" code="ID" propId="1" stdSqlType="INTEGER" mandatory="true" primary="true"/>
+        <column name="label" code="LABEL" propId="2" stdSqlType="VARCHAR" precision="50" mandatory="true"/>
+      </columns>
+    </entity>
+  </entities>
+</orm>

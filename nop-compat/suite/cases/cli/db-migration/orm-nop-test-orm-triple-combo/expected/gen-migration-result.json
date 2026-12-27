@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "c7ecc7f872b5df03666828810a81b0e3982f98cb0730c6a65d9840256b28e680",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-TEST_TRIPLE_COMBO_ENTITY\" name=\"TEST_TRIPLE_COMBO_ENTITY\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"EXAM_NAME\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"NAME_ASSISTED\" size=\"64\" type=\"VARCHAR\"/>\n                <column name=\"NAME_LIKE\" size=\"2048\" type=\"VARCHAR\"/>\n                <column name=\"NOP_SHARD\" size=\"32\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

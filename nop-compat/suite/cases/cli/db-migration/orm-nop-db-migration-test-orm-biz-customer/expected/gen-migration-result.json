@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "912f6109fcf2560131332fbea503cbca12ba99b1b8cf5e1aff1912c7b0fff7f8",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-biz_customer\" name=\"biz_customer\">\n            <columns>\n                <column name=\"ID\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"NAME\" size=\"100\" type=\"VARCHAR\"/>\n                <column decimalDigits=\"2\" name=\"AMOUNT\" size=\"18\" type=\"DECIMAL\"/>\n                <column name=\"CREATED_AT\" type=\"TIMESTAMP\"/>\n                <column name=\"NOTE\" size=\"200\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

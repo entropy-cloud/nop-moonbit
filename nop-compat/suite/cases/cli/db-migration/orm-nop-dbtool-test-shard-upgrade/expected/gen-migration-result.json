@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "9d8ec3b65b080e9c3235da8bf472bd3983c0738bf429d6a69a93deffbe6d7ae2",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-T_SHARD_UPG\" name=\"T_SHARD_UPG\">\n            <columns>\n                <column name=\"SID\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"TENANT_ID\" size=\"32\" type=\"VARCHAR\"/>\n                <column name=\"EXAM_NAME\" size=\"100\" type=\"VARCHAR\"/>\n                <column name=\"NOTE\" size=\"200\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "1d58de9ff9b6b5ceae28e178802fd9aa3f7cc54b034911eefe2f469b5c117da1",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-test_index\" name=\"test_index\">\n            <columns>\n                <column name=\"sid\" primaryKey=\"true\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"name\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"parent_id\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"unit\" size=\"10\" type=\"VARCHAR\"/>\n                <column name=\"value\" type=\"INTEGER\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

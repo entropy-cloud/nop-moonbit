@@ -1,0 +1,7 @@
+{
+  "exitCode": 0,
+  "errorCodes": [
+    "nop.err.orm.model.invalid-column-domain"
+  ],
+  "outputs": []
+}

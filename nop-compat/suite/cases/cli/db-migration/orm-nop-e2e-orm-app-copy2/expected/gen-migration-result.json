@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "bcb7b13900fc8be42309581f8644606a7f072a35bdea74990980b0e86f3e280d",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi14-0.6.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <createTable id=\"gen-create-table-e2e_rec_master\" name=\"e2e_rec_master\">\n            <columns>\n                <column name=\"id\" nullable=\"false\" primaryKey=\"true\" type=\"BIGINT\"/>\n                <column name=\"name\" size=\"50\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n        <createTable id=\"gen-create-table-e2e_rec_child\" name=\"e2e_rec_child\">\n            <columns>\n                <column name=\"sid\" nullable=\"false\" primaryKey=\"true\" size=\"20\" type=\"VARCHAR\"/>\n                <column name=\"master_id\" type=\"BIGINT\"/>\n                <column name=\"note\" size=\"50\" type=\"VARCHAR\"/>\n            </columns>\n        </createTable>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

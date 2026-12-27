@@ -1,0 +1,54 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "cli:db-migration#orm-nop-metadata-orm-app-copy3",
+  "title": "gen-migration empty baseline to builtin orm model nop/metadata/orm/_app.orm.xml loads the model through the production diff channel",
+  "surface": "cli",
+  "feature": "db-migration",
+  "scenario": "orm-nop-metadata-orm-app-copy3",
+  "steps": [
+    {
+      "id": "gen-migration",
+      "action": "cli.genmigration",
+      "input": {
+        "root": "input",
+        "entry": "model.orm.xml",
+        "params": {
+          "old": "baseline.orm.xml",
+          "new": "model.orm.xml",
+          "files": [
+            "baseline.orm.xml",
+            "model.orm.xml"
+          ],
+          "version": "wi14-0.6.0"
+        }
+      },
+      "expected": {
+        "file": "expected/gen-migration-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/exitCode",
+          "value": 0
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/errorMessage",
+          "value": null
+        },
+        {
+          "type": "array-length",
+          "pointer": "/outputs",
+          "value": 1
+        },
+        {
+          "type": "json-pointer-equals",
+          "pointer": "/outputs/0/file",
+          "value": "migration.xml"
+        }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

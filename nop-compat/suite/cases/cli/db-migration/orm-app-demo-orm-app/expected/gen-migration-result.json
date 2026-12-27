@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "errorCodes": [
+    "nop.err.xlang.exec.invoke-method-fail",
+    "nop.err.core.component.parse-missing-resource"
+  ],
+  "outputs": []
+}
