@@ -1,5 +1,5 @@
 /// xdef 元模型 structs（上游探针：io.nop.xlang.xdef 包族——探针时点 worktree
-/// nop-entropy-master HEAD = 5b0e96ca2489a6df411fd9bd87d782e1d67149e2，ISS-0045 钉）。
+/// nop-entropy-master HEAD = /Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2，ISS-0045 钉）。
 /// 绑定①：BodyType 仅上游 XDefBodyType 实态三值 list/union/map；SchemaKind
 /// （simple/list/map/obj/union）为独立枚举（上游 SchemaKind.java），两者不合并。
 /// 绑定②：Override 全 8 值不裁剪（上游 XDefOverride.java）。

@@ -1,7 +1,7 @@
 /// INV-A1 XPL 模板 AST（本 module 重建模——语义对齐上游 XplCompiler 的
 /// 标签/槽位/属性面，非 XplModelParser 产物形态：上游 XplModelParser 实为
 /// 编译到生成代码，不保留解释树；探针只读 worktree
-/// `nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+/// `nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 /// ISS-0045 钉）。
 ///
 /// 节点面（Draft Review 约束②）：`NText`（文本段）/ `NInterp`（`${expr}`

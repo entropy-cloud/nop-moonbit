@@ -5,7 +5,7 @@ module（模板 AST、XNode→AST 解析、求值/渲染引擎；moon.work 第 2
 
 上游来源：`nop-kernel/nop-xlang/src/main/java/io/nop/xlang/xpl/`（84 文件
 契约族，只读探针逐文件核实；探针时点 worktree `nop-entropy-master` HEAD =
-`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）——契约面
+`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）——契约面
 `IXplCompiler/IXplTag/IXplTagLib/IXplTagSlot/IXplTagSlotArg/IXplTagVariable/
 IXplTagAttribute/IXplTagCompiler/IXplTagBody/IXplTagReturn/IXplLibTagCompiler`
 + `XplConstants/XplTagName/XplSlotType/XplIncludeType/XplInputFormat/
@@ -76,3 +76,5 @@ XplExprParser,XplTaskResult,DefaultXLangProvider}` + `tags/`（31 文件，
   缺省 `eval` 求值器）；nop-codegen（render 契约孤儿 impl，无环）。
 - 探针 HEAD 钉（ISS-0045）：`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`。
 - moon.work 第 21 member；Nop 侧与既有 module 零触碰。
+
+- `c:for` items=VNull 时零迭代宽松缺省（语义见 exec 源注记；WI19 审核 F-5 补披露）。

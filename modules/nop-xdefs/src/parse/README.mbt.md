@@ -2,7 +2,7 @@
 
 xdef 文档解析包：XNode 树 → 元模型 structs（上游
 `xdef/parse/XDefinitionParser.java` + `XDefTypeDeclParser.java` 面投影；探针
-HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）。
+HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）。
 
 - `XDefError` suberror：PSyntax（语法/值域面）/PRef（引用面）/PUnsupported
   （不支持面）。

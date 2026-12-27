@@ -2,7 +2,7 @@
 
 最小实体骨架生成器示例包（对齐上游 `AbstractGenCode` 产出形态的 MoonBit
 端最小落地——本体 method-block 去重 helper 属 Deferred 不映射，Draft
-Review 约束①；探针 HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+Review 约束①；探针 HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 ISS-0045 钉；guide §5「模型→MoonBit 代码生成器骨架」最小落地）。
 
 - 链路（INV-E1）：XNode 模型（`@xml.xnode_from_text` 解析——nop-

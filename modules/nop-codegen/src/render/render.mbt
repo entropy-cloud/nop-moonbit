@@ -2,7 +2,7 @@
 /// INV-R1 渲染器契约（对齐上游 XPL 模板执行面 = 注入契约：上游
 /// `nop-kernel/nop-codegen/.../XCodeGenerator.java` 经 `ITemplateLoader` 装载
 /// `XplModel` + `xpl.invoke(IEvalScope)` 执行模板（探针 worktree
-/// `nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+/// `nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 /// ISS-0045 钉）。XPL 引擎本体属 WI15 未交付 —— 本期以 `TemplateRenderer`
 /// 注入契约承载模板执行点（WI15 对接后换装），内置 `MinimalRenderer` 为
 /// 降级缺省实现：语义钉定（Draft Review 约束②）——

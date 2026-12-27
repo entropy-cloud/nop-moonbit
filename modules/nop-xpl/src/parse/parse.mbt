@@ -3,7 +3,7 @@
 /// 注入注册，exec 包承载内置 c: 族）。探针出处：`xpl/impl/XplCompiler.java`
 /// （xpl:is/xpl:ignoreTag/xpl:slot 族属性处理）、`xpl/tags/*.java`
 /// （逐标签属性校验）、`xpl/IXplTagLib/IXplTagAttribute/IXplTagSlot.java`
-/// （声明面）；探针 worktree HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`
+/// （声明面）；探针 worktree HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`
 /// （ISS-0045 钉）。
 
 ///|

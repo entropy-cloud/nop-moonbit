@@ -1,5 +1,5 @@
 /// INV-P1 XPath 子集 AST + 求值（XNode 树）。上游对齐面（只读探针，
-/// worktree `nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+/// worktree `nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 /// ISS-0045 钉）：`xlang/xpath/selector/`（RootSelector / ChildEvaluatorSelector /
 /// AnyChildSelector / CurrentNodeSelector / ParentSelector / CascadeSelector /
 /// ChildIndexSelector / CompositeNodeSelector / MultiXPathSelector）+

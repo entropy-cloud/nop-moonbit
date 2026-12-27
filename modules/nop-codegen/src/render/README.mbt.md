@@ -1,7 +1,7 @@
 // render
 
 渲染器契约 + 内置最小字符串模板渲染器包（上游 XPL 模板执行面的注入契约
-承载；探针 HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉；
+承载；探针 HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉；
 XPL 引擎本体属 WI15，到来前由 `MinimalRenderer` 降级缺省，WI15 换装）。
 
 - `TemplateRenderer`（INV-R1，`pub(open)`）：`render(tpl, scope)` 注入
@@ -23,3 +23,5 @@ XPL 引擎本体属 WI15，到来前由 `MinimalRenderer` 降级缺省，WI15 �
     （不在宽松豁免族）。
 - `RenderError` 域 suberror 三分类（RSyntax/RUnknownVar/RUnsupported）
   + `render_error_text` 归一面。
+
+- **换装点行使状态（WI19 审核 F-1）**：TemplateRenderer 注入面的 XPL 渲染器实现（nop-xpl 侧孤儿 impl）尚未被本 module generate 全链路测试行使（unused_package 门禁限制 test-only import）；显式披露为 Deferred，接线 WI 落全链路验证。

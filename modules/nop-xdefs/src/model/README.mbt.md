@@ -1,7 +1,7 @@
 // model
 
 xdef 元模型 structs/枚举包（上游 `io.nop.xlang.xdef` 根面 + impl 实体字段面；
-探针 HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
+探针 HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
 
 - `BodyType`（INV-X1）：上游 `XDefBodyType.java` 实态三值 list/union/map +
   `body_type_from_text`（fromText 精确匹配）；节点可无 body-type 以 Option

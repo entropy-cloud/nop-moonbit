@@ -11,7 +11,7 @@ IXPathValueSelector/DefaultXPathContext/DefaultXPathProvider/XPathHelper）
 IXTransformRule + core/ loader/ model/ rules/；rules/ 14 文件 = 1 抽象
 AbstractSelectorRule + 13 具体规则类）。只读探针逐文件核实；探针时点
 worktree `nop-entropy-master` HEAD =
-`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`（ISS-0045 钉）。
+`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`（ISS-0045 钉）。
 
 ## 包布局（`source = "src"`）
 

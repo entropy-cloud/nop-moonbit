@@ -100,7 +100,7 @@ nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-vali
 
 ## 验证基线（探针 commit 钉，ISS-0045）
 
-- 上游只读探针：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`
+- 上游只读探针：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`
   （HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，2026-12-28 探针时点）。
 - 本 module 门禁：`moon check --deny-warn` / `--target all` / `moon fmt --check`
   / `moon test --target all` 全绿（测试计数见 plan Execution 回执行）。

@@ -1,7 +1,7 @@
 // parse
 
 XNode→AST 解析 + 错误面 + xlib 声明面包（探针 worktree HEAD
-`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
+`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
 
 - INV-P1（`parse.mbt`）：`parse_model_text`/`parse_model`（根元素按
   c:unit 体展开或单标签派发）+ 文本插值扫描（`${...}`；字面 `${` 用

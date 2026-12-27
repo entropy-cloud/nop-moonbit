@@ -87,7 +87,7 @@ nop-core（Value）；`gen` → `task` + `render` + nop-serialization（XNode
 
 ## 验证基线（探针 commit 钉，ISS-0045）
 
-- 上游只读探针：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`
+- 上游只读探针：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`
   （HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，2026-12-28 探针时点；
   TemplateFileGenerator 位于 nop-core 同 worktree）。
 - 本 module 门禁：`moon check --deny-warn` / `--target all` / `moon fmt

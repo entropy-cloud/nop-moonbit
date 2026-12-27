@@ -3,7 +3,7 @@
 /// `nop-kernel/nop-codegen/.../XCodeGenerator.java extends
 /// nop-core/.../tpl/TemplateFileGenerator.java` 的生成编排面 —— 上游
 /// `task/CodeGenTask.java` 为 Maven/ant 薄包装不映射（Draft Review 约束①；
-/// 探针 worktree `nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+/// 探针 worktree `nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 /// ISS-0045 钉）。逐面归属：
 /// ① `OutputTarget` = 上游 `IResource.writeText(targetFile, ...)` 写出点契约
 ///   （`write(path, content)`；内存实现承载单测、函数注入实现承载宿主 FS 面）。

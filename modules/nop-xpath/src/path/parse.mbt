@@ -1,6 +1,6 @@
 /// INV-P2 XPath 子集文本解析器（上游对齐：`xpath/parse/XPathSelectorParser`
 /// + `XPathExprParser` 子集投影；探针 HEAD
-/// `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
+/// `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
 /// 语法面（钉定子集）：`/` 根、命名子步、`*`、`.`、`..`、`//` 级联、
 /// `[i]`、`[@attr]`、`[@attr='v']`、`[expr]`（表达式表示委托
 /// nop-xlang::Expr）、`|` 并集、终端算子 `@attr`/`text()`/`value()`/

@@ -1,5 +1,5 @@
 /// 实例校验引擎（上游 XDefConstraintValidator.java + XDefRefResolver.java 面 +
-/// XDslValidator check 族语义投影——探针 HEAD 5b0e96ca2489a6df411fd9bd87d782e1d67149e2）。
+/// XDslValidator check 族语义投影——探针 HEAD /Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2）。
 /// 编译期：xdef-ref 引用解析排程（本地 define / 外部 schema 经注入 RefSchemaRegistry）
 /// → CompiledXDef 就绪态。实例期：结构匹配（body type/schema kind）、属性
 /// required/type/值域（std-domain 最小子集 string/int/bool + 注入 handler 契约）、

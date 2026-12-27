@@ -2,7 +2,7 @@
 /// `nop-xlang::eval`——不另造迷你求值器，Draft Review 约束④；c: 族任务
 /// 执行 + 循环变量作用域 + 命名 slot 机制 + 输出面文本写出，对齐上游
 /// xpl/output/ 面与 IXplTagSlot 槽位面。探针 worktree HEAD
-/// `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
+/// `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉）。
 
 ///|
 /// 表达式求值注入契约：`expr` = nop-xlang `Expr`（parse 包产），`env` =

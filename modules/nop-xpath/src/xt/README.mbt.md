@@ -3,7 +3,7 @@
 XT Transform 规则引擎包（上游对齐面：`xlang/xt/` 62 文件族——
 IXTransformRule/IXTransformContext + rules/ 14 文件 = 1 抽象
 AbstractSelectorRule + 13 具体规则类；只读探针 worktree
-`nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+`nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 ISS-0045 钉）。
 
 - INV-X1（`rule.mbt`）：规则表 `XTransform.entries = Array[RuleEntry]`

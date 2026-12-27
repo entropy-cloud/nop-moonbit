@@ -1,0 +1,13 @@
+# Lesson 09: 测试计数与回执卫生——取原始行、写后必验
+
+## 模式
+nop-kernel-runtime 阶段交付中，测试计数手工转写、文本替换静默 no-op 后虚称已修、哈希 token 混入前缀文本、行尾空格卡 pre-commit——同一失败族复发 4+ 次（ISS-0044 追记族）。
+
+## 规则
+1. **计数取原始行**：`moon test --target <t> 2>&1 | tail -1` 原样粘贴，禁止人工合成四元组；成员级口径须标注「workspace 全量」或包级 `-p` 求和。
+2. **写后必验**：任何对计划/文档的脚本化订正，替换后必须 grep 验证目标串已变、plan-status --check 必跑。
+3. **token 纯度**：写入计划的 payload/base 须为纯 `[0-9a-f]{64}`；来源变量文件不得夹带标签文本。
+4. **门禁前置**：交付前本地预跑 `moon fmt`（行尾空格）与 pre-commit 同族检查，避免交付被卡。
+
+## 晋级路径
+AGENTS 规则 9：本 lesson 为第一环；check 脚本（tools/check-test-counts.mjs 实跑四 target 对账）待复发面收敛后立项（ISS-0044 载体）。

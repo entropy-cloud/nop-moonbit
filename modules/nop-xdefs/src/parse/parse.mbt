@@ -1,5 +1,5 @@
 /// xdef 文档解析：XNode 树 → 元模型 structs（上游 parse/XDefinitionParser.java +
-/// XDefTypeDeclParser.java 面——探针 HEAD 5b0e96ca2489a6df411fd9bd87d782e1d67149e2）。
+/// XDefTypeDeclParser.java 面——探针 HEAD /Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2）。
 /// 绑定④：元模型命名空间前缀按文档自身 xmlns 绑定解析（schema_url~ 注入），
 /// 绝不硬编码 "xdef:" 字面（XDefinitionParser.java:720 警告：xdef.xdef 自举时
 /// xdef-meta 重映射命名空间下，字面前缀会误捕获业务名字空间同名元素）。

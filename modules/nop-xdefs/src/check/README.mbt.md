@@ -2,7 +2,7 @@
 
 实例校验引擎包：编译（引用解析排程）+ 走查（结构/属性/值域/check 五族）+
 collect-all（上游 `XDefConstraintValidator.java` + `XDefRefResolver.java`
-面投影；探针 HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）。
+面投影；探针 HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）。
 
 - 注入契约三 trait（INV-X6/7/8，`pub(open)`）：
   - `RefSchemaRegistry.load_schema`：外部 xdef-ref 路径装载（上游

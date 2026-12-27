@@ -3,7 +3,7 @@
 生成编排包：`OutputTarget` 写出契约 + `TemplateLoader` 装载契约 +
 `GenTask`/`generate` 编排（上游 `XCodeGenerator extends
 TemplateFileGenerator` 面投影；探针 HEAD
-`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉；上游
+`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，ISS-0045 钉；上游
 `CodeGenTask.java` = Maven/ant 薄包装不映射，Draft Review 约束①）。
 
 - `OutputTarget`（INV-T1①）：`write(path, content)` 写出点契约

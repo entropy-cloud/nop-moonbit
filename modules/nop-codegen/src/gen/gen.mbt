@@ -2,7 +2,7 @@
 /// INV-E1 gen 示例面（对齐上游 `common/AbstractGenCode.java` 产出形态的
 /// MoonBit 端最小落地——AbstractGenCode 本体 = method-block 去重 helper，
 /// 属 Deferred 语法生成器族不映射（Draft Review 约束①）；探针 worktree
-/// `nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+/// `nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 /// ISS-0045 钉）。链路：XNode 模型（nop-serialization `xnode_from_text`）
 /// → nop-xdefs schema 校验（`parse_definition` + `compile` +
 /// `validate_instance`，绑定③三 import 真实接线）→ 注入 `TemplateRenderer`

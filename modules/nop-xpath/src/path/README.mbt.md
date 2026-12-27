@@ -2,7 +2,7 @@
 
 XPath 子集求值包（上游对齐面：`xlang/xpath/` 41 文件族——adapter/
 evaluator/operator/parse/selector 子目录；只读探针 worktree
-`nop-entropy-master` HEAD `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
+`nop-entropy-master` HEAD `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，
 ISS-0045 钉）。
 
 - INV-P1（`path.mbt`）：子集 AST（`Step` 步进 = SRoot/SCurrent/SParent/
