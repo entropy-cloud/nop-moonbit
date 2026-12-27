@@ -128,7 +128,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
 | `nop-xdefs` | xdef/xmeta/XDSL 元模型定义、解析与校验 | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`；盘点 |
-| `nop-serialization` | `Value`↔JSON/XML/YAML/记录编解码，Jackson 多态语义、保真/降级 | `nop-core` | WI12 `07-serialization-and-resources.md`；方案+scratch |
+| `nop-serialization` | `Value`↔JSON/XML/YAML/记录编解码，Jackson 多态语义、保真/降级 | `nop-core` | WI12 `07-serialization-and-resources.md`；**已提升为正式 module** `modules/nop-serialization`（json/poly/xml/yaml/record 五包 35 测试，四后端绿；codec 谱系=包装扩展 nop-core `value` codec；来源原型 `examples/prototypes/porting_verify/serialization` 保留不动）；M1-WI1 |
 | `nop-vfs` | 分层 VFS（Tenant→Delta 层→Base）、资源解析顺序、delta 资源覆盖 | `nop-core` | WI12 `07-serialization-and-resources.md`；方案+scratch（仅 Value↔JSON + 内存 VFS） |
 | `nop-cache` | 缓存契约（putIfAbsent/computeIfAbsent 原子性、两/多级缓存、失效/穿透/雪崩防护）与本地缓存算法 | `nop-core` | `docs/moonbit-guide/05-nop-platform/resources-and-cache.md`；盘点（高；ICache 契约在 `nop-commons-cache-contract`，无 scratch） |
 | `nop-codegen` | 模型驱动代码生成（模型→代码，输出目标可插拔） | `nop-xdefs`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`；盘点 |
