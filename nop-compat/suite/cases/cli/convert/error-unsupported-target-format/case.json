@@ -1,0 +1,31 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "cli:convert#error-unsupported-target-format",
+  "title": "nop-kernel-cli convert to an unregistered target format fails with a deterministic unsupported-transformation error",
+  "surface": "cli",
+  "feature": "convert",
+  "scenario": "error-unsupported-target-format",
+  "steps": [
+    {
+      "id": "convert",
+      "action": "cli.convert",
+      "input": {
+        "root": "input",
+        "entry": "code-semantics.xdef",
+        "params": {
+          "to": "out.json"
+        }
+      },
+      "expected": {
+        "file": "expected/convert-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/errorMessage", "value": "java.lang.IllegalArgumentException: unsupported transformation from xdef to json" },
+        { "type": "array-length", "pointer": "/outputs", "value": 0 }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

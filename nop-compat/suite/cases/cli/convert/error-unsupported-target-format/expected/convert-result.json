@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "errorMessage": "java.lang.IllegalArgumentException: unsupported transformation from xdef to json",
+  "errorCodes": [],
+  "outputs": []
+}

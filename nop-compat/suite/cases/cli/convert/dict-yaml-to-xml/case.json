@@ -1,0 +1,32 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "cli:convert#dict-yaml-to-xml",
+  "title": "nop-kernel-cli convert renders a real datav dictionary model from YAML form to XML form",
+  "surface": "cli",
+  "feature": "convert",
+  "scenario": "dict-yaml-to-xml",
+  "steps": [
+    {
+      "id": "convert",
+      "action": "cli.convert",
+      "input": {
+        "root": "input",
+        "entry": "export-status.dict.yaml",
+        "params": {
+          "to": "out.dict.xml"
+        }
+      },
+      "expected": {
+        "file": "expected/convert-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 0 },
+        { "type": "json-pointer-equals", "pointer": "/errorMessage", "value": null },
+        { "type": "array-length", "pointer": "/outputs", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/outputs/0/file", "value": "out.dict.xml" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

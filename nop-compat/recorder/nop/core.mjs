@@ -35,6 +35,8 @@ export const SURFACE_DRIVER = {
   http: 'http', // WI9: /r/, /p/ faces over the http driver channel
   rpc: 'http', // WI9: /jsonrpc face over the http driver channel
   config: 'config', // WI11: config driver = boot script + probe (drivers/config/bootstrap.md)
+  cli: 'cli', // WI12: cli convert / db-migration faces over the cli driver channel
+  storage: 'http', // WI12: entity data face (ordered CRUD steps) over the http channel
 };
 
 export function usageError(message) {
@@ -317,6 +319,47 @@ export async function nopCommit(nopDir, execFileImpl) {
 }
 
 // ---------------------------------------------------------------------------
+// WI12 declarative step-output bindings (owner §4: multi-step value passing
+// uses explicit JSON Pointer extraction bindings only — no file templating,
+// no expressions). Each bindings key names an input.params entry of the step;
+// the value is extracted from the referenced step's (strictly earlier,
+// already executed) output at the JSON Pointer and travels in memory only.
+// ---------------------------------------------------------------------------
+
+// Resolve one step's declarative bindings against the outputs of its
+// already-executed predecessor steps and return the step with the bound
+// values merged into input.params. Throws a plain Error on a binding that
+// references a step with no recorded output or a pointer that resolves to
+// nothing (a broken oracle is loud, never silently empty).
+export function bindStepParams(step, outputsByStepId) {
+  const bindings = (step && step.bindings) || {};
+  const keys = Object.keys(bindings);
+  if (keys.length === 0) return step;
+  const params = {
+    ...((step.input && step.input.params) || {}),
+  };
+  for (const key of keys) {
+    const binding = bindings[key] || {};
+    const source = outputsByStepId[binding.step];
+    if (!source) {
+      throw new Error(
+        `step '${step.id}': binding '${key}' references step '${binding.step}' ` +
+          'whose output is not available (bindings may only use strictly earlier, executed steps)',
+      );
+    }
+    const r = resolvePointer(source, binding.pointer);
+    if (!r.found) {
+      throw new Error(
+        `step '${step.id}': binding '${key}' pointer '${binding.pointer}' ` +
+          `not found in output of step '${binding.step}'`,
+      );
+    }
+    params[key] = r.value;
+  }
+  return { ...step, input: { ...(step.input || {}), params } };
+}
+
+// ---------------------------------------------------------------------------
 // record
 // ---------------------------------------------------------------------------
 
@@ -341,8 +384,11 @@ export async function recordCase(caseInfo, driver, context) {
   }
   const excludePointers = excludePointersOf(manifest);
   const results = [];
-  for (const step of manifest.steps) {
+  const outputsByStepId = {};
+  for (const rawStep of manifest.steps) {
+    const step = bindStepParams(rawStep, outputsByStepId);
     const output = await driver.runStep({ caseDir, step, caseId: manifest.id, context });
+    outputsByStepId[rawStep.id] = output;
     // profile.excludePointers (WI9): candidates must not carry declared
     // non-deterministic fields at all — exclusion is applied at capture time
     // so unstable values (accessToken/exp/session ids/boot timestamps) can
@@ -409,11 +455,15 @@ export async function verifyCase(caseInfo, driver, context) {
     delete context.authToken;
   }
   const excludePointers = excludePointersOf(manifest);
-  for (const step of manifest.steps) {
-    const stepId = step.id;
+  const outputsByStepId = {};
+  for (const rawStep of manifest.steps) {
+    const stepId = rawStep.id;
     let output;
+    let step;
     try {
+      step = bindStepParams(rawStep, outputsByStepId);
       output = await driver.runStep({ caseDir, step, caseId: manifest.id, context });
+      outputsByStepId[rawStep.id] = output;
     } catch (e) {
       if (e && e.notRun) {
         stepResults.push({ id: stepId, status: 'not-run', reason: e.reason, detail: e.detail });
@@ -520,29 +570,39 @@ export async function loadRecordMeta(stagingDir, caseId) {
   }
 }
 
-// Pure H-4 check: compare a record-meta cliJar pin against the currently
-// resolved jar pin. Returns a non-empty detail string on mismatch (the case
+// Pure H-4 check: compare a record-meta jar pin against the currently
+// resolved pin. Returns a non-empty detail string on mismatch (the case
 // must be reported as `error` — oracle untrusted — never silently continue),
 // or null when the oracle is trusted (identical path AND bytes) or no pin
 // exists.
-export function cliJarPinMismatch(meta, currentPin) {
-  if (!meta || !meta.cliJar) return null;
-  if (!currentPin) {
-    return 'cli jar pin present in record-meta but current jar unresolved — oracle untrusted';
+export function jarPinMismatch(label, recorded, current) {
+  if (!recorded) return null;
+  if (!current) {
+    return `${label} pin present in record-meta but current jar unresolved — oracle untrusted`;
   }
-  if (currentPin.path !== meta.cliJar.path) {
+  if (current.path !== recorded.path) {
     return (
-      `cli jar pin mismatch: recorded '${meta.cliJar.path}' but resolved '${currentPin.path}' — ` +
+      `${label} pin mismatch: recorded '${recorded.path}' but resolved '${current.path}' — ` +
       'oracle untrusted (re-record the case or rebuild the pinned jar)'
     );
   }
-  if (currentPin.sha256 !== meta.cliJar.sha256) {
+  if (current.sha256 !== recorded.sha256) {
     return (
-      `cli jar sha256 mismatch for '${meta.cliJar.path}': recorded ${meta.cliJar.sha256} ` +
-      `but current ${currentPin.sha256} — oracle untrusted (re-record the case)`
+      `${label} sha256 mismatch for '${recorded.path}': recorded ${recorded.sha256} ` +
+      `but current ${current.sha256} — oracle untrusted (re-record the case)`
     );
   }
   return null;
+}
+
+export function cliJarPinMismatch(meta, currentPin) {
+  return jarPinMismatch('cli jar', meta && meta.cliJar, currentPin);
+}
+
+// WI12: same H-4 discipline for the nop-runner quarkus nop-cli jar
+// (cli convert xlsx-face / gen-migration channel; meta.nopCliJar).
+export function nopCliJarPinMismatch(meta, currentPin) {
+  return jarPinMismatch('nop-cli jar', meta && meta.nopCliJar, currentPin);
 }
 
 // Build the suite-level report (nop-compat-report/1) from per-case results.

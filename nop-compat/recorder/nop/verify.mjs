@@ -29,6 +29,7 @@ import {
   suiteDigest,
   loadRecordMeta,
   cliJarPinMismatch,
+  nopCliJarPinMismatch,
   configProfileOf,
   configGroupOf,
   configGroupMismatch,
@@ -38,7 +39,7 @@ import {
   SURFACE_DRIVER,
 } from './core.mjs';
 import { createHttpDriver } from './driver-http.mjs';
-import { createCliDriver, cliJarPin } from './driver-cli.mjs';
+import { createCliDriver, cliJarPin, nopCliJarPin } from './driver-cli.mjs';
 import { createConfigDriver } from './driver-config.mjs';
 import { pathExists } from './fs-util.mjs';
 
@@ -84,6 +85,7 @@ async function main() {
   };
   let caseInfos;
   let jarPin = null;
+  let nopJarPin = null;
   if (args.case) {
     caseInfos = [await loadCase(suitePath, args.case)];
   } else {
@@ -129,6 +131,16 @@ async function main() {
       if (meta && meta.cliJar) {
         if (!jarPin) jarPin = await cliJarPin(args['nop-dir']);
         const mismatch = cliJarPinMismatch(meta, jarPin);
+        if (mismatch) {
+          results.push({ id: info.manifest.id, status: 'error', detail: mismatch, steps: [] });
+          continue;
+        }
+      }
+      // WI12 H-4: the quarkus nop-cli jar pin (cli.genmigration channel)
+      // carries the same oracle-trust discipline as the kernel-cli jar.
+      if (meta && meta.nopCliJar) {
+        if (!nopJarPin) nopJarPin = await nopCliJarPin(args['nop-dir']);
+        const mismatch = nopCliJarPinMismatch(meta, nopJarPin);
         if (mismatch) {
           results.push({ id: info.manifest.id, status: 'error', detail: mismatch, steps: [] });
           continue;

@@ -37,6 +37,48 @@ function scalarText(v) {
   return v instanceof JsonNumber ? v.lexeme : String(v);
 }
 
+// WI12 declarative bound params (core.mjs bindStepParams resolved them from
+// strictly earlier step outputs; values travel in memory only, no file
+// templating). Consumed shapes:
+//   bearer          -> Authorization: Bearer header (WI9, unchanged)
+//   query.<name>    -> merged into the envelope query string
+//   body.<dotted>   -> merged into the envelope JSON body at that dotted path
+//                      (intermediate objects are created; body must be or
+//                      become a JSON object)
+// Anything else is a loud contract violation, never silently ignored.
+function applyBoundParams(envelope, params, stepId) {
+  for (const [key, value] of Object.entries(params || {})) {
+    if (key === 'bearer' || key === 'verbose' || key === 'files') continue;
+    if (key.startsWith('query.')) {
+      if (!envelope.query || typeof envelope.query !== 'object') envelope.query = {};
+      envelope.query[key.slice('query.'.length)] = value;
+      continue;
+    }
+    if (key.startsWith('body.')) {
+      if (envelope.body === undefined || envelope.body === null) envelope.body = {};
+      if (typeof envelope.body !== 'object' || Array.isArray(envelope.body)) {
+        throw new Error(
+          `step '${stepId}': bound param '${key}' needs a JSON-object request body`,
+        );
+      }
+      const segments = key.slice('body.'.length).split('.');
+      let node = envelope.body;
+      for (let i = 0; i < segments.length - 1; i += 1) {
+        const seg = segments[i];
+        if (typeof node[seg] !== 'object' || node[seg] === null) node[seg] = {};
+        node = node[seg];
+      }
+      node[segments[segments.length - 1]] = value;
+      continue;
+    }
+    throw new Error(
+      `step '${stepId}': unsupported bound param key '${key}' ` +
+        '(allowed: bearer | query.<name> | body.<dotted.path>)',
+    );
+  }
+  return envelope;
+}
+
 export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
   return {
     async runStep({ caseDir, step, context }) {
@@ -55,6 +97,9 @@ export function createHttpDriver({ baseUrl, fetchImpl = fetch } = {}) {
       if (typeof envelope.path !== 'string' || !envelope.path.startsWith('/')) {
         throw new Error(`${envelopeRel}: request envelope path must be an absolute path string`);
       }
+      // WI12: merge declarative bound params (from step.bindings) into the
+      // envelope before URL/body construction — in-memory values only.
+      applyBoundParams(envelope, step.input && step.input.params, step.id);
       const url = new URL(envelope.path, baseUrl);
       if (envelope.query && typeof envelope.query === 'object') {
         for (const [k, v] of Object.entries(envelope.query)) url.searchParams.set(k, scalarText(v));

@@ -889,6 +889,11 @@ test "embed: unsorted or escaping file paths rejected" {
 /// projections via the WI10 degradation branch + config bootstrap driver
 /// cases) — the frozen list now covers all 38 active cases; MoonBit still
 /// has no DSL/config/Nop-platform capability.
+/// WI12 update: the storage/exchange corpus family lands (cli convert +
+/// db-migration faces over the cli channel; entity-storage ordered-CRUD and
+/// constraint/auth rejection faces over the http channel) — the frozen list
+/// now covers all 48 active cases; MoonBit still has no storage/exchange/
+/// Nop-platform capability.
 test "report: all registered cases are not-run(missing-capability) and aggregate as not-run" {
   let ids = [
     "dsl:xdef#extends-basic", "dsl:xdef#coder-record-file", "dsl:xdef#coder-prompts",
@@ -904,7 +909,11 @@ test "report: all registered cases are not-run(missing-capability) and aggregate
     "graphql:Query#orm-user-findpage", "graphql:Query#orm-user-type-introspection",
     "graphql:Query#xbiz-active-findpage", "http:REST#xbiz-active-findpage", "config:bootstrap#sysprop-introspection-disabled",
     "config:bootstrap#env-introspection-disabled", "config:bootstrap#error-invalid-boolean-boot-fail",
-    "config:bootstrap#error-invalid-integer-runtime",
+    "config:bootstrap#error-invalid-integer-runtime", "cli:convert#record-mapping-xml-to-yaml",
+    "cli:convert#record-mapping-yaml-to-xml", "cli:convert#dict-yaml-to-xml", "cli:convert#error-unsupported-target-format",
+    "cli:db-migration#orm-diff-add-column", "storage:entity-storage#user-crud-ordered",
+    "storage:entity-storage#user-save-duplicate-key", "storage:entity-storage#save-dict-option-violation",
+    "storage:entity-storage#save-mandatory-prop-null", "storage:entity-storage#password-policy-rejection",
   ]
   let results : Array[CaseResult] = []
   for id in ids {
@@ -935,12 +944,12 @@ test "report: all registered cases are not-run(missing-capability) and aggregate
     assert_eq(r.steps[0].reason, Some(MissingCapability))
   }
   let report : Report = {
-    suite_version: "0.4.0",
-    suite_digest: "d3da39c6b338a838d00f2086c487554d20835788648f04527d5b17abd6c0a870",
+    suite_version: "0.5.0",
+    suite_digest: "598e7ce13099b1ebe1c73918aa5f4984525069953301d41b09db0ab2eb315d9f",
     results,
   }
   let summary = report_summary(report)
-  assert_eq(summary.not_run, 38)
+  assert_eq(summary.not_run, 48)
   assert_eq(summary.pass, 0)
   assert_eq(summary.fail, 0)
   assert_eq(summary.error, 0)

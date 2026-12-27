@@ -1,0 +1,751 @@
+xmlns:x: /nop/schema/xdsl.xdef
+mappings:
+- name: Type1_to_Type2
+  ignoreUnknownFields: false
+  fields:
+  - from: field1
+    mandatory: true
+    name: base.name1
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema:
+      stdDomain: xml-name
+  - from: sub.field2
+    mandatory: true
+    name: ext.name2
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - defaultValue: '123'
+    from: sub.field3
+    mandatory: true
+    name: ext.name3
+    type: Integer
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: field4
+    name: name4
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: listB
+    itemMapping: Item_to_Test
+    name: listA
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: mapB
+    itemMapping: Item_to_Test
+    name: mapA
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: PatternFieldTest
+  ignoreUnknownFields: false
+  patternFields:
+  - id: user_age_pattern
+    fromPattern: user_age
+    to: age
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+  - id: user_name_pattern
+    fromPattern: user_{name}
+    to: name
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+  - id: item_code_pattern
+    fromPattern: item_{code}
+    to: code
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+  - id: data_field_pattern
+    fromPattern: data_{field}
+    to: ${field}
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+  - id: ignore_pattern
+    fromPattern: temp_*
+    ignore: true
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+  - id: default_pattern
+    fromPattern: '*'
+    to: anyField
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+- name: PatternFieldTestWithToExpression
+  ignoreUnknownFields: false
+  patternFields:
+  - id: user_prop_pattern
+    fromPattern: user.{prop}
+    to: ${prop}
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+- name: PatternFieldTestWithNested
+  ignoreUnknownFields: false
+  patternFields:
+  - id: nested_pattern
+    fromPattern: '{field}'
+    to: user.${field}
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+- name: PatternFieldTestWithWhen
+  ignoreUnknownFields: false
+  patternFields:
+  - id: when_pattern
+    fromPattern: data_{field}
+    to: ${field}
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    when: <_><![CDATA[source[sourceFieldName] != null]]></_>
+- name: PatternFieldTestWithVirtual
+  ignoreUnknownFields: false
+  patternFields:
+  - id: total_virtual
+    to: ${'total'}
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    computeExpr: <_>source.amount * source.price</_>
+- name: Item_to_Test
+  ignoreUnknownFields: false
+  fields:
+  - from: c
+    mandatory: true
+    name: a
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: d
+    mandatory: true
+    name: b
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: ItemPass_to_Test
+  ignoreUnknownFields: false
+  fields:
+  - from: c
+    name: c
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: d
+    name: d
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: DictFieldTest
+  ignoreUnknownFields: false
+  fields:
+  - from: status
+    name: status
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema:
+      dict: test-status
+- name: FlattenToTest
+  ignoreUnknownFields: false
+  fields:
+  - from: listB
+    flattenTo: true
+    itemMapping: Item_to_Test
+    name: listA
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: FlattenRoundTripTest
+  ignoreUnknownFields: false
+  fields:
+  - from: items
+    flattenFrom: true
+    flattenTo: true
+    itemMapping: ItemPass_to_Test
+    name: items
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: NewItemExprTest
+  ignoreUnknownFields: false
+  fields:
+  - from: items
+    itemMapping: EmptyItemMapping
+    name: items
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+    newItemExpr: <_>target != null</_>
+- name: EmptyItemMapping
+  ignoreUnknownFields: false
+  fields: [
+    ]
+- name: IgnoreWhenEmptyNestedTest
+  ignoreUnknownFields: false
+  fields:
+  - from: nested
+    ignoreWhenEmpty: true
+    mapping: NestedMapping
+    name: nested
+    virtual: false
+    mandatory: false
+    optional: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: mandatoryNested
+    ignoreWhenEmpty: true
+    mandatory: true
+    mapping: NestedMapping
+    name: mandatoryNested
+    virtual: false
+    optional: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: NestedMapping
+  ignoreUnknownFields: false
+  fields:
+  - from: x
+    name: x
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: MdWhenFalseTest
+  ignoreUnknownFields: false
+  fields:
+  - from: name
+    mandatory: true
+    name: name
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: status
+    mandatory: true
+    name: status
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+    when: <_>false</_>
+- name: MdNullFieldTest
+  ignoreUnknownFields: false
+  fields:
+  - from: name
+    mandatory: true
+    name: name
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - from: desc
+    name: desc
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: MdIgnoreUnknownTest
+  ignoreUnknownFields: false
+  fields:
+  - from: name
+    mandatory: true
+    name: name
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: MdIgnoreUnknownTestLoose
+  ignoreUnknownFields: true
+  fields:
+  - from: name
+    mandatory: true
+    name: name
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: PatternFieldDefaultTest
+  ignoreUnknownFields: false
+  patternFields:
+  - defaultValue: '0'
+    fromPattern: user_age
+    id: user_age_pattern_default
+    to: age
+    type: Integer
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+- name: PatternWithPathFieldTest
+  ignoreUnknownFields: false
+  fields:
+  - from: sub.field2
+    mandatory: true
+    name: ext.name2
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  patternFields:
+  - fromPattern: sub*
+    id: sub_pattern
+    to: anyField
+    ignore: false
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+- name: RevGenTestSource_to_RevGenTestTarget
+  ignoreUnknownFields: false
+  fields:
+  - from: flatIn
+    flattenFrom: true
+    itemMapping: ItemPass_to_Test
+    name: flatOut
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - defaultValue: '123'
+    from: plain
+    keyProp: name
+    name: mapped
+    type: Integer
+    varName: v
+    virtual: true
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - flattenTo: true
+    from: deep
+    itemMapping: ItemPass_to_Test
+    name: deepOut
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: MdSectionSetTest
+  ignoreUnknownFields: false
+  fields:
+  - from: items
+    itemMapping: ItemPass_to_Test
+    name: items
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: Type2_to_Type1
+  ignoreUnknownFields: false
+  fields:
+  - name: field1
+    mandatory: true
+    from: base.name1
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema:
+      stdDomain: xml-name
+  - name: sub.field2
+    mandatory: true
+    from: ext.name2
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: sub.field3
+    type: Integer
+    mandatory: true
+    from: ext.name3
+    defaultValue: '123'
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: field4
+    from: name4
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: listB
+    from: listA
+    itemMapping: Test_to_Item
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: mapB
+    from: mapA
+    itemMapping: Test_to_Item
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: Test_to_Item
+  ignoreUnknownFields: false
+  fields:
+  - name: c
+    mandatory: true
+    from: a
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: d
+    mandatory: true
+    from: b
+    virtual: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: Test_to_ItemPass
+  ignoreUnknownFields: false
+  fields:
+  - name: c
+    from: c
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: d
+    from: d
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+- name: RevGenTestTarget_to_RevGenTestSource
+  ignoreUnknownFields: false
+  fields:
+  - name: flatIn
+    from: flatOut
+    itemMapping: Test_to_ItemPass
+    flattenTo: true
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: plain
+    type: Integer
+    from: mapped
+    defaultValue: '123'
+    varName: v
+    virtual: true
+    keyProp: name
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenFrom: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }
+  - name: deep
+    from: deepOut
+    itemMapping: Test_to_ItemPass
+    flattenFrom: true
+    virtual: false
+    mandatory: false
+    optional: false
+    ignoreWhenEmpty: false
+    flattenTo: false
+    disableFromPropPath: false
+    disableToPropPath: false
+    schema: {
+      }

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "out.dict.xml",
+      "sha256": "6237e43077830ae8df4649dba2e6f8d22fae2637ff8fa05bb1f51e688e783861",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<dict label=\"导出任务状态\" locale=\"zh-CN\" valueType=\"int\" x:schema=\"/nop/schema/orm/dict.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n\n    <option label=\"待执行\" value=\"0\"/>\n\n    <option label=\"执行中\" value=\"10\"/>\n\n    <option label=\"成功\" value=\"20\"/>\n\n    <option label=\"失败\" value=\"30\"/>\n\n    <option label=\"已取消\" value=\"40\"/>\n</dict>"
+    }
+  ]
+}

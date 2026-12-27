@@ -1,0 +1,32 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "storage:entity-storage#password-policy-rejection",
+  "title": "saving a NopAuthUser whose password lacks a special character is rejected with nop.err.auth.password-contains-too-few-special-char",
+  "surface": "storage",
+  "feature": "entity-storage",
+  "scenario": "password-policy-rejection",
+  "steps": [
+    {
+      "id": "save",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "01-save.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/01-save-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 500 },
+        { "type": "json-pointer-equals", "pointer": "/body/code", "value": "nop.err.auth.password-contains-too-few-special-char" },
+        { "type": "json-pointer-equals", "pointer": "/body/msg", "value": "密码必须包含至少1特殊字符" }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "method": "POST",
+  "path": "/r/NopAuthUser__delete",
+  "headers": {
+    "Content-Type": "application/json"
+  }
+}

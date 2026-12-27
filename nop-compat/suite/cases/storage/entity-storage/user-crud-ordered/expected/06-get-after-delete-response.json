@@ -1,0 +1,11 @@
+{
+  "status": 500,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "bizFatal": false,
+    "code": "nop.err.dao.unknown-entity",
+    "status": -1
+  }
+}

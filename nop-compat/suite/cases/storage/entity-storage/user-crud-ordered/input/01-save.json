@@ -1,0 +1,19 @@
+{
+  "method": "POST",
+  "path": "/r/NopAuthUser__save",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "data": {
+      "userName": "wi12cs-crud",
+      "password": "wi12Pass!2026",
+      "userType": 1,
+      "gender": 1,
+      "openId": "wi12cs-crud-oid",
+      "realName": "WI12 CRUD",
+      "nickName": "WI12Crud",
+      "remark": "wi12 ordered CRUD case row"
+    }
+  }
+}

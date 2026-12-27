@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "path": "/r/NopAuthUser__save",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "data": {
+      "userName": "wi12cs-dict",
+      "password": "wi12Pass!2026",
+      "userType": 1,
+      "gender": 99,
+      "openId": "wi12cs-dict-oid",
+      "nickName": "WI12Dict",
+      "realName": "WI12 Dict"
+    }
+  }
+}

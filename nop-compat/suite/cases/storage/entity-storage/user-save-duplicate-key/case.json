@@ -1,0 +1,77 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "storage:entity-storage#user-save-duplicate-key",
+  "title": "saving a second NopAuthUser with the same userName is rejected with nop.err.biz.entity-with-same-key-already-exists",
+  "surface": "storage",
+  "feature": "entity-storage",
+  "scenario": "user-save-duplicate-key",
+  "steps": [
+    {
+      "id": "save",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "01-save.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/01-save-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/status", "value": 0 }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "save-same",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "02-save-same.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/02-save-same-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 500 },
+        { "type": "json-pointer-equals", "pointer": "/body/code", "value": "nop.err.biz.entity-with-same-key-already-exists" }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "cleanup-delete",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "03-cleanup-delete.json",
+        "params": {}
+      },
+      "bindings": {
+        "query.id": { "step": "save", "pointer": "/body/data/id" }
+      },
+      "expected": {
+        "file": "expected/03-cleanup-delete-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data", "value": true }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {},
+    "excludePointers": [
+      "/body/data/id",
+      "/body/data/userId",
+      "/body/data/openId",
+      "/body/data/createTime",
+      "/body/data/updateTime"
+    ]
+  }
+}

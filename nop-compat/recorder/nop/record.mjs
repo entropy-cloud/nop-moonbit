@@ -40,7 +40,7 @@ import {
   SURFACE_DRIVER,
 } from './core.mjs';
 import { createHttpDriver } from './driver-http.mjs';
-import { createCliDriver, cliJarPin } from './driver-cli.mjs';
+import { createCliDriver, cliJarPin, nopCliJarPin } from './driver-cli.mjs';
 import { createConfigDriver, bootCommandOf, BASE_PORT } from './driver-config.mjs';
 
 const execFileImpl = promisify(execFile);
@@ -151,6 +151,12 @@ async function main() {
   }
   // H-4 oracle pin: the cli jar's identity beyond the git HEAD commit.
   const jarPin = args.driver === 'cli' ? await cliJarPin(args['nop-dir']) : null;
+  // WI12 H-4: when any step travels on the quarkus nop-cli jar
+  // (cli.genmigration channel), pin its identity separately from the
+  // kernel-cli jar.
+  const usesNopCli =
+    args.driver === 'cli' && caseInfo.manifest.steps.some((s) => s.action === 'cli.genmigration');
+  const nopJarPin = usesNopCli ? await nopCliJarPin(args['nop-dir']) : null;
   const login = loginProfileOf(caseInfo.manifest);
   const meta = {
     schema: 'nop-compat-record-meta/1',
@@ -161,6 +167,7 @@ async function main() {
     suiteDigest: digest,
     inputs,
     cliJar: jarPin,
+    nopCliJar: nopJarPin,
     profile: {
       login: login ? { endpoint: login.endpoint, userField: login.userField, passwordField: login.passwordField } : null,
       excludePointers: excludePointersOf(caseInfo.manifest),
@@ -187,6 +194,7 @@ async function main() {
       `nopCommit: ${commit}`,
       `suiteDigest: ${digest}`,
       jarPin ? `cliJar: ${jarPin.path} sha256=${jarPin.sha256}` : 'cliJar: n/a (http driver)',
+      nopJarPin ? `nopCliJar: ${nopJarPin.path} sha256=${nopJarPin.sha256}` : null,
       `inputs: ${inputs.map((i) => `${i.path} sha256=${i.sha256.slice(0, 12)}…`).join(', ')}`,
       `overwroteExistingCandidate: ${overwrite}`,
       `files: ${expectedFiles.map((f) => `expected/${f.fileName}`).join(', ')}`,
@@ -200,6 +208,7 @@ async function main() {
         ? '- confirm profile.excludePointers entries are justified non-determinism removals (reasons documented in the case checks/README)'
         : '',
       jarPin ? '- check the cli jar bytes still hash to meta.cliJar.sha256 (rebuild => re-record)' : '',
+      nopJarPin ? '- check the nop-cli jar bytes still hash to meta.nopCliJar.sha256 (rebuild => re-record)' : '',
       '- diff candidate expected against the recorded raw output shape',
       '- confirm no time-varying / environment-specific data leaked into the snapshot',
       '- confirm the declarative assertions still pin the business semantics',

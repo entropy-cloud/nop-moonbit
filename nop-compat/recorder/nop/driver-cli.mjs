@@ -47,6 +47,11 @@ const execFile = promisify(execFileCb);
 
 export const WORK_ROOT_REL = '_tmp/nop-compat-record';
 export const CLI_JAR_GLOB_DIR = 'nop-kernel/nop-kernel-cli/target';
+// WI12: nop-runner quarkus nop-cli jar (convert xlsx face / gen-migration
+// channel). Kernel-cli does not register the record-mappings xlsx loader
+// (live verified WI12: unknown-model-file-type) and has no db-migration
+// commands; the quarkus jar is the only reachable channel for those faces.
+export const NOP_CLI_JAR_GLOB_DIR = 'nop-runner/nop-cli/target';
 
 function notRun(reason, detail) {
   const e = new Error(detail);
@@ -86,6 +91,49 @@ export async function cliJarPin(nopDir) {
   const rel = await resolveCliJar(nopDir);
   const bytes = await readFile(path.join(nopDir, rel));
   return { path: rel, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+
+// WI12: resolve the quarkus nop-cli runner jar (highest sorted
+// nop-cli-*.jar, sources/original excluded — same discipline as
+// resolveCliJar).
+export async function resolveNopCliJar(nopDir, readdirImpl = undefined) {
+  const { readdir } = await import('fs/promises');
+  const rd = readdirImpl || readdir;
+  let names;
+  try {
+    names = await rd(path.join(nopDir, NOP_CLI_JAR_GLOB_DIR));
+  } catch {
+    throw notRun(
+      'host-unavailable',
+      `nop-cli target directory missing under ${nopDir} (build the quarkus nop-cli jar first)`,
+    );
+  }
+  const jars = names
+    .filter((n) => n.startsWith('nop-cli-') && n.endsWith('.jar'))
+    .filter((n) => !n.includes('-sources') && !n.startsWith('original-'));
+  if (jars.length === 0) {
+    throw notRun('host-unavailable', `no nop-cli-*.jar in ${NOP_CLI_JAR_GLOB_DIR} under ${nopDir}`);
+  }
+  return path.join(NOP_CLI_JAR_GLOB_DIR, jars.sort()[jars.length - 1]);
+}
+
+export async function nopCliJarPin(nopDir) {
+  const rel = await resolveNopCliJar(nopDir);
+  const bytes = await readFile(path.join(nopDir, rel));
+  return { path: rel, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+
+// WI12: first deterministic exception line from combined command output
+// (`<fqcn>(Exception|Error): <message>` at line start). Log-timestamped /
+// absolute-path-carrying lines (quarkus error logger, NopException dumps)
+// never match the line-anchored shape, so the captured message stays
+// machine-independent.
+export function parseErrorMessage(combinedOutput) {
+  for (const line of combinedOutput.split('\n')) {
+    const m = /^([\w.$]+(?:Exception|Error): .+)$/.exec(line.trim());
+    if (m) return m[1];
+  }
+  return null;
 }
 
 // Parse the deterministic subset of `validate` stdout. `workPrefix` is the
@@ -135,6 +183,9 @@ export function createCliDriver({ nopDir, javaBin = 'java', execFileImpl = execF
     async runStep({ caseDir, step, caseId }) {
       if (step.action === 'xpl.render') {
         return runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
+      }
+      if (step.action === 'cli.convert' || step.action === 'cli.genmigration') {
+        return runConvertStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId });
       }
       const jar = await resolveCliJar(nopDir);
       const inputFiles = (step.input.params && step.input.params.files) || [step.input.entry];
@@ -266,6 +317,123 @@ async function runGenStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId
       });
     }
     return { exitCode, errorCodes: parseErrorCodes(combined), outputs };
+  } finally {
+    await rm(workRoot, { recursive: true, force: true });
+  }
+}
+
+// WI12 `cli.convert` / `cli.genmigration` step implementation (driver
+// contracts drivers/cli/convert.md and drivers/cli/db-migration.md §b).
+// Everything runs inside the gitignored work root; inputs are copied
+// byte-for-byte and cleaned up afterwards. cli.convert uses the kernel-cli
+// jar (registered multi-loader model types: record-mappings xml/yaml,
+// dict xml/yaml); cli.genmigration uses the quarkus nop-cli jar (the only
+// channel exposing db-migration tooling). Structured output:
+// { exitCode, errorMessage, errorCodes, outputs: [{file, sha256, text}...] }
+// where outputs captures every work-root file that is NOT a copied case
+// input (i.e. the produced artifact(s)), sorted by relative path.
+async function runConvertStep({ nopDir, javaBin, execFileImpl, caseDir, step, caseId }) {
+  const isMigration = step.action === 'cli.genmigration';
+  const jar = isMigration
+    ? path.join(nopDir, await resolveNopCliJar(nopDir))
+    : path.join(nopDir, await resolveCliJar(nopDir));
+  const params = step.input.params || {};
+  let inputFiles = params.files;
+  if (!Array.isArray(inputFiles) || inputFiles.length === 0) {
+    inputFiles = isMigration ? [params.old, params.new] : [step.input.entry];
+  }
+  if (!Array.isArray(inputFiles) || inputFiles.length === 0 || inputFiles.includes(undefined)) {
+    throw new Error(`step '${step.id}': ${step.action} needs input.entry / params.files`);
+  }
+  if (isMigration) {
+    // validate the diff endpoints BEFORE any work-root write
+    if (typeof params.old !== 'string' || typeof params.new !== 'string') {
+      throw new Error(`step '${step.id}': cli.genmigration needs params.old and params.new`);
+    }
+    if (typeof params.version !== 'string' || params.version.length === 0) {
+      throw new Error(`step '${step.id}': cli.genmigration needs params.version (deterministic pin)`);
+    }
+    for (const key of ['old', 'new']) {
+      if (!inputFiles.includes(params[key])) {
+        throw new Error(
+          `step '${step.id}': params.${key} '${params[key]}' must be one of the copied input files`,
+        );
+      }
+    }
+  }
+  const safeId = safeCaseDirName(caseId);
+  const workRoot = path.join(nopDir, WORK_ROOT_REL, safeId);
+  const inputRoot = path.join(caseDir, step.input.root || 'input');
+  const copiedRels = new Set();
+  try {
+    for (const rel of inputFiles) {
+      const src = path.join(inputRoot, rel);
+      let bytes;
+      try {
+        bytes = await readFile(src);
+      } catch (e) {
+        throw new Error(`step '${step.id}': cannot read input file '${rel}': ${e.message}`);
+      }
+      const dest = path.join(workRoot, rel);
+      await mkdir(path.dirname(dest), { recursive: true });
+      await writeFile(dest, bytes);
+      copiedRels.add(rel.split(path.sep).join('/'));
+    }
+    const workRel = (rel) => path.join(WORK_ROOT_REL, safeId, rel);
+    let args;
+    if (isMigration) {
+      args = [
+        '-jar',
+        jar,
+        'gen-migration',
+        '-o',
+        workRel(params.old),
+        '-n',
+        workRel(params.new),
+        '-v',
+        params.version,
+        '-f',
+        path.join(workRoot, 'migration.xml'),
+      ];
+    } else {
+      if (typeof params.to !== 'string' || params.to.length === 0) {
+        throw new Error(`step '${step.id}': cli.convert needs params.to (work-root output file name)`);
+      }
+      if (!copiedRels.has(step.input.entry)) {
+        throw new Error(
+          `step '${step.id}': input.entry '${step.input.entry}' must be one of the copied input files`,
+        );
+      }
+      args = ['-jar', jar, 'convert', workRel(step.input.entry), '-o', path.join(workRoot, params.to)];
+    }
+    let combined = '';
+    let exitCode = 0;
+    try {
+      const r = await execFileImpl(javaBin, args, { cwd: nopDir, maxBuffer: 64 * 1024 * 1024 });
+      combined = (r.stdout || '') + (r.stderr || '');
+    } catch (e) {
+      combined = (e.stdout || '') + (e.stderr || '');
+      exitCode = typeof e.code === 'number' ? e.code : 1;
+    }
+    const outputs = [];
+    const allFiles = (await walkFiles(workRoot)).sort();
+    for (const abs of allFiles) {
+      const rel = path.relative(workRoot, abs).split(path.sep).join('/');
+      if (copiedRels.has(rel)) continue;
+      const bytes = await readFile(abs);
+      const text = bytes.includes(0) ? null : bytes.toString('utf8');
+      outputs.push({
+        file: rel,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        text,
+      });
+    }
+    return {
+      exitCode,
+      errorMessage: parseErrorMessage(combined),
+      errorCodes: parseErrorCodes(combined),
+      outputs,
+    };
   } finally {
     await rm(workRoot, { recursive: true, force: true });
   }

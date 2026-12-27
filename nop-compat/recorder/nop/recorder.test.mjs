@@ -35,6 +35,8 @@ import {
   assertOutOutsideSuite,
   loadRecordMeta,
   cliJarPinMismatch,
+  nopCliJarPinMismatch,
+  bindStepParams,
   configProfileOf,
   configGroupOf,
   configGroupMismatch,
@@ -53,7 +55,15 @@ import {
   intOfLexeme,
   JsonNumber,
 } from './compare.mjs';
-import { parseValidateOutput, resolveCliJar, cliJarPin } from './driver-cli.mjs';
+import {
+  parseValidateOutput,
+  resolveCliJar,
+  cliJarPin,
+  resolveNopCliJar,
+  nopCliJarPin,
+  parseErrorMessage,
+  createCliDriver,
+} from './driver-cli.mjs';
 import { createHttpDriver } from './driver-http.mjs';
 
 async function makeTempRoot() {
@@ -1015,6 +1025,283 @@ test('config: bootErrorCodes extracts the unique signature of the LAST boot segm
     );
     const codes = await bootErrorCodes(root, logRel);
     assert.deepEqual(codes, ['nop.err.api.config.var-convert-to-type-fail']);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// WI12: cli convert / gen-migration channel + declarative step bindings.
+// ---------------------------------------------------------------------------
+
+test('WI12: bindStepParams merges bound values from strictly earlier step outputs', () => {
+  const outputs = { save: { body: { data: { id: 'abc-123' } } } };
+  const bound = bindStepParams(
+    {
+      id: 'get',
+      input: { params: {} },
+      bindings: { 'query.id': { step: 'save', pointer: '/body/data/id' } },
+    },
+    outputs,
+  );
+  assert.equal(bound.input.params['query.id'], 'abc-123');
+  // no bindings: the step passes through untouched
+  const plain = { id: 's', input: { params: { x: 1 } } };
+  assert.equal(bindStepParams(plain, outputs), plain);
+  // missing source step is loud
+  assert.throws(
+    () => bindStepParams({ id: 'g', input: {}, bindings: { k: { step: 'nope', pointer: '/v' } } }, outputs),
+    /not available/,
+  );
+  // unresolved pointer is loud
+  assert.throws(
+    () => bindStepParams({ id: 'g', input: {}, bindings: { k: { step: 'save', pointer: '/body/none' } } }, outputs),
+    /not found in output/,
+  );
+});
+
+test('WI12: http driver merges query.<name> and body.<dotted> bound params into the envelope', async () => {
+  const sent = [];
+  const driver = createHttpDriver({
+    baseUrl: 'http://127.0.0.1:8080',
+    fetchImpl: async (url, init) => {
+      sent.push({ url: String(url), body: init.body });
+      return { status: 200, headers: { get: () => 'application/json' }, text: async () => '{"ok":true}' };
+    },
+  });
+  const root = await makeTempRoot();
+  try {
+    const inputDir = path.join(root, 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(
+      path.join(inputDir, 'get.json'),
+      `${JSON.stringify({ method: 'GET', path: '/r/Demo__get' })}\n`,
+      'utf8',
+    );
+    await writeFile(
+      path.join(inputDir, 'update.json'),
+      `${JSON.stringify({ method: 'POST', path: '/r/Demo__update', body: { data: { nickName: 'x' } } })}\n`,
+      'utf8',
+    );
+    await driver.runStep({
+      caseDir: root,
+      step: { id: 'get', input: { root: 'input', entry: 'get.json', params: { 'query.id': 'id-9' } } },
+      context: {},
+    });
+    assert.equal(sent[0].url, 'http://127.0.0.1:8080/r/Demo__get?id=id-9');
+    await driver.runStep({
+      caseDir: root,
+      step: {
+        id: 'update',
+        input: { root: 'input', entry: 'update.json', params: { 'body.data.id': 'id-9' } },
+      },
+      context: {},
+    });
+    assert.deepEqual(JSON.parse(sent[1].body), { data: { nickName: 'x', id: 'id-9' } });
+    // unsupported bound key shape is a loud contract violation
+    await assert.rejects(
+      () =>
+        driver.runStep({
+          caseDir: root,
+          step: { id: 'get', input: { root: 'input', entry: 'get.json', params: { weird: 'v' } } },
+          context: {},
+        }),
+      /unsupported bound param key/,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI12: resolveNopCliJar picks the highest sorted quarkus nop-cli jar; pin fingerprints bytes', async () => {
+  const rd = async () => [
+    'nop-cli-2.0.0-BETA.2.jar',
+    'nop-cli-2.0.0-BETA.1.jar',
+    'nop-cli-2.0.0-BETA.1-sources.jar',
+    'original-nop-cli-2.0.0-BETA.1.jar',
+  ];
+  assert.equal(await resolveNopCliJar('/nop', rd), 'nop-runner/nop-cli/target/nop-cli-2.0.0-BETA.2.jar');
+  await assert.rejects(() => resolveNopCliJar('/nop', async () => ['readme.txt']), /no nop-cli/);
+  await assert.rejects(() => resolveNopCliJar('/nop', async () => { throw new Error('missing'); }), /target directory missing/);
+
+  const { createHash } = await import('crypto');
+  const root = await makeTempRoot();
+  try {
+    const target = path.join(root, 'nop-runner/nop-cli/target');
+    await mkdir(target, { recursive: true });
+    const bytes = Buffer.from('quarkus-jar-bytes');
+    await writeFile(path.join(target, 'nop-cli-2.0.0-BETA.1.jar'), bytes);
+    const pin = await nopCliJarPin(root);
+    assert.equal(pin.path, 'nop-runner/nop-cli/target/nop-cli-2.0.0-BETA.1.jar');
+    assert.equal(pin.sha256, createHash('sha256').update(bytes).digest('hex'));
+    assert.equal(nopCliJarPinMismatch({ nopCliJar: pin }, pin), null);
+    assert.match(nopCliJarPinMismatch({ nopCliJar: pin }, { ...pin, sha256: 'f'.repeat(64) }), /oracle untrusted/);
+    assert.match(nopCliJarPinMismatch({ nopCliJar: pin }, null), /oracle untrusted/);
+    assert.equal(nopCliJarPinMismatch({}, pin), null);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI12: parseErrorMessage keeps only line-anchored exception signatures', () => {
+  const combined = [
+    '07:46:19.568 [main] INFO io.nop.core.initialize.CoreInitialization -- x',
+    'java.lang.IllegalArgumentException: unsupported transformation from xdef to json',
+    '\tat io.nop.kernel.cli.commands.KernelCliConvertCommand.call(KernelCliConvertCommand.java:41)',
+    '2026-12-27 07:49:44,289 ERROR [io.nop.core.exceptions.ErrorMessageManager] (main) nop.build-error-message: io.nop.api.core.exceptions.NopException: NopException[seq=1,...file:/abs/path...]',
+  ].join('\n');
+  assert.equal(parseErrorMessage(combined), 'java.lang.IllegalArgumentException: unsupported transformation from xdef to json');
+  assert.equal(parseErrorMessage('no exception line here'), null);
+});
+
+test('WI12: cli.convert runs in the work root and captures the produced artifact', async () => {
+  const root = await makeTempRoot();
+  try {
+    const target = path.join(root, 'nop-kernel/nop-kernel-cli/target');
+    await mkdir(target, { recursive: true });
+    await writeFile(path.join(target, 'nop-kernel-cli-2.0.0-SNAPSHOT.jar'), Buffer.from('jar'));
+    const inputDir = path.join(root, 'case', 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(path.join(inputDir, 'demo.record-mappings.xml'), '<definitions/>\n', 'utf8');
+    const seen = [];
+    const driver = createCliDriver({
+      nopDir: root,
+      execFileImpl: async (javaBin, args, opts) => {
+        seen.push({ javaBin, args, cwd: opts.cwd });
+        const out = args[args.indexOf('-o') + 1];
+        await mkdir(path.dirname(out), { recursive: true });
+        await writeFile(out, 'yaml-artifact-bytes\n', 'utf8');
+        return { stdout: 'some log\n', stderr: '' };
+      },
+    });
+    const out = await driver.runStep({
+      caseDir: path.join(root, 'case'),
+      caseId: 'cli:convert#record-mapping-xml-to-yaml',
+      step: {
+        id: 'convert',
+        action: 'cli.convert',
+        input: { root: 'input', entry: 'demo.record-mappings.xml', params: { to: 'out.record-mappings.yaml' } },
+      },
+      context: {},
+    });
+    assert.deepEqual(out, {
+      exitCode: 0,
+      errorMessage: null,
+      errorCodes: [],
+      outputs: [{ file: 'out.record-mappings.yaml', sha256: out.outputs[0].sha256, text: 'yaml-artifact-bytes\n' }],
+    });
+    assert.ok(seen[0].args.includes('convert'));
+    assert.ok(seen[0].args.some((a) => String(a).endsWith('demo.record-mappings.xml')));
+    // work root is cleaned up after the run
+    const workRoot = path.join(root, '_tmp/nop-compat-record', safeCaseDirName('cli:convert#record-mapping-xml-to-yaml'));
+    await assert.rejects(() => readdir(workRoot), /ENOENT/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI12: cli.convert failure shape keeps nonzero exit and deterministic errorMessage', async () => {
+  const root = await makeTempRoot();
+  try {
+    const target = path.join(root, 'nop-kernel/nop-kernel-cli/target');
+    await mkdir(target, { recursive: true });
+    await writeFile(path.join(target, 'nop-kernel-cli-2.0.0-SNAPSHOT.jar'), Buffer.from('jar'));
+    const inputDir = path.join(root, 'case', 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(path.join(inputDir, 'code-semantics.xdef'), '<x/>\n', 'utf8');
+    const driver = createCliDriver({
+      nopDir: root,
+      execFileImpl: async () => {
+        const e = new Error('exit 1');
+        e.code = 1;
+        e.stdout = 'java.lang.IllegalArgumentException: unsupported transformation from xdef to json\n';
+        e.stderr = '';
+        throw e;
+      },
+    });
+    const out = await driver.runStep({
+      caseDir: path.join(root, 'case'),
+      caseId: 'cli:convert#error-unsupported-target-format',
+      step: {
+        id: 'convert',
+        action: 'cli.convert',
+        input: { root: 'input', entry: 'code-semantics.xdef', params: { to: 'out.json' } },
+      },
+      context: {},
+    });
+    assert.equal(out.exitCode, 1);
+    assert.equal(out.errorMessage, 'java.lang.IllegalArgumentException: unsupported transformation from xdef to json');
+    assert.deepEqual(out.outputs, []);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI12: cli.genmigration composes gen-migration args and pins old/new inputs', async () => {
+  const root = await makeTempRoot();
+  try {
+    const nopTarget = path.join(root, 'nop-runner/nop-cli/target');
+    await mkdir(nopTarget, { recursive: true });
+    await writeFile(path.join(nopTarget, 'nop-cli-2.0.0-BETA.1.jar'), Buffer.from('quarkus-jar'));
+    const inputDir = path.join(root, 'case', 'input');
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(path.join(inputDir, 'old.orm.xml'), '<orm/>\n', 'utf8');
+    await writeFile(path.join(inputDir, 'new.orm.xml'), '<orm/>\n', 'utf8');
+    const seen = [];
+    const driver = createCliDriver({
+      nopDir: root,
+      execFileImpl: async (javaBin, args) => {
+        seen.push(args);
+        const out = args[args.indexOf('-f') + 1];
+        await mkdir(path.dirname(out), { recursive: true });
+        await writeFile(out, '<migration version="wi12-0.5.0"/>\n', 'utf8');
+        return { stdout: '', stderr: '' };
+      },
+    });
+    const out = await driver.runStep({
+      caseDir: path.join(root, 'case'),
+      caseId: 'cli:db-migration#orm-diff-add-column',
+      step: {
+        id: 'gen-migration',
+        action: 'cli.genmigration',
+        input: {
+          root: 'input',
+          entry: 'old.orm.xml',
+          params: { old: 'old.orm.xml', new: 'new.orm.xml', version: 'wi12-0.5.0' },
+        },
+      },
+      context: {},
+    });
+    assert.equal(out.exitCode, 0);
+    assert.deepEqual(out.outputs.map((o) => o.file), ['migration.xml']);
+    const args = seen[0];
+    assert.equal(args[args.indexOf('-v') + 1], 'wi12-0.5.0');
+    assert.ok(args.some((a) => String(a).endsWith('old.orm.xml')));
+    assert.ok(args.some((a) => String(a).endsWith('new.orm.xml')));
+    // params.old outside the copied input set is loud
+    await assert.rejects(
+      () =>
+        driver.runStep({
+          caseDir: path.join(root, 'case'),
+          caseId: 'cli:db-migration#orm-diff-add-column',
+          step: {
+            id: 'gen-migration',
+            action: 'cli.genmigration',
+            input: {
+              root: 'input',
+              entry: 'old.orm.xml',
+              params: {
+                old: 'elsewhere.orm.xml',
+                new: 'new.orm.xml',
+                version: 'v',
+                files: ['old.orm.xml', 'new.orm.xml'],
+              },
+            },
+          },
+          context: {},
+        }),
+      /must be one of the copied input files/,
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

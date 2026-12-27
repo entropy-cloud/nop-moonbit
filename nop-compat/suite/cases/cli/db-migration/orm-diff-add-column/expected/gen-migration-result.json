@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "errorMessage": null,
+  "errorCodes": [],
+  "outputs": [
+    {
+      "file": "migration.xml",
+      "sha256": "e0d5047e493ef237aa8c7e175b48f92321aa6b30e80b600ac4ce947576e0dc36",
+      "text": "<migration author=\"gen-migration\" description=\"generated from ORM model diff; human review required\"\n           version=\"wi12-0.5.0\" x:schema=\"/nop/schema/db-migration/migration.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n    <changeset>\n        <addColumn id=\"gen-add-column-sys_user-EMAIL\" tableName=\"sys_user\">\n            <columns>\n                <column name=\"EMAIL\" size=\"64\" type=\"VARCHAR\"/>\n            </columns>\n        </addColumn>\n        <addColumn id=\"gen-add-column-sys_customer-EMAIL\" tableName=\"sys_customer\">\n            <columns>\n                <column name=\"EMAIL\" size=\"64\" type=\"VARCHAR\"/>\n            </columns>\n        </addColumn>\n    </changeset>\n    <properties/>\n</migration>"
+    }
+  ]
+}

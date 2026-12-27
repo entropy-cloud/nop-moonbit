@@ -10,7 +10,7 @@
 
 ## 当前状态
 
-**当前基线（WI11）**：`suite/suite.json` **v0.4.0**（38 active case：dsl/xdef 4 + xdsl 2 + xmeta 2 + xpl 3、graphql/Query 7、http/REST 9、rpc/jsonrpc 5、config/bootstrap 4；11 份 driver 契约：dsl xdef/xdsl/xmeta/xlang/xpl/orm/api-model、graphql/Query、http/REST、rpc/jsonrpc、config/bootstrap（rpc/px 口径记于 WI9 日志，未注册 contract 条目）；digest `d3da39c6…`）；recorder 四驱动通道（cli/http/rpc→http、**config → config driver：boot 脚本 + 探活/签名，profile.config override 组分批 boot**）；`nop-record-verify` 38 case 全 pass（Nop commit `fbfa9a25aa06`）；MoonBit adapter 38 case 全部 not-run(missing-capability) 测试固化（runner_tests.mbt）。
+**当前基线（WI12）**：`suite/suite.json` **v0.5.0**（48 active case：dsl/xdef 4 + xdsl 2 + xmeta 2 + xpl 3、graphql/Query 7、http/REST 9、rpc/jsonrpc 5、config/bootstrap 4、cli/convert 4 + cli/db-migration 1、storage/entity-storage 5；14 份 driver 契约：dsl xdef/xdsl/xmeta/xlang/xpl/orm/api-model、graphql/Query、http/REST、rpc/jsonrpc、config/bootstrap、cli/convert、cli/db-migration、storage/entity-storage（rpc/px 口径记于 WI9 日志，未注册 contract 条目）；digest `598e7ce13099b1ebe1c73918aa5f4984525069953301d41b09db0ab2eb315d9f`）；recorder 通道（cli/http/rpc→http、config→config driver、**cli convert/genmigration → cli driver 双 jar pin（kernel-cli + quarkus nop-cli）、storage → http 通道 + 单 case 有序步骤 declarative bindings（query./body./bearer params 形态）**）；`nop-record-verify` 48 case 全 pass（Nop commit `799ecd1e4fc9`）；MoonBit adapter 48 case 全部 not-run(missing-capability) 测试固化（runner_tests.mbt）。
 - 套件格式 v1 已冻结：`suite/schema/{suite-1,case-1,report-1}.json`（JSON Schema draft-07 规范文档）、`suite/suite.json`（v0.1.1，surface 全集、comparator 目录、2 个 driver 契约条目、cases 注册清单、`suite.json` 内容摘要）、孵化期校验器 `tools/validate-suite.mjs`（严格 JSON 诊断 + 结构/ID/路径/摘要校验 + `--test` 自测）已落地；runner 核心（M1-WI3）已落地：`runner/` 单包 MoonBit 实现（suite/case 解析校验、四 comparator 含词面精确数值、8 类断言 + JSON Pointer、report 模型、driver/FsReader SPI、embed 表装载校验，57 例四后端单测，含 WI4 首批 2 case 的 not-run(missing-capability) 行为固化）+ `tools/embed-suite.mjs` 生成器；孵化期 Nop 参考 record/verify 工具（M1-WI4）已落地：`recorder/nop/`（record 只写 staging、verify 只读跑 Nop 基线，操作手册见其 README）；首批 2 个 active case 已落位：`dsl:xdef#extends-basic`、`graphql:Query#introspection-auth-gate`（Nop 基线 verify 全 pass；MoonBit adapter 侧按 WI4 裁决为 not-run(missing-capability)，归后续 roadmap 实现能力）。
 - 设计/契约：见 `docs/architecture/nop-compat-suite.md`（格式、子模块/目录、record/verify、迁移）。
 - 兼容范围：`docs/architecture/nop-compatibility-scope.md`。
@@ -23,11 +23,11 @@
 ```text
 nop-compat/
 ├── README.md       # 本文件
-├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：suite.json v0.4.0、schema/{suite-1,case-1,report-1}.json、38 个 active case + 11 份 driver 契约已落位
+├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：suite.json v0.5.0、schema/{suite-1,case-1,report-1}.json、48 个 active case + 14 份 driver 契约已落位
 │   ├── schema/     # JSON Schema draft-07 规范文档（WI2 冻结：suite/case/report）
-│   ├── drivers/    # per-surface/feature driver 语义契约（dsl 7 份、graphql/Query、http/REST、rpc 2 份、config/bootstrap 已落位；storage/format/protocol 归 WI12+/WI14）
+│   ├── drivers/    # per-surface/feature driver 语义契约（dsl 7 份、graphql/Query、http/REST、rpc 2 份、config/bootstrap、cli/convert、cli/db-migration、storage/entity-storage 已落位；format/protocol 归 WI14+）
 │   ├── inventories/ # 固定 Nop commit 内置模型/DSL 全量清单（WI14 交付）
-│   ├── cases/      # active cases 区（dsl/{xdef,xdsl,xmeta,xpl}、graphql/Query、http/REST、rpc/jsonrpc、config/bootstrap）
+│   ├── cases/      # active cases 区（dsl/{xdef,xdsl,xmeta,xpl}、graphql/Query、http/REST、rpc/jsonrpc、config/bootstrap、cli/{convert,db-migration}、storage/entity-storage）
 │   └── templates/case/ # 新 case 空白模板区（格式指针已更新，模板实体按需复制手写）
 ├── tools/          # 孵化期套件校验工具（validate-suite 校验器 + embed-suite 表生成器 + 自测；不随语料迁入 Nop，见其 README）
 ├── runner/         # MoonBit 侧 suite runner 核心（解析/comparator/断言/report/SPI/embed 校验已落地；外部边界 adapter 归后续 WI；首批 case 为 not-run(missing-capability) 固化；不随 corpus 迁入 Nop）

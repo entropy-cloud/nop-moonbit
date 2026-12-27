@@ -1,0 +1,32 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "cli:convert#record-mapping-yaml-to-xml",
+  "title": "nop-kernel-cli convert renders a real record-mappings model from YAML form back to XML form",
+  "surface": "cli",
+  "feature": "convert",
+  "scenario": "record-mapping-yaml-to-xml",
+  "steps": [
+    {
+      "id": "convert",
+      "action": "cli.convert",
+      "input": {
+        "root": "input",
+        "entry": "demo.record-mappings.yaml",
+        "params": {
+          "to": "out.record-mappings.xml"
+        }
+      },
+      "expected": {
+        "file": "expected/convert-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 0 },
+        { "type": "json-pointer-equals", "pointer": "/errorMessage", "value": null },
+        { "type": "array-length", "pointer": "/outputs", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/outputs/0/file", "value": "out.record-mappings.xml" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "storage:entity-storage#save-dict-option-violation",
+  "title": "saving a NopAuthUser with out-of-dictionary gender 99 is rejected with nop.err.biz.invalid-dict-option",
+  "surface": "storage",
+  "feature": "entity-storage",
+  "scenario": "save-dict-option-violation",
+  "steps": [
+    {
+      "id": "save",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "01-save.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/01-save-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 500 },
+        { "type": "json-pointer-equals", "pointer": "/body/code", "value": "nop.err.biz.invalid-dict-option" },
+        { "type": "json-pointer-equals", "pointer": "/body/msg", "value": "非法的字典项:99" }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {}
+  }
+}

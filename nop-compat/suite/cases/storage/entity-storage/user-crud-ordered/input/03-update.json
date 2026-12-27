@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/r/NopAuthUser__update",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "data": {
+      "nickName": "WI12Crud-updated"
+    }
+  }
+}

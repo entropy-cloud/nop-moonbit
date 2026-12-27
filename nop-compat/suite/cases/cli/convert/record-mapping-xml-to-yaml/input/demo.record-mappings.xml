@@ -1,0 +1,229 @@
+<definitions x:schema="/nop/schema/record/record-mappings.xdef" xmlns:x="/nop/schema/xdsl.xdef" x:dump="true">
+
+    <x:post-extends>
+        <record-mapping-gen:GenReverseMappings
+                xpl:lib="/nop/record/xlib/record-mapping-gen.xlib"/>
+    </x:post-extends>
+
+    <mapping name="Type1_to_Type2">
+        <fields>
+            <field from="field1" mandatory="true" name="base.name1">
+                <schema stdDomain="xml-name"/>
+            </field>
+            <field from="sub.field2" mandatory="true" name="ext.name2">
+                <schema/>
+            </field>
+            <field defaultValue="123" from="sub.field3" mandatory="true" name="ext.name3" type="Integer">
+                <schema/>
+            </field>
+            <field from="field4" name="name4">
+                <schema/>
+            </field>
+            <field from="listB" itemMapping="Item_to_Test" name="listA">
+                <schema/>
+            </field>
+            <field from="mapB" itemMapping="Item_to_Test" name="mapA">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="PatternFieldTest">
+        <patternFields>
+            <patternField id="user_age_pattern" fromPattern="user_age" to="age"/>
+            <patternField id="user_name_pattern" fromPattern="user_{name}" to="name"/>
+            <patternField id="item_code_pattern" fromPattern="item_{code}" to="code"/>
+            <patternField id="data_field_pattern" fromPattern="data_{field}" to="${field}"/>
+            <patternField id="ignore_pattern" fromPattern="temp_*" ignore="true"/>
+            <patternField id="default_pattern" fromPattern="*" to="anyField"/>
+        </patternFields>
+    </mapping>
+    
+    <!-- Test for to expression evaluation with variable interpolation -->
+    <mapping name="PatternFieldTestWithToExpression">
+        <patternFields>
+            <patternField id="user_prop_pattern" fromPattern="user.{prop}" to="${prop}"/>
+        </patternFields>
+    </mapping>
+    
+    <!-- Test for nested object mapping -->
+    <mapping name="PatternFieldTestWithNested">
+        <patternFields>
+            <patternField id="nested_pattern" fromPattern="{field}" to="user.${field}">
+            </patternField>
+        </patternFields>
+    </mapping>
+
+    <mapping name="PatternFieldTestWithWhen">
+        <patternFields>
+            <patternField id="when_pattern" fromPattern="data_{field}" to="${field}">
+                <when><![CDATA[source[sourceFieldName] != null]]></when>
+            </patternField>
+        </patternFields>
+    </mapping>
+
+    <mapping name="PatternFieldTestWithVirtual">
+        <patternFields>
+            <patternField id="total_virtual" to="${'total'}">
+                <computeExpr>source.amount * source.price</computeExpr>
+            </patternField>
+        </patternFields>
+    </mapping>
+
+    <mapping name="Item_to_Test">
+        <fields>
+            <field from="c" mandatory="true" name="a">
+                <schema/>
+            </field>
+            <field from="d" mandatory="true" name="b">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="ItemPass_to_Test">
+        <fields>
+            <field from="c" name="c">
+                <schema/>
+            </field>
+            <field from="d" name="d">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="DictFieldTest">
+        <fields>
+            <field from="status" name="status">
+                <schema dict="test-status"/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="FlattenToTest">
+        <fields>
+            <field from="listB" flattenTo="true" itemMapping="Item_to_Test" name="listA">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="FlattenRoundTripTest">
+        <fields>
+            <field from="items" flattenFrom="true" flattenTo="true" itemMapping="ItemPass_to_Test" name="items">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="NewItemExprTest">
+        <fields>
+            <field from="items" itemMapping="EmptyItemMapping" name="items">
+                <schema/>
+                <newItemExpr>target != null</newItemExpr>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="EmptyItemMapping">
+        <fields/>
+    </mapping>
+
+    <mapping name="IgnoreWhenEmptyNestedTest">
+        <fields>
+            <field from="nested" ignoreWhenEmpty="true" mapping="NestedMapping" name="nested">
+                <schema/>
+            </field>
+            <field from="mandatoryNested" ignoreWhenEmpty="true" mandatory="true" mapping="NestedMapping" name="mandatoryNested">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="NestedMapping">
+        <fields>
+            <field from="x" name="x">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="MdWhenFalseTest">
+        <fields>
+            <field from="name" mandatory="true" name="name">
+                <schema/>
+            </field>
+            <field from="status" mandatory="true" name="status">
+                <schema/>
+                <when>false</when>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="MdNullFieldTest">
+        <fields>
+            <field from="name" mandatory="true" name="name">
+                <schema/>
+            </field>
+            <field from="desc" name="desc">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="MdIgnoreUnknownTest">
+        <fields>
+            <field from="name" mandatory="true" name="name">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="MdIgnoreUnknownTestLoose" ignoreUnknownFields="true">
+        <fields>
+            <field from="name" mandatory="true" name="name">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="PatternFieldDefaultTest">
+        <patternFields>
+            <patternField defaultValue="0" fromPattern="user_age" id="user_age_pattern_default" to="age" type="Integer"/>
+        </patternFields>
+    </mapping>
+
+    <mapping name="PatternWithPathFieldTest">
+        <fields>
+            <field from="sub.field2" mandatory="true" name="ext.name2">
+                <schema/>
+            </field>
+        </fields>
+        <patternFields>
+            <patternField fromPattern="sub*" id="sub_pattern" to="anyField"/>
+        </patternFields>
+    </mapping>
+
+    <mapping name="RevGenTestSource_to_RevGenTestTarget">
+        <fields>
+            <field from="flatIn" flattenFrom="true" itemMapping="ItemPass_to_Test" name="flatOut">
+                <schema/>
+            </field>
+            <field defaultValue="123" from="plain" keyProp="name" name="mapped" type="Integer" varName="v" virtual="true">
+                <schema/>
+            </field>
+            <field flattenTo="true" from="deep" itemMapping="ItemPass_to_Test" name="deepOut">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+    <mapping name="MdSectionSetTest">
+        <fields>
+            <field from="items" itemMapping="ItemPass_to_Test" name="items">
+                <schema/>
+            </field>
+        </fields>
+    </mapping>
+
+</definitions>

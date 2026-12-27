@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "0.4.0",
+  "suiteVersion": "0.5.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -74,6 +74,21 @@
       "surface": "rpc",
       "feature": "jsonrpc",
       "contract": "drivers/rpc/jsonrpc.md"
+    },
+    {
+      "surface": "cli",
+      "feature": "convert",
+      "contract": "drivers/cli/convert.md"
+    },
+    {
+      "surface": "cli",
+      "feature": "db-migration",
+      "contract": "drivers/cli/db-migration.md"
+    },
+    {
+      "surface": "storage",
+      "feature": "entity-storage",
+      "contract": "drivers/storage/entity-storage.md"
     }
   ],
   "cases": [
@@ -228,7 +243,47 @@
     {
       "id": "config:bootstrap#error-invalid-integer-runtime",
       "path": "cases/config/bootstrap/error-invalid-integer-runtime"
+    },
+    {
+      "id": "cli:convert#record-mapping-xml-to-yaml",
+      "path": "cases/cli/convert/record-mapping-xml-to-yaml"
+    },
+    {
+      "id": "cli:convert#record-mapping-yaml-to-xml",
+      "path": "cases/cli/convert/record-mapping-yaml-to-xml"
+    },
+    {
+      "id": "cli:convert#dict-yaml-to-xml",
+      "path": "cases/cli/convert/dict-yaml-to-xml"
+    },
+    {
+      "id": "cli:convert#error-unsupported-target-format",
+      "path": "cases/cli/convert/error-unsupported-target-format"
+    },
+    {
+      "id": "cli:db-migration#orm-diff-add-column",
+      "path": "cases/cli/db-migration/orm-diff-add-column"
+    },
+    {
+      "id": "storage:entity-storage#user-crud-ordered",
+      "path": "cases/storage/entity-storage/user-crud-ordered"
+    },
+    {
+      "id": "storage:entity-storage#user-save-duplicate-key",
+      "path": "cases/storage/entity-storage/user-save-duplicate-key"
+    },
+    {
+      "id": "storage:entity-storage#save-dict-option-violation",
+      "path": "cases/storage/entity-storage/save-dict-option-violation"
+    },
+    {
+      "id": "storage:entity-storage#save-mandatory-prop-null",
+      "path": "cases/storage/entity-storage/save-mandatory-prop-null"
+    },
+    {
+      "id": "storage:entity-storage#password-policy-rejection",
+      "path": "cases/storage/entity-storage/password-policy-rejection"
     }
   ],
-  "suiteDigest": "d3da39c6b338a838d00f2086c487554d20835788648f04527d5b17abd6c0a870"
+  "suiteDigest": "4343e8559aea4c99e9dbc129b2a9e8e6d8fcdfa3dfecc7a284c263b02199e89e"
 }

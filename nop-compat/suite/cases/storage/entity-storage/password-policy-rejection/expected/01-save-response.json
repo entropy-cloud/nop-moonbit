@@ -1,0 +1,12 @@
+{
+  "status": 500,
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "bizFatal": false,
+    "code": "nop.err.auth.password-contains-too-few-special-char",
+    "msg": "密码必须包含至少1特殊字符",
+    "status": -1
+  }
+}

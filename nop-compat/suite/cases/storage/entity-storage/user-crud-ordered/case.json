@@ -1,0 +1,148 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "storage:entity-storage#user-crud-ordered",
+  "title": "ordered create-get-update-delete-get sequence on NopAuthUser over /r/ within one boot, final get rejects the deleted id",
+  "surface": "storage",
+  "feature": "entity-storage",
+  "scenario": "user-crud-ordered",
+  "steps": [
+    {
+      "id": "save",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "01-save.json",
+        "params": {}
+      },
+      "expected": {
+        "file": "expected/01-save-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/userName", "value": "wi12cs-crud" },
+        { "type": "json-pointer-equals", "pointer": "/body/status", "value": 0 }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "get",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "02-get.json",
+        "params": {}
+      },
+      "bindings": {
+        "query.id": { "step": "save", "pointer": "/body/data/id" }
+      },
+      "expected": {
+        "file": "expected/02-get-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/userName", "value": "wi12cs-crud" },
+        { "type": "json-pointer-equals", "pointer": "/body/data/nickName", "value": "WI12Crud" }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "update",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "03-update.json",
+        "params": {}
+      },
+      "bindings": {
+        "body.data.id": { "step": "save", "pointer": "/body/data/id" }
+      },
+      "expected": {
+        "file": "expected/03-update-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/nickName", "value": "WI12Crud-updated" },
+        { "type": "json-pointer-equals", "pointer": "/body/data/version", "value": 1 }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "get-after-update",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "04-get-after-update.json",
+        "params": {}
+      },
+      "bindings": {
+        "query.id": { "step": "save", "pointer": "/body/data/id" }
+      },
+      "expected": {
+        "file": "expected/04-get-after-update-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data/nickName", "value": "WI12Crud-updated" },
+        { "type": "json-pointer-equals", "pointer": "/body/data/version", "value": 1 }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "delete",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "05-delete.json",
+        "params": {}
+      },
+      "bindings": {
+        "query.id": { "step": "save", "pointer": "/body/data/id" }
+      },
+      "expected": {
+        "file": "expected/05-delete-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 200 },
+        { "type": "json-pointer-equals", "pointer": "/body/data", "value": true }
+      ],
+      "codeChecks": []
+    },
+    {
+      "id": "get-after-delete",
+      "action": "http.request",
+      "input": {
+        "root": "input",
+        "entry": "06-get-after-delete.json",
+        "params": {}
+      },
+      "bindings": {
+        "query.id": { "step": "save", "pointer": "/body/data/id" }
+      },
+      "expected": {
+        "file": "expected/06-get-after-delete-response.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "http-status", "value": 500 },
+        { "type": "json-pointer-equals", "pointer": "/body/code", "value": "nop.err.dao.unknown-entity" }
+      ],
+      "codeChecks": []
+    }
+  ],
+  "profile": {
+    "login": {},
+    "excludePointers": [
+      "/body/data/id",
+      "/body/data/userId",
+      "/body/data/openId",
+      "/body/data/createTime",
+      "/body/data/updateTime",
+      "/body/msg"
+    ]
+  }
+}
