@@ -126,7 +126,18 @@ Java 生态最不能直译的部分：
 - [ ] 有 Java 测试的模块，先把测试用例改写成 `moon test`（golden 对照）。
 - [ ] 并发/IO 部分单独设计，不逐行翻译。
 
-## 8. 证据
+## 8. 跨语言 golden 语料消费（verify-only adapter）
+
+消费权威侧（如 Java 仓）录制并冻结的 golden 语料做跨语言比对时：
+
+- **MoonBit 侧只读**：adapter/runner 只实现 load + compare 面；record（写 expected）面只存在于权威侧。消费方代码既出题又判卷，测试退化为自证。
+- **镜像钉死版本**：本仓镜像注明来源 commit/digest，文档声明 canonical 位置（未合并时给出权威分支与重开条件）；不做第二权威，语料修正一律回权威侧重录后重新镜像，不在镜像上就地编辑。
+- **同步走守卫**：digest 锁定 + 守卫脚本族（见 [03-engineering/testing.md](../03-engineering/testing.md) §8 derive-embed-assert-gate），不靠人肉同步多点引用。
+- **发现问题走 issue/上游**，不改本地副本。
+
+落地实例：`nop-compat`（recorder 为 record 面、adapter/runner 为 verify 面、digest 以 `check-digest-consistency.mjs` 守卫门禁所指 live digest 为准，当前 `bbd87ae8…` 锁定），设计见 `docs/architecture/nop-compat-suite.md`；教训背景见 `docs/lessons/07-golden-corpus-verify-only-consumer.md`。
+
+## 9. 证据
 
 - MoonBit 规则：`docs/architecture/moonbit-dev-guide.md`
 - 可见性/包：`~/ai/moonbit/official/moonbit-docs/next/language/packages.md`

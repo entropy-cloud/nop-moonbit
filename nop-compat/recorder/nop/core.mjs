@@ -557,7 +557,7 @@ export async function verifyCase(caseInfo, driver, context) {
 // cannot be enforced and is NOT an error (documented in the README).
 // ---------------------------------------------------------------------------
 
-// Load staging/<safe-case-id>/record-meta.json, or null when absent/unreadable.
+// Load staging/<safe-case-id>/record-meta.json, or null when absent (ENOENT).
 // F-2 (WI16): only an ABSENT record-meta is a legal no-pin exemption
 // (ENOENT → null). Any other read failure or a corrupt JSON payload is LOUD:
 // loadRecordMeta throws, and callers surface it as a case error — the H-4

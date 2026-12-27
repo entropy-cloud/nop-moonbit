@@ -1,8 +1,8 @@
 {
   "schema": "nop-compat-inventory/1",
-  "pinnedCommit": "74cb4db6c17f93c02c6016001fd26a62fda11585",
+  "pinnedCommit": "5b0e96ca2489a6df411fd9bd87d782e1d67149e2",
   "nopDir": "../nop-entropy-wt/nop-entropy-master",
-  "generatedAt": "2026-12-27T09:02:04.085Z",
+  "generatedAt": "2026-12-27T17:23:43.028Z",
   "caliber": {
     "builtinBoundary": "every regular file under a `_vfs` path segment of the pinned Nop worktree (src/test `_vfs` fixtures and target/_tmp resource copies included; non-_vfs resources excluded)",
     "familyRule": "curated extension map (orm/xdef/xmeta/xbiz/xdsl-family/dict/double-extension xml families); semantic yaml suffix tokens (amis-page/prompt/i18n/flux); fallback by plain extension",
@@ -51,7 +51,7 @@
     },
     {
       "family": "asset-other",
-      "count": 651
+      "count": 648
     },
     {
       "family": "asset-properties",
@@ -67,7 +67,7 @@
     },
     {
       "family": "asset-txt",
-      "count": 31
+      "count": 28
     },
     {
       "family": "asset-xlsx",
@@ -75,7 +75,7 @@
     },
     {
       "family": "beans",
-      "count": 537
+      "count": 529
     },
     {
       "family": "data-auth",
@@ -83,11 +83,11 @@
     },
     {
       "family": "dialect",
-      "count": 60
+      "count": 42
     },
     {
       "family": "dict",
-      "count": 329
+      "count": 311
     },
     {
       "family": "flux",
@@ -95,7 +95,7 @@
     },
     {
       "family": "i18n",
-      "count": 254
+      "count": 252
     },
     {
       "family": "json-config",
@@ -111,7 +111,7 @@
     },
     {
       "family": "orm",
-      "count": 166
+      "count": 162
     },
     {
       "family": "prompt",
@@ -123,7 +123,7 @@
     },
     {
       "family": "register-model",
-      "count": 116
+      "count": 105
     },
     {
       "family": "rule",
@@ -151,7 +151,7 @@
     },
     {
       "family": "xdef",
-      "count": 389
+      "count": 358
     },
     {
       "family": "xdoc",
@@ -167,7 +167,7 @@
     },
     {
       "family": "xlib",
-      "count": 186
+      "count": 171
     },
     {
       "family": "xmeta",
@@ -175,11 +175,11 @@
     },
     {
       "family": "xml-model",
-      "count": 609
+      "count": 582
     },
     {
       "family": "xpl",
-      "count": 197
+      "count": 191
     },
     {
       "family": "xpt",
@@ -191,7 +191,7 @@
     },
     {
       "family": "xtask",
-      "count": 8
+      "count": 6
     },
     {
       "family": "xwf",
@@ -199,7 +199,7 @@
     },
     {
       "family": "yaml-config",
-      "count": 111
+      "count": 99
     },
     {
       "family": "yml-config",
@@ -332,966 +332,6 @@
     }
   ],
   "items": [
-    {
-      "path": "_tmp/audit-wi4/rogue/cwd/_vfs/nop/code/beans/app-service.beans.xml",
-      "relPath": "nop/code/beans/app-service.beans.xml",
-      "family": "beans",
-      "sha256": "cab1e53c8a44aca86b3260dcc0148fe380e3ea4f88015ee5efd60a1dde2dbc0c"
-    },
-    {
-      "path": "_tmp/audit-wi4/rogue/cwd/src/main/resources/_vfs/nop/code/beans/app-service.beans.xml",
-      "relPath": "nop/code/beans/app-service.beans.xml",
-      "family": "beans",
-      "sha256": "cab1e53c8a44aca86b3260dcc0148fe380e3ea4f88015ee5efd60a1dde2dbc0c"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/active-status.dict.yaml",
-      "relPath": "dict/core/active-status.dict.yaml",
-      "family": "dict",
-      "sha256": "ac5136555f9fa1673a560d44fe6d5ce840bdab73bddb8e0bce23a8adeb1761b0"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/bool-flag.dict.yaml",
-      "relPath": "dict/core/bool-flag.dict.yaml",
-      "family": "dict",
-      "sha256": "42f62b13d0ff548fffac9dbfd0c77cba21445fbf0bdd0b6d5f17d64ab232a239"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/enabled-locale.dict.yaml",
-      "relPath": "dict/core/enabled-locale.dict.yaml",
-      "family": "dict",
-      "sha256": "bf07719979007cbaaffe458c0a7cbeaa488dbfd7639eeac790d3478176dc70d5"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/entity-relation-type.dict.yaml",
-      "relPath": "dict/core/entity-relation-type.dict.yaml",
-      "family": "dict",
-      "sha256": "8372d5882d97ff302c49e6d9c758e1becc060a26c920f4b9a0d22f8a14e3324a"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/filter-op.dict.yaml",
-      "relPath": "dict/core/filter-op.dict.yaml",
-      "family": "dict",
-      "sha256": "13707d2abc990f290af2db89100fce099218f69fab462656caa62ea60f3364fa"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/log-level.dict.yaml",
-      "relPath": "dict/core/log-level.dict.yaml",
-      "family": "dict",
-      "sha256": "5e56d945b654fb6bdc985badbf03929205c671ff39b172b107d11dc288afef7e"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/logic-operator.dict.yaml",
-      "relPath": "dict/core/logic-operator.dict.yaml",
-      "family": "dict",
-      "sha256": "852ec2696befaeff514ba2755c8aa6b5d2b84503fca267fd1a8c8ed15f25cea8"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/dict/core/simple-data-type.dict.yaml",
-      "relPath": "dict/core/simple-data-type.dict.yaml",
-      "family": "dict",
-      "sha256": "60be1bc6d1893056e85b6c9c915be377985691ecd7f9ea3e4025a9cd0f687ca2"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/i18n/en/nop-core.i18n.yaml",
-      "relPath": "i18n/en/nop-core.i18n.yaml",
-      "family": "i18n",
-      "sha256": "0f09f8cc3feb824b7e27270d33c5e336b13387fc86cf3b6b66a209ff4698c66a"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/nop/core/_module",
-      "relPath": "nop/core/_module",
-      "family": "asset-other",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/nop/core/app.module.yaml",
-      "relPath": "nop/core/app.module.yaml",
-      "family": "yaml-config",
-      "sha256": "b7ef30e65e5c7987c8a86e662fa2a528db855c392b93c2a32ce5d8262ea58699"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/nop/core/registry/table-validator.register-model.xml",
-      "relPath": "nop/core/registry/table-validator.register-model.xml",
-      "family": "register-model",
-      "sha256": "e8b1a2cf10aa1a940388d8dfef549416542c3072c062f45490d105557e4880f0"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/nop/core/registry/validator.register-model.xml",
-      "relPath": "nop/core/registry/validator.register-model.xml",
-      "family": "register-model",
-      "sha256": "d2bf54623112fe83f223c34ba5a3e80fa85093d4b7b2053dbfe87f2dbf8cf2dc"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/main/resources/_vfs/nop/core/xlib/file.xlib",
-      "relPath": "nop/core/xlib/file.xlib",
-      "family": "xlib",
-      "sha256": "665b2ffdff37bea7a29738d7eb22bf7aa28a5c57c611b9bbb9d1b54fc45910b1"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/_vfs/_delta/default/dict/core/enabled-locale.dict.yaml",
-      "relPath": "_delta/default/dict/core/enabled-locale.dict.yaml",
-      "family": "dict",
-      "sha256": "23c6099512b402e0bc7cf89733cac7af4651e1e046c6865e873ba29d19c556ed"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/_vfs/_tenant/2/test.txt",
-      "relPath": "_tenant/2/test.txt",
-      "family": "asset-txt",
-      "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/_vfs/dict/test/my.dict.yaml",
-      "relPath": "dict/test/my.dict.yaml",
-      "family": "dict",
-      "sha256": "ddffee162fa9dbab095b0783f7ff4307cbb8966ab7c6b354a622c8019f61c3f2"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/_vfs/i18n/en/test.i18n.yaml",
-      "relPath": "i18n/en/test.i18n.yaml",
-      "family": "i18n",
-      "sha256": "8da2a956938d128034849ec71c355310c5d49fb25d58029d26c362d0617ce7d2"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/_vfs/my.txt",
-      "relPath": "my.txt",
-      "family": "asset-txt",
-      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/_vfs/nop/test/app.module.yaml",
-      "relPath": "nop/test/app.module.yaml",
-      "family": "yaml-config",
-      "sha256": "525a0dab091b117b6e19a6c5220882793e3dd348dfc00d189e5c9ead604a8f18"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-core/src/test/resources/sub/_vfs/my.txt",
-      "relPath": "my.txt",
-      "family": "asset-txt",
-      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/dict/core/biz-var.dict.yaml",
-      "relPath": "dict/core/biz-var.dict.yaml",
-      "family": "dict",
-      "sha256": "e2b1091c785071121f2f2678d0e286ad134cdc0a03ba2b06f3d598929ad2899e"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/dict/core/java-type.dict.yaml",
-      "relPath": "dict/core/java-type.dict.yaml",
-      "family": "dict",
-      "sha256": "283a4c3f9f0f9a9bd0836a44222221e79845bce0568416c405854047b3d798d1"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/dict/core/std-data-type.dict.yaml",
-      "relPath": "dict/core/std-data-type.dict.yaml",
-      "family": "dict",
-      "sha256": "6b0e72166a11fd5d4cbb697510c03a7620be9e06d747d2e8d2cbf737d23277fe"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/dict/core/std-domain.dict.yaml",
-      "relPath": "dict/core/std-domain.dict.yaml",
-      "family": "dict",
-      "sha256": "64d63d5fcf16073a003fb67f3cf688e7f88c7f7a347a96311db533632d8e60a5"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/dict/core/std-query-method.dict.yaml",
-      "relPath": "dict/core/std-query-method.dict.yaml",
-      "family": "dict",
-      "sha256": "3d5e1c40845353235f0bc5487570e60df0226d4cae56178b065067a01a7c44b4"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/dict/core/std-sql-type.dict.yaml",
-      "relPath": "dict/core/std-sql-type.dict.yaml",
-      "family": "dict",
-      "sha256": "f6820a8384e0afb8a40d74f637a39f9b0a1547144d9402f3ce8f58ed034ee939"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/registry/dict.register-model.xml",
-      "relPath": "nop/core/registry/dict.register-model.xml",
-      "family": "register-model",
-      "sha256": "10152b49b1d88ae741f8d6efdf8eb8770d9aa2bcd3d163af03a5f6d15ae3c596"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/registry/xlib.register-model.xml",
-      "relPath": "nop/core/registry/xlib.register-model.xml",
-      "family": "register-model",
-      "sha256": "ee93a9d483ae83ad6c46980b44bd8aad92040fff4ab4ab9c5057a2f28bab6590"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/registry/xmeta.register-model.xml",
-      "relPath": "nop/core/registry/xmeta.register-model.xml",
-      "family": "register-model",
-      "sha256": "6d6bdf5e02bb12f6a4f5c62771885072ea3cf4c2a7ffc46fc23bbe55f93c2ffb"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/registry/xpl.register-model.xml",
-      "relPath": "nop/core/registry/xpl.register-model.xml",
-      "family": "register-model",
-      "sha256": "a87c11c3702d41fd692a365e8533d1db663fe30861ee0654174ac1ca5e831d0d"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/registry/xt.register-model.xml",
-      "relPath": "nop/core/registry/xt.register-model.xml",
-      "family": "register-model",
-      "sha256": "a44b265ce7bf874e617af51258c3efdd1cdd7ead41051626ac8c3a9bf288ee5c"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/registry/xtask.register-model.xml",
-      "relPath": "nop/core/registry/xtask.register-model.xml",
-      "family": "register-model",
-      "sha256": "351ac8699479d3693609ae22f2f547a91a4fdb71568b6ba5fc14b706385bae22"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/bean-gen.xlib",
-      "relPath": "nop/core/xlib/bean-gen.xlib",
-      "family": "xlib",
-      "sha256": "f64a125f27c69c9178811066d4c36ca75500ddf02e29e52f5aeea25526cd54d9"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/biz!check.xlib",
-      "relPath": "nop/core/xlib/biz!check.xlib",
-      "family": "xlib",
-      "sha256": "03d907ae0866a23d99dabe5bad7994ae38d91b7b192c077ece56eb64ad051a18"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/biz!filter.xlib",
-      "relPath": "nop/core/xlib/biz!filter.xlib",
-      "family": "xlib",
-      "sha256": "8873dba1d2263db251b6fdef390ec3a2faa378d5d79ff73e3681506c224d0309"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/biz!value.xlib",
-      "relPath": "nop/core/xlib/biz!value.xlib",
-      "family": "xlib",
-      "sha256": "8873dba1d2263db251b6fdef390ec3a2faa378d5d79ff73e3681506c224d0309"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/biz!when.xlib",
-      "relPath": "nop/core/xlib/biz!when.xlib",
-      "family": "xlib",
-      "sha256": "38776f872e23887eec68c2960656c8e4f466d67e4ec80f04c4bd57b0d854d798"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/biz-gen.xlib",
-      "relPath": "nop/core/xlib/biz-gen.xlib",
-      "family": "xlib",
-      "sha256": "c9a7929a7dd006e9225fe6e320e1ebb48f478c54ab1f71ba6875a174873d3439"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/biz.xlib",
-      "relPath": "nop/core/xlib/biz.xlib",
-      "family": "xlib",
-      "sha256": "54b4b8980a79fac4464dad588c07910022c36abadaf4811d79373b3ef1ec9a5b"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/dsl-gen.xlib",
-      "relPath": "nop/core/xlib/dsl-gen.xlib",
-      "family": "xlib",
-      "sha256": "d35441cf220befceb88f0510ae014aad6ccf6751af0ae9fd4014856d39b6ee25"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/filter.xlib",
-      "relPath": "nop/core/xlib/filter.xlib",
-      "family": "xlib",
-      "sha256": "8b9d6844ab8a17d5376e4d45b711eb418136d3323455f08cc254905a0f26c873"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/meta-gen.xlib",
-      "relPath": "nop/core/xlib/meta-gen.xlib",
-      "family": "xlib",
-      "sha256": "5e593faf3a4f352011ce79f5c1e0d22abcea5eb4b20e8a85916235b7a1ca6d7f"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/nop/core/xlib/meta-prop.xlib",
-      "relPath": "nop/core/xlib/meta-prop.xlib",
-      "family": "xlib",
-      "sha256": "3ac584875b1bce0fd399f8128fc8834ed03753309c7ff83e916ff43a2b38bd58"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/main/resources/_vfs/xdef.register-model.xml",
-      "relPath": "xdef.register-model.xml",
-      "family": "register-model",
-      "sha256": "ddf266617c9d313c8ccf02da8464d96deb18eddb5c691040b0c50f04aa787777"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/_delta/default/base/config.beans.xml",
-      "relPath": "_delta/default/base/config.beans.xml",
-      "family": "beans",
-      "sha256": "5c96268a9ca3a13b2336b1b79b1415d63be3747ec24de92760eb344f67df540c"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/_delta/default/dict/core/enabled-locale.dict.yaml",
-      "relPath": "_delta/default/dict/core/enabled-locale.dict.yaml",
-      "family": "dict",
-      "sha256": "23c6099512b402e0bc7cf89733cac7af4651e1e046c6865e873ba29d19c556ed"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/base/config.beans.xml",
-      "relPath": "base/config.beans.xml",
-      "family": "beans",
-      "sha256": "5c3c9ea5d41c9e300b17e5066233ca9af5275dbf5e57edead8f32ca16bf0d4b3"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/dict/test/my.dict.yaml",
-      "relPath": "dict/test/my.dict.yaml",
-      "family": "dict",
-      "sha256": "ddffee162fa9dbab095b0783f7ff4307cbb8966ab7c6b354a622c8019f61c3f2"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/nop/core/registry/simple.register-model.xml",
-      "relPath": "nop/core/registry/simple.register-model.xml",
-      "family": "register-model",
-      "sha256": "1edb0a29a262edadbb6c8b96c6fd450d5e18c567cf421fb8dcaf9264025caea0"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/simple/simple.xdef",
-      "relPath": "simple/simple.xdef",
-      "family": "xdef",
-      "sha256": "c3f8cbdf6a812c24688d24a2966feff964c37d239af4187e8109659814f377da"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/simple/test.simple",
-      "relPath": "simple/test.simple",
-      "family": "asset-other",
-      "sha256": "1f8d862685dd887a745da06da671e9a78e405c91d156a69c0506469951574003"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/cond.xlib",
-      "relPath": "test/cond.xlib",
-      "family": "xlib",
-      "sha256": "8e85c27b2a2cbdfec5bdaba7c43060070b332597db92408e5d5b14a8b587a12c"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/demo-xjson.xdef",
-      "relPath": "test/demo-xjson.xdef",
-      "family": "xdef",
-      "sha256": "1ab9f4f961fcf9662154854c7ac5d9e2c52c6d21fa0187da43f0d8f02198ee9d"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/empty-task.xtask",
-      "relPath": "test/empty-task.xtask",
-      "family": "xtask",
-      "sha256": "7e42a3ac07ced93dbbf84d047233964e66e5198b7de830c9f67109e44621f32d"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/ext-data.yaml",
-      "relPath": "test/ext-data.yaml",
-      "family": "yaml-config",
-      "sha256": "37b128c59f1f5097f73f82691cb519f1f568667faab5ced1b4ab979d36837eae"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/loop1.xdef",
-      "relPath": "test/loop1.xdef",
-      "family": "xdef",
-      "sha256": "5755f62192d9b814d72c00f5cb68468edacef3a8c1b07cc8e4db705e2ed90669"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/loop2.xdef",
-      "relPath": "test/loop2.xdef",
-      "family": "xdef",
-      "sha256": "c2565dd2e894a597fa559f28c86136af53ac227f7b24325e2ee0e04a527dd059"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/macro/test-macro-gen.xdef",
-      "relPath": "test/macro/test-macro-gen.xdef",
-      "family": "xdef",
-      "sha256": "2cc6b9aeba4a598eeafa14e232f71e41b54aad64049cb9d53859bdb12a0a90bf"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/macro/test-macro-gen.xml",
-      "relPath": "test/macro/test-macro-gen.xml",
-      "family": "xml-model",
-      "sha256": "d1b16d71e8f48e642df60f8d848b5ad925b58932a90b67374a4ed7bd2eccd24a"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/merge-missing-ref.xdef",
-      "relPath": "test/merge-missing-ref.xdef",
-      "family": "xdef",
-      "sha256": "9db9119e9b717a23b5203642e6def4aa2cf5ebd50daadd918c861c58bac00df1"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/merge-multi-ref.xdef",
-      "relPath": "test/merge-multi-ref.xdef",
-      "family": "xdef",
-      "sha256": "c43883cff64deaf4d0d30c6912260c899a8e0fe176cb17b75d4feed856e176ed"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/merge-ref-target.xdef",
-      "relPath": "test/merge-ref-target.xdef",
-      "family": "xdef",
-      "sha256": "0258e69a0a74d1f75358599e9ad310fd6635eb455c5bfe3f15f428f2511271c6"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/my-ext.xlib",
-      "relPath": "test/my-ext.xlib",
-      "family": "xlib",
-      "sha256": "3c7bb8a41b42b8e4ec2f1c553baeaa920ca4b257a6fe790c23da5d61b2e124a3"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/my.xlib",
-      "relPath": "test/my.xlib",
-      "family": "xlib",
-      "sha256": "85d5aaf67fa996710088495d54a39056cf6e25a8342179410c6893f49400264f"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/script.xpl",
-      "relPath": "test/script.xpl",
-      "family": "xpl",
-      "sha256": "97111c8148748fdb53e1e8cd453300aa46926d18b5f469d81c2dc4452bd775eb"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/tasks/a.xtask",
-      "relPath": "test/tasks/a.xtask",
-      "family": "xtask",
-      "sha256": "4f3c61b045596a3dfc85b86824ca591aa277e7d68726244197ffd01401182cca"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-bean-value-prop.xdef",
-      "relPath": "test/test-bean-value-prop.xdef",
-      "family": "xdef",
-      "sha256": "5667bfc627697815d02c3d070836fb436c94ce832e4171df18e1f18c0ce4e0fd"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-body-type-map.xdef",
-      "relPath": "test/test-body-type-map.xdef",
-      "family": "xdef",
-      "sha256": "cd1f4909a2c9d609227f5b850337fc1616330a411d6b02e7e718828ea0ae0939"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-child-list.xdef",
-      "relPath": "test/test-child-list.xdef",
-      "family": "xdef",
-      "sha256": "15a89a762ff75b07e4fafca8cca3c070e744b2b2761aa69e86785330bbce957f"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-bad-condition.xdef",
-      "relPath": "test/test-constraints-bad-condition.xdef",
-      "family": "xdef",
-      "sha256": "1a55a0c245691eec8fabfac1e8f5be2e00d1e42ce7df9ec64eff35fda1d61e21"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-bad-id.xdef",
-      "relPath": "test/test-constraints-bad-id.xdef",
-      "family": "xdef",
-      "sha256": "76ac78670a30717c40329a5a80f4a740bb0f007b7af7cdbb59110dbc960f2d74"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-bad-select.xdef",
-      "relPath": "test/test-constraints-bad-select.xdef",
-      "family": "xdef",
-      "sha256": "2afd52f5bd5330fb9e9d6d08407fb10fb0f11aa9c54ebf033537031c3a2d8fe4"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-chain-ok.xml",
-      "relPath": "test/test-constraints-chain-ok.xml",
-      "family": "xml-model",
-      "sha256": "cff380a9b453fafa10e97f23373ea9c6685678014b4ba16aa50dcfeb7fbdc9b6"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-chain-violation.xml",
-      "relPath": "test/test-constraints-chain-violation.xml",
-      "family": "xml-model",
-      "sha256": "d96f45f61f817c4c316b4f9989c4eb246173cc7918c115debae8a84e92593d66"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-child.xdef",
-      "relPath": "test/test-constraints-child.xdef",
-      "family": "xdef",
-      "sha256": "a9dc041896b371756ae7c46a484ab4542090f958c2cf794822b2fe502a62e230"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-def-type.xdef",
-      "relPath": "test/test-constraints-def-type.xdef",
-      "family": "xdef",
-      "sha256": "ece45c915834d477ed56b0b656046694f9698bedeccd8d3615024531d27f54af"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-dup-code.xml",
-      "relPath": "test/test-constraints-dup-code.xml",
-      "family": "xml-model",
-      "sha256": "3a14fc716f19d8828e9572bc0add5fc8260835e3da3fbc55fecfb5b88711449b"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-dup-name.xml",
-      "relPath": "test/test-constraints-dup-name.xml",
-      "family": "xml-model",
-      "sha256": "53f7e9d22210d05136ae551bef908ddd8a24e0c63d8a0ed5e4c8a87a6f5825d1"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-global-scope.xdef",
-      "relPath": "test/test-constraints-global-scope.xdef",
-      "family": "xdef",
-      "sha256": "771245f5cfdb4a4744431c1308f194d07bb212d863418d89a82a3a9d80315639"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-mutex-both.xml",
-      "relPath": "test/test-constraints-mutex-both.xml",
-      "family": "xml-model",
-      "sha256": "81aa65b0a36b3fc5d052f34a0dcdd1b432a2ac64b204d7ef3a5670468e498228"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-mutex-none.xml",
-      "relPath": "test/test-constraints-mutex-none.xml",
-      "family": "xml-model",
-      "sha256": "cf293183bd6fe557e9a4eea689e4ab3e99b9a8da9e1f68d1b25bfa50eabc951e"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-ok.xml",
-      "relPath": "test/test-constraints-ok.xml",
-      "family": "xml-model",
-      "sha256": "fc56e5fcfc6705be170ece5e18630592d16b4b113cc98e02ed1fd720a055aa52"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-parent.xdef",
-      "relPath": "test/test-constraints-parent.xdef",
-      "family": "xdef",
-      "sha256": "51ef3b805ee5ed85bb9371153d7544f01645b928688142a15ce8b650d8c09656"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-ref-instance.xml",
-      "relPath": "test/test-constraints-ref-instance.xml",
-      "family": "xml-model",
-      "sha256": "f9fe57bf89da0ca3722630048eeab4d5b6dc64bc580774e829e66bfd2f103c19"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-ref.xdef",
-      "relPath": "test/test-constraints-ref.xdef",
-      "family": "xdef",
-      "sha256": "bce200f3dfe773182166e0c8f70ae47e2859d6709669d13364ed7ae6fdb975e5"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-require-forbidden.xml",
-      "relPath": "test/test-constraints-require-forbidden.xml",
-      "family": "xml-model",
-      "sha256": "d93f14412c4f985deae4c61083f9a50675e4aa922228b04751948067f8741ac9"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-require-missing.xml",
-      "relPath": "test/test-constraints-require-missing.xml",
-      "family": "xml-model",
-      "sha256": "bcc7779232822b48cfc99cbb994260646533f0e121b3d2211d32a0a5ee2c0721"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-siblings-ok.xml",
-      "relPath": "test/test-constraints-siblings-ok.xml",
-      "family": "xml-model",
-      "sha256": "8a89f1138029efe7d12c1ecd21d0ae8af13a646c7c36ee31b6357723ab62a8a9"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-siblings-violation.xml",
-      "relPath": "test/test-constraints-siblings-violation.xml",
-      "family": "xml-model",
-      "sha256": "ba3fc66ccd4700b3cec2bf8ea0e77bf2ecdd7003f2d3ad4f185ab21c4db4df37"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints-siblings.xdef",
-      "relPath": "test/test-constraints-siblings.xdef",
-      "family": "xdef",
-      "sha256": "eec9c153f40b3ec99a82702f4fa10ceebcb2be0b65d2ca73a0d2b27dc988b022"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-constraints.xdef",
-      "relPath": "test/test-constraints.xdef",
-      "family": "xdef",
-      "sha256": "e2bab588384472c806dcc373a97ee58bac8cd87063e13a2b701b23e33db9b933"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-default-attr-prop-name.xdef",
-      "relPath": "test/test-default-attr-prop-name.xdef",
-      "family": "xdef",
-      "sha256": "5ba9a11da6970c0424604d5023ceec1a8eff441d49e070452819c647108c8833"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-filter.xdef",
-      "relPath": "test/test-filter.xdef",
-      "family": "xdef",
-      "sha256": "cb87662cfac1f9d8a99d28b268ce039d84d20607174d3996d063887aa3ca0478"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-lossless.xdef",
-      "relPath": "test/test-lossless.xdef",
-      "family": "xdef",
-      "sha256": "a63aca2bab5da4788d4491d909d9c90f47e425a02e551ec2a41e7c42afdf5656"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test-unknown-attr.xdef",
-      "relPath": "test/test-unknown-attr.xdef",
-      "family": "xdef",
-      "sha256": "65a696633c4c9a228d20669a38d19d4ceeea81d4adc94d78fbf3b8d65a3490d0"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test.graph-designer.xml",
-      "relPath": "test/test.graph-designer.xml",
-      "family": "xml-model",
-      "sha256": "41eeef0719c2a0c49018386311b2237f494bdd35a8a1549d574954e8c638afc4"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test.map.xml",
-      "relPath": "test/test.map.xml",
-      "family": "xml-model",
-      "sha256": "7eeb4050afefbb7161af4023a03ebc05da06fded6ade3aa0c7a969b696b7a034"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test.xdef",
-      "relPath": "test/test.xdef",
-      "family": "xdef",
-      "sha256": "53db633a982da9604ed6b38827e4c831b4685ca20be344f1936a585395b7b949"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test.xpl",
-      "relPath": "test/test.xpl",
-      "family": "xpl",
-      "sha256": "34ac0f862c387a10eb386946d6b0211ffe10015921dfc9a5502d9c1b9c0f6f7e"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test2.xdef",
-      "relPath": "test/test2.xdef",
-      "family": "xdef",
-      "sha256": "670ab426565102b33315cd514ad16740811b61df8a60f90e8699054f1cca4aa3"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test_ext.xdef",
-      "relPath": "test/test_ext.xdef",
-      "family": "xdef",
-      "sha256": "10185bfd67014a951568d47d8bfe6b4e61f394db5e069e27af8f853b304459da"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/test_merge.xdef",
-      "relPath": "test/test_merge.xdef",
-      "family": "xdef",
-      "sha256": "6043f739c40665390b7092c1b202b799e31bd00bdd7becf34f3564a5fc809ecd"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/wi3-clean.xdef",
-      "relPath": "test/wi3-clean.xdef",
-      "family": "xdef",
-      "sha256": "2057c47a32de588d0a6111dc9ff7128962082fc5883b11cf532abc9df4449456"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/xmeta-ext.xdef",
-      "relPath": "test/xmeta-ext.xdef",
-      "family": "xdef",
-      "sha256": "8acbb808589007392c176a890af87c5429db0710e6062465db268b5cebdb3112"
-    },
-    {
-      "path": "_tmp/cg-bench/targets/nop-xlang/src/test/resources/_vfs/test/xt/import-b.xt.xml",
-      "relPath": "test/xt/import-b.xt.xml",
-      "family": "xml-model",
-      "sha256": "c87b251100216a1642a1289a3ac1b64720c3168e37fc1890dd43e783630ab135"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/src/main/resources/_vfs/demo/batch/demo-export.batch.xml",
-      "relPath": "demo/batch/demo-export.batch.xml",
-      "family": "xml-model",
-      "sha256": "06e8f58b1105f97f198b1f46a0c3f6b5f6dd7613e00f7ad89049c71eed70c011"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/src/main/resources/_vfs/demo/orm/demo.orm.xml",
-      "relPath": "demo/orm/demo.orm.xml",
-      "family": "orm",
-      "sha256": "fcc7db3eac88be0081ab7427297ca3d801a569d1f2fd380427e8deb0bfd776db"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/src/main/resources/_vfs/demo/wf/demo-approve.wf.xml",
-      "relPath": "demo/wf/demo-approve.wf.xml",
-      "family": "xml-model",
-      "sha256": "040d3f323ddacc7bcd21f78f225d1db917d4568c457f619ad54fdb9642b62249"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/src/main/resources/_vfs/demo/xpl/sum.xpl",
-      "relPath": "demo/xpl/sum.xpl",
-      "family": "xpl",
-      "sha256": "a17879dec90326f976f95ecaa0a1b61140038e92661c84dfeb6fdd2db8efe8a1"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/target/classes/_vfs/demo/batch/demo-export.batch.xml",
-      "relPath": "demo/batch/demo-export.batch.xml",
-      "family": "xml-model",
-      "sha256": "06e8f58b1105f97f198b1f46a0c3f6b5f6dd7613e00f7ad89049c71eed70c011"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/target/classes/_vfs/demo/orm/demo.orm.xml",
-      "relPath": "demo/orm/demo.orm.xml",
-      "family": "orm",
-      "sha256": "fcc7db3eac88be0081ab7427297ca3d801a569d1f2fd380427e8deb0bfd776db"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/target/classes/_vfs/demo/wf/demo-approve.wf.xml",
-      "relPath": "demo/wf/demo-approve.wf.xml",
-      "family": "xml-model",
-      "sha256": "040d3f323ddacc7bcd21f78f225d1db917d4568c457f619ad54fdb9642b62249"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm1/target/classes/_vfs/demo/xpl/sum.xpl",
-      "relPath": "demo/xpl/sum.xpl",
-      "family": "xpl",
-      "sha256": "a17879dec90326f976f95ecaa0a1b61140038e92661c84dfeb6fdd2db8efe8a1"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/src/main/resources/_vfs/demo/batch/demo-export.batch.xml",
-      "relPath": "demo/batch/demo-export.batch.xml",
-      "family": "xml-model",
-      "sha256": "d022ae2715fb55250f6b6164a2824db9dfb5923a73009054253bd21fc4054dec"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/src/main/resources/_vfs/demo/orm/demo.orm.xml",
-      "relPath": "demo/orm/demo.orm.xml",
-      "family": "orm",
-      "sha256": "c30ac002f307fbe92c4239e1cca6d06e74301fe7a087c048b6c743e7468d8ec2"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/src/main/resources/_vfs/demo/wf/demo-approve.wf.xml",
-      "relPath": "demo/wf/demo-approve.wf.xml",
-      "family": "xml-model",
-      "sha256": "26beddd82fe77fc087521a3923b9024d46cbd43c24466b9c073a72d1e7db2a00"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/src/main/resources/_vfs/demo/xpl/sum.xpl",
-      "relPath": "demo/xpl/sum.xpl",
-      "family": "xpl",
-      "sha256": "98ceed9394035adae89089263f32b27e63863e3456c960f43913aa0ae4aa42de"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/target/classes/_vfs/demo/batch/demo-export.batch.xml",
-      "relPath": "demo/batch/demo-export.batch.xml",
-      "family": "xml-model",
-      "sha256": "d022ae2715fb55250f6b6164a2824db9dfb5923a73009054253bd21fc4054dec"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/target/classes/_vfs/demo/orm/demo.orm.xml",
-      "relPath": "demo/orm/demo.orm.xml",
-      "family": "orm",
-      "sha256": "c30ac002f307fbe92c4239e1cca6d06e74301fe7a087c048b6c743e7468d8ec2"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/target/classes/_vfs/demo/wf/demo-approve.wf.xml",
-      "relPath": "demo/wf/demo-approve.wf.xml",
-      "family": "xml-model",
-      "sha256": "26beddd82fe77fc087521a3923b9024d46cbd43c24466b9c073a72d1e7db2a00"
-    },
-    {
-      "path": "_tmp/m9-scenario-b/arm2/target/classes/_vfs/demo/xpl/sum.xpl",
-      "relPath": "demo/xpl/sum.xpl",
-      "family": "xpl",
-      "sha256": "98ceed9394035adae89089263f32b27e63863e3456c960f43913aa0ae4aa42de"
-    },
-    {
-      "path": "_tmp/nop-observability-side-effect/src/main/resources/_vfs/nop/observability/beans/nop-observability.beans.xml",
-      "relPath": "nop/observability/beans/nop-observability.beans.xml",
-      "family": "beans",
-      "sha256": "a877ec9e4172df8978996027896084357ec7bdb43dd2360060b1cd772244d7fe"
-    },
-    {
-      "path": "_tmp/nop-observability-side-effect/target/classes/_vfs/nop/observability/beans/nop-observability.beans.xml",
-      "relPath": "nop/observability/beans/nop-observability.beans.xml",
-      "family": "beans",
-      "sha256": "a877ec9e4172df8978996027896084357ec7bdb43dd2360060b1cd772244d7fe"
-    },
-    {
-      "path": "_tmp/wi3-g2/libs/BOOT-INF/classes/_vfs/nop/ai/llm/_default.model-class.xml",
-      "relPath": "nop/ai/llm/_default.model-class.xml",
-      "family": "xml-model",
-      "sha256": "ecc4038f943a6ec04a851eb38c04d1d49bf42622e8fa67d74237faf14df68926"
-    },
-    {
-      "path": "_tmp/wi3-g2/libs/BOOT-INF/classes/_vfs/nop/ai/llm/llama-local.llm.xml",
-      "relPath": "nop/ai/llm/llama-local.llm.xml",
-      "family": "xml-model",
-      "sha256": "d6ebb8a4cd8fd1733e5530ad363ab72facf682e4a90534e6355854e969cd0eeb"
-    },
-    {
-      "path": "_tmp/wi3-g2/libs/BOOT-INF/classes/_vfs/nop/main/app.gateway.xml",
-      "relPath": "nop/main/app.gateway.xml",
-      "family": "xml-model",
-      "sha256": "9aa1031fcaa94c9b220d4433f45a318e35f68aefddb6ef01bae1420feedcd061"
-    },
-    {
-      "path": "_tmp/wi3-g2/libs/BOOT-INF/classes/_vfs/nop/main/beans/wi3-g2.beans.xml",
-      "relPath": "nop/main/beans/wi3-g2.beans.xml",
-      "family": "beans",
-      "sha256": "ba6b7baa4320194fee7dd06764600db85e6b94d71346e0b17927665ee65b1012"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/autoconfig/nop-dao.beans",
-      "relPath": "nop/autoconfig/nop-dao.beans",
-      "family": "asset-other",
-      "sha256": "a2c6653bdd3ffee3c032f36aa61ae46a17b381baeb90ae22843af2510d5aebdf"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/core/registry/dialect.register-model.xml",
-      "relPath": "nop/core/registry/dialect.register-model.xml",
-      "family": "register-model",
-      "sha256": "f032a0ed1f040faee99ca53f063897d199b335dd6e240f0441c8bef772ffb6bf"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/beans/dao-defaults.beans.xml",
-      "relPath": "nop/dao/beans/dao-defaults.beans.xml",
-      "family": "beans",
-      "sha256": "5832d9cd9f4832f4f433fd51e97a74f040fc35666928f72a5b56a8ef64cb4555"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/db2.dialect.xml",
-      "relPath": "nop/dao/dialect/db2.dialect.xml",
-      "family": "dialect",
-      "sha256": "565bf6c7189d65cec4763bc83188367cc3f66bd82edaed03eb3724a8d583b018"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/default.dialect.xml",
-      "relPath": "nop/dao/dialect/default.dialect.xml",
-      "family": "dialect",
-      "sha256": "d5029da005132a7647530ae20c15c803791666edc23a33412c6318d191c75265"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/dm.dialect.xml",
-      "relPath": "nop/dao/dialect/dm.dialect.xml",
-      "family": "dialect",
-      "sha256": "fab12ef4f754e247de65935347a33ccae2f66c31f78cd28f903f22ad1edc1df3"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/duckdb.dialect.xml",
-      "relPath": "nop/dao/dialect/duckdb.dialect.xml",
-      "family": "dialect",
-      "sha256": "ba05623c26393cc89a4ec93fef6b456a8fa9856640867ad01d1001fac2a929fc"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/es.dialect.xml",
-      "relPath": "nop/dao/dialect/es.dialect.xml",
-      "family": "dialect",
-      "sha256": "3c75050eaedfe6da0893a386aa3ca6866ba947d48e32c542b88cc692a2ad851f"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/geo-support.dialect.xml",
-      "relPath": "nop/dao/dialect/geo-support.dialect.xml",
-      "family": "dialect",
-      "sha256": "f893131401656aae6906bac262e888b7091b466aa804b431c0e51c30c8e6b968"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/h2.dialect.xml",
-      "relPath": "nop/dao/dialect/h2.dialect.xml",
-      "family": "dialect",
-      "sha256": "b2d0526e2a57ee8425c19701300cdbc807c829e068b66d3e1b58e0155e675f62"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/h2gis.dialect.xml",
-      "relPath": "nop/dao/dialect/h2gis.dialect.xml",
-      "family": "dialect",
-      "sha256": "3282dc6f3fc0ebc2d6481174ce0564cc17970f691534bbc4fe7d5c4af8bd76a5"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/mariadb.dialect.xml",
-      "relPath": "nop/dao/dialect/mariadb.dialect.xml",
-      "family": "dialect",
-      "sha256": "14f532409f7fb1979b0e2dfcce90ecaeeac171d45aa67d96a751a2e76339bd45"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/mssql.dialect.xml",
-      "relPath": "nop/dao/dialect/mssql.dialect.xml",
-      "family": "dialect",
-      "sha256": "f32a1adf0b54201ac65de9fd11b79ccdfdb311b5f89b5586fae100c82a556ff6"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/mysql.dialect.xml",
-      "relPath": "nop/dao/dialect/mysql.dialect.xml",
-      "family": "dialect",
-      "sha256": "c8d1e6b47aa2b9cf96ef38f7e590921a74e6a4450da2e5184855f2f13ed5f370"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/mysql5.7.dialect.xml",
-      "relPath": "nop/dao/dialect/mysql5.7.dialect.xml",
-      "family": "dialect",
-      "sha256": "2210ed4bfed355ecd296f61aabf25b20eb2b9615ffa6d2d68bae09d2904df22a"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/oracle-reverse.dialect.xml",
-      "relPath": "nop/dao/dialect/oracle-reverse.dialect.xml",
-      "family": "dialect",
-      "sha256": "dc907a9af76557235970e2bfca9d53e9c6125cddb57230c8d25baecea9ea24db"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/oracle.dialect.xml",
-      "relPath": "nop/dao/dialect/oracle.dialect.xml",
-      "family": "dialect",
-      "sha256": "6c0dca833fdc64c86ff183ee78ad4a588fc13c3d6e81ca7c944043c1ad2a44f6"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/postgis.dialect.xml",
-      "relPath": "nop/dao/dialect/postgis.dialect.xml",
-      "family": "dialect",
-      "sha256": "bf85ee8b007ae88c2237c1c7f0777c86a524528c58a5a6104303d047b83c94b3"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/postgresql.dialect.xml",
-      "relPath": "nop/dao/dialect/postgresql.dialect.xml",
-      "family": "dialect",
-      "sha256": "1b48685dac20507a4b45048e395e1bef78c9fcb2fcbf42a0897fc086167a7b80"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/db2.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/db2.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "51d9343ad28c054960c115209c41f0fa65f2decc824433263ecd6ed8fd37d9cc"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/dm.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/dm.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "716048c99bc96355181d28a409c6bab9cb9824d10a36ca335ed7b515735063b5"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/duckdb.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/duckdb.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "dfcb0e5dcf8b73670ce6efb8e6dc5692d344fc2e4b054f6a33e05615bb420cc3"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/h2.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/h2.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "9b357508c7a8a7a1ff93b2013375cf1b54370dc7978390cf85f3d77972884820"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/mariadb.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/mariadb.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "4209db438cd112400475212dd313b8fdca0ece81a8e62fc4556f1b99441059a6"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/mssql.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/mssql.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "74180c0087d20ae554c5dfc28622e4f53c7a754479c8db1dd58970f425b5d500"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/mysql.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/mysql.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "a65fab1a4d3546d94ed336bc82cd8fa16045f7193fd26abdc81c5a30f437ab2a"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/oracle.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/oracle.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "1ae35a97c5b7d4658af548990ce638aa52a4b6a98b821a89939eae565765abf2"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/selector/postgresql.selector.yaml",
-      "relPath": "nop/dao/dialect/selector/postgresql.selector.yaml",
-      "family": "yaml-config",
-      "sha256": "bb7a80670cdc7bd28b2b1c8882d2698ecc84973b8cd3cffc6b53e57aebd88090"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/tdengine.dialect.xml",
-      "relPath": "nop/dao/dialect/tdengine.dialect.xml",
-      "family": "dialect",
-      "sha256": "120ad8b0759449222939daa30ce3683f963e324a63189578abb876832581eda3"
-    },
-    {
-      "path": "_tmp/wi5-regen/nop-dao/src/main/resources/_vfs/nop/dao/dialect/window-expr-support.dialect.xml",
-      "relPath": "nop/dao/dialect/window-expr-support.dialect.xml",
-      "family": "dialect",
-      "sha256": "5cea9721abc8b6488108b24a758e33f8d43b704217c081fbeae2abfbbf22f96c"
-    },
     {
       "path": "nop-ai/nop-ai-agent/src/main/resources/_vfs/nop/ai/agent/guardrail-rules/enterprise-compliance.yaml",
       "relPath": "nop/ai/agent/guardrail-rules/enterprise-compliance.yaml",
@@ -33518,7 +32558,7 @@
       "path": "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db-migration/migration.xdef",
       "relPath": "nop/schema/db-migration/migration.xdef",
       "family": "xdef",
-      "sha256": "e5dd4f65b92260980075f3332e502df630db46cb70177c5a46bedf8123c7925f"
+      "sha256": "486c0c5233c859eb59cf78b46cd4bd0fcf42eac454e3c4e449cf20182d0c9851"
     },
     {
       "path": "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db/export-db.xdef",
@@ -34250,7 +33290,7 @@
       "path": "nop-kernel/nop-xdefs/target/classes/_vfs/nop/schema/db-migration/migration.xdef",
       "relPath": "nop/schema/db-migration/migration.xdef",
       "family": "xdef",
-      "sha256": "e5dd4f65b92260980075f3332e502df630db46cb70177c5a46bedf8123c7925f"
+      "sha256": "486c0c5233c859eb59cf78b46cd4bd0fcf42eac454e3c4e449cf20182d0c9851"
     },
     {
       "path": "nop-kernel/nop-xdefs/target/classes/_vfs/nop/schema/db/export-db.xdef",
@@ -36314,7 +35354,7 @@
       "path": "nop-kernel/nop-xlang/target/test-classes/_vfs/test/tasks/result.txt",
       "relPath": "test/tasks/result.txt",
       "family": "asset-txt",
-      "sha256": "0532f512c010877520e4457571c35cfc72f5711e5c97f7a0eca443bd38b80993"
+      "sha256": "3b5ba3e67fcf29e93083792348d1f557b85a5b56e7e3d94fd2a3898416f9084e"
     },
     {
       "path": "nop-kernel/nop-xlang/target/test-classes/_vfs/test/test-bean-value-prop.xdef",
@@ -43600,7 +42640,7 @@
       "path": "nop-persistence/nop-db-migration/src/test/resources/_vfs/nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "relPath": "nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "family": "migration",
-      "sha256": "387337cd331281943bb50853b586eab0f3af3d2fa052ffee79ad35c96997ce9f"
+      "sha256": "a9cb040506f33273679c7c817cbd5b3692cc233acce8f397dc7da8cfc1e246c9"
     },
     {
       "path": "nop-persistence/nop-db-migration/src/test/resources/_vfs/nop/db-migration/v2-invalid/V2.0.1__default_mutex_invalid.migration.xml",
@@ -44392,7 +43432,7 @@
       "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "relPath": "nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "family": "migration",
-      "sha256": "387337cd331281943bb50853b586eab0f3af3d2fa052ffee79ad35c96997ce9f"
+      "sha256": "a9cb040506f33273679c7c817cbd5b3692cc233acce8f397dc7da8cfc1e246c9"
     },
     {
       "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/v2-invalid/V2.0.1__default_mutex_invalid.migration.xml",

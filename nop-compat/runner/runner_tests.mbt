@@ -889,7 +889,7 @@ test "report: embedded registry + support matrix generate all not-run(missing-ca
   assert_eq(registry.suite_version, "1.0.0")
   assert_eq(
     registry.suite_digest,
-    "df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3",
+    "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
   )
   assert_eq(registry.case_ids.length(), 220)
   assert_eq(validate_registry_table(registry) is Ok(_), true)
@@ -1025,7 +1025,6 @@ test "support matrix: dangling override and unknown surface break registry consi
 }
 
 ///|
-/// WI9 profile.excludePointers///|
 /// WI9 profile.excludePointers: exclusion semantics mirror the recorder's
 /// excludeJsonPointer (duplication-of-verified-sync). Object keys are
 /// deleted, array elements are spliced (re-indexing inherent), a pointer

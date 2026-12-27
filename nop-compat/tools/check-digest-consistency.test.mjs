@@ -109,6 +109,7 @@ const GOOD_REPO_FILES = (head) => ({
   'nop-compat/README.md': refLine(head),
   'nop-compat/MIGRATION.md': refLine(head),
   'docs/architecture/nop-compat-suite.md': refLine(head),
+  'docs/moonbit-guide/04-porting/java-to-moonbit.md': refLine(head),
 });
 const GOOD_NOP_FILES = (head) => ({
   'docs-for-ai/01-repo-map/module-groups.md': refLine(head),
@@ -172,6 +173,19 @@ test('historical allowlist line with old value exits 0', async () => {
   });
   const r = runChecker(root, nopDir);
   assert.equal(r.status, 0, `expected 0, got ${r.status}: ${r.stderr}`);
+});
+
+test('stale token in docs/lessons/*.md scan surface exits 1', async () => {
+  const { root, nopDir, head } = await makeFixture();
+  await writeFiles(nopDir, GOOD_NOP_FILES(head));
+  await writeFiles(root, {
+    ...GOOD_REPO_FILES(head),
+    'docs/roadmaps/nop-compat-suite-roadmap.md': refLine(head),
+    'docs/lessons/07-example.md': '只读消费语料（digest `3b07d385…` 锁定）\n',
+  });
+  const r = runChecker(root, nopDir);
+  assert.equal(r.status, 1, `expected 1, got ${r.status}: ${r.stderr}`);
+  assert.match(r.stderr, /docs\/lessons\/07-example\.md/);
 });
 
 test('suite.json digest mismatch vs validate-suite recompute exits nonzero', async () => {

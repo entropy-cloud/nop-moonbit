@@ -93,9 +93,6 @@ fn main {
   let registry = @runner.embed_registry_table()
   match @runner.report_from_registry(registry) {
     Ok(report) => println(report_json(report).stringify(indent=2))
-    Err(e) => {
-      println("[report-cli] error: \{e}")
-      @env.exit(1)
-    }
+    Err(_) => @env.exit(1)
   }
 }

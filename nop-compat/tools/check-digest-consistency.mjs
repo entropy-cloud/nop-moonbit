@@ -24,7 +24,7 @@
 // Run: node nop-compat/tools/check-digest-consistency.mjs
 // Self-test: node --test nop-compat/tools/check-digest-consistency.test.mjs
 
-import { readFile } from 'fs/promises';
+import { readFile, readdir } from 'fs/promises';
 import { spawnSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -48,7 +48,23 @@ const SCAN_FILES = [
   'README.mbt.md',
   'docs/roadmaps/nop-compat-suite-roadmap.md',
   'nop-compat/MIGRATION.md',
+  'docs/moonbit-guide/04-porting/java-to-moonbit.md',
 ];
+
+// Lesson files are enumerated at scan time (docs/lessons/*.md) so that future
+// lessons are scanned automatically; an absent lessons directory yields no
+// extra surfaces (self-test fixtures do not carry one).
+async function lessonScanFiles(repoRoot) {
+  try {
+    const names = await readdir(path.join(repoRoot, 'docs', 'lessons'));
+    return names
+      .filter((n) => n.endsWith('.md'))
+      .sort()
+      .map((n) => `docs/lessons/${n}`);
+  } catch {
+    return [];
+  }
+}
 
 // Nop-side injected paths (resolved against NOP_WORKTREE).
 const NOP_SCAN_FILES = [
@@ -173,8 +189,10 @@ export async function collectProblems({ repoRoot = REPO_ROOT_OVERRIDE || REPO_RO
   ];
 
   // --- Scan surfaces.
+  const lessonFiles = await lessonScanFiles(repoRoot);
   const surfaces = [
     ...SCAN_FILES.map((rel) => ({ label: rel, file: path.join(repoRoot, rel) })),
+    ...lessonFiles.map((rel) => ({ label: rel, file: path.join(repoRoot, rel) })),
     ...NOP_SCAN_FILES.map((rel) => ({
       label: `${rel} (nop worktree)`,
       file: path.join(nopWorktree, rel),

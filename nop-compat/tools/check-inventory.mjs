@@ -56,9 +56,12 @@ export function isForeignDirtyPath(relPath) {
 // nop-compat-inventory/1 inventory that declares an orm family must carry the
 // FULL `_vfs` orm.xml set of its pinned Nop worktree. Updated only by an
 // explicit regeneration (record the drift in the plan/log when it moves).
-// Current corpus: Nop pin 1efa1c25e398… → 166 physical _vfs orm.xml files
-// (the ec71fe49… pin carried 171; upstream reshaped the orm tree).
-export const EXPECTED_ORM_COUNT = 166;
+// Current corpus: Nop pin 5b0e96ca2489… → 162 physical _vfs orm.xml files
+// (WI25 delivery-gate F5 regen 2026-12-28: upstream _tmp scenario-work cleanup
+// removed the 4 transient `_tmp/m9-scenario-b/**/demo.orm.xml` copies carried
+// by the 1efa1c25… corpus; the real (non-_tmp) orm corpus is unchanged at 162;
+// the ec71fe49… pin carried 171, 1efa1c25e398… carried 166).
+export const EXPECTED_ORM_COUNT = 162;
 
 function fail(message, code = 1) {
   process.stderr.write(`check-inventory: ${message}\n`);
