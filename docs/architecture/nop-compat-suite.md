@@ -70,6 +70,13 @@ suite/
 
 `runner/` 是 MoonBit 侧消费方：实现文件读取/嵌入（按后端能力）、case 解析/schema 校验、MoonBit adapter 到外部边界、比对与报告。它不定义套件格式（以 `suite/` 下 schema 与上层设计为准），也不写回 `expected/`。未来迁移后对应关系为：Nop 侧 Java runner 落 `nop-compat-core`/`nop-compat-junit`/`nop-compat-nop`；MoonBit runner 留在本仓作为 port adapter。
 
+### 3.3 端口支持矩阵与报告目录（孵化阶段 `nop-compat/runner/`、`nop-compat/reports/`）
+
+- **端口支持矩阵** `nop-compat/runner/support-matrix.json`（`nop-compat-support-matrix/1`）：端口能力声明，**不是套件语料**——放在 runner 目录而不进 `suite/`，因此不影响 `suiteDigest`，也不会随资源包迁入 Nop。矩阵按 backend × surface（可加显式 case override）声明 `pass | not-run`；`not-run` 必带 §7 reason 与 capability note（指明缺失的执行器），`pass` 不得带 reason；declared surface 不得越出九枚举，override 的 case ID 不得悬空（registry 内必须存在），registry 全量 case 必须可解析（default > surface > override）。
+- **生成物** `nop-compat/runner/registry_generated.mbt`：`nop-compat/tools/embed-suite.mjs --matrix` 产出的嵌入 registry + 矩阵表（suiteVersion/suiteDigest/case IDs/矩阵 JSON），不手改，由 `nop-compat/tools/ci-report.sh` 的再生同步检查防漂移。
+- **报告入口** `nop-compat/report-cli/`：runner 专用机器可读报告入口（`moon run nop-compat/report-cli` 打印完整 `nop-compat-report/1` JSON），报告逐 case 状态由矩阵派生；不依赖 `moon test` stdout。
+- **报告目录** `nop-compat/reports/`：`nop-compat/reports/latest.json` 为 committed 汇总报告（runner 报告的完整 `nop-compat-report/1` 内容，随 corpus/矩阵变化由 `nop-compat/tools/ci-report.sh` 重新生成并入库）；`nop-compat/reports/runs/` 为逐次捕获的明细运行产物，gitignore 不入库——committed 汇总足以复核逐 case/step 状态、reason 与四态计数。
+
 ## 4. Case 格式（`nop-compat-case/1`）
 
 结构示意（字段级 schema 与校验器由 roadmap WI2 冻结；本设计的约束优先）：
@@ -156,6 +163,7 @@ cases/
 - `suite.json` 声明 `suiteVersion`（独立 SemVer）、case schema 版本、支持的 surface/driver 与 comparator 目录；case ID 稳定；新增/废弃 active case、改变 schema/driver 契约或语义/expected 必须 bump 套件版本并保留变更记录（git + log/plan）。端口必须记录其验证所用的 suiteVersion 与内容摘要（commit/digest）到验证报告。每次 suiteVersion 升级应记录相对于上一版的 active case/契约差异，便于端口重跑。
 - **报告状态词汇**统一为 case/step 级 `pass | fail | not-run | error`：`pass` 表示实际执行且 expected/assertions/codeChecks 全通过；`fail` 表示执行后不满足期望；`not-run` 表示未执行，必须附 `reason` ∈ `host-unavailable | unsupported-backend | missing-capability`（并可带 detail）；`error` 表示 runner/adapter/schema 异常，无法得出有效判定。`not-run` 与 `error` 均不得计为通过。多 step case 的汇总优先级：任一 `fail` → `fail`；否则任一 `error` → `error`；否则任一 `not-run` → `not-run`；全 `pass` → `pass`。
 - 当前孵化阶段（`nop-moonbit`）：suite 作为仓库内资源；MoonBit runner 读文件（或为了避免 wasm/js 后端无运行期文件系统，将同一 suite 数据编译期嵌入测试并带 case ID/摘要；嵌入物必须由 suite 生成且不可手改）。test 结果按 case/step 汇总，报告遵循 `schema/` 下的 report 约定。
+- **端口支持矩阵与矩阵驱动报告（端口侧义务）**：每个端口维护机器可读支持矩阵（见 §3.3；MoonBit 端为 `nop-compat/runner/support-matrix.json`），runner 由嵌入 registry + 矩阵逐 case 派生报告状态——not-run 清单由矩阵生成，不手改；后续落地能力时只需实现执行器并翻转矩阵条目。报告经专用入口（`nop-compat/report-cli`）输出与 recorder 侧同构的 `nop-compat-report/1` JSON（suiteVersion/suiteDigest + 逐 case/step 状态 + 四态计数），由 `nop-compat/tools/ci-report.sh` 捕获、校验（schema/计数/聚合/矩阵↔registry 一致性/not-run 词汇）并固化到 `nop-compat/reports/latest.json`（committed 汇总；明细 runs gitignored）。CI remote 接入前（ISS-0042）workflow 只以 disabled 模板落位。
 - 迁移后（`nop-entropy`）：`nop-compat-suite` 以带版本资源包/classpath 发布；`nop-compat-nop` 的测试证明所有 active cases 在 Nop 参考实现上通过（baseline）；其它语言实现从固定的套件版本/commit 拉取资源并实现自己的 runner/adapter。运行套件需要的外部服务（HTTP server、DB、可注入时钟等）由 adapter 声明并在 case/step 中显式标注；缺失依赖只能报 `not-run`，不算通过。
 - CI 门禁：`nop-compat` 自身构建与 suite schema/ID/路径/摘要校验；`nop-compat-nop` 全量 active suite 通过；端口仓按声明能力子集跑对应 cases 并提交机器可读报告。任何 expected 变更、删除/改名 case 或断言都必须在 PR 中可见并经过独立审核。
 

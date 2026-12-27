@@ -9,3 +9,6 @@ target/
 
 # nop-compat recorder staging (incubation record candidates)
 nop-compat/recorder/nop/staging/
+
+# nop-compat CI report detailed runs (only reports/latest.json summary is committed)
+nop-compat/reports/runs/

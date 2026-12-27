@@ -1,0 +1,48 @@
+# DISABLED workflow template — nop-compat MoonBit report (WI13).
+#
+# ISS-0042: this repository has no git remote; no workflow has ever run on a
+# real GitHub runner. This file is a .disabled TEMPLATE, consistent with
+# check.yml/publish.yml: rename to nop-compat-report.yml only after remote
+# activation is decided by a human (ISS-0024/ISS-0042 carrier), then verify
+# the first real run per the ISS-0042 note (including mooncakes registry
+# reachability for the pinned external deps).
+
+name: nop-compat-report
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "nop-compat/**"
+  pull_request:
+    paths:
+      - "nop-compat/**"
+
+jobs:
+  report:
+    name: nop-compat moonbit report
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+        with:
+          version: 0.1.20261207
+
+      # Local full-chain fixture: validate-suite corpus + runner tests (all
+      # backends) + dedicated report entry capture + report/matrix validation
+      # + committed summary refresh (nop-compat/reports/latest.json).
+      - name: ci-report fixture
+        run: bash nop-compat/tools/ci-report.sh
+
+      - name: upload report summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: nop-compat-report
+          path: nop-compat/reports/latest.json

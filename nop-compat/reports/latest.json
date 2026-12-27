@@ -1,0 +1,638 @@
+{
+  "schema": "nop-compat-report/1",
+  "suiteVersion": "0.5.0",
+  "suiteDigest": "4343e8559aea4c99e9dbc129b2a9e8e6d8fcdfa3dfecc7a284c263b02199e89e",
+  "results": [
+    {
+      "id": "dsl:xdef#extends-basic",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdef#coder-record-file",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdef#coder-prompts",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdef#error-malformed-xml",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdef#error-unknown-schema",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdsl#wf-dingflow-xlib-load",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdsl#wf-conditional-branch-cli-gap",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xmeta#file-record-extends",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xmeta#file-record-delta",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xpl#render-text-loop",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xpl#render-xml-interp",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xpl#render-error-bad-template",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#introspection-auth-gate",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#find-page-default",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#find-page-limit-1",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#find-page-post-filter",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#find-page-p-face",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#find-page-anonymous-401",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#find-page-bad-param-type",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#unknown-biz-obj",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#get-unknown-id",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#find-page-selection",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#introspection-authed",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#undefined-field-error",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#undefined-field-arg-error",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "rpc:jsonrpc#find-page",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "rpc:jsonrpc#find-page-limit",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "rpc:jsonrpc#unknown-id-error",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "rpc:jsonrpc#unknown-method",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "rpc:jsonrpc#anonymous-401",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#orm-user-findpage",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#orm-user-type-introspection",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "graphql:Query#xbiz-active-findpage",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "http:REST#xbiz-active-findpage",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "config:bootstrap#sysprop-introspection-disabled",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop config bootstrap executor (config tree loading + introspection semantics); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "config:bootstrap#env-introspection-disabled",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop config bootstrap executor (config tree loading + introspection semantics); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "config:bootstrap#error-invalid-boolean-boot-fail",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop config bootstrap executor (config tree loading + introspection semantics); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "config:bootstrap#error-invalid-integer-runtime",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop config bootstrap executor (config tree loading + introspection semantics); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "cli:convert#record-mapping-xml-to-yaml",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "cli:convert#record-mapping-yaml-to-xml",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "cli:convert#dict-yaml-to-xml",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "cli:convert#error-unsupported-target-format",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "cli:db-migration#orm-diff-add-column",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "storage:entity-storage#user-crud-ordered",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "storage:entity-storage#user-save-duplicate-key",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "storage:entity-storage#save-dict-option-violation",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "storage:entity-storage#save-mandatory-prop-null",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "storage:entity-storage#password-policy-rejection",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 0,
+    "fail": 0,
+    "not-run": 48,
+    "error": 0,
+    "status": "not-run"
+  }
+}

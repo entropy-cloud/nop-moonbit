@@ -20,6 +20,7 @@
 | `assert.mbt` | RFC 6901 子集 JSON Pointer 解析（`/` 分隔、`~0`/`~1`、无前导零的数组下标；`Found` vs `Missing` 区分显式 null 与缺失）+ 8 类断言求值（`http-status` 认裸数字或响应信封 `status`；`error-code` 认顶层 `code` 或 `error.code`；`unordered-set-equals` 贪心双射匹配；求值返回 `Passed/Failed/NotEvaluable`，输出形态不可求值时报 Err 而非 fail）。 |
 | `report.mbt` | nop-compat-report/1 模型：`Status`（pass/fail/not-run/error）与 `Reason`（host-unavailable/unsupported-backend/missing-capability）闭词汇严格解析；`not-run` 必带 reason、其它状态禁带；聚合优先级冻结 fail > error > not-run > pass（空集 = pass）；`step_result`/`case_result` 构造器强制 reason 规则与 step 聚合一致性；`Report` 携带 suiteVersion + digest，`report_summary` 出逐状态计数与聚合状态。 |
 | `adapter_spi.mbt` | driver 执行 SPI：`Driver` trait（`supports`/`execute`，按 surface/feature/action 分发，结构化 `DriverRequest`/`DriverOutput`）+ suite 文件读取抽象 `FsReader` trait（`read_file`/`exists`）——文件模式与 embed 模式共用同一接口；`dispatch` 对不支持的 action 返回类型化 Err（由调用方映射为 `unsupported-backend`）；`EmbedReader` 为 embed 表内存实现；泛型助手 `read_suite_file`/`suite_file_exists`。 |
+| `support_matrix.mbt` | 端口支持矩阵 + 嵌入 registry 表（WI13）：`RegistryTable{suite_version, suite_digest, case_ids, matrix_json}`（由 `tools/embed-suite.mjs --matrix` 生成到 `registry_generated.mbt`，不手改）；`parse_support_matrix`（nop-compat-support-matrix/1：backend default/surfaces/caseOverrides，声明仅 `pass|not-run`，not-run 必带 §7 reason，pass 禁带）、`matrix_entry_for`（override > surface > default）、`check_matrix_registry`（surface 九枚举内、override 不悬空、registry 全覆盖）、`validate_registry_table` + `report_from_registry`（逐 case 状态由矩阵派生，registry 序，单 `run` step 镜像 case 状态）。`support-matrix.json` 为端口能力声明，不入 suite/、不影响 suiteDigest。 |
 | `embed.mbt` | embed 表装载 + 校验（embed doctrine，owner §7）：`EmbedTable{ suite_digest, case_ids, files }`（由 `nop-compat/tools/embed-suite.mjs` 生成，不手改）；`validate_embed_table` 校验 digest 形态、case ID 形态/唯一/有对应 `cases/.../case.json`、文件路径安全唯一且按码点字典序（生成器确定性顺序）。校验失败 = `error` 报告，绝不静默通过。 |
 
 ## 精确数值机制（repr 实测结论）
@@ -32,9 +33,9 @@ wasm/js 后端无运行期文件系统：同一 suite 由 `nop-compat/tools/embe
 
 ## 测试
 
-`runner_tests.mbt`（白盒内联字符串夹具，零运行期 FS 读取）57 例，四后端全绿：
+`runner_tests.mbt`（白盒内联字符串夹具，零运行期 FS 读取）64 例，四后端全绿：
 
-- WI4 裁决固化：首批 2 个注册 case（`dsl:xdef#extends-basic`、`graphql:Query#introspection-auth-gate`）的 MoonBit adapter 构造为 `not-run(missing-capability)` 报告路径，断言 not-run 聚合语义（summary not-run=2、聚合状态 not-run、reason 规则）——MoonBit 尚无 XDef 加载器与 Nop GraphQL 平台层（后续 roadmap），not-run 不计通过；
+- WI4 裁决固化 + WI13 矩阵驱动：48 个注册 case 的 `not-run(missing-capability)` 报告由真实嵌入 registry + `support-matrix.json` 经 `report_from_registry` 逐 case 派生（digest `4343e855…`/v0.5.0/summary not-run=48 断言），手改 not-run ID 清单已移除；矩阵解析/一致性（覆盖、悬空 override、词汇、pass+reason 拒绝、suiteVersion 失配）内联夹具负例；
 
 - suite/case 合法解析 + 逐类拒绝（schema 常量、semver、surface 枚举/顺序、comparator、ID↔path、digest 形态、未知键、ID↔目录不一致、路径逃逸/绝对路径、断言词表外、numeric-close 无容差、binding 引用非更早 step、重复 step id、非法 Pointer）；
 - comparator 正/负例：`1`=`1.0`=`1e0`、大整数词面区分、键序无关、数组有序负例、null/缺失/""/[] 互不等、bool vs `"true"` 等严格类型负例、numeric-close absolute/relative/ULP/Nan-Inf 语义；

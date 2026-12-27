@@ -1,0 +1,13 @@
+// nop-compat report-cli — dedicated machine-readable report entry point
+// (owner §7, WI13). Prints the MoonBit backend's nop-compat-report/1 JSON to
+// stdout, derived entirely from the embedded registry + support matrix via
+// @runner.report_from_registry. ci-report.sh captures stdout into a report
+// file — never via moon test stdout parsing.
+// Any registry/matrix validation failure exits nonzero with a [report-cli]
+// diagnostic; it never prints a partial or invalid report.
+pkgtype(kind: "executable")
+
+import {
+  "entropy-cloud/nop-moonbit/nop-compat/runner",
+  "moonbitlang/core/env",
+}

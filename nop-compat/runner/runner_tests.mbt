@@ -874,79 +874,38 @@ test "embed: unsorted or escaping file paths rejected" {
 }
 
 ///|
-/// WI4 fixed adjudication: the two vertically-sliced registered cases have no
-/// MoonBit adapter capability yet (no XDef loader, no Nop GraphQL platform
-/// layer — later roadmaps), so the MoonBit runner reports them
-/// not-run(missing-capability). This test freezes the report construction and
-/// the not-run aggregation semantics without introducing any real capability.
-/// WI9 update: the frozen not-run(missing-capability) list now covers every
-/// active case registered since WI4 (http REST /r/ + /p/, graphql Query,
-/// rpc jsonrpc faces) — the MoonBit adapter still has no Nop platform layer.
-/// WI10 update: the dsl corpus family lands (xdef/xdsl/xmeta/xpl; xlang has
-/// no reachable channel — see drivers/dsl/xlang.md) — the frozen list now
-/// covers all 30 active cases; MoonBit still has no DSL capability.
-/// WI11 update: the model/config corpus family lands (orm/api-model server
-/// projections via the WI10 degradation branch + config bootstrap driver
-/// cases) — the frozen list now covers all 38 active cases; MoonBit still
-/// has no DSL/config/Nop-platform capability.
-/// WI12 update: the storage/exchange corpus family lands (cli convert +
-/// db-migration faces over the cli channel; entity-storage ordered-CRUD and
-/// constraint/auth rejection faces over the http channel) — the frozen list
-/// now covers all 48 active cases; MoonBit still has no storage/exchange/
-/// Nop-platform capability.
-test "report: all registered cases are not-run(missing-capability) and aggregate as not-run" {
-  let ids = [
-    "dsl:xdef#extends-basic", "dsl:xdef#coder-record-file", "dsl:xdef#coder-prompts",
-    "dsl:xdef#error-malformed-xml", "dsl:xdef#error-unknown-schema", "dsl:xdsl#wf-dingflow-xlib-load",
-    "dsl:xdsl#wf-conditional-branch-cli-gap", "dsl:xmeta#file-record-extends", "dsl:xmeta#file-record-delta",
-    "dsl:xpl#render-text-loop", "dsl:xpl#render-xml-interp", "dsl:xpl#render-error-bad-template",
-    "graphql:Query#introspection-auth-gate", "http:REST#find-page-default", "http:REST#find-page-limit-1",
-    "http:REST#find-page-post-filter", "http:REST#find-page-p-face", "http:REST#find-page-anonymous-401",
-    "http:REST#find-page-bad-param-type", "http:REST#unknown-biz-obj", "http:REST#get-unknown-id",
-    "graphql:Query#find-page-selection", "graphql:Query#introspection-authed", "graphql:Query#undefined-field-error",
-    "graphql:Query#undefined-field-arg-error", "rpc:jsonrpc#find-page", "rpc:jsonrpc#find-page-limit",
-    "rpc:jsonrpc#unknown-id-error", "rpc:jsonrpc#unknown-method", "rpc:jsonrpc#anonymous-401",
-    "graphql:Query#orm-user-findpage", "graphql:Query#orm-user-type-introspection",
-    "graphql:Query#xbiz-active-findpage", "http:REST#xbiz-active-findpage", "config:bootstrap#sysprop-introspection-disabled",
-    "config:bootstrap#env-introspection-disabled", "config:bootstrap#error-invalid-boolean-boot-fail",
-    "config:bootstrap#error-invalid-integer-runtime", "cli:convert#record-mapping-xml-to-yaml",
-    "cli:convert#record-mapping-yaml-to-xml", "cli:convert#dict-yaml-to-xml", "cli:convert#error-unsupported-target-format",
-    "cli:db-migration#orm-diff-add-column", "storage:entity-storage#user-crud-ordered",
-    "storage:entity-storage#user-save-duplicate-key", "storage:entity-storage#save-dict-option-violation",
-    "storage:entity-storage#save-mandatory-prop-null", "storage:entity-storage#password-policy-rejection",
-  ]
-  let results : Array[CaseResult] = []
-  for id in ids {
-    let step = match
-      step_result(
-        "run",
-        NotRun,
-        Some(MissingCapability),
-        Some(
-          "no MoonBit adapter capability for this surface yet (WI4 fixed adjudication; capability lands in later roadmaps)",
-        ),
-      ) {
-      Ok(s) => s
-      Err(_) => panic()
-    }
-    let case = match
-      case_result(id, NotRun, Some(MissingCapability), None, [step]) {
-      Ok(c) => c
-      Err(_) => panic()
-    }
-    results.push(case)
+/// WI4 fixed adjudication: the first vertically-sliced registered cases have
+/// no MoonBit adapter capability yet (no XDef loader, no Nop GraphQL platform
+/// layer). WI13 update: the hand-frozen not-run(missing-capability) ID list is
+/// replaced by matrix-driven generation — the runner loads the embedded
+/// registry + the port support matrix (nop-compat/runner/support-matrix.json,
+/// embedded via tools/embed-suite.mjs --matrix into registry_generated.mbt)
+/// and derives every case's status/reason/note from the matrix. New
+/// capabilities land by implementing the executor and flipping the matrix; the
+/// not-run list itself is never hand-edited again.
+test "report: embedded registry + support matrix generate all not-run(missing-capability)" {
+  let registry = embed_registry_table()
+  // matrix↔registry consistency against the REAL embedded corpus
+  assert_eq(registry.suite_version, "0.5.0")
+  assert_eq(
+    registry.suite_digest,
+    "4343e8559aea4c99e9dbc129b2a9e8e6d8fcdfa3dfecc7a284c263b02199e89e",
+  )
+  assert_eq(registry.case_ids.length(), 48)
+  assert_eq(validate_registry_table(registry) is Ok(_), true)
+  let report = match report_from_registry(registry) {
+    Ok(r) => r
+    Err(_) => panic()
   }
+  assert_eq(report.suite_version, registry.suite_version)
+  assert_eq(report.suite_digest, registry.suite_digest)
+  assert_eq(report.results.length(), 48)
   // not-run must carry the reason; every not-run case/step aggregates to not-run
-  for r in results {
+  for r in report.results {
     assert_eq(r.status, NotRun)
     assert_eq(r.reason, Some(MissingCapability))
     assert_eq(r.steps[0].status, NotRun)
     assert_eq(r.steps[0].reason, Some(MissingCapability))
-  }
-  let report : Report = {
-    suite_version: "0.5.0",
-    suite_digest: "598e7ce13099b1ebe1c73918aa5f4984525069953301d41b09db0ab2eb315d9f",
-    results,
   }
   let summary = report_summary(report)
   assert_eq(summary.not_run, 48)
@@ -960,6 +919,113 @@ test "report: all registered cases are not-run(missing-capability) and aggregate
 }
 
 ///|
+/// WI13: support matrix parsing and matrix↔registry consistency rules on
+/// inline fixtures (independent of the real embedded corpus).
+test "support matrix: parse ok and resolution override > surface > default" {
+  let text =
+    #|
+    #|{
+    #|  "schema": "nop-compat-support-matrix/1",
+    #|  "suiteVersion": "0.1.0",
+    #|  "backends": {
+    #|    "moonbit": {
+    #|      "default": {"status": "not-run", "reason": "missing-capability", "note": "default note"},
+    #|      "surfaces": {"dsl": {"status": "not-run", "reason": "missing-capability", "note": "dsl note"}},
+    #|      "caseOverrides": {"dsl:xdef#basic": {"status": "pass", "note": "executor landed"}}
+    #|    }
+    #|  }
+    #|}
+    #|
+  let matrix = match parse_support_matrix(text) {
+    Ok(m) => m
+    Err(_) => panic()
+  }
+  let registry : RegistryTable = {
+    suite_version: "0.1.0",
+    suite_digest: "adca8d57f8c30ee1417b6c7135e473a8eb1e940ff867e3dab7c926bcc4387423",
+    case_ids: ["dsl:xdef#basic", "http:REST#get"],
+    matrix_json: text,
+  }
+  assert_eq(check_matrix_registry(matrix, registry) is Ok(_), true)
+  let pass = match matrix_entry_for(matrix, "moonbit", "dsl:xdef#basic") {
+    Ok(e) => e
+    Err(_) => panic()
+  }
+  assert_eq(pass.status, Pass)
+  assert_eq(pass.note, Some("executor landed"))
+  let surface = match matrix_entry_for(matrix, "moonbit", "dsl:xmeta#delta") {
+    Ok(e) => e
+    Err(_) => panic()
+  }
+  assert_eq(surface.note, Some("dsl note"))
+  let default = match matrix_entry_for(matrix, "moonbit", "http:REST#get") {
+    Ok(e) => e
+    Err(_) => panic()
+  }
+  assert_eq(default.note, Some("default note"))
+}
+
+///|
+test "support matrix: rejects wrong schema, fail status, and pass-with-reason" {
+  let base =
+    #|{"schema": "nop-compat-support-matrix/1", "suiteVersion": "0.1.0",
+    #|  "backends": {"moonbit": {"default": {"status": "not-run", "reason": "missing-capability"}}}}
+  assert_eq(
+    parse_support_matrix(
+      base.replace(
+        old="nop-compat-support-matrix/1",
+        new="nop-compat-support-matrix/2",
+      ),
+    )
+    is Err(_),
+    true,
+  )
+  let fail_status =
+    #|{"schema": "nop-compat-support-matrix/1", "suiteVersion": "0.1.0",
+    #|  "backends": {"moonbit": {"default": {"status": "fail"}}}}
+  assert_eq(parse_support_matrix(fail_status) is Err(_), true)
+  let pass_reason =
+    #|{"schema": "nop-compat-support-matrix/1", "suiteVersion": "0.1.0",
+    #|  "backends": {"moonbit": {"default": {"status": "pass", "reason": "missing-capability"}}}}
+  assert_eq(parse_support_matrix(pass_reason) is Err(_), true)
+  let bad_reason =
+    #|{"schema": "nop-compat-support-matrix/1", "suiteVersion": "0.1.0",
+    #|  "backends": {"moonbit": {"default": {"status": "not-run", "reason": "no-driver"}}}}
+  assert_eq(parse_support_matrix(bad_reason) is Err(_), true)
+}
+
+///|
+test "support matrix: dangling override and unknown surface break registry consistency" {
+  let dangling =
+    #|{"schema": "nop-compat-support-matrix/1", "suiteVersion": "0.1.0",
+    #|  "backends": {"moonbit": {"default": {"status": "not-run", "reason": "missing-capability"},
+    #|    "caseOverrides": {"dsl:xdef#ghost": {"status": "pass"}}}}}
+  let registry : RegistryTable = {
+    suite_version: "0.1.0",
+    suite_digest: "adca8d57f8c30ee1417b6c7135e473a8eb1e940ff867e3dab7c926bcc4387423",
+    case_ids: ["dsl:xdef#basic"],
+    matrix_json: dangling,
+  }
+  let matrix = match parse_support_matrix(dangling) {
+    Ok(m) => m
+    Err(_) => panic()
+  }
+  assert_eq(check_matrix_registry(matrix, registry) is Err(_), true)
+  let unknown_surface =
+    #|{"schema": "nop-compat-support-matrix/1", "suiteVersion": "0.1.0",
+    #|  "backends": {"moonbit": {"default": {"status": "not-run", "reason": "missing-capability"},
+    #|    "surfaces": {"soap": {"status": "not-run", "reason": "missing-capability"}}}}}
+  let matrix2 = match parse_support_matrix(unknown_surface) {
+    Ok(m) => m
+    Err(_) => panic()
+  }
+  assert_eq(check_matrix_registry(matrix2, registry) is Err(_), true)
+  // suiteVersion mismatch between table and matrix is a table-level failure
+  assert_eq(validate_registry_table(registry) is Err(_), true)
+}
+
+///|
+/// WI9 profile.excludePointers///|
 /// WI9 profile.excludePointers: exclusion semantics mirror the recorder's
 /// excludeJsonPointer (duplication-of-verified-sync). Object keys are
 /// deleted, array elements are spliced (re-indexing inherent), a pointer
