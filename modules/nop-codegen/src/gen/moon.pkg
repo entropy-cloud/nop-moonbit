@@ -1,0 +1,10 @@
+import {
+  "entropy-cloud/nop-codegen/render",
+  "entropy-cloud/nop-codegen/task",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-xdefs/check" @xcheck,
+  "entropy-cloud/nop-xdefs/model" @xmodel,
+  "entropy-cloud/nop-xdefs/parse" @xparse,
+  "entropy-cloud/nop-validate/error" @validate,
+}

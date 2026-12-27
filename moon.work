@@ -19,4 +19,5 @@ members = [
   "modules/nop-validate",
   "modules/nop-security",
   "modules/nop-xdefs",
+  "modules/nop-codegen",
 ]
