@@ -12,4 +12,5 @@ members = [
   "modules/nop-postgres",
   "modules/nop-serialization",
   "modules/nop-vfs",
+  "modules/nop-cache",
 ]

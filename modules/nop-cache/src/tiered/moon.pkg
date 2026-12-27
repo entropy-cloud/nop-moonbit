@@ -1,0 +1,8 @@
+import {
+  "entropy-cloud/nop-cache/contract",
+  "entropy-cloud/nop-core/value",
+}
+
+import {
+  "entropy-cloud/nop-cache/local",
+} for "test"
