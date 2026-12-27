@@ -13,4 +13,5 @@ members = [
   "modules/nop-serialization",
   "modules/nop-vfs",
   "modules/nop-cache",
+  "modules/nop-dataset",
 ]
