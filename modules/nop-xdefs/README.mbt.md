@@ -62,7 +62,7 @@ nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-vali
 | BodyType | `XDefBodyType.java`（list/union/map 三值 + fromText） | `model` 全保真（节点无 body-type 以 Option 缺省 = 上游可空实态） | ✅ 本期落地面 |
 | SchemaKind | `SchemaKind.java`（SIMPLE/LIST/MAP/OBJ/UNION 独立枚举） | `model` 全保真 + `XDefNode::schema_kind` 分类投影（isSimple 族语义） | ✅ 本期落地面 |
 | Override | `XDefOverride.java`（全 8 值 + getText/fromText） | `model` 全保真（绑定②不裁剪） | ✅ 本期落地面 |
-| XDefinition 字段 | `IXDefinition`/`_XDefinition`（xdslSchema/…/doc 级约束表） | `model` 全保真（绑定③，无 targetXdslType/schemaKind 字段） | ✅ 本期落地面 |
+| XDefinition 字段 | `IXDefinition`/`_XDefinition`（xdslSchema/…/doc 级约束表） | `model` 核心字段全保真（绑定③，无 targetXdslType/schemaKind 字段；doc 级宿主标量见下方降级行） | ✅ 本期落地面 |
 | 类型声明前缀语法 | `XDefTypeDeclParser.parseFromText` + `XDefConstants` 前缀 | `parse` 全保真（~/!/&/# 任序、[domain]、:options、=@attr:、=default） | ✅ 本期落地面 |
 | 默认值简单 JSON 面 | `JsonTool.parseSimpleJsonValue`（严格 JSON） | `parse` null/bool/整数/小数全落；**偏差**：裸词默认值宽化为 VStr（上游严格 JSON 面失败，README 声明的本地裁决）；小数承载 VDec（上游 Double → 十进值面投影） | ✅ 落地 + labeled 偏差 |
 | 元模型命名空间 | `XDefKeys.of(node)`（getXmlnsForUrl） | `parse` `resolve_keys`（xmlns:value == schema_url 注入判别；无绑定 fail-loud PSyntax） | ✅ 本期落地面（绑定④，无 `xdef:` 字面） |
@@ -108,3 +108,5 @@ nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-vali
 ## 保真/降级补充
 
 - `XDefinition` 宿主/meta-prop 标量字段（xdefAllowUnknownStdDomain/xdefBase/xdefBeanPackage/xdefModelNameProp/xdefModelVersionProp/xdefParseForHtml/xdefParserClass/xdefTransformerClass/xdefPreParse/xdefPostParse/defaultExtendsNode/defKeys）= 宿主降级，未移植（复审 P2 补行）。
+
+| `XDefinition` doc 级属性 | `_XDefinition.java`（parseForHtml/keepComment/parserClass/base/modelNameProp/modelVersionProp/beanPackage/allowUnknownStdDomain/transformerClass/preParse/postParse/defKeys/defaultExtendsNode） | 未移植（宿主解析/代码生成装配面降级；WI17 审核 F-1 补行） | ⚠️ 宿主降级 |
