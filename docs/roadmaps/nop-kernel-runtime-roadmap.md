@@ -36,7 +36,7 @@ audit-rounds: 0
 
 - [x] WI13 `nop-xdefs`：xdef/xmeta/XDSL 元模型定义、解析与校验 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`; Deliverable: `modules/nop-xdefs/`; deps: WI1, WI12)
 - [x] WI14 `nop-codegen`：模型驱动代码生成（模型→代码，输出目标可插拔） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`; Deliverable: `modules/nop-codegen/`; deps: WI13)
-- [ ] WI15 `nop-xpl`：XPL/XLib/XGen 模板 AST、求值/渲染与表达式接入 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`; Deliverable: `modules/nop-xpl/`; deps: WI1, WI12, nop-first-batch WI14)
+- [x] WI15 `nop-xpl`：XPL/XLib/XGen 模板 AST、求值/渲染与表达式接入 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`; Deliverable: `modules/nop-xpl/`; deps: WI1, WI12, nop-first-batch WI14)
 - [ ] WI16 `nop-xpath`：XPath 子集求值 + XT 树转换（XSLT-like） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`; Deliverable: `modules/nop-xpath/`; deps: WI1, WI12)
 
 ### M4 — 阶段审核与修复（元模型与语言扩展）
