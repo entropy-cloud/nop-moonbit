@@ -15,4 +15,5 @@ members = [
   "modules/nop-cache",
   "modules/nop-dataset",
   "modules/nop-graph",
+  "modules/nop-jpath",
 ]

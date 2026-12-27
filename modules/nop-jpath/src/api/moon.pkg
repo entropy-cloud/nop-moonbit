@@ -1,0 +1,6 @@
+// api 包：编译/执行入口 + JsonAccessor 抽象薄层。
+import {
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-jpath/exec",
+  "entropy-cloud/nop-jpath/segment",
+}
