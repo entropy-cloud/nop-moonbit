@@ -1,0 +1,6 @@
+import {
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-xlang" @xlang,
+  "entropy-cloud/nop-xpath/path",
+}

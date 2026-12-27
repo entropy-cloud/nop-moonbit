@@ -21,4 +21,5 @@ members = [
   "modules/nop-xdefs",
   "modules/nop-codegen",
   "modules/nop-xpl",
+  "modules/nop-xpath",
 ]
