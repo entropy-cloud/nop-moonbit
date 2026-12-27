@@ -4,7 +4,7 @@
 
 ## Canonical 归属与只读镜像声明
 
-- **Canonical**：`nop-entropy` 仓 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/`（分支 `feat/nop-compat-migration` @ commit `295db82da5c66a4fe6b57f0ae3c43d175e1fe698`，base `40c45224cbba1936ea9c4a4b7a6dd50eb7b3d052`；digest `df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3`，suiteVersion `1.0.0`）。语料演进在该仓按 SemVer 升版进行。
+- **Canonical**：`nop-entropy` 仓 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/`（分支 `feat/nop-compat-migration` @ commit `d93239574060baa4ec21ada005e334bcc80734bd`，base `40c45224cbba1936ea9c4a4b7a6dd50eb7b3d052`；digest `df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3`，suiteVersion `1.0.0`）。语料演进在该仓按 SemVer 升版进行。
 - **本仓 `nop-compat/suite/` = 固定版本（v1.0.0）只读镜像**：字节与 canonical 逐字节恒等，digest 锁定为 `df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3`（`validate-suite` 每次校验即重算该摘要）。**禁止在本仓新增/修改/删除 `suite/` 下任何文件**——任何语料变更（含本声明文件所在目录内的改动）都会破坏 digest 锁定；镜像升级 = 显式换钉（拉取新冻结字节 + digest 锁更新 + 门禁复跑）。
 - 镜像只读声明落在本 README 而非 `suite/` 目录内新增声明文件：digest 算法覆盖 `suite/` 全目录（除 `suite.json` 外逐文件入摘要），在镜像目录内加文件即改变摘要，与零字节变化不变式冲突——这是显式裁决，非遗漏。
 - **record 权威**：`nop-compat-nop` Java adapter 落地前，`recorder/nop`（本目录）保持 record 权威；adapter 落地后 record 权威移交 `nop-compat-nop`（WI21 终审核对双仓 canonical 唯一性）。canonical 切换门 = digest 恒等 + 独立复审（WI20 评审裁决，替代 MIGRATION.md §3 第 5 步原 adapter-baseline 先决门）。

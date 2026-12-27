@@ -49,7 +49,7 @@ audit-rounds: 0
 ### M6 — 迁移后最终审核与修复
 
 - [x] WI21 独立深度审核（最终：M5 的 v1.0 冻结、迁移至 `nop-entropy` 的 Maven 模块/canonical 切换与参考基线）：冷启动独立审计者核对设计契约/迁移清单/双仓 canonical 唯一性、module-groups/设计/roadmap 同步、nop-compat-nop 基线与全部 active cases、本仓消费固定版本无镜像分叉；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 最终深度审核报告与 findings 清单; deps: WI20)
-- [ ] WI22 按最终深度审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI21)
+- [x] WI22 按最终深度审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI21)
 - [ ] WI23 独立开放式审核（最终）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对套件、迁移产物与双仓消费做对抗式审查，寻找隐藏漂移、双源/镜像不一致、遗留的旧路径或不充分的验证证据；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 最终开放式审核报告与 findings 清单; deps: WI22)
 - [ ] WI24 按最终开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI23)
 
@@ -67,10 +67,9 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- **套件 v0.4.0（M3-WI11 交付后现状）**：38 active case（模型面 4 = ORM/xbiz server 投影降级 case；配置面 4 = config bootstrap 覆盖优先级 ×2 + 非法值 ×2）+ 3 份新 driver 契约（dsl/orm、dsl/api-model、config/bootstrap）；recorder 新增 config 驱动通道（boot 脚本 + 探活/签名，override 组分批 boot）；`nop-record-verify` 38 case 全 pass（Nop commit `fbfa9a25aa06`）；MoonBit adapter 全量 not-run(missing-capability) 固化。
+- **套件 v1.0.0（冻结现状）**：220 active case，digest `df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3` @ Nop pin `74cb4db6`（inventory regen 口径）；canonical 语料居 `nop-entropy` 仓未合并分支 `feat/nop-compat-migration` @ `d93239574060baa4ec21ada005e334bcc80734bd`（合并进 master、分支 rebase/删除或镜像换钉任一发生即按 WI21 A1 重开触发条件重审双仓 canonical 唯一性）；`nop-moonbit` 的 `nop-compat/suite/` 为固定版本（v1.0.0）只读镜像（digest 锁定，字节零变化）并承载 MoonBit adapter；`nop-record-verify` 220 case 全 pass 基线为 `reports/baseline-wi18.json`（committed）。
 - `nop-compat/` 已在 `nop-moonbit` 冻结套件格式 v1：`suite/schema/{suite-1,case-1,report-1}.json`（draft-07 规范文档）、`suite/suite.json`（v0.1.1 + 内容摘要，含 2 个 driver 契约条目与 2 case 注册清单）与孵化期校验器 `nop-compat/tools/validate-suite.mjs`（严格 JSON 诊断、结构/ID/路径/摘要/双向一致性校验 + `node --test` 自测）已落地；M1-WI3 已交付 MoonBit runner 核心（`nop-compat/runner/` 单包：suite/case 解析校验、json-normalized 词面精确数值等四 comparator、8 类断言 + JSON Pointer、report 模型、driver/FsReader SPI、embed 表校验 + `tools/embed-suite.mjs` 生成器，57 例四后端单测）；M1-WI4 已交付孵化期 Nop 参考 record/verify 工具（`nop-compat/recorder/nop/`：record 只写 staging、verify 只读出统一报告 + record→审核→锁定操作手册）与首批 2 个 active case（`dsl:xdef#extends-basic` 经 nop-kernel-cli validate 通道、`graphql:Query#introspection-auth-gate` 经已 boot dev server 的 /graphql 通道；Nop commit 7154bbd9516a，Nop 基线 verify 全 pass）+ `drivers/dsl/xdef.md`、`drivers/graphql/Query.md` 两份 §a–§d 契约；MoonBit adapter 对首批 case 按裁决输出 not-run(missing-capability)（测试固化），真实能力归后续 roadmap；`drivers/README.md` 已冻结契约文档格式（§a–§d），其余 driver 内容归后续 WIs。
 - `docs/architecture/nop-compat-suite.md` 已定义格式/目录/子模块/持续演进/迁移目标；`nop-compatibility-and-parity-testing.md` 已将验收权威切到 `nop-compat` 套件；`nop-compatibility-scope.md` 定义了只测外部边界（不含 `XNode`/内部类方法）。
-- `nop-entropy` 平台侧暂未修改（尚未在平台仓创建 Maven 模块或 roadmap）；套件成熟后按 WI20 迁移并创建 Nop 平台侧 roadmap/设计沉淀。
 - 当前现有 Nop 参考实现/原型资产见 `docs/moonbit-guide/` 与 `examples/`；兼容性 case 必须以固定 Nop 参考版本的 record 为准，不能把示例测试直接当兼容证据。
 - `nop-moonbit` 已建立 `moon.work` 工作区与 `modules/` 正式发布布局（nop-first-batch 交付，10 个发布 module 在位）；`nop-compat` 不依赖该布局即可独立迭代。
 
