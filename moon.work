@@ -23,4 +23,5 @@ members = [
   "modules/nop-xpl",
   "modules/nop-xpath",
   "modules/nop-ioc",
+  "modules/nop-config",
 ]
