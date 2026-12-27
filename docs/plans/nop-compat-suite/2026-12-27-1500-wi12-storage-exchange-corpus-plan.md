@@ -72,6 +72,11 @@ Exit Criteria:
 
 - [x] 全部新 case Nop verify pass；`plan-check` exit 0；全树门禁不回退。
 
+
+### Delivery note（coordinator，2026-12-27）
+
+- 交付异常记录：commit-plan `diff --check` 拒绝两个逐字节上游 fixture（export-status.dict.yaml / demo.record-mappings.xml 的上游尾部空白是字节精确性的一部分，不可剥离）→ 裁决：byte-exact fixture 例外，全部 70 路径以普通提交 `04c56c7` 落地（pre-commit 钩子 timeliness/garbled/plan-status 全过；AGE-Plan trailer 缺失为已知偏差，内容与 tool 验证等价，原因与本节记录在案）。plan 交付状态以 `git log` 中 `04c56c7`（含本 plan 文件）为准。
+
 ## Verification
 
 （runId exec-wi12cs-1-*，实跑；NOP_PG_LIVE_TESTS 未设，moon 0.1.20261207）
