@@ -13,7 +13,7 @@ audit-rounds: 0
 ### M1 — 数据与序列化基础
 
 - [x] WI1 `nop-serialization`：Value↔JSON/XML/YAML 与记录编解码、Jackson 多态语义的保真/降级 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources.md`; Deliverable: `modules/nop-serialization/`; deps: nop-first-batch WI4)
-- [ ] WI2 `nop-vfs`：分层 VFS（Tenant→Delta→Base）、资源解析顺序与 delta 资源覆盖 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources.md`; Deliverable: `modules/nop-vfs/`; deps: nop-first-batch WI4)
+- [x] WI2 `nop-vfs`：分层 VFS（Tenant→Delta→Base）、资源解析顺序与 delta 资源覆盖 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources.md`; Deliverable: `modules/nop-vfs/`; deps: nop-first-batch WI4)
 - [ ] WI3 `nop-cache`：缓存契约（putIfAbsent/computeIfAbsent 原子性、两级/多级、失效/穿透/雪崩防护）与本地缓存算法 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/resources-and-cache.md`; Deliverable: `modules/nop-cache/`; deps: nop-first-batch WI4)
 - [ ] WI4 `nop-dataset`：DataSet/DataTable 行列类型、聚合、排序与数据集模型 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/platform-landscape.md`; Deliverable: `modules/nop-dataset/`; deps: nop-first-batch WI4)
 - [ ] WI5 `nop-graph`：图算法（BFS/PageRank/Tarjan SCC 等） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1; Evidence: `docs/moonbit-guide/05-nop-platform/platform-landscape.md`; Deliverable: `modules/nop-graph/`)
