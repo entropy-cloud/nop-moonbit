@@ -121,7 +121,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 
 ## 6. 全平台目标模块版图（首批之后的后续波次；未立项/规划名）
 
-**§2 的 10 个 module 只是“已有验证原型/示例、可首批发布”的部分，不是 nop 平台的全部功能。** 本表是按 MoonBit 侧目标能力归并的规划版图（不是 Java 模块 1:1 镜像；宿主绑定/低相关子模块按 §6.8 处理）。规划名尽量沿用/贴近 Java 子模块名（`nop-orm-model` 只含模型/DDL 生成、不含 Java `nop-orm` 的运行时；`nop-markdown-ext`、`nop-xdefs` 同）。按 `docs/moonbit-guide/05-nop-platform/` 的模块地图，完整 nop 平台还包含元模型/代码生成、IoC/配置/插件、ORM/DAO、BizModel/权限、规则/工作流/任务/批处理、流处理、文档格式、AI/工具链等能力。下方是这些能力在 MoonBit 侧对应的**目标 module 规划名**（`entropy-cloud/nop-<capability>`，未立项者不发布、名称可随立项复核）；状态：`方案+scratch` = 已有难点方案与最小验证，`盘点` = 05 文档已盘点可移植核心、尚无方案/原型；依赖列为规划依赖（未验证）。
+**§2 的 10 个 module 只是“已有验证原型/示例、可首批发布”的部分，不是 nop 平台的全部功能。** 本表是按 MoonBit 侧目标能力归并的规划版图（不是 Java 模块 1:1 镜像；宿主绑定/低相关子模块按 §6.8 处理）。规划名尽量沿用/贴近 Java 子模块名（`nop-orm-model` 只含模型/DDL 生成、不含 Java `nop-orm` 的运行时；`nop-markdown-ext`、`nop-xdefs` 同）。按 `docs/moonbit-guide/05-nop-platform/` 的模块地图，完整 nop 平台还包含元模型/代码生成、IoC/配置/插件、ORM/DAO、BizModel/权限、规则/工作流/任务/批处理、流处理、文档格式、AI/工具链等能力。下方是这些能力在 MoonBit 侧对应的**目标 module 规划名**（`entropy-cloud/nop-<capability>`，未立项者不发布、名称可随立项复核）；状态：`方案+scratch` = 已有难点方案与最小验证，`已提升为正式 module modules/nop-xdefs（WI13）` = 05 文档已已提升为正式 module modules/nop-xdefs（WI13）可移植核心、尚无方案/原型；依赖列为规划依赖（未验证）。
 
 ### 6.1 内核/语言/模型层
 
