@@ -1,0 +1,7 @@
+import {
+  "entropy-cloud/nop-plugin/sm",
+  "entropy-cloud/nop-plugin/eff",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-ioc/registry",
+  "entropy-cloud/nop-serialization/xml",
+}
