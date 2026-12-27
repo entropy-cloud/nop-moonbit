@@ -147,7 +147,7 @@ nop-graphql-schema ◄── nop-graphql-exec
 | `nop-config` | 配置源/组合覆盖/profile/动态配置及变更应用 | `nop-core` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
 | `nop-plugin` | 插件定义、六态状态机、coeffect、热更新边界 | `nop-state-machine`、`nop-ioc` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
 | `nop-boot` | 启动/模块装配/生命周期 | `nop-ioc`、`nop-config`、`nop-plugin` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点 |
-| `nop-security` | 密钥/证书/签名校验纯算法（加密宿主边界） | `nop-core` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；盘点（低-中） |
+| `nop-security` | 密钥/证书/签名校验纯算法（加密宿主边界） | `nop-core` | `docs/moonbit-guide/05-nop-platform/kernel-core.md`；**已提升为正式 module** `modules/nop-security`（keys/cert/sig 三包 19 测试，四后端绿；keys 包 KeyBean/KeySetBean 线性查找 + KeyManager trait（certId→CertInfo 解析、getPublicKey default=注入 provider 派生）+ DefaultKeyManager keystore passthrough + CompositeKeyManager first-match-wins + duplicate-ID 告警 + KeySetHelper JWKS 派生（RFC 7518 minimal-octet base64url，两处正确性注释随迁；无 padding 偏差声明）+ SecurityHelper key-prefix 约定、cert 包 CertInfo 描述模型（八字段保真 + beyond-fidelity labeled 增列 key_alg_name/serial）+ toX500Name 装配 + 注入时钟 expiry/白名单规则 + CertLoader stub、sig 包 SignatureVerifier 注入原语 + 编排归一（未知 key_ref/过期/白名单/验证失败）；**教义红线：零自有密码学**——RSA/EC/哈希/DER-PEM/KMS/TLS/链完整验证 = 宿主 FFI/宿主降级）；M1-WI8 |
 
 > WI9 的并发/事务模式（结构化并发+显式 ctx/取消+事务边界）按 `04-concurrency-and-transactions.md` 的结论内嵌到各使用模块（`nop-dao`/`nop-job`/…），不单独立 module。
 
