@@ -1,6 +1,13 @@
-# nop-compat — Nop 兼容性测试套件（孵化中）
+# nop-compat — Nop 兼容性测试套件（只读镜像 + MoonBit adapter）
 
-本目录是 Nop 平台兼容性测试套件在 `nop-moonbit` 的**孵化托管位置**。套件成熟后迁移到 `nop-entropy` 平台仓库的 `nop-compat` Maven 模块组；在迁移完成前，本目录是套件语料的 canonical 来源。
+本目录是 Nop 平台兼容性测试套件在 `nop-moonbit` 的消费侧托管位置。套件语料的 canonical 来源已迁移至 `nop-entropy` 平台仓库的 `nop-compat` Maven 模块组；本目录承载 MoonBit runner/adapter、孵化期 recorder/report 工具，以及套件语料的**固定版本只读镜像**。
+
+## Canonical 归属与只读镜像声明
+
+- **Canonical**：`nop-entropy` 仓 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/`（分支 `feat/nop-compat-migration` @ commit `295db82da5c66a4fe6b57f0ae3c43d175e1fe698`，base `40c45224cbba1936ea9c4a4b7a6dd50eb7b3d052`；digest `3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256`，suiteVersion `1.0.0`）。语料演进在该仓按 SemVer 升版进行。
+- **本仓 `nop-compat/suite/` = 固定版本（v1.0.0）只读镜像**：字节与 canonical 逐字节恒等，digest 锁定为 `3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256`（`validate-suite` 每次校验即重算该摘要）。**禁止在本仓新增/修改/删除 `suite/` 下任何文件**——任何语料变更（含本声明文件所在目录内的改动）都会破坏 digest 锁定；镜像升级 = 显式换钉（拉取新冻结字节 + digest 锁更新 + 门禁复跑）。
+- 镜像只读声明落在本 README 而非 `suite/` 目录内新增声明文件：digest 算法覆盖 `suite/` 全目录（除 `suite.json` 外逐文件入摘要），在镜像目录内加文件即改变摘要，与零字节变化不变式冲突——这是显式裁决，非遗漏。
+- **record 权威**：`nop-compat-nop` Java adapter 落地前，`recorder/nop`（本目录）保持 record 权威；adapter 落地后 record 权威移交 `nop-compat-nop`（WI21 终审核对双仓 canonical 唯一性）。canonical 切换门 = digest 恒等 + 独立复审（WI20 评审裁决，替代 MIGRATION.md §3 第 5 步原 adapter-baseline 先决门）。
 
 ## 目标
 
@@ -16,14 +23,14 @@
 - 兼容范围：`docs/architecture/nop-compatibility-scope.md`。
 - 使用/贡献/审核流程：`docs/architecture/nop-compatibility-and-parity-testing.md`。
 - 执行路线：`docs/roadmaps/nop-compat-suite-roadmap.md`。
-- 隔离边界：`nop-compat/` 是测试资产，不是发布 module——不进入根 `moon.work`/`modules/` 的 `nop-*` 发布 module 清单，不随其发布；canonical 归属以本目录 README 与根 README 声明为准。
+- 隔离边界：`nop-compat/` 是测试资产，不是发布 module——不进入根 `moon.work`/`modules/` 的 `nop-*` 发布 module 清单，不随其发布；canonical 归属以本目录 README 与根 README 声明为准（canonical 现位于 nop-entropy 仓 `nop-compat` 模块组，本仓 `nop-compat/suite/` 为只读镜像）。
 
 ## 孵化期目录
 
 ```text
 nop-compat/
 ├── README.md       # 本文件
-├── suite/          # 语言中立套件资源（未来 nop-compat-suite）：suite.json v1.0.0（WI19 SemVer 冻结，digest 不变）、schema/{suite-1,case-1,report-1}.json、220 个 active case + 14 份 driver 契约 + inventories/ 全量内置模型清单已落位
+├── suite/          # 语言中立套件资源（canonical= nop-entropy 仓 nop-compat-suite）：v1.0.0 冻结只读镜像（digest 锁定，禁改；canonical 指针见本文件「Canonical 归属与只读镜像声明」节）：suite.json v1.0.0（WI19 SemVer 冻结，digest 不变）、schema/{suite-1,case-1,report-1}.json、220 个 active case + 14 份 driver 契约 + inventories/ 全量内置模型清单已落位
 │   ├── schema/     # JSON Schema draft-07 规范文档（WI2 冻结：suite/case/report）
 │   ├── drivers/    # per-surface/feature driver 语义契约（dsl 7 份、graphql/Query、http/REST、rpc 2 份、config/bootstrap、cli/convert、cli/db-migration、storage/entity-storage 已落位；format/protocol 归 WI14+）
 │   ├── inventories/ # 固定 Nop commit 内置模型/DSL 全量清单（WI14 交付）

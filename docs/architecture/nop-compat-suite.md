@@ -16,14 +16,16 @@
 
 ## 2. 托管位置与迁移路径
 
-### 2.1 当前：在 `nop-moonbit` 孵化
+**Canonical 归属（WI20 迁移后现状）**：套件语料的 canonical 所在地是 `nop-entropy` 仓 `nop-compat` Maven 模块组的 `nop-compat-suite` 纯资源子模块（`src/main/resources/nop/compat/suite/`，分支 `feat/nop-compat-migration` @ `295db82da5c66a4fe6b57f0ae3c43d175e1fe698`，digest `3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256` 锁定）。canonical 切换门 = digest 恒等 + 独立复审（WI20 评审裁决，替代 MIGRATION.md §3 第 5 步的 adapter-baseline 先决门）。本仓 `nop-compat/suite/` 是固定版本（v1.0.0）**只读镜像**：字节与 canonical 逐字节恒等、digest 锁定校验、禁改；语料演进只在 Nop 侧按 §7 SemVer 升版，本仓消费侧显式换钉。本仓保留 MoonBit runner/adapter（`nop-compat/runner/` + `report-cli/`）与孵化期 `recorder/nop`——在 `nop-compat-nop` Java adapter 落地前，recorder/nop 保持 record 权威（WI21 终审核对双仓 canonical 唯一性）。
 
-套件暂放在 `nop-moonbit` 仓库根 `nop-compat/` 目录，作为独立测试资产模块；此阶段 canonical 源在本仓。目录按未来迁移形态组织，语料与 schema 不依赖 MoonBit 语法或 Java API。
+### 2.1 历史承载位置：`nop-moonbit` 孵化
+
+套件孵化于 `nop-moonbit` 仓库根 `nop-compat/` 目录，作为独立测试资产模块；canonical 源已随迁移切至 Nop 侧（见节首声明），本仓 `nop-compat/suite/` 为只读镜像。目录按迁移形态组织，语料与 schema 不依赖 MoonBit 语法或 Java API。
 
 - `nop-compat/suite/`：语言中立的套件语料（manifest、schema、cases、driver 契约），未来整体迁入 `nop-entropy` 的 `nop-compat-suite` 资源模块。
 - `nop-compat/runner/`：当前 MoonBit runner/adapter 消费实现（读取 suite、驱动 MoonBit 实现、输出报告）；属于本仓消费方，不随资源语料原样迁入 Nop Java 模块。
 - `nop-compat/recorder/nop/`：孵化期临时 Nop 参考 `record/verify` 工具。`record` 在固定 Nop checkout/命令下从外部边界生成候选 `expected/` 与语义摘要（写到暂存目录，由套件维护者审核后拷入 `suite/cases/.../expected/`）；`verify` 只读 `suite/` 的输入/期望/断言，驱动 Nop 参考实现并按同一 comparator/assertion/codeCheck 合约核对，产出统一状态报告（用于迁移前 Nop 参考基线）。两者都不是端口 runner；迁移后其逻辑由 `nop-compat-nop` 接管。
-- [nop-compat/README.md](../../nop-compat/README.md) 是孵化入口并声明当前 canonical 归属；完成迁移后指针改为 Nop 侧 canonical 套件。
+- [nop-compat/README.md](../../nop-compat/README.md) 是消费侧入口并声明 canonical 归属（现指向 Nop 侧 canonical 套件）与只读镜像禁改规则。
 - **v1.0 冻结状态**：套件语料处于 `suiteVersion` `1.0.0` 冻结（digest `3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256`，220 active case；Nop 参考基线 [reports/baseline-wi18.json](../../nop-compat/reports/baseline-wi18.json)，220/220 pass @ Nop pin `820abc8e1334`）。冻结含义与消费口径见 §7；逐目录 Maven 映射与迁移顺序见 [nop-compat/MIGRATION.md](../../nop-compat/MIGRATION.md)。
 
 ### 2.2 成熟后迁移至 `nop-entropy`
@@ -39,7 +41,7 @@
 | `nop-compat-suite` | 纯资源模块：承载 `suite/`（`suite.json`、`schema/`、`drivers/`、`inventories/`、`cases/`、`templates/`）；打包为带版本的资源 zip/artifact | 无 Java 代码；不得依赖 Nop 或 MoonBit 运行时 |
 | `nop-compat-nop` | Nop 参考实现 adapter（HTTP/GraphQL/DSL/config/storage/format/protocol 等 driver）与权威基线测试；接管孵化期 `recorder/nop` 的 record/verify 逻辑，是迁移后唯一允许 record 的实现 | 测试范围依赖 core/junit/suite 与 Nop 平台模块；平台运行时不得依赖任何 compat 模块 |
 
-迁移后 `nop-moonbit` 保留 MoonBit runner 与 adapter（可保留 `nop-compat/runner/`）并按固定套件版本/摘要消费 Nop 侧语料；`nop-compat/suite/` 从本仓移出或改为只读镜像，不在两仓各维护一套 canonical cases。
+`nop-moonbit` 保留 MoonBit runner 与 adapter（`nop-compat/runner/`）并按固定套件版本/摘要消费 Nop 侧语料；`nop-compat/suite/` 为固定版本只读镜像，不在两仓各维护一套 canonical cases。
 
 ## 3. 目录划分
 
