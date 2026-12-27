@@ -460,7 +460,10 @@ export function excludeJsonPointer(value, pointer) {
 }
 
 function removeAtPointer(value, tokens) {
-  if (tokens.length === 0) return undefined; // whole-document exclusion
+  // F-3 (WI16): whole-document pointer "" removes the entire document —
+  // aligned with the MoonBit runner (compare.mbt remove_at_pointer returns
+  // Json::null): both sides now produce JSON null, not JS undefined.
+  if (tokens.length === 0) return null;
   const token = tokens[0];
   const rest = tokens.slice(1);
   if (Array.isArray(value)) {

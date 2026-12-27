@@ -50,7 +50,7 @@
     "recorder-nop": {
       "default": {
         "status": "pass",
-        "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass (Nop commit ec71fe496785; WI14 full builtin-orm corpus: inventory nop-compat-inventory/1 at the same pin, 171 per-model gen-migration cases (140 clean load+diff, 31 deterministic load-failure shapes) + cli.migrate.h2 real-JDBC-H2 migrate case; corpus digest c0ae83fe778f7cec9c5d2004df836d81bf1134ed1927ac954a2ac745c42c81f5)"
+        "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass, recorded at Nop commit ec71fe496785 and re-frozen at pin 1efa1c25e398 by the WI16 inventory regeneration (F-1: repo-relative nopDir, corpus floor orm 171→166, upstream reshaped the orm tree; live re-verify at the new pin lands with the next record/verify cycle). Inventory nop-compat-inventory/1 at pin 1efa1c25e398, 11168 items / orm 166; corpus digest 1437144fc9f25d0e74e8f1dbdaf9bdfc829bfd3d1fa1a989601e8dd131cf8e69"
       },
       "surfaces": {},
       "caseOverrides": {}

@@ -171,6 +171,25 @@ async function gitRevParse(nopDir) {
   return stdout.trim();
 }
 
+// Repo root of the nop-moonbit workspace, resolved from a starting directory
+// (git toplevel; falls back to the start dir itself outside a git repo).
+// The inventory's `nopDir` is written RELATIVE to this root (F-1: the artifact
+// must stay host-path free and portable; check-inventory.mjs mirrors this
+// resolution). Returns a POSIX-style path ('.' for the root itself).
+export async function repoRootFrom(startDir) {
+  try {
+    const { stdout } = await execFile('git', ['-C', startDir, 'rev-parse', '--show-toplevel']);
+    return path.resolve(stdout.trim());
+  } catch {
+    return path.resolve(startDir);
+  }
+}
+
+export function repoRelative(repoRoot, absDir) {
+  const rel = path.relative(path.resolve(repoRoot), path.resolve(absDir));
+  return rel.split(path.sep).join('/') || '.';
+}
+
 // The declared dialect registry of nop-dao (`_vfs/nop/dao/dialect`, 18 files
 // at the pinned commit). Real-DB dialects require a live database host; the
 // remaining entries are the default base / capability mixins / special-store
@@ -222,6 +241,10 @@ export async function main(argv) {
   const st = await stat(nopDir);
   if (!st.isDirectory()) throw new Error(`--nop-dir is not a directory: ${nopDir}`);
   const pinnedCommit = await gitRevParse(nopDir);
+  // F-1: the inventory artifact carries nopDir as a REPO-ROOT-RELATIVE path
+  // (never the resolved absolute host path); check-inventory.mjs resolves it
+  // back against the repo root, and --nop-dir still overrides.
+  const nopDirField = repoRelative(await repoRootFrom(process.cwd()), nopDir);
   const files = [];
   await walkFiles(nopDir, nopDir, files);
   const items = [];
@@ -271,7 +294,7 @@ export async function main(argv) {
   const inventory = {
     schema: SCHEMA,
     pinnedCommit,
-    nopDir,
+    nopDir: nopDirField,
     generatedAt: new Date().toISOString(),
     caliber: {
       builtinBoundary:

@@ -221,8 +221,10 @@ pub fn json_normalized(a : Json, b : Json) -> Result[Bool, String] {
 /// WI9 profile.excludePointers: remove the node addressed by an RFC 6901
 /// pointer (object key deleted / array element spliced, re-indexing inherent).
 /// A pointer that matches nothing is a no-op; Err only on a malformed
-/// pointer. Mirrors the recorder's excludeJsonPointer (compare.mjs) —
-/// duplication-of-verified-sync, exercised by runner_tests.mbt.
+/// pointer. The whole-document pointer "" removes the entire document and
+/// resolves to Json::null (WI16 F-3: JS recorder side aligned to the same
+/// contract — never JS undefined). Mirrors the recorder's excludeJsonPointer
+/// (compare.mjs) — duplication-of-verified-sync, exercised by runner_tests.mbt.
 pub fn exclude_json_pointer(j : Json, pointer : String) -> Result[Json, String] {
   let tokens = match resolve_pointer_tokens(pointer) {
     Ok(t) => t

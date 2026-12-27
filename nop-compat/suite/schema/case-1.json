@@ -81,7 +81,7 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/definitions/jsonPointer" },
-          "description": "RFC 6901 pointers removed from BOTH comparison sides before the comparator runs (missing-after-exclusion compares equal). Only declared, per-case, reviewable paths: used for non-deterministic fields (accessToken/exp, boot-time timestamps, session ids); each list must carry its justification in the case checks/README. No global tolerance is implied."
+          "description": "RFC 6901 pointers removed from BOTH comparison sides before the comparator runs (missing-after-exclusion compares equal). Only declared, per-case, reviewable paths: used for non-deterministic fields (accessToken/exp, boot-time timestamps, session ids); each list must carry its justification in the case checks/README. No global tolerance is implied. Whole-document pointer \"\" is the contract for excluding the entire document: both implementations (recorder compare.mjs and runner compare.mbt) resolve it to JSON null (WI16 F-3 alignment — never JS undefined), so a whole-document exclusion on both sides compares equal."
         },
         "config": {
           "type": "object",

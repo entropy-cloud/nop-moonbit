@@ -558,15 +558,24 @@ export async function verifyCase(caseInfo, driver, context) {
 // ---------------------------------------------------------------------------
 
 // Load staging/<safe-case-id>/record-meta.json, or null when absent/unreadable.
+// F-2 (WI16): only an ABSENT record-meta is a legal no-pin exemption
+// (ENOENT → null). Any other read failure or a corrupt JSON payload is LOUD:
+// loadRecordMeta throws, and callers surface it as a case error — the H-4
+// jar-pin gate must never silently degrade to "no pin, no enforcement"
+// because the meta file is damaged.
 export async function loadRecordMeta(stagingDir, caseId) {
+  const file = path.join(stagingDir, safeCaseDirName(caseId), 'record-meta.json');
+  let text;
   try {
-    const text = await readFile(
-      path.join(stagingDir, safeCaseDirName(caseId), 'record-meta.json'),
-      'utf8',
-    );
+    text = await readFile(file, 'utf8');
+  } catch (e) {
+    if (e && e.code === 'ENOENT') return null;
+    throw new Error(`cannot read record-meta for ${caseId}: ${e.message}`);
+  }
+  try {
     return JSON.parse(text);
-  } catch {
-    return null;
+  } catch (e) {
+    throw new Error(`corrupt record-meta JSON for ${caseId}: ${e.message}`);
   }
 }
 

@@ -1,8 +1,8 @@
 {
   "schema": "nop-compat-inventory/1",
-  "pinnedCommit": "ec71fe49678583361769e4a70c4045d1625b5d80",
-  "nopDir": "/Volumes/data2/app/nop-entropy-wt/nop-entropy-master",
-  "generatedAt": "2026-12-27T01:45:51.356Z",
+  "pinnedCommit": "1efa1c25e39811fd12f09b1caedb61214f090ffe",
+  "nopDir": "../nop-entropy-wt/nop-entropy-master",
+  "generatedAt": "2026-12-27T05:49:53.790Z",
   "caliber": {
     "builtinBoundary": "every regular file under a `_vfs` path segment of the pinned Nop worktree (src/test `_vfs` fixtures and target/_tmp resource copies included; non-_vfs resources excluded)",
     "familyRule": "curated extension map (orm/xdef/xmeta/xbiz/xdsl-family/dict/double-extension xml families); fallback by plain extension",
@@ -95,11 +95,11 @@
     },
     {
       "family": "migration",
-      "count": 258
+      "count": 254
     },
     {
       "family": "orm",
-      "count": 171
+      "count": 166
     },
     {
       "family": "record-mappings",
@@ -44509,60 +44509,6 @@
       "relPath": "nop/db-migration/wi13/scenario-c/original/V1.0.0__create_fake.migration.xml",
       "family": "migration",
       "sha256": "6c98b495d1616adb400c65fa7c865a4c6725173af32d47fbef3ba209395873ca"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/j92138374376708/V33040155101__generate.migration.xml",
-      "relPath": "nop/db-migration/wi19/j92138374376708/V33040155101__generate.migration.xml",
-      "family": "migration",
-      "sha256": "e9f36dc84b957564dfbda3f56aa89e3673e1fdaebe350ae1e4ce359b0e2249c2"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/j92138845943916/V33040202201__generate.migration.xml",
-      "relPath": "nop/db-migration/wi19/j92138845943916/V33040202201__generate.migration.xml",
-      "family": "migration",
-      "sha256": "9596f1e456b4620e321918a2ff425ed74ad91db344381be872ebfe13e3006397"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/j92138845943916/V33040202202__generate.migration.xml",
-      "relPath": "nop/db-migration/wi19/j92138845943916/V33040202202__generate.migration.xml",
-      "family": "migration",
-      "sha256": "ed7c920a3f7c27f12993af76fd25d30b4417f1cc30e8f0d697760abec32f1a04"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/j92139101126291/V33040227701__generate.migration.xml",
-      "relPath": "nop/db-migration/wi19/j92139101126291/V33040227701__generate.migration.xml",
-      "family": "migration",
-      "sha256": "a9831cac1c99ed5e4d1b76f7afda78817f62ce0250d6fa27ac9a0f9c6d628443"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/model0.orm.xml",
-      "relPath": "nop/db-migration/wi19/model0.orm.xml",
-      "family": "orm",
-      "sha256": "90e05e64a6682635b1155927983341d0e37e568f80616bb3eff386c6d73a085f"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/model_a.orm.xml",
-      "relPath": "nop/db-migration/wi19/model_a.orm.xml",
-      "family": "orm",
-      "sha256": "976464f4e25ebecf79b17563a3c27f98a7eb2acd237e0cf39c6dde741fa01cc9"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/model_b.orm.xml",
-      "relPath": "nop/db-migration/wi19/model_b.orm.xml",
-      "family": "orm",
-      "sha256": "a806a25159bffa0853da10e9213f9706721d941aa95f949096cbcdd6fe49a7e3"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/model_c.orm.xml",
-      "relPath": "nop/db-migration/wi19/model_c.orm.xml",
-      "family": "orm",
-      "sha256": "1864658f03093d46766eb18bf7902beb1f4fcb8948361277a60b2ff7dfd51e97"
-    },
-    {
-      "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi19/model_d.orm.xml",
-      "relPath": "nop/db-migration/wi19/model_d.orm.xml",
-      "family": "orm",
-      "sha256": "d2a9f7846fb8a2cb59f6cbc175329d084b0669b70e890a4dbb09a2c90f4a043e"
     },
     {
       "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/wi9b/V1.0.0__tz_column.migration.xml",

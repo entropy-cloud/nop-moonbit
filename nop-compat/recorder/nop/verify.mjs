@@ -127,7 +127,21 @@ async function main() {
     // otherwise the recorded expected and this run's actual come from
     // different oracles and the case is an `error`, never a silent verdict.
     if (driverName === 'cli') {
-      const meta = await loadRecordMeta(args.staging, info.manifest.id);
+      // F-2: only an ABSENT record-meta is a legal no-pin exemption; an
+      // unreadable/corrupt meta is a loud case error (oracle trust can never
+      // silently degrade to "no pin, no enforcement").
+      let meta;
+      try {
+        meta = await loadRecordMeta(args.staging, info.manifest.id);
+      } catch (e) {
+        results.push({
+          id: info.manifest.id,
+          status: 'error',
+          detail: `record-meta unreadable/corrupt — oracle trust unverifiable: ${e.message}`,
+          steps: [],
+        });
+        continue;
+      }
       if (meta && meta.cliJar) {
         if (!jarPin) jarPin = await cliJarPin(args['nop-dir']);
         const mismatch = cliJarPinMismatch(meta, jarPin);

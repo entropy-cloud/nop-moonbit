@@ -20,6 +20,14 @@
 
 `json-pointer-equals`（`/exitCode`、`/errorMessage`、`/outputs/0/file`、`/outputs/0/text` 全文）、`array-length`（产物数）、`exists`/`absent`、`error-code`（失败形态钉 `nop.err.*` 码）。`http-status`、`numeric-close`、`unordered-set-equals` 不适用。无本面 code check ID。
 
+### §c.1 per-face 错误面判据（WI16 F-6，消除批内教义不一致）
+
+一个 face 的 expected 是否钉 `errorMessage`（含 Java 异常类名 prose），按**该字段是否属于此 face 的外部可观察进程契约**逐 face 裁定，不用一条全局规则：
+
+- **cli/convert face：可钉**。`nop-kernel-cli convert` 的异常行直接打印到 CLI 进程 stderr/stdout，`errorMessage` 就是 CLI 的外部输出形态（WI12 逐案裁决 + checks/README 在案，如 `error-unsupported-target-format` 钉 `java.lang.IllegalArgumentException: …`）。脆断代价已知：宿主异常类名随 quarkus 升级即失效——重录时按「重录必须语义审核」规则重审该形态即可，不构成教义违规。
+- **db-migration/gen-migration face：排除 `errorMessage`**。该通道的错误经宿主日志框架输出（含时间戳/宿主路径/内部栈形态的宿主耦合 prose），不属于稳定的外部进程契约；FAIL 形态一律钉 `exitCode` + `errorCodes`（外部可观察进程契约），31 个确定性加载失败形态即此口径。
+- **判据（未来 face 确定性选取）**：钉 `errorMessage` 当且仅当 错误文本经被测进程的**外部输出通道**（CLI stderr/stdout、HTTP 信封字段）原样可观察、且逐案在 checks/README 声明；错误经宿主日志/内部异常链间接可观察时排除 `errorMessage`、钉 exitCode+errorCodes（或 HTTP 错误码信封）。两 face 并存非不一致——各自的外部契约形态不同。
+
 ## §d requires/not-run 口径
 
 前提：固定 Nop checkout + `nop-kernel/nop-kernel-cli/target/nop-kernel-cli-*.jar`（record-meta `cliJar` path+sha256 钉住，字节漂移 = error/oracle untrusted）+ java。缺一 → `not-run(host-unavailable)`；MoonBit 端无模型转换器 → `not-run(missing-capability)`。转换失败形态（非零 exit + errorMessage）是正常快照对照判定，不是 error。

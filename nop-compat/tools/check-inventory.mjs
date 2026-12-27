@@ -7,6 +7,9 @@
 //
 // Guards (in order, all must hold before any recomputation — a drifted or
 // dirty worktree must never produce a silent green check):
+// 0. nopDir resolution (F-1): `--nop-dir` override wins; the recorded field
+//    is absolute as-is or repo-relative, resolved against the nop-moonbit
+//    repo root (the repo containing the inventory file).
 // 1. HEAD of the Nop worktree equals `pinnedCommit` (drift → exit 3; the
 //    remedy is regenerating the inventory at the new pin, never a silent pass).
 // 2. No scanned item path is dirty in `git status --porcelain`. Dirty paths
@@ -27,7 +30,7 @@ import path from 'path';
 import { execFile as execFileCb } from 'child_process';
 import { promisify } from 'util';
 import { createHash } from 'crypto';
-import { classify, ormReferenceEdges, vfsRelPath } from './gen-inventory.mjs';
+import { classify, ormReferenceEdges, repoRelative, repoRootFrom, vfsRelPath } from './gen-inventory.mjs';
 
 const execFile = promisify(execFileCb);
 
@@ -47,6 +50,15 @@ export function isForeignDirtyPath(relPath) {
     (p) => relPath === p || relPath.startsWith(p) || relPath.startsWith(`${p.replace(/\/$/, '')}/`),
   );
 }
+
+// F-1: the canonical corpus floor for the mandatory `orm` family. Keyed off
+// the inventory schema/family contract (NOT a nopDir path suffix): every
+// nop-compat-inventory/1 inventory that declares an orm family must carry the
+// FULL `_vfs` orm.xml set of its pinned Nop worktree. Updated only by an
+// explicit regeneration (record the drift in the plan/log when it moves).
+// Current corpus: Nop pin 1efa1c25e398… → 166 physical _vfs orm.xml files
+// (the ec71fe49… pin carried 171; upstream reshaped the orm tree).
+export const EXPECTED_ORM_COUNT = 166;
 
 function fail(message, code = 1) {
   process.stderr.write(`check-inventory: ${message}\n`);
@@ -113,13 +125,35 @@ export async function main(argv) {
   if (inventory.schema !== 'nop-compat-inventory/1') {
     fail(`inventory schema '${inventory.schema}' is not nop-compat-inventory/1`);
   }
-  const nopDir = path.resolve(args['nop-dir'] || inventory.nopDir);
+  // F-1 nopDir resolution: `--nop-dir` override wins; otherwise the recorded
+  // field is used — absolute as-is, repo-relative resolved against the
+  // nop-moonbit repo root (the repo containing this inventory file).
+  let nopDir;
+  if (args['nop-dir']) {
+    nopDir = path.resolve(args['nop-dir']);
+  } else {
+    if (!inventory.nopDir || typeof inventory.nopDir !== 'string') {
+      fail('inventory has no nopDir (pass --nop-dir or regenerate)');
+    }
+    if (path.isAbsolute(inventory.nopDir)) {
+      nopDir = path.resolve(inventory.nopDir);
+    } else {
+      const repoRoot = await repoRootFrom(path.dirname(inventoryPath));
+      nopDir = path.resolve(repoRoot, inventory.nopDir);
+    }
+  }
   if (!inventory.pinnedCommit || typeof inventory.pinnedCommit !== 'string') {
     fail('inventory has no pinnedCommit');
   }
 
-  // Guard 1: pinned commit.
-  const head = (await git(['-C', nopDir, 'rev-parse', 'HEAD'])).trim();
+  // Guard 1: pinned commit (an unresolvable nopDir is a loud usage failure,
+  // never a silent pass).
+  let head;
+  try {
+    head = (await git(['-C', nopDir, 'rev-parse', 'HEAD'])).trim();
+  } catch (e) {
+    fail(`cannot resolve Nop worktree '${nopDir}' (nopDir recorded as '${inventory.nopDir}'): ${e.message}`, 1);
+  }
   if (head !== inventory.pinnedCommit) {
     fail(
       `HEAD ${head} != pinnedCommit ${inventory.pinnedCommit} — regenerate the inventory at the new pin (never silently recompute)`,
@@ -207,8 +241,15 @@ export async function main(argv) {
       `orm family count mismatch: families says ${ormCount ? ormCount.count : 'n/a'} vs ${ormScanned.length} scanned orm items`,
     );
   }
-  if (ormScanned.length !== 171 && inventory.nopDir.endsWith('nop-entropy-wt/nop-entropy-master')) {
-    problems.push(`orm coverage: expected the full 171 _vfs orm.xml files, found ${ormScanned.length}`);
+  // F-1: unconditional corpus floor, keyed off schema/family (no path-suffix
+  // coupling): any nop-compat-inventory/1 inventory with an orm family must
+  // carry the full pinned `_vfs` orm.xml set.
+  const hasOrmFamily = (inventory.families || []).some((f) => f.family === 'orm');
+  if (hasOrmFamily && ormScanned.length !== EXPECTED_ORM_COUNT) {
+    problems.push(
+      `orm coverage: expected the full ${EXPECTED_ORM_COUNT} _vfs orm.xml files of the pinned corpus, found ${ormScanned.length} ` +
+        '(a smaller count means the corpus floor moved — regenerate, never silently recompute)',
+    );
   }
   if (problems.length > 0) {
     for (const p of problems.slice(0, 20)) process.stderr.write(`check-inventory: ${p}\n`);

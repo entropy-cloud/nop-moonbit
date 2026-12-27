@@ -14,7 +14,8 @@ import { createHash } from 'crypto';
 
 const execFile = promisify(execFileCb);
 import { main as genMain } from './gen-inventory.mjs';
-import { isForeignDirtyPath, main as checkMain } from './check-inventory.mjs';
+import { EXPECTED_ORM_COUNT, isForeignDirtyPath, main as checkMain } from './check-inventory.mjs';
+import { repoRelative } from './gen-inventory.mjs';
 
 async function runMain(fn, argv) {
   // main() uses process.exit on failures; capture the code instead.
@@ -43,7 +44,15 @@ async function makeWorktree() {
   await mkdir(ormDir, { recursive: true });
   const ormA = '<orm x:schema="/nop/schema/orm/orm.xdef" dict="nop/test/A">\n</orm>\n';
   await writeFile(path.join(ormDir, 'a.orm.xml'), ormA);
-  await writeFile(path.join(ormDir, 'b.orm.xml'), '<orm x:schema="/nop/schema/orm/orm.xdef">\n</orm>\n');
+  // The orm corpus floor (F-1) is unconditional for inventories that declare
+  // an orm family: the fixture must carry exactly EXPECTED_ORM_COUNT orm.xml
+  // files so the green path also proves the floor is satisfied.
+  for (let i = 0; i < EXPECTED_ORM_COUNT - 1; i += 1) {
+    await writeFile(
+      path.join(ormDir, `m${i}.orm.xml`),
+      `<orm x:schema="/nop/schema/orm/orm.xdef" name="m${i}">\n</orm>\n`,
+    );
+  }
   await writeFile(path.join(ormDir, 'a.dict.xml'), '<dict name="nop/test/A"/>\n');
   await writeFile(path.join(dir, 'outside.orm.xml'), '<orm/>\n');
   await execFile('git', ['-C', dir, 'add', '.']);
@@ -107,6 +116,73 @@ test('check green on fresh inventory; corruption and drift fail loudly', async (
     const inv4 = JSON.parse(await readFile(invPath, 'utf8'));
     inv4.families.find((f) => f.family === 'orm').count += 1;
     await writeFile(invPath, JSON.stringify(inv4));
+    assert.equal(await runMain(checkMain, [invPath, '--nop-dir', wt.dir]), 1);
+  } finally {
+    await rm(wt.dir, { recursive: true, force: true });
+  }
+});
+
+test('WI16 F-1: repo-relative nopDir resolves against the repo root; --nop-dir override wins', async () => {
+  const wt = await makeWorktree();
+  const invPath = path.join(wt.dir, 'inv.json');
+  try {
+    assert.equal(await runMain(genMain, ['--nop-dir', wt.dir, '--out', invPath]), 0);
+    const inv = JSON.parse(await readFile(invPath, 'utf8'));
+    // gen-inventory writes nopDir RELATIVE to the repo root of the cwd — the
+    // artifact must stay free of resolved absolute host paths.
+    assert.equal(path.isAbsolute(inv.nopDir), false);
+    assert.ok(!JSON.stringify(inv).includes('/Volumes/'), 'no host absolute path in the artifact');
+
+    // Rewrite nopDir to a repo-relative form that resolves back to the
+    // worktree when interpreted against a repo root containing the inventory
+    // file: park the inventory inside a throwaway git repo and point nopDir
+    // at the worktree relative to that repo root.
+    const repoDir = await mkdtemp(path.join(tmpdir(), 'check-inventory-repo-'));
+    await execFile('git', ['init', '-q', repoDir]);
+    const invDir = path.join(repoDir, 'nop-compat/suite/inventories');
+    await mkdir(invDir, { recursive: true });
+    const relNopDir = repoRelative(repoDir, wt.dir);
+    await writeFile(
+      path.join(invDir, 'inv.json'),
+      JSON.stringify({ ...inv, nopDir: relNopDir }),
+      'utf8',
+    );
+    const repoInvPath = path.join(invDir, 'inv.json');
+    // 1. repo-relative nopDir resolves against the REPO ROOT of the
+    //    inventory's repo (no --nop-dir, no absolute path anywhere).
+    assert.equal(await runMain(checkMain, [repoInvPath]), 0);
+    // 2. --nop-dir override wins over the recorded (even wrong) nopDir.
+    await writeFile(
+      path.join(invDir, 'inv.json'),
+      JSON.stringify({ ...inv, nopDir: 'does/not/exist' }),
+      'utf8',
+    );
+    assert.equal(await runMain(checkMain, [repoInvPath, '--nop-dir', wt.dir]), 0);
+    // 3. without the override, an unresolvable relative nopDir is a loud
+    //    failure, never a silent pass.
+    const code = await runMain(checkMain, [repoInvPath]);
+    assert.notEqual(code, 0);
+    await rm(repoDir, { recursive: true, force: true });
+  } finally {
+    await rm(wt.dir, { recursive: true, force: true });
+  }
+});
+
+test('WI16 F-1: orm corpus floor is unconditional (schema/family keyed, no path suffix)', async () => {
+  const wt = await makeWorktree();
+  const invPath = path.join(wt.dir, 'inv.json');
+  try {
+    assert.equal(await runMain(genMain, ['--nop-dir', wt.dir, '--out', invPath]), 0);
+    assert.equal(await runMain(checkMain, [invPath, '--nop-dir', wt.dir]), 0);
+    // Drop one scanned orm file below the floor (and from the inventory, so
+    // ONLY the floor — not the item-set equality guard — fires).
+    const inv = JSON.parse(await readFile(invPath, 'utf8'));
+    const ormItem = inv.items.find((it) => it.family === 'orm' && it.path.endsWith('a.orm.xml'));
+    inv.items = inv.items.filter((it) => it !== ormItem);
+    const ormFamily = inv.families.find((f) => f.family === 'orm');
+    ormFamily.count -= 1;
+    await rm(path.join(wt.dir, ormItem.path));
+    await writeFile(invPath, JSON.stringify(inv), 'utf8');
     assert.equal(await runMain(checkMain, [invPath, '--nop-dir', wt.dir]), 1);
   } finally {
     await rm(wt.dir, { recursive: true, force: true });

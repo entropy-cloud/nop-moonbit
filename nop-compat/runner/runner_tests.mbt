@@ -889,7 +889,7 @@ test "report: embedded registry + support matrix generate all not-run(missing-ca
   assert_eq(registry.suite_version, "0.6.0")
   assert_eq(
     registry.suite_digest,
-    "c0ae83fe778f7cec9c5d2004df836d81bf1134ed1927ac954a2ac745c42c81f5",
+    "1437144fc9f25d0e74e8f1dbdaf9bdfc829bfd3d1fa1a989601e8dd131cf8e69",
   )
   assert_eq(registry.case_ids.length(), 220)
   assert_eq(validate_registry_table(registry) is Ok(_), true)
@@ -1073,6 +1073,20 @@ test "compare: exclude_json_pointer removes object keys and splices array elemen
   assert_eq(r3, Ok(v))
   // malformed pointer: Err (loud, never a silent tolerance)
   assert_true(exclude_json_pointer(v, "items") is Err(_))
+}
+
+///|
+/// WI16 F-3: whole-document pointer "" removes the entire document and
+/// resolves to Json::null on BOTH sides (JS recorder compare.mjs aligned to
+/// the same contract — never JS undefined).
+test "compare: whole-document pointer \"\" resolves to Json::null on both sides" {
+  let v : Json = { "a": 1 }
+  assert_eq(exclude_json_pointer(v, ""), Ok(Json::null()))
+  assert_true(json_normalized_excluding(v, v, [""]) is Ok(true))
+  let other : Json = { "b": 2 }
+  assert_true(json_normalized_excluding(v, other, [""]) is Ok(true))
+  // without the exclusion the two documents still differ
+  assert_true(json_normalized_excluding(v, other, []) is Ok(false))
 }
 
 ///|

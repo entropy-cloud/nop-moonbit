@@ -16,7 +16,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile, mkdir, readdir, rm } from 'fs/promises';
+import { mkdtemp, readFile, writeFile, mkdir, readdir, rm, chmod } from 'fs/promises';
 import path from 'path';
 import os from 'os';
 import {
@@ -834,6 +834,62 @@ test('WI9: excludeJsonPointers removes pointers from both sides; missing-after-e
   assert.deepEqual(excludeJsonPointers({ items: [1, 2, 3] }, ['/items/1']), { items: [1, 3] });
   // invalid pointer is loud
   assert.throws(() => excludeJsonPointer({}, 'items'), /invalid JSON Pointer/);
+});
+
+// --- WI16 F-3: whole-document pointer "" resolves to JSON null on BOTH sides ---
+
+test('WI16 F-3: whole-document pointer "" excludes the entire document as JSON null (never undefined)', () => {
+  const v = { status: 200, body: { x: 1 } };
+  const excluded = excludeJsonPointer(v, '');
+  assert.equal(excluded, null); // strictly null, not undefined — MBT Json::null parity
+  // whole-document exclusion on both sides compares equal
+  assert.deepEqual(excludeJsonPointers(v, ['']), null);
+  assert.deepEqual(excludeJsonPointers({ other: 'shape' }, ['']), excludeJsonPointers(v, ['']));
+  // malformed pointers still loud; matched-subdocument removal unaffected
+  assert.deepEqual(excludeJsonPointer(v, '/body'), { status: 200 });
+});
+
+// --- WI16 F-2: loadRecordMeta — ENOENT is the only silent exemption ---
+
+test('WI16 F-2: corrupt record-meta JSON throws loud (never silent null)', async () => {
+  const root = await makeTempRoot();
+  try {
+    const staging = path.join(root, 'staging');
+    const dir = path.join(staging, safeCaseDirName('dsl:xdef#extends-basic'));
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, 'record-meta.json'), '{not valid json!!', 'utf8');
+    await assert.rejects(
+      () => loadRecordMeta(staging, 'dsl:xdef#extends-basic'),
+      /corrupt record-meta JSON for dsl:xdef#extends-basic/,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('WI16 F-2: unreadable record-meta throws loud (non-ENOENT read error)', async () => {
+  const root = await makeTempRoot();
+  if (process.getuid && process.getuid() === 0) return; // root ignores permissions: skip
+  try {
+    const staging = path.join(root, 'staging');
+    const dir = path.join(staging, safeCaseDirName('dsl:xdef#extends-basic'));
+    await mkdir(dir, { recursive: true });
+    const metaFile = path.join(dir, 'record-meta.json');
+    await writeFile(metaFile, '{"schema":"nop-compat-record-meta/1"}', 'utf8');
+    await chmod(metaFile, 0o000);
+    try {
+      await assert.rejects(
+        () => loadRecordMeta(staging, 'dsl:xdef#extends-basic'),
+        /cannot read record-meta for dsl:xdef#extends-basic/,
+      );
+    } finally {
+      await chmod(metaFile, 0o644);
+    }
+    // absent meta stays the legal no-pin exemption
+    assert.equal(await loadRecordMeta(staging, 'graphql:Query#nope'), null);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
 
 test('WI9: verifyCase applies profile exclusion to BOTH sides end-to-end', async () => {
