@@ -16,6 +16,8 @@ fn cep_err(body : () -> Unit raise CepError) -> String {
         ESkipToMissingElement(_) => "ESkipToMissingElement"
         ESkipNoMatch(_) => "ESkipNoMatch"
         ENoSkipUnsupported(_) => "ENoSkipUnsupported"
+        ELockOverRelease(_) => "ELockOverRelease"
+        ECepRocksdbUnavailable(_) => "ECepRocksdbUnavailable"
       }
   }
 }

@@ -17,6 +17,13 @@ pub(all) suberror CepError {
   ESkipNoMatch(String)
   /// NoSkipStrategy shouldPrune/getPruningId must never be called (bug guard)
   ENoSkipUnsupported(String)
+  /// Lockable over-release: refCounter went negative (upstream
+  /// StreamRuntimeException "Lockable over-release: refCounter went negative")
+  ELockOverRelease(String)
+  /// CEP × RocksDB unavailable (SharedBuffer.java:50,167-171 — the Lockable
+  /// value graphs are Java-serialized, not JSON-serializable; Memory backend
+  /// only). WI4 fail-closed registration, test-visible.
+  ECepRocksdbUnavailable(String)
 }
 
 ///|

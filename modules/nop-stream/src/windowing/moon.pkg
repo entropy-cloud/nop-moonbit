@@ -1,0 +1,11 @@
+// Windowing contract face (WI4 Closed Adjudication DELTA ②): the stream
+// windowing contract projection — WindowingStrategy (upstream
+// nop-stream-core/src/main/java/io/nop/stream/core/windowing/
+// WindowingStrategy.java, WI8 maxDelay face), session/merging window
+// assignment semantics (MergingWindowAssigner.java + EventTimeSessionWindows.
+// java + TimeWindow.mergeWindows over the delivered op TimeWindow face) and
+// the trigger contract shape (TriggerResult, default-trigger declaration).
+// Assigners/triggers runtime (timer firing loops) = host.
+import {
+  "entropy-cloud/nop-stream/op",
+}

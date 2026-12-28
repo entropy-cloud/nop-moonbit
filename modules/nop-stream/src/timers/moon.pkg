@@ -1,0 +1,8 @@
+// Timer contract face (WI4 Closed Adjudication DELTA ④ + ⑤ SKIP_GAP):
+// upstream nop-stream-core/src/main/java/io/nop/stream/core/operators/
+// {InternalTimer,InternalTimerService,HeapInternalTimerService,
+// TimerServiceManager}.java + core/checkpoint/SuspendDataPolicy.java:26-51.
+// The execution loop (scheduler threads, watermark driver) = host; this
+// package carries the pure timer registry semantics + the SuspendDataPolicy
+// contract with the SKIP_GAP registered limitation as a typed fail-closed
+// face. Zero import.

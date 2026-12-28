@@ -1,0 +1,8 @@
+// Stream SQL frontend contract face (WI4 Closed Adjudication DELTA ①):
+// upstream nop-stream-sql/src/main/java/io/nop/stream/sql/{parse/EqlExprSupport,
+// compile/StreamSqlCompiler,eval/StreamSqlAggregations}.java @ pin
+// 5b0e96ca2489a6df411fd9bd87d782e1d67149e2 (READ-ONLY). Declared face only:
+// expression parse + aggregate catalog + statement compile projection onto
+// the delivered operator/window declaration faces. The full SQL engine
+// (EQL AST printer, xpl bodies, runtime evaluation) = host boundary. Zero
+// import.

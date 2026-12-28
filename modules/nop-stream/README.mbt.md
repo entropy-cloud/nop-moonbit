@@ -8,6 +8,32 @@ src/main java 888 + src/test java 1107 = 1995 全量）可移植面为闭裁决�
 ≈72 类纯数据/纯算法面（Closed Adjudication (a)-(d)），其余为宿主面
 （(f) 排除面确认）。
 
+**WI4 增量（nop-engine-compat，2026-12-29）**：在 41 测试基线之上交付评审
+Closed Adjudication DELTA 七项——① 流 SQL 前端**声明面**（`src/streamsql`：
+表达式 parse（EqlExprSupport.parseExpr 投影：空白输入 None、子集 RD 解析器、
+fail-fast 矩阵 typed reject）+ 聚合目录（sum/count/avg/min/max/maxBy/distinct，
+unknown id → None 调用方 fail-fast，绝不静默回退）+ 语句 compile 投影
+（TUMBLE → keyBy+window+聚合（复合入口 fnId=sql-row-agg）；无 TUMBLE+GROUP BY →
+连续 reduce 末值赢（D1）；全局聚合 fail-fast；SELECT */DISTINCT/CTE/UNION/
+JOIN/ORDER BY/LIMIT 一律 typed reject）；完整 SQL 引擎（EQL printer/xpl/记录级
+求值）=宿主边界）；② session/merging 窗口契约（`src/windowing`：
+WindowingStrategy（allowedLateness/maxDelay 守卫 + AccumulationMode）+
+SessionWindows 赋窗（非法时间戳/溢出 typed fail）+ TimeWindow.mergeWindows
+合并语义（排序-求交-cover）+ TriggerResult/触发器声明面；触发器运行时=宿主）；
+③ SharedBuffer 显式投影（`src/cep/sharedbuffer.mbt`：Lockable 引用计数
+（over-release typed fail）+ SharedBufferNode 边链 + SharedBufferAccessor
+双访问制（null scope=legacy close 冲刷 / keyed scope=write-through close no-op）
++ 事件锁注册表）；④ 计时器契约（`src/timers`：InternalTimer（时间戳优先级）
++ HeapInternalTimerService 纯计时器注册表（注册/删除/advanceWatermark 触发
+event-time 到期/不回退水位/fireProcessingTimeTimers）+ TimerServiceManager
+注册序扇出；执行循环/调度线程=宿主）；⑤ 能力边界 fail-closed 升级为
+**测试可见断言**：CEP×RocksDB 不可用（`check_cep_state_backend`，
+SharedBuffer.java:50,167-171 Java-serialize 非 JSON → 仅 Memory 后端）+
+SKIP_GAP 新登记（`resolve_suspend_seek`：仅 CollectionReplayableSource 可
+seek，其余 ReplayableSource typed 启动期拒绝，非可重放源无效果，
+SuspendDataPolicy.java:26-51）；⑥ connector 宿主边界声明行（见降级表）；
+⑦ 证据测试族 + README/INV/owner doc 同步。
+
 **探针锚（path@commit，ISS-0045 形）**：
 `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master/nop-stream@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`
 （40 位真值，为上游 HEAD `ec8bece4` 祖先，`git merge-base --is-ancestor` OK，
@@ -53,7 +79,10 @@ src/main java 888 + src/test java 1107 = 1995 全量）可移植面为闭裁决�
 | `src/model` | GraphIR 图模型 structs + Jv canonical JSON + 手写 SHA-256 + 指纹（ir-fp-4）+ 结构参数分类（v2）+ runtime-face 确定性派生 + typed 合同校验 + GraphIRBuilder + JoinType/JoinMatch/JoinSideRecord | INV-M1~M8 |
 | `src/normalize` | XNode 原生声明树 + StreamModelNormalizer 纯函数投影（keyBy 摊平/命名流绑定/虚拟 window/端点合同/cep pattern spec/canonical 排序） | INV-N1~N6 |
 | `src/op` | 8 接口/标记 enum/struct 形状 + StreamMap/Filter/FlatMap/Reduce/Union 纯函数 + TimeWindow/GlobalWindow | INV-O1~O6 |
-| `src/cep` | 模式代数（Pattern/Quantifier/GroupPattern + 9 条件类型）+ DeweyNumber 版本化 + SharedBuffer 纯内存投影 + NFA 单事件步 + AfterMatchSkipStrategy 族 + NFACompiler 链编译 | INV-C1~C7 |
+| `src/cep` | 模式代数（Pattern/Quantifier/GroupPattern + 9 条件类型）+ DeweyNumber 版本化 + SharedBuffer 纯内存投影 + NFA 单事件步 + AfterMatchSkipStrategy 族 + NFACompiler 链编译 + SharedBuffer 显式投影（Lockable/Node/Accessor/CEP×RocksDB fail-closed，WI4） | INV-C1~C7 |
+| `src/windowing` | 窗口契约投影（WindowingStrategy + AccumulationMode + SessionWindows 赋窗/合并 + TriggerResult/触发器声明面，WI4） | INV-W1~W4 |
+| `src/timers` | 计时器契约（InternalTimer/HeapInternalTimerService/TimerServiceManager）+ SuspendDataPolicy SKIP_GAP 登记（WI4） | INV-T1~T6 |
+| `src/streamsql` | 流 SQL 前端声明面（表达式 parse + 聚合目录 + managed type 闭集 + 语句 compile 投影 + fail-fast 矩阵，WI4） | INV-S1~S8 |
 
 ## 保真 / 降级表
 
@@ -74,7 +103,12 @@ src/main java 888 + src/test java 1107 = 1995 全量）可移植面为闭裁决�
 | StreamMap/StreamFilter/StreamFlatMap/StreamUnionOperator | 纯函数（时间戳保持/filter 透传原记录/union 输入序保持） | 保真（无 Output collector——宿主） |
 | StreamReduceOperator（LAST-VALUE-WINS D1=(a) 末值赢语义） | reduce_step 纯步（缺 key context typed fail 逐字镜像；快照/restore=宿主） | 保真（受限） |
 | windowing/windows/ Window/TimeWindow/GlobalWindow | TimeWindow [start,end)（maxTimestamp=end-1/intersects/cover）+ GlobalWindow Long.MAX | 保真 |
-| windowing assigners 11/triggers 12/evictors 4/WindowOperator 族 | **不存在**——定时器/状态后端=宿主 | 宿主（闭裁决 (c)） |
+| windowing assigners 11/triggers 12/evictors 4/WindowOperator 族 | tumbling/sliding 等 8 assigner 运行时族不移植；**session/merging 契约面已交付**（WindowingStrategy + SessionWindows 赋窗/合并 + 触发器声明面，WI4 DELTA ②）；定时器/状态后端=宿主 | 宿主 + WI4 契约投影 |
+| WindowingStrategy（windowing/WindowingStrategy.java） | structs + 构造守卫（allowedLateness/maxDelay ≥0、DISCARDING 默认、WI8 maxDelay 面）+ TriggerResult/触发器声明面 | 保真（WI4） |
+| TimeWindow.mergeWindows + MergingWindowAssigner/EventTimeSessionWindows | merge_session_windows（排序-求交-cover 分组 + toBeMerged/result 回调形）+ SessionWindows::assign_window（Long.MIN/溢出 typed fail） | 保真（WI4） |
+| InternalTimer/InternalTimerService/HeapInternalTimerService/TimerServiceManager | InternalTimer（timestamp 优先序）+ HeapInternalTimerService 纯注册表（register/delete 四域 + advanceWatermark 触发到期不回退 + fireProcessingTimeTimers + hasDue）+ Manager 注册序扇出；调度线程/执行循环=宿主 | 契约投影（WI4 DELTA ④） |
+| checkpoint/SuspendDataPolicy.java:26-51 | SuspendDataPolicy enum + resolve_suspend_seek（REPLAY_GAP 默认重放；SKIP_GAP 仅 CollectionReplayableSource seek-to-latest；其余 ReplayableSource **typed 启动期拒绝**；非可重放源无效果） | fail-closed 登记（WI4 DELTA ⑤，owner doc §6 新登记项） |
+| **流 SQL 前端**（nop-stream-sql 17 文件） | **声明面已交付**（src/streamsql：表达式 parse 子集 RD 解析器 + 聚合目录 + 语句 compile 投影到算子/窗口声明面 + fail-fast 矩阵 typed reject；EqlExprSupport/StreamSqlCompiler/StreamSqlAggregations 锚定）；EQL 完整语法/AST printer/xpl/记录级运行时求值=宿主 | 声明面（WI4 DELTA ①；完整引擎=宿主边界） |
 | Pattern/Quantifier/GroupPattern/WithinType/MalformedPatternException | structs + 构造器 + 组合子 typed fail 矩阵逐条镜像（combinations/consecutive/optional/greedy 互斥检查） | 保真 |
 | conditions/ 9 类 | Cond[T] 单 enum 投影（True/False=BooleanConditions、Simple、And/Or/Not=Rich*、Composite=RichComposite、Iterative（携已匹配事件上下文）、Subtype=accept-all 投影） | 形状投影（typed 运行时=宿主） |
 | Pattern.times(n..m) 计数状态机 | Times 声明面 + 校验（from>0、to≥from） | 降级（计数展开状态机不移植） |
@@ -85,7 +119,9 @@ src/main java 888 + src/test java 1107 = 1995 全量）可移植面为闭裁决�
 | aftermatch/ 8 类 | AfterMatchSkipStrategy struct（NoSkip/SkipPastLast/SkipToNext/SkipToFirst/Last + throwExceptionOnMiss + prune） | 保真（getPruningId max/min/index 语义逐条镜像） |
 | CepOperator/PatternStream(Builder)/PatternProcessFunction/CEP.java/NopCepConfigs/model/ _gen | **不存在**——运行时装配/DSL 粘合=宿主 | 宿主（闭裁决 (d)） |
 | **流 SQL 前端**（nop-stream-sql 17 文件） | **不存在**——整体 CUT（闭裁决 (e)） | 后续 WI |
-| nop-stream-runtime 134/rocksdb 20/connector 族 47/format-avro 3/fraud-example 16 | **不存在**——宿主 | 宿主（闭裁决 (f)） |
+| nop-stream-runtime 134/rocksdb 20/format-avro 3/fraud-example 16 | **不存在**——宿主 | 宿主（闭裁决 (f)） |
+| nop-stream-connector 族 47（batch/jdbc/debezium/kafka：KafkaSourceFunction/KafkaTwoPhaseCommitSink 等） | **不存在**——宿主 I/O（source/sink 协议、事务、rebalance=宿主）；宿主边界声明行（WI4 DELTA ⑥） | 宿主（闭裁决 (a)(e)；WI4 声明登记） |
+| SharedBuffer.java:50,167-171 CEP×RocksDB 限制（Lockable 值图 Java-serialize 内嵌、非 JSON 可序列化） | 注释级 → **测试可见 fail-closed**：`check_cep_state_backend`（"memory" 通过，其余 ECepRocksdbUnavailable） | fail-closed 登记（WI4 DELTA ⑤，owner doc §6 对齐） |
 
 ## 验证
 
@@ -95,6 +131,6 @@ normalize 金样等价声明序、NFA 端到端匹配、skip 策略剪枝向量�
 
 ## 边界声明
 
-执行线程/背压/水位线源/checkpoint 存储/状态后端/连接器/序列化持久化=宿主；
+执行线程/背压/水位线源/checkpoint 存储/状态后端/连接器（batch/jdbc/debezium/kafka 全族）/序列化持久化=宿主；CEP 生产使用限 Memory 状态后端（fail-closed 断言见 src/cep/sharedbuffer.mbt）；SUSPEND 恢复 SKIP_GAP 仅 CollectionReplayableSource（fail-closed 断言见 src/timers/timers.mbt）；
 本 module 全部包零 import（moon.mod 声明 nop-core 按 owner 行，WI11
 declared-unconsumed 登记）。
