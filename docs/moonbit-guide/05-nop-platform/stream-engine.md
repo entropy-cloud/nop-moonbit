@@ -2,6 +2,7 @@
 
 > 何时读我：要移植 Nop 的流处理/CEP、理解 GraphIR 与算子模型，或判断流处理里哪些部分是 MoonBit 可承受的。
 > 证据：`~/app/nop-entropy/docs-for-ai/03-modules/nop-stream.md`（owner doc）、`nop-stream-user-guide.md`、`nop-stream-sql.md`、`nop-stream-connectors.md`、`~/app/nop-entropy/nop-stream/` 源码结构。`[S]` 官方文档/源码。
+> 已交付实现：本文上游研究面中 nop-stream-core 可移植面（GraphIR/normalize/算子/CEP）已落 `modules/nop-stream`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.5；runtime/checkpoint/rocksdb/connectors=宿主）。
 
 ## 1. 模块与规模
 

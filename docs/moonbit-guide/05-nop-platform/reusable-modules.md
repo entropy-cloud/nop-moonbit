@@ -2,6 +2,7 @@
 
 > 何时读我：要在 MoonBit 里复用 Nop 的通用业务能力（报表、规则、批处理、工作流、流处理、元数据…），或判断某个模块哪些部分可移植时。
 > 证据：`~/app/nop-entropy/docs-for-ai/01-repo-map/module-groups.md`、`03-modules/` 各 owner doc、源码目录。`[S]` 官方文档/源码。
+> 已交付实现：本文上游研究面中各模块可移植面已逐项落 `modules/nop-task`、`modules/nop-job`、`modules/nop-batch`、`modules/nop-retry`、`modules/nop-tcc`、`modules/nop-sys`、`modules/nop-dyn`、`modules/nop-metadata`、`modules/nop-stream`、`modules/nop-report`、`modules/nop-datav`、`modules/nop-file`、`modules/nop-credential`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.5）。
 
 ## 1. 总表
 

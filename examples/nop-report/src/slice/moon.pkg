@@ -1,0 +1,12 @@
+// nop-report-example/slice — vertical slice across the delivered
+// entropy-cloud modules: rule -> record -> report -> excel -> pdf.
+
+import {
+  "entropy-cloud/nop-core/value" @vae,
+  "entropy-cloud/nop-excel/excel",
+  "entropy-cloud/nop-pdf/pdf",
+  "entropy-cloud/nop-record/mapping",
+  "entropy-cloud/nop-record/model" @rmodel,
+  "entropy-cloud/nop-report/report",
+  "entropy-cloud/nop-rule/tree" @rule,
+}

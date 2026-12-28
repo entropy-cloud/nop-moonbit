@@ -2,6 +2,7 @@
 
 > 何时读我：要移植 Nop 的 Excel/OOXML/PDF/record 解析、做格式转换、或实现 record-mapping 的字段变换与条件校验时。
 > 证据：`~/app/nop-entropy/nop-format/` 源码与行数实测、`~/app/nop-entropy/docs-for-ai/02-core-guides/record-mapping.md`。`[S]` 源码/官方文档。
+> 已交付实现：本文上游研究面中各格式模块可移植面已逐项落 `modules/nop-record`、`modules/nop-record-codec`（原 `nop-record-netty`，ISS-0022 改名）、`modules/nop-excel`、`modules/nop-ooxml`、`modules/nop-pdf`、`modules/nop-svg`、`modules/nop-markdown-ext`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.6）。
 
 ## 1. 模块地图（实测 Java 行数）
 

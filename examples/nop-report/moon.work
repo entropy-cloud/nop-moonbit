@@ -1,0 +1,10 @@
+members = [
+  ".",
+  "../../modules/nop-core",
+  "../../modules/nop-xlang",
+  "../../modules/nop-rule",
+  "../../modules/nop-record",
+  "../../modules/nop-report",
+  "../../modules/nop-excel",
+  "../../modules/nop-pdf",
+]
