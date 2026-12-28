@@ -62,7 +62,7 @@ audit-rounds: 0
 
 - [x] WI23 `nop-record`：记录/表格数据模型 + record-mapping 字段变换与条件校验 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-record/`; deps: WI22, nop-first-batch WI14)
 - [x] WI24 `nop-record-netty`：二进制 record 编解码（可移植核心=字节编解码；Netty 传输属宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-record-netty/`; deps: WI22, WI23)
-- [ ] WI25 `nop-excel`：Excel 读写 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-excel/`; deps: WI22, WI23)
+- [x] WI25 `nop-excel`：Excel 读写 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-excel/`; deps: WI22, WI23)
 - [ ] WI26 `nop-ooxml`：OOXML 包（docx/xlsx/pptx）解析/生成 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-ooxml/`; deps: WI22, nop-first-batch WI4)
 - [ ] WI27 `nop-pdf`：PDF 解析/抽取/生成模型（渲染可宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-pdf/`; deps: WI22, nop-first-batch WI4)
 - [ ] WI28 `nop-svg`：SVG 生成/解析 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-svg/`; deps: WI22, nop-first-batch WI4)
