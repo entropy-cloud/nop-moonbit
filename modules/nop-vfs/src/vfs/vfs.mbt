@@ -4,28 +4,42 @@
 ///   → /tenant:<id>/_delta/platform/<path> → /tenant:<id>/<path>
 /// 契约来源：docs/moonbit-guide/07-porting-difficulties/nop-platform/07-serialization-and-resources.md
 /// §4 V1 + 本计划 Draft Review Record 裁决①（Java IVirtualFileSystem getRawResource 门面对应）。
+/// WI2 契约扩展（Closed Adjudication ②(a)/③）：base 层内部为 OverrideResourceStore 包裹——
+/// dir-override-vfs 注入闭包提供 override 面（宿主目录 IO = 闭包），override 命中遮蔽
+/// in-memory base、未命中回落（Java DeltaResourceStoreBuilder.java:84-87 buildBaseStore +
+/// ResourceHelper.java:1122 getOverrideVFsDir 的 MoonBit 声明面）；并新增 `_module`
+/// 发现门面（ModuleManager.java:76-90 投影，经 @module 包）。
 
 ///|
-/// 分层 VFS 组合入口：base 内存层 + delta 前缀路由层 + 显式租户前缀层。
-/// 写入面（mount_*）操作 base 共享空间；读取面（get_raw_resource/exists/list）
-/// 一律经显式租户 id 组合（无全局租户状态，INV-R3）。
+/// 分层 VFS 组合入口：override 包裹的内存 base 层 + delta 前缀路由层 + 显式租户前缀层。
+/// 写入面（mount_*）操作 in-memory base；读取面（get_raw_resource/exists/list）
+/// 一律经显式租户 id 组合（无全局租户状态，INV-R3）；override 面仅经注入闭包装载。
 pub struct LayeredVfs {
-  base : @store.InMemoryResourceStore
+  /// in-memory base（写入面目标；override 未命中时的回落层）
+  memory : @store.InMemoryResourceStore
+  /// dir-override 面（注入闭包装载；Java LocalResourceStore("/", overrideDir) 声明面）
+  override_store : @store.InMemoryResourceStore
+  /// override 包裹的 base 层（Java buildBaseStore 的 OverrideResourceStore(vfsStore, store)）
+  base : &@store.ResourceStore
   delta : @delta.DeltaResourceStore
   tenant_space : &@store.ResourceStore
 }
 
 ///|
-/// 装配：InMemoryResourceStore → DeltaResourceStore（app→product→platform）
-/// → TenantStore 组合空间。delta 层序可在构造时显式覆写。
+/// 装配：OverrideResourceStore(override, memory) → DeltaResourceStore（app→product→platform）
+/// → 租户前缀组合空间。delta 层序可在构造时显式覆写。
 pub fn LayeredVfs::new(
   layers~ : Array[String] = @delta.default_delta_layers(),
 ) -> LayeredVfs {
-  let base = @store.InMemoryResourceStore::new()
+  let memory = @store.InMemoryResourceStore::new()
+  let override_store = @store.InMemoryResourceStore::new()
+  let base : &@store.ResourceStore = @store.OverrideResourceStore::new(
+    override_store, memory,
+  )
   let delta = @delta.DeltaResourceStore::new(base, layers~)
   // 默认租户段占位构造仅为持有组合引用；公开门面按调用显式传入 tenant_id。
   // tenant_space 直接持 delta（&@store.ResourceStore），租户前缀在门面处逐调用组合。
-  { base, delta, tenant_space: delta, }
+  { memory, override_store, base, delta, tenant_space: delta, }
 }
 
 ///|
@@ -36,18 +50,18 @@ pub fn LayeredVfs::mount_raw(
   path : String,
   content : String,
 ) -> Unit raise @path.VfsError {
-  self.base.mount(path, content)
+  self.memory.mount(path, content)
 }
 
 ///|
 /// base 层挂载：共享（未租户化）内容，tenant 查找只有在 `/tenant:<id>/` 前缀
-/// 空间内挂载的条目才可见（隔离语义，见组合测试）。
+/// 空间内挂载的条目才可见（隔离语义，见组合测试）；被 override 命中遮蔽。
 pub fn LayeredVfs::mount_base(
   self : LayeredVfs,
   path : String,
   content : String,
 ) -> Unit raise @path.VfsError {
-  self.base.mount(path, content)
+  self.memory.mount(path, content)
 }
 
 ///|
@@ -59,12 +73,39 @@ pub fn LayeredVfs::mount_delta(
   path : String,
   content : String,
 ) -> Unit raise @path.VfsError {
-  self.base.mount(@delta.delta_path(layer, path), content)
+  self.memory.mount(@delta.delta_path(layer, path), content)
+}
+
+///|
+/// dir-override-vfs 注入闭包挂载（裁决③：MoonBit 侧不落真实目录 IO——宿主目录
+/// 快照由注入闭包提供，条目形 `(path, content)` 数组）。重挂载先整体清空 override
+/// 面（失效面），再逐条 mount；条目在 override 命中时遮蔽 in-memory base。
+pub fn LayeredVfs::mount_override(
+  self : LayeredVfs,
+  loader : () -> Array[(String, String)],
+) -> Unit raise @path.VfsError {
+  self.override_store.clear_all()
+  for entry in loader() {
+    self.override_store.mount(entry.0, entry.1)
+  }
+}
+
+///|
+/// `_module` 发现门面（ModuleManager.java:76-90 投影）：沿 delta+override+base
+/// 组合空间扫描 `*/*/_module` 标记；启用/禁用名单投影与同名 first-match 语义
+/// 见 @module.discover_modules。
+pub fn LayeredVfs::discover_modules(
+  self : LayeredVfs,
+  enabled~ : Array[String] = [],
+  disabled~ : Array[String] = [],
+) -> Array[String] raise @path.VfsError {
+  @module.discover_modules(self.tenant_space, enabled~, disabled~)
 }
 
 ///|
 /// getRawResource 门面（Java IVirtualFileSystem.getRawResource 对应）：
-/// 显式租户 id 组合 `TenantStore(tenant_id)` 后沿 delta 层序解析。
+/// 显式租户 id 组合 `TenantStore(tenant_id)` 后沿 delta 层序解析（base 内部
+/// override 命中遮蔽 in-memory base）。
 pub fn LayeredVfs::get_raw_resource(
   self : LayeredVfs,
   tenant_id : String,
@@ -235,4 +276,91 @@ test "跨层组合：list 门面在租户前缀空间内 + 路径违规显式报
     Err(@path.VfsError::VfsBadPath(_)) => ()
     _ => fail("expected VfsBadPath")
   }
+}
+
+///|
+test "dir-override 注入闭包：override 命中遮蔽 base、未命中回落（②(a)/③）" {
+  let vfs = LayeredVfs::new()
+  // 注入闭包 = 宿主目录快照（真实目录 IO = 宿主面）
+  vfs.mount_override(fn() { [("/cfg/app.json", "from-host-dir")] }) catch {
+    _ => fail("mount_override")
+  }
+  vfs.mount_base("/cfg/app.json", "from-memory") catch {
+    _ => fail("mount")
+  }
+  // override 遮蔽 base（裸形空间）
+  assert_eq(
+    @store.ResourceStore::read(vfs.base, "/cfg/app.json") catch {
+      _ => ""
+    },
+    "from-host-dir",
+  )
+  // override 未命中回落 base
+  vfs.mount_base("/cfg/other.json", "from-memory-2") catch {
+    _ => fail("mount")
+  }
+  assert_eq(
+    @store.ResourceStore::read(vfs.base, "/cfg/other.json") catch {
+      _ => ""
+    },
+    "from-memory-2",
+  )
+  // 租户空间内同样经 override 包裹的 base 解析
+  vfs.mount_raw("/tenant:t1/cfg/only-base.json", "t1-base") catch {
+    _ => fail("mount")
+  }
+  assert_eq(
+    vfs.get_raw_resource("t1", "/cfg/only-base.json") catch {
+      _ => ""
+    },
+    "t1-base",
+  )
+}
+
+///|
+test "dir-override 重挂载：整体清空 + 闭包快照重建（失效面）" {
+  let vfs = LayeredVfs::new()
+  vfs.mount_override(fn() { [("/cfg/a.json", "v1")] }) catch {
+    _ => fail("mount_override")
+  }
+  assert_eq(
+    @store.ResourceStore::read(vfs.base, "/cfg/a.json") catch {
+      _ => ""
+    },
+    "v1",
+  )
+  // 宿主目录快照变化后重挂载：旧条目不再残留（清空语义）
+  vfs.mount_override(fn() { [("/cfg/b.json", "v2")] }) catch {
+    _ => fail("mount_override")
+  }
+  let miss : Result[String, Error] = Ok(
+    @store.ResourceStore::read(vfs.base, "/cfg/a.json"),
+  ) catch {
+    err => Err(err)
+  }
+  match miss {
+    Err(@path.VfsError::VfsNotFound(_)) => ()
+    _ => fail("expected VfsNotFound after remount")
+  }
+  assert_eq(
+    @store.ResourceStore::read(vfs.base, "/cfg/b.json") catch {
+      _ => ""
+    },
+    "v2",
+  )
+}
+
+///|
+test "`_module` 发现门面：组合空间扫描 + 启禁用投影（ModuleManager.java:76-90）" {
+  let vfs = LayeredVfs::new()
+  vfs.mount_raw("/nop/core/_module", "") catch {
+    _ => fail("mount")
+  }
+  vfs.mount_raw("/xapp/oa/_module", "") catch {
+    _ => fail("mount")
+  }
+  assert_eq(vfs.discover_modules() catch { _ => [] }, ["nop-core", "xapp-oa"])
+  assert_eq(vfs.discover_modules(disabled=["xapp-oa"]) catch { _ => [] }, [
+    "nop-core",
+  ])
 }

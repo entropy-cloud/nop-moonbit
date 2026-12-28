@@ -7,6 +7,8 @@
 /// （VfsBadPath/VfsNotFound/VfsIsMount），不引入 ErrCtx——已裁决宿主降级面。
 /// 本包为原型 normalize_path（examples/prototypes/porting_verify/serialization）的提升补全：
 /// 新增 resolve/join/prefix 校验纯函数；归一化本体语义保持不变。
+/// WI2 契约扩展：新增 `VfsDuplicateResource`（同路径多模块冲突显式拒绝，
+/// Java `nop.err.core.resource.duplicate-vfs-resource`，CoreErrors.java:574）。
 
 ///|
 /// VFS 错误域 suberror（nop-core error 域规范：显式分类、可判别、raise 受检传播）。
@@ -19,6 +21,8 @@ pub(all) suberror VfsError {
   VfsNotFound(String)
   /// 非法挂载目标（如根 `/`）
   VfsIsMount(String)
+  /// 同路径多模块冲突（`_module` 结尾路径例外；Java ERR_RESOURCE_DUPLICATE_VFS_RESOURCE）
+  VfsDuplicateResource(String)
 }
 
 ///|

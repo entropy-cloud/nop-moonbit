@@ -58,11 +58,13 @@ src/main/resources/_vfs/
 
 | Nop/Java | MoonBit |
 | --- | --- |
-| `VirtualFileSystem` | `trait ResourceResolver { resolve(Self, String) -> Resource? }` + 分层 resolver |
-| 路径分层（tenant/delta/base） | `struct LayeredResolver { layers : Array[&ResourceResolver] }`，按序尝试 |
-| Delta 层 | 复用 Delta 模型（`../01-parsing/delta-merge.md`） |
-| Classpath 扫描 / 文件读取 | 宿主 FFI |
-| 重复路径检测 | `Map[String, Array[String]]`（path → 来源），冲突时抛结构化错误 |
+| `VirtualFileSystem` | `trait ResourceStore { read; exists; list }` + `LayeredVfs` 组合入口（`modules/nop-vfs`） |
+| 路径分层（tenant/delta/base） | `TenantStore(DeltaResourceStore(OverrideResourceStore(override, InMemoryResourceStore)))` trait 组合；有效查找形 `/tenant:<id>/_delta/<layer><path> → … → /tenant:<id>/<path>` |
+| Delta 层 | `DeltaResourceStore` `/_delta/<layerId>` 前缀路由，先命中先返回（复用 Delta 模型） |
+| 外部覆盖目录（`dir-override-vfs`） | `OverrideResourceStore` 包裹（override 遮蔽 base、未命中回落）；目录快照由注入闭包提供——真实目录 IO = 宿主 FFI |
+| 重复路径检测 | `ModuleResourceRegistry`：同路径多模块冲突显式 `VfsDuplicateResource`（`/_module` 结尾 allow-duplicate 例外；`check_duplicate` 配置位投影） |
+| `_module` 模块发现/启禁用 | `discover_modules`：`*/*/_module` 扫描 + 启用/禁用名单投影 + 同名 first-match（app.module.yaml 解析/DI 装配 = 宿主 FFI） |
+| 资源缓存刷新/失效 | `ResourceCacheEntry`：注入单调时钟阈值判定 `is_refresh_enabled` + `invalidate` 失效标记（文件监听 = 宿主 FFI） |
 | `ICache[K,V]` | `trait Cache[K, V] { get; put; put_if_absent; compute_if_absent }` |
 | Caffeine W-TinyLFU | 可移植的缓存算法（LRU/LFU/TTL）或简单 `Map` + 淘汰 |
 | Redis/Hazelcast/Ehcache | 宿主 FFI |
@@ -102,7 +104,8 @@ pub fn LayeredResolver::resolve(self : LayeredResolver, path : String) -> Resour
 | VFS 路径分层/解析顺序/重复检测 | ✅ 移植（纯逻辑） |
 | Delta 资源覆盖 | ✅ 复用 Delta |
 | 缓存算法与契约语义 | ✅ 移植（LRU/LFU/TTL/原子语义测试） |
-| Classpath 扫描、文件 IO、模块发现 | ❌ 宿主 |
+| `_module` 发现/多模块冲突拒绝/缓存刷新失效契约 | ✅ 移植（`modules/nop-vfs` module/cache 包；目录快照/时钟注入式） |
+| Classpath 扫描、文件 IO、模块装配（app.module.yaml/DI） | ❌ 宿主 |
 | Redis/Hazelcast/Ehcache | ❌ 宿主 |
 
 ## 6. AI 常见错误

@@ -221,3 +221,144 @@ test "list：直接子路径、段边界、排序去重" {
     _ => fail("expected VfsBadPath")
   }
 }
+
+///|
+/// WI2 契约扩展：整体清空（dir-override 闭包重挂载的失效面；宿主目录快照重建语义）。
+pub fn InMemoryResourceStore::clear_all(self : InMemoryResourceStore) -> Unit {
+  self.files.clear()
+}
+
+///|
+/// WI2 契约扩展（本计划 Closed Adjudication ②(a)/③）：OverrideResourceStore 包裹语义——
+/// 先查 firstStore（override），未命中回落 secondStore（base）；override 命中遮蔽 base。
+/// 上游锚 @5b0e96ca2489a6df411fd9bd87d782e1d67149e2：OverrideResourceStore.java
+/// （getResource first→second 回落 :40-45；getChildren first 优先按名合并去重 :47-59）。
+pub struct OverrideResourceStore {
+  /// 高优先 store（override 面）
+  first : &ResourceStore
+  /// 回落 store（base 面）
+  second : &ResourceStore
+}
+
+///|
+/// 构造：first = override 面，second = base 面。
+pub fn OverrideResourceStore::new(
+  first : &ResourceStore,
+  second : &ResourceStore,
+) -> OverrideResourceStore {
+  { first, second, }
+}
+
+///|
+/// read：first 命中即返回（override 遮蔽 base）；未命中（VfsNotFound）回落 second
+/// ——second 的错误原样传播（Java getResource returnNullIfNotExists 回落语义对应）。
+pub impl ResourceStore for OverrideResourceStore with fn read(self, path) {
+  match self.first.exists(path) {
+    true => return self.first.read(path)
+    false => self.second.read(path)
+  }
+}
+
+///|
+/// exists：first 命中即真；未命中回落 second 判定。
+pub impl ResourceStore for OverrideResourceStore with fn exists(self, path) {
+  if self.first.exists(path) {
+    return true
+  }
+  self.second.exists(path)
+}
+
+///|
+/// list：first/second 直接子路径清单按名合并，first 优先去重
+/// （Java getChildren TreeMap first-wins putIfAbsent(second) 语义对应）。
+pub impl ResourceStore for OverrideResourceStore with fn list(self, prefix) {
+  let out : Array[String] = []
+  let seen : Map[String, Bool] = Map([])
+  for child in self.first.list(prefix) {
+    if !seen.contains(child) {
+      seen[child] = true
+      out.push(child)
+    }
+  }
+  for child in self.second.list(prefix) {
+    if !seen.contains(child) {
+      seen[child] = true
+      out.push(child)
+    }
+  }
+  out.sort_by(fn(x, y) { lex_cmp(x, y) })
+  out
+}
+
+///|
+test "OverrideResourceStore：override 命中遮蔽 base、未命中回落（②(a)/③）" {
+  let override_store = InMemoryResourceStore::new()
+  let base_store = InMemoryResourceStore::new()
+  override_store.mount("/cfg/a.json", "override") catch {
+    _ => fail("mount")
+  }
+  base_store.mount("/cfg/a.json", "base") catch {
+    _ => fail("mount")
+  }
+  base_store.mount("/cfg/b.json", "base-b") catch {
+    _ => fail("mount")
+  }
+  let wrapped = OverrideResourceStore::new(override_store, base_store)
+  // override 命中遮蔽 base
+  assert_eq(
+    ResourceStore::read(wrapped, "/cfg/a.json") catch {
+      _ => ""
+    },
+    "override",
+  )
+  // override 未命中回落 base
+  assert_eq(
+    ResourceStore::read(wrapped, "/cfg/b.json") catch {
+      _ => ""
+    },
+    "base-b",
+  )
+  // 双侧未命中 → second 的 VfsNotFound 原样传播
+  let miss : Result[String, Error] = Ok(ResourceStore::read(wrapped, "/nope")) catch {
+    err => Err(err)
+  }
+  match miss {
+    Err(@path.VfsError::VfsNotFound(p)) => assert_eq(p, "/nope")
+    _ => fail("expected VfsNotFound")
+  }
+  assert_eq(
+    ResourceStore::exists(wrapped, "/cfg/a.json") catch {
+      _ => false
+    },
+    true,
+  )
+}
+
+///|
+test "OverrideResourceStore：list 按名合并 first 优先去重（getChildren 语义）" {
+  let override_store = InMemoryResourceStore::new()
+  let base_store = InMemoryResourceStore::new()
+  override_store.mount("/cfg/a.json", "override") catch {
+    _ => fail("mount")
+  }
+  base_store.mount("/cfg/a.json", "base") catch {
+    _ => fail("mount")
+  }
+  base_store.mount("/cfg/b.json", "base-b") catch {
+    _ => fail("mount")
+  }
+  let wrapped = OverrideResourceStore::new(override_store, base_store)
+  assert_eq(ResourceStore::list(wrapped, "/cfg") catch { _ => [] }, [
+    "/cfg/a.json", "/cfg/b.json",
+  ])
+}
+
+///|
+test "clear_all：整体清空（dir-override 闭包重挂载失效面）" {
+  let store = InMemoryResourceStore::new()
+  store.mount("/a", "1") catch {
+    _ => fail("mount")
+  }
+  store.clear_all()
+  assert_eq(store.is_mounted("/a") catch { _ => true }, false)
+}
