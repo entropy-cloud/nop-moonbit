@@ -1,0 +1,2 @@
+// gateway 包：LLM 网关 failover 纯逻辑面。零外部 import（LLM HTTP/凭据/时钟/指标后端 = 宿主注入）；
+// nop-core 为 moon.mod 声明导入面（偏差披露见 module README）。

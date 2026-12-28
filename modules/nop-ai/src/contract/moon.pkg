@@ -1,0 +1,6 @@
+// contract 包：tool/MCP 契约 + RAG 数据模型 + agent DSL 声明式 struct 契约面。
+// parameters 面以 nop-core `Value` 承载 JSON-Schema 形对象（deps 裁决唯一消费点）。
+import {
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-ai/gateway",
+}
