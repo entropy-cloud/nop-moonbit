@@ -15,3 +15,6 @@ WI1-WI11 各 module README/INV 的上游保真探针与审核报告（含 WI9 �
 
 ## 载体
 ISS-0013（漂移 worktree）族登记；不阻塞已交付面（WI11 已当场复验匹配）。
+
+## 追记 2（2026-12-28 WI27 澄清）
+「全 16 README 已钉」前提为假：M3/M5 八 module 已按 path@commit 锚形钉定（WI20 整改落地）；M1 八 module 为本 issue 规则 1 的**登记形态**（历史 module 触及时补钉），非违例。WI27 审核 F-4 澄清口径，避免后续审核误判。
