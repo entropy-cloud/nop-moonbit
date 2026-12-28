@@ -1,0 +1,38 @@
+// nop-report portable closed face, single package src/report (Closed
+// Adjudication package closure: 评审收口单包). Portable face (Closed
+// Adjudication (a)):
+// - coordinate.mbt: CellCoordinate / CellLayerCoordinate structs +
+//   toString(appendTo) semantics (upstream coordinate/CellCoordinate.java:13,
+//   CellLayerCoordinate.java:21).
+// - helper.mbt: CellCoordinateHelper resolve face (upstream
+//   coordinate/CellCoordinateHelper.java:29/:105/:112/:223/:237/:252).
+// - template.mbt: Xpt*Model template semantic mirror (upstream Xpt models
+//   live in nop-format/nop-excel model/, XptExpandType constants/XptExpandType
+//   enum r/c — consumed via delivered modules/nop-excel semantics, projected
+//   as local structs) + XptValue / value_to_iterator.
+// - cell.mbt / table.mbt: ExpandedCell/Row/Col/Table/Sheet expanded layout
+//   model (upstream model/ExpandedTable.java, ExpandedSheet.java,
+//   ExpandedRow.java, ExpandedCol.java, ExpandedCell.java:13/:385/:652-656).
+// - expand.mbt: expand engine — TableExpander.java:36/:62-66 r/c dispatch +
+//   ICellExpander/CellRowExpander/CellColExpander/CellNullExpander +
+//   AbstractCellExpander duplicate/extend/remove semantics (the expand
+//   semantics ARE here, NOT in nop-excel).
+// - runtime.mbt: IXptRuntime face projection (IXptRuntime.java:16/:144
+//   evaluateCell) — evaluator injected as a first-class closure per the WI23
+//   precedent; ReportExpressionParser.java:18 ExprFeatures.ALL face +
+//   ICellSetExecutable/CellRangeExecutable/CellLayerCoordinateExecutable/
+//   FilterCellSetExecutable faces.
+// - errors.mbt: XptErrors.java:10-38 code strings verbatim (typed carrier
+//   per the nop-excel ErrorCode.define = host precedent) + XptConstants +
+//   ReportParamErrors/ReportAuthErrors constant faces.
+// Host majority excluded (Closed Adjudication (b)/(d)): core/engine/renderer/
+// (Csv/Html/Fods/Rtf/Xlsx + ReportRenderHelper), ExpandedSheetChartGenerator,
+// core/dataset/, core/record/, core/imp/, core/build/
+// ExcelToXptModelTransformer, core/functions/, ReportEngine |
+// ExpandedSheetEvaluator orchestration, pdf/docx/api/service/dao/web/app/
+// codegen/demo/ext.
+// Zero package imports (Closed Adjudication (c)): declared nop-core +
+// nop-xlang are semantic-only consumption (IEvalScope/ErrorCode/ExprFeatures
+// faces projected in-package, evaluator injected) — WI11 「声明未消费」
+// registration; nop-record/nop-pdf/nop-ooxml/nop-excel declared narrowing in
+// README.mbt.md per the WI11 family.
