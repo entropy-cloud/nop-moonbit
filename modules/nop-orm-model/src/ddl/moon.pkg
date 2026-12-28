@@ -1,0 +1,4 @@
+import {
+  "entropy-cloud/nop-eql" @eql,
+  "entropy-cloud/nop-orm-model/model" @mdl,
+}

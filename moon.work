@@ -34,4 +34,5 @@ members = [
   "modules/nop-ai",
   "modules/nop-dao",
   "modules/nop-query",
+  "modules/nop-orm-model",
 ]
