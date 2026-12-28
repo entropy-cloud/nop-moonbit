@@ -67,7 +67,7 @@ audit-rounds: 0
 - [x] WI27 `nop-pdf`：PDF 解析/抽取/生成模型（渲染可宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-pdf/`; deps: WI22, nop-first-batch WI4)
 - [x] WI28 `nop-svg`：SVG 生成/解析 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-svg/`; deps: WI22, nop-first-batch WI4)
 - [x] WI29 `nop-markdown-ext`：Markdown 扩展 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.6; Evidence: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: `modules/nop-markdown-ext/`; deps: WI22, nop-first-batch WI4)
-- [ ] WI30 `nop-report`：报表模型/表达式/布局（Excel/PDF/DOCX 渲染接同层格式 module） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-report/`; deps: WI23, WI25, WI26, WI27, nop-first-batch WI14)
+- [x] WI30 `nop-report`：报表模型/表达式/布局（Excel/PDF/DOCX 渲染接同层格式 module） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-report/`; deps: WI23, WI25, WI26, WI27, nop-first-batch WI14)
 
 ### M6 — 集成、审核与修复
 
