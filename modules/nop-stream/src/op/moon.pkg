@@ -1,0 +1,8 @@
+// Operator face (Closed Adjudication (c)): 8 upstream interfaces/markers as
+// enum/struct shapes + 5 pure operators (StreamMap/StreamFilter/StreamFlatMap/
+// StreamReduceOperator/StreamUnionOperator) + windowing/windows pure data
+// types (Window/TimeWindow/GlobalWindow). Excluded as host/stateful per the
+// adjudication: AbstractStreamOperator/AbstractUdfStreamOperator,
+// chaining outputs, timer services, source/sink operators, watermark
+// operators, the whole windowing assigners/triggers/evictors/operator family.
+// Zero import (the module's declared nop-core dep is consumed nowhere).

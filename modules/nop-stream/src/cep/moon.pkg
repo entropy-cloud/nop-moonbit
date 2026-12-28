@@ -1,0 +1,12 @@
+// CEP pattern/matching face (Closed Adjudication (d)): pattern algebra
+// (Pattern/Quantifier/GroupPattern + 9 condition types) as structs +
+// constructors; NFA matching semantics as pure functions — NFA states and
+// transitions, ComputationState, DeweyNumber versioning, SharedBuffer
+// (pure in-memory), NFACompiler pattern→state-graph projection,
+// AfterMatchSkipStrategy family. Upstream sharedbuffer/ classes carry a
+// registered limitation (not JSON-serializable, CEP×RocksDB unusable) —
+// here the SharedBuffer is a pure in-memory projection and the limitation
+// is recorded in the module README degradation table.
+// CepOperator / PatternStream glue / model/ _gen metamodel / runtime
+// time context = host (excluded per adjudication).
+// Zero import.

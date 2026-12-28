@@ -1,0 +1,14 @@
+// Stream model normalizer (Closed Adjudication (b)): the stream.xml → GraphIR
+// normalize transform as a pure function. Upstream's only real implementation
+// lives in nop-stream-flow (io.nop.stream.flow.normalize.StreamModelNormalizer,
+// 1150 lines) — NOT nop-stream-core as the plan body first stated.
+//
+// The upstream input is io.nop.core.lang.xml.XNode (nop-serialization). Per
+// Closed Adjudication (f) the execution path here uses a native declaration
+// tree (XNode projection in this package) instead of consuming
+// modules/nop-serialization — registered per the WI11 declared-unconsumed
+// precedent. moon.mod still declares nop-core per the owner row
+// (module map §6.5); nop-serialization is not declared.
+import {
+  "entropy-cloud/nop-stream/model",
+}

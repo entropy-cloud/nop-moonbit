@@ -1,0 +1,10 @@
+// GraphIR model package (Closed Adjudication (a)): graph model structs from
+// upstream nop-stream-core/src/main/java/io/nop/stream/core/model/graph/
+// (17 files) + core/model pure contracts 4 files (GraphIRContracts/JoinType/
+// JoinMatch/JoinSideRecord). StreamModel.java is EXCLUDED (imports
+// SinkFunction/SourceFunction/Transformation — non-pure, host-bound).
+//
+// Zero import (Closed Adjudication (f)): the fingerprint hash is a
+// hand-written SHA-256 over hand-serialized canonical JSON — no @crypto, and
+// the declared nop-core dep is consumed by no package (WI11
+// declared-unconsumed registration, precedent WI12/WI13/WI14).
