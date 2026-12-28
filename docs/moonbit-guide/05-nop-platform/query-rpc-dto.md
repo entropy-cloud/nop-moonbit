@@ -124,3 +124,5 @@ DQL 的 split/merge 是**完全可离线测试**的算法：给一个 `QueryBean
 - `~/app/nop-entropy/docs-for-ai/02-core-guides/dto-json-and-message-beans.md`
 - 持久化与 EQL：`persistence-and-orm.md`
 - 服务框架：`service-framework.md`
+
+> MoonBit 交付对照：QueryBean 主子表对齐=`modules/nop-query`；RPC 契约+/px/ 规则+headers 载体=`modules/nop-rpc`；HTTP/网关=宿主。

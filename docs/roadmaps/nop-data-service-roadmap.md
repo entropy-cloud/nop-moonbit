@@ -51,8 +51,8 @@ audit-rounds: 0
 - [x] WI13 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI10, WI11, WI12)
 - [x] WI14 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 7 个 module、服务集成示例、测试与文档，检查事务/驱动契约、无反射装配、值/错误单一谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI13)
 - [x] WI15 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI14)
-- [ ] WI16 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI15)
-- [ ] WI17 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI16)
+- [x] WI16 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI15)
+- [x] WI17 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI16)
 
 ### M5 — 经验沉淀与代码清理
 
@@ -101,4 +101,11 @@ graph LR
 - **Nop 兼容与对照测试**：对外兼容范围以 `docs/architecture/nop-compatibility-scope.md` 为准（REST/GraphQL/RPC 调用、加载的 DSL/模型/模板/配置文件、持久化与交换格式；不含 XNode 等内部类/方法 API）；有对外兼容声明的交付以固定版本 `nop-compat` 套件的全部适用 active cases 通过为验收（套件设计 `docs/architecture/nop-compat-suite.md`；使用/贡献/审核见 `docs/architecture/nop-compatibility-and-parity-testing.md`），Nop 参考侧生成输入/期望，端口只 verify；内部单测不要求 Nop 对照、不能冒充通过。
 
 ## Deep Audit Record
+
+WI14/WI16 终审链回执（全文回执行见本节下方记录；WI14 报告 L32「非空置」表述系当时以 M2 区索引行误判本节，本节当时确为空——以本行订正口径）：
+
+- 2026-12-28：WI14 独立深度审核（wi14ds-deep-auditor 冷启动独立，非本 roadmap 任一执行/复审/审计者（含 wi5ds/wi7ds/wi13ds）与前 roadmap 任一审计者，非 lead，HEAD 27e5f6f；报告 docs/audits/2026/2026-12-28-2500-wi14-data-service-final-deep-audit.md）findings=items: P2 1（F-1 WI13 对账环节缺日志节 → WI15 补节）；verdict pass-with-findings（P0 0/P1 0）；全量门禁独立实跑逐位合基线（全树 1326/1287=1283+4/1289/1331=1329+2 + 示例 150/135/135/150 + 8 plans 全 delivery-ready）；语义面（with_tx 单点所有权/无反射/Value·错误单一谱系/后端矩阵 bitwise/ISS-0045 精确三分口径）全部成立；报告冻结。WI15 修复两轮复审 #rereview-wi14ds-deep-auditor-1-5c2a41e9 终审 pass，F-1 关闭。
+- 2026-12-28：WI16 独立开放式审核（wi16ds-open-auditor 冷启动独立，非 wi14ds-deep/wi5ds-deep/wi7ds-open/wi13ds-reconciler/任一执行·复审·closure 审计者/lead，HEAD fb02a3b；报告 docs/audits/2026/2026-12-28-2600-wi16-data-service-final-open-audit.md）：verdict passes open-ended audit（P0 0/P1 0；P2 4 + P3 3：F-1 DAR 节空置+WI14 回执未落（本行落地即闭）/F-2 module map §6 intro 坏替换（154619c 引入，WI17 修）/F-3 payload 交付后不可重放（→ docs/issues/ 登记）/F-4 日志 12-29 节错位三振（WI17 修）/F-5 两 Evidence 文档零交付指针（WI17 修）/F-6 project-context live 计数过时+live 路径零实跑记录（WI17 修+观察）/F-7 日志 slug 文件歧义（→ docs/issues/ 登记））；ISS-0044 家族本 roadmap 8 交付零新实例；ISS-0049 维持 open 无新载体；WI18 候选 +3。报告冻结。
+- 2026-12-28：WI16 独立开放式审核终审链补录：WI17 修复（lead 消费 WI16 报告 7 findings，两轮复审 #rereview-wi16ds-open-auditor-1-7f3c19ab corrections（F-1 回执误落 M2 区——ISS-0044 追记1 家族 claim-vs-grep 形同轮二现）→ #rereview-wi16ds-open-auditor-2-4be2d07f 终审 pass）——F-1 DAR 回执归位（L103 头下 L105 订正口径/L107 WI14/L108 WI16，grep 单现）、F-2 图例坏替换清零、F-4 日志节归位 12-29 组顶、F-5 两 Evidence 指针落地、F-6 project-context live 行订正、F-3→ISS-0050、F-7→ISS-0051；doc 三检 exit 0。七 findings 全关闭。残留 watch：零 NOP_PG_LIVE_TESTS=1 实跑记录（F-6 登记）+F-2 图例重写 nit（非阻塞）。
+
 
