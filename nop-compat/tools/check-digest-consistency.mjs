@@ -91,6 +91,7 @@ const LINE_ALLOWLIST = [
   /base `[0-9a-f]{8,}`/, // canonical branch base commit (fixed migration-time fact)
   /Nop commit [0-9a-f]{8,40}/, // first-case recording commit (historical provenance)
   /`d9323957/, // pre-WI24 canonical HEAD (corpus-carrier commit, superseded by F-3 docs sync commit 687ec179)
+  /2147483648/, // prose number (2^31 exponent-wrap example, lesson 15) — a decimal magnitude, never a digest/pin/branch token
 ];
 
 // Hex token: any full lowercase-hex run of ≥8 chars, bounded by non-hex on
