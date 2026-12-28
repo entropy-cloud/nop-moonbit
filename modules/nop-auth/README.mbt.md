@@ -1,0 +1,55 @@
+# nop-auth
+
+`entropy-cloud/nop-auth` 是 nop 平台 MoonBit 移植的三层权限判定纯逻辑面 module（WI10 nop-data-service）：HTTP 路径认证判定序 + `*` 通配匹配（`pathauth`）、操作权限判定与数据权限投影到 nop-eql `Cond`（`acauth`）、最小 User/Role 模型。JWT/密码编码/TOTP/verifycode/session-id 生成 = 宿主（教义：零自有密码学/随机数）；SiteMap 提供者/装载/菜单过滤 = 宿主（判定核可移植）。
+
+## Derivation（上游探锚 + 封闭裁决）
+
+上游 pin：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master` @ `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`（已验为 HEAD 祖先，ISS-0045 形）；`nop-service-framework/nop-biz-auth-core/src/main/java` 实探 **66 main java**。逐文件钉定（裁决①-⑤）：
+
+- **① path-auth**（裁决①）：判定类 `io/nop/auth/core/filter/AuthFilterConfig.java`（方法 `isPublicPath` L167-192、`isServicePath` L159 同匹配器）。判定序实钉：publicPaths 逐条 `matchSimplePattern` 命中→public；loginUrl 特判（预筛 `loginUrl.startsWith(path)` 后，`?query` 剥离精确相等→public——**非前缀放行**）；authPaths 命中→**非** public（优先于 defaultPublic）；`defaultPublic=true`→public；否则 false。通配匹配器 = `nop-kernel/nop-commons/src/main/java/io/nop/commons/util/StringHelper.java` `matchSimplePattern`（L2150）：仅五形态——`xxx` 精确、`xxx*` 前缀、`*xxx` 后缀、`*xxx*` **子串包含（跨 `/`，非分段）**、裸 `*` 或 `**` 全匹配；**非正则**。null 串→false；空模式按代码行为走 equals 分支（与 javadoc「空模式 false」不符——**投影按代码实态**并注记）。
+- **② action-auth**（裁决②）：`IActionAuthChecker.isPermitted(permission, ISecurityContext)`（nop-api-core）→ 交付实现 `nop-auth/nop-auth-service/.../auth/DefaultActionAuthChecker.java`（`CFG_AUTH_SKIP_CHECK_FOR_ADMIN` 开关命中 ROLE_ADMIN/ROLE_NOP_ADMIN 直放行后委托 L35-42）；集合判定核 = `sitemap/SiteMapProviderImpl.java` `containsRole` L274-287（required 含隐式 `ROLE_USER="user"`（`AuthCoreConstants.java` L17）→true；否则 ∩ 用户角色≠∅→true）+ `sitemap/SiteCacheData.java` `isPermitted` L79（permission→roles 集合、空集→false、`isUserInAnyRole` 委托）。SiteMap 的 DAO/装载/菜单过滤 = 宿主；纯集合判定 = 可移植锚。
+- **③ data-auth**（裁决③）：`DefaultDataAuthChecker.java`（nop-auth-service）`isPermitted` L177-193：objAuth 缺→**允许**（return true）；`getFilter` L196-208：objAuth 缺→null、roleAuth 缺→抛 `ERR_AUTH_NO_DATA_AUTH`；角色选取 = `RoleDataAuthModel.compareTo`（priority 升序，`DataAuthModel.sort` L32-36）+ `ObjDataAuthModel.getRoleAuth` L29-39（升序遍历、首个角色命中即取、ROLE_USER 隐含 L41-47）；多角色谓词 `mergeFilter`/`generateFilter`（`RoleDataAuthModel.java` L39/L50-51）= FILTER_OP_AND 合并。上游附着 AST = XNode filter-bean 树（非 nop-eql Cond）→ **裁决：MoonBit 侧注入投影** `apply_data_auth(ctx, query) -> Query` 落 nop-eql `Select.where_cond`（谓词面契约 = 最小 (field, op, value)→`Cond::Compare`）；ORM/SQL 执行 = ISS-0009 域不触碰。
+- **④ user/role 模型**（裁决④）：输入面 = `io/nop/api/core/auth/IUserContext`（userId/tenantId/`getRoles(): Set<String>`/isUserInRole/isUserInAnyRole——非 IUserModel DAO 实体）→ MoonBit 最小 `UserCtx{user_id, tenant_id, roles: Set[String]}` + `RoleDataAuth{role_ids, priority, predicates}` + `ResourceRoles{permission, role_ids}`；`AuthRoleModel`/`AuthRoleResourceModel` 等 `_gen` DSL 载体面不搬（装载=宿主）。
+- **⑤ 教义宿主**（裁决⑤）：JWT 族/密码编码器族（BCrypt/SHA256/Composite/IPasswordPolicy）+ **totp/TOTPAuthenticator+Base32 + verifycode/IVerifyCodeGenerator + login/RandomSessionIdGenerator** 同为密码学/随机数宿主域（零自有密码学红线）；`AuthFilterConfig` 本体纯 config+纯函数可移植；`AuthHttpServerFilter`/`StateCookieHelper`/login/mfa store 族=宿主（编排）。
+- **⑥ deps**（裁决⑥）：初版 import 按 owner 行（module map §6.4）= nop-core + nop-biz（+ nop-eql 谓词投影面）。**真实消费**：`extract_user_ctx` 从 nop-biz `ServiceContext{user,tenant,txn_depth,attrs}`（`core.mbt` INV-B1）提取 `UserCtx`（user_id/tenant_id 直取 + attrs `roles` 键读取），aauth/dataauth 入口签名取 `ServiceContext` 并内部提取；pathauth 纯函数不取 ctx（不构成消费）。
+
+## 包布局（`source = "src"`）
+
+- `pathauth/`：`AuthFilterConfig{public_paths, login_url, auth_paths, default_public}` + `is_public_path` 判定序 + `match_simple_pattern` 五形态通配（非正则、跨 `/`）。
+- `acauth/`：`UserCtx`/`RoleDataAuth`/`ResourceRoles` + `extract_user_ctx`（nop-biz ServiceContext 提取）+ `is_action_permitted`（∩ 语义、隐式 ROLE_USER、admin-skip 开关）+ `apply_data_auth`（优先级排序投影到 nop-eql `Cond`；obj 缺→原样放行、无 roleAuth→`ENoDataAuth`）+ `AuthError` suberror（`ENoDataAuth`/`EUnknown`）。
+
+## 保真/降级表
+
+| 上游面 | 本 module 形态 |
+| --- | --- |
+| `JwtHelper`/`JwtAuthTokenProvider`/`NopExpiredJwtException` | **宿主**（教义：零自有密码学） |
+| 密码编码器族 `BCrypt`/`BCryptPasswordEncoder`/`SHA256PasswordEncoder`/`CompositePasswordEncoder`/`IPasswordEncoder`/`IPasswordPolicy`/`DefaultPasswordPolicy` | **宿主**（零自有密码学红线） |
+| SHA256 摘要面 | **宿主**（同上） |
+| 密码策略 `IPasswordPolicy`/`DefaultPasswordPolicy` | **宿主** |
+| `totp/TOTPAuthenticator` + `Base32` | **宿主**（裁决⑤新增红线面） |
+| `verifycode/IVerifyCodeGenerator` 族 | **宿主**（随机数红线） |
+| `login/RandomSessionIdGenerator` | **宿主**（随机数红线） |
+| SiteMap 提供者/DAO 装载/菜单过滤（`SiteMapProviderImpl` 装载面） | **宿主**（裁决②：判定核可移植） |
+| `SiteCacheData` permission→roles 纯集合判定 + `containsRole` 隐式 ROLE_USER | `is_action_permitted` 纯函数（可移植锚） |
+| `DefaultActionAuthChecker` admin-skip（`CFG_AUTH_SKIP_CHECK_FOR_ADMIN`，ROLE_ADMIN/`nop-admin`） | `is_action_permitted` 显式 `admin_skip: Bool` 参数（投影偏离：配置开关→参数） |
+| `AuthFilterConfig.isPublicPath` 判定序 | `is_public_path` 逐序同构（publicPaths→loginUrl `?query` 剥离精确→authPaths 反判→defaultPublic） |
+| `StringHelper.matchSimplePattern` 五形态 | `match_simple_pattern` 逐分支同构（`*xxx*` 跨 `/` 子串；空模式 equals 行为按代码实态注记） |
+| `AuthHttpServerFilter`/`StateCookieHelper`/login/mfa store/cookie 面 | **宿主**（编排） |
+| `DefaultDataAuthChecker.getFilter` XNode filter 树 | 注入投影 `apply_data_auth`→nop-eql `Cond`（裁决③；非 Cond 复用上游树） |
+| `RoleDataAuthModel.generateFilter`/`mergeFilter`（FILTER_OP_AND 合并） | 多谓词 `Cond::And` 合成 + 与既有 `where_cond` AND 叠加 |
+| `ObjDataAuthModel.getRoleAuth` priority 升序首中 + ROLE_USER 隐含 + when 条件 | `apply_data_auth` 升序排序首中；`when` 表达式条件面 = 宿主/后续（不投影） |
+| ORM 集成执行（`DataAuthEntityFilterProvider` SQL 编译期注入） | **ISS-0009 域**（Non-Goal） |
+| `IUserContext`（getRoles/isUserInAnyRole） | `UserCtx{user_id,tenant_id,roles}` 最小 struct |
+| `AuthRoleModel`/`AuthRoleResourceModel` 等 `_gen` DSL 载体 | **不移植**（装载=宿主；裁决④） |
+| 登录流程/扫码/MFA 编排、GraphQL 权限面 | **宿主**（Non-Goal） |
+| nop-biz `ServiceContext` 提取 UserCtx | `extract_user_ctx`（user/tenant 直取 + attrs `roles` 键；真实消费，⑥不降级） |
+
+## 测试入口
+
+```sh
+export PATH="$HOME/.moon/bin:$PATH"
+moon test --target all                          # workspace 全树四后端
+cd modules/nop-auth && moon test --target all   # 成员级四后端
+```
+
+pathauth 12 test（判定序矩阵 + 通配向量含 `*a*` 跨 `/` 子串）、acauth 14 test（操作判定矩阵 + 数据权限投影 + 提取路径），四后端绿。`moon check --deny-warn` / `moon fmt --check` / `moon info` 随 workspace 门禁执行。

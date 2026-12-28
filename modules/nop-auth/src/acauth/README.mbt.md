@@ -1,0 +1,3 @@
+# nop-auth/acauth
+
+操作权限判定 + 数据权限投影 + 用户/角色最小模型单包（裁决②③④⑥）：`UserCtx{user_id,tenant_id,roles}`（上游 `IUserContext` 判定输入面投影，非 IUserModel；_gen DSL 载体不移植）+ `extract_user_ctx`（nop-biz `ServiceContext` 真实消费提取：user/tenant 直取 + attrs `roles` 键）+ `ResourceRoles`/`is_action_permitted`（上游 `DefaultActionAuthChecker` L35-42 admin-skip + `SiteMapProviderImpl.containsRole` L274-287 隐式 `ROLE_USER` + ∩ 判定；SiteMap DAO/装载=宿主）+ `RoleDataAuth`/`ObjDataAuth`/`apply_data_auth`（上游 `DefaultDataAuthChecker` obj 缺→allow / 无 roleAuth→`ENoDataAuth`；priority 升序首中（`RoleDataAuthModel.compareTo` L24）；谓词 (field,op,value)→nop-eql `Cond` 注入投影，FILTER_OP_AND 合成——ORM 执行=ISS-0009 域）+ `AuthError` suberror。14 test 钉死判定矩阵、投影形态与提取路径。Admin-skip 配置开关→显式参数（投影偏离登记）。

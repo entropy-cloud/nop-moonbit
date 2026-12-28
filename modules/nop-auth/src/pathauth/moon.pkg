@@ -1,0 +1,2 @@
+// WI10 (M2-WI10): HTTP 路径认证判定纯逻辑（AuthFilterConfig.isPublicPath 判定序 +
+// StringHelper.matchSimplePattern 五形态通配，非正则）。纯算法包：无 mooncakes 依赖。

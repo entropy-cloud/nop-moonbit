@@ -37,4 +37,5 @@ members = [
   "modules/nop-orm-model",
   "modules/nop-dbtool",
   "modules/nop-biz",
+  "modules/nop-auth",
 ]
