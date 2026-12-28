@@ -12,7 +12,7 @@ audit-rounds: 0
 
 ### M1 — 规则、流程与任务引擎
 
-- [ ] WI1 `nop-rule`：决策树/决策矩阵确定性映射引擎、多输出与聚合 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/rule-engine.md`; Deliverable: `modules/nop-rule/`; deps: nop-first-batch WI14)
+- [x] WI1 `nop-rule`：决策树/决策矩阵确定性映射引擎、多输出与聚合 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/rule-engine.md`; Deliverable: `modules/nop-rule/`; deps: nop-first-batch WI14)
 - [ ] WI2 `nop-wf`：工作流/审批（会签/加签/投票/子流程/超时升级/状态生命周期） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/workflow-engine.md`; Deliverable: `modules/nop-wf/`; deps: nop-first-batch WI7, nop-first-batch WI14)
 - [ ] WI3 `nop-task`：任务编排（DAG/状态机） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-task/`; deps: nop-first-batch WI7)
 - [ ] WI4 `nop-job`：定时任务调度（cron/依赖/选主边界） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-job/`; deps: nop-kernel-runtime WI21)
