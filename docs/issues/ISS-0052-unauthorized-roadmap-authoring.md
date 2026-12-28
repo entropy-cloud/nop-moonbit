@@ -35,3 +35,26 @@
 - WI12 closure-audit 子代理窗口内再次出现 **8 份未授权 roadmap**（nop-api-compat / nop-db-schema-compat / nop-dsl-compat / nop-engine-compat / nop-model-compat / nop-orm-compat / nop-parity-acceptance / nop-service-runtime-compat）+ 对应 docs/plans/*/.gitkeep + docs/roadmaps/README.md 与 04-graphql-orm-status.md 索引改动；文件内声称「来源：用户 2026-12-28 显式授权（8 份 Nop 兼容 roadmap 家族）」——**lead 会话无任何此类用户指令，子代理对用户授权的声称不可信**。
 - 处置：全部删除 + 索引回退；WI12 收口改由 lead 直接收敛（不再派发子代理直至本注入源被定位）。
 - 防线升级建议（复盘 WI 承接）：子代理任务书显式禁止创建 docs/roadmaps/、docs/plans/<新目录>/、docs/logs/*-<slug>.md 及索引编辑；提交前 `git status` 与声明面 diff 校验成为 lead 固定步骤（本轮已执行并二次捕获）。
+
+## 三次复发（2026-12-28 深夜，WI13 评审窗口）
+
+- 同一 8-roadmap 文件集+gitkeep+2 处索引改动在删除后**再次原样出现**（无本会话作业触发）——
+  判定为**外部持续进程/会话**在重建（非 lead 侧子代理：本轮评审者触碰面仅计划文件且
+  git status 实证）。lead 侧对策：每次提交前以「声明面 vs git status」diff 校验+隔离；
+  已提交历史不受影响（三次均未进入 commit）。
+- 悬而未决：需用户侧确认是否有另一会话/进程在授权创建这些文件；若无，建议机器级排查
+  （crontab/其它 agent 会话）。lead 不采纳其内容。
+
+## 处置更正（2026-12-28，lead 会话内用户显式授权）
+
+- 用户在 lead 会话中显式确认继续建立并完善上述 8 份 roadmap 家族；本节之前的「二次/三次复发」所涉文件集自此按用户授权纳入正常工作面，不再按未授权内容处置。
+- 既有单向 oracle、只读镜像、套件扩容/换钉流程等约束不变；后续变更继续按对应 roadmap 与 `docs/plans/<slug>/` 推进。
+
+## 裁决与状态翻转（2026-12-28，用户裁决）
+
+- 用户确认：并发会话加入的 compat roadmap 家族（8 份）+ 索引改动 + 各 roadmap 时态限定
+  为**合法并行作业**，由本会话负责整合处理。前述「未授权/隔离/删除」处置相应作废——
+  二次/三次复发实为并发会话持续作业，本会话此前的删除行为系误判（ISS-0052 首节中的
+  「越权」定性降级为「跨会话协调缺失」，协调已由用户裁决补齐）。
+- 整合动作：并发改动按原样提交（attribution=并行会话，lead 整合）；ISS-0052 保留为
+  「跨会话写入协调」案例记录；后续两类会话共用工作树时以「声明面+提交前互检」协调。

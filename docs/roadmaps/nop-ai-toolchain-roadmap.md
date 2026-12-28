@@ -80,6 +80,7 @@ graph LR
 - **审核与修复**：独立深度审核 → 按报告自动修复 → 独立开放式审核 → 按报告自动修复；报告冻结在 `docs/audits/`，findings 只归单一 carrier（本 roadmap WI / fixing plan / `docs/issues/`），复审回执写入 plan/receipt，不把进度抄回报告。
 - **最终复盘与清理**：最后一个 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
 - **Nop 兼容与对照测试**：对外兼容范围以 `docs/architecture/nop-compatibility-scope.md` 为准（REST/GraphQL/RPC 调用、加载的 DSL/模型/模板/配置文件、持久化与交换格式；不含 XNode 等内部类/方法 API）；有对外兼容声明的交付以固定版本 `nop-compat` 套件的全部适用 active cases 通过为验收（套件设计 `docs/architecture/nop-compat-suite.md`；使用/贡献/审核见 `docs/architecture/nop-compatibility-and-parity-testing.md`），Nop 参考侧生成输入/期望，端口只 verify；内部单测不要求 Nop 对照、不能冒充通过。
+- **兼容验收边界（Nop Compatibility Roadmap Family）**：本 roadmap 已收口，交付的 6 个 module（`nop-ai`/`nop-jq`/`nop-code`/`nop-codec`/`nop-http`/`nop-duckdb`）的对外兼容面当前无任何 `nop-*-compat-roadmap.md` WI 承载（套件 `protocol`/`format` surface active cases 为 0；AI gateway/MCP/RAG 契约、jq、duckdb SQL 文本生成、续传协议语义、帧编解码按 `docs/architecture/nop-compatibility-scope.md` §2 仅在 owner doc 声明为兼容面时进入范围）；是否为其立项承载面由 lead/用户显式裁决，本 roadmap 不在此期间默默扩 scope，也不新增兼容验收 WI。
 
 ## Deep Audit Record
 

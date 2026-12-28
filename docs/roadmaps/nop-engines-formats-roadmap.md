@@ -88,11 +88,11 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- module map §6.5–§6.6 的 22 个 module 目前只有「盘点」级依据（survey 文档与 Java 源证据已有），**尚无方案、原型或实现**；规划名与规划依赖均为 `[U]`。
+- module map §6.5–§6.6 的 22 个 module 在本 roadmap 立项时点只有「盘点」级依据（survey 文档与 Java 源证据已有），立项时点尚无方案、原型或实现（现时态：M1 七个引擎 module 与 M3 WI12 `nop-sys` 已交付正式 module——WI9/WI11 修复链订正时态）；规划名与规划依赖均为 `[U]`。
 - 本 roadmap 依赖首批/kernel/data 三类前置交付；在 `nop-core`/`nop-xlang`/`nop-state-machine`/`nop-ioc`/`nop-xdefs`/`nop-dao` 可用前，只有纯标准库可用的少量探索可先做，不改变依赖顺序。
 - 已登记的生态边界：四个后端都能跑纯算法；有文件/网络/渲染宿主的 module 必须显式切分可移植核心与宿主绑定面（module map §6.8）。
 - `docs/moonbit-guide/05-nop-platform/` 各 survey 文档是需求与源码证据入口，不是可直接照搬的实现规格；缺口需在 plan 内登记并回写 owner doc。
-- 仓库尚无 `moon.work`/`modules/` 布局；该前置由 `nop-first-batch` WI2 建立。
+- 仓库在本 roadmap 立项时点尚无 `moon.work`/`modules/` 布局（该前置由 `nop-first-batch` WI2 建立；现时态：布局已在位——WI11 修复链订正时态）。
 
 ## Dependency Graph
 
@@ -119,6 +119,7 @@ graph LR
 - **审核与修复**：独立深度审核 → 按报告自动修复 → 独立开放式审核 → 按报告自动修复；报告冻结在 `docs/audits/`，findings 只归单一 carrier（本 roadmap WI / fixing plan / `docs/issues/`），复审回执写入 plan/receipt，不把进度抄回报告。
 - **最终复盘与清理**：最后一个 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
 - **Nop 兼容与对照测试**：对外兼容范围以 `docs/architecture/nop-compatibility-scope.md` 为准（REST/GraphQL/RPC 调用、加载的 DSL/模型/模板/配置文件、持久化与交换格式；不含 XNode 等内部类/方法 API）；有对外兼容声明的交付以固定版本 `nop-compat` 套件的全部适用 active cases 通过为验收（套件设计 `docs/architecture/nop-compat-suite.md`；使用/贡献/审核见 `docs/architecture/nop-compatibility-and-parity-testing.md`），Nop 参考侧生成输入/期望，端口只 verify；内部单测不要求 Nop 对照、不能冒充通过。
+- **兼容验收边界（Nop Compatibility Roadmap Family）**：本 roadmap 交付 module 的对外兼容面不由本 roadmap 验收——引擎 DSL 运行语义与交换/文档/报表格式兼容由 `nop-engine-compat-roadmap.md` 承载（其 WI 逐项消费本 roadmap 对应 module WI），adapter/覆盖矩阵/套件换钉与最终验收由 `nop-parity-acceptance-roadmap.md` 承载；本 roadmap 不新增兼容验收 WI，不重复家族口径。
 
 ## Deep Audit Record
 

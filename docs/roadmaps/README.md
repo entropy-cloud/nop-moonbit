@@ -22,6 +22,14 @@ A roadmap is a milestone index and a work-item status surface — the planning l
 | `nop-engines-formats-roadmap.md` | Nop 业务/复用引擎与文档格式（module map §6.5–§6.6，22 个 module） |
 | `nop-ai-toolchain-roadmap.md` | Nop AI/工具链/协议（module map §6.7，6 个 module） |
 | `nop-compat-suite-roadmap.md` | 跨实现 Nop 兼容性测试套件 `nop-compat`：schema/runner/语料/record 流程，先在 `nop-moonbit` 孵化，成熟后迁移至 `nop-entropy` 的 `nop-compat` 模块组 |
+| `nop-dsl-compat-roadmap.md` | Nop 外部 DSL/配置/VFS/元模型/语言/模板与 CLI 通道兼容 |
+| `nop-model-compat-roadmap.md` | 固定 pin 全量内置模型/资源（49 families、11008 items、162 ORM）加载/校验/生成外部契约兼容 |
+| `nop-engine-compat-roadmap.md` | Nop 业务引擎 DSL 运行语义与交换格式/文档/报表兼容 |
+| `nop-orm-compat-roadmap.md` | Nop ORM 运行时/session/事务/租户/逻辑删除/分片与 EQL/DQL 兼容 |
+| `nop-db-schema-compat-roadmap.md` | Nop 数据库方言/DDL/迁移/真实驱动与 162 ORM 全量数据库层验收 |
+| `nop-service-runtime-compat-roadmap.md` | Nop 运行时装配/BizModel/三层权限/租户/错误/事务副作用兼容 |
+| `nop-api-compat-roadmap.md` | Nop GraphQL/REST/JSON-RPC/`/px/`/typed RPC 与 HTTP 宿主/进程隔离端到端兼容 |
+| `nop-parity-acceptance-roadmap.md` | MoonBit 兼容 adapter/报告/覆盖矩阵、Nop 侧套件扩容换钉、live carrier 与最终全边界兼容验收 |
 
 > Slug 映射（已登记不一致，per `docs/issues/ISS-0038-web-frameworks-plans-slug.md` 与 `docs/plans/standalone/2026-12-26-1520-status-truth-receipts-plan.md` Phase 4）：`moonbit-web-framework-roadmap.md` 的 plans 目录是 `docs/plans/web-frameworks/`（frontmatter `mission: web-frameworks`），而非 slug 推导的 `docs/plans/moonbit-web-framework/`——roadmap 已完结，不改名；该 roadmap 的历史工作项行标签为 `W1–W11`（偏离 `WI<n>` 惯例，属同一次登记残留）。
 
@@ -37,6 +45,15 @@ The `nop-*` roadmaps split the implementation of `docs/architecture/nop-moonbit-
 - compatibility claims follow `docs/architecture/nop-compatibility-scope.md` (external REST/GraphQL/RPC calls, loaded DSL/model/template/config files, persistence/exchange formats; internal class/method APIs such as XNode methods and internal unit tests are not compatibility targets) and are accepted only by passing the applicable active cases of a pinned `nop-compat` suite version (`docs/architecture/nop-compat-suite.md`; contribution/verification rules in `docs/architecture/nop-compatibility-and-parity-testing.md`). The suite is incubated in `nop-moonbit` (its own `nop-compat-suite-roadmap.md`), then migrated to `nop-entropy`'s `nop-compat` Maven module group once mature; Nop reference records inputs/expected, ports only verify with reused files.
 - out of scope: `nop-chaos-flux`, `nop-app-erp`, `nop-app-iot` (module map §6.9) — separate roadmaps when chartered; host binding surfaces (module map §6.8) are not `nop-*` modules and get no work item here.
 - publication is an ask-first protected action (`docs/context/ai-autonomy-policy.md`); the `nop-*` roadmaps stop at release readiness.
+
+## Nop Compatibility Roadmap Family
+
+`nop-*-compat-roadmap.md` 与 `nop-parity-acceptance-roadmap.md` 组成外部兼容家族：它们不重复 `nop-kernel-runtime`/`nop-data-service`/`nop-engines-formats`/`nop-ai-toolchain` 的 module 交付 WI，而是以 `docs/architecture/nop-compatibility-scope.md` 的外部边界为验收面，补齐模块之上的兼容语义、驱动/模型契约与固定版本 `nop-compat` 套件证据；每个 roadmap 有独立完成定义与 `docs/plans/<slug>/` 目录，跨 roadmap 依赖写 `deps: <slug> WI<n>`。
+
+- 验收权威：`docs/architecture/nop-compat-suite.md` 与 `docs/architecture/nop-compatibility-and-parity-testing.md`；兼容声明只由固定 suiteVersion 的全部适用 active cases 为 `pass` 成立，`not-run` 必须带合法 reason 与唯一 carrier。
+- 套件归属：`nop-compat/suite/` 是 Nop 侧 canonical 套件的只读镜像，本仓禁止修改；扩容/换钉由 `nop-parity-acceptance` 按 Nop 侧流程执行。
+- 数据库层硬门槛：固定 pin 的全部 162 个内置 `*.orm.xml` 及引用资源全量加载/校验，并在每个声明方言生成等价 schema/DDL/迁移可观察结果（`nop-model-compat` WI2 + `nop-db-schema-compat` WI6）。
+- 执行前置：`nop-parity-acceptance` WI1–WI3 的 adapter/report/覆盖矩阵框架；各能力 WI 的模块前置见其 Header 与行内 `deps:`。每个 roadmap 同样以独立深度审核 → 修复 → 独立开放式审核 → 修复 → 经验沉淀/清理收口。
 
 ## Cross-Roadmap Priority
 

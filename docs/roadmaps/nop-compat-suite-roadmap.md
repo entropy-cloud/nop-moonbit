@@ -97,6 +97,7 @@ graph LR
 - **内置模型/ORM 全量门槛**：固定 Nop 版本的全部内置 `*.orm.xml` 及其引用模型、其他内置模型/DSL 文件按支持面全量纳入（`inventories/` + case），数据库层兼容必须在每个声明方言的 schema/DDL/迁移对照通过；自写样例不能替代全量。
 - **最终复盘与清理**：最后 WI 先把可复用的 MoonBit 设计模式/开发经验写入 owner docs 并完善总结，再做行为保持的代码清理；发现需行为变更的问题另立 WI/issue。
 - **迁移不双源**：孵化期 canonical 是本仓 `nop-compat/suite/`；WI19 后 canonical 归 `nop-entropy`，本仓只保留固定版本消费/adapter；端口/语言差异不得另建第二套 expected。
+- **迁移后演进边界**：本 roadmap 收口（v1.0.0 冻结 + WI20 迁移）后，套件扩容/换钉/SemVer 升版与覆盖矩阵、最终 parity 验收由 `nop-parity-acceptance-roadmap.md` 按 Nop 侧流程承载（`docs/architecture/nop-compat-suite.md` §7–§8）；本 roadmap 状态面不再重开，仅保留固定版本消费与此口径链接。
 
 ## Deep Audit Record
 
