@@ -37,7 +37,7 @@ audit-rounds: 0
 
 ### M3 — 平台复用与数据引擎
 
-- [ ] WI12 `nop-sys`：序列号/数据字典/i18n/Maker-Checker 审批/分布式锁模型 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-sys/`; deps: WI11, nop-first-batch WI4)
+- [x] WI12 `nop-sys`：序列号/数据字典/i18n/Maker-Checker 审批/分布式锁模型 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-sys/`; deps: WI11, nop-first-batch WI4)
 - [ ] WI13 `nop-dyn`：动态表单/实体运行时模型与校验 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-dyn/`; deps: WI11, nop-kernel-runtime WI13)
 - [ ] WI14 `nop-metadata`：元数据语义层/血缘/数据质量对账、SQL 血缘抽取 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-metadata/`; deps: WI11, nop-first-batch WI5)
 - [ ] WI15 `nop-stream`：流处理 GraphIR/normalize/算子/CEP/流 SQL 前端（core 优先；runtime/checkpoint/rocksdb 属宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/stream-engine.md`; Deliverable: `modules/nop-stream/`; deps: WI11, nop-first-batch WI4)
