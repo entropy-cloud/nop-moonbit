@@ -30,4 +30,5 @@ members = [
   "modules/nop-http",
   "modules/nop-duckdb",
   "modules/nop-jq",
+  "modules/nop-code",
 ]

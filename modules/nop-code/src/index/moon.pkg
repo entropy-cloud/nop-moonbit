@@ -1,0 +1,4 @@
+import {
+  "entropy-cloud/nop-xlang" @xlang,
+  "entropy-cloud/nop-xpl/parse" @xpl,
+}
