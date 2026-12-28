@@ -48,7 +48,18 @@ WI1-WI12 先例（moon.work 第 19 member、suberror 错误面、INV/README/mbti
   （RefSchemaRegistry/RefIndex/StdDomainHandler，INV-X6/7/8）+ 内置最小
   std-domain 子集（string/int/bool）+ `compile`（引用解析排程 →
   CompiledXDef 就绪态）+ `validate_instance`（结构/属性/值域/unknown 策略/
-  check 五族走查，collect-all 经 `@validate.ValidationCollector`，点分路径）。
+  check 五族走查，collect-all 经 `@validate.ValidationCollector`，点分路径）。 WI3 增量三面：
+  `xschema.mbt`（xmeta ISchema 族实例校验投影 `validate_xschema`——union
+  subtype 判别 + `"*"` unknown-item 回落、obj mandatory 空 + 默认值补位、
+  list/map 基数、std-domain 类型转换 + 注入字典约束、自定义 validator 注入
+  契约、`xschema_from_definition` 桥接投影）、`schema_vfs.mbt`（x:schema
+  元模型解析——`VfsSchemaRegistry` 经 nop-vfs LayeredVfs base 层挂内置元模型
+  闭包实现 load_schema 槽位 + `CaseWorkspace` 独立 case 层 +
+  `resolve_instance_schema` 链，BASE-NOT-SHADOWED：base 解析仅查 base 层、
+  case 资源结构上不可遮蔽）、`validate_channel.mbt`（validate 通道外部契约
+  ——`ValidateResult{exit_code, files, summary}` 信封 + `[OK]/[FAIL]` 逐
+  文件形 + 两类拒绝形（FormatError/UnknownBase）+ `unknown-model-file-type`
+  显式拒绝冻结 + 多文件混合投影）。
 
 依赖方向：`parse` → `model`；`check` → `model` + `parse` +
 `nop-serialization`（XNode）+ `nop-validate`（collect-all 面）；moon.mod 声明
@@ -83,6 +94,12 @@ nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-vali
 | XDefMergeLoader/delta 合并 | `XDefMergeLoader.java` + X-def extends 合并 | **不落**——后续 WI（Non-Goals） | ⬇ Deferred |
 | bean-*/prop 代码生成面 | `XDefKeys` BEAN_* 族 + `_gen` 生成基类 | **不落**——宿主 Java 反射/代码生成面（节点元属性 parse 期忽略） | ⬇ 宿主降级 |
 | comment/xdefComment 注释面 | `IXDefComment`/`XDefCommentParser` | **不落**——parse-keep-comment 面 = 宿主后续 | ⬇ Deferred |
+
+| xschema 实例侧校验 | `SchemaBasedValidator.java`（union :51-52/:99-114/:213-225、mandatory :162-164、dict :88、collection :141-146） | `check` `validate_xschema` 全投影（错误码常量逐字面 + `"*"` unknown-item 回落 + 默认值补位面）；简单值类型错码 = 本地声明投影（上游 SimpleSchemaValidator 错码走宿主 i18n） | ✅ WI3 落地面 |
+| 类型转换 std domain | `ConverterStdDomainHandler.java:10-30`（ITypeConverter/SysConverterRegistry） | `check` 复用 StdDomainRegistry 注入契约（string/int/bool 内置 + 宿主注入），未注册域 ANY 放行 | ✅ 契约 + 最小子集（既有面复用） |
+| x:schema 元模型解析 | `AbstractDslParser.java:274-295`（ResourceComponentManager classpath VFS） | `check` `VfsSchemaRegistry`（nop-vfs LayeredVfs base 层注入闭包 + load_schema 槽位）+ `CaseWorkspace` 独立 case 层 + `resolve_instance_schema`；真实 classpath 扫描/jar 装载 = 宿主 | ✅ 本期落地面（base 不遮蔽结构保证） |
+| validate 通道外部契约 | `KernelCliValidateCommand.java:42/45/58/61` + `CoreErrors.java:382` + i18n en:246/zh-CN:340 | `check` `validate_channel` 信封投影（exitCode/逐文件 status/summary 两形态逐字面）+ `unknown-model-file-type` 拒绝码钉定；i18n 文本渲染 = 宿主 | ✅ WI3 落地面 |
+| xwf 成功加载通道 | xdsl.md §a channel-gap（kernel-cli 未注册 xwf 模型类型） | 冻结仅 `unknown-model-file-type` 拒绝形（负例测试），success-load 不宣称 | ⚠️ channel-gap 冻结（计划裁决⑦） |
 
 ## 教义核查清单（复审用）
 

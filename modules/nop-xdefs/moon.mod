@@ -21,4 +21,5 @@ import {
   "entropy-cloud/nop-core@0.1.0",
   "entropy-cloud/nop-serialization@0.1.0",
   "entropy-cloud/nop-validate@0.1.0",
+  "entropy-cloud/nop-vfs@0.1.0",
 }

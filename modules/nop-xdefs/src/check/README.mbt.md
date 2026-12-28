@@ -37,3 +37,31 @@ collect-all（上游 `XDefConstraintValidator.java` + `XDefRefResolver.java`
     子集投影；完整 regex/dict = 宿主降级）。
   - 最小选择器：'/' 分段子标签路径，首段 = 根 tag 命中根自身（上游选择器
     含根 tag 面）；完整 XPath = 宿主降级。
+
+## WI3 增量（xschema 实例侧 + x:schema VFS 解析 + validate 通道契约）
+
+- `xschema.mbt`：`XSchema`/`XSchemaProp`/`XInstanceValue` 声明与实例值模型 +
+  `validate_xschema`（判别序 union → obj → list → map-value → simple，
+  SchemaBasedValidator.java:51-52/152-180/67-86/141-146 投影）——union
+  subtype 判别 prop 空 = `ERR_SCHEMA_UNION_SUB_TYPE_PROP_IS_EMPTY`、无子
+  定义 = `ERR_SCHEMA_UNION_NO_SUB_SCHEMA_DEFINITION`、`get_union_sub_schema`
+  `"*"` unknown-item 回落（:213-225）、obj mandatory 空 =
+  `ERR_SCHEMA_MANDATORY_PROP_IS_EMPTY`（默认值补位面）、非集合/非 Map =
+  NOT_COLLECTION/NOT_MAP、字典约束 = 注入 `DictIndex`（:88 NOT_IN_DICT）、
+  简单值类型转换 = 既有 `StdDomainRegistry`（ConverterStdDomainHandler
+  面；未注册域 ANY 放行）、自定义 validator = 注入 `SchemaValidator`。
+  `xschema_from_definition` 桥接投影（body_type 优先 kind 映射 + attr 叶子
+  simple schema + mandatory/default 文本面；union/dict/sub-type 不虚构派生）。
+- `schema_vfs.mbt`：`VfsSchemaRegistry`（LayeredVfs base 层构造期注入内置
+  元模型闭包、装载后只读、结果缓存；load_schema 槽位 = 既有 RefSchemaRegistry
+  注入契约；未命中 → PRef）+ `CaseWorkspace`（独立 case 层
+  InMemoryResourceStore）+ `resolve_instance_schema`（case 读 → x:schema
+  属性 → 仅 base 层装载；三缺失环节显式 PRef）。BASE-NOT-SHADOWED 为结构
+  保证：case 资源永不进入 base VFS（负例测试冻结）。
+- `validate_channel.mbt`：`ValidateResult{exit_code, files:[{file,status}],
+  summary}` 信封 + `[OK]/[FAIL]/[ERROR]` 词汇 + summary 两形态
+  （`Validation completed: All N file(s) passed.` / `K of N file(s) failed.`
+  逐字面）+ 拒绝形三值（FormatError/UnknownBase/UnknownModelFileType，
+  前两者无钉定错误码 = 上游日志面）+ `validate_channel` 投影（未注册类型
+  先拒、多文件混合逐文件、exit 0/1）。`xwf` 成功加载形态 channel-gap 不
+  宣称（xdsl.md §a），仅冻结拒绝形。
