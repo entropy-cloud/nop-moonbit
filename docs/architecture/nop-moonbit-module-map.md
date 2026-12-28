@@ -17,7 +17,7 @@
 | # | module | 包布局（`source = "src"` 下） | 职责与主要导出 | nop 依赖 | 外部依赖 | 后端 | 来源（已有验证） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `entropy-cloud/nop-core` | `value`、`error` 两个子包 | 基础值/数值：`Value` enum、`Dec` 定点与 `dec_*`/`value_*`；错误模型：`ErrCtx`/`ErrorKind`/`ErrorCodeRegistry`/`FailureBean`/`SourceLoc`、`DaoError`/`EqlError`、`classify`/`should_rollback` | — | 无（仅 stdlib `core/json`） | 四后端 | **已提升为正式 module** `modules/nop-core`（value 10 + error 7 测试，四后端绿；来源原型 `examples/prototypes/value_and_errors` 保留不动，原型 import 切换归 WI18/证据快照）；WI6 + WI8 契约 |
-| 2 | `entropy-cloud/nop-eql` | 根包（`src/`，单包） | EQL 子集 lexer/parser/AST + `SqlDesc` + `gen_sql`（MySQL/Postgres 方言）；`Driver` trait + `MockDriver`/`with_tx` 契约样例 | `nop-core`（`ast.mbt` 的 `Lit/In/SqlDesc.values` 用 `Value`） | — | 四后端 | **已提升为正式 module** `modules/nop-eql`（13 测试，四后端绿；来源原型 `examples/prototypes/eql_subset` 保留不动，示例 import 切换归 WI18）；WI10 W-1..W-4 |
+| 2 | `entropy-cloud/nop-eql` | 根包（`src/`，单包） | EQL 子集 lexer/parser/AST + `SqlDesc` + `gen_sql`（MySQL/Postgres 方言）；驱动契约面（`Driver`/`MockDriver`/`with_tx`）已迁出至 `nop-dao`（§2 注） | `nop-core`（`ast.mbt` 的 `Lit/In/SqlDesc.values` 用 `Value`） | — | 四后端 | **已提升为正式 module** `modules/nop-eql`（迁出后 10 测试，四后端绿；迁出前 13；来源原型 `examples/prototypes/eql_subset` 保留不动，示例 import 切换归 WI18）；WI10 W-1..W-4 |
 | 3 | `entropy-cloud/nop-xlang` | 根包（`src/`，单包） | XLang 语言前端：enum AST → 指令编译/VM 执行/树遍历对拍求值（lexer/parser 待补） | `nop-core`（INV-L6 绑定值经 `Value`；§4 方案①已登记） | — | 四后端 | WI11 `06-language-frontend.md` 方案；`examples/prototypes/enum_vm`（10 测试）按 §4 方案①（已登记）作来源与基线，测试向量按 §4 收敛映射表改写为 nop 语义 |
 | 4 | `entropy-cloud/nop-delta` | 根包（`src/`，单包） | schema 感知 Delta 合并：`ModelTable`/`FieldDef`、`DeltaLayer`、`merge_delta`/`merge_with_report`、`check_write` | — | — | 四后端 | **已提升为正式 module** `modules/nop-delta`（8 测试，四后端绿；来源原型 `examples/prototypes/delta_merge` 保留不动，示例 import 切换归 WI18）；WI29 |
 | 5 | `entropy-cloud/nop-state-machine` | 根包（`src/`，单包） | 数据驱动 `StateTable` + `PredicateRegistry` + `PermissionTable`，业务转移/权限检查 | `nop-core`（只用 `value` 子包：`@vae.Dec` 13 处、`@vae.dec_compare` 1 处；不依赖 `error` 子包） | — | 四后端 | **已提升为正式 module** `modules/nop-state-machine`（11 测试，四后端绿；来源原型 `examples/prototypes/state_machine` 保留不动，示例 import 切换归 WI18）；WI30 |
@@ -37,7 +37,7 @@
 - **`nop-timeseries-query` 的 SqlDesc 统一（已落地）**：提升采用选项一——`SqlDesc` 复用 `nop-eql` 的正式定义（import 别名 `@eql`），绑定值统一为 `nop-core` 的 `Value`（import 别名 `@value`），本包 `SqlValue` 已删除；Tdengine 是否下推的判定保留为本包内部类型 `Dialect{Postgres,Tdengine}`（不扩展 `nop-eql.Dialect`）。**依赖**为 `nop-core` + `nop-eql`（§3 边表已计入）。
 - **`nop-graphql-exec` 只收通用执行器**：examples 里的 `users.mbt`、`db.mbt`、测试中的示例 live 场景不进发布 module（见 §7 基线可移植列）。
 - **`nop-xlang` 来源条件**：§4 方案①（收敛到 `nop-core` `Value`）已登记（见下裁决行），`enum_vm` 作为 `nop-xlang` 的源码/测试基线；`nop-xlang` 的 lexer/parser 属后续 WI（§2 表行 3「待补」）。
-- **`nop-eql` 的 `Driver`/`MockDriver`**：当前作为 W-3 事务契约样例随 EQL 包；当持久化边界（`nop-dao`，见 §6）立项时再迁出为独立 module。
+- **`nop-eql` 的 `Driver`/`MockDriver`（已迁出，首例跨模块抽取先例）**：五面（`Driver`/`DriverEvent`/`MockDriver`/`MockDriver::new`/`with_tx`）已迁至 `entropy-cloud/nop-dao`（M1-WI1 nop-data-service，2026-12-29，评审裁决=方案 b 所有权移转）。委托 shim 结构不可行：nop-dao 依赖 nop-eql 复用 `SqlDesc`、模块依赖无环、trait 无 re-export/别名 → **nop-eql pub face 移除为文档化破坏性变更**（本行即裁决登记面）；nop-eql 余下测试不变全绿（13→10，-3 为两 W-3 测试随迁 + driver 内联测试随文件迁移）。
 - 单包 module 主包放在 `src/` 本身（包 id = `entropy-cloud/nop-<component>`）。因为 module 名末段含 `-`，导入方必须写显式别名（如 `import { "entropy-cloud/nop-eql" @eql }`）；`nop-core` 的子包末段合法，可默认 `@value`/`@error`。
 - 所有 `entropy-cloud/nop-<x>` 都归属 Nop 产品族；不采用 `entropy-cloud/value`、`entropy-cloud/delta` 这类无产品前缀的泛名（旧草案已废）。
 
@@ -158,7 +158,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
-| `nop-dao` | Driver trait/Session/事务边界（`with_tx`、`DriverEvent`、驱动适配契约） | `nop-core`、`nop-eql` | WI10 `05-persistence-boundary.md`；方案+scratch（`eql_subset/driver.mbt` 契约样例） |
+| `nop-dao` | Driver trait/Session/事务边界（`with_tx`、`DriverEvent`、驱动适配契约） | `nop-core`、`nop-eql` | **已提升为正式 module** `modules/nop-dao`（driver/session 两包 12 测试，四后端绿；五面自 nop-eql 迁出（§2 注，方案 b 所有权移转）+ Session INV-S2 投影扩展；Evidence=05-persistence-boundary.md 候选 C，上游 nop-dao 直挂包不存在，契约锚=文档）；WI10 候选 C + M1-WI1 nop-data-service |
 | `nop-orm-model` | ORM 模型（Entity/Column/Relation）、`stdSqlType`↔`stdDataType` 映射、DDL/迁移 SQL 生成（不含 Java `nop-orm` 运行时） | `nop-core`、`nop-eql`、`nop-dao` | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、`model-first-and-codegen.md`；盘点 |
 | `nop-dbtool` | 数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（JDBC 连接属宿主） | `nop-core`、`nop-eql`、`nop-dao` | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、WI10 `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`；盘点 |
 

@@ -11,7 +11,7 @@ license = "MIT"
 
 keywords = [ "nop" ]
 
-description = "EQL subset engine for the nop platform port: lexer, parser, AST, SQL generation and driver contract."
+description = "EQL subset engine for the nop platform port: lexer, parser, AST and SQL generation (driver contract migrated to nop-dao)."
 
 preferred_target = "wasm"
 

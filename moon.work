@@ -32,4 +32,5 @@ members = [
   "modules/nop-jq",
   "modules/nop-code",
   "modules/nop-ai",
+  "modules/nop-dao",
 ]
