@@ -4,7 +4,11 @@
 /// / /tmp baseline semantics): schema, suiteVersion, suiteDigest, results[]
 /// ({id, status, reason?, detail?, steps[]}) and the four-state summary.
 /// Optional fields (reason/detail) are emitted only when present, mirroring
-/// the recorder emitter.
+/// the recorder emitter. WI2 adds two additive evidence columns at the root —
+/// `backends` (per-backend matrix summary via
+/// @runner.matrix_backend_columns) and `commands` (the command that produced
+/// the report) — without changing the nop-compat-report/1 core shape
+/// (schema/suiteVersion/suiteDigest/results/summary are untouched).
 
 ///|
 fn opt_string_json(v : String?) -> Json? {
@@ -64,7 +68,7 @@ fn case_json(case : @runner.CaseResult) -> Json {
 }
 
 ///|
-fn report_json(report : @runner.Report) -> Json {
+fn report_json(report : @runner.Report, matrix : @runner.SupportMatrix) -> Json {
   let summary = @runner.report_summary(report)
   let results : Array[Json] = []
   for c in report.results {
@@ -85,6 +89,9 @@ fn report_json(report : @runner.Report) -> Json {
   obj.set("suiteDigest", Json::string(report.suite_digest))
   obj.set("results", Json::array(results))
   obj.set("summary", Json::object(summary_obj))
+  obj.set("backends", @runner.matrix_backend_columns(matrix))
+  let commands : Array[Json] = [Json::string("moon run nop-compat/report-cli")]
+  obj.set("commands", Json::array(commands))
   Json::object(obj)
 }
 
@@ -92,7 +99,11 @@ fn report_json(report : @runner.Report) -> Json {
 fn main {
   let registry = @runner.embed_registry_table()
   match @runner.report_from_registry(registry) {
-    Ok(report) => println(report_json(report).stringify(indent=2))
+    Ok(report) =>
+      match @runner.parse_support_matrix(registry.matrix_json) {
+        Ok(matrix) => println(report_json(report, matrix).stringify(indent=2))
+        Err(_) => @env.exit(1)
+      }
     Err(_) => @env.exit(1)
   }
 }
