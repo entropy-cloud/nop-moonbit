@@ -1,0 +1,11 @@
+// dual-scheduler-bridge/sim — in-process two-worker simulation of the
+// two-process topology: a DB-side worker (registered op handlers over the
+// protocol face) and a web-side stub (encode -> "wire" -> decode). The
+// in-process call replaces the HTTP hop; the protocol bytes are identical,
+// so the simulation proves framing round-trip and error pass-through without
+// a scheduler boundary. Pure offline, four backends.
+
+import {
+  "moonbitlang/core/json",
+  "entropy-cloud/dual-scheduler-bridge/protocol" @bridge,
+}

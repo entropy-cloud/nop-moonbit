@@ -1,0 +1,16 @@
+// dual-scheduler-bridge/protocol — the pure bridge-protocol face (offline,
+// four backends): JSON request/response framing for the HTTP bridge between a
+// web process (moonback / core/async side) and a DB process (postgres.mbt /
+// standalone async side). Zero I/O: encode/decode only.
+//
+// Framing (v1):
+//   request  {"v":1,"id":"<req-id>","op":"<service>/<op>","payload":<json>}
+//   response {"v":1,"id":"<req-id>","ok":true,"result":<json>}
+//            {"v":1,"id":"<req-id>","ok":false,"error":{"code":"...","message":"..."}}
+//
+// Error pass-through: DB-side failures travel as structured BridgeError, so
+// the web process never inspects scheduler-specific state across the bridge.
+
+import {
+  "moonbitlang/core/json",
+}

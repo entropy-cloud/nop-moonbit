@@ -1,0 +1,16 @@
+// dual-scheduler-bridge/live — live bridge skeleton, default-skip via
+// NOP_DUAL_LIVE=1. Registration surface only: endpoint/op registry for the
+// web-process -> DB-process HTTP bridge, plus the environment gate. Actual
+// process spawn + HTTP IPC is host responsibility (tracked-open in the
+// upstream-tracking record). The postgres/moonback drivers stay OUT of this
+// module entirely — the offline face has zero driver dependency by design.
+supported_targets = "native+wasm"
+
+import {
+  "moonbitlang/core/env",
+  "entropy-cloud/dual-scheduler-bridge/protocol" @bridge,
+}
+
+import {
+  "moonbitlang/core/json",
+} for "wbtest"
