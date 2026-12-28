@@ -724,3 +724,47 @@ test "json number: exponent forms positive and negative" {
   assert_eq(json_num(parse_json("123")), Some(123.0))
   assert_eq(json_num(parse_json("0e0")), Some(0.0))
 }
+
+///|
+test "json number: exponent saturation bounds (WI35 F-1)" {
+  let inf = 1.0e300 * 1.0e300
+  // Int32 wraparound faces (probe-verified silent 1.0 pre-WI36): truth +Inf
+  assert_eq(json_num(parse_json("1e2147483648")), Some(inf))
+  // f64 overflow boundary: 1e309 saturates to ±Inf (1e308 stays finite up to
+  // per-step rounding: the stepwise loop gives 9.999999999999998e307)
+  assert_eq(json_num(parse_json("1e309")), Some(inf))
+  assert_eq(json_num(parse_json("-1e309")), Some(-inf))
+  let e308 = json_num(parse_json("1e308"))
+  let mut e308_ok = false
+  match e308 {
+    Some(v) => e308_ok = v > 9.9e307 && v < inf
+    None => ()
+  }
+  assert_eq(e308_ok, true)
+  // negative wraparound + WI34 esign second wrap: truth 0.0 (was silent 1.0)
+  assert_eq(json_num(parse_json("1e-2147483648")), Some(0.0))
+  // subnormal/underflow: 1e-320 stays a nonzero subnormal, deeper underflows
+  let sub = json_num(parse_json("1e-320"))
+  assert_eq(
+    match sub {
+      Some(v) => v > 0.0 && v < 1.0e-319
+      None => false
+    },
+    true,
+  )
+  assert_eq(json_num(parse_json("1e-400")), Some(0.0))
+  // near-hang face (WI35 residual unknown 1): digit loop bounded, saturates
+  assert_eq(json_num(parse_json("1e99999999999")), Some(inf))
+  // zero mantissa with huge exponent stays zero (no 0 * Inf NaN face)
+  assert_eq(json_num(parse_json("0e2147483648")), Some(0.0))
+}
+
+///|
+test "json number: accepted-divergence negatives pinned (WI21 F-3)" {
+  // leading zeros accepted (upstream rejects) — divergence pinned, not fixed
+  assert_eq(json_num(parse_json("007")), Some(7.0))
+  assert_eq(json_num(parse_json("007.5")), Some(7.5))
+  assert_eq(json_num(parse_json("-007e2")), Some(-700.0))
+  // raw control character inside a string literal accepted (upstream rejects)
+  assert_eq(json_str(parse_json("\"a\u{0001}b\"")), Some("a\u{0001}b"))
+}

@@ -339,32 +339,44 @@ fn num_from_token(tok : String) -> Double {
     while i < chars.length() &&
           chars[i].to_int() >= 0x30 &&
           chars[i].to_int() <= 0x39 {
-      exponent = exponent * 10 + (chars[i].to_int() - 0x30)
       i += 1
+      // WI36 (WI35 F-1): saturate the accumulated magnitude at 400. Beyond
+      // this bound the IEEE f64 result is already ±Inf / ±0.0 for any
+      // mantissa, so clamping loses nothing and removes both wrap faces:
+      // the Int32 wraparound to Int32::MIN ("1e2147483648" previously came
+      // back as a silent 1.0) and the WI34 esign negation second wrap
+      // ("1e-2147483648", same silent 1.0). The clamp also bounds the
+      // near-hang digit loop ("1e99999999999").
+      if exponent < 400 {
+        exponent = exponent * 10 + (chars[i - 1].to_int() - 0x30)
+        if exponent > 400 {
+          exponent = 400
+        }
+      }
     }
     // WI34 (WI33 F-1): apply the exponent sign after digits are read
+    // (safe since WI36: |exponent| <= 400, negation cannot overflow).
     if esign < 0 {
       exponent = -exponent
     }
   }
-  let mut exp10 : Double = 1.0
-  for _k in 0..<abs_int(exponent) {
-    exp10 = exp10 * 10.0
-  }
-  if exponent < 0 {
-    sign * mant / exp10
-  } else {
-    sign * mant * exp10
-  }
-}
 
-///|
-fn abs_int(v : Int32) -> Int32 {
-  if v < 0 {
-    -v
+  // WI36 (WI35 F-1): apply the exponent per-step (multiply up / divide
+  // down) so IEEE f64 saturation is natural: huge positive exponents
+  // overflow to ±Inf, huge negative ones pass through the subnormal range
+  // and underflow to ±0.0 — no precomputed 10^exp overflow face, and no
+  // 0 * Inf NaN face for "0e<huge>" (zero mantissa stays zero).
+  let mut result = sign * mant
+  if exponent < 0 {
+    for _k in 0..<-exponent {
+      result = result / 10.0
+    }
   } else {
-    v
+    for _k in 0..<exponent {
+      result = result * 10.0
+    }
   }
+  result
 }
 
 ///|
