@@ -1,0 +1,156 @@
+/// model 包白盒测试矩阵：透传清单封闭常量（INV-QM2）、label 派生（INV-QM4）、
+/// 校验序封闭（INV-QM3 ⑤裁决）、维度推断三规则（INV-QM5 ③裁决）。
+
+///|
+fn fld(name : String) -> QueryFieldBean {
+  {
+    owner: None,
+    name,
+    alias_name: None,
+    agg_func: None,
+    has_expression: false,
+    formula: None,
+    internal: false,
+  }
+}
+
+///|
+fn g(name : String) -> GroupFieldBean {
+  { owner: None, name, }
+}
+
+///|
+fn default_query() -> QueryBean {
+  {
+    name: None,
+    offset: 0L,
+    limit: 0,
+    cursor: None,
+    find_prev: false,
+    distinct: false,
+    fields: None,
+    aggregates: false,
+    source_name: Some("t_main"),
+    dim_fields: None,
+    joins: None,
+    left_join_props: None,
+    filter: None,
+    order_by: None,
+    group_by: None,
+    timeout: None,
+    disable_logical_delete: false,
+  }
+}
+
+///|
+/// 校验错误分类（受检错误捕获：按变体具名臂 + 提前 return 承载）
+fn validation_error(q : QueryBean) -> String {
+  let _ = validate_query(q) catch {
+    EUnsupportedFieldAttr(attr=a) => return "attr:\{a}"
+    EDuplicateFieldLabel(label=l) => return "dup:\{l}"
+    _ => return "other"
+  }
+  "none"
+}
+
+///|
+test "透传清单封闭常量 11 项逐字（INV-QM2）" {
+  assert_eq(pass_through_fields(), [
+    "name", "sourceName", "filter", "cursor", "groupBy", "orderBy", "limit", "offset",
+    "distinct", "leftJoinProps", "disableLogicalDelete",
+  ])
+}
+
+///|
+test "label 派生三态：alias ?? aggFunc(name) ?? name（INV-QM4）" {
+  assert_eq(fld("amount").label(), "amount")
+  assert_eq({ ..fld("amount"), agg_func: Some("sum"), }.label(), "sum(amount)")
+  assert_eq(
+    { ..fld("amount"), agg_func: Some("sum"), alias_name: Some("amt"), }.label(),
+    "amt",
+  )
+}
+
+///|
+test "校验序 ①：query 级 aggregates 先于字段 expression（INV-QM3）" {
+  let q = {
+    ..default_query(),
+    aggregates: true,
+    fields: Some([{ ..fld("a"), has_expression: true, }]),
+  }
+  assert_eq(validation_error(q), "attr:aggregates")
+}
+
+///|
+test "校验序 ②：expression 先于 formula（INV-QM3）" {
+  let q = {
+    ..default_query(),
+    fields: Some([{ ..fld("a"), has_expression: true, formula: Some("x"), }]),
+  }
+  assert_eq(validation_error(q), "attr:expression")
+}
+
+///|
+test "校验序 ③：formula 先于 label 唯一（INV-QM3）" {
+  let q = {
+    ..default_query(),
+    fields: Some([{ ..fld("a"), formula: Some("x"), }, fld("a")]),
+  }
+  assert_eq(validation_error(q), "attr:formula")
+}
+
+///|
+test "label 唯一：重复 label 报错（INV-QM3）" {
+  let q = {
+    ..default_query(),
+    fields: Some([fld("a"), { ..fld("b"), alias_name: Some("a"), }]),
+  }
+  assert_eq(validation_error(q), "dup:a")
+}
+
+///|
+test "干净查询校验通过（INV-QM3）" {
+  assert_eq(
+    validation_error({ ..default_query(), fields: Some([fld("a"), fld("b")]), }),
+    "none",
+  )
+}
+
+///|
+test "推断规则一：显式 dimFields 逐字采用且优先于 groupBy（INV-QM5）" {
+  let plan = infer_main_dims([fld("a")], Some(["d1", "d2"]), Some([g("a")]), [
+    "id",
+  ])
+  assert_eq(plan.dim_fields, ["d1", "d2"])
+  assert_false(plan.global_agg)
+}
+
+///|
+test "推断规则二：无显式维度 → groupBy 字段名序列（INV-QM5）" {
+  let plan = infer_main_dims([fld("a")], None, Some([g("org"), g("dept")]), [
+    "id",
+  ])
+  assert_eq(plan.dim_fields, ["org", "dept"])
+  assert_false(plan.global_agg)
+}
+
+///|
+test "推断规则三：无聚合无维度 → 主键回退（INV-QM5）" {
+  let plan = infer_main_dims([fld("a")], None, None, ["id"])
+  assert_eq(plan.dim_fields, ["id"])
+  assert_false(plan.global_agg)
+}
+
+///|
+test "推断规则四：全聚合且无 groupBy/dimFields → 全局聚合空维度（INV-QM5）" {
+  let agg = { ..fld("amount"), agg_func: Some("sum"), }
+  let plan = infer_main_dims([agg], None, None, ["id"])
+  assert_eq(plan.dim_fields, [])
+  assert_true(plan.global_agg)
+}
+
+///|
+test "contains_group_field 命中/未命中" {
+  assert_true(contains_group_field([g("org")], "org"))
+  assert_false(contains_group_field([g("org")], "dept"))
+}

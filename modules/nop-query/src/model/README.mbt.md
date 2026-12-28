@@ -1,0 +1,3 @@
+# nop-query/model
+
+QueryBean 结构化查询模型（INV-QM1~QM5 见 `model.mbt` 头注）：上游 `nop-api-core` beans/query 逐字投影（path@commit 钉定于 plan Current Baseline）+ 透传清单封闭常量 11 项 + 校验序封闭（aggregates → expression → formula → label 唯一，⑤裁决）+ label 派生（alias ?? aggFunc(name) ?? name）+ 主查询维度推断三规则（③裁决：显式 dimFields → groupBy 字段名 → 非聚合回退主键 → 全聚合空维度全局聚合）+ `QueryModelError` suberror（unsupported-field-attr / duplicate-field-label / no-dim-fields / dim-fields-mismatch / invalid-join / unknown-relation）。偏差：`expression`/`aggregates` 存在性 Bool 承载、`alias` 保留字改名 `alias_name`（见 module README 保真/降级表）。测试 12：透传清单逐字、label 三态、校验序四向、重复 label、干净查询、推断规则一/二/三/四、contains_group_field。

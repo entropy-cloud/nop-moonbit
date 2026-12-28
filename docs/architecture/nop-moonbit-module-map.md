@@ -172,7 +172,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 | --- | --- | --- | --- |
 | `nop-biz` | BizModel/CrudBiz、service context、拦截器链、action 调度 | `nop-core`、`nop-ioc`、`nop-dao`、`nop-orm-model` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
 | `nop-auth` | 用户/角色/三层权限（操作/数据/路径）模型与判定 | `nop-core`、`nop-biz` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
-| `nop-query` | DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`；盘点 |
+| `nop-query` | DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`；已提升为正式 module（M1-WI2，`modules/nop-query/`） |
 | `nop-rpc` | RPC 契约/DTO 消息编解码/服务代理模型（传输宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`、`network-and-protocols.md`；盘点 |
 
 ### 6.5 业务/可复用引擎
