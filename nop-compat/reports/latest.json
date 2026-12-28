@@ -2870,5 +2870,28 @@
     "not-run": 220,
     "error": 0,
     "status": "not-run"
-  }
+  },
+  "backends": {
+    "moonbit": {
+      "default": "not-run",
+      "surfaces": {
+        "dsl": "not-run",
+        "graphql": "not-run",
+        "http": "not-run",
+        "rpc": "not-run",
+        "config": "not-run",
+        "cli": "not-run",
+        "storage": "not-run"
+      },
+      "caseOverrides": 0
+    },
+    "recorder-nop": {
+      "default": "pass",
+      "surfaces": {},
+      "caseOverrides": 0
+    }
+  },
+  "commands": [
+    "moon run nop-compat/report-cli"
+  ]
 }
