@@ -39,4 +39,5 @@ members = [
   "modules/nop-biz",
   "modules/nop-auth",
   "modules/nop-rpc",
+  "modules/nop-rule",
 ]

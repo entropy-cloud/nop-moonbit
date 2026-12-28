@@ -179,7 +179,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
-| `nop-rule` | 决策树/决策矩阵确定性映射引擎、多输出与聚合 | `nop-core`、`nop-xlang`（谓词/输出表达式） | `docs/moonbit-guide/05-nop-platform/rule-engine.md`；盘点 |
+| `nop-rule` | 决策树/决策矩阵确定性映射引擎、多输出与聚合 | `nop-core`、`nop-xlang`（谓词/输出表达式；WI1 实态：nop-xlang 为能力依赖由 src/tree 消费 valueExpr 面，nop-eql Cond 不复用——自建小谓词子集，闭裁决 (e)） | `docs/moonbit-guide/05-nop-platform/rule-engine.md`；盘点；**已提升为正式 module** `modules/nop-rule`（src/tree + src/matrix 两包 25 测试，四后端绿；first-match/multiMatch/结构性叶/ALWAYS_TRUE 兜底 + row→col/笛卡尔积/缺格 NULL_ACTION/AB 单元名/<500 维 + 8 聚合方法默认 last/权重数校验/mandatory 空；DSL/Excel 解析=宿主或后续，codegen=不移植，闭裁决 (a)–(f)）；nop-engines-formats M5-WI1 |
 | `nop-wf` | 工作流/审批：会签/加签/投票/子流程/超时升级/状态生命周期 | `nop-core`、`nop-state-machine`、`nop-xlang`（XPL 钩子/表达式） | `docs/moonbit-guide/05-nop-platform/workflow-engine.md`；盘点 |
 | `nop-task` | 任务编排（DAG/状态机） | `nop-core`、`nop-state-machine` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
 | `nop-job` | 定时任务调度（cron/依赖/选主边界） | `nop-core`、`nop-ioc` | `docs/moonbit-guide/05-nop-platform/reusable-modules.md`；盘点 |
