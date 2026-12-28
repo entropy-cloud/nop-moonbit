@@ -14,7 +14,7 @@ audit-rounds: 0
 
 - [x] WI1 `nop-codec`：通用字节级编解码工具（长度前缀/varint/校验和等纯计算） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`, `docs/moonbit-guide/05-nop-platform/hosts-and-runtime.md`; Deliverable: `modules/nop-codec/`)
 - [x] WI2 `nop-http`：HTTP 请求/响应协议模型与上传/断点续传协议语义（传输宿主 `moonback`/`async`） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`; Deliverable: `modules/nop-http/`; deps: nop-kernel-runtime WI1)
-- [ ] WI3 `nop-duckdb`：DuckDB 分析层可移植面（SQL 文本生成、CSV/Parquet 解析、结果集模型；引擎宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/remaining-modules.md`; Deliverable: `modules/nop-duckdb/`; deps: nop-kernel-runtime WI1)
+- [x] WI3 `nop-duckdb`：DuckDB 分析层可移植面（SQL 文本生成、CSV/Parquet 解析、结果集模型；引擎宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/remaining-modules.md`; Deliverable: `modules/nop-duckdb/`; deps: nop-kernel-runtime WI1)
 - [ ] WI4 `nop-jq`：jq 查询引擎（纯计算） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`; Deliverable: `modules/nop-jq/`; deps: nop-kernel-runtime WI1)
 
 ### M2 — 代码索引与 AI 契约
