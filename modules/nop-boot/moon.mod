@@ -22,4 +22,5 @@ import {
   "entropy-cloud/nop-config@0.1.0",
   "entropy-cloud/nop-ioc@0.1.0",
   "entropy-cloud/nop-plugin@0.1.0",
+  "entropy-cloud/nop-biz@0.1.0",
 }

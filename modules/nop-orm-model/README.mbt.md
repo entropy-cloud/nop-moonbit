@@ -76,6 +76,23 @@ M1-WI3，ISS-0009 投影层范围）：封闭 Entity/Column/Relation/UniqueKey/I
 | 迁移 CLI/数据库连接/执行 | 宿主/WI4 域（INV-D5 零 I/O） |
 | nop-dao 依赖 | **零消费不 import**（WI8 nop-codec 先例登记「声明未消费——预留边，WI13 对账实测登记」，裁决⑤） |
 
+### WI1 ORM 模型语义扩展兼容（nop-orm-compat WI1；INV-C1~C8，`src/model/compat.mbt`）
+
+加法扩展面：既有封闭 struct 字段清单不动（INV-M6 面），扩展位以独立 ext struct
+（`OrmEntityExtModel`/`OrmModelExt`/`OrmColumnExtModel`）装载。
+
+| 面 | 形态（WI1 增量） |
+| --- | --- |
+| Alias propPath 语义（上游 `OrmEntityModelInitializer#checkPropNames` + `nop.err.orm.alias-must-ref-to-column-or-reference`） | **保真投影**（`OrmAliasModel{name,prop_path,…}`；首段须解析列/关联/组件，未知名 = `EUnknownProp`、命中别名类别 = `EAliasMustRef`，fail-closed；既有 `Entity.aliases` 名字数组面保留） |
+| enc 加密辅助列（上游 `OrmEncAssistedModelValidator` 全规则 + TAG_ENC/TAG_ENC_ASSISTED/TAG_ENC_LIKE/EXT_ENC_* 位） | **逐规则保真投影**（not-enc/unknown-column/tag-mismatch/primary-key/not-varchar/chained/duplicate/tag-orphan 八响亮位 `EEnc*`；ext:enc-assisted/ext:enc-like 经列名外挂） |
+| masked / ext:dict（上游 `OrmModelConstants` TAG_MASKED/EXT_DICT） | **保真投影**（`OrmColumnModel::is_masked/has_tag` 名标签位 + `col_dict` ext 名投影） |
+| JSON 组件字段位（上游 `OrmComponentModel`/`_gen/_OrmComponentPropModel`） | **字段位钉定 + 语义面降级登记**（name/props + prop name/column 封闭 struct + 重复检测；运行时组件语义仍范围外） |
+| 主键策略（上游 idProp 装配/buildPkNames/`OrmCompositePKModel`） | **保真投影**（`OrmPkStrategy` 三态 PkNone/PkSingle/PkComposite（`OrmCompositePkModel` 列名封闭清单），声明序派生） |
+| domain 同步（上游 `OrmModelInitializer#syncDomains` + `_OrmDomainModel` 字段位） | **保真投影**（`OrmDomainModel` + `sync_entity_domains`：未知名 `EUnknownDomain` throw；stdDomain/stdSqlType 冲突 = warn 名集合；stdDataType 冲突 = `EDataTypeNotMatchDomain` throw；precision/scale 空位回填；末尾无 stdSqlType = `EColNoStdSqlType` throw、无 stdDataType 按正向映射回填） |
+| 继承/多租户/分表边界（上游 `_OrmEntityModel` useShard/useTenant/View 族模型位） | **fail-closed 边界登记**（`view_entity`/`use_tenant`/`use_shard` 模型位存在即响亮 `EUnsupportedOp`：`nop.orm.model.boundary-unsupported: view-entity-inheritance / use-tenant-runtime-filter / use-shard-routing`；绝不静默忽略） |
+| 上游 `OrmModelErrors` 错误码名位（WI1 新增 13 位） | **命名位投影**入 `OrmModelError` suberror（`EUnknownProp`/`EAliasMustRef`/`EEnc*` 八位/`EUnknownDomain`/`EDataTypeNotMatchDomain`/`EColNoStdSqlType`；错误名对读上游 define 首参） |
+| WI1 证据形式 | **仅模型级契约测试**（构造模型对象→断言语义结果/错误投影；禁 DDL 生成/真实 DB——DDL/建库对照等 db-schema WI1 矩阵后的后续 WI） |
+
 ## 测试入口
 
 ```sh
@@ -84,8 +101,10 @@ moon test --target all                          # workspace 全树四后端
 cd modules/nop-orm-model && moon test --target all  # 成员级四后端
 ```
 
-包级 20 test 块（model 9 + ddl 11）：映射 28 对双向矩阵 + WI9a 别名 + 未知类型
-响亮路径 + 精度/标度位 + struct 构造/重复检测 + DDL 双方言形状断言 + 方言类型
-点位矩阵 + 无猜测发射响亮路径 + diff 封闭操作矩阵 + 五响亮不支持位 + apply 档序
-+ FK 未知实体路径，四后端绿。`moon check --deny-warn` 与 `moon fmt --check` 随
-workspace 门禁执行。
+包级 37 test 块（model 10 + compat 17 + ddl 10）：映射 28 对双向矩阵 + WI9a 别名
++ 未知类型响亮路径 + 精度/标度位 + struct 构造/重复检测 + WI1 语义扩展契约族
+（alias propPath fail-closed / enc 八响亮位 / masked+dict 投影 / JSON 组件字段位
++ 重复检测 / 主键策略三态 / domain 同步 warn-vs-throw / fail-closed 三边界 /
+ext 注册表唯一键）+ DDL 双方言形状断言 + 方言类型点位矩阵 + 无猜测发射响亮路径
++ diff 封闭操作矩阵 + 五响亮不支持位 + apply 档序 + FK 未知实体路径，四后端绿。
+`moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。

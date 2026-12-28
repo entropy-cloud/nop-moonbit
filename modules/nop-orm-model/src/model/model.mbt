@@ -31,6 +31,34 @@ pub suberror OrmModelError {
   EUnknownType(String)
   EUnknownEntity(String)
   EUnsupportedOp(String)
+  // —— WI1 语义扩展兼容面（compat.mbt INV-C1~C7；上游 OrmModelErrors.java
+  //    nop.err.orm.* 位投影，错误名对读上游 define 首参）——
+  /// nop.err.orm.model.unknown-prop（别名 propPath 首段未知名）
+  EUnknownProp(String)
+  /// nop.err.orm.alias-must-ref-to-column-or-reference
+  EAliasMustRef(String)
+  /// nop.err.orm.model.enc-assisted-not-enc
+  EEncAssistedNotEnc(String)
+  /// nop.err.orm.model.enc-helper-unknown-column
+  EEncHelperUnknownColumn(String)
+  /// nop.err.orm.model.enc-helper-tag-mismatch（列名，缺角色标签名）
+  EEncHelperTagMismatch(String, String)
+  /// nop.err.orm.model.enc-helper-primary-key
+  EEncHelperPrimaryKey(String)
+  /// nop.err.orm.model.enc-helper-not-varchar
+  EEncHelperNotVarchar(String)
+  /// nop.err.orm.model.enc-helper-chained
+  EEncHelperChained(String)
+  /// nop.err.orm.model.enc-helper-tag-orphan（列名，孤儿角色标签名）
+  EEncHelperTagOrphan(String, String)
+  /// nop.err.orm.model.enc-helper-duplicate
+  EEncHelperDuplicate(String)
+  /// nop.err.orm.model.invalid-column-domain（列名，未注册 domain 名）
+  EUnknownDomain(String, String)
+  /// nop.err.orm.model.col-data-type-not-match-domain-definition（列名，domain 名）
+  EDataTypeNotMatchDomain(String, String)
+  /// nop.err.orm.model.col-no-std-sql-type（列名）
+  EColNoStdSqlType(String)
 }
 
 ///|
