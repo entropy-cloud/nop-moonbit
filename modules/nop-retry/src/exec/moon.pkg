@@ -1,0 +1,4 @@
+// 重试执行投影包：同步 attempt 循环（注入 action/clock/RNG）。
+import {
+  "entropy-cloud/nop-retry/policy",
+}
