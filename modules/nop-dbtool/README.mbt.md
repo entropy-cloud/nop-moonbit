@@ -1,0 +1,63 @@
+# entropy-cloud/nop-dbtool
+
+数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（M1-WI4，nop-data-service）。
+JDBC 连接/驱动与迁移 CLI = 宿主面，不在本 module。
+
+## 来源与保真（上游探针钉，ISS-0045 形）
+
+上游 READ-ONLY：
+`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master@5b0e96ca2489a6df411fd9bd87d782e1d67149e2`
+（实测为 HEAD `05964ca2` 祖先），`nop-persistence/nop-dbtool/`（pin 树 23 文件；
+core main 10 java 2124 行 + 6 test java + pom/resources；nop-dbtool-web = 宿主 CLI/Web
+排除）。
+
+**关键事实修正（Closed Adjudication ①）**：上游 pin 树**无** InMemoryDbMeta/IDbMeta
+（全仓 grep 零——计划初稿探针名系误记，已订正）；真面 = DataBaseMeta.java:141L +
+TableSchemaMeta.java:32L + JdbcMetaDiscovery.java:664L + OrmModelDiffer.java:151L +
+OrmDbDiffer.java:665L。
+
+## 包布局（source = "src"）
+
+| 包 | 职责 | 上游逐文件锚 |
+| --- | --- | --- |
+| `meta` | DataBaseMeta 封闭容器 + 私有 DbProbe trait + 名字归一 | DataBaseMeta.java / TableSchemaMeta.java / JdbcMetaDiscovery.java（宿主） |
+| `sync` | compare（复用 WI3 diff_models）+ sync_ddl（OrmDbDiffer 档序覆写） | OrmModelDiffer.java / OrmDbDiffer.java |
+
+依赖：`nop-core`（value_eq/Value——defaultValue 比较）、`nop-eql`（Dialect/
+quote_ident）、`nop-orm-model`（struct 复用 + diff/emit 面）。`nop-dao` **不 import**
+（Driver trait 不承载元数据探测——声明未消费，预留边，WI13 对账实测登记；
+WI8/WI3⑤ 先例）。
+
+## 复用摘要（Closed Adjudication ①③）
+
+- 元信息模型 = 复用 WI3 `OrmModel`/`OrmEntityModel`/`OrmColumnModel`/
+  `OrmUniqueKeyModel`/`OrmIndexModel`；本 module 只新增封闭 `DataBaseMeta` 容器
+  （productName/productVersion/driverName/driverVersion、schemas、四能力旗、
+  tables 按 tableName 键控、`to_orm_model` 聚合）。
+- 比较核 = WI3 `diff_models`（封闭八操作）；`sync_ddl` 档序覆写镜像上游
+  OrmDbDiffer：表 add → update → remove；update 表内 = add 列 → drop 索引 →
+  drop 唯一键 → drop 列 →（列 modify 响亮）→ add 唯一键 → add 索引；语句发射
+  复用 WI3 `apply_diff` 单操作面，唯一私有发射 = `ALTER TABLE … DROP CONSTRAINT`。
+
+## 保真 / 降级表（逐文件）
+
+| 上游（pin 5b0e96ca） | 处置 | 登记说明 |
+| --- | --- | --- |
+| DataBaseMeta.java（141L） | 移植 | 封闭 wrapper；tables 复用 WI3 structs；add_table 覆盖 = 上游 put 语义 |
+| TableSchemaMeta.java（32L） | 移植 | catalog/schema 逐字段 |
+| JdbcMetaDiscovery.java（664L） | 降级=宿主 | JDBC DatabaseMetaData 反向发现 → 私有 `DbProbe` trait（probe → DataBaseMeta），宿主按 JDBC 适配实现；测试用固定 catalog stub 同形 |
+| OrmModelDiffer.java（151L） | 投影 | BeanDiffer+FieldSelection 反射面不可移植；字段选择/键位/无用差过滤逐句投影进 sync 包（列键 name = 上游 code 角色）；方言大小写归一 → meta normalize_*（**固定小写投影**，上游 per-dialect tableNameCase/columnNameCase 配置面降级） |
+| OrmDbDiffer.java（665L） | 投影 | DdlSqlCreator（ISS-0009 范围外）不可移植 → WI3 apply_diff 单操作面 + 私有 DROP CONSTRAINT；档序覆写逐句投影；**索引删除显式忽略**（上游 keyed 只取 add/update）同形；UK/索引 update = drop+add |
+| ColumnRenamePairing/RenamePair/ColumnPairingResult（fork 增强，3 文件） | 不移植 | propId 密集重编号门属 fork 特有启发面；rename 沿 WI3 ④ 响亮语义 |
+| 分片展开（plan 2320：IShardSelector/ShardDdlHelper/N 表 diff） | 不移植 | nop-dao 无分片面 |
+| DataBaseUpgrader/DataBaseUpgradeInitializer | 降级=宿主 | IJdbcTemplate/IOrmSessionFactory session 绑定 = 宿主 |
+| nop-dbtool-web（CLI/Web） | 降级=宿主 | 迁移工具 CLI = 宿主 |
+| defaultValue 字面量转义（OrmModelDiffer.convertPropValue） | 投影降级 | 结构化 @vae.Value 载荷经 value_eq 键比较；VStr 命中封闭函数名清单按名归一（上游自认无法区分字符串与函数名——注记保留）；引号字面量转义由宿主发现侧承担 |
+| 列 modify（上游 modifyColumn/DdlSqlCreator） | 响亮降级 | 超 WI3 八操作封闭集 → DbToolError::EUnsupportedOp（列类型变更同响亮）；不扩 nop-orm-model pub face |
+
+## 发布要件
+
+- INV ×2：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）。
+- README ×2：`src/meta/README.mbt.md`、`src/sync/README.mbt.md`。
+- `moon info` mbti ×2（pkg.generated.mbti）。
+- moon.work 第 37 member；四后端全绿；Nop 侧零触碰。

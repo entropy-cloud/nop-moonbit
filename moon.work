@@ -35,4 +35,5 @@ members = [
   "modules/nop-dao",
   "modules/nop-query",
   "modules/nop-orm-model",
+  "modules/nop-dbtool",
 ]
