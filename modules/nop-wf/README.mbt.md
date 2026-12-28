@@ -27,6 +27,17 @@
     退避源形 `min(60_000L * (1L << min(failures-1, 12)), 3_600_000L)`。
   - `model/WfSubFlowModel.java` / `_WfSubFlowStartModel`——start/args/return
     模型族。
+  - （WI2 增量）`NopWfCoreConstants.java`（`XDEF_PATH_WF`/`FILE_TYPE_XWF=
+    "xwf"`/`STEP_ID_END="@end"`/`WF_ACTOR_NS_PREFIX="wf-actor:"`/`ACTION_
+    CONFIRM="confirm"`）+ `model/IWorkflowStepModel.java`/`WfTransitionModel`
+    /`WfActionModel`/`WfAssignmentModel`/`_gen/_WfAssignmentActorModel.java`
+    （assignment 参与者解析模型面：actorType 人/角色/部门标注 + 动态
+    `wf-actor:` 前缀 + voteWeight 缺省 1）+ `dao/entity/_gen/_NopWfStatusHistory
+    .java`/`_NopWfWork.java`（状态历史/待办工作项可观察面；持久化=宿主）+
+    nop-wf-core xlib `oa.xlib`（`specialType=='cc'` 传阅步骤
+    WhenAllowAgree/Disagree/Reject/Complete 均 false、WhenAllowConfirm/
+    Delegate 均 true）+ `engine/WfActorAssignSupport.java` `getAssignmentActors`
+    （静态不存在=`ERR_WF_ACTOR_NOT_EXISTS`；动态多结果按 actorKey 去重）。
 - pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2` 为上游 HEAD `4ae420b8` 祖先
   （`git merge-base --is-ancestor` OK，ISS-0045 形）。
 
@@ -34,11 +45,16 @@
 
 - `src/model/`（包 id `entropy-cloud/nop-wf/model`）：StepStatus 14 值 enum、
   WfAction、WfExecGroupType、WfDefinition/WfStepModel 最小结构面、
-  Assignment/Vote、SignalState、WfSubFlowModel（INV-M1；6 测试）。
+  Assignment/Vote、SignalState、WfSubFlowModel（INV-M1；6 测试）+
+  `xwf.mbt`（INV-M2：`load_xwf` 统一装载入口 definition/step/transition/
+  action/assignment 拼装 + 结构守卫、XwfAssignmentActor 人/角色/部门/动态
+  标注面；6 测试）。
 - `src/exec/`（包 id `entropy-cloud/nop-wf/exec`）：transition 单调终态守卫 +
   动作级守卫、vote-group 双阈值聚合 + 幂等账本、委托/转办/加签/顺序签、
   backoff_ms、dueTimeExpr 经 nop-xlang 求值、信号门、子流程投影（INV-E1；
-  20 测试）。
+  22 测试）+ `projection.mbt`（INV-E2：`StatusHistoryLedger` 状态历史账本
+  + `WorkItem` 待办工作项可观察投影、`xwf_eval_action`/`xwf_advance` 求值
+  统一入口 + cc 传阅语义守卫、`resolve_participants` 参与者解析；15 测试）。
 
 依赖（闭裁决 (f)）：`entropy-cloud/nop-core`（`value` 包 Value 域——
 workspace 前置）+ `entropy-cloud/nop-xlang`（dueTimeExpr 等表达式钩子经
@@ -76,3 +92,7 @@ wf 自建 `StepStatus`+`transition` 纯函数（闭裁决 (f)）。
 | 治理界面 / REST / XPL 脚本钩子完整面 | 宿主（表达式钩子经 nop-xlang `eval` 承载） |
 | 信号 pattern 通配符匹配（eventPattern 完整语义） | 降级：最小投影 = 全等匹配 |
 | 顺序签组内并行/条件激活（seq-group 完整编排） | 降级：按 execOrder 升序线性激活 |
+| .xwf XML/XDSL 文本装载（wf.xdef 模型装载） | 降级：结构化模型面（`load_xwf`）；XML 解析=宿主 |
+| 状态历史 nop_wf_status_history / 待办 nop_wf_work 持久化 | 宿主（`StatusHistoryLedger`/`WorkItem` 仅投影可观察状态） |
+| 抄送 cc（传阅）confirm/delegate 放行 + 审批四动作拒绝 | 保真（`xwf_eval_action`，oa.xlib WhenAllow* 逐字） |
+| assignment 参与者解析（人/角色/部门标注 + wf-actor: 动态） | 模型面 + 宿主 resolver（身份数据靠宿主；缺失=`EActorNotExists`，动态多结果按 key 去重） |

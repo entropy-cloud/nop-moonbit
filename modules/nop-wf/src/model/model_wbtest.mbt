@@ -128,3 +128,146 @@ test "signal state: construction face" {
   assert_eq(ac.name(), "agree")
   assert_eq(ActAddActor.name(), "addActor")
 }
+
+///|
+
+///|
+test "xwf assignment actor: kind annotation, dynamic ns prefix, defaults" {
+  let u = XwfAssignmentActor::new("user", "u-1")
+  assert_eq(u.kind(), KUser)
+  assert_eq(u.vote_weight, 1L)
+  assert_true(u.select_user)
+  assert_false(u.assign_for_user)
+  assert_false(u.is_dynamic())
+  let r = XwfAssignmentActor::new("role", "mgr")
+  assert_eq(r.kind(), KRole)
+  let d = XwfAssignmentActor::new("dept", "d-7")
+  assert_eq(d.kind(), KDept)
+  let dy = XwfAssignmentActor::new("wf-actor:deptManager", "x")
+  assert_true(dy.is_dynamic())
+  assert_eq(dy.kind(), KDynamic)
+}
+
+///|
+
+///|
+test "xwf model load: definition/step/transition/action/assignment assembly" {
+  let a1 = XwfAssignmentActor::new("user", "alice")
+  let a2 = XwfAssignmentActor::new("role", "auditor")
+  let s1 : XwfStep = {
+    id: "apply",
+    name: "申请",
+    special_type: "",
+    group_type: GNone,
+    exec_order: 1,
+    assignment: Some(XwfAssignment::new([a1])),
+    transitions: [{ to_step: "approve", }],
+    actions: [{ name: "complete", }],
+  }
+  let s2 : XwfStep = {
+    id: "approve",
+    name: "审批",
+    special_type: "",
+    group_type: GVote,
+    exec_order: 2,
+    assignment: Some(XwfAssignment::new([a2])),
+    transitions: [{ to_step: "@end", }],
+    actions: [{ name: "agree", }, { name: "disagree", }],
+  }
+  let m = load_xwf("wf-1", "demo", [s1, s2])
+  assert_eq(m.steps.length(), 2)
+  let found = m.step("approve")
+  assert_true(found is Some(_))
+  match found {
+    Some(s) => {
+      assert_eq(s.group_type.label(), "vote-group")
+      assert_eq(s.transitions.length(), 1)
+      assert_eq(s.actions.length(), 2)
+      match s.assignment {
+        Some(asg) => assert_eq(asg.actors.length(), 1)
+        None => fail("assignment missing")
+      }
+    }
+    None => fail("step missing")
+  }
+  assert_true(m.step("nope") is None)
+}
+
+///|
+
+///|
+test "xwf model load: empty steps rejected" {
+  assert_true(try_load([]) is Some(EEmptySteps))
+}
+
+///|
+
+///|
+test "xwf model load: duplicate step id rejected" {
+  let s : XwfStep = {
+    id: "a",
+    name: "",
+    special_type: "",
+    group_type: GNone,
+    exec_order: 1,
+    assignment: None,
+    transitions: [],
+    actions: [],
+  }
+  assert_true(try_load([s, s]) is Some(EDuplicateStep(_)))
+}
+
+///|
+
+///|
+test "xwf model load: dangling transition target rejected, @end accepted" {
+  let mk : (String, Array[XwfTransition]) -> XwfStep = fn(id, ts) {
+    {
+      id,
+      name: "",
+      special_type: "",
+      group_type: GNone,
+      exec_order: 1,
+      assignment: None,
+      transitions: ts,
+      actions: [],
+    }
+  }
+  let bad = try_load([mk("a", [{ to_step: "ghost", }])])
+  match bad {
+    Some(EBadTransition(from, to)) => {
+      assert_eq(from, "a")
+      assert_eq(to, "ghost")
+    }
+    _ => fail("wrong error")
+  }
+  // @end 特殊步为合法 transition 目标
+  let m = load_xwf("wf-1", "demo", [mk("a", [{ to_step: "@end", }])])
+  assert_eq(m.steps.length(), 1)
+}
+
+///|
+
+///|
+test "xwf constants: actor ns prefix and step id end sentinel" {
+  assert_eq(XWF_ACTOR_NS_PREFIX, "wf-actor:")
+  assert_eq(XWF_STEP_ID_END, "@end")
+}
+
+///|
+/// 装载错误探针：None = 合法装载，Some(e) = 类型化拒绝。
+fn try_load(steps : Array[XwfStep]) -> XwfModelError? {
+  let box : Array[XwfModelError] = []
+  let r = load_xwf("wf-1", "demo", steps) catch {
+    e => {
+      box.push(e)
+      { id: "", name: "", steps: [], }
+    }
+  }
+  let _ignore = r
+  if box.length() > 0 {
+    Some(box[0])
+  } else {
+    None
+  }
+}

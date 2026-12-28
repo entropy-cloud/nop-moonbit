@@ -12,6 +12,7 @@ fn err_name(e : WfError) -> String {
     ESignalNotReady(s) => "ESignalNotReady(\{s})"
     EDueEval(m) => "EDueEval(\{m})"
     ESubFlowPhase(s) => "ESubFlowPhase(\{s})"
+    EActorNotExists(t, id) => "EActorNotExists(\{t},\{id})"
   }
 }
 
@@ -589,4 +590,403 @@ test "error surface: WfError variants carry derivation and names" {
     err_name(EInvalidTransition("COMPLETED", "ACTIVATED")),
     "EInvalidTransition(COMPLETED,ACTIVATED)",
   )
+}
+
+///|
+
+///|
+test "status history: record projects wfId/from/to codes + operator" {
+  let h = StatusHistoryLedger::new("wf-9")
+  let e = h.record(@model.Created, @model.ActStart, "op-1")
+  assert_eq(e.wf_id, "wf-9")
+  assert_eq(e.from_status_code, 0)
+  assert_eq(e.to_status_code, 30)
+  assert_eq(e.operator_id, "op-1")
+  let e2 = h.record(@model.Activated, @model.ActExecute, "op-2")
+  assert_eq(e2.to_status_code, 35)
+  assert_eq(h.entries.length(), 2)
+}
+
+///|
+
+///|
+test "status history: terminal state rejected, ledger unchanged (EXECUTED guard)" {
+  // WorkflowEngineImpl.java:950-951：EXECUTED 不允许重复执行（终态守卫投影）
+  let h = StatusHistoryLedger::new("wf-9")
+  let _ = h.record(@model.Created, @model.ActStart, "op")
+  let e = must_err(
+    try_u(() => {
+      let _ = h.record(@model.Completed, @model.ActExecute, "op")
+    }),
+    fn(w) { w is EInvalidTransition(_, _) },
+  )
+  let _ = e
+  assert_eq(h.entries.length(), 1)
+}
+
+///|
+
+///|
+test "status history: action-level guard rejected, ledger unchanged" {
+  let h = StatusHistoryLedger::new("wf-9")
+  let _ = must_err(
+    try_u(() => {
+      let _ = h.record(@model.Created, @model.ActComplete, "op")
+    }),
+    fn(w) { w is EActionNotAllowed(_, _) },
+  )
+  assert_eq(h.entries.length(), 0)
+}
+
+///|
+
+///|
+test "work item: todo lifecycle open/read/finish" {
+  let w = WorkItem::open("wk-1", "wf-9", "approve", WTodo, "审批单", "alice")
+  assert_eq(w.work_type.label(), "todo")
+  assert_false(w.read)
+  assert_false(w.finished)
+  w.mark_read()
+  assert_true(w.read)
+  w.finish()
+  assert_true(w.finished)
+  let _ = must_err(try_u(() => w.finish()), fn(w2) {
+    w2 is EActionNotAllowed(_, _)
+  })
+}
+
+///|
+
+///|
+test "work item: cc type label face" {
+  assert_eq(WCc.label(), "cc")
+  let w = WorkItem::open("wk-2", "wf-9", "notify-step", WCc, "传阅", "bob")
+  assert_eq(w.work_type.label(), "cc")
+}
+
+///|
+
+///|
+test "cc guard: agree/disagree/reject/complete denied on cc step (oa.xlib)" {
+  for
+    a in [
+      @model.ActAgree,
+      @model.ActDisagree,
+      @model.ActReject,
+      @model.ActComplete,
+    ] {
+    let err = try_t_cc("cc", @model.Activated, a)
+    let _ = must_err(err, fn(w) { w is EActionNotAllowed(_, _) })
+  }
+}
+
+///|
+
+///|
+test "cc guard: confirm completes cc step from Activated only" {
+  assert_eq(is_cc_step("cc"), true)
+  assert_eq(is_cc_step(""), false)
+  let box : Array[WfError] = []
+  let r = xwf_eval_action("cc", @model.Activated, @model.ActConfirm) catch {
+    e => {
+      box.push(e)
+      @model.Created
+    }
+  }
+  assert_eq(box.length(), 0)
+  assert_eq(r, @model.Completed)
+  let _ = must_err(try_t_cc("cc", @model.Executed, @model.ActConfirm), fn(w) {
+    w is EActionNotAllowed(_, _)
+  })
+}
+
+///|
+
+///|
+test "cc guard: delegate allowed on cc step, status unchanged" {
+  let box : Array[WfError] = []
+  let r = xwf_eval_action("cc", @model.Activated, @model.ActTransfer) catch {
+    e => {
+      box.push(e)
+      @model.Created
+    }
+  }
+  assert_eq(box.length(), 0)
+  assert_eq(r, @model.Activated)
+}
+
+///|
+
+///|
+test "cc guard: confirm not allowed on normal step; normal actions pass through" {
+  let _ = must_err(try_t_cc("", @model.Activated, @model.ActConfirm), fn(w) {
+    w is EActionNotAllowed(_, _)
+  })
+  let box : Array[WfError] = []
+  let r = xwf_eval_action("", @model.Activated, @model.ActComplete) catch {
+    e => {
+      box.push(e)
+      @model.Created
+    }
+  }
+  assert_eq(box.length(), 0)
+  assert_eq(r, @model.Completed)
+}
+
+///|
+
+///|
+test "xwf advance: complete step → next step id from first transition" {
+  let m = build_two_step_model()
+  let (st, next) = advance_ok(m, "apply", @model.Created, @model.ActStart)
+  assert_eq(st, @model.Activated)
+  let got = match next {
+    Some(_) => fail("not completed yet, expected None")
+    None => ()
+  }
+  let _ = got
+  let (st2, next2) = advance_ok(
+    m,
+    "apply",
+    @model.Activated,
+    @model.ActComplete,
+  )
+  assert_eq(st2, @model.Completed)
+  match next2 {
+    Some("approve") => ()
+    _ => fail("expected next=approve")
+  }
+}
+
+///|
+
+///|
+test "xwf advance: end sentinel retained, non-completed has no next" {
+  let s : @model.XwfStep = {
+    id: "done",
+    name: "",
+    special_type: "cc",
+    group_type: @model.GNone,
+    exec_order: 1,
+    assignment: None,
+    transitions: [{ to_step: "@end", }],
+    actions: [],
+  }
+  let m = load_xwf_mbt([s])
+  let (st, next) = advance_ok(m, "done", @model.Activated, @model.ActConfirm)
+  assert_eq(st, @model.Completed)
+  match next {
+    Some("@end") => ()
+    _ => fail("expected next=@end")
+  }
+  let (_st2, next2) = advance_ok(
+    m,
+    "done",
+    @model.Activated,
+    @model.ActTransfer,
+  )
+  let _ = _st2
+  assert_true(next2 is None)
+}
+
+///|
+
+///|
+test "xwf advance: unknown step id rejected" {
+  let m = build_two_step_model()
+  let box : Array[WfError] = []
+  let _ignored = xwf_advance(m, "ghost", @model.Activated, @model.ActComplete) catch {
+    e => {
+      box.push(e)
+      (@model.Created, None)
+    }
+  }
+  let _ = must_err(if box.length() > 0 { Some(box[0]) } else { None }, fn(w) {
+    w is EActionNotAllowed(_, _)
+  })
+}
+
+///|
+
+///|
+test "participants: static user/role/dept resolution via host resolver" {
+  let a1 = @model.XwfAssignmentActor::new("user", "alice")
+  let a2 = @model.XwfAssignmentActor::new("role", "auditor")
+  let a3 = @model.XwfAssignmentActor::new("dept", "d-7")
+  let asg = @model.XwfAssignment::new([a1, a2, a3])
+  let resolver = fn(t : String, id : String, _dept : String) {
+    match (t, id) {
+      ("user", "alice") => ["alice"]
+      ("role", "auditor") => ["alice", "bob"]
+      ("dept", "d-7") => ["carol"]
+      _ => []
+    }
+  }
+  let out = resolve_participants_checked(asg, resolver)
+  assert_eq(out.length(), 3)
+  // 去重：alice 由 user 与 role 双路径命中，首见保留（actorKeys Set 面）
+  assert_eq(out[0].actor, "alice")
+  assert_eq(out[0].weight, 1L)
+  assert_eq(out[1].actor, "bob")
+  assert_eq(out[2].actor, "carol")
+}
+
+///|
+
+///|
+test "participants: static actor missing → EActorNotExists" {
+  let a = @model.XwfAssignmentActor::new("user", "ghost")
+  let asg = @model.XwfAssignment::new([a])
+  let resolver = fn(_t : String, _id : String, _d : String) { [] }
+  let box : Array[WfError] = []
+  let _ignored = resolve_participants(asg, resolver) catch {
+    e => {
+      box.push(e)
+      []
+    }
+  }
+  match box[0] {
+    EActorNotExists(t, id) => {
+      assert_eq(t, "user")
+      assert_eq(id, "ghost")
+    }
+    _ => fail("wrong error")
+  }
+}
+
+///|
+
+///|
+test "participants: dynamic wf-actor: multi expansion, no not-exists on empty" {
+  let dy2 : @model.XwfAssignmentActor = {
+    actor_type: "wf-actor:deptManager",
+    actor_id: "x",
+    actor_name: "",
+    dept_id: "",
+    vote_weight: 3L,
+    assign_for_user: false,
+    select_user: true,
+  }
+  let asg = @model.XwfAssignment::new([dy2])
+  let resolver = fn(t : String, _id : String, _d : String) {
+    if t == "wf-actor:deptManager" {
+      ["m1", "m2", "m1"]
+    } else {
+      []
+    }
+  }
+  let out = resolve_participants_checked(asg, resolver)
+  assert_eq(out.length(), 2)
+  assert_eq(out[0].weight, 3L)
+  // 动态条目空解析不触发 EActorNotExists（与静态条目判别）
+  let empty_resolver = fn(_t : String, _id : String, _d : String) { [] }
+  let box : Array[WfError] = []
+  let _ignored2 = resolve_participants(asg, empty_resolver) catch {
+    e => {
+      box.push(e)
+      []
+    }
+  }
+  assert_eq(box.length(), 0)
+}
+
+///|
+
+///|
+/// cc 探针：special_type + 迁移守卫求值。
+fn try_t_cc(
+  special_type : String,
+  from : @model.StepStatus,
+  action : @model.WfAction,
+) -> WfError? {
+  let box : Array[WfError] = []
+  let r = xwf_eval_action(special_type, from, action) catch {
+    e => {
+      box.push(e)
+      @model.Created
+    }
+  }
+  let _ignore = r
+  if box.length() > 0 {
+    Some(box[0])
+  } else {
+    None
+  }
+}
+
+///|
+fn build_two_step_model() -> @model.XwfModel raise Error {
+  let mk : (String, String, Array[@model.XwfTransition]) -> @model.XwfStep = fn(
+    id,
+    sp,
+    ts,
+  ) {
+    {
+      id,
+      name: "",
+      special_type: sp,
+      group_type: @model.GNone,
+      exec_order: 1,
+      assignment: None,
+      transitions: ts,
+      actions: [],
+    }
+  }
+  load_xwf_mbt([
+    mk("apply", "", [{ to_step: "approve", }]),
+    mk("approve", "", [{ to_step: "@end", }]),
+  ])
+}
+
+///|
+fn load_xwf_mbt(steps : Array[@model.XwfStep]) -> @model.XwfModel raise Error {
+  let box : Array[@model.XwfModelError] = []
+  let r = @model.load_xwf("wf-t", "t", steps) catch {
+    e => {
+      box.push(e)
+      @model.XwfModel::{ id: "", name: "", steps: [], }
+    }
+  }
+  if box.length() > 0 {
+    fail("unexpected xwf model error")
+  }
+  r
+}
+
+///|
+fn advance_ok(
+  m : @model.XwfModel,
+  step_id : String,
+  from : @model.StepStatus,
+  action : @model.WfAction,
+) -> (@model.StepStatus, String?) raise Error {
+  let box : Array[WfError] = []
+  let r = xwf_advance(m, step_id, from, action) catch {
+    e => {
+      box.push(e)
+      (@model.Created, None)
+    }
+  }
+  if box.length() > 0 {
+    fail("unexpected wf error: \{err_name(box[0])}")
+  }
+  r
+}
+
+///|
+fn resolve_participants_checked(
+  asg : @model.XwfAssignment,
+  resolver : (String, String, String) -> Array[String],
+) -> Array[ResolvedActor] raise Error {
+  let box : Array[WfError] = []
+  let r = resolve_participants(asg, resolver) catch {
+    e => {
+      box.push(e)
+      []
+    }
+  }
+  if box.length() > 0 {
+    fail("unexpected wf error")
+  }
+  r
 }

@@ -18,3 +18,15 @@
 
 降级：信号 pattern 通配符匹配 = 宿主（此处仅承载订阅表状态）；
 `WfSubFlowModel.return` 关键字避让记 `return_`。
+
+## WI2 增量（INV-M2，`xwf.mbt`）
+
+- `load_xwf`：xwf 模型统一装载入口——definition/step/transition/action/
+  assignment 结构面拼装 + 结构守卫（步骤 id 唯一 `EDuplicateStep`、空步骤集
+  `EEmptySteps`、transition 目标未声明 `EBadTransition`；`@end` 特殊步合法）。
+  上游锚：`NopWfCoreConstants.java`（`XDEF_PATH_WF`/`FILE_TYPE_XWF="xwf"`/
+  `STEP_ID_END="@end"`）+ `IWorkflowStepModel`/`WfTransitionModel`/
+  `WfActionModel`/`WfAssignmentModel`。XML/XDSL 文本装载=宿主。
+- `XwfAssignmentActor`：参与者解析模型面（actorType 人/角色/部门标注 +
+  `wf-actor:` 动态前缀 `is_dynamic`/`kind`；voteWeight 缺省 1、selectUser
+  缺省 true——`_WfAssignmentActorModel` 字段缺省逐位）。身份数据靠宿主。

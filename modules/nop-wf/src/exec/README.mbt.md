@@ -28,3 +28,21 @@
 降级：退避计数为扫描器内存 map（重启归零可接受，上游 MA-05 同款）=
 宿主；信号 pattern 全等匹配（通配符=宿主）；XPL 脚本钩子完整面 = 宿主
 （表达式经 nop-xlang eval 承载）。
+
+## WI2 增量（INV-E2，`projection.mbt`）
+
+- `StatusHistoryLedger`：状态历史账本投影（`_NopWfStatusHistory`
+  wfId/fromStatus/toStatus/operatorId 可观察面；append-only，逐条经
+  transition 单调终态+动作级双守卫——`WorkflowEngineImpl.java:950-951`
+  EXECUTED 终态守卫同源）。持久化=宿主。
+- `WorkItem`：待办工作项投影（`_NopWfWork` workId/wfId/stepId/workType/
+  title/ownerId + readTime/finishTime 布尔化；`WorkType` todo/cc；mark_read/
+  finish 守卫）。持久化/时间戳=宿主。
+- `xwf_eval_action`/`xwf_advance`：xwf 求值统一入口——cc 传阅语义守卫
+  （agree/disagree/reject/complete 拒绝、confirm 完成、委派放行不改状态，
+  oa.xlib WhenAllow* 逐字）+ 完成→第一条 transition 目标（`@end` 或下一
+  step id）；未知 stepId 拒绝。
+- `resolve_participants`：assignment 参与者解析（`WfActorAssignSupport
+  .getAssignmentActors` 投影）：静态条目经宿主 resolver（人/角色/部门），
+  空解析=`EActorNotExists`（`ERR_WF_ACTOR_NOT_EXISTS`）；动态 `wf-actor:`
+  多结果按 actor key 去重首见保留；voteWeight 逐条目承载。身份数据靠宿主。

@@ -132,6 +132,7 @@ pub(all) enum WfAction {
   ActDisagree
   ActAddActor
   ActTransfer
+  ActConfirm
 }
 
 ///|
@@ -153,6 +154,7 @@ pub fn WfAction::name(self : WfAction) -> String {
     ActDisagree => "disagree"
     ActAddActor => "addActor"
     ActTransfer => "transfer"
+    ActConfirm => "confirm"
   }
 }
 

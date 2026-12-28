@@ -42,6 +42,8 @@ pub(all) suberror WfError {
   EDueEval(String)
   /// 子流程重复汇收 / 非等待态汇收
   ESubFlowPhase(String)
+  /// 参与者不存在（ERR_WF_ACTOR_NOT_EXISTS：actorType / actorId）
+  EActorNotExists(String, String)
 }
 
 ///|
@@ -136,11 +138,13 @@ pub fn transition(
         | @model.Executed => Some(@model.Cancelled)
         _ => None
       }
-    // 签署/委派动作为组内与分配面操作，不直接驱动步骤状态
+    // 签署/委派/确认动作为组内与分配面操作，不直接驱动步骤状态
+    // （confirm 仅传阅/cc 步骤经 xwf_eval_action 承载完成语义）
     @model.ActAgree
     | @model.ActDisagree
     | @model.ActAddActor
-    | @model.ActTransfer => None
+    | @model.ActTransfer
+    | @model.ActConfirm => None
   }
   // 终态来源守卫已在函数头拦截（from >= 40 不可离开，即不可回迁 <40）
   match target {
