@@ -1,0 +1,26 @@
+// Datav configuration-model package (Closed Adjudication (a)-(g)): the four
+// config model faces Dashboard/Screen/AlertRule/ReportTask + composites
+// (Panel/DashboardTab/DatasetRef/FilterState/ScreenWidget) projected from the
+// upstream nop-datav-meta/_templates/*.json metamodel (field sets exactly per
+// adjudication; layoutConfig/paramConfig/snapshotContent/stateContent are
+// opaque JSON text; every *Component form-component field is EXCLUDED —
+// host).
+//
+// Pure faces (adjudication (c)/(f)): AlertThresholdComparator semantics
+// (gt/gte/lt/lte/eq/neq/between, BigDecimal compareTo -> consistent
+// Int64/Double numeric projection, between = CLOSED interval
+// [thresholdValue, thresholdValue2], explicit error triple) and
+// ScreenLayoutParser semantics (JSON parse/canvas/adaptor/widget bounds —
+// EInvalidScreenLayout / EWidgetUnknownComponent / EWidgetOutOfBounds, no
+// silent degrade; widget overlap NOT blocked, upstream §7.3).
+// Snapshot projection face (adjudication (e)): snapshot_version int,
+// 0 = draft/no version (ScreenLayoutParser javadoc), Dashboard.publishedVersion
+// <-> snapshot row; upstream has NO separate resource-version service class.
+//
+// AlertEvaluator(515L)/AlertAggregator/AlertScheduler/AlertState and report/
+// 7 classes + ReportDelivery/ExportTask = host (adjudication (c)/(d)).
+//
+// Zero import (adjudication (g)): moon.mod declares nop-core per owner row
+// (module map §6.5) but no package consumes it — WI11 declared-unconsumed
+// registration (precedent WI12/WI13/WI14/WI15). JSON is parsed by a
+// hand-written minimal parser inside this package.
