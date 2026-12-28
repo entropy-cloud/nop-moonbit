@@ -170,7 +170,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
-| `nop-biz` | BizModel/CrudBiz、service context、拦截器链、action 调度 | `nop-core`、`nop-ioc`、`nop-dao`、`nop-orm-model` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
+| `nop-biz` | BizModel/CrudBiz、service context、拦截器链、action 调度 | `nop-core`、`nop-dao`、`nop-orm-model`（`nop-ioc` 声明未消费——纯逻辑注册表即 struct face 显式注入无容器，WI8 先例形偏离登记，M2-WI9） | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点；**已提升为正式 module** `modules/nop-biz`（src/core 单包 15 测试，四后端绿；ServiceContext 最小投影+BizObjectImpl.method_invoke 解析序投影（无 BizDispatchManager）+重名 fail-fast 投影偏离+order 装饰链短路/透传+CrudBiz 五方法经注入 BizStore+mutation with_tx 复用）；M2-WI9 |
 | `nop-auth` | 用户/角色/三层权限（操作/数据/路径）模型与判定 | `nop-core`、`nop-biz` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
 | `nop-query` | DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`；已提升为正式 module（M1-WI2，`modules/nop-query/`；model/exec 两包 28 测试=model 12+exec 16，四后端绿；11 项透传清单+维度推断三规则+Hash Join 对齐合并 IN 分片 1000+聚合主查询私有合成） |
 | `nop-rpc` | RPC 契约/DTO 消息编解码/服务代理模型（传输宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`、`network-and-protocols.md`；盘点 |

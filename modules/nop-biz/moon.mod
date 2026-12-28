@@ -1,0 +1,24 @@
+// MoonBit module manifest for nop-biz.
+name = "entropy-cloud/nop-biz"
+
+version = "0.1.0"
+
+readme = "README.mbt.md"
+
+repository = ""
+
+license = "MIT"
+
+keywords = [ "nop" ]
+
+description = "Service-framework pure-logic surface for the nop platform port: ServiceContext minimal projection, BizModel registry with fail-fast duplicate check, action dispatch (BizObjectImpl.method_invoke projection: ERR_BIZ_OBJECT_NOT_SUPPORT_ACTION / ERR_BIZ_ACTION_NO_SVC_CONTEXT), ordered-priority decorator chain with short-circuit, and CrudBiz five-method face (get/save/update/delete/findPage) over an injected BizStore trait with @Mutation-default-tx via nop-dao with_tx."
+
+preferred_target = "wasm"
+
+source = "src"
+
+import {
+  "entropy-cloud/nop-core@0.1.0",
+  "entropy-cloud/nop-dao@0.1.0",
+  "entropy-cloud/nop-orm-model@0.1.0",
+}
