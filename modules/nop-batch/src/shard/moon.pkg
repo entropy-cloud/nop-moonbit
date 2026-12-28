@@ -1,0 +1,6 @@
+// 分片切分纯逻辑包：range 切分两种（Int64 数值 / radix-128 ASCII 字符串）
+// + doBigIntegerSplit 语义投影（RangeSplitUtils.java，DataX 衍生）。
+// 大数经 moonbitlang/core/bigint 承载上游 BigInteger（无溢出偏差）。
+import {
+  "moonbitlang/core/bigint",
+}

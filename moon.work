@@ -43,4 +43,5 @@ members = [
   "modules/nop-wf",
   "modules/nop-task",
   "modules/nop-job",
+  "modules/nop-batch",
 ]
