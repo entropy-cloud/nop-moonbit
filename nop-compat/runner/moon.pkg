@@ -2,4 +2,5 @@
 // Standard library only — no nop-* runtime module, no third-party dependency.
 import {
   "moonbitlang/core/json",
+  "entropy-cloud/nop-config/source",
 }
