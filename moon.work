@@ -53,4 +53,5 @@ members = [
   "modules/nop-datav",
   "modules/nop-file",
   "modules/nop-credential",
+  "modules/nop-record",
 ]
