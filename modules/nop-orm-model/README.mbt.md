@@ -47,6 +47,15 @@ M1-WI3，ISS-0009 投影层范围）：封闭 Entity/Column/Relation/UniqueKey/I
   `diff_models(before, after)` → 封闭八操作 `DiffOp` 数组；
   `apply_diff(ops, dialect)` → 稳定档序 ALTER/DDL 文本数组（drop table <
   create table < 列 < unique/FK 约束 < 索引）；`drop_table`/`drop_index` 辅助。
+  WI2 方言面（INV-DD1~DD3/DE1~DE6/DF1~DF3 见 `dialect.mbt`/`ddl_dialect.mbt`/
+  `diff_ext.mbt` 头注）：`DdlDialect` 本地能力输入参数面（21 名封闭词表 ↔
+  WI1 `wi2-ddl-face:` carrier 词表，零 nop-compat/runner 依赖）+
+  `create_table_dialect`/`create_table_identity_pk`/`create_table_sharded`/
+  `create_tables_dialect`/`drop_table_dialect`/`drop_table_if_exists`/
+  `drop_index_dialect`/`apply_diff_dialect`/sequence-identity 策略/
+  `filter_useless_ops`/`diff_models_checked`（详见包 README WI2 节与差异
+  登记；期望 DDL 向量有界集 7 方言，其余 real-db+default=not-run
+  (host-unavailable)）。
 
 ## 保真/降级表（裁决①②③④ 全量登记）
 
@@ -66,7 +75,8 @@ M1-WI3，ISS-0009 投影层范围）：封闭 Entity/Column/Relation/UniqueKey/I
 | stdSqlType↔stdDataType 28 对 | verbatim 保真（`StdSqlType.java` 构造位；正向全 28 对 + 反向回退首对——FLOAT/REAL 非对称：sql FLOAT→data DOUBLE、data FLOAT→sql REAL） |
 | `SqlType`/`DataType` 枚举 | **本包私有**（nop-core 无 StdDataType face，grep 零；pub 面为字符串名 API） |
 | WI9a 别名（INT/TEXT/BOOL/NUMBER） | 名解析接受集保真（不改映射条目，G-3 裁决） |
-| DDL 生成真源（`DdlSqlCreator.java` + `ddl_*.xlib` 方言模板） | **ISS-0009 范围外**（nop-orm module）→ 本包私有发射（WI2 先例）；方言矩阵 = MySql/Postgres 先行，按需扩展（Deferred） |
+| DDL 生成真源（`DdlSqlCreator.java` + `ddl_*.xlib` 方言模板） | **ISS-0009 范围外**（nop-orm module）→ 本包私有发射（WI2 先例）；方言矩阵 MySql/Postgres 既有面保留，WI2 以本地能力输入参数面（`DdlDialect` 21 名 ↔ WI1 carrier 词表）加法扩展，零 runner 依赖 |
+| WI2 期望 DDL 向量 | 有界集 7（mysql/mysql5.7/postgresql/oracle/h2/postgis/h2gis，规范化投影对照上游 `ddl_*.xlib`）；mariadb/mssql/duckdb/db2/dm/tdengine/default = not-run(host-unavailable)；es=out-of-ddl-scope、oracle-reverse/5 mixin 非 DDL face 响亮 |
 | nop-eql 复用 | `Dialect::quote_ident` 真消费；`SqlDesc{sql, values}` 零参载体可选面**本版不落**（DDL 无绑定参数）；`gen_sql` pub face 不扩 |
 | 无方言 DDL 形态类型（WI9b 两 LOCAL_TIME_ZONE、ARRAY/OTHER/ANY） | **响亮 EUnsupportedOp，绝不渲染猜测 SQL**（上游 D2「无静默跳过」同构） |
 | 迁移 diff | 封闭八操作（ADD/DROP_TABLE、ADD/DROP_COLUMN、ADD/DROP_INDEX、ADD_UNIQUE_KEY、ADD_FOREIGN_KEY）；表 rename/列类型变更/PK 变更/删唯一键/删外键 = 响亮 EUnsupportedOp（上游 `ERR_DB_MIGRATION_SCHEMA_DIFF_TABLE_RENAME` 同构） |
@@ -101,10 +111,14 @@ moon test --target all                          # workspace 全树四后端
 cd modules/nop-orm-model && moon test --target all  # 成员级四后端
 ```
 
-包级 37 test 块（model 10 + compat 17 + ddl 10）：映射 28 对双向矩阵 + WI9a 别名
+包级 51 test 块（model 10 + compat 17 + ddl 24）：映射 28 对双向矩阵 + WI9a 别名
 + 未知类型响亮路径 + 精度/标度位 + struct 构造/重复检测 + WI1 语义扩展契约族
 （alias propPath fail-closed / enc 八响亮位 / masked+dict 投影 / JSON 组件字段位
 + 重复检测 / 主键策略三态 / domain 同步 warn-vs-throw / fail-closed 三边界 /
 ext 注册表唯一键）+ DDL 双方言形状断言 + 方言类型点位矩阵 + 无猜测发射响亮路径
 + diff 封闭操作矩阵 + 五响亮不支持位 + apply 档序 + FK 未知实体路径，四后端绿。
+WI2 增量：21 名方言词表/种类/carrier 守卫 + 7 方言期望 DDL 向量（mysql/
+mysql5.7/postgresql/oracle/h2/postgis/h2gis）+ not-run 边界 + sequence/identity
+策略 + 约束命名/租户 PK 展开 + 分表展开回退/fail-closed + 顺序/幂等 + es 守卫 +
+默认值字面量 + useless-diff 过滤 + type-change 响亮扩展，四后端绿。
 `moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。
