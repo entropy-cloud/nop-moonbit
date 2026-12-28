@@ -256,6 +256,9 @@ docs/moonbit-guide/
 | XPL / xlib / xgen / `${}` 转义 / XPath / XT | [xlang-xpl-xpath.md](05-nop-platform/xlang-xpl-xpath.md) |
 | 乐观锁 / version / REQUIRES_NEW / Session 缓存 | [concurrency-and-transactions.md](05-nop-platform/concurrency-and-transactions.md) |
 | datav / duckdb / pdf / ai-gateway / failover | [remaining-modules.md](05-nop-platform/remaining-modules.md) |
+| `Array::sort` / 排序确定性 / canonical 序 / 指纹 | [mutability-views-collections.md](02-language/mutability-views-collections.md), [09-nop-porting-practices.md](09-nop-porting-practices.md) |
+| Int32 / 移位 / 取模 32 / 回绕 | [types-and-patterns.md](02-language/types-and-patterns.md), [09-nop-porting-practices.md](09-nop-porting-practices.md) |
+| 声明未消费 / declared-unconsumed / 语义镜像 / 注入闭包 / 降级表 | [09-nop-porting-practices.md](09-nop-porting-practices.md) |
 | ERP / 凭证引擎 / 成本引擎 / 18 域 | [erp-landscape.md](06-applications/erp-landscape.md) |
 | IoT / MQTT / CEP / TDengine / 时序存储 / 设备影子 | [iot-landscape.md](06-applications/iot-landscape.md) |
 | AGE 文档纪律 / 模型驱动闭环 / 返工铁律 | [app-project-common.md](06-applications/app-project-common.md) |

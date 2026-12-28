@@ -123,6 +123,7 @@ pub fn[T : Eq] contains(xs : ArrayView[T], target : T) -> Bool {
 | `#derive(Show)` 调试 | `#derive(Debug)`（G12） |
 | `{}` 当空 Map | `Map([])`（G26） |
 | struct 取名 `Unit`/`Parser` 等高频名 | 避开内建类型名：同包 `struct Unit` 遮蔽内建 void 型 → 级联类型错（改名如 `CodeUnit`） |
+| 假设移位计数可超过位宽 | Int32 移位计数静默取模 32（`x >> (56-i*8)` i≥4 错位不报错）：显式守卫循环界 `[V]` |
 
 ## 8. 决策清单
 

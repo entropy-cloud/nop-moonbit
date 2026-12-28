@@ -21,7 +21,9 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | 07 | [跨语言 golden 语料只做 verify-only 消费，镜像钉死版本不设第二权威](07-golden-corpus-verify-only-consumer.md) | 2026-12-28 |
 | 08 | [重复性批量编辑必须幂等脚本化](08-edits-repeat-must-be-idempotent-scripts.md) | 2026-12-28 |
 | 09 | [测试计数与回执卫生——取原始行、写后必验](09-test-counts-and-receipt-hygiene.md)（计数口径已升格 tools/check-test-counts.mjs guard） | 2026-12-28 |
-| 10 | [回执 fixed-point 续期流——执行后再编辑计划面须收敛后提交](10-receipt-fixed-point-renewal-flow.md) | 2026-12-28 |
+| 10 | [回执 fixed-point 续期流——执行后再编辑计划面须收敛后提交](10-receipt-fixed-point-renewal-flow.md)（计数/哈希口径已升格 reusable prompt `docs/skills/common/plan-payload-fixed-point-prompt.md`，2026-12-29 WI37 裁决） | 2026-12-28 |
 | 11 | [deps/状态列措辞以 moon.mod×moon.pkg 实测为先——「声明未消费」≠「预留边未声明」](11-deps-cell-wording-follows-probed-declaration.md) | 2026-12-28 |
 | 12 | [审核证据取一手实测——上游面/上游语义/基线计数三类二手转述订正](12-evidence-must-be-probed-primary-source.md) | 2026-12-28 |
 | 13 | [日志日期组单调递减且同组连续——三振晋级 guard](13-log-date-groups-monotonic-with-guard.md)（已晋级 `tools/check-log-order.mjs`） | 2026-12-28 |
+| 14 | [canonical 序合同面禁用平台 sort——包内排序承载字节稳定合同](14-contract-order-faces-no-platform-sort.md) | 2026-12-29 |
+| 15 | [分歧表概括句须逐分支实证——「均为/无/全部」形断言先列全分支再落笔](15-divergence-table-claims-verify-per-branch.md) | 2026-12-29 |

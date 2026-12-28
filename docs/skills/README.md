@@ -51,6 +51,7 @@ Do not add broad business-scenario skills as replacements for owner docs. Promot
 | `common/code-refactor-discovery-prompt.md` | structural cleanup candidates need discovery | target area, owner docs, code | ranked refactor candidates |
 | `common/code-refactor-prompt.md` | behavior-preserving structural refactor is the task | target area, invariants, verification commands | safe refactor execution and proof |
 | `common/development-wisdom-gate-prompt.md` | AI self-check before declaring non-trivial output complete | current output, assumption inventory | challenged output, surfaced assumptions |
+| `common/plan-payload-fixed-point-prompt.md` | editing a plan after execution started, or writing/renewing receipt payload lines | plan file, delivered path set, `tools/commit-plan.mjs` | fixed-point receipt lines verified by `plan-status --check` + snapshot re-computation |
 
 ### frontend (optional — not installed)
 

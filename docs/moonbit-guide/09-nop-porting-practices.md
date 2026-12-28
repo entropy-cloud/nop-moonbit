@@ -114,3 +114,51 @@
 4. **先探后断**：Evidence 文档的时代结论（如「trait 不能作字段/参数」）在 /tmp 独立包 probe 实测后才写进 plan，过时结论当场钉废。
 
 **判定规则**：跨模块归属争议先证 shim 结构不可行，再取所有权移转，并把 pub face 变更当破坏性变更走 owner-doc 同步；不做「为兼容而兼容」的委托层。
+
+## 11. 合同面排序：包内排序承载 canonical 序 `[V]`
+
+平台 `Array::sort`/`sort_by` 是实现行为不是语言合同（wasm 轨存在确定性失效实例，Int32 移位计数静默取模 32 同族）；排序结果一旦进入指纹/canonical 序/哈希输入/字节稳定交换面，平台差异直接变成静默错值。
+
+- **先例面**：nop-stream `src/model/sortutil.mbt`（指纹 canonical 序）、nop-jq `sorted_keys`（键序合同）、nop-orm-model `stable_sort_by_rank`——各携包内插入排序 + 显式比较器。
+- 残余平台 `.sort()` 仅限非合同面（错误消息成员序、展示序、测试断言序）。
+- 完整判定规则与实证见 `docs/lessons/14-contract-order-faces-no-platform-sort.md`；现象记录 `docs/issues/ISS-0053-moon-array-sort-nondeterminism.md`（最小复现沉淀仍开放）。
+
+## 12. 「声明未消费」依赖：语义镜像与注入闭包是合法形态 `[V]`
+
+`moon.mod` 声明了某依赖而包级零 import，不等于声明错误。nop-engines-formats 22 module 实测 14 处「声明未消费」标记（WI32 逐包 grep 证成），合法形态两类：
+
+1. **语义镜像/预留边**：module 的语义契约由依赖类型承载（如错误域对齐 `nop-core` 错误模型），实现期尚未落到包级 import；README + module map 行显式标注「声明未消费——<理由>」即登记完成（lesson-11 族，措辞以 `moon.mod`×`moon.pkg` 实测为先）。
+2. **注入闭包**：上游接口类型作为注入参数的闭面出现在签名中，宿主/调用方接通后 import 才生效。
+
+**判定规则**：对账以包级 import 实测为准；差异用标记行登记而不是删声明或加伪 import。见 lesson-11 与 module map §6 标注口径。
+
+## 13. 跨包投影四模式 `[V]`
+
+nop-engines-formats 各 module 对上游 Java 实态的投影反复使用四种可复用模式：
+
+1. **注入一等闭包**：上游函数式接口（如 IEvalFunction）不翻译成 trait 继承树，投影为构造期注入的一等函数参数；宿主接通真实表达式引擎，内核测试用 stub 闭包离线承载。
+2. **语义镜像 struct**：跨包模板/模型面用字段逐一镜像的 struct 承载（含审计字段族），不透明 JSON 原样携带（`*_config` 文本面），不提前解析。
+3. **降级表 + 保真注记**：每个 module README 载保真/降级表，逐行登记宿主面/裁切面及理由；断言按 lesson-15 逐分支实证后落笔。
+4. **fail-closed 显式错误投影**：上游抛错路径全部投影为显式 suberror 变体（`E*` 构造全 labeled），不静默取默认值；无法判定的分支用显式错误而非宽松接受。
+
+**判定规则**：新 module 对上游实态建模时先查四模式是否有同形先例；同形复用先例形，不另发明承载方式。
+
+## 14. 本仓库实测语言陷阱速查（22 module 汇总）`[V]`
+
+ nop-engines-formats 22 module 开发中实测、`moon check --deny-warn` 驱动的陷阱清单（细节散见 `02-language/` 各篇「AI 常见错误」）：
+
+| 陷阱 | 正确形 |
+| --- | --- |
+| `try?` 已移除 | `expr catch { }` 后缀形 / `attempt` |
+| `not()`、`trim().to_string()`、`StringBuilder::new`、`Map::new`、`Int64::from_int`、`loop {}` 均 deprecated | `!`；`trim().to_owned()`；`StringBuilder::new()`→构造函数形按编译器提示；`Map([])`/`Map::from_array`；`Int` 位宽转换显式写；`while true` + `nobreak` 补循环值型 |
+| Int32 移位计数静默取模 32 | 显式守卫循环界；合同面位移加界测试（§11 同族） |
+| `guard`/`alias`/`virtual` 是保留字 | 字段/标识符改名（`is_virtual` 形） |
+| 跨包 impl 只读 trait 不可行 | `pub(open) trait` 承载跨包 impl；只读 suberror 外部不可 raise（§5） |
+| error enum 非 suberror 不可 raise | 错误类型声明为 `suberror` |
+| catch 臂不支持类型标注 | 后缀 `catch` 形 + 包内收敛；`Result` 出口触发 `result_error_return` lint → 主面 `T raise E`、测试面 Outcome enum |
+| `#derive(...)` 独立占行 | `#derive(Eq, Debug)` 写在自己一行 |
+| struct `mut` 字段在 deny-warn 下有 liveness 要求 | 单元素 `Array` cell 承载可变面（先例族）；全字段覆盖时去 `..spread` 直写 |
+| Float 是 f32、无位运算/bitcast | 数值合同用 `Double`；浮点指数累加逐步施加 + 饱和钳（nop-datav `num_from_token` 先例，Int32 回绕双修） |
+| `1e308` 量级每步运算产生舍入漂移 | 边界值断言避免依赖跨步累加的位级恒等；饱和/分段处理超界指数 |
+
+判定前置：任何陷阱面先用 `moon check --deny-warn` 最小包 probe 实测再写进规范（lesson-05；`docs/architecture/moonbit-dev-guide.md` G 系列为速查权威）。

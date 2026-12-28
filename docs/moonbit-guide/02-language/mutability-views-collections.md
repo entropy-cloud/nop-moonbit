@@ -77,6 +77,7 @@ test "mutability" {
 | 假设 `Array` 赋值是拷贝 | 它是引用；需要拷贝用 `copy()`/`to_owned()` |
 | `s[0] == some_char` | `s.get_char(0) == Some(some_char)`（G15） |
 | `Map` 缺 key 用 `m[k]` | `m.get(k)`（G11） |
+| 合同面（指纹/canonical 序/哈希输入）依赖平台 `Array::sort` | 包内插入排序 + 显式比较器：平台 sort 是实现行为非语言合同（wasm 轨确定性失效实例在案）`[V]`；先例 nop-stream `sortutil` / nop-jq `sorted_keys`，规则见 `docs/lessons/14-contract-order-faces-no-platform-sort.md` |
 
 ## 5. 性能直觉
 
