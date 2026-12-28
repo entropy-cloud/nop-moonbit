@@ -55,7 +55,7 @@ audit-rounds: 0
 - [x] WI21 `nop-ioc`：显式注册表 DI/bean 容器、作用域/生命周期与 meta 表（无运行期反射） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/02-no-reflection.md`; Deliverable: `modules/nop-ioc/`; deps: WI13, WI20)
 - [x] WI22 `nop-config`：配置源/组合覆盖/profile/动态配置及变更应用 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-config/`; deps: WI20, nop-first-batch WI4)——YAML 合并键/1.1 布尔在语料中零使用（watch-only，见 `docs/architecture/nop-compatibility-scope.md` §4.4 统计结论），不设开工前探针约束
 - [x] WI23 `nop-plugin`：插件定义、六态状态机、coeffect 与热更新边界 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-plugin/`; deps: WI21, WI20, nop-first-batch WI7)
-- [ ] WI24 `nop-boot`：启动/模块装配/生命周期 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-boot/`; deps: WI21, WI22, WI23, WI20)
+- [x] WI24 `nop-boot`：启动/模块装配/生命周期 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.2; Evidence: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: `modules/nop-boot/`; deps: WI21, WI22, WI23, WI20)
 
 ### M6 — 集成、审核与修复
 
