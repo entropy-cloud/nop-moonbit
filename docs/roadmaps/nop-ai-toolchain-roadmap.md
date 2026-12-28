@@ -20,7 +20,7 @@ audit-rounds: 0
 ### M2 — 代码索引与 AI 契约
 
 - [x] WI5 `nop-code`：多语言代码索引/执行流/图分析 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`; Deliverable: `modules/nop-code/`; deps: nop-first-batch WI4, nop-kernel-runtime WI5)
-- [ ] WI6 `nop-ai`：AI gateway failover/渠道选择/流式切换策略、agent DSL、tool/MCP 契约、RAG 数据模型（LLM HTTP 属宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`, `docs/moonbit-guide/05-nop-platform/remaining-modules.md`; Deliverable: `modules/nop-ai/`; deps: nop-kernel-runtime WI1, nop-first-batch WI14)
+- [x] WI6 `nop-ai`：AI gateway failover/渠道选择/流式切换策略、agent DSL、tool/MCP 契约、RAG 数据模型（LLM HTTP 属宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Evidence: `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`, `docs/moonbit-guide/05-nop-platform/remaining-modules.md`; Deliverable: `modules/nop-ai/`; deps: nop-kernel-runtime WI1, nop-first-batch WI14)
 
 ### M3 — 集成、审核与修复
 
