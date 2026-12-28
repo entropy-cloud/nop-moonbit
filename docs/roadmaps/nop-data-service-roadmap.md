@@ -39,7 +39,7 @@ audit-rounds: 0
 
 ### M3 — 服务、权限与协议
 
-- [ ] WI9 `nop-biz`：BizModel/CrudBiz、service context、拦截器链与 action 调度 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.4; Evidence: `docs/moonbit-guide/05-nop-platform/service-framework.md`; Deliverable: `modules/nop-biz/`; deps: WI1, WI3, WI8, nop-kernel-runtime WI21)
+- [x] WI9 `nop-biz`：BizModel/CrudBiz、service context、拦截器链与 action 调度 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.4; Evidence: `docs/moonbit-guide/05-nop-platform/service-framework.md`; Deliverable: `modules/nop-biz/`; deps: WI1, WI3, WI8, nop-kernel-runtime WI21)
 - [ ] WI10 `nop-auth`：用户/角色/三层权限（操作/数据/路径）模型与判定 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.4; Evidence: `docs/moonbit-guide/05-nop-platform/service-framework.md`; Deliverable: `modules/nop-auth/`; deps: WI8, WI9)
 - [ ] WI11 `nop-rpc`：RPC 契约/DTO 消息编解码/服务代理模型（传输宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.4; Evidence: `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`, `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`; Deliverable: `modules/nop-rpc/`; deps: WI8, nop-kernel-runtime WI1)
 - [ ] WI19 dual-scheduler 进程隔离原型与上游调度器统一跟踪：moonback（core/async）与 postgres.mbt（standalone async）同进程互斥期间，交付 HTTP 进程 + DB 进程经 IPC/HTTP 桥接的隔离原型，并跟踪 postgres.mbt 迁 core/async 等上游统一进展；三条重开/关闭条件承袭 `docs/moonbit-guide/08-web-frameworks/11-closeout.md` §4 第 1 行（① postgres.mbt/pgpool 迁 core/async；② 上游官方跨调度器桥正式 API；③ MoonBit 可用 OS 线程隔离 + 显式通道移交且 postgres 官方认可） (Owner: `docs/moonbit-guide/08-web-frameworks/11-closeout.md` §2/§4; Deliverable: 进程隔离原型与上游调度器统一跟踪记录; deps: WI8, WI12)
