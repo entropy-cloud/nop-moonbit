@@ -49,7 +49,7 @@ skipped / rejected / withdrawn / cancelled / transferred
 | --- | --- |
 | 步骤状态字符串 | `enum StepStatus { Created; Waiting; Activated; Completed; ... }` |
 | 状态迁移 | `fn transition(status : StepStatus, action : WfAction) -> StepStatus raise WfError` |
-| 会签策略 | `enum SignPolicy { All; Any; Quorum(Int32); Weighted }` |
+| 会签策略 | 上游**无 SignPolicy enum**——`WfExecGroupType { none; or-group; and-group; seq-group; vote-group }` 五组型投影（ WI2 闭裁决 (b)；早期草拟的 SignPolicy 四值映射已被上游源码否定，见 §MoonBit 映射注记与 `modules/nop-wf/README` ） |
 | 投票 | `struct Vote { actor : String; weight : Int32; decision : Decision }` + 聚合函数 |
 | 委托/转办 | `struct Assignment { owner : String; delegate_ : String? }` + 纯函数 |
 | 超时升级 | `struct TimeoutPolicy { after_ms : Int64; action : WfAction }` + 计算函数 |
@@ -76,25 +76,16 @@ pub(all) struct Vote {
 }
 
 ///|
-pub(all) enum SignPolicy {
-  All
-  Any
-  Quorum(Int32)
-  Weighted
-}
+（本节早期草拟的 `SignPolicy { All; Any; Quorum; Weighted }` 四值映射已被
+上游源码否定——nop-wf 实态为 `WfExecGroupType` 五组型，投票判定为
+`ExecGroupSupport` 双阈值（passWeight 或 passPercent，缺省 0.5），成员
+取消/转办同时退出分子与分母，拒绝判定用最优可达比例。交付面见
+`modules/nop-wf/`（nop-engines-formats WI2 闭裁决 (b)）。
 
 ///|
-/// 完整片段已在独立 probe 中通过 `moon check --deny-warn` 与测试。
-pub fn is_step_done(policy : SignPolicy, votes : Array[Vote]) -> Bool {
-  match policy {
-    All => votes.all((v) => v.decision == Approve)
-    Any => votes.any((v) => v.decision == Approve)
-    Quorum(n) => votes.filter((v) => v.decision == Approve).length() >= n
-    Weighted => votes.fold(init=0, (acc, v) => acc + (if v.decision == Approve { v.weight } else { 0 })) > 0
-  }
-}
-
-///|
+（勘误：下式 `60_000L << n` 为早期草拟，与上游源形差一次移位——nop-wf 交付实态
+为 `min(60_000 * (1 << min(failures-1, 12)), 3_600_000)`（首败 60s，WfTaskScanner:
+461/569；nop-engines-formats WI2 闭裁决 (d)）。
 pub fn backoff_ms(attempt : Int32) -> Int64 {
   let n = if attempt > 10 { 10 } else { attempt }
   let value : Int64 = 60_000L << n

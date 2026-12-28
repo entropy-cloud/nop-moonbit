@@ -27,7 +27,7 @@ audit-rounds: 0
 
 - 2026-12-28 · WI9 修复（lead 消费 WI8 报告 findings，复审 #a3f19c42 pass）：F-1——map §6.5 nop-job/nop-batch/nop-tcc 三行补「声明未消费——」标注（各模块理由，L126 口径一致，grep 三行全标）；F-2——nop-retry README 补「契约来源」ISS-0045 钉节（nop-wf 同形，7/7 同级一致恢复）；F-3/F-4 按报告登记处理。受影响门禁复跑 exit 0（doc 三检+log-order）。复盘候选（同级 README 结构 parity 检查）留 roadmap 复盘 WI。
 
-- [ ] WI9 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI8)
+- [x] WI9 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI8)
 - [ ] WI10 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI9)
 - [ ] WI11 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 
