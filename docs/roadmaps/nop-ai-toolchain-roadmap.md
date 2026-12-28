@@ -25,8 +25,9 @@ audit-rounds: 0
 ### M3 — 集成、审核与修复
 
 - [x] WI7 工具链竖切片集成示例：code 索引 → jq 转换 → ai 契约模型的离线链路 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Deliverable: `examples/nop-ai-toolchain/`; deps: WI1, WI2, WI3, WI4, WI5, WI6)
-- [ ] WI8 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
+- [x] WI8 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
 - [ ] WI9 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 6 个 module、工具链集成示例、测试与文档，检查协议/AI 契约保真、宿主边界、值/错误单一谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI8)
+- 2026-12-28：WI8 依赖对账（wi8-recon-auditor 冷启动独立，非本 roadmap 任一 WI 执行者/前审者、非 lead；报告 docs/audits/2026/2026-12-28-1900-wi8-ai-toolchain-deps-reconciliation.md）7 面（6 module + examples/nop-ai-toolchain）moon.mod×moon.pkg×@alias 使用机械对账：✅5 / ⚠️1；边级偏差 1 = nop-codec→core 声明未消费且规划行「—」漏记（报告冻结）；已裁决标注行 4（http/duckdb/code/ai）+ jq 双边实消费三方一致复核在位；示例 7 声明边全实消费、嵌套 workspace 同形先例；WI26 deps 列口径规则行对新行全部适用，README 披露收敛 4 处建议留后续文档轮。WI18 应用：§6.7 nop-codec deps 列行编辑（—→声明未消费预留边）落地；复审 3f7a9c21 pass（paste-ready 逐字一致、单行替换确认），WI8 载体结清。
 - [ ] WI10 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI9)
 - [ ] WI11 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI10)
 - [ ] WI12 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI11)
