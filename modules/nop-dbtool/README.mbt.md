@@ -22,11 +22,13 @@ OrmDbDiffer.java:665L。
 | --- | --- | --- |
 | `meta` | DataBaseMeta 封闭容器 + 私有 DbProbe trait + 名字归一 | DataBaseMeta.java / TableSchemaMeta.java / JdbcMetaDiscovery.java（宿主） |
 | `sync` | compare（复用 WI3 diff_models）+ sync_ddl（OrmDbDiffer 档序覆写） | OrmModelDiffer.java / OrmDbDiffer.java |
+| `migration` | WI3 迁移面：gen-migration 差分 / migration.xml 模型+serializer / version comparator / migrate-plan-validate 三命令语义 / `nop.db.migration.*` 15 键（复用 nop-config 拒绝面）/ 历史表投影 / 失败码映射 / §b.2 `cli.migrate.h2` 通道契约决策面 | MigrationChangeGenerator.java / ColumnRenamePairing.java / MigrationVersionComparator.java / DbMigrationModel.java / CliDbMigration{Migrate,Plan,Validate}Command.java / AbstractDbMigrationCommand.java / DbMigrationOptions.java / DbMigrationExitCodes.java / MigrationEntryConfig.java L52–L65 / MigrationLedgerModel.java / NopDbMigrationHistory.java / drivers/cli/db-migration.md §b.2（详见 `src/migration/README.mbt.md`） |
 
-依赖：`nop-core`（value_eq/Value——defaultValue 比较）、`nop-eql`（Dialect/
-quote_ident）、`nop-orm-model`（struct 复用 + diff/emit 面）。`nop-dao` **不 import**
+依赖：`nop-core`（value_eq/Value——defaultValue 比较）、`nop-config`（source 包
+拒绝面复用——WI3 配置键接线，additive import）、`nop-eql`（Dialect/quote_ident）、
+`nop-orm-model`（struct 复用 + diff/emit 面）。`nop-dao` **不 import**
 （Driver trait 不承载元数据探测——声明未消费，预留边，WI13 对账实测登记；
-WI8/WI3⑤ 先例）。
+WI8/WI3⑤ 先例）。`nop-orm-model` **不反向依赖** dbtool（WI3 落位裁决，closed）。
 
 ## 复用摘要（Closed Adjudication ①③）
 
@@ -57,7 +59,7 @@ WI8/WI3⑤ 先例）。
 
 ## 发布要件
 
-- INV ×2：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）。
-- README ×2：`src/meta/README.mbt.md`、`src/sync/README.mbt.md`。
-- `moon info` mbti ×2（pkg.generated.mbti）。
+- INV ×3：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）、migration INV-MV1~3/MG1~5/MM1~3/MC1~4/MD1~6/ML1~3/MH1~3（各文件头注）。
+- README ×3：`src/meta/README.mbt.md`、`src/sync/README.mbt.md`、`src/migration/README.mbt.md`。
+- `moon info` mbti ×3（pkg.generated.mbti）。
 - moon.work 第 37 member；四后端全绿；Nop 侧零触碰。
