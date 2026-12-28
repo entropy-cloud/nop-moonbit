@@ -1,0 +1,14 @@
+// nop-kernel-example/smokes — smoke faces consumed by the kernel slice:
+// serialization (JSON text -> Value -> config values) and xdefs (schema
+// parse + compile + instance validation with the check setup faces).
+
+import {
+  "entropy-cloud/nop-config/source",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-serialization/json",
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-validate/error" @validate,
+  "entropy-cloud/nop-xdefs/check",
+  "entropy-cloud/nop-xdefs/model",
+  "entropy-cloud/nop-xdefs/parse",
+}

@@ -1,0 +1,12 @@
+members = [
+  ".",
+  "../../modules/nop-core",
+  "../../modules/nop-config",
+  "../../modules/nop-ioc",
+  "../../modules/nop-plugin",
+  "../../modules/nop-serialization",
+  "../../modules/nop-state-machine",
+  "../../modules/nop-validate",
+  "../../modules/nop-xdefs",
+  "../../modules/nop-boot",
+]

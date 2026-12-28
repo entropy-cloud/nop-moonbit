@@ -1,0 +1,15 @@
+// nop-kernel-example/kernel — vertical slice: nop-boot startup_sequence
+// driving config -> ioc registry -> plugin lifecycle -> app-ready.
+
+import {
+  "entropy-cloud/nop-boot/app",
+  "entropy-cloud/nop-config/source",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-ioc/meta",
+  "entropy-cloud/nop-ioc/registry",
+  "entropy-cloud/nop-kernel-example/smokes",
+}
+
+import {
+  "entropy-cloud/nop-plugin/sm" @plugin,
+} for "test"
