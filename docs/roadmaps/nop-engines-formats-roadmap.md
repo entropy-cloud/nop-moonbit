@@ -22,7 +22,11 @@ audit-rounds: 0
 
 ### M2 — 阶段审核与修复（规则、流程与任务引擎）
 
-- [ ] WI8 独立深度审核（阶段 1：M1 的 7 个引擎 module）：冷启动独立审计者（非本 roadmap 执行者）复核 `nop-rule`/`nop-wf`/`nop-task`/`nop-job`/`nop-batch`/`nop-retry`/`nop-tcc`，检查 Nop 引擎语义保真、宿主边界、状态机/表达式契约、测试/验证真实性与四后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
+- [x] WI8 独立深度审核（阶段 1：M1 的 7 个引擎 module）：冷启动独立审计者（非本 roadmap 执行者）复核 `nop-rule`/`nop-wf`/`nop-task`/`nop-job`/`nop-batch`/`nop-retry`/`nop-tcc`，检查 Nop 引擎语义保真、宿主边界、状态机/表达式契约、测试/验证真实性与四后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
+- 2026-12-28 · WI8 阶段 1 深度审核 pass-with-findings（nef8-deep-auditor 冷启动独立，异于 nef1-nef7 全部角色，HEAD bd282b5，报告 docs/audits/2026/2026-12-28-3400-wi8-engines-formats-stage1-deep-audit.md）：7 module 全量复核 + wf/tcc 深抽全 pass；门禁实跑全绿（1501/1462=1458+4/1464/1506=1504+2、counts/receipt-format/plan-status delivery-ready ×7/age-docs 三检/log-order exit 0）；机械 per-module 计数 25/28/34/13/35/13/27 逐条吻合；findings P2 ×2（F-1 map §6.5 job/batch/tcc nop-core 声明未消费未标 L126 口径；F-2 nop-retry README 缺 ISS-0045 钉节——7 中唯一）、P3 ×2（F-3 WI4 plan 任务行 exec 7→8 陈旧登记不修；F-4 复盘预扫无 dead code、lesson 候选均 dedup 至 lesson 12 不晋级）；报告冻结。
+
+- 2026-12-28 · WI9 修复（lead 消费 WI8 报告 findings，复审 #a3f19c42 pass）：F-1——map §6.5 nop-job/nop-batch/nop-tcc 三行补「声明未消费——」标注（各模块理由，L126 口径一致，grep 三行全标）；F-2——nop-retry README 补「契约来源」ISS-0045 钉节（nop-wf 同形，7/7 同级一致恢复）；F-3/F-4 按报告登记处理。受影响门禁复跑 exit 0（doc 三检+log-order）。复盘候选（同级 README 结构 parity 检查）留 roadmap 复盘 WI。
+
 - [ ] WI9 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI8)
 - [ ] WI10 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI9)
 - [ ] WI11 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)

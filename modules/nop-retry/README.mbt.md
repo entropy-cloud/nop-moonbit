@@ -52,3 +52,10 @@ next-delay 纯计算 + 同步 attempt 循环投影（闭裁决 (d)/(f)）。
 labeled 偏差：`exec.run` 的 action 取 `() -> Result[T, E]` 形（typed
 raise 闭包错误捕获无法以 E 形回收——WI4/WI24 先例族；Result 即上游
 Throwable→错误三元组落账投影）。
+
+## 契约来源（上游只读探针锚，path@commit 钉定，ISS-0045）
+
+- `nop-retry/`（9 子模块 72 java：api 19/engine 26/dao 14/service 9/web 2/app 1/codegen 1）@ `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`（实测 HEAD 祖先，merge-base --is-ancestor OK）：
+  - `_NopRetryPolicy.java`（PROP 字段梯，:45-78）；`_NopRetryDaoConstants.java`（BACKOFF_STRATEGY 常量）
+  - `RetryEngineImpl.java`（calculateNextTriggerTime :988-1007；handleExecutionFailure :852-871；isImmediateRetryPhase :513-521；deadline :490-495/:838）
+  - dao/service/web/app/codegen/scanner/store/dead-letter/callback = 宿主或后续（降级表）
