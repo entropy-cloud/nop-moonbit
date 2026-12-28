@@ -25,4 +25,5 @@ members = [
   "modules/nop-ioc",
   "modules/nop-config",
   "modules/nop-plugin",
+  "modules/nop-boot",
 ]
