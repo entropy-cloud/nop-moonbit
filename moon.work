@@ -40,4 +40,5 @@ members = [
   "modules/nop-auth",
   "modules/nop-rpc",
   "modules/nop-rule",
+  "modules/nop-wf",
 ]
