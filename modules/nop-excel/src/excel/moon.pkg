@@ -1,0 +1,33 @@
+// Excel pure-logic bounded subset, single package src/excel (Closed
+// Adjudication package closure: 评审收口单包). Portable face (Closed
+// Adjudication (a)):
+// - cellref.mbt: ExcelCellRef.parse / CellReferenceHelper
+//   convertNumToColString / convertColStringToIndex /
+//   parsePositionABString + CellPosition/CellRange as package-native
+//   structs (upstream util/ExcelCellRef.java L14/L73; deps io.nop.core
+//   CellPosition/CellRange projected in-package, not declared).
+// - units.mbt: EMU/pixel/point conversions (upstream util/UnitsHelper.java
+//   L97/L117 subset; the 299-line file is not carried whole).
+// - fontwidth.mbt: registered-font width lookup with default
+//   DEFAULT_CHARACTER_WIDTH_IN_PT=6.5 (upstream util/ExcelFontWidth.java
+//   L22/L26; ExcelFont dependency closed into a key struct).
+// - builtin_formats.mbt: builtin format id↔format-string closed table
+//   (upstream format/BuiltinFormats.java L64/L68/L111/L125).
+// - date.mbt: date-pattern recognition (isADateFormat /
+//   isInternalDateFormat) + serial-date↔civil-date arithmetic with the
+//   1900 leap-bug compatibility semantics (upstream
+//   format/ExcelDateHelper.java L39-62/L73/L151 subset of the 712-line
+//   file; locale/timezone injection excluded).
+// - error_value.mbt: ExcelErrorValue enum face (upstream
+//   model/constants/ExcelErrorValue.java).
+// - constants.mbt: ExcelConstants pure-constant face (upstream
+//   ExcelConstants.java L39).
+// - errors.mbt: ExcelErrors error-code face (upstream ExcelErrors.java).
+// Host majority excluded (Closed Adjudication (b)/(d)): imp/, chart/,
+// renderer/, print/, resolver/, model/_gen, ExcelFormatHelper,
+// ExcelDataValidationHelper, ExcelModelHelper, MultiLineConfigParser,
+// xlsx zip/XML IO, POI runtime.
+// Zero import (Closed Adjudication (c)): the module's declared
+// nop-core/nop-record deps are consumed nowhere — WI11
+// 「声明未消费」 registration (reviewer grep-proven zero nop.record hits
+// upstream; nop-core CellPosition/CellRange projected in-package).

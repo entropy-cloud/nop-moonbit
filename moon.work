@@ -55,4 +55,5 @@ members = [
   "modules/nop-credential",
   "modules/nop-record",
   "modules/nop-record-codec",
+  "modules/nop-excel",
 ]
