@@ -1,0 +1,58 @@
+// SVG pure-logic bounded subset, single package src/svg (Closed Adjudication
+// package closure: 评审收口单包). Portable face (Closed Adjudication (a)):
+// - reader.mbt: NormalizingReader line-break normalization (\r\n -> \n,
+//   \r -> \n, L31) + the AbstractParser shared face (skipSpaces/
+//   skipCommaSpaces/skipCommaSpaces2 L344-372 + the 9-digit mantissa float
+//   scanner L383-475 with buildFloat mantissa/exponent semantics, pow10
+//   rounding incl. the mant >= 2^26 round-up). No io.nop import — the
+//   upstream nop-api/common exception + IoHelper ride nop-core and are
+//   mirrored by the SvgError face.
+// - errors.mbt: SVGErrors error-code face (SVGErrors.java L14: ARG_LINE/
+//   ARG_COL/ARG_CUR/ARG_EXPECTED args + 5 parse/matrix codes + 2 additional
+//   codes; ErrorCode.define mechanism = host -> enum face projection with
+//   code strings verbatim, nop-excel precedent).
+// - matrix.mbt: SVGTransform math core as a package-native 2x3 Matrix struct
+//   (a,b,c,d,e,f) — rotate L108 (degrees, toRadians), rotate(theta, cx, cy),
+//   translate L123, scale, skewX/skewY (getShearInstance tan(rad) form),
+//   flipX/flipY, rotateFromVector (atan2), multiply/concatenate (AWT
+//   concatenate semantics: the appended matrix is applied FIRST, then the
+//   accumulated one), invert (AffineTransform.invert determinant formula ->
+//   ERR_SVG_MATRIX_INVERT_FAIL on det==0). NOT AWT AffineTransform — own
+//   value type (Closed Adjudication (a): AWT carrier face = host).
+// - transform_parser.mbt: SVGTransformParser (471L, zero io.nop import)
+//   mirrored verbatim: matrix/rotate(single + center form)/translate(single +
+//   single-ty default 0 form)/scale(single + sy default sx form)/skewX/skewY
+//   word-spelling with expected-char reports + skipTransform recovery, ws/
+//   comma separators, TransformListHandler callback face (TransformListHandler
+//  .java L29, default methods -> trait with required methods) + the
+//   TransformCollector handler that mirrors SVGTransform accumulation.
+// - path_parser.mbt: SVGPathParser (960L) mirrored verbatim: M/m L/l H/h V/v
+//   C/c S/s Q/q T/t A/a Z/z loop, implicit command repetition via
+//   skipCommaSpaces2 expectNumber, relative/absolute event pairs, arc flag
+//   parsing restricted to '0'/'1', trailing-garbage ERR_SVG_PARSE_PATH_NOT_END,
+//   PathHandler callback face (AWTPathProducer event face — the producer's
+//   java.awt.geom body is host, its event contract is the portable face).
+// - path_data.mbt: minimal SVGPathData struct + PathDataBuilder collector
+//   mirroring AWTPathProducer current/center tracking (relative deltas,
+//   smooth-curve reflected controls cur*2-center, close-to-last-moveto) —
+//   SVGPath construction semantics reaching MoonBit via the parser face
+//   (SVGPath AWT Shape facade itself NOT ported, Closed Adjudication (b)).
+// - arc.mbt: SVGPath.computeArc L162 SVG-spec elliptical arc endpoint -> center
+//   parameter conversion (radii scaling guard, sign = laf==sfx ? -1 : 1,
+//   angleStart/angleExtent) + arcTo L117 degenerate guards (zero radii ->
+//   lineTo; identical endpoints -> omitted segment).
+// - path_iterator.mbt: ISVGPathIterator (L34) projected as a callback-closure
+//   trait — SEG_MOVETO..SEG_CLOSE = 0..4, SEG_ARCTO = 4321, deliberately NOT
+//   extending PathIterator (upstream L30 comment); PathDataIterator over
+//   SVGPathData + to_svg_string roundtrip (SVGPath.toSVGString form).
+// Host excluded with zero transcription (Closed Adjudication (b)/(d)):
+// ext/SVGTransformExtension (XXmlNode DOM), parse/AWTPathProducer
+// (java.awt.geom Path2D), model/SVGPath (java.awt.Shape facade), XML
+// serialization, rendering.
+// Zero import (Closed Adjudication (c)): upstream pom declares only nop-core;
+// the closed face touches no nop API — this package imports only
+// moonbitlang/core/math (acos/PI for the arc + matrix faces); the declared
+// nop-core dep is consumed nowhere — WI11 「声明未消费」 registration.
+import {
+  "moonbitlang/core/math",
+}
