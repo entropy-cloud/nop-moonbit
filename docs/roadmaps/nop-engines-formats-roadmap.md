@@ -23,6 +23,9 @@ audit-rounds: 0
 ### M2 — 阶段审核与修复（规则、流程与任务引擎）
 
 - [x] WI8 独立深度审核（阶段 1：M1 的 7 个引擎 module）：冷启动独立审计者（非本 roadmap 执行者）复核 `nop-rule`/`nop-wf`/`nop-task`/`nop-job`/`nop-batch`/`nop-retry`/`nop-tcc`，检查 Nop 引擎语义保真、宿主边界、状态机/表达式契约、测试/验证真实性与四后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
+| 2026-12-29 | WI21 | nef21-open-auditor（冷启动独立；非 nef19/nef1-nef18/其它 roadmap 审计者/lead） | d68f986 | needs revision — P1 ×1（F-1 WI20 回执「F-3→datav 降级表登记注记」未落地，d68f986 零 datav README 触碰、grep NaN 零命中，carrier WI22+回执勘误）、P2 ×3（F-2 credential W11 创建路径归属裁定切宿主矛盾+错误闭面缺 ADMIN_REQUIRED/OWNER_NOT_ALLOWED 两码；F-3 datav JSON 解析器代理对不合并/指数 Int32 溢出可挂起/接受非法 JSON 未登记未测试；F-4 WI31 checklist 硬行只存散文无载体）、P3 ×1（F-5 nop-sys map 行缺 WI12 收尾标记=lesson-11 族第四实例）；跨会话污染零（13 commit 触碰面全对账）；门禁实跑全绿 1672/1633=1629+4/1635/1677=1675+2 · docs/audits/2026/2026-12-29-0200-wi21-engines-formats-stage2-open-audit.md |
+| 2026-12-29 | WI22 | lead（消费 WI21 报告；复审归 nef21-open-auditor） | 工作树 | F-1 落地：datav 降级表补 NaN fail-silent 登记行（WI20 回执不实——勘误在案）+JSON 解析器三分歧接受面登记（代理对/Int32 指数回绕理论挂起面/前导零与裸控制字符——ISS-0053 族新实例登记）；F-2 落地：credential README 明示裁切行（ADMIN_REQUIRED/OWNER_NOT_ALLOWED 两码未入闭面+W11 创建路径归属强制切宿主编排+零生产者原因——「闭面」表述勘误）；F-4 落地：WI31 文本写入复盘 checklist 硬行四条+carry-over 候选合并裁决面；F-5 落地：nop-sys 行补 WI12 收尾标记（lesson-11 族第四实例闭合）；受影响门禁复跑 exit 0（doc 三检）。复审待附 |
+
 | 2026-12-29 | WI19 | nef19-deep-auditor（冷启动独立，非 nef1-nef18 任一角色/非 lead） | dfef487 | pass-with-findings — P2 ×1（F-1 map §6.5 nop-sys 行缺已交付 cell+declared-unconsumed 标记，carrier WI20）、P3 ×3（guide 指针不对称 F-2/datav NaN fail-silent F-3/复盘裁决 F-4：无 dead code；SHA-256 双实现有据复制；sibling-parity/交付窗口 map 行同步晋 WI31 checklist 硬行 lesson-11 族三振）；门禁全量实跑：check/fmt exit 0，test --target all wasm 1672·wasm-gc 1633=1629+4·js 1635·native 1677=1675+2，计数 346=14 module 逐条吻合，14 plan delivery-ready · docs/audits/2026/2026-12-29-0100-wi19-engines-formats-stage2-deep-audit.md |
 | 2026-12-29 | WI20 | lead（消费 WI19 报告） | 工作树 | F-1 修齐：map §6.5 nop-sys 行补「已交付」cell（serial+sysm 两包 32 测试摘要）+「声明未消费」标记（同侪形，WI11 口径）——lesson-11 族三振落 checklist（WI31 承接）；F-2/F-3/F-4 按报告 carrier 登记（F-2→WI31 裁决、F-3→datav 降级表登记注记、F-4 登记不修）。受影响门禁复跑 exit 0（doc 三检） |
 
@@ -52,7 +55,7 @@ audit-rounds: 0
 
 - [x] WI19 独立深度审核（阶段 2：累计 14 个 module，规则/流程/任务 7 + 平台复用/数据 7）：冷启动独立审计者（非本 roadmap 执行者）全量复核规则/流程/任务引擎与平台复用/数据引擎两组交付，检查 Nop 语义保真、宿主边界、跨模块契约、四后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI12, WI13, WI14, WI15, WI16, WI17, WI18)
 - [x] WI20 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI19)
-- [ ] WI21 独立开放式审核（阶段 2）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI20)
+- [x] WI21 独立开放式审核（阶段 2）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI20)
 - [ ] WI22 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI21)
 
 ### M5 — 文档与格式
@@ -68,7 +71,7 @@ audit-rounds: 0
 
 ### M6 — 集成、审核与修复
 
-- [ ] WI31 报表竖切片集成示例：rule 判定 → record 组装 → excel/PDF 输出 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5–§6.6; Deliverable: `examples/nop-report/`; deps: WI1, WI23, WI25, WI30)
+- [ ] WI31 报表竖切片集成示例：rule 判定 → record 组装 → excel/PDF 输出。**复盘 checklist 硬行（lesson-11 族三振+四振晋级，WI19/WI21 载入）**：①交付窗口内 module map §6.5 行必须与 module README 同步（已交付 cell+声明未消费标记+WI 收尾标记，同侪形）；②同级 module README 结构 parity 检查（ISS-0045 钉节/降级表/关键发现）；③guide survey 文档交付指针对称性（remaining-modules 先例形）；④本 roadmap carry-over 候选合并裁决面：WI9 F-2（sibling-parity）、WI19 F-2（guide 指针不对称 F-2 原文）、WI21 F-4（本行） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5–§6.6; Deliverable: `examples/nop-report/`; deps: WI1, WI23, WI25, WI30)
 - [ ] WI32 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI10, WI11, WI12, WI13, WI14, WI15, WI16, WI17, WI18, WI19, WI20, WI21, WI22, WI23, WI24, WI25, WI26, WI27, WI28, WI29, WI30, WI31)
 - [ ] WI33 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 22 个 module、报表集成示例、测试与文档，检查 Nop 引擎/格式语义保真、宿主边界、跨模块契约、四后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI32)
 - [ ] WI34 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI33)

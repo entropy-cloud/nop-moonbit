@@ -81,6 +81,8 @@ Closed Adjudication (a)-(g)：模板元模型字段面 17 取 8 + service/ 下 2
 | report/ 全 7 类 + `_NopDatavReportDelivery.json`/`_NopDatavExportTask.json` | 不落（cron 调度/导出交付/通知/stuck 恢复运行时） | 宿主 |
 | 快照存储/读取服务、资源版本管理服务 | 不落（版本=快照行投影，见上文） | 宿主或后续 |
 | BigDecimal compareTo | 一致 Int64/Double 数值投影（Int64 超 2^53 精度有损） | 降级声明 |
+| NaN 数值（compare_alert_threshold） | 程序化 NaN fail-silent（num_cmp 双臂 false 归 0 判 eq）——包内不可达（手写 JSON 数字解析产不出 NaN），上游 BigDecimal 亦无 NaN | 登记不修（WI21 F-3 勘误落地） |
+| JSON 解析器与上游 JSON 库的接受面分歧 | ①代理对（\uD834\uDD1E）不合并；②指数累加 Int32（"1e99999999999" 回绕，abs_int(Int32::MIN) 保持负——理论挂起面）；③接受前导零与裸控制字符（上游拒绝）——全部为接受面放宽，无 fail-silent 值错误 | 分歧登记（WI21 F-3；负例测试留 datav 后续 WI 扩展） |
 | PanelComponentRegistry（运行时 bean） | 调用方传入注册组件类型集参数 | 投影声明 |
 | EWidgetOutOfBounds 的 ARG_CANVAS_WIDTH/HEIGHT 参数 | 并入错误消息文本 | 投影声明 |
 | ScreenThemeParser/ScreenThemeConfig（主题解析） | 不落（闭裁决 (g) 排除面） | 宿主或后续 |

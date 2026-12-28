@@ -71,6 +71,7 @@ CredentialError 十变体。
 | 服务编排（CredentialProviderImpl/CredentialMigrationSupportImpl/BizModel dao 写/归属不可变存量比对/加密写遍/setData(null) 明文边界） | 宿主（(e)） |
 | web/dao/app/service 机制面 | 宿主（web main java=0，app 仅 NopCredentialApplication 启动类） |
 | saveCredential 存量行归属不可变判定（ERR_CREDENTIAL_OWNERSHIP_IMMUTABLE） | 码入错误面，比对本体=宿主（依赖存量行读取，计划 (c) 载变体不载规则本体） |
+| ERR_CREDENTIAL_ADMIN_REQUIRED / ERR_CREDENTIAL_OWNER_NOT_ALLOWED（CredentialErrors L208/L222） | **两码未入十变体闭面**——W11 创建路径归属强制（admin-required 校验/owner 强制落登录用户）裁定切宿主编排（需 dao 行读写），与已移植注入式判定（can_see/check_grantable）不同层；EOwnerRequired/EOwnershipOwnership 零模块内生产者即此因 | 明示裁切（WI21 F-2 勘误落地；原「闭面」表述不准确，以本行为准） |
 | ERR_CREDENTIAL_OWNER_REQUIRED（user 级创建无登录态拒绝） | 码入错误面；创建路径用户/owner 强制规则本体=宿主编排（注入 hasLogin 已可在宿主组装） |
 | ErrorCode .param() 参数机制 | 消息文本载荷折叠（README/错误注释载逐变体映射） |
 | TestResult Timestamp | epoch-millis Int64? 投影 |
