@@ -23,12 +23,10 @@ BASE64_FORM 双模式 header/body 组装纯函数、下载断点续传决策表�
   I/O 全注入：`Fs`（read/write/append/delete/rename/exists/size）、`HttpSend`（sidecar
   文本探测）、`Hasher`（sha256/sha1 hex 摘要）三 trait。
 
-依赖：`moon.mod` 声明 `entropy-cloud/nop-core@0.1.0` + `entropy-cloud/nop-codec@0.1.0`
-（评审裁决 ⑤：hex 复用 nop-codec/prims——`normalize_hex` 的 base64→hex 落地走
-`hex_encode` + 包内 base64 纯解码）。**与 owner doc 行偏差登记**：owner
-`docs/architecture/nop-moonbit-module-map.md` §6.7 nop-http 行声明依赖
-`nop-core`+`nop-serialization`；实际裁决为 `nop-core`+`nop-codec`（本协议面无序列化需求、
-有 hex 需求；nop-core 声明为错误模型对齐预留，当前两包零 nop-core import）。
+依赖：`moon.mod` 声明 `entropy-cloud/nop-core@0.1.0` + `entropy-cloud/nop-codec@0.1.0`。
+**依赖与偏差权威对账点** = `docs/architecture/nop-moonbit-module-map.md` §6.7 nop-http 行
+标注（WI26 deps 列口径；WI2 偏差裁决登记在 map 行，本 README 不复述理由）。落地形态：
+`normalize_hex` 的 base64→hex 走 `@prims.hex_encode`（评审裁决 ⑤）+ 包内 base64 纯解码。
 
 ## 契约来源与保真/降级表
 

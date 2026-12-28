@@ -143,6 +143,7 @@ target/
 | `test_unqualified_package` | 黑盒测试没写 `@pkg.` | 限定公共符号（G3） |
 | `Parsing error: unexpected token for` | `for "test"` 写进了 import 块内部 | 移到 `}` 之后 |
 | `paths must name exactly changed...` | 构建/交付路径不一致 | 见对应工具说明 |
+| `moon test -p contract` 计数/验证与预期不符 | `-p` 是前缀匹配：裸短名命中任意路径以它结尾/开头的包（如 `nop-cache/contract`） | 包级计数与验证一律用全限定名 `moon test -p <owner>/<module>/<pkg>`（`-p entropy-cloud/nop-ai/contract`） |
 | 旧项目 `moon.mod.json` | legacy JSON 清单 | `moon fmt` 迁移到 `moon.mod`/`moon.pkg` |
 
 ## 9. Maven / pnpm 对照

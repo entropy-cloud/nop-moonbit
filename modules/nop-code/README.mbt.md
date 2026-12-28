@@ -38,7 +38,7 @@
 | 字节码分析 | 不落（nop-bytecode 域低优先） | ⬇ 降级声明 |
 | IDE/LSP 级索引、持久 scope 表 | 不落（最小即建即弃作用域面） | ⬇ Deferred |
 
-**依赖披露（WI26 声明未消费口径）**：`nop-core` 为 moon.mod 声明导入、包级零消费（两包均未消费其面，保留 module 图谱行一致性）。`nop-xlang`（Expr AST 面）、`nop-xpl/parse`（解析面）、`nop-graph/{core,algo}`（图与算法面）均为实消费。
+**依赖披露**：权威对账点 = `docs/architecture/nop-moonbit-module-map.md` §6.7 nop-code 行标注（WI26 声明未消费口径）。落地形态：`nop-core` 为 moon.mod 声明导入、包级零消费；`nop-xlang`（Expr AST 面）、`nop-xpl/parse`（解析面）、`nop-graph/{core,algo}`（图与算法面）为实消费。
 
 **遮蔽面注记**：`Expr` 13 构造子封闭集无 let 类绑定构造 → 变量遮蔽不可行使；全部 `EVar` 为自由变量引用（`resolved=true`，对齐 nop-xlang eval 的 Env 自由变量语义）——A2「最小作用域」落为即建即弃、不建持久 scope 表。
 

@@ -2,6 +2,7 @@
 
 > 何时读我：要复用/移植 Nop 的 AI agent 能力、tree-sitter 运行时、lint/refactor/code-index 工具，或判断哪些工具适合用 MoonBit 重写时。
 > 证据：`~/app/nop-entropy/docs-for-ai/01-repo-map/module-groups.md`、`03-modules/{nop-ai,nop-treesitter,nop-code,nop-git}.md`、源码目录。`[S]` 官方文档/源码。
+> 已交付实现：本文上游研究面中 jq/code/ai 的可移植核心已落 `modules/nop-{jq,code,ai}`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.7）。
 
 ## 1. 地图
 

@@ -2,6 +2,7 @@
 
 > 何时读我：要理解 Nop 的网络层、实现文件上传下载与断点续传、接入 MQTT 设备、或判断哪些协议逻辑能移植到 MoonBit 时。
 > 证据：`~/app/nop-entropy/nop-network/` 源码结构、`~/app/nop-entropy/docs-for-ai/03-modules/nop-network.md`。`[S]` 源码/官方文档。
+> 已交付实现：本文上游研究面中 HTTP 协议模型/断点续传语义与字节级 codec 已落 `modules/nop-{http,codec}`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.7）。
 
 ## 1. 模块地图
 

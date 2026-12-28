@@ -122,6 +122,7 @@ pub fn[T : Eq] contains(xs : ArrayView[T], target : T) -> Bool {
 | `a[i]` 假设安全 | `a.get(i)`（G11） |
 | `#derive(Show)` 调试 | `#derive(Debug)`（G12） |
 | `{}` 当空 Map | `Map([])`（G26） |
+| struct 取名 `Unit`/`Parser` 等高频名 | 避开内建类型名：同包 `struct Unit` 遮蔽内建 void 型 → 级联类型错（改名如 `CodeUnit`） |
 
 ## 8. 决策清单
 

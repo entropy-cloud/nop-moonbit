@@ -62,9 +62,8 @@ Java 侧零 CSV/Parquet 解析实现。
 | Parquet 解析面 | 未落地 | **显式降级（评审 REQUIRED ① 裁决钉定）**：上游 `readParquet` 即引擎 `read_parquet()` 宿主调用，无 Java 侧解析可移植锚；自研最小 reader 为纯综合面，工作量与剩余 ~65 WI 预算不成比例 → 本期不实现；处置 = 「引擎读取 Parquet 走宿主 DuckDB；MoonBit 侧 Parquet 解析降级登记（候选后续 WI，需先立可行域）」 |
 | `NopDuckDbErrors.java` / `NopDuckDbException.java` 错误码族 | `DuckDbError` / `ParseError` 有限枚举 | 投影（错误码机制 → MoonBit Result 错误枚举；错误分类面保留空标识符/不安全标识符/解析错误族） |
 
-**deps 偏差登记（评审 REQUIRED ⑤）**：owner doc module map §6.7 行 deps =
-`nop-core` + `nop-serialization`；本 module 实际仅 import `nop-core`（CSV/结果集/
-SQL 文本纯逻辑面无序列化需求），偏差登记不补 import（WI2 裁决⑤先例同形）。
+**deps 权威对账点** = `docs/architecture/nop-moonbit-module-map.md` §6.7 nop-duckdb 行
+标注（WI26 deps 列口径；实际仅 import `nop-core`，偏差裁决登记在 map 行，本 README 不复述理由）。
 
 **空白语义钉定**：CSV 未加引号字段逐字保留（不裁剪空白）；bool 闭合集仅小写
 `true`/`false`；歧义（列内混合类型/空列）→ string（TText）。

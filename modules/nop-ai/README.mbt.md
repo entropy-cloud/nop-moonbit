@@ -22,14 +22,11 @@ parameters JSON-Schema 形对象承载）；`gateway` 零包级 import。
 
 ## deps 偏差裁决登记（WI2/WI3/WI5 先例口径）
 
-module map §6.7 规划行依赖 `nop-core、nop-serialization、nop-xlang`。实测裁决（Draft
-Review Record 裁决 2）：契约 struct 的 JSON Schema 以普通 struct/`Value` 承载，JSON 编
-解码只在宿主 HTTP/传输边界发生，module 内零序列化需求 → **不 import nop-serialization**；
-agent DSL 已降级为 struct 契约面 → **不 import nop-xlang**。落地口径：
-
-- `nop-serialization`、`nop-xlang`：不 import（偏差裁决登记，非声明导入面）。
-- `nop-core`：唯一 import（moon.mod `entropy-cloud/nop-core@0.1.0`）；包级消费点仅
-  `contract` 的 `parameters : Map[String, Value]`；`gateway` 零包级消费（声明导入面）。
+**依赖与偏差权威对账点** = `docs/architecture/nop-moonbit-module-map.md` §6.7 nop-ai 行
+标注（WI26 deps 列口径；不 import nop-serialization/nop-xlang 的裁决登记在 map 行，本
+README 不复述理由）。落地形态：moon.mod 唯一 import `entropy-cloud/nop-core@0.1.0`，
+包级消费点仅 `contract` 的 `parameters : Map[String, Value]`（`gateway` 零包级消费，
+声明导入面）。
 
 ## 上游探针锚（path@commit，ISS-0045 形）
 

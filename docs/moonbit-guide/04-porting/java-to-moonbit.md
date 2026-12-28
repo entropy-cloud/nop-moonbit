@@ -88,6 +88,8 @@ Java 生态最不能直译的部分：
 | `instanceof` + 强转 | `match` on enum（穷尽检查） |
 | `Object` 万能类型 | 显式 `Value` enum（`Null/Bool/Int/Double/Str/…`） |
 
+策略/状态机/窗口类逻辑（Spring 调度线程 + 系统时钟 + 网络 I/O 深度耦合的，如熔断器、断点续传）按「纯逻辑 + port 注入」抽取：时间用 `now() -> Int64` 参数或注入函数、I/O 用 trait（`Fs`/`HttpSend`/`Hasher` 形）构造传入——核心决策面零 `async`/零宿主依赖，四后端离线可测；宿主实现只在组装点注入（nop-ai gateway 三态熔断+滑动窗口、nop-http 续传状态机先例）。
+
 ## 4. 泛型与 trait
 
 - Java 的 `interface` + 默认方法 → `trait` + 默认实现（MoonBit 的默认方法需要 `impl` 中写 `= _` 标记，详见 methods 文档）。
