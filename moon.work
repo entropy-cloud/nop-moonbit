@@ -41,4 +41,5 @@ members = [
   "modules/nop-rpc",
   "modules/nop-rule",
   "modules/nop-wf",
+  "modules/nop-task",
 ]

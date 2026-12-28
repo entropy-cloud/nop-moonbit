@@ -1,0 +1,3 @@
+// 图模式步骤 DAG 纯逻辑包：模型闭面 + fail-fast 校验 + 环检测/确定性拓扑序
+// + 三通道就绪集 + choose/if/selector 路由投影。纯算法包：无 mooncakes 依赖
+//（路由为纯数据面键匹配——decider/if 条件求值在 exec 包经 nop-xlang）。
