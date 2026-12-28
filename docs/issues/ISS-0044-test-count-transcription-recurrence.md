@@ -22,3 +22,7 @@ WI12 初稿回执再度虚称已订正计划/路线图面（实际两处替换�
 
 ## 追记 2（2026-12-28 WI14）
 同族工具卫生复发两例：①交付 diff 被源码行尾空格卡 pre-commit（`sed` 对该行静默未除——改用 python 字节级 ` \n`→`\n` 清洗后过）；②哈希变量文件混入 `new: ` 前缀文本污染 payload token（计划 8 pass 行全变 malformed）。规则补强：**任何写入计划的值须为纯 [0-9a-f]{64} 才落 token；写后 plan-status --check 必跑**。
+
+## 追记 5（2026-12-28 WI2 nop-http）
+第 4 例变体：**手工合成哈希尾段**——收口时 12 处 payload 令牌仅前 16 hex 取自工具输出、其余 48 位凭“续写”填充（与真值前缀同、尾段异）。commit-plan deliver() 的 snapshot 对账门拦截。规则 2 的「写后必验」对**令牌整体**适用：任何 64-hex 令牌必须整串复制自工具原始输出行（`cat` 原文），禁止部分复制+手写续段。本轮未造成假交付（门有效），升级至本 issue 记录。
+（注：本追记曾误落孤片文件 ISS-0044-count-transcription-recurrence.md（同 ID 双文件——ISS-0044 家族「一事实一面」违例的元实例，WI11 审核 F-1 抓获）；已并回本文件并删除孤片。追记 3/4 在 kernel-runtime roadmap Deep Audit Record 与 WI31 计划回执中可检索。）

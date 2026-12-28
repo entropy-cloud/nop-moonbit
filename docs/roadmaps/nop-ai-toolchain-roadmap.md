@@ -27,12 +27,14 @@ audit-rounds: 0
 - [x] WI7 工具链竖切片集成示例：code 索引 → jq 转换 → ai 契约模型的离线链路 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Deliverable: `examples/nop-ai-toolchain/`; deps: WI1, WI2, WI3, WI4, WI5, WI6)
 - [x] WI8 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
 - [x] WI9 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 6 个 module、工具链集成示例、测试与文档，检查协议/AI 契约保真、宿主边界、值/错误单一谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI8)
+
+
 - 2026-12-28：WI9 最终深度审核（wi9at-deep-auditor 冷启动独立，非本 roadmap 执行者/前审者、非 lead、非前 roadmap 审计者，HEAD 7d9344f；报告 docs/audits/2026/2026-12-28-2000-wi9-ai-toolchain-final-deep-audit.md）findings=items: P2 1 + P3 1（F-1 module map §6.7 nop-codec 行状态列未随交付同步——缺已提升段与 13 测试计数 → WI10；F-2 roadmap Current Baseline 现时态叙述与已交付态矛盾（WI27 F-3 同族新实例）→ WI10）；verdict pass-with-findings（P0 0 / P1 0）；门禁独立实跑全绿逐位合基线（check/check-all/fmt/test-all wasm 1200、wasm-gc 1157+4、js 1163、native 1203+2；示例成员级 383×4；age-docs 三检 exit 0；7 plan plan-status 全 exit 0）；契约保真抽查全部在案（http 头常量逐字/续传决策表、ai 分类矩阵+三态熔断+窗口、jq 13 锚向量+全序、duckdb 8 信封形、code ECall 回填、codec 向量）；双 pin ancestor 实测 OK（ISS-0045 口径成立，本 roadmap 无 unpinned 复发）；宿主边界/值错误单一谱系成立。报告冻结。
 - 2026-12-28：WI10 修复（lead 消费 WI9 报告 2 findings，两轮复审）：F-1——§6.7 nop-codec 行提升段+13 测试计数落地（常量名顺手补全 UNDETERMINED_LENGTH/CORRUPTED_FRAME）；F-2——roadmap 立项时点限定+现时态括注（L50/L54 首轮合格；复审 #re-review-wi10at-1-f48c45f8 初判 corrections ×1 抓获 L52 依赖句未限定——grep-verify 后补 WI2/WI3/WI6 裁决括注）；ISS-0048 追记第二实例（nop-ai-toolchain 嵌套示例）。终审 pass（同 token f48c45f8，F-1/F-2 全结清无保留）。受影响门禁复跑 exit 0（doc 三检）。WI13 候选：WI8 报告建议的 4 处 README 披露收敛（非阻塞）。
 - 2026-12-28：WI8 依赖对账（wi8-recon-auditor 冷启动独立，非本 roadmap 任一 WI 执行者/前审者、非 lead；报告 docs/audits/2026/2026-12-28-1900-wi8-ai-toolchain-deps-reconciliation.md）7 面（6 module + examples/nop-ai-toolchain）moon.mod×moon.pkg×@alias 使用机械对账：✅5 / ⚠️1；边级偏差 1 = nop-codec→core 声明未消费且规划行「—」漏记（报告冻结）；已裁决标注行 4（http/duckdb/code/ai）+ jq 双边实消费三方一致复核在位；示例 7 声明边全实消费、嵌套 workspace 同形先例；WI26 deps 列口径规则行对新行全部适用，README 披露收敛 4 处建议留后续文档轮。WI18 应用：§6.7 nop-codec deps 列行编辑（—→声明未消费预留边）落地；复审 3f7a9c21 pass（paste-ready 逐字一致、单行替换确认），WI8 载体结清。
 - [x] WI10 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI9)
-- [ ] WI11 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI10)
-- [ ] WI12 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI11)
+- [x] WI11 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI10)
+- [x] WI12 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI11)
 
 ### M4 — 经验沉淀与代码清理
 
@@ -80,4 +82,10 @@ graph LR
 
 ## Deep Audit Record
 
-(empty)
+索引（各审核记录全文见对应 WI 条目下回执行；此处为单一索引面）：
+
+- WI8 依赖对账（wi8-recon-auditor）→ 报告 docs/audits/2026/2026-12-28-1900-wi8-ai-toolchain-deps-reconciliation.md（✅5/⚠️1，nop-codec 行标记落地，复审 3f7a9c21）
+- WI9 最终深度审核（wi9at-deep-auditor）→ 报告 docs/audits/2026/2026-12-28-2000-wi9-ai-toolchain-final-deep-audit.md（P2 1 + P3 1，WI10 修毕两轮复审 f48c45f8 终审 pass）
+- WI11 最终开放式审核（wi11at-open-auditor）→ 报告 docs/audits/2026/2026-12-28-2100-wi11-ai-toolchain-final-open-audit.md（P2 3 + P3 2，findings=items → WI12 修 + WI13 消费）
+
+- 2026-12-28：WI12 修复（lead 消费 WI11 报告 5 findings）：F-1——ISS-0044 孤片文件（同 ID 双文件，「一事实一面」违例元实例）并回主文件+孤片删除（追记 3/4 检索指引在案）；F-2——Deep Audit Record 索引面填充（WI30 先例，(empty) 消除，3 份报告+复审 token 在案）；F-4——ISS-0049 落地（check-test-counts 零 gate 覆盖+默认基线过时；CI 接入留 issue 载体）；F-3/F-5 → WI13 消费（3 族跨包重复：hex/base64 族、sorted_keys×2、bytes_of/bytes_eq×4——WI31 zero-diff+登记先例预裁决；2 条 lesson 候选：裸 -p 前缀匹配陷阱、struct 遮蔽内建 Unit）。受影响门禁复跑 exit 0（doc 三检——孤片删除触发 git add -A 暂存后恢复，与 gate 自身提示一致）。复审（两轮）：#reverify-wi11at-open-auditor-1-a93d4c27 初判 corrections ×1——F-2 索引落点错位（落 M3 Work Item Status 而非 Deep Audit Record 节内，且首轮移位产生双实例——ISS-0044 家族落点/静默缺陷同族）抓获；第二轮终审 pass #reverify-wi11at-open-auditor-1-a93d4c27——索引块唯一实例落 ## Deep Audit Record 节内（L83/L85 grep 验证）、token 占位替换、F-1/F-3/F-4/F-5 维持 pass，5 findings 全结清，WI12 载体关闭。
