@@ -1,0 +1,46 @@
+// Markdown-extension pure-logic bounded subset, single package src/markdown
+// (Closed Adjudication (a), WI29). Upstream reality: the host library is
+// commonmark (org.commonmark), NOT flexmark, and there is NO XXmlNode
+// reference — the plan guess was corrected by the plan reviewer; the
+// portable face is therefore the math-fence / normalize / serialize pure
+// semantics. Zero import: the moon.mod-declared nop-core dep is consumed
+// nowhere — WI11 「声明未消费」 registration (precedent
+// WI12/13/14/15/16/25/26/27/28).
+//
+// INV-MD1 (math_fence.mbt): the $$ math-fence open/close predicates
+// (MathBlockParser.java L68-83) — count==2 && trimmed line=="$$", where
+// count = Characters.skip('$') from `index`; CODE_BLOCK_INDENT = 4
+// (org.commonmark Parsing.CODE_BLOCK_INDENT); `try_start` mirrors
+// Factory.tryStart: indent >= CODE_BLOCK_INDENT -> typed rejection
+// Err(EFenceOverIndent) (upstream BlockStart.none()), otherwise
+// Ok(is_math_fence_open(line, next_non_space)).
+// INV-MD2 (normalize.mbt): max_backtick_run_length (MarkdownNormalizer.java
+// L152-165 continuous-backtick-run scan) and math_fence_length = max(3,
+// run+1) (L146-149 anti-early-close rule: a fence compressed to 3 would
+// close early on reparse when the content contains ```).
+// INV-MD3 (normalize.mbt): collect_until_unescaped_dollar (L210-222)
+// backslash-aware dollar scan — escape sequences are copied as TWO chars
+// (\ + next), a trailing lone backslash copies itself and advances by 1,
+// stop at the first unescaped '$' (returned index) or end (n).
+// INV-MD4 (normalize.mbt): normalize_math_node (L167-207) pairing loop
+// projected onto Segment(Text/Math); unpaired opening '$' is PRESERVED
+// verbatim (upstream fix comments L180/L188 — the pre-fix code consumed and
+// dropped it), text between pairs flushes via the reused buf exactly as the
+// upstream appendText chain (empty content is skipped); the visit(Text)
+// guard L192-198 (pos>=0 && len>pos+2 && indexOf('$',pos+1)>0) is
+// should_normalize_math.
+// INV-MD5 (normalize.mbt): HeadingNormalizer (L117-138) heading-level stack
+// normalization — first heading -> level 1 (levels=[level]), h1 -> 2, then
+// relative re-leveling over the levels stack (pop while size>1 && level<=size,
+// push, new level = stack size).
+// INV-MD6 (serialize.mbt): MathNodeRenderer render L26-37 emission rules as
+// pure Emit ops — block: raw("$$"), line(), raw(literal), raw("$$"), block();
+// inline node: raw("$"), raw(literal), raw("$") — over the MathBlockLit /
+// MathNodeLit literal-holder structs (MathBlock.java / MathNode.java field
+// semantics, mut literal). render_emission_text projects Line -> "\n",
+// Block -> "\n\n" (the MarkdownWriter carrier itself is host — degradation
+// declared).
+// INV-MD7 (errors.mbt): MarkdownError face — the portable upstream face has
+// no failure path (an unpaired '$' is PRESERVED, not an error);
+// EFenceOverIndent is the typed-rejection projection of the fence-indent
+// guard (Factory tryStart -> BlockStart.none()).

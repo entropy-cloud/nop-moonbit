@@ -59,4 +59,5 @@ members = [
   "modules/nop-ooxml",
   "modules/nop-pdf",
   "modules/nop-svg",
+  "modules/nop-markdown-ext",
 ]
