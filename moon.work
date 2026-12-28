@@ -51,4 +51,5 @@ members = [
   "modules/nop-metadata",
   "modules/nop-stream",
   "modules/nop-datav",
+  "modules/nop-file",
 ]

@@ -1,0 +1,19 @@
+// File-metadata/dedup-hash model package (Closed Adjudication (a)-(c)): the
+// closed 17-field NopFileRecord face from upstream
+// nop-file/nop-file-dao/.../dao/entity/_gen/_NopFileRecord.java (PROP_ID 1-17;
+// DynamicOrmEntity/PROP_ID_TO_NAME mechanism = host ORM), the pure date-dir
+// path projection of DaoResourceFileStore.newPath L405-425 with the date
+// injected (DateHelper.currentDate() = host clock), SHA-256 content hash as
+// integrity metadata on the fileHash field (PROP_ID 11) — NOT a dedup lookup
+// key (upstream has no hash->fileId index; dedup key = originFileId reference
+// sharing, DaoResourceFileStore L226-243 L262-270 + PendingDedupCleanup
+// L282-380 grace 600_000ms / 3 retries), the pure validation face (newPath
+// guards L400-406 + FileConstants TEMP_BIZ_OBJ_ID) and the FileErrors 7-code
+// error face (nop-service-framework/nop-biz-file-core/.../FileErrors.java).
+//
+// Zero import (Closed Adjudication (d)): moon.mod declares nop-core per owner
+// row (module map §6.5) but no package consumes it — WI11 declared-unconsumed
+// registration (precedent WI12/WI13/WI14/WI15/WI16). The hash is a
+// hand-written SHA-256 (FIPS 180-4) ported from the nop-stream precedent
+// (modules/nop-stream/src/model/sha256.mbt) — no @crypto; streaming chunked
+// hashing = host.
