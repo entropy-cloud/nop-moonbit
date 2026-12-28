@@ -159,8 +159,8 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
 | `nop-dao` | Driver trait/Session/事务边界（`with_tx`、`DriverEvent`、驱动适配契约） | `nop-core`、`nop-eql` | **已提升为正式 module** `modules/nop-dao`（driver/session 两包 12 测试，四后端绿；五面自 nop-eql 迁出（§2 注，方案 b 所有权移转）+ Session INV-S2 投影扩展；Evidence=05-persistence-boundary.md 候选 C，上游 nop-dao 直挂包不存在，契约锚=文档）；WI10 候选 C + M1-WI1 nop-data-service |
-| `nop-orm-model` | ORM 模型（Entity/Column/Relation）、`stdSqlType`↔`stdDataType` 映射、DDL/迁移 SQL 生成（不含 Java `nop-orm` 运行时） | `nop-core`、`nop-eql`、`nop-dao（声明未消费——预留边，WI8 先例；WI3 裁决⑤不 import）` | **已提升为正式 module** `modules/nop-orm-model`（model/ddl 两包 20 测试，四后端绿；结构封闭清单 Column 23/Entity 29=裁决 28 项+labelProp/UK/Index/Relation 族、stdSqlType↔stdDataType 28 对逐字、DDL 私有发射双方言+diff 八算子+五响亮 EUnsupportedOp；Entity 17 xmeta-only 字段降级+View/Component/Compute/Domain 族排除；ISS-0009 投影层范围纯计算）；deps 偏差：nop-dao 声明未消费（预留边，WI8 先例）；M1-WI3 | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、`model-first-and-codegen.md`；盘点 |
-| `nop-dbtool` | 数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（JDBC 连接属宿主） | `nop-core`、`nop-eql`、`nop-orm-model`（`nop-dao` 声明未消费——Driver trait 不承载元数据探测，零消费不 import；预留边，WI13 对账实测登记） | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、WI10 `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`；盘点；**已提升为正式 module** `modules/nop-dbtool`（meta/sync 两包 12
+| `nop-orm-model` | ORM 模型（Entity/Column/Relation）、`stdSqlType`↔`stdDataType` 映射、DDL/迁移 SQL 生成（不含 Java `nop-orm` 运行时） | `nop-core`、`nop-eql`、`nop-dao（预留边未声明——WI8 先例口径更正：WI3 裁决⑤未声明亦未消费）` | **已提升为正式 module** `modules/nop-orm-model`（model/ddl 两包 20 测试，四后端绿；结构封闭清单 Column 23/Entity 29=裁决 28 项+labelProp/UK/Index/Relation 族、stdSqlType↔stdDataType 28 对逐字、DDL 私有发射双方言+diff 八算子+五响亮 EUnsupportedOp；Entity 17 xmeta-only 字段降级+View/Component/Compute/Domain 族排除；ISS-0009 投影层范围纯计算）；deps 偏差：nop-dao 预留边未声明（WI3 裁决⑤）；M1-WI3 | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、`model-first-and-codegen.md`；盘点 |
+| `nop-dbtool` | 数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（JDBC 连接属宿主） | `nop-core`、`nop-eql`、`nop-orm-model`（`nop-dao` 预留边未声明——Driver trait 不承载元数据探测，WI13 对账口径更正：未声明亦未消费） | `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`、WI10 `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`；盘点；**已提升为正式 module** `modules/nop-dbtool`（meta/sync 两包 12 测试=meta 4+sync 8，四后端绿；DataBaseMeta 封闭 wrapper+WI3 diff_models 比较核+OrmDbDiffer 档序覆写 sync_ddl+useless-diff 上游保真过滤器、type-change 响亮；JDBC 探测=私有 DbProbe trait 宿主）；M1-WI4 |
 
 > 数据库驱动按厂商立 module：`nop-postgres` 为首批；后续按需 `nop-sqlite`/`nop-mysql` 等（依赖 `nop-core`/`nop-eql`/`nop-dao` 同族）。JDBC/连接传输属宿主（postgres.mbt 等）。
 >
@@ -172,7 +172,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 | --- | --- | --- | --- |
 | `nop-biz` | BizModel/CrudBiz、service context、拦截器链、action 调度 | `nop-core`、`nop-ioc`、`nop-dao`、`nop-orm-model` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
 | `nop-auth` | 用户/角色/三层权限（操作/数据/路径）模型与判定 | `nop-core`、`nop-biz` | `docs/moonbit-guide/05-nop-platform/service-framework.md`；盘点 |
-| `nop-query` | DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`；已提升为正式 module（M1-WI2，`modules/nop-query/`） |
+| `nop-query` | DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 | `nop-core`、`nop-eql` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`；已提升为正式 module（M1-WI2，`modules/nop-query/`；model/exec 两包 28 测试=model 12+exec 16，四后端绿；11 项透传清单+维度推断三规则+Hash Join 对齐合并 IN 分片 1000+聚合主查询私有合成） |
 | `nop-rpc` | RPC 契约/DTO 消息编解码/服务代理模型（传输宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`、`network-and-protocols.md`；盘点 |
 
 ### 6.5 业务/可复用引擎
