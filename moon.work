@@ -26,4 +26,5 @@ members = [
   "modules/nop-config",
   "modules/nop-plugin",
   "modules/nop-boot",
+  "modules/nop-codec",
 ]
