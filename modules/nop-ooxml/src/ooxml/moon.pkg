@@ -1,0 +1,40 @@
+// OOXML OPC pure-logic bounded subset, single package src/ooxml (Closed
+// Adjudication package closure: 评审收口单包). Portable face (Closed
+// Adjudication (a)), all zip/XML-free, from nop-ooxml-common at upstream
+// pin 5b0e96ca2489a6df411fd9bd87d782e1d67149e2:
+// - relationship_types.mbt: PackageRelationshipTypes URI closed table
+//   verbatim (constants/PackageRelationshipTypes.java, 132 lines,
+//   CORE_PROPERTIES L36 etc.).
+// - content_types.mbt: MIME content-type defaults + filename-extension map
+//   (constants/ContentTypes.java, 138 lines, defaults L34-86 +
+//   getContentTypeFromFileExtension L118-136).
+// - namespaces.mbt: OPC namespace URI closed table
+//   (constants/PackageNamespaces.java L30-50).
+// - target_mode.mbt: TargetMode External/Internal enum
+//   (constants/TargetMode.java L11).
+// - office_xml_relation.mbt: OfficeXmlRelation type/rel/defaultName struct
+//   (constants/OfficeXmlRelation.java L13-27).
+// - office_constants.mbt: relationship subtypes/prefixes
+//   (OfficeConstants.java L11-28).
+// - errors.mbt: OfficeErrors error-code face (OfficeErrors.java L34-51);
+//   the ErrorCode.define registration mechanism = host, projected to a
+//   typed OoxmlFail enum + verbatim code strings.
+// - part_name.mbt: OPC part-name validation/compare
+//   (model/PackagePartName.java, 503 lines; rules M1.1/M1.3-M1.10 +
+//   compare L433/L449 natural order).
+// - packaging_uri.mbt: PackagingURIHelper path faces (model/
+//   PackagingURIHelper.java, 696 lines): getRelationshipPartName L541/L577,
+//   resolvePartUri L388, relativizeURI L257/L377, combine L224/L237,
+//   createPartName L445/L460, encode L669/decodeURI L508,
+//   getFilename(WithoutExtension)/getPath L171-199.
+// - content_type.mbt: RFC 2616 media-type parse core (model/internal/
+//   ContentType.java, 252 lines; type/subtype/parameters, rules M1.13-
+//   M1.15 core).
+// Host majority excluded (Closed Adjudication (b)/(d)): zip OPC runtime,
+// XML parse/generation (OfficeRelsPart/ContentTypesPart/OfficeRelationship
+// are XNode-bound), OfficePackage/impl Parts, docx/xlsx/pptx POI/docx4j
+// high-level models, markdown converters, gen/ Xpl faces.
+// Zero import (Closed Adjudication (c)): the module's declared nop-core
+// dep is consumed nowhere — WI11 「声明未消费」 registration (upstream
+// closed face touches only io.nop.commons/io.nop.api.core consumption
+// points, replaced in-package).
