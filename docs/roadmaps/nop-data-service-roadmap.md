@@ -26,6 +26,7 @@ audit-rounds: 0
 
 - WI5 阶段 1 深度审核（wi5ds-deep-auditor）→ 报告 docs/audits/2026/2026-12-28-2200-wi5-data-service-stage1-deep-audit.md（P2 2 + P3 1，WI6 修毕两轮复审 94ac6fd2 终审 pass）
 - WI7 阶段 1 开放式审核（wi7ds-open-auditor）→ 报告 docs/audits/2026/2026-12-28-2300-wi7-data-service-stage1-open-audit.md（P2 4 + P3 1，findings=items → WI8 修 + WI18 消费）
+- 2026-12-28：WI13 跨层依赖/契约一致性对账（wi13ds-reconciler 冷启动独立，非 WI1–WI12 任一执行/审计者，未提交）：§6.3–§6.4 十 module + examples/nop-service 切片逐边对账（moon.mod 声明边 × moon.pkg 实际边 × @alias 消费计数），verdict=pass-with-fixes——F-1 §6.4 nop-biz 行 nop-ioc「声明未消费」改「预留边未声明（实测未声明零消费）」、F-2 §6.4 nop-rpc 行 serialization/biz 改「未声明未消费」+nop-core 声明未消费如实保留；WI5 F-3 orm-model/dbtool「预留边未声明」措辞实测复核维持；nop-eql mbti 零 Driver 残留（§2 face-shrink 登记闭环）；11 目录独立 moon check 全绿；报告 docs/audits/2026/2026-12-28-2400-wi13-data-service-deps-reconciliation.md；门禁 doc 三检+plan-receipt-format exit 0（age-drift exit 1 为先存安装元数据漂移，非本次引入）。
 
 - 2026-12-28：WI7 阶段 1 开放式审核（wi7ds-open-auditor 冷启动独立，异于 wi5ds-deep-auditor/任一前审者/lead，HEAD 7e25fd7；报告 docs/audits/2026/2026-12-28-2300-wi7-data-service-stage1-open-audit.md）findings=items: P2 4 + P3 1（F-1 roadmap Deep Audit Record 空置 → lead/WI8；F-2 日志缺 WI5/WI6 两节 → WI8；F-3 「WI9 nop-orm 域」幻影载体指针 → WI8；F-4 Current Baseline 五条现时态漂移（wi27 F-3 家族本 roadmap 面首例）→ WI8；F-5 WI1 日志节日期/时序失序 → WI8）；verdict passes open-ended audit（P0 0 / P1 0）；门禁独立实跑全 exit 0 逐位合基线；ISS-0044 家族零新实例、WI18 预扫复证完整、nop-eql 端态四面一致、stale Driver 残留唯 F-4 一处。报告冻结。
 
