@@ -8,6 +8,7 @@ audit-rounds: 0
 > 来源：用户 2026-12-28 显式授权（8 份 Nop 兼容 roadmap 家族）。
 > Owner docs：`docs/architecture/nop-compat-suite.md`、`docs/architecture/nop-compatibility-and-parity-testing.md`、`docs/architecture/nop-compatibility-scope.md` §7。
 > 前置：`nop-compat-suite` 已交付套件 v1.0.0 与迁移（canonical 归 `nop-entropy`，本仓 `nop-compat/suite/` 为固定只读镜像）；各能力兼容 roadmap 提供 surface 实现。下列 `deps:` 只写额外能力依赖。
+> 依赖方向：Nop 侧 cases/driver 契约是独立 oracle，只依赖 Nop 参考实现与套件契约，永不等待 MoonBit 实现；MoonBit 能力 WI 消费这些固定 cases 做验证。若编写 Nop 侧 case 需要尚不存在的通道或能力，创建或指向 Nop 侧 authoring item，不把 MoonBit 能力 WI 加入 oracle-authoring 依赖。
 > 执行：计划隔离于 `docs/plans/nop-parity-acceptance/`。
 
 ## Work Item Status
@@ -20,9 +21,9 @@ audit-rounds: 0
 
 ### M2 — 套件扩容与 live 验证 carrier
 
-- [ ] WI4 Nop 侧套件扩容第一批（DSL/config/全量模型/ORM 面 driver 契约与 active cases；显式承载 xlang 求值、`.xrun` 可观测输出、XT/XPath、XLib impl 业务模型注册通道，以及模型面 `dsl:orm`/`dsl:api-model`/`dsl:xbiz` 需求单；Nop 参考侧 record/审核/SemVer 升版 + 重验基线 `reports/baseline-*.json` 追加，本仓只读镜像换钉与 digest 更新；不得在本仓改 suite/expected） (Owner: `docs/architecture/nop-compat-suite.md` §3–§7; Deliverable: Nop 侧套件/driver/cases 变更 + 本仓换钉证据; deps: WI1, WI3, nop-dsl-compat WI8, nop-model-compat WI7, nop-model-compat WI13, nop-orm-compat WI8)
-- [ ] WI5 Nop 侧套件扩容第二批（GraphQL/REST/JSON-RPC/`/px/`/typed RPC/HTTP/storage 面 driver 契约与 active cases；显式覆盖 GraphQL mutation/变量/命名 fragment 正向 case、REST `/p/` 二进制/contentType 响应形态、JSON-RPC bundled/notify 裁决 case、服务运行时语义（权限拒绝、租户隔离、mutation 回滚/afterCommit、`@BizLoader`、`@RequestBean`/多参数、`bo:` 动作）与宿主边界标记；`/px/` 补录可在 `nop-api-compat` WI9 宿主落地后追加，不阻塞本批其它 face 的 record；Nop 侧 record/审核/SemVer 升版 + 重验基线追加 + 本仓换钉） (Owner: `docs/architecture/nop-compat-suite.md` §3–§7; Deliverable: Nop 侧套件/driver/cases 变更 + 本仓换钉证据; deps: WI4, nop-api-compat WI9, nop-service-runtime-compat WI7, nop-db-schema-compat WI6)
-- [ ] WI6 Nop 侧套件扩容第三批（规则/工作流/任务/调度/流/平台引擎/record/Excel/OOXML/PDF/协议字节等格式面 driver 契约与 active cases——`format`/`protocol` surface 当前无 driver 契约，契约本体在本 WI 于 Nop 侧新建；Nop 侧 record/审核/SemVer 升版 + 重验基线追加 + 本仓换钉） (Owner: `docs/architecture/nop-compat-suite.md` §3–§7; Deliverable: Nop 侧套件/driver/cases 变更 + 本仓换钉证据; deps: WI4, nop-engine-compat WI8, nop-engine-compat WI9, nop-model-compat WI6)
+- [ ] WI4 Nop 侧套件扩容第一批（DSL/config/全量模型/ORM 面 driver 契约与 active cases；显式承载 xlang 求值、`.xrun` 可观测输出、XT/XPath、XLib impl 业务模型注册通道，以及模型面 `dsl:orm`/`dsl:api-model`/`dsl:xbiz` 需求单；Nop 参考侧 record/审核/SemVer 升版 + 重验基线 `reports/baseline-*.json` 追加，本仓只读镜像换钉与 digest 更新；不得在本仓改 suite/expected） (Owner: `docs/architecture/nop-compat-suite.md` §3–§7; Deliverable: Nop 侧套件/driver/cases 变更 + 本仓换钉证据; deps: WI1, WI3)
+- [ ] WI5 Nop 侧套件扩容第二批（GraphQL/REST/JSON-RPC/`/px/`/typed RPC/HTTP/storage 面 driver 契约与 active cases；显式覆盖 GraphQL mutation/变量/命名 fragment 正向 case、REST `/p/` 二进制/contentType 响应形态、JSON-RPC bundled/notify 裁决 case、服务运行时语义（权限拒绝、租户隔离、mutation 回滚/afterCommit、`@BizLoader`、`@RequestBean`/多参数、`bo:` 动作）与宿主边界标记；`/px/` 的 Nop 侧 record 不依赖 `nop-api-compat` WI9 宿主落地，端口侧 `/px/` live 可观察性仍归其能力 WI（`nop-api-compat` WI7/WI9）；Nop 侧 record/审核/SemVer 升版 + 重验基线追加 + 本仓换钉） (Owner: `docs/architecture/nop-compat-suite.md` §3–§7; Deliverable: Nop 侧套件/driver/cases 变更 + 本仓换钉证据; deps: WI4)
+- [ ] WI6 Nop 侧套件扩容第三批（规则/工作流/任务/调度/流/平台引擎/record/Excel/OOXML/PDF/协议字节等格式面 driver 契约与 active cases——`format`/`protocol` surface 当前无 driver 契约，契约本体在本 WI 于 Nop 侧新建；Nop 侧 record/审核/SemVer 升版 + 重验基线追加 + 本仓换钉） (Owner: `docs/architecture/nop-compat-suite.md` §3–§7; Deliverable: Nop 侧套件/driver/cases 变更 + 本仓换钉证据; deps: WI4)
 - [ ] WI7 live 验证 carrier 与宿主机矩阵（H2 以外 real-db 方言 live CI/真实 schema/migrate 对照、HTTP/GraphQL/REST/RPC live server、进程隔离 HTTP+DB 宿主——与 `nop-data-service` WI19 已交付的「HTTP 进程 + DB 进程经 IPC/HTTP 桥接」形态衔接；缺宿主按 `not-run(host-unavailable)` 与唯一 carrier 登记） (Owner: `docs/architecture/nop-compatibility-and-parity-testing.md` §5; Deliverable: live carrier 配置/证据 + 后端/宿主矩阵; deps: WI2, nop-data-service WI19, nop-db-schema-compat WI5, nop-api-compat WI9)
 
 ### M3 — 扩容与换钉阶段审核与修复
