@@ -30,6 +30,9 @@
   自建谓词子集（INV-R1；12 测试）。
 - `src/matrix/`（包 id `entropy-cloud/nop-rule/matrix`）：决策矩阵模型/求值 +
   聚合面（INV-R2；13 测试）。
+- `src/model/`（包 id `entropy-cloud/nop-rule/model`）：规则模型装配面——
+  复合键 + Excel 行列投影 + 缺格 NULL_ACTION + 双钩子 + 复合键装载/日志
+  （INV-R3；11 测试）。
 
 依赖（闭裁决 (e)）：`entropy-cloud/nop-core`（`value` 包 `Value`/`Dec` 复用——
 唯一值域）+ `entropy-cloud/nop-xlang`（输出 `valueExpr` 表达式求值能力依赖，
@@ -44,9 +47,9 @@ tree 包实际消费）。nop-eql `Cond` 不复用（SQL WHERE 列引用枚举�
 | 矩阵 row→col、笛卡尔积、缺格 NULL_ACTION、AB 单元名、<500 维 | 保真（`execute_matrix`，闭裁决 (b) 逐项） |
 | 多输出 `(name,value)` 顺序累积 | 保真（`RuleRuntime`，闭裁决 (c)） |
 | 8 聚合方法 / 默认 last / `<name>_weight` / mandatory 空 | 保真（`normalize`，闭裁决 (d)；avg/weighted_avg 以 Dec scale=6 收敛） |
-| 规则 DSL/Excel 解析（`core/excel/RuleModelHelper`+`RuleTableModelParser`、`RuleExprParser`、`RuleDslModelLoader`） | 宿主或后续 WI——MoonBit 侧只接结构化数据 |
+| 规则 DSL/Excel 解析（`core/excel/RuleModelHelper`+`RuleTableModelParser`、`RuleExprParser`、`RuleDslModelLoader`） | 真实 xlsx/DSL 解析 = 宿主注入；结构化行列投影 + 缺格 NULL_ACTION + 复合键装载 = 保真（`src/model/`，WI1 增量①②④） |
 | codegen（上游 `nop-rule-codegen` 子模块） | 不移植（闭裁决 (f)） |
-| service/dao/web/api/meta/app 宿主面 + 版本/角色/执行日志/XPL 钩子 | 宿主（不移植） |
+| service/dao/web/api/meta/app 宿主面 + 版本/角色 | 宿主（不移植）；执行日志/trace 门控面 + XPL 钩子装配面 = 保真投影（钩子/XPL 求值 = 注入闭包，宿主引擎——`execute_decorated`/`RuleExecContext`，WI1 增量③④；afterExecute 恒执行语义保真） |
 | 动态加载/热更新 | 宿主 |
 | 谓词 `Expr` 表达式兜底分支（XNode filter 面） | 降级为结构子集 Always/Compare/In/And/Or（表达式判定面经输出 `valueExpr` 承载，闭裁决 (e)） |
 | 聚合后按 `type` cast | 降级：`type_name` 仅承载不做 cast（数值面收敛为 Value 域） |
@@ -58,10 +61,10 @@ tree 包实际消费）。nop-eql `Cond` 不复用（SQL WHERE 列引用枚举�
 export PATH="$HOME/.moon/bin:$PATH"
 moon test --target all                                          # workspace 全树四后端
 cd modules/nop-rule && moon test --target all                   # 成员级四后端
-moon test -p entropy-cloud/nop-rule/tree -p entropy-cloud/nop-rule/matrix  # 包级
+moon test -p entropy-cloud/nop-rule/tree -p entropy-cloud/nop-rule/matrix -p entropy-cloud/nop-rule/model  # 包级
 ```
 
-包级 25 test 块（tree 12 + matrix 13），四后端绿。`moon check --deny-warn` 与
+包级 36 test 块（tree 12 + matrix 13 + model 11），四后端绿。`moon check --deny-warn` 与
 `moon fmt --check` 随 workspace 门禁执行。
 | 矩阵 multiMatch 语义 | 上游为矩阵级单 flag（any-of-both 同作用于两 decider）；本实现 per-decider 各自生效——仅恰一侧子树 multiMatch 时与上游可观测不同 | 已注册偏差（WI1 复审 O1，测试钉定） |
 | weighted_avg 权重回退 | 上游 useWeight 门控+空权重回退 1.0 退化 sum/count；本实现缺失/数不匹配一律 EWeightSizeMismatch（fail-loud 更严） | 已注册偏差（WI1 复审 O2） |
