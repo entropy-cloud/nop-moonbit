@@ -43,7 +43,7 @@ audit-rounds: 0
 - [x] WI15 `nop-stream`：流处理 GraphIR/normalize/算子/CEP/流 SQL 前端（core 优先；runtime/checkpoint/rocksdb 属宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/stream-engine.md`; Deliverable: `modules/nop-stream/`; deps: WI11, nop-first-batch WI4)
 - [x] WI16 `nop-datav`：Dashboard/Screen/AlertRule/ReportTask 配置模型与快照 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/remaining-modules.md`; Deliverable: `modules/nop-datav/`; deps: WI11, nop-first-batch WI4)
 - [x] WI17 `nop-file`：文件去重哈希/元数据（上传下载宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-file/`; deps: WI11, nop-first-batch WI4)
-- [ ] WI18 `nop-credential`：凭证模型/授权判定（OAuth 流程/存储宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-credential/`; deps: WI11, nop-first-batch WI4)
+- [x] WI18 `nop-credential`：凭证模型/授权判定（OAuth 流程/存储宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-credential/`; deps: WI11, nop-first-batch WI4)
 
 ### M4 — 阶段审核与修复（平台复用与数据引擎）
 
