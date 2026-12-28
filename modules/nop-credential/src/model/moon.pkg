@@ -1,0 +1,36 @@
+// Credential model / ownership-authorization package (Closed Adjudication
+// (a)-(c)): the four _gen entity field faces from upstream
+// nop-credential/nop-credential-dao/src/main/java/io/nop/credential/dao/entity/_gen/
+// (_NopCredential.java PROP_ID 1-15 per adjudication; _NopCredentialAuth.java
+// L25-52 authId PK/credentialId/roleId/createTime/createdBy + ref credential;
+// _NopCredentialUsage.java L25-45 usageId PK/credentialId/consumerRef/
+// createTime; _NopCredentialOauthState.java L25-49 state PK/credentialId/
+// userId/expireAt/consumed/createTime/createdBy — field face only, state
+// lifecycle = host OAuth flow; DynamicOrmEntity / PROP_NAME_TO_ID mechanism =
+// host ORM), the api POJO faces CredentialData.java (53L typeName+fields) /
+// MaskedCredential.java (30L fields) / TestResult.java (41L success+message+
+// testedAt), the CredentialOwnership pure decision face
+// (nop-credential-service/.../service/CredentialOwnership.java 134L, line-
+// cited: isValidScope L36-38, isUserScope L43-44 NULL=system, hasLoginUser
+// L48-49, isOwner L91-92, canSee L94-101, writeDenialReason L107-121,
+// normalizeEmptyToNull L122-124) — pure given the injected user-context and
+// admin-role parameters (upstream IUserContext + CredentialConfigs
+// CFG_CREDENTIAL_ADMIN_ROLES = host; IUserContext is an injected param here),
+// the CredentialType type face (nop-credential-api/.../registry/
+// CredentialType.java 242L: AUTH_TYPE_* L29-32, OAUTH_RESERVED_FIELD_NAMES
+// L38-40, isOauth2Type L112, OAuth2Metadata refreshWindowSeconds L134), the
+// pure saveCredential validation face
+// (nop-credential-service/.../service/entity/NopCredentialBizModel.java
+// L190-215 + status default "enabled" L333-334 + reserved-field mask filter
+// L576), the portable decision rules (grant scope!=system rejection —
+// NopCredentialAuthBizModel L183-187 ERR_CREDENTIAL_AUTH_NOT_SYSTEM_SCOPE;
+// single-access invisible -> NOT_FOUND fail-closed — NopCredentialBizModel
+// L518+ requireVisibleForSingleAccess) and the CredentialError suberror face
+// mirroring the NopCredentialErrors variants (errors carry
+// nop-credential-service/.../crypto/CredentialErrors.java codes).
+//
+// Zero import (Closed Adjudication (d)): moon.mod declares nop-core per the
+// owner row (module map §6.5) but no package consumes it — WI11
+// declared-unconsumed registration (precedent WI12/WI13/WI14/WI15/WI16/WI17).
+// OAuth flow, token issuance / crypto / KMS, storage / dao, registry / config
+// loading, web / dao / app / service mechanics, orchestration = host (e).

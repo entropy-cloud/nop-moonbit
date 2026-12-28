@@ -52,4 +52,5 @@ members = [
   "modules/nop-stream",
   "modules/nop-datav",
   "modules/nop-file",
+  "modules/nop-credential",
 ]
