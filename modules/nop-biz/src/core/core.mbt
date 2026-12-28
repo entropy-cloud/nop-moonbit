@@ -69,6 +69,10 @@ pub suberror BizError {
   EDuplicateAction(String, String)
   /// 上游 ERR_BIZ_EMPTY_DATA_FOR_SAVE/UPDATE（entity）
   EEmptyData(String)
+  /// 上游 ERR_BIZ_BATCH_SIZE_EXCEEDS_LIMIT（obj, param, size, max）——WI3 DELTA ②
+  EBatchSizeExceedsLimit(String, String, Int32, Int32)
+  /// ORM 拦截器 pre 族 Stop 短路面（entity, event 词）——WI3 DELTA ⑥
+  EInterceptorAbort(String, String)
   /// 兜底（链短路/内部态等）
   EUnknown(String)
 }

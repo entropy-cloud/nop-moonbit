@@ -16,6 +16,7 @@
 ## 包布局（`source = "src"`）
 
 - `core/`（INV-B1~B4 + INV-C1~C6 见 `core.mbt`/`crud.mbt` 头注）：`ServiceContext`/`ActionKind`/`BizError`/`BizMethod`/`BizModel`（register fail-fast + invoke 解析序）/`BizDecorator`+`apply_decorators`（order 链）/`BizStore` trait/`PageBean`/`CrudBiz`（五方法 + `tx_wrap`）。
+- `core/`（WI3 增量，INV-I1~I5 见 `interceptor.mbt` 头注 + INV-O1~O8 见 `ops.mbt` 头注）：ORM 拦截器族（`OrmEvent`/`ProcessOutcome`/`OrmInterceptor` + pre 短路/post 恒行分发器）+ XPL 配置形态投影（`XplOrmInterceptor`/`InterceptorAction`/`load_xpl_interceptor`，XPL 求值=宿主注入闭包）+ 九操作补齐面（`CrudOps`：findList/findFirst/findListByQuery/findFirstByQuery/updateByQuery/deleteByQuery/saveOrUpdate/deleteById/batchSave）+ 批量参数上限（`BizLimits`/`check_max_batch_size`，覆写只升不降）+ prepare 校验/扩展点链（`EntityPrepare`/`apply_entity_prepares`）；`BizError` 增量变体 `EBatchSizeExceedsLimit`/`EInterceptorAbort`。
 
 ## 保真/降级表
 
@@ -42,5 +43,11 @@ moon test --target all                          # workspace 全树四后端
 cd modules/nop-biz && moon test --target all    # 成员级四后端
 ```
 
-包级 15 test 块（core_wbtest.mbt），四后端绿。`moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。
+包级 33 test 块（core_wbtest.mbt 15 + interceptor_wbtest.mbt 7 + ops_wbtest.mbt 11，WI3 +18），四后端绿。`moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。
 | typed-raise 非协变（BizError 闭包不入 with_tx 形参） | BizStore/CrudBiz 面 raise Error（BizError 变体沿链上行） | 声明降级（工具链 typed-raise 严格性） |
+| `IOrmInterceptor` L14-50（pre*/post* 方法面） | `OrmEvent` 事件 enum + `OrmInterceptor{order,handle}` + 分发器（pre 首 Stop 短路/post 恒行） | WI3 投影 |
+| `MultiOrmInterceptor`（聚合短路/恒行） | `dispatch_pre_event`/`dispatch_post_event` 按 order 升序（包内稳定插入排序） | WI3 投影 |
+| `XplOrmInterceptor`+`XplOrmInterceptorLoader`（event→entity→actions 三层表 + loader 分组排序） | `load_xpl_interceptor` 条目流投影 + `XplOrmInterceptor::is_empty/dispatch/to_interceptor`；XPL 求值引擎 = 宿主注入闭包 | WI3 投影（DSL 解析/VFS 扫描 = 宿主） |
+| `getMaxBatchSize`/`checkMaxBatchSize`（CFG_BIZ_MAX_BATCH_SIZE + EXT_MAX_BATCH_SIZE 覆写只升不降 + ERR_BIZ_BATCH_SIZE_EXCEEDS_LIMIT） | `BizLimits{max_batch_size, ext_max_batch_size}` 闭包面 + `check_max_batch_size` → `EBatchSizeExceedsLimit`（超限零派发） | WI3 投影（config=宿主注入） |
+| `findList/findFirst/findListByQuery/findFirstByQuery/updateByQuery/deleteByQuery/saveOrUpdate/deleteById` | `CrudOps` 九操作补齐面（查询过滤 = 宿主 matched-ids/行窗闭包；by-query 空 data 零调用 no-op；deleteById 行数投影） | WI3 投影 |
+| `invokeDefaultPrepare*` 校验/扩展点钩子 | `EntityPrepare` order 链 + `apply_entity_prepares`（校验失败沿链上行） | WI3 投影 |

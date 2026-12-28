@@ -25,9 +25,14 @@
 ///   方言表为后续 WI Non-Goal，本包不吸收方言差异。
 
 ///|
-/// Session 错误面（INV-SE4）：flush 失败（driver 负行数）
+/// Session 错误面（INV-SE4）：flush 失败（driver 负行数）；WI3 增量变体见
+/// cascade.mbt INV-CA1（version 乐观锁冲突投影）
+#derive(Eq, Debug)
 pub suberror SessionError {
   EFlushFailed(String)
+  /// 上游 ERR_ORM_ENTITY_VERSION_CHANGED（OrmErrors.java L310；entity, id,
+  /// oldVersion, newVersion）——WI3 DELTA ③
+  EVersionChanged(String, String, Int64, Int64)
 }
 
 ///|

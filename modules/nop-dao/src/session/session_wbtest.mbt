@@ -138,6 +138,7 @@ test "INV-SE1 flush 失败保脏可重试" {
             assert_eq(table, "user")
             true
           }
+          SessionError::EVersionChanged(_, _, _, _) => false
         }
     } noraise {
       _ => false

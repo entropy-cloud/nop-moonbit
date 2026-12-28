@@ -11,7 +11,7 @@ license = "MIT"
 
 keywords = [ "nop" ]
 
-description = "Persistence boundary for the nop platform port: minimal Driver trait (execute + transaction triple), MockDriver, with_tx scope and explicit dirty-tracking Session (INV-S2 projection)."
+description = "Persistence boundary for the nop platform port: minimal Driver trait (execute + transaction triple), MockDriver, with_tx scope and explicit dirty-tracking Session (INV-S2 projection). WI3: version optimistic-lock conflict projection, pure-logic cascade save/delete dispatch order + orphan handling, and dirty-check minimal update set (UPDATE only changed columns)."
 
 preferred_target = "wasm"
 

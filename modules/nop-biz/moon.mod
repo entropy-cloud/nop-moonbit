@@ -11,7 +11,7 @@ license = "MIT"
 
 keywords = [ "nop" ]
 
-description = "Service-framework pure-logic surface for the nop platform port: ServiceContext minimal projection, BizModel registry with fail-fast duplicate check, action dispatch (BizObjectImpl.method_invoke projection: ERR_BIZ_OBJECT_NOT_SUPPORT_ACTION / ERR_BIZ_ACTION_NO_SVC_CONTEXT), ordered-priority decorator chain with short-circuit, and CrudBiz five-method face (get/save/update/delete/findPage) over an injected BizStore trait with @Mutation-default-tx via nop-dao with_tx."
+description = "Service-framework pure-logic surface for the nop platform port: ServiceContext minimal projection, BizModel registry with fail-fast duplicate check, action dispatch (BizObjectImpl.method_invoke projection: ERR_BIZ_OBJECT_NOT_SUPPORT_ACTION / ERR_BIZ_ACTION_NO_SVC_CONTEXT), ordered-priority decorator chain with short-circuit, and CrudBiz five-method face (get/save/update/delete/findPage) over an injected BizStore trait with @Mutation-default-tx via nop-dao with_tx. WI3: full nine-operation face (CrudOps), ORM interceptor family with XPL-config projection (eval = injected closures), batch size limit (override only raises), and prepare/validation extension chain."
 
 preferred_target = "wasm"
 
