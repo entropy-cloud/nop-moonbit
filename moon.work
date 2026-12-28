@@ -38,4 +38,5 @@ members = [
   "modules/nop-dbtool",
   "modules/nop-biz",
   "modules/nop-auth",
+  "modules/nop-rpc",
 ]
