@@ -1,0 +1,5 @@
+// 动态实体模型三层闭面：DynEntityMeta 17 字段 / DynPropMeta 标量闭面
+// （字段定义+类型+约束源）/ DynDomain 8 字段 + 关系四型
+// + m2m 中间表两槽位冲突（ERR_DYN_MIDDLE_ENTITY_CONFLICT）
+// + NopDynPage pageContent 原文面 + uiShow/uiControl 提示字段。
+// 零 import（闭裁决 (e)——纯逻辑面）。
