@@ -65,8 +65,8 @@ audit-rounds: 0
 - [x] WI25 内核竖切片集成样例：config→ioc→plugin→boot，附 serialization/xdefs 冒烟 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.1–§6.2; Deliverable: `examples/nop-kernel/`; deps: WI1, WI13, WI24)
 - [x] WI26 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6 的规划依赖），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI10, WI11, WI12, WI13, WI14, WI15, WI16, WI17, WI18, WI19, WI20, WI21, WI22, WI23, WI24, WI25)
 - [x] WI27 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 16 个 module、内核集成样例、测试与文档，检查 Nop 语义保真、无反射/显式注册表约束、跨层契约、值/错误单一谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI26)
-- [ ] WI28 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI27)
-- [ ] WI29 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI28)
+- [x] WI28 按深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI27)
+- [x] WI29 独立开放式审核：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI28)
 - [ ] WI30 按开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI29)
 
 ### M7 — 经验沉淀与代码清理
@@ -118,4 +118,16 @@ graph LR
 
 ## Deep Audit Record
 
-(empty)
+索引（各审核记录全文见对应 WI 条目下回执行；此处为单一索引面）：
+
+- 阶段 1 深度审核（wi9-deep-auditor）→ 报告 docs/audits/2026/2026-12-28-1200-wi9-stage1-deep-audit.md（P3 1，F-1 已修 WI10）
+- 阶段 1 开放式审核（wi11-open-auditor）→ 报告 docs/audits/2026/2026-12-28-1300-wi11-stage1-open-audit.md（P2 4 + P3 1，WI12 修毕 + ISS-0044/0045）
+- 阶段 2 深度审核（wi17-deep-auditor）→ 报告 docs/audits/2026/2026-12-28-1400-wi17-stage2-deep-audit.md（P2 2 + P3 1，WI18 修毕两轮复审）
+- 阶段 2 开放式审核（wi19-open-auditor）→ 报告 docs/audits/2026/2026-12-28-1500-wi19-stage2-open-audit.md（P2 3 + P3 4，WI20 修毕 + ISS-0046）
+- WI26 依赖对账（wi26-recon-auditor）→ 报告 docs/audits/2026/2026-12-28-1600-wi26-deps-reconciliation.md（⚠️5 偏差 + F-5/F-3 裁决落地，closure-wi26-a12e08d4）
+- WI27 最终深度审核（wi27-deep-auditor）→ 报告 docs/audits/2026/2026-12-28-1700-wi27-final-deep-audit.md（P2 1 + P3 3，WI28 修毕两轮复审 3a7ca733）
+- WI29 最终开放式审核（wi29-open-auditor）→ 报告 docs/audits/2026/2026-12-28-1800-wi29-final-open-audit.md（P2 3 + P3 4，findings=items → WI30 修 + WI31 消费）
+
+- 2026-12-28：WI29 独立开放式审核（wi29-open-auditor 冷启动独立，非 lead/wi27-deep-auditor/wi9/wi11/wi17/wi19/wi26/wi*kr actor，HEAD 5443b19；报告 docs/audits/2026/2026-12-28-1800-wi29-final-open-audit.md）findings=items: P2 3 + P3 4（F-1 ISS-0044 晋级链仍滞、lesson 后复发 3 例、应落 tools/check-test-counts.mjs → WI30；F-2 roadmap Deep Audit Record 仍 empty、WI27 回执未落 → WI30；F-3 WI31 清理候选缺 5 族约 24 处跨包重复 → WI31；F-4 WI28 checkbox 未勾+commit 假称已勾 → WI30；F-5 examples/nop-kernel 零 CI 覆盖+up-tree 脆性无文档 → WI30/WI31；F-6 WI27/WI28 无日志节+WI27 F-2 先例断言纠偏 → WI30；F-7 三条 lesson 候选未登记 → WI31）；verdict passes open-ended audit（P0 0 / P1 0）；门禁独立实跑逐位合基线（check/fmt/age-docs 三门 exit 0；moon test --target all 1031/992(988+4)/994/1036(1034+2)；examples/nop-kernel 224×4）；WI28 四项修复落地核验一致。报告冻结。
+
+- 2026-12-28：WI30 修复（lead 消费 WI29 报告 7 findings）：F-1 → tools/check-test-counts.mjs 落地（实跑四 target 对账基线，exit 0）；F-2 → Deep Audit Record 索引面填充（六份报告+WI29 共 7 条，(empty) 消除）；F-4 → WI28 checkbox 勾选 + 假称注记（4b8feb7 commit message 仅 tick WI27 属 claim-vs-reality 第 3 例，ISS-0044 族）；F-6 → 补 WI27/WI28 日志节（含 F-2 先例断言纠偏）；F-5 → examples README 脆性声明 + ISS-0048（CI 覆盖候选追踪；自动化接入留 issue 载体）；F-3/F-7 → WI31 消费（5 族约 24 处跨包重复清理候选 + 3 条 lesson 候选：嵌套 workspace §4.3 形、回执 fixed-point 续期流、计数精度口径）。受影响门禁复跑 exit 0（check-test-counts 实跑 + age-docs 三检）。复审 #reverify-wi29-open-auditor-1-b25deda8：wi29-open-auditor 直检工作树逐项 + 独立复跑受影响门禁（check-test-counts 四行合基线）——F-1/F-2/F-4/F-5/F-6 关闭，F-3/F-7 正确路由 WI31，WI30 载体结清。

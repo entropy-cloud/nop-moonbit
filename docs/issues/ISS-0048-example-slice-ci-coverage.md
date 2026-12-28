@@ -1,0 +1,13 @@
+# ISS-0048: examples/nop-kernel 零 CI 覆盖
+
+## 状态
+open · 2026-12-28 · 来源：WI29 最终开放式审核 F-5
+
+## 问题
+examples/nop-kernel（嵌套 moon.work 独立模块）不在根 workspace CI 覆盖内；当前门禁由交付 WI 手动成员级跑（224×4）。up-tree `../../modules/` 成员路径对 modules/ 目录改名/移动脆性（README 已声明）。
+
+## 建议
+CI/工作流增加 examples/nop-kernel 成员级 `moon test --target all` 步骤；或在根 moon.work 以条件形态纳入（须保持全树计数语义，评审后定）。
+
+## 载体
+本 issue 追踪至自动化覆盖落地。

@@ -60,3 +60,5 @@ serialization 与 xdefs 冒烟直断言。
   RefSchemaRegistry stub）→ validate_instance（注入 string/int/bool 三域
   StdDomainRegistry + RefIndex stub + condition_eval）——合法实例 0 违例、
   非法实例 1 违例（点分路径 `order.amount`）。
+
+- **脆性声明（WI29 审核 F-5）**：嵌套 moon.work 以 `../../modules/` up-tree 路径列成员——modules/ 目录改名/移动会静默破坏解析；CI 当前仅跑根 workspace，本样例成员级门禁由交付 WI 手动跑覆盖（224×4）。后续自动化覆盖候选见 ISS-0048。
