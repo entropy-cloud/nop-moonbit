@@ -1,0 +1,18 @@
+// nop-ai-toolchain-example/slice — offline chain: XLang texts -> nop-code
+// CodeIndex -> analysis -> JSON projection -> nop-jq queries -> nop-ai
+// contract model; plus codec crc32 / http upload-header smokes.
+import {
+  "entropy-cloud/nop-ai/contract",
+  "entropy-cloud/nop-ai/gateway",
+  "entropy-cloud/nop-code/analysis",
+  "entropy-cloud/nop-code/index",
+  "entropy-cloud/nop-codec/prims",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-http/model" @http,
+  "entropy-cloud/nop-serialization/json",
+}
+
+import {
+  "entropy-cloud/nop-jq/eval",
+  "entropy-cloud/nop-jq/syntax",
+} for "test"

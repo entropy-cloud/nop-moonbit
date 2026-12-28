@@ -1,0 +1,16 @@
+members = [
+  ".",
+  "../../modules/nop-code",
+  "../../modules/nop-jq",
+  "../../modules/nop-ai",
+  "../../modules/nop-codec",
+  "../../modules/nop-http",
+  "../../modules/nop-serialization",
+  "../../modules/nop-core",
+  "../../modules/nop-graph",
+  "../../modules/nop-xlang",
+  "../../modules/nop-xpl",
+  "../../modules/nop-codegen",
+  "../../modules/nop-xdefs",
+  "../../modules/nop-validate",
+]
