@@ -16,7 +16,7 @@ audit-rounds: 0
 - [x] WI2 `nop-wf`：工作流/审批（会签/加签/投票/子流程/超时升级/状态生命周期） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/workflow-engine.md`; Deliverable: `modules/nop-wf/`; deps: nop-first-batch WI7, nop-first-batch WI14)
 - [x] WI3 `nop-task`：任务编排（DAG/状态机） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-task/`; deps: nop-first-batch WI7)
 - [x] WI4 `nop-job`：定时任务调度（cron/依赖/选主边界） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-job/`; deps: nop-kernel-runtime WI21)
-- [ ] WI5 `nop-batch`：批处理分片/checkpoint/断点续传 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-batch/`; deps: nop-first-batch WI7)
+- [x] WI5 `nop-batch`：批处理分片/checkpoint/断点续传 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-batch/`; deps: nop-first-batch WI7)
 - [ ] WI6 `nop-retry`：重试策略/退避算法 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-retry/`; deps: nop-first-batch WI4)
 - [ ] WI7 `nop-tcc`：TCC 分布式事务/补偿状态机 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.5; Evidence: `docs/moonbit-guide/05-nop-platform/reusable-modules.md`; Deliverable: `modules/nop-tcc/`; deps: nop-first-batch WI7, nop-data-service WI1)
 
