@@ -81,23 +81,23 @@ Exit Criteria:
 
 Targets: `docs/logs/2026/12-29.md`, 本计划
 
-- [ ] 独立复审（对照上游语义逐项+门禁复跑）→ 复审回执；计划回执；日志一节。
-- [ ] Proof: 复审 pass；`plan-check` exit 0。
+- [x] 独立复审（对照上游语义逐项+门禁复跑）→ 复审回执；计划回执；日志一节。
+- [x] Proof: 复审 pass；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] 复审 pass；全树门禁不回退；`plan-check` exit 0。
+- [x] 复审 pass；全树门禁不回退；`plan-check` exit 0。
 
 ## Verification
 
-- pass moon-check exec-ndb3-1-1 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass moon-check-all exec-ndb3-1-2 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass moon-fmt exec-ndb3-1-3 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass moon-test-all exec-ndb3-1-4 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass moon-test-member exec-ndb3-1-5 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass moon-info exec-ndb3-1-6 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass age-docs exec-ndb3-1-7 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
-- pass plan-check exec-ndb3-1-8 exit=0 payload=30cb1ac8268c06f3b7222bc01d0a86d36dd46a7a5e74ce9c1fa45374c231eaeb
+- pass moon-check exec-ndb3-1-1 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass moon-check-all exec-ndb3-1-2 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass moon-fmt exec-ndb3-1-3 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass moon-test-all exec-ndb3-1-4 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass moon-test-member exec-ndb3-1-5 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass moon-info exec-ndb3-1-6 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass age-docs exec-ndb3-1-7 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
+- pass plan-check exec-ndb3-1-8 exit=0 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6
 
 ## Independence Record
 
@@ -115,7 +115,13 @@ Exit Criteria:
 
 - 2026-12-29：Phase 1 执行（冷启动独立）。DELTA ONLY：`modules/nop-dbtool` 新增包 `src/migration`（7 生产文件 + 证据测试族 `migration_wbtest.mbt` 22 test 块 + moon.pkg + 包 README），既有 `src/meta`/`src/sync`（WI4 侧面）零触碰；`moon.mod` additive 一行 `entropy-cloud/nop-config@0.1.0`（15 键接线复用 nop-config/source 拒绝面所需——`TypedConfigVar::check`/`boot_rejections`/`runtime_rejection` + `ERR_CONFIG_VALUE_NOT_ALLOW_LIST`/`ERR_CONFIG_VALUE_TYPE_NOT_SAME_AS_DEFINED` 常量，零校验器重实现）；module README 包布局行/INV×3/README×3/依赖行（nop-dao 不 import 维持、nop-orm-model 不反向依赖裁决行）同步。六语义族逐文件锚（pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2` 亲验在 checkout `/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`）：①gen-migration=`generate_migration`（表 create/drop 由 `@ddl.diff_models` AddTable/DropTable 驱动 + 列族 ColumnRenamePairing 逐句投影：propId 唯一索引/类型兼容不收缩/propId 集相等门/mass-rename 阈值 ceil(min/2)、旗标行逐字、rename 从 add/drop 集移除后发布终集、alter 五差位逐位置位，永不连库）；②version comparator=`compare_versions`/`sort_migration_versions`（语义版本逐段数值比较绕开平台 String 长度优先序、versioned 前 repeatable 后 null 最小、包内插入排序 lesson-14）；③migration.xml=`DbMigrationModel` 封闭六 change 族 + `to_migration_xml` 确定性 serializer（x:schema/author/description 逐字）；④三命令=`run_migration_command`（prepare exact-string 门/逐 querySpace 注入引擎闭包/fail-fast 短路/merge 保最烈/`failure_doc_json` M6 固定键序 schemaVersion=1 + validate exit 0/1/3 语义）；⑤15 键=MigrationEntryConfig L52–65 逐字常量+默认值+exact-string 使能门+归一 querySpaces/locations+严格枚举白名单拒绝；⑥历史表=三表名/实体名/必需属性 14+15+9 校验响亮 + `NopDbMigrationHistory` 行投影 + `MigrationHistoryManager` version 键查询/幂等覆盖；失败码=0/1/USAGE=2/REPAIR_REQUIRED=3 + repair 集 {migration-dirty, compensation-failed} + `exit_code_for`/`merge_exit`；`cli.migrate.h2` §b.2=base 前缀（wi14-0.6.0→wi14）/四段链条 step 计划/`project_normalized_schema` 台账行剔除闭包投影/`not-run(host-unavailable)` carrier 词面——真实建库/INFORMATION_SCHEMA/H2 = 宿主注入闭包，零冒充。偏差：①`moon.mod` additive nop-config import（超初步 touch surface 一项，nsr1/ndsl3 先例同形）；②`docs/architecture/nop-moonbit-module-map.md` 未同步（lead touch surface 钉定为 modules/nop-dbtool/** + plan + log，归收口轮）；③ColumnRenamePairing 属 pin 树 nop-dbtool-core（非 nop-db-migration），按裁决第 1 族同窗投影并在包 README 登记。门禁实测：`moon check --deny-warn`/`--target all` exit 0；`moon fmt --check` 首轮红（新文件未格式化）→ `moon fmt` 后复跑 exit 0；`moon test --target all`——wasm 2042/2042 · wasm-gc 2003=1999+4 · js 2005/2005 · native 2047=2045+2（对计划基线 1999/1960=1956+4/1962/2004=2002+2 均匀 +43，零回退零失败）；`check-test-counts 2042,2003,2005,2047` exit 0；成员级 nop-dbtool `moon test --target all` 四后端绿；`moon info` 再生 migration 包 mbti（gitignore 生成物）幂等零 tracked diff；age-docs 三检 exit 0；Phase 2 复审未自签——归 ndb3-reverifier。未 commit（交付归 coordinator）。
 
+
+- 2026-12-29：复审 pass #reverify-ndb3-reverifier-1-66e0e712（ndb3-reverifier 冷启动独立，零编辑）：六族逐文件对账上游 pin 亲验全 pass（version comparator 语义等价+2>10 向量；gen-migration 消费 WI2 diff_models+ColumnRenamePairing 投影逐句吻合+旗标行词面逐字+纯函数零 I/O；migration.xml 封闭六族+确定性 id 前缀逐字；三命令 prepare 门/逐 querySpace/fail-fast/merge 保最烈/failure_doc M6 键序；exit 码+repair 集逐字；15 键逐字+零重实现亲验——四拒绝面全委托 nop-config mbti 在案 grep 零自写校验器；ledger 三表+14+15+9 属性清单逐字+历史行幂等；channel §b.2 逐项）；偏差①-③成立（module-map 未同步归收口轮承载=已裁决项）；substance 22 块真实断言；门禁全复跑 exit 0（2042/2003=1999+4/2005/2047=2045+2 含 neng2 +21、member、info 零 diff、counts、receipt-format、log-order）；snapshot 复现 payload=66e0e7120332e4ce8432bfc08f81ab8bb3a66886307a1fd0a58128ffbaeacd38 base=c636f44（分歧=base 移动+plan 回执自引/log neng2+10 行，12 payload 文件与 c636f44 逐字节一致——**交付内容已随 c636f44 落盘（tick commit 扫入，形态偏差登记）**）
 ## Closure
+- dispatch audit #audit-ndb3-closure-auditor-1-aa784246 to ndb3-closure-auditor
+- accepted #audit-ndb3-closure-auditor-1-aa784246: 2026-12-29 WI3 迁移生成与执行语义兼容 冷启动独立收口审计 pass（ndb3-closure-auditor 冷启动零编辑，五方互异，HEAD c636f44）：snapshot 14 声明路径复现 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6 base=c636f44b767539f8d6190b3b4dda541a4c878f6b（审计者在内存定点验证 stamp 后 digest 不变=收口规范化提交的稳定定点；30cb1ac8 为执行时值、66e0e712 为复审时值——base 移动+共享文档面漂移链在案，lesson-10 renewal）；实质抽检全 pass（version.mbt 数值分段 semver 2>10 向量冻结 wbtest:57-58+null 最小/versioned 先于 repeatable+插入排序 lesson-14；gen.mbt 消费 WI2 diff_models AddTable/DropTable+ColumnRenamePairing propId 唯一/集合相等门/mass-rename ceil(min/2)/发布前移除 rename+零 I/O；config.mbt 15 键逐字+拒绝全委托 nop-config（TypedConfigVar/boot_rejections/runtime_rejection+ERR_CONFIG_VALUE_NOT_ALLOW_LIST/ERR_CONFIG_VALUE_TYPE_NOT_SAME_AS_DEFINED）grep 零自写校验器；ledger.mbt 三表逐字+14+15+9 必需属性响亮+幂等 version 键覆盖；channel.mbt §b.2 h2-only+not-run(host-unavailable) 词面+NOP_DB_MIGRATION% 剔除+宿主闭包）；回执面 pass（8 pass 行语法/落位、复审回执 #reverify-ndb3-reverifier-1-66e0e712 含漂移归因+形态偏差登记、Executor 行、Independence 五方、log WI3 节、check-plan-receipt-format exit 0）；复跑 moon check --deny-warn/scoped fmt/age-docs 三检 exit 0、nop-dbtool js 2005/2005（含 migration 22 块）；**形态偏差登记**：交付内容已随 c636f44 落盘（tick 扫入），本规范化提交承载收口回执（commit-plan --commit 因内容已提交不可用）。roadmap WI3 勾选 post-normalization（payload 外）。 payload=aa78424640844d3d55e1461cf4d4d42060282e4ef49bb21c797cbc1846f99fc6 ownership=whole-files
+
+
 
 ## Deferred But Adjudicated
 
