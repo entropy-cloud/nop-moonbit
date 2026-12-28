@@ -1,0 +1,7 @@
+// Data-quality reconciliation package (Closed Adjudication (c)/(d)):
+// NopMetaQualityRule closed face + QualityRuleJudgment four-state
+// PASS/FAIL/ERROR/SKIP judgment (each state carries actual/expected/message)
+// + reconciliation MATCHED/UNMATCHED/MULTIPLE/MANUAL decision function with
+// the DEFAULT_CANDIDATE_LIMIT=50 cap + semantic-layer minimal faces
+// (NopMetaEntityMeasure / NopMetaEntityDimension / NopMetaSemanticType).
+// Zero import (Closed Adjudication (e) — declared-unconsumed, WI11 precedent).

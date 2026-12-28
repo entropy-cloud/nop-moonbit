@@ -1,0 +1,7 @@
+// SQL lineage extraction package (Closed Adjudication (a)/(b)): scoped
+// SQL-subset AST mirroring upstream io.nop.orm.eql shape + column→source
+// lineage extraction over a hand-built alias scope + edge-set projection
+// (NopMetaLineageEdge closed fields, no in-memory graph) + tag-propagation
+// closure. Zero import (Closed Adjudication (e) — upstream lineage parses via
+// nop-orm-eql, not nop-eql; the declared nop-eql dep is unconsumed here and
+// registered per the WI11 declared-unconsumed precedent).
