@@ -212,7 +212,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 | 规划 module | 职责（可移植核心） | 规划依赖（nop module） | 依据/状态 |
 | --- | --- | --- | --- |
 | `nop-ai` | AI gateway failover/渠道选择/流式切换策略、agent DSL、tool/MCP 契约、RAG 数据模型（LLM HTTP 属宿主） | `nop-core`、`nop-serialization`、`nop-xlang` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`、`remaining-modules.md`；盘点 |
-| `nop-jq` | jq 查询引擎（纯计算） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`；盘点（高） |
+| `nop-jq` | jq 查询引擎（纯计算） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`；盘点（高）；**已提升为正式 module** `modules/nop-jq`（syntax/eval 两包 45 测试，四后端绿；jq 1.7.1 封闭子集文法（评审钉定）+ 流式生成器求值器 + 封闭内建集 28 名 + 错误即值传播（`?`/`//`）+ 值域 nop-core `Value`；降级清单与 VInt/VDec 精度注记见 module README；上游 `nop-tools/nop-jq` 仅结构参照零转写）；M1-WI4 |
 | `nop-code` | 多语言代码索引/执行流/图分析 | `nop-core`、`nop-graph` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`；盘点（高） |
 | `nop-codec` | 通用字节级编解码工具（长度前缀/varint/校验和等纯计算） | — | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`、`hosts-and-runtime.md`；盘点（高） |
 | `nop-http` | HTTP 请求/响应协议模型、文件上传/断点续传协议语义（传输宿主 `moonback`/`async`） | `nop-core（声明未消费——预留边，README 披露在案）`、`nop-codec` | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`；盘点（中） ；**已提升为正式 module** `modules/nop-http`（model/transfer 两包 22 测试，四后端绿；上传 BINARY/BASE64_FORM 双模式、续传决策表 a-g、五层校验链、C3-005/C6-013；deps 偏差 vs 原规划 nop-serialization→nop-codec 已裁决登记）；M1-WI2 |

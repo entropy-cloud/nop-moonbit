@@ -29,4 +29,5 @@ members = [
   "modules/nop-codec",
   "modules/nop-http",
   "modules/nop-duckdb",
+  "modules/nop-jq",
 ]
