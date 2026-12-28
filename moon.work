@@ -57,4 +57,5 @@ members = [
   "modules/nop-record-codec",
   "modules/nop-excel",
   "modules/nop-ooxml",
+  "modules/nop-pdf",
 ]

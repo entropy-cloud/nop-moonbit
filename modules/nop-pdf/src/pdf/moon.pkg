@@ -1,0 +1,34 @@
+// PDF pure-logic bounded subset, single package src/pdf (Closed Adjudication
+// package closure: 评审收口单包). Portable face (Closed Adjudication (a)):
+// - geom.mbt: tabula geometry primitives ONLY — Rectangle/Ruling/PageDims/
+//   Pair + QuickSort (L41/L48) + CohenSutherlandClipping (L21/L39) + the
+//   within/feq epsilon helpers they need (upstream tabula/*.java; the
+//   extraction runtime, detectors/ extractors/ and RectangleSpatialIndex
+//   (JTS STRtree) are host, Closed Adjudication (b)).
+// - blocks.mbt: extract/struct Block family (Block/TextBlock/TextlineBlock/
+//   ShapeBlock/TableBlock/TableCellBlock/ParagraphBlock/ImageBlock/
+//   ResourcePage with simplify L51) + BlockFilters + HorzLineDetector
+//   detect L85 + ILineDetector/ITocDetector faces (upstream extract/*.java).
+// - cmp.mbt: the 4 text-block comparators (YDiffBased/LineBased/VOverlap/
+//   TLBased, TLBased compare L15) (upstream extract/cmp/*.java).
+// - toc.mbt: TocLineDetector detect L39/detectAll L62 (TOC_ENTRY_RE mirror,
+//   hand-written no-regex) + TocLine/TocKeys pure model (upstream toc/*.java).
+// - backfill.mbt: OutlineBackfiller backfill L40 / TocBackfiller backfill L55
+//   + BackfillOptions/RoutingDecision/BackfillStats/ReconstructHook pure
+//   models (upstream toc/*.java).
+// - outline.mbt: PdfOutline/PdfOutlineEntry/PdfOutlineStats pure models
+//   (upstream outline/*.java; PdfOutlineExtractor host, PdfOutlineYamlWriter
+//   snakeyaml host — Closed Adjudication (b)).
+// - census.mbt: DocumentStats aggregation fields L15-21 + ImageCensusEntry
+//   (ImageCensus body is PDFBox-bound = host — Closed Adjudication (b)).
+// - errors.mbt: PdfErrors error-code face (ErrorCode.define = host → enum
+//   face projection, upstream core/PdfErrors.java).
+// Zero import (Closed Adjudication (c)): upstream closed-face nop-side
+// imports are only PdfErrors.java L3 (io.nop.api.core) and TextlineBlock.java
+// L4 (io.nop.commons MutableString — projected to the builtin StringBuilder
+// face); both ride nop-core per module map §6.6, and this package imports
+// nothing — WI11 「声明未消费」 registration.
+// - moonbitlang/core/math: Ruling.getAngle atan2/pi (geometry face only).
+import {
+  "moonbitlang/core/math",
+}
