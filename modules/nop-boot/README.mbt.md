@@ -17,11 +17,13 @@ config→registry→plugins→app、显式 ordered initializer 列表（ServiceL
 | --- | --- | --- |
 | `app` | AppConfig 显式配置面（nop-config provider 入口）+ App 组装 struct + 显式 initializer 序列（order 升序稳定排序）+ startup_sequence（config→registry→plugins→app 偏序）+ banner/命令/run-success 文本投影 | NopApplication.java + NopBootConfigs/Constants.java + CoreInitialization.java + CoreConstants.java L198-221 |
 | `lifecycle` | 阶段化编排（startup 四阶段 + disposer 栈；shutdown 真逆序 LIFO）+ 失败部分回退 + StartupInfo 文本投影 | StartupInfoLogger.java + NopApplication.java 序列 + CoreInitialization.destroy |
+| `assembly` | 运行时装配序列契约证据包（service-runtime-compat WI1）：优先级阶梯/initializeTo 分级推进/boot-fail 签名（initialize-fail→前缀逆序 destroy→重抛 + IoC parent 恢复）/关闭语义（逆序 destroy + destroy-fail 记 log + destroyed-once hook）/bean 装配序/模块扫描/ServiceContext 全链传播/§4.4 第 2 层服务面键/插件边界 fail-closed | CoreInitialization.java:92-128/125-128/157-206 + CoreConstants.java:198-221 + IocCoreInitializer.java:44-77/70-77 + AppBeanContainerLoader.java:76-95/113-176 + ModuleManager.java:80-104/105-127 + NopApplication.java:31-78 + ShutdownHook.java:33-60 + ContextProvider.java:28-66 + IContext.java:41-68 + ServiceContextImpl.java:122-132 + TransactionActionDecorator.java:41-45 |
 
 依赖：`entropy-cloud/nop-core@0.1.0`（Value 值域）、`entropy-cloud/nop-config@0.1.0`
 （Composite/Static source + ConfigProvider）、`entropy-cloud/nop-ioc@0.1.0`
 （BeanRegistry::assemble 拓扑装配 + destroy_all 面）、`entropy-cloud/nop-plugin@0.1.0`
-（六态机 sm + run_lifecycle/EffectScope——插件激活驱动面）。
+（六态机 sm + run_lifecycle/EffectScope——插件激活驱动面）、`entropy-cloud/nop-biz@0.1.0`
+（ServiceContext/BizDecorator——assembly 传播投影消费面，additive）。
 
 ## 保真 / 降级表
 
@@ -42,6 +44,9 @@ config→registry→plugins→app、显式 ordered initializer 列表（ServiceL
 | bootstrap.yaml 装载 | loadBootstrapConfig → ConfigProvider.assignConfigValue | AppConfig.config_vars → StaticConfigSource/ConfigProvider（显式键值） | 保真（注入化） |
 | GraalVM native-image 面 | 宿主构建期 | 自然消失 | 非目标（计划 Non-Goals） |
 | 并发原语 | synchronized/volatile | 顺序投影（单线程面保真） | 单线程保真；原子性 = 宿主并发面 |
+| ContextProvider 线程局部载体 | volatile provider + ThreadLocal context | 单线程显式 holder（assembly.CtxProvider） | 单线程投影（降级声明）；volatile/ThreadLocal = 宿主并发面 |
+| ShutdownHook JVM 注册 | Runtime.addShutdownHook 单例 + AtomicBoolean destroyed-once | assembly.ShutdownRunner（destroyed-once + (priority, 登记序) 有序 disposables） | 换范式声明（JVM hook 注册 = 宿主进程面） |
+| §4.4 第 2 层服务面键 | 平台公开配置变量（nop.orm.init-database-schema 等） | assembly.service_plane_config_vars 键集 + 已交付 nop-config TypedConfigVar/boot_rejections/runtime_rejection 拒绝面 | 保真（键集增量；机制零重做） |
 
 ## 发布要件
 
