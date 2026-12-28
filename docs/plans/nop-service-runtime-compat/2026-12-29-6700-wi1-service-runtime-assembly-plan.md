@@ -68,30 +68,30 @@ Exit Criteria:
 
 Targets: `docs/logs/2026/12-29.md`, 本计划
 
-- [ ] 独立复审（对照上游语义逐项+门禁复跑）→ 复审回执；计划回执；日志一节。
-- [ ] Proof: 复审 pass；`plan-check` exit 0。
+- [x] 独立复审（对照上游语义逐项+门禁复跑）→ 复审回执；计划回执；日志一节。
+- [x] Proof: 复审 pass；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] 复审 pass；全树门禁不回退；`plan-check` exit 0。
+- [x] 复审 pass；全树门禁不回退；`plan-check` exit 0。
 
 ## Verification
 
 （执行者按 gate key 落 `- pass <key> <runId> exit=<code> payload=<hash>` 行，置于本节内）
 
-- pass moon-check exec-nsr1-1-1 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass moon-check-all exec-nsr1-1-2 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass moon-fmt exec-nsr1-1-3 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass moon-test-all exec-nsr1-1-4 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass moon-test-member exec-nsr1-1-5 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass moon-info exec-nsr1-1-6 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass check-test-counts exec-nsr1-1-7 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass age-docs exec-nsr1-1-8 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass check-plan-receipt-format exec-nsr1-1-9 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass plan-check exec-nsr1-1-10 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
-- pass check-log-order exec-nsr1-1-11 exit=0 payload=ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4
+- pass moon-check exec-nsr1-1-1 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass moon-check-all exec-nsr1-1-2 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass moon-fmt exec-nsr1-1-3 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass moon-test-all exec-nsr1-1-4 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass moon-test-member exec-nsr1-1-5 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass moon-info exec-nsr1-1-6 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass check-test-counts exec-nsr1-1-7 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass age-docs exec-nsr1-1-8 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass check-plan-receipt-format exec-nsr1-1-9 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass plan-check exec-nsr1-1-10 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
+- pass check-log-order exec-nsr1-1-11 exit=0 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653
 
-- payload - payload ee0010d4086d337d1bd249e72c2b93581fa74c52f2da73c667bdb2a8277277b4 base=bdde0c067bf4739dc50945324dffec864521b475 paths=["docs/plans/nop-service-runtime-compat/2026-12-29-6700-wi1-service-runtime-assembly-plan.md","modules/nop-boot/README.mbt.md","modules/nop-boot/moon.mod","modules/nop-boot/src/assembly/README.mbt.md","modules/nop-boot/src/assembly/assembly.mbt","modules/nop-boot/src/assembly/assembly_test.mbt","modules/nop-boot/src/assembly/moon.pkg"] base=bdde0c067bf4739dc50945324dffec864521b475 paths=["docs/plans/nop-service-runtime-compat/2026-12-29-6700-wi1-service-runtime-assembly-plan.md","modules/nop-boot/moon.mod","modules/nop-boot/README.mbt.md","modules/nop-boot/src/assembly/README.mbt.md","modules/nop-boot/src/assembly/assembly.mbt","modules/nop-boot/src/assembly/assembly_test.mbt","modules/nop-boot/src/assembly/moon.pkg"]
+- payload 0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653 base=bdde0c067bf4739dc50945324dffec864521b475 paths=["docs/logs/2026/12-29.md","docs/plans/nop-service-runtime-compat/2026-12-29-6700-wi1-service-runtime-assembly-plan.md","modules/nop-boot/README.mbt.md","modules/nop-boot/moon.mod","modules/nop-boot/src/assembly/README.mbt.md","modules/nop-boot/src/assembly/assembly.mbt","modules/nop-boot/src/assembly/assembly_test.mbt","modules/nop-boot/src/assembly/moon.pkg"]
 
 ## Independence Record
 
@@ -114,6 +114,10 @@ Exit Criteria:
 - 2026-12-29：复审 pass #reverify-nsr1-reverifier-2-775d45d7（nsr1-reverifier 轮-2 零编辑）：P1 同 order 跳过误读已修闭环（initialize_loop 改固定 from_level=CoreInitialization:100 同构、INV-A2 重钉 ran=[config,vfs,ioc-b,ioc-a]/skipped_below=[]、计划「收口期 P1 修正」就位）；四后端复跑 1928/1889=1885+4/1891/1933=1931+2 全绿；check/fmt/info/age-docs/receipt-format/test-counts/log-order/plan-status 全 exit=0；计数归账订正：assembly 包实 13 test 块（executor 记 10 不准确，P3 prose 随本回执订正）；轮-2 快照 775d45d7c1a34563558ccc3feed6bb6a2308c46a56a5a45b5f1a8d5b2e72dfea base=bdde0c06（Verification 回施行 ee0010d4 按 lesson-10 收口续期）
 
 ## Closure
+- dispatch audit #audit-nsr1-closure-auditor-1-0ea70277 to nsr1-closure-auditor
+- accepted #audit-nsr1-closure-auditor-1-0ea70277: 2026-12-29 WI1 运行时装配/ServiceContext 传播兼容 冷启动独立收口审计 pass（nsr1-closure-auditor 冷启动零编辑，五方互异，HEAD bcd9d49）：snapshot 8 声明路径逐位复现 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653 base=bdde0c06（收口前 proof 行规范形重写+Phase-2 勾选=本编辑；ee0010d4 为执行/轮-1 时点历史值，775d45d7 为轮-2 复核值——lesson-10 renewal 链在 Execution）；实质抽检全 pass（initialize_loop 固定 from_level 语义 assembly.mbt:267-288+INV-A2 重钉 4 条目/skipped_below 空；boot-fail initialize-fail+逆序 destroy+重抛；destroy_sequence 逆序+per-fail 继续；ShutdownRunner；CtxProvider 两段式 fail-closed；txn_decorator 深度下传；service_plane 四键+`yes` boot 拒绝；插件边界 LOADED 非 FAILED+typed PluginError；nop-config 复用零重做 service_plane_boot_rejections→@source.boot_rejections assembly.mbt:712,805-808）；回执面 pass（pass 行语法/落位、fail→fix→pass 链 #reverify-nsr1-reverifier-1-ee0010d4→#reverify-nsr1-reverifier-2-775d45d7、Executor 行、Independence 五方、Draft Review canonical、log WI1 节、plan-status exit 0、receipt-format 0 malformed）；复跑 moon check --deny-warn(229 tasks)/scoped fmt/age-docs 三检 exit 0、nop-boot js 1891/1891（assembly 13 块与轮-2 订正一致）；**交付形态偏差登记**：nsr1 交付内容已随并发 norm1 tick commit bcd9d49 落盘（git add -A 扫入——coordinator 操作失误，内容完整性不受影响、快照逐位复现；本计划规范化编辑经普通 commit 落盘，commit-plan --commit 因其余 7 路径无 diff 不可用）。roadmap WI1 勾选 post-commit（payload 外）。 payload=0ea702775c9bfd56e079c6406f4ebb8a7c402154dcf939606084c1f5b54ec653 ownership=whole-files
+
+
 
 ## Deferred But Adjudicated
 
