@@ -216,7 +216,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 | `nop-code` | 多语言代码索引/执行流/图分析 | `nop-core`、`nop-graph` | `docs/moonbit-guide/05-nop-platform/ai-and-tooling.md`；盘点（高） |
 | `nop-codec` | 通用字节级编解码工具（长度前缀/varint/校验和等纯计算） | — | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`、`hosts-and-runtime.md`；盘点（高） |
 | `nop-http` | HTTP 请求/响应协议模型、文件上传/断点续传协议语义（传输宿主 `moonback`/`async`） | `nop-core（声明未消费——预留边，README 披露在案）`、`nop-codec` | `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`；盘点（中） ；**已提升为正式 module** `modules/nop-http`（model/transfer 两包 22 测试，四后端绿；上传 BINARY/BASE64_FORM 双模式、续传决策表 a-g、五层校验链、C3-005/C6-013；deps 偏差 vs 原规划 nop-serialization→nop-codec 已裁决登记）；M1-WI2 |
-| `nop-duckdb` | DuckDB 分析层可移植面：SQL 文本生成、CSV/Parquet 解析、结果集模型（引擎宿主） | `nop-core`、`nop-serialization` | `docs/moonbit-guide/05-nop-platform/remaining-modules.md`；盘点（中，部分可移植） |
+| `nop-duckdb` | DuckDB 分析层可移植面：SQL 文本生成、CSV/Parquet 解析、结果集模型（引擎宿主） | `nop-core`、`nop-serialization`（**deps 偏差裁决登记**：实仅 import `nop-core`——CSV/结果集/SQL 文本纯逻辑面无序列化需求，README 披露在案） | `docs/moonbit-guide/05-nop-platform/remaining-modules.md`；盘点（中，部分可移植）；**已提升为正式 module** `modules/nop-duckdb`（sqlgen/tabular 两包 29 测试，四后端绿；上游锚定 SQL 语句信封 8 形逐字 + 综合构建器/CSV RFC4180 完整面 + 闭合集类型推断 + 结果集模型；Parquet=评审裁决显式降级归宿主引擎域；M1-WI3） |
 
 > 协议编解码：`nop-mqtt-codec` 首批；后续 IoT 协议（Modbus/OPC-UA/CoAP 等）按各自需求另立 `nop-<proto>` 或并入协议域 module（尚未立项）。`nop-tools` 的 AST lint/refactor/tree-sitter 运行时仍在平台工具链候选，按优先级另行立项（上表 `nop-code` 已列规划行，不再"另行立项"表述）。
 
