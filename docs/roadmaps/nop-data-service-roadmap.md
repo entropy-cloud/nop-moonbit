@@ -12,7 +12,7 @@ audit-rounds: 0
 
 ### M1 — 数据访问与查询
 
-- [ ] WI1 `nop-dao`：Driver trait/Session/事务边界（`with_tx`、`DriverEvent`、驱动适配契约）；按 module map §2 注从 `nop-eql` 迁出 `Driver`/`MockDriver` (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.3; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`; Deliverable: `modules/nop-dao/`; deps: nop-first-batch WI4, nop-first-batch WI5)
+- [x] WI1 `nop-dao`：Driver trait/Session/事务边界（`with_tx`、`DriverEvent`、驱动适配契约）；按 module map §2 注从 `nop-eql` 迁出 `Driver`/`MockDriver` (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.3; Evidence: `docs/moonbit-guide/07-porting-difficulties/nop-platform/05-persistence-boundary.md`; Deliverable: `modules/nop-dao/`; deps: nop-first-batch WI4, nop-first-batch WI5)
 - [ ] WI2 `nop-query`：DQL/QueryBean 结构化查询、主子表对齐、内存合并执行 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.4; Evidence: `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`; Deliverable: `modules/nop-query/`; deps: nop-first-batch WI4, nop-first-batch WI5)
 - [ ] WI3 `nop-orm-model`：ORM Entity/Column/Relation、`stdSqlType`↔`stdDataType`、DDL/迁移 SQL 生成（不含 Java `nop-orm` 运行时） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.3; Evidence: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`, `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`; Deliverable: `modules/nop-orm-model/`; deps: WI1)
 - [ ] WI4 `nop-dbtool`：数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（JDBC 连接属宿主） (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.3; Evidence: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`; Deliverable: `modules/nop-dbtool/`; deps: WI1)
