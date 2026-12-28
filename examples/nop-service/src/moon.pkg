@@ -1,0 +1,2 @@
+// nop-service-example root package holder (no code — the slice lives in
+// slice/ and the live gate lives in pg/).

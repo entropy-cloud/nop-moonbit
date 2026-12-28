@@ -1,0 +1,16 @@
+// nop-service-example/pg — live driver face: NOP_PG_LIVE_TESTS gate + the
+// nop-postgres query bridge (gen_sql(Select, Postgres) -> rewrite_placeholders
+// -> client query -> unbox). Only this package imports nop-postgres.
+supported_targets = "native+wasm"
+
+import {
+  "moonbit-community/postgres/pgpool",
+  "moonbitlang/core/env",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-eql" @eql,
+  "entropy-cloud/nop-postgres" @pgx,
+}
+
+import {
+  "moonbitlang/async",
+} for "wbtest"

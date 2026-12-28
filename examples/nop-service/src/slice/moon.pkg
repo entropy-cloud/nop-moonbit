@@ -1,0 +1,13 @@
+// nop-service-example/slice — offline vertical slice: PgStore (BizStore over
+// nop-dao Driver), auth gate hooks (nop-auth), query chain face (nop-query ->
+// nop-eql). Zero postgres-client import: offline, four-backend runnable.
+import {
+  "entropy-cloud/nop-auth/acauth",
+  "entropy-cloud/nop-biz/core",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-dao/driver" @drv,
+  "entropy-cloud/nop-eql" @eql,
+  "entropy-cloud/nop-orm-model/model" @mdl,
+  "entropy-cloud/nop-query/exec" @qexec,
+  "entropy-cloud/nop-query/model" @qmdl,
+}

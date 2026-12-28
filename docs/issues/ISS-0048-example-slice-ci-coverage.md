@@ -14,3 +14,6 @@ CI/工作流增加 examples/nop-kernel 成员级 `moon test --target all` 步骤
 
 ## 追记（2026-12-28 WI9）
 第二实例确认：examples/nop-ai-toolchain（嵌套 workspace 14 members）同样不在根 CI 覆盖内，示例 README 已披露。本 issue 载体覆盖两实例（nop-kernel 与 nop-ai-toolchain）。
+
+## 追记（2026-12-29 WI12）
+第三实例确认：examples/nop-service（嵌套 workspace，不入根 moon.work）同样不在根 CI 覆盖内，示例 README 已披露。本 issue 载体扩至三实例（nop-kernel、nop-ai-toolchain、nop-service）。
