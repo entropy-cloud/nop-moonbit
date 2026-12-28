@@ -20,3 +20,5 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | 06 | [生成物消费走 derive→embed→assert→gate 四步](06-generated-artifacts-derive-embed-assert-gate.md) | 2026-12-28 |
 | 07 | [跨语言 golden 语料只做 verify-only 消费，镜像钉死版本不设第二权威](07-golden-corpus-verify-only-consumer.md) | 2026-12-28 |
 | 08 | [重复性批量编辑必须幂等脚本化](08-edits-repeat-must-be-idempotent-scripts.md) | 2026-12-28 |
+| 09 | [测试计数与回执卫生——取原始行、写后必验](09-test-counts-and-receipt-hygiene.md)（计数口径已升格 tools/check-test-counts.mjs guard） | 2026-12-28 |
+| 10 | [回执 fixed-point 续期流——执行后再编辑计划面须收敛后提交](10-receipt-fixed-point-renewal-flow.md) | 2026-12-28 |

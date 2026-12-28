@@ -1,0 +1,27 @@
+# Lesson 10: 回执 fixed-point 续期流——执行后再编辑计划面须收敛后提交
+
+> Date: 2026-12-28
+> Severity: low（流程卫生；WI1/WI13/WI15/WI21/WI25 五处回执重复同一处理句式，WI29 F-7② 登记）
+
+## 场景 / Scenario
+
+计划回执（`- pass <key> <runId> exit=<n> payload=<hash>` 行）携带对计划文件与其交付路径集的快照哈希。执行后对计划面（Execution 叙事、阶段勾选、验证行补录）做任何再编辑，都会使已写下的 payload 失配——哈希写进哈希所覆盖的文件自身，形成自指。
+
+## 根因 / Root Cause
+
+- payload 行在文件内自指：先算哈希再落行，落行又改变哈希输入。
+- 收敛条件不明确时，执行者反复「改文 → 重算 → 再改」却不知道哪次算数。
+
+## 正确做法 / Correct Practice
+
+1. **豁免面是机器钉定的**：`tools/commit-plan.mjs` 的 snapshot 对计划文件做豁免行剔除后再归一化——`- pass ...` / `- payload ...` 行、Closure 的 `- dispatch audit ...` / `- accepted ...` 行均在豁免集内。写回执时先确认落点行属于豁免面（回执的合法落点：计划 Verification 节的 pass/payload 行 + Closure 的 dispatch/accepted 行），豁免面内编辑不改变哈希。
+2. **converge-then-commit 环**：全部内容编辑（含叙事与勾选）先写完 → 再跑 snapshot 计算哈希 → 只把哈希写进豁免行 → `plan-status --check` + `commit-plan` 复算验证一致。哈希永远最后写；任何豁免面之外的回补编辑都要重跑整环。
+3. **复审快照同理**：reverifier 复算 snapshot 时按同一豁免口径对账；payload 失配先查「豁免面之外的编辑」，再查路径集差异，不要先怀疑哈希算法。
+
+## 判定规则 / Decision Rule
+
+**回执哈希是终态描述不是过程记录：先收敛内容，后写哈希；重放（重算 snapshot）必须逐位一致。重放不一致时，第一步永远是 diff 出豁免面之外的变更。**
+
+## 相关文件 / Related Files
+
+`tools/commit-plan.mjs`（snapshot/payloadText/exemptIndexes）、`docs/lessons/09-test-counts-and-receipt-hygiene.md`（回执机器语法与计数卫生）、WI1/WI13/WI15/WI21/WI25 计划回执（同一 converge-then-commit 句式的五处先例）。

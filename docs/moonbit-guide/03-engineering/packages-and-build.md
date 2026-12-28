@@ -45,7 +45,7 @@ description = "..."
 
 ## 3. `moon.pkg`（package 清单）
 
-最小形式：一个空文件（或只有一个换行）。
+最小形式：至少一行注释（零字节空文件会使 `moon fmt` 的 format 基线 diff 失败）。
 
 带导入与类型：
 
@@ -103,6 +103,13 @@ moon fetch moonbitlang/async@0.18.1   # 只读源码到 .repos/（不加入依�
 
 - 依赖下载到 `.mooncakes/`（gitignore）。
 - `moon fetch` 的 `.repos/` 也要 gitignore。
+
+### 5.1 workspace 与嵌套 workspace（本仓实测）
+
+- `moon.work` 的 `members` 列出同仓多个 module；工作区命令在仓库根运行，成员间依赖忽略 `@version`、按本地源码解析。
+- **嵌套 workspace**：未发布且不入根 workspace 的独立嵌套 module（自含 `moon.mod`，根级命令跳过它）要消费同仓未发布兄弟 module 时，在该嵌套 module 目录自建 `moon.work`，members 用 **up-tree 相对路径**（如 `../../modules/nop-core`）——工作区支持 up-tree member 路径。反向路径不通：把未发布嵌套 module 写进根 module `import` 会使 registry 解析显式失败（`.mooncakes` 手工置放同样不行，仍查 registry index）。先例：`examples/nop-kernel/moon.work`。脆性：member 改名/移动使 up-tree 路径断链且根 CI 不跑嵌套 workspace——改名必须同步嵌套 members 表并成员级复跑。
+- **moon.pkg 引用形态**：`"pkg" @alias` 后缀别名（以 `@alias` 限定访问）；`import { ... } for "test"` 测试限定块不触发主代码 unused liveness。测试文件内调用同包顶层函数仍须 `@包名.` 限定（`test_unqualified_package` 在 deny-warn 下报错）。
+- **moon.pkg 空文件**（零字节）会使 `moon fmt` 对 format 基线 diff 失败——占位 moon.pkg 至少放一行注释，不要交付零字节文件。
 
 ## 6. 后端与目标
 

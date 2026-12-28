@@ -131,3 +131,4 @@ pub fn[T : Eq] contains(xs : ArrayView[T], target : T) -> Bool {
 - 要相等/哈希吗？→ derive Eq/Hash。
 - 要序列化吗？→ derive ToJson/FromJson（协议稳定则手写）。
 - 字段要可变吗？→ 在字段声明写 `mut`。
+- 要构造**无字段 struct** 的实例（trait stub / 占位）吗？→ `TypeName::{  }` 形（花括号内置空格；实测合法构造形）。`[V]`

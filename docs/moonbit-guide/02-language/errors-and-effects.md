@@ -114,6 +114,7 @@ test "expected failure" {
 - 调用者需要精确匹配某种错误吗？→ 具体 `raise MyError`；否则 `raise Error`。
 - 有清理逻辑吗？→ `defer`（总是）/ `errdefer`（错误或取消时）。
 - 是测试吗？→ 期望失败用 `try/catch/noraise/fail` 配方。
+- 写 `catch` 时各 arm 的**类型必须一致**（同型），含错误类型标注——`Unit raise @pkg.Err` 侧以具名 `let f : () -> Unit raise @pkg.Err = () => { ... }` 承载失败路径，两 arm 才能同型（实测 deny-warn 下异型 arm 拒编译）。`[V]`
 
 ## 9. 证据
 
