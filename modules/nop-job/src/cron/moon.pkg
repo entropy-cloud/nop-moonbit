@@ -1,0 +1,4 @@
+// cron 表达式纯逻辑包：6/7 字段解析（`* - , / ?` + Quartz 兼容扩展 DOM
+// L/L-n/nW/LW、DOW d#N/dL/L）+ 严格「之后」整秒 next-fire 纯计算（UTC/
+// 注入 tz 偏移）+ 匹配判定 + isSatisfiedBy（−1s 等值）投影。
+// 纯算法包：无 mooncakes 依赖（日历时间换算内建 civil 算法）。

@@ -42,4 +42,5 @@ members = [
   "modules/nop-rule",
   "modules/nop-wf",
   "modules/nop-task",
+  "modules/nop-job",
 ]

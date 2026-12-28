@@ -1,0 +1,7 @@
+import {
+  "entropy-cloud/nop-job/cron",
+}
+// 任务调度纯逻辑包：JobSpec/TriggerSpec/CalendarSpec 模型闭面 + 触发就绪
+// 谓词（min/maxScheduleTime 窗口、misfireThreshold、maxExecutionCount/
+// maxFailedCount、pauseCalendars、onceTask）+ 注入 Clock/JobRunner 触发
+// 循环投影。无 job→job 依赖 DAG（上游裁定为触发就绪谓词集，闭裁决 (d)）。
