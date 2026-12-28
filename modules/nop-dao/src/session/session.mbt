@@ -2,8 +2,8 @@
 /// SqlDesc」面，语义为 05-persistence-boundary.md INV-S2（脏跟踪一致性）的 MoonBit
 /// 最小投影（上游对照 `OrmSessionImpl.flush` 第 199-233 行裁定注释）。
 ///
-/// 评审裁决③排除钉定（Non-Goals，WI9 nop-orm 域）：
-/// - 回滚快照/值恢复（INV-S5 `reset` 语义）不落本包——快照/恢复是 WI9 `with_tx`
+/// 评审裁决③排除钉定（Non-Goals；ORM 运行时归宿=ISS-0009→moonorm，见 module map §6.3 注）：
+/// - 回滚快照/值恢复（INV-S5 `reset` 语义）不落本包——快照/恢复是 porting-difficulties WI9 事务语义表的 `with_tx`
 ///   失败分支的必达动作，属 ORM session 完整语义；
 /// - DELETE-marker flush（mark_deleted/删除出列）不落本包——仅 INSERT/UPDATE。
 ///

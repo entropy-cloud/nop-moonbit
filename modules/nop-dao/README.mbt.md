@@ -19,7 +19,7 @@
 | --- | --- |
 | `Driver` 契约面/事务三步 | 候选 C kernel 面保真（`pub(open)` 供跨包实现） |
 | 真实数据库驱动（JDBC/libpq/sqlite3…） | host 适配层（候选 C；native C stub / js extern / wasm host import，后端差异显式化 INV-S7） |
-| ORM session 完整语义（INV-S1/S4/S5：事务内连接绑定、identity map、回滚快照/值恢复） | **WI9 nop-orm 域边界**（评审裁决③ Non-Goal；含 DELETE-marker flush） |
+| ORM session 完整语义（INV-S1/S4/S5：事务内连接绑定、identity map、回滚快照/值恢复） | **ORM 运行时归宿边界=ISS-0009→moonorm**（评审裁决③ Non-Goal；含 DELETE-marker flush） |
 | Session flush 失败信号 | driver 负行数约定（`Driver::execute` 非 raising，上游「driver 异常致 flush 失败」的投影降级；INV-SE4） |
 | 标识符引用/转义（方言表面） | 安全标识符假定直接拼入（INV-SE5）；方言表 = 后续 WI Non-Goal |
 | 业务 DAO 面（上游 `*-dao` 各域） | 各业务域，不在本 module |

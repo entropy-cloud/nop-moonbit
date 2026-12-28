@@ -71,7 +71,7 @@ M1-WI3，ISS-0009 投影层范围）：封闭 Entity/Column/Relation/UniqueKey/I
 | 无方言 DDL 形态类型（WI9b 两 LOCAL_TIME_ZONE、ARRAY/OTHER/ANY） | **响亮 EUnsupportedOp，绝不渲染猜测 SQL**（上游 D2「无静默跳过」同构） |
 | 迁移 diff | 封闭八操作（ADD/DROP_TABLE、ADD/DROP_COLUMN、ADD/DROP_INDEX、ADD_UNIQUE_KEY、ADD_FOREIGN_KEY）；表 rename/列类型变更/PK 变更/删唯一键/删外键 = 响亮 EUnsupportedOp（上游 `ERR_DB_MIGRATION_SCHEMA_DIFF_TABLE_RENAME` 同构） |
 | 上游 `MigrationDiffError` 命名位 | 投影登记：并入 `OrmModelError::EUnsupportedOp` 单谱系（model 包错误面；单一错误谱系语义不变） |
-| ORM 运行时（session/状态机/事务/字节码增强） | **不含**（ISS-0009 投影层范围；WI9 nop-orm 域） |
+| ORM 运行时（session/状态机/事务/字节码增强） | **不含**（ISS-0009 投影层范围；运行时归宿=moonorm） |
 | xmeta/xdef 模型文件解析 | 宿主或后续（模型以 struct 直接构建；INV-M9） |
 | 迁移 CLI/数据库连接/执行 | 宿主/WI4 域（INV-D5 零 I/O） |
 | nop-dao 依赖 | **零消费不 import**（WI8 nop-codec 先例登记「声明未消费——预留边，WI13 对账实测登记」，裁决⑤） |

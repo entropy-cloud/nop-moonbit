@@ -20,11 +20,22 @@ audit-rounds: 0
 ### M2 — 阶段审核与修复（数据访问与查询）
 
 - [x] WI5 独立深度审核（阶段 1：M1 的 4 个数据访问 module）：冷启动独立审计者（非本 roadmap 执行者）复核 `nop-dao`/`nop-query`/`nop-orm-model`/`nop-dbtool`，检查事务/驱动契约、无反射装配、值/错误单一谱系、测试/验证真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4)
+
+
+索引（各审核记录全文见对应 WI 条目下回执行；此处为单一索引面）：
+
+- WI5 阶段 1 深度审核（wi5ds-deep-auditor）→ 报告 docs/audits/2026/2026-12-28-2200-wi5-data-service-stage1-deep-audit.md（P2 2 + P3 1，WI6 修毕两轮复审 94ac6fd2 终审 pass）
+- WI7 阶段 1 开放式审核（wi7ds-open-auditor）→ 报告 docs/audits/2026/2026-12-28-2300-wi7-data-service-stage1-open-audit.md（P2 4 + P3 1，findings=items → WI8 修 + WI18 消费）
+
+- 2026-12-28：WI7 阶段 1 开放式审核（wi7ds-open-auditor 冷启动独立，异于 wi5ds-deep-auditor/任一前审者/lead，HEAD 7e25fd7；报告 docs/audits/2026/2026-12-28-2300-wi7-data-service-stage1-open-audit.md）findings=items: P2 4 + P3 1（F-1 roadmap Deep Audit Record 空置 → lead/WI8；F-2 日志缺 WI5/WI6 两节 → WI8；F-3 「WI9 nop-orm 域」幻影载体指针 → WI8；F-4 Current Baseline 五条现时态漂移（wi27 F-3 家族本 roadmap 面首例）→ WI8；F-5 WI1 日志节日期/时序失序 → WI8）；verdict passes open-ended audit（P0 0 / P1 0）；门禁独立实跑全 exit 0 逐位合基线；ISS-0044 家族零新实例、WI18 预扫复证完整、nop-eql 端态四面一致、stale Driver 残留唯 F-4 一处。报告冻结。
+
+- 2026-12-28：WI8 修复（lead 消费 WI7 报告 5 findings，三轮复审 #re-review-wi7ds-open-auditor-1/2-3f08b1c2）：F-1——Deep Audit Record 索引面（WI30 先例）；F-2——补 WI5/WI6 日志节；F-3——幻影指针改 ISS-0009→moonorm 路由形（初轮漏第 4 锚 session/README 裸 WI9 域——复审抓获后修，残留 WI9 引用均为他 roadmap 合法语境）；F-4——Current Baseline 三条立项时点限定+现时态括注（初轮 L68 锚静默 no-op——ISS-0044 追记 1 同款抓获，grep-verify 后补正；全仓末处 stale「Driver 在 nop-eql」清零）；F-5——WI1 日志节移文件顶+修复复审引入的标题截断（（exec-wi1ds-1，wi1ds-executor）补全）。终审 pass（同 token，无保留）：五 findings 全关闭。受影响门禁复跑 exit 0（doc 三检+nop-dao check）。WI18 候选（lesson 4 条：方案 b 抽取裁决/上游面误记订正/isUselessDiff 证据简化/WI2 基线误跑对账）由 WI18 消费。
+
 - 2026-12-28：WI5 阶段 1 深度审核（wi5ds-deep-auditor 冷启动独立，非执行者/复审者/lead，非前 roadmap 任一审计者，HEAD afc1c37；报告 docs/audits/2026/2026-12-28-2200-wi5-data-service-stage1-deep-audit.md）：pass-with-findings（P0 0/P1 0；P2 2 + P3 1，carrier 全部 WI6）——F-1 module map §6.3 nop-dbtool 行状态段截断、F-2 §6.4 nop-query 行缺计数段（wi9at F-1 家族新实例）、F-3 orm-model/dbtool 两行 nop-dao「声明未消费」标注与 WI26 口径矛盾；全量门禁独立实跑逐位合基线（1269/1230=1226+4/1232/1274=1272+2 + check-test-counts + age-docs 三检 exit 0）；INV-S2/with_tx、nop-eql 五面迁出四面对账、dbtool OrmDbDiffer 档序、零反射、Value·错误单一谱系、后端矩阵、ISS-0045 探针钉定 4/4、WI2 基线误跑订正在案全部成立；WI18 预扫：wbtest fixture 重复 chk×4/g×2/default_query×2，生产零跨包重复。报告冻结。
 - 2026-12-28：WI6 修复（lead 消费 WI5 报告 3 findings，两轮复审）：F-1——nop-dbtool 行状态段补全（首轮落点缺陷：截断残片未删致「已提升为正式 module」双现——ISS-0044 家族落点缺陷同族，grep 验证单现后修复）；F-2——nop-query 行计数段落地（首轮 pass）；F-3——orm-model/dbtool 两行 nop-dao 标注改「预留边未声明」（首轮半修：orm-model 状态列残留旧口径句——复审抓获后改「预留边未声明（WI3 裁决⑤）」双列一致）；复审两轮：#reverify-wi5ds-deep-auditor-1-3b7e04c1 初判 corrections ×2 → #reverify-wi5ds-deep-auditor-2-94ac6fd2 终审 pass 三 findings 全结清（L162/L163/L175 直测+doc trio 独立复跑），WI6 载体关闭。WI18 候选（chk×4/g×2/default_query×2/probe_fixed 复评）由 WI18 消费。受影响门禁复跑 exit 0（doc 三检）。
 - [x] WI6 按阶段深度审核报告自动修复：AI 逐条消费报告 findings，按 carrier 自动修代码/测试/文档并复跑受影响验证，请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI5)
-- [ ] WI7 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI6)
-- [ ] WI8 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI7)
+- [x] WI7 独立开放式审核（阶段 1）：另派冷启动独立审计者（不得复用深度审核的审计者）按 `docs/skills/common/open-ended-audit-prompt.md` 对阶段交付做对抗式审查，专找标准清单之外的风险（未登记假设、owner-doc 缺口、弱证明、脆性路径、重复失败模式）；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 阶段开放式审核报告与 findings 清单; deps: WI6)
+- [x] WI8 按阶段开放式审核报告自动修复：AI 逐条消费报告 findings 自动修复并复跑验证、请求复审直至通过；受保护区或需人类裁决项转 `docs/issues/` 或显式阻塞，不静默降级 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI7)
 
 ### M3 — 服务、权限与协议
 
@@ -57,11 +68,11 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- module map §6.3–§6.4 的 7 个 module 中，`nop-dao` 有方案+scratch（`eql_subset/driver.mbt` 契约样例），其余 6 个只有「盘点」级依据；全部尚无正式 module 实现。规划名与规划依赖均为 `[U]`。
-- `nop-dao` 的 `Driver`/`MockDriver` 契约样例目前在 `nop-eql`（首批）中；本 roadmap 的 `nop-dao` 工作项负责将其迁出并同步更新 `nop-eql` 导出，同时保持现有 EQL 测试通过。
+- module map §6.3–§6.4 的 7 个 module 中，`nop-dao` 有方案+scratch（`eql_subset/driver.mbt` 契约样例），其余 6 个只有「盘点」级依据；在本 roadmap 立项时点全部尚无正式 module 实现（现时态：nop-dao/nop-query/nop-orm-model/nop-dbtool 已交付——WI8 订正时态）。规划名与规划依赖均为 `[U]`。
+- `nop-dao` 的 `Driver`/`MockDriver` 契约样例在立项时点位于 `nop-eql`（首批）中（现时态：已迁出至 `modules/nop-dao`——WI1 首例跨模块抽取，WI8 订正时态）
 - 首批已验证并即将提供的依赖：`nop-core`、`nop-eql`（`nop-first-batch`）；`nop-kernel-runtime` 的 `nop-serialization` 与 `nop-ioc`。
 - 真实 DB 验证只在 native/classic wasm 可达（wasm-gc/js 无 socket/TLS）；无反射约束继续生效（注册表显式装配）。
-- 仓库尚无 `moon.work`/`modules/` 布局；该前置由 `nop-first-batch` WI2 建立。
+- 仓库在本 roadmap 立项时点尚无 `moon.work`/`modules/` 布局（现时态：moon.work 37 members——WI8 订正时态）；该前置由 `nop-first-batch` WI2 建立。
 
 ## Dependency Graph
 
@@ -90,4 +101,3 @@ graph LR
 
 ## Deep Audit Record
 
-(empty)
