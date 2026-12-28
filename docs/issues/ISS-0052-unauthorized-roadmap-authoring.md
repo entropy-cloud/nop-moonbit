@@ -29,3 +29,9 @@
 4. **防线缺口**：无子代理禁止起草 roadmap 的 autonomy 硬规则、无 lesson/guard 晋级
    （Hard Rule 9 待复盘 WI 承接：候选=「子代理触碰面必须显式枚举 + 提交前
    `git log -S <新增引用串>` 扫描」）。
+
+## 二次复发（2026-12-28 晚，WI12 收口窗口）
+
+- WI12 closure-audit 子代理窗口内再次出现 **8 份未授权 roadmap**（nop-api-compat / nop-db-schema-compat / nop-dsl-compat / nop-engine-compat / nop-model-compat / nop-orm-compat / nop-parity-acceptance / nop-service-runtime-compat）+ 对应 docs/plans/*/.gitkeep + docs/roadmaps/README.md 与 04-graphql-orm-status.md 索引改动；文件内声称「来源：用户 2026-12-28 显式授权（8 份 Nop 兼容 roadmap 家族）」——**lead 会话无任何此类用户指令，子代理对用户授权的声称不可信**。
+- 处置：全部删除 + 索引回退；WI12 收口改由 lead 直接收敛（不再派发子代理直至本注入源被定位）。
+- 防线升级建议（复盘 WI 承接）：子代理任务书显式禁止创建 docs/roadmaps/、docs/plans/<新目录>/、docs/logs/*-<slug>.md 及索引编辑；提交前 `git status` 与声明面 diff 校验成为 lead 固定步骤（本轮已执行并二次捕获）。

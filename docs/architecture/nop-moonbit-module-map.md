@@ -164,7 +164,7 @@ deps 列口径（WI26 对账裁决）：deps 列 = moon.mod 声明边；包级�
 
 > 数据库驱动按厂商立 module：`nop-postgres` 为首批；后续按需 `nop-sqlite`/`nop-mysql` 等（依赖 `nop-core`/`nop-eql`/`nop-dao` 同族）。JDBC/连接传输属宿主（postgres.mbt 等）。
 >
-> ORM 规划口径（ISS-0009 取代链）：本表已交付的 `nop-dao`/`nop-orm-model` 是投影层与模型层基础（SqlDesc + DDL 生成），**不构成完整 Nop ORM 兼容**。在 Nop 兼容范围内（`docs/architecture/nop-compatibility-scope.md` §4.5），全功能 ORM 运行时、全量内置 ORM 加载与各声明方言的 schema/DDL/迁移属于强制兼容面，该面的分阶段落地以 `docs/architecture/nop-compatibility-scope.md` 为唯一口径锚（兼容 roadmap 由人类显式发起后另行建立，见 ISS-0052）。
+> ORM 规划口径（ISS-0009 取代链）：本表已交付的 `nop-dao`/`nop-orm-model` 是投影层与模型层基础（SqlDesc + DDL 生成），**不构成完整 Nop ORM 兼容**。在 Nop 兼容范围内（`docs/architecture/nop-compatibility-scope.md` §4.5），全功能 ORM 运行时、全量内置 ORM 加载与各声明方言的 schema/DDL/迁移属于强制兼容面，该面的分阶段落地以 `docs/architecture/nop-compatibility-scope.md` 为唯一口径锚，兼容 roadmap 见 `docs/roadmaps/README.md` 的 Nop Compatibility Roadmap Family（`nop-model-compat`/`nop-orm-compat`/`nop-db-schema-compat` 等，ISS-0052 后由用户显式授权建立）。
 
 ### 6.4 服务框架/查询/权限
 

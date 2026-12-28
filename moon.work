@@ -46,4 +46,5 @@ members = [
   "modules/nop-batch",
   "modules/nop-retry",
   "modules/nop-tcc",
+  "modules/nop-sys",
 ]

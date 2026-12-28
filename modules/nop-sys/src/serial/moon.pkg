@@ -1,0 +1,4 @@
+// 编码规则模式模板 + 序列段推进纯投影包：{@var:options} 9 变量闭集
+// （year/month/dayOfMonth/hour/minute/second/randNumber/seq/prop，MAX_COUNT=20，
+// seq 溢出显式抛）+ SeqItem 段内推进（cacheSize/stepSize/nextValue 窗口）。
+// 零 import（闭裁决 (f)——纯逻辑面，WI11「声明未消费」口径登记）。

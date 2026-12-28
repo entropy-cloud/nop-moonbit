@@ -1,0 +1,5 @@
+// 系统支撑模型投影包：数据字典 Dict→DictOption 扁平面+校验
+// + i18n (locale,key,value) 三元组 locale 分桶注册
+// + Maker-Checker 23-prop 记录闭面 + PENDING→APPROVED/REJECTED 投影
+// + SoD maker≠checker 守卫 + 锁租约/fencing 谓词（version 单调，
+// holderId 条件 renew/release）。零 import（闭裁决 (f)）。
