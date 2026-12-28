@@ -1,0 +1,5 @@
+// TCC 编排执行投影包：分支 begin/finish 相位守卫 + CAS 守卫存储契约
+// + endAsync 方向优先路由 + 保守聚合 + 三层补偿幂等（闭裁决 (b)(c)(d)）。
+import {
+  "entropy-cloud/nop-tcc/model",
+}

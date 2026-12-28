@@ -1,0 +1,3 @@
+// TCC 状态/记录模型闭面：唯一 16 值 TccStatus enum + 派生谓词
+// + ITccRecord/ITccBranchRecord 复合键记录（无 XID 值对象，闭裁决 (a)）
+// + 运行时 TccTransaction 包装 + 错误面。零 import（闭裁决 (e)）。
