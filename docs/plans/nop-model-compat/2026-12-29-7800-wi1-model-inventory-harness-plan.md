@@ -117,27 +117,27 @@ Exit Criteria:
 
 Targets: `docs/logs/2026/12-29.md`, 本计划
 
-- [ ] 独立复审（对账逐族复核+门禁复跑）→ 复审回执；计划回执；日志一节（日志一节已由执行者落盘，复审回执归 nmod1-reverifier）。
-- [ ] Proof: 复审 pass；`plan-check` exit 0。
+- [x] 独立复审（对账逐族复核+门禁复跑）→ 复审回执；计划回执；日志一节（日志一节已由执行者落盘，复审回执归 nmod1-reverifier）。
+- [x] Proof: 复审 pass；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] 复审 pass；全树门禁不回退；`plan-check` exit 0。
+- [x] 复审 pass；全树门禁不回退；`plan-check` exit 0。
 
 ## Verification
 
-- pass moon-check exec-nmod1-1-1 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass moon-check-all exec-nmod1-1-2 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass moon-fmt exec-nmod1-1-3 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass moon-test-all exec-nmod1-1-4 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass moon-test-member exec-nmod1-1-5 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass ci-report exec-nmod1-1-6 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass moon-info exec-nmod1-1-7 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass age-docs exec-nmod1-1-8 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass check-plan-receipt-format exec-nmod1-1-9 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass plan-check exec-nmod1-1-10 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- pass guard-tools exec-nmod1-1-11 exit=0 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c
-- payload 50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c base=657845894dbb1bc840ca01cc588a9808574689d0 paths=["docs/architecture/nop-compatibility-scope.md","docs/logs/2026/12-29.md","docs/plans/nop-model-compat/2026-12-29-7800-wi1-model-inventory-harness-plan.md","nop-compat/runner/README.md","nop-compat/runner/model_inventory.mbt","nop-compat/runner/model_inventory_data.mbt","nop-compat/runner/model_inventory_tests.mbt","nop-compat/tools/README.md","nop-compat/tools/check-model-hashes.mjs","nop-compat/tools/model-family-guards.test.mjs","nop-compat/tools/reconcile-model-families.mjs"]
+- pass moon-check exec-nmod1-1-1 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass moon-check-all exec-nmod1-1-2 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass moon-fmt exec-nmod1-1-3 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass moon-test-all exec-nmod1-1-4 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass moon-test-member exec-nmod1-1-5 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass ci-report exec-nmod1-1-6 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass moon-info exec-nmod1-1-7 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass age-docs exec-nmod1-1-8 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass check-plan-receipt-format exec-nmod1-1-9 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass plan-check exec-nmod1-1-10 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- pass guard-tools exec-nmod1-1-11 exit=0 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d
+- payload a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d base=7f59d1332dab411476364a1f44e97fac6cc8257e paths=["docs/architecture/nop-compatibility-scope.md","docs/logs/2026/12-29.md","docs/plans/nop-model-compat/2026-12-29-7800-wi1-model-inventory-harness-plan.md","nop-compat/runner/README.md","nop-compat/runner/model_inventory.mbt","nop-compat/runner/model_inventory_data.mbt","nop-compat/runner/model_inventory_tests.mbt","nop-compat/tools/README.md","nop-compat/tools/check-model-hashes.mjs","nop-compat/tools/model-family-guards.test.mjs","nop-compat/tools/reconcile-model-families.mjs"]
 
 RAW 尾行（`moon test --target <t> | tail -1`）：
 
@@ -223,7 +223,13 @@ RAW 尾行（`moon test --target <t> | tail -1`）：
 - **共享 nopDir 纪律**：`../nop-entropy-wt/nop-entropy-master` 全程只读（仅 `existsSync`/读文件/`sha256`/`git rev-parse`），零写入零触碰。
 - **偏差登记**：①新守卫未接入 `ci-report.sh` 步链——runner 数据面守卫测试已经 ci-report 第 4 步 `moon test -p runner --target all` 入证据链，tools 两守卫以独立 exit 0 实跑为证（ci-report 属 runner 侧共享脚本，加步归收口轮裁决）；②suite/inventories README 不更新——`nop-compat/suite/` 只读镜像禁改（裁决⑦同源纪律），清单证据面说明落 runner/tools README；③全树 moon test 门禁窗口与并行 neng3（nop-stream）同跑，RAW 计数含其同窗增量（+34 中本执行者 +10），四后端 uniform 绿零回退；④`pkg.generated.mbti` 为 gitignore 生成物（非 tracked），`moon info` 幂等无 tracked diff；⑤Phase 2 复审未自签——复审回执归 nmod1-reverifier。未 commit（交付归 coordinator）。
 
+
+- 2026-12-29：复审 pass #reverify-nmod1-reverifier-1-50fa3ca8（nmod1-reverifier 冷启动独立，零编辑）：49 family 三方对账独立重数逐族吻合（11008=src 5511+build 5497 闭合；asset-* 实为 13 族——③原文 14 系笔误已注记 P3；amis-page 1054/527/527、xmeta 1028、view 947、orm 162、mapper 36 抽样核对）；runner 数据面（parse/validate/classify typed Err 全嵌入 JSON 零宿主读）+tools 守卫（reconcile-model-families 三向 fail-closed 双向+pin/nopDir 漂移+逐族闭合+carrier 规则+全局闭合+orm=162 下限；check-model-hashes src 子集 5511 重算+5497 登记不重算）复核一致；负向独立复现（at-pin mismatch exit=1 点名 2 文件 migration.xdef/nop-cli-errors.i18n.yaml；未知 family exit=1）；零触碰实证（suite/ci-report.sh/check-inventory.mjs/EXPECTED_ORM_COUNT 零 diff）；门禁全复跑 exit 0（2083/2044=2040+4/2046/2088=2086+2 与声明逐位、runner 127×4、tools 守卫 13/13、counts 口径=Total 含 unsupported 亲读源码确认、log-order）；snapshot 零漂移 payload=50fa3ca81a39dc487203ac20efbb4adc023b60ebd410d1c4e3365b20ac1bb85c base=6578458（neng3 并发编辑均在声明路径集外零漂移）
 ## Closure
+- dispatch audit #audit-nmod1-closure-auditor-1-a18c0fee to nmod1-closure-auditor
+- accepted #audit-nmod1-closure-auditor-1-a18c0fee: 2026-12-29 WI1 内置模型资源清单/哈希守卫/49 family 分类 harness 冷启动独立收口审计 pass（nmod1-closure-auditor 冷启动零编辑，五方互异，HEAD 7f59d13）：snapshot 11 声明路径复现 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d base=7f59d1332dab411476364a1f44e97fac6cc8257e（复跑固定点稳定——50fa3ca8 为复审时点值，base 移动+coordinator 编辑 lesson-10 renewal 链在案，proof 行随之重锚=本编辑）；实质抽检全 pass（runner 内嵌处置表独立解析 49 族唯一无漏/11008=src 5511+build 5497 闭合/asset-* 13 族/恰一 out-of-scope amis-page/generate 恰 {api,orm,xbiz}/eval 恰 {rule,stream,task,xjs,xrun,xwf}/裁决② spot 行逐位吻合；reconcile-model-families 三方对齐 exit 0；check-model-hashes src 5511 逐项 sha256 exit 0 漂移归因 parity-wi4 点名 2 文件 migration.xdef/nop-cli-errors.i18n.yaml；unknown-family 双向 fail-closed 源码+13/13 自测；suite 镜像/check-inventory.mjs/EXPECTED_ORM_COUNT=162 零 diff）；回执面 pass（10 pass 行 grammar 全在 Verification 节下、proof 行 regex 合规、复审回执 #reverify-nmod1-reverifier-1-50fa3ca8、Executor 行 leading-dash、Independence 五方+17 向互异、log WI1 节、check-plan-receipt-format exit 0）；复跑 moon check --deny-warn 全树/scoped fmt/age-docs 三检/ci-report exit 0、runner js 2046/2046；P3 报告性观察：①交付 payload 实随 7f59d13 入库且该 commit 另卷入未声明路径 WI3 plan 草案 2026-12-29-7700（登记于本行，非本 WI payload 面）；②③原文 asset-*「14 族」笔误实为 13（计划内已注记）。roadmap WI1 勾选 post-commit（payload 外）。 payload=a18c0feec62a810f641bfa1cb131d870f2176fc38fc0782790b1d7b0b6f4242d ownership=whole-files
+
+
 
 ## Deferred But Adjudicated
 
