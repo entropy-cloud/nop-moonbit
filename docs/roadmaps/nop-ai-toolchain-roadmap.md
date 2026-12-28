@@ -27,6 +27,7 @@ audit-rounds: 0
 - [x] WI7 工具链竖切片集成示例：code 索引 → jq 转换 → ai 契约模型的离线链路 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6.7; Deliverable: `examples/nop-ai-toolchain/`; deps: WI1, WI2, WI3, WI4, WI5, WI6)
 - [x] WI8 跨层依赖/契约一致性检查（实际 `moon.mod`/`moon.pkg` 边对账 module map §6），更新已验证状态 (Owner: `docs/architecture/nop-moonbit-module-map.md` §6; Deliverable: 依赖对账与状态更新记录; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
 - [x] WI9 独立深度审核：冷启动独立审计者（非本 roadmap 执行者）全量复核本 roadmap 交付的 6 个 module、工具链集成示例、测试与文档，检查协议/AI 契约保真、宿主边界、值/错误单一谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入本 roadmap `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI8)
+- 2026-12-28：WI13 复盘与清理（wi13at-executor 冷启动执行 + wi13at-reverifier 兼任独立 plan reviewer/reverifier 双角色（DRR 在案，WI31 先例）+ wi13at-closure-auditor 独立收口审计 auditor≠reviewer 门成立，HEAD cc200498 零代码 diff）：Part A 经验提炼——guide 三增补（packages-and-build §8 裸 -p 前缀匹配陷阱/types-and-patterns §7 struct 遮蔽内建 Unit/java-to-moonbit §3 纯逻辑+时钟与传输端口注入模式）+ WI8 四处 README 披露收敛单点引用 + 三份 survey guide 交付指针；no-new-lesson 裁决（一事实一面）；Part B 清理候选消费——3 族全跨包私有重复零同包归宿 → 零代码 diff 裁决（hex_val Result-vs-Bool 语义分歧禁合并/sorted_keys 比较器异构/bytes_eq 测试私有 pub 化超授权；uses≥2 验证）；门禁 moon clean 重建复跑逐位合基线（1200/1157+4/1163/1203+2、check-test-counts exit 0、示例 383×4）；snapshot 8b17a7bd 复现恒等；交付 f927393（payload 8b17a7bd…）。**nop-ai-toolchain roadmap 13/13 全部完成。**
 
 
 - 2026-12-28：WI9 最终深度审核（wi9at-deep-auditor 冷启动独立，非本 roadmap 执行者/前审者、非 lead、非前 roadmap 审计者，HEAD 7d9344f；报告 docs/audits/2026/2026-12-28-2000-wi9-ai-toolchain-final-deep-audit.md）findings=items: P2 1 + P3 1（F-1 module map §6.7 nop-codec 行状态列未随交付同步——缺已提升段与 13 测试计数 → WI10；F-2 roadmap Current Baseline 现时态叙述与已交付态矛盾（WI27 F-3 同族新实例）→ WI10）；verdict pass-with-findings（P0 0 / P1 0）；门禁独立实跑全绿逐位合基线（check/check-all/fmt/test-all wasm 1200、wasm-gc 1157+4、js 1163、native 1203+2；示例成员级 383×4；age-docs 三检 exit 0；7 plan plan-status 全 exit 0）；契约保真抽查全部在案（http 头常量逐字/续传决策表、ai 分类矩阵+三态熔断+窗口、jq 13 锚向量+全序、duckdb 8 信封形、code ECall 回填、codec 向量）；双 pin ancestor 实测 OK（ISS-0045 口径成立，本 roadmap 无 unpinned 复发）；宿主边界/值错误单一谱系成立。报告冻结。
@@ -38,7 +39,7 @@ audit-rounds: 0
 
 ### M4 — 经验沉淀与代码清理
 
-- [ ] WI13 复盘 MoonBit 设计模式与开发经验并清理代码：提炼本 roadmap 开发/审核中可复用的 MoonBit 设计模式、语言陷阱与工程经验，去重后按 owner 路由写入 `docs/lessons/` 与 `docs/moonbit-guide/` 对应主题（必要时 `docs/architecture/moonbit-dev-guide.md`）；待总结评审完善后，再按 `docs/skills/common/code-refactor-discovery-prompt.md` → `docs/skills/common/code-refactor-prompt.md` 做一次行为保持的代码清理（死代码/重复/命名/边界/测试），复跑全量验证与适用的发布门禁，记录 roadmap 完成总结 (Owner: `docs/moonbit-guide/index.md`、`docs/lessons/README.md`; Deliverable: 经验总结更新 + 清理 diff + 验证记录 + `docs/logs/` 完成总结; deps: WI12)
+- [x] WI13 复盘 MoonBit 设计模式与开发经验并清理代码：提炼本 roadmap 开发/审核中可复用的 MoonBit 设计模式、语言陷阱与工程经验，去重后按 owner 路由写入 `docs/lessons/` 与 `docs/moonbit-guide/` 对应主题（必要时 `docs/architecture/moonbit-dev-guide.md`）；待总结评审完善后，再按 `docs/skills/common/code-refactor-discovery-prompt.md` → `docs/skills/common/code-refactor-prompt.md` 做一次行为保持的代码清理（死代码/重复/命名/边界/测试），复跑全量验证与适用的发布门禁，记录 roadmap 完成总结 (Owner: `docs/moonbit-guide/index.md`、`docs/lessons/README.md`; Deliverable: 经验总结更新 + 清理 diff + 验证记录 + `docs/logs/` 完成总结; deps: WI12)
 
 ## Framework / Platform Reuse
 
