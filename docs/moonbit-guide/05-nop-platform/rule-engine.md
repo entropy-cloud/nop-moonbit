@@ -2,6 +2,7 @@
 
 > 何时读我：要移植 Nop 的规则引擎、实现“条件组合 → 输出值”的决策逻辑、或把 Excel 规则表接入 MoonBit 时。
 > 证据：`~/app/nop-entropy/docs-for-ai/03-modules/nop-rule.md`、`~/app/nop-entropy/nop-rule/` 源码。`[S]` 官方文档/源码。
+> 已交付实现：本文上游研究面中 nop-rule 可移植面（决策树/决策矩阵确定性映射、multiMatch 笛卡尔积、聚合默认 last）已落 `modules/nop-rule`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.5）。
 
 ## 1. 它是什么（先纠正直觉）
 

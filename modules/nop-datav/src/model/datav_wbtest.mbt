@@ -705,3 +705,22 @@ test "json face: escapes, numbers, nested access" {
     "EInvalidScreenLayout",
   )
 }
+
+///|
+test "json number: exponent forms positive and negative" {
+  // positive exponent
+  assert_eq(json_num(parse_json("1e2")), Some(100.0))
+  assert_eq(json_num(parse_json("1E2")), Some(100.0))
+  assert_eq(json_num(parse_json("1e+2")), Some(100.0))
+  assert_eq(json_num(parse_json("2.5e1")), Some(25.0))
+  // negative exponent (WI33 F-1: sign was dropped pre-WI34)
+  assert_eq(json_num(parse_json("1e-2")), Some(0.01))
+  assert_eq(json_num(parse_json("2.5e-1")), Some(0.25))
+  assert_eq(json_num(parse_json("1E-3")), Some(0.001))
+  assert_eq(json_num(parse_json("-2e-2")), Some(-0.02))
+  // mantissa forms
+  assert_eq(json_num(parse_json("0.5")), Some(0.5))
+  assert_eq(json_num(parse_json("-3.25")), Some(-3.25))
+  assert_eq(json_num(parse_json("123")), Some(123.0))
+  assert_eq(json_num(parse_json("0e0")), Some(0.0))
+}

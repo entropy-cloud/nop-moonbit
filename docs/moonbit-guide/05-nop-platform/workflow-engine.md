@@ -2,6 +2,7 @@
 
 > 何时读我：要移植 Nop 的审批流/会签/加签/投票逻辑，或理解工作流引擎的并发、扫描与状态生命周期时。
 > 证据：`~/app/nop-entropy/docs-for-ai/03-modules/nop-wf.md`、`~/app/nop-entropy/nop-wf/` 源码结构。`[S]` 官方文档/源码。
+> 已交付实现：本文上游研究面中 nop-wf 可移植面（步骤状态生命周期守卫、会签/投票/顺序签分组语义、幂等键 + backoff 投影）已落 `modules/nop-wf`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.5）。
 
 ## 1. 定位
 

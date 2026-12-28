@@ -336,12 +336,15 @@ fn num_from_token(tok : String) -> Double {
       esign = -1
       i += 1
     }
-    ignore(esign)
     while i < chars.length() &&
           chars[i].to_int() >= 0x30 &&
           chars[i].to_int() <= 0x39 {
       exponent = exponent * 10 + (chars[i].to_int() - 0x30)
       i += 1
+    }
+    // WI34 (WI33 F-1): apply the exponent sign after digits are read
+    if esign < 0 {
+      exponent = -exponent
     }
   }
   let mut exp10 : Double = 1.0
