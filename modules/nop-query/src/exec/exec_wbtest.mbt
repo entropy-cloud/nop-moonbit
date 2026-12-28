@@ -3,7 +3,7 @@
 /// 聚合 SQL 合成形态、失败路径（④⑤⑥⑦⑧裁决承载）。
 
 ///|
-fn f(name : String) -> @mdl.QueryFieldBean {
+fn fld(name : String) -> @mdl.QueryFieldBean {
   {
     owner: None,
     name,
@@ -17,11 +17,11 @@ fn f(name : String) -> @mdl.QueryFieldBean {
 
 ///|
 fn owned(owner : String, name : String) -> @mdl.QueryFieldBean {
-  { ..f(name), owner: Some(owner), }
+  { ..fld(name), owner: Some(owner), }
 }
 
 ///|
-fn g(name : String) -> @mdl.GroupFieldBean {
+fn grp(name : String) -> @mdl.GroupFieldBean {
   { owner: None, name, }
 }
 
@@ -140,14 +140,14 @@ fn count_sub(s : String, sep : String) -> Int32 {
 test "split 划分计数：仅主表=1；关系推导=2；显式 join=2；未消费别名跳过" {
   let r = resolver()
   assert_eq(
-    split({ ..default_query(), fields: Some([f("name")]), }, r).length(),
+    split({ ..default_query(), fields: Some([fld("name")]), }, r).length(),
     1,
   )
   assert_eq(
     split(
       {
         ..default_query(),
-        fields: Some([f("name"), owned("orders", "amount")]),
+        fields: Some([fld("name"), owned("orders", "amount")]),
       },
       r,
     ).length(),
@@ -165,7 +165,7 @@ test "split 划分计数：仅主表=1；关系推导=2；显式 join=2；未消
     split(
       {
         ..default_query(),
-        fields: Some([f("name"), owned("orders", "amount")]),
+        fields: Some([fld("name"), owned("orders", "amount")]),
         joins: Some([src]),
       },
       r,
@@ -182,7 +182,7 @@ test "split 划分计数：仅主表=1；关系推导=2；显式 join=2；未消
   }
   assert_eq(
     split(
-      { ..default_query(), fields: Some([f("name")]), joins: Some([unused]), },
+      { ..default_query(), fields: Some([fld("name")]), joins: Some([unused]), },
       r,
     ).length(),
     1,
@@ -192,7 +192,7 @@ test "split 划分计数：仅主表=1；关系推导=2；显式 join=2；未消
 ///|
 test "透传复制矩阵：11 项逐字 + groupBy 深复制不透传（INV-QX2）" {
   let r = resolver()
-  let group_by : Array[@mdl.GroupFieldBean] = [g("name")]
+  let group_by : Array[@mdl.GroupFieldBean] = [grp("name")]
   let q : @mdl.QueryBean = {
     name: Some("q"),
     offset: 10L,
@@ -200,7 +200,7 @@ test "透传复制矩阵：11 项逐字 + groupBy 深复制不透传（INV-QX2�
     cursor: Some("c"),
     find_prev: false,
     distinct: true,
-    fields: Some([f("name")]),
+    fields: Some([fld("name")]),
     aggregates: false,
     source_name: Some("t_main"),
     dim_fields: None,
@@ -230,10 +230,10 @@ test "透传复制矩阵：11 项逐字 + groupBy 深复制不透传（INV-QX2�
   assert_eq(main.distinct, true)
   assert_eq(main.left_join_props, Some(["p"]))
   assert_true(main.disable_logical_delete)
-  assert_eq(main.group_by, [g("name")])
+  assert_eq(main.group_by, [grp("name")])
   // groupBy 复制语义：split 后原集合追加不影响产物
-  group_by.push(g("extra"))
-  assert_eq(main.group_by, [g("name")])
+  group_by.push(grp("extra"))
+  assert_eq(main.group_by, [grp("name")])
 }
 
 ///|
@@ -241,7 +241,7 @@ test "timeout 不透传：含/不含 timeout 的执行 SQL 文本逐字相等（
   let r = resolver()
   let base : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), owned("orders", "amount")]),
+    fields: Some([fld("name"), owned("orders", "amount")]),
   }
   let with_timeout = { ..base, timeout: Some(9), }
   let run1 = runner_of([[[@vae.VStr("a"), @vae.VInt(1)]]])
@@ -254,7 +254,7 @@ test "timeout 不透传：含/不含 timeout 的执行 SQL 文本逐字相等（
 ///|
 test "维度推断（split 面）：主键回退 + internal 维度列追加与下标（INV-QX3）" {
   let r = resolver()
-  let parts = split({ ..default_query(), fields: Some([f("name")]), }, r)
+  let parts = split({ ..default_query(), fields: Some([fld("name")]), }, r)
   let main = parts[0]
   assert_eq(main.dim_fields, ["id"])
   assert_eq(main.dim_field_indexes, [1])
@@ -277,7 +277,7 @@ test "子查询维度解析三源：显式 dimFields / conditions 位置对应 /
   let p1 = split(
     {
       ..default_query(),
-      fields: Some([f("name"), owned("orders", "amount")]),
+      fields: Some([fld("name"), owned("orders", "amount")]),
       joins: Some([s1]),
     },
     r,
@@ -295,7 +295,7 @@ test "子查询维度解析三源：显式 dimFields / conditions 位置对应 /
   let p2 = split(
     {
       ..default_query(),
-      fields: Some([f("name"), owned("orders", "amount")]),
+      fields: Some([fld("name"), owned("orders", "amount")]),
       joins: Some([s2]),
     },
     r,
@@ -313,7 +313,7 @@ test "子查询维度解析三源：显式 dimFields / conditions 位置对应 /
   let p3 = split(
     {
       ..default_query(),
-      fields: Some([f("name"), owned("orders", "amount")]),
+      fields: Some([fld("name"), owned("orders", "amount")]),
       joins: Some([s3]),
     },
     r,
@@ -324,7 +324,7 @@ test "子查询维度解析三源：显式 dimFields / conditions 位置对应 /
   let agg_sub : @mdl.QueryFieldBean = { ..s3_base, agg_func: Some("sum"), }
   let q4 : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), agg_sub]),
+    fields: Some([fld("name"), agg_sub]),
     joins: Some([s3]),
   }
   assert_eq(split_err_kind(q4, r), "no-dim")
@@ -342,7 +342,10 @@ test "合并对齐：维度键精确匹配回填全部匹配行（INV-QE4）" {
     [[@vae.VInt(100), @vae.VInt(1)], [@vae.VInt(200), @vae.VInt(2)]],
   ])
   let res = execute(
-    { ..default_query(), fields: Some([f("name"), owned("orders", "amount")]), },
+    {
+      ..default_query(),
+      fields: Some([fld("name"), owned("orders", "amount")]),
+    },
     r,
     run,
   )
@@ -366,7 +369,7 @@ test "null 维度保留：键面 NULL≠空串，子查询过滤走 IS NULL 分�
   ])
   let q : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), owned("orders", "amount")]),
+    fields: Some([fld("name"), owned("orders", "amount")]),
     filter: Some(@eql.Cond::IsNotNull(@eql.Expr::Col("name"))),
   }
   let res = execute(q, r, run)
@@ -385,7 +388,7 @@ test "单维度 IN 分片 1000：1500 维度值 → 2 个 IN 分支（INV-QE3）
   let run = runner_of([main_rows, []])
   let q : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), owned("orders", "amount")]),
+    fields: Some([fld("name"), owned("orders", "amount")]),
     filter: Some(@eql.Cond::IsNotNull(@eql.Expr::Col("name"))),
   }
   let _ = execute(q, r, run)
@@ -415,7 +418,7 @@ test "多维度：OR-of-AND(eq/isNull)，不走 IN 分片（INV-QE3）" {
   ])
   let q : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), owned("orders", "amount")]),
+    fields: Some([fld("name"), owned("orders", "amount")]),
     filter: Some(@eql.Cond::IsNotNull(@eql.Expr::Col("name"))),
   }
   let res = execute(q, r, run)
@@ -430,7 +433,10 @@ test "空主表跳过全部子查询（INV-QE4）" {
   let r = resolver()
   let run = runner_of([[]])
   let res = execute(
-    { ..default_query(), fields: Some([f("name"), owned("orders", "amount")]), },
+    {
+      ..default_query(),
+      fields: Some([fld("name"), owned("orders", "amount")]),
+    },
     r,
     run,
   )
@@ -446,7 +452,10 @@ test "子表过滤仅优化：无分页无过滤 → 子查询无 WHERE，未命
     [[@vae.VInt(100), @vae.VInt(1)], [@vae.VInt(999), @vae.VInt(99)]],
   ])
   let res = execute(
-    { ..default_query(), fields: Some([f("name"), owned("orders", "amount")]), },
+    {
+      ..default_query(),
+      fields: Some([fld("name"), owned("orders", "amount")]),
+    },
     r,
     run,
   )
@@ -457,9 +466,12 @@ test "子表过滤仅优化：无分页无过滤 → 子查询无 WHERE，未命
 ///|
 test "聚合主查询 SQL 本包合成：agg 列直出 + GROUP BY 维度（INV-QS1 ⑥裁决）" {
   let r = resolver()
-  let agg = { ..f("amount"), agg_func: Some("sum"), }
+  let agg = { ..fld("amount"), agg_func: Some("sum"), }
   let run = runner_of([[]])
-  let q : @mdl.QueryBean = { ..default_query(), fields: Some([agg, f("org")]), }
+  let q : @mdl.QueryBean = {
+    ..default_query(),
+    fields: Some([agg, fld("org")]),
+  }
   let _ = execute(q, r, run)
   assert_true(run.sqls[0].contains("sum(\"amount\")"))
   assert_true(run.sqls[0].contains("FROM \"t_main\""))
@@ -471,7 +483,7 @@ test "聚合主查询 SQL 本包合成：agg 列直出 + GROUP BY 维度（INV-Q
 ///|
 test "聚合查询全聚合形态：无 groupBy 无维度（全局聚合）+ 子表字段声明 → ENoDimFields" {
   let r = resolver()
-  let total : @mdl.QueryFieldBean = { ..f("total"), agg_func: Some("sum"), }
+  let total : @mdl.QueryFieldBean = { ..fld("total"), agg_func: Some("sum"), }
   let q : @mdl.QueryBean = {
     ..default_query(),
     fields: Some([total, owned("orders", "amount")]),
@@ -482,7 +494,7 @@ test "聚合查询全聚合形态：无 groupBy 无维度（全局聚合）+ 子
 ///|
 test "聚合查询显式维度并入 GROUP BY（SQL 合法性，③裁决）" {
   let r = resolver()
-  let agg = { ..f("amount"), agg_func: Some("count"), }
+  let agg = { ..fld("amount"), agg_func: Some("count"), }
   let run = runner_of([[]])
   let q : @mdl.QueryBean = {
     ..default_query(),
@@ -499,7 +511,7 @@ test "失败路径：重复 label / 维度数不匹配 / 未知关联（INV-QX3�
   let r = resolver()
   let dup : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("a"), { ..f("b"), alias_name: Some("a"), }]),
+    fields: Some([fld("a"), { ..fld("b"), alias_name: Some("a"), }]),
   }
   assert_eq(split_err_kind(dup, r), "dup")
   let s2 : @mdl.QuerySourceBean = {
@@ -512,13 +524,13 @@ test "失败路径：重复 label / 维度数不匹配 / 未知关联（INV-QX3�
   }
   let mismatch : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), owned("orders", "amount")]),
+    fields: Some([fld("name"), owned("orders", "amount")]),
     joins: Some([s2]),
   }
   assert_eq(split_err_kind(mismatch, r), "mismatch")
   let ghost : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name"), owned("nowhere", "amount")]),
+    fields: Some([fld("name"), owned("nowhere", "amount")]),
   }
   assert_eq(split_err_kind(ghost, r), "unknown-rel:nowhere")
 }
@@ -529,7 +541,7 @@ test "非聚合主查询走 nop-eql Select 面：DISTINCT/ORDER BY/分页形态�
   let run = runner_of([[]])
   let q : @mdl.QueryBean = {
     ..default_query(),
-    fields: Some([f("name")]),
+    fields: Some([fld("name")]),
     distinct: true,
     order_by: Some([
       { owner: None, name: "name", desc: true, nulls_first: None, },

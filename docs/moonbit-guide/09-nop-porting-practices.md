@@ -103,3 +103,14 @@
 - 依赖未发布成员 → 手写 `moon.mod` import；发布链路 sync 先行 + pin 断言。
 - 每个测试先判离线/live，live 面登记不硬造。
 - 发现第二套值模型 → 按 §8 机械替换收敛到 `Value`/`SqlDesc` 单一谱系。
+
+## 10. 跨模块抽取裁决：所有权移转优先于 shim（方案 b）`[V]`
+
+首例跨模块抽取先例（nop-data-service WI1：`Driver`/`DriverEvent`/`MockDriver`/`with_tx` 五面自 nop-eql 迁至新 module nop-dao）钉定的裁决模式：
+
+1. **先排除委托 shim**：shim 需要 nop-dao→nop-eql 反向依赖复用 `SqlDesc`，模块依赖必须无环；trait 无 re-export 机制——结构不可行时方案自行出局。
+2. **所有权移转 = 文档化破坏性变更**：nop-eql pub face 移除须同步 module map（§2 裁决登记行）、module README、`moon.mod` description 同一变更内落地。
+3. **迁出面适配最小化**：逐字同形优先，仅声明性适配（`pub trait`→`pub(open) trait` 跨包 impl 需要、`SqlDesc` 改 `@eql.SqlDesc`）；随迁测试按事件序列逐字节等价断言，源模块余下测试不变全绿作为等价硬门。
+4. **先探后断**：Evidence 文档的时代结论（如「trait 不能作字段/参数」）在 /tmp 独立包 probe 实测后才写进 plan，过时结论当场钉废。
+
+**判定规则**：跨模块归属争议先证 shim 结构不可行，再取所有权移转，并把 pub face 变更当破坏性变更走 owner-doc 同步；不做「为兼容而兼容」的委托层。

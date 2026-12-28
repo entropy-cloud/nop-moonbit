@@ -1,0 +1,30 @@
+# Lesson 12: 审核证据取一手实测——上游面 / 上游语义 / 基线计数三类二手转述订正
+
+> Date: 2026-12-28
+> Severity: medium（二手证据入档后会被后续会话当作事实复用）
+
+## Problem Context
+
+nop-data-service roadmap 三处审核/记录把「转述」当证据，独立复核逐一订正：
+
+1. **上游面误记**（WI4 复审订正）：记录面引用上游 `InMemoryDbMeta`/`IDbMeta` 作为内存元信息载体先例——对 pin commit 全仓 `git ls-tree` + grep 实测**不存在**；内存构造即 `DataBaseMeta` 直接装配。
+2. **上游语义转述失真**（WI4 isUselessDiff 裁决）：lead 摘要称 comment-only 变更是「无用差」；对上游 `OrmModelDiffer`/`isUselessDiff` 逐句对读实语义 = **列维度 comment-only 是有用差**（仅 name/stdDataType 过滤 + displayName/comment 互斥消解），按代码落地并 README 登记。
+3. **基线误跑**（WI2）：计数基线在成员未就绪的误跑状态下取得；先逐包 delta 归因对账，再重新钉定基线，误跑值未进入任何门禁。
+
+## Why It Looked Plausible
+
+lead 摘要、上一会话记录、计划转述在语感上都「像真的」；复核成本（grep/逐句对读/重跑 tail 行）看似可省。
+
+## Correct Decision Rule
+
+**凡「上游有什么 / 上游语义是什么 / 基线是多少」的断言，证据必须是当次一手实测——存在性用 `git ls-tree`/grep 对 pin commit 探针（ISS-0045 形），语义逐句对读源文件行号，计数取 `moon test` 原始 tail 行。禁止从 lead 摘要、计划转述或记忆转写。**与 lesson 01（编译器实证）同族：本条把「实证后写入」规则扩展到上游代码库与计数基线面；计数面细则见 lesson 09。
+
+## Preventive Checklist
+
+- 审计报告中任何上游类名/文件断言，落笔前先对 pin commit 跑存在性探针。
+- 「按摘要裁决」禁止：语义裁决必须给出上游源文件 + 行号。
+- 基线计数写入门禁前先跑逐包 delta 分解，归因不了的差值不钉定。
+
+## Related Files / Docs
+
+`docs/lessons/01-verify-normative-claims-with-the-compiler.md`、`docs/lessons/09-test-counts-and-receipt-hygiene.md`、WI4/WI2 计划与日志（证据在案）。

@@ -25,3 +25,9 @@
 ## 相关文件 / Related Files
 
 `tools/commit-plan.mjs`（snapshot/payloadText/exemptIndexes）、`docs/lessons/09-test-counts-and-receipt-hygiene.md`（回执机器语法与计数卫生）、WI1/WI13/WI15/WI21/WI25 计划回执（同一 converge-then-commit 句式的五处先例）。
+
+## 交付后重放衰减（post-delivery replay decay）
+
+上述「重放必须逐位一致」只在**交付时刻**成立。交付后两类合法变更都会使已写下的 payload 永久不可重放（WI16 F-3，两例抽样实测）：①paths 集内共享文件（如共享日文件）被后续 WI 合法改写 → 重算哈希漂移；②paths 集含交付时被删除的文件 → `commit-plan.mjs --snapshot` 对删除路径硬失败，此后任何 HEAD 均无法重算。
+
+**判定规则补充**：`plan-status --check` 恒显 "Git payload check still required" 是交付后衰减的常态而非回执造假信号；交付后重放失配，第一步先 diff paths 集共享文件的后续变更与已删路径，再谈哈希。工具面修复（base-commit 重算 / 删除路径豁免 / plan-status 两态区分）见 `docs/issues/ISS-0050-payload-post-delivery-replay-decay.md`，不在本 lesson 重复。

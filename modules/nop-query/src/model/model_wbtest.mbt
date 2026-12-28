@@ -15,7 +15,7 @@ fn fld(name : String) -> QueryFieldBean {
 }
 
 ///|
-fn g(name : String) -> GroupFieldBean {
+fn grp(name : String) -> GroupFieldBean {
   { owner: None, name, }
 }
 
@@ -118,7 +118,7 @@ test "干净查询校验通过（INV-QM3）" {
 
 ///|
 test "推断规则一：显式 dimFields 逐字采用且优先于 groupBy（INV-QM5）" {
-  let plan = infer_main_dims([fld("a")], Some(["d1", "d2"]), Some([g("a")]), [
+  let plan = infer_main_dims([fld("a")], Some(["d1", "d2"]), Some([grp("a")]), [
     "id",
   ])
   assert_eq(plan.dim_fields, ["d1", "d2"])
@@ -127,9 +127,12 @@ test "推断规则一：显式 dimFields 逐字采用且优先于 groupBy（INV-
 
 ///|
 test "推断规则二：无显式维度 → groupBy 字段名序列（INV-QM5）" {
-  let plan = infer_main_dims([fld("a")], None, Some([g("org"), g("dept")]), [
-    "id",
-  ])
+  let plan = infer_main_dims(
+    [fld("a")],
+    None,
+    Some([grp("org"), grp("dept")]),
+    ["id"],
+  )
   assert_eq(plan.dim_fields, ["org", "dept"])
   assert_false(plan.global_agg)
 }
@@ -151,6 +154,6 @@ test "推断规则四：全聚合且无 groupBy/dimFields → 全局聚合空维
 
 ///|
 test "contains_group_field 命中/未命中" {
-  assert_true(contains_group_field([g("org")], "org"))
-  assert_false(contains_group_field([g("org")], "dept"))
+  assert_true(contains_group_field([grp("org")], "org"))
+  assert_false(contains_group_field([grp("org")], "dept"))
 }

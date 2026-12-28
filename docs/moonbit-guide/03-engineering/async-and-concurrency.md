@@ -142,3 +142,11 @@ fn main {
 - 取消要保护吗？→ `protect_from_cancel`。
 - 要跨后端吗？→ 先在目标后端跑，再 `--target all`。
 - 是测试吗？→ `async test` + 资源隔离。
+
+## 9. 同步 trait vs async 宿主 I/O：异步桥函数承载 `[V]`
+
+移植 Java 同步 SPI 到 MoonBit 时常见错配：被移植面定义了**同步**注入 trait（如 nop-query `QueryRunner`），而底层宿主能力是 async I/O（如 nop-postgres 客户端）。WI12 实测结论：
+
+- **不要为 async 宿主强行改同步 trait**，也不要把 async 调用塞进同步 trait impl（阻塞/不可行）；同步 trait 面保持离线可测（stub runner 注入），**live 路径用异步桥函数承载**——桥函数（如 `examples/nop-service/src/pg/` 的 live 桥）在 async 上下文里串接 `trait 合成的 SQL 描述 → async 客户端调用`，同步 trait 仅用于离线测试与纯逻辑面。
+- 离线/live 测试分拆照 `09-nop-porting-practices.md` §7：live 桥测试进 `supported_targets = "native+wasm"` 的包并环境门控，同步 trait 矩阵四后端全跑。
+- 登记：该形是显式降级（README 保真/降级表逐行），不是隐藏偏离。
