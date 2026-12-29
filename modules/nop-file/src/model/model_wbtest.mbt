@@ -324,3 +324,63 @@ test "error face: 7-code closed chain" {
     "ENotAllowedFileExt",
   )
 }
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 NopFileRecord）：文件记录元数据生命周期
+/// face——默认实体态 → 上传填装（真实时钟/哈希=注入闭包：host clock 闭包 +
+/// 包内 compute_file_hash）→ 逻辑删除态元数据保留（delFlag 列语义）。
+test "file record metadata lifecycle: default -> uploaded via injected clock/hash closures -> logical delete (WI5 DELTA)" {
+  let clock = fn() -> Int64 { 1767000000000L }
+  let digest = fn(content : String) -> String {
+    compute_file_hash(bytes_of(content))
+  }
+  let upload = fn(
+    base : FileRecord,
+    file_id : String,
+    content_len : Int64,
+  ) -> FileRecord {
+    {
+      ..base,
+      file_id,
+      file_length: content_len,
+      file_last_modified: Some(clock()),
+      file_hash: digest("payload"),
+      del_flag: 0,
+    }
+  }
+  // 默认实体态：全空元数据闭面
+  let empty = FileRecord::default()
+  assert_eq(empty.file_hash, "")
+  assert_eq(empty.file_last_modified, None)
+  assert_eq(empty.del_flag, 0)
+  // 上传填装：注入时钟 + 注入哈希闭包产出元数据面
+  let rec = upload(empty, "f1", 7L)
+  assert_eq(rec.file_length, 7L)
+  assert_eq(rec.file_last_modified, Some(1767000000000L))
+  assert_eq(rec.file_hash, compute_file_hash(bytes_of("payload")))
+  assert_eq(rec.del_flag, 0)
+  // 逻辑删除态：delFlag 置位，其余元数据闭面保留（delFlag 列语义）
+  let deleted = { ..rec, del_flag: 1, }
+  assert_eq(deleted.file_hash, rec.file_hash)
+  assert_eq(deleted.file_last_modified, rec.file_last_modified)
+  assert_false(deleted.is_public)
+  assert_eq(deleted.mime_type, "")
+}
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 NopFileRecord/NopFileRecordApi 引用共享面）：
+/// 去重键=originFileId 引用——originFileId 为空时即使 fileId 相同也不共享
+/// （尚无物理文件引用）；share_origin 以 file_id 兜底后共享面成立。
+test "file record dedup face: empty originFileId never shares, even with equal fileIds (WI5 DELTA)" {
+  let bare_a = { ..FileRecord::default(), file_id: "a", }
+  let bare_b = { ..FileRecord::default(), file_id: "a", }
+  assert_false(shares_physical_file(bare_a, bare_b))
+  // share_origin 兜底 origin = 自身 file_id；共享面在两条派生副本间成立，
+  // 空origin 源记录本身仍不参与共享判定（originFileId 为空 = 无物理引用）
+  let copy_a = bare_a.share_origin("a2")
+  assert_eq(copy_a.origin_file_id, "a")
+  let copy_b = copy_a.share_origin("a3")
+  assert_true(shares_physical_file(copy_a, copy_b))
+  assert_false(shares_physical_file(bare_a, copy_a))
+  assert_false(shares_physical_file(bare_b, copy_a))
+}

@@ -89,3 +89,4 @@ Closed Adjudication (a)-(g)：模板元模型字段面 17 取 8 + service/ 下 2
 | chatbi/component/filter/linkage/query/export/layout/recovery/share/entity/service 根类 | 不落（闭裁决 (g) 排除面） | 宿主或后续 |
 | nop-datav-app/web/dao/codegen/api/meta | 不落（app 入口装配/ORM 载体/生成面） | 宿主 |
 | 布局内容 JSON 解析（上游 JsonTool） | 包内手写最小解析器（零 import 面） | 投影声明 |
+| WI5 DELTA 残留：调度/通知/导出/stuck 扫描/ChatBI executor | 本 WI 增 AlertThresholdComparator 边界真值表 + 错误门序块（datav_wbtest） | 宿主 |

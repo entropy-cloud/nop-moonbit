@@ -60,6 +60,7 @@ Closed Adjudication (a)-(e)），其余为宿主面。
 | ERR_FILE_INVALID_FILE_EXT（store 本地码）与 ERR_FILE_NOT_ALLOW_FILE_EXT（FileErrors 码） | 折叠到 ENotAllowedFileExt 单变体（7 码闭面优先，注释载双码来源） |
 | ERR_FILE_DIGEST_NOT_AVAILABLE（L82-83 算法缺失防御码） | 手写 SHA-256 无算法缺失面——自然消失 |
 | date-dir 上游同函数内 DateHelper.currentDate() | 注入日期参数（纯函数化，非降级） |
+| WI5 DELTA 残留：内容字节存取/VFS | 本 WI 增 NopFileRecord 元数据生命周期 + originFileId 去重键面块（model_wbtest） | 宿主 |
 
 **零 import（闭裁决 (d)）**：moon.mod 按 owner 行（module map §6.5）声明
 nop-core，包级实测零消费——WI11「声明未消费」口径登记（先例

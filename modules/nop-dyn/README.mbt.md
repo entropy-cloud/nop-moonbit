@@ -72,6 +72,7 @@ test java 29：api 47 / dao 41 / service 45 / web 3 / app 1 / codegen 1）可移
 | xdef/orm.xml/XDSL 解析、DynCodeGen/GptCodeGen codegen 族 | 宿主或后续 | 宿主 |
 | 14 INopDyn*Biz + 14 NopDyn*BizModel CRUD 壳 + 30 api beans + 16 crud 接口 | 宿主 | 宿主 |
 | web/app/deploy/meta 模块；NopDynFile/NopDynPatchFile/NopDynSql/NopDynFunctionMeta | 宿主 / 本 WI 不移植 | 排除（闭裁决 (f)） |
+| WI5 DELTA 残留：动态表单页面渲染/文件/SQL/codegen | 本 WI 增动态实体 meta 校验 fail-closed 门序块（val_wbtest，对 NopDynEntityMetaBizModel） | 宿主或后续 WI |
 
 **deps 口径（(e)）**：moon.mod 按 owner 行声明 `nop-core`、`nop-xdefs`；
 上游实消费（nop-api-core/nop-orm/nop-commons/nop-core）均为变换/宿主载体，

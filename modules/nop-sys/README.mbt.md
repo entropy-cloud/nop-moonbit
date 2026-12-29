@@ -78,6 +78,7 @@ SysSequenceGenerator 的 SQL/BaseTestCase）均在 loader/DB 装载=宿主侧，
 | 锁获取/释放线程、锁等待、Redis/ZK | 不落 | 宿主 |
 | 条件写持久化（条件更新 0 行判定） | 投影为 ENotHolder/EVersionsMismatch 错误面 | 投影 |
 | SysCodeRuleGenerator DB 装载+缓存壳 / dao entity/_gen / service BizModel CRUD / web/meta/codegen/app/deploy / REST 治理 / 事件队列族 / elector/naming | 不落 | 宿主（(g) 排除面） |
+| WI5 DELTA 残留：sequence/dict/i18n CRUD 重复面（已交付 32 块零重做）；web 层 | 本 WI 增 Maker-Checker 状态机走查 + 锁租约边界注入闭包块（sysm_wbtest） | 零重做（CRUD 重复面/web → 宿主） |
 
 ## 包
 

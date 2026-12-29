@@ -679,3 +679,86 @@ test "record field faces and api pojos" {
   assert_false(tr.success)
   assert_eq(tr.message, "not implemented")
 }
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 NopCredentialAuth 授权判定面）：grant
+/// 守卫链序钉死——缺行优先于已删（不泄露行存在性/delFlag 面），已删
+/// 优先于 user-scope；NULL delFlag = 非删除态不触发 EDeleted。
+test "authz decision face: grant guard precedence missing-row > deleted > user-scope (WI5 DELTA)" {
+  // 缺行 + 已删 + user scope：缺行门最先（存在性 oracle 防护）
+  assert_eq(
+    err_kind(() => check_grantable(false, "c1", Some(1), Some("user"))),
+    "ENotFound",
+  )
+  // 已删 + user scope：已删门先于 scope 门（fail-closed 链序）
+  assert_eq(
+    err_kind(() => check_grantable(true, "c1", Some(1), Some("user"))),
+    "EDeleted",
+  )
+  // NULL delFlag（NULL 行非删除态）不触发 EDeleted → user-scope 门命中
+  assert_eq(
+    err_kind(() => check_grantable(true, "c1", None, Some("user"))),
+    "EAuthNotSystemScope",
+  )
+  // system scope（NULL scope = system 语义）+ 未删 → 放行
+  assert_eq(err_kind(() => check_grantable(true, "c1", Some(0), None)), "ok")
+}
+
+///|
+/// WI5 DELTA（闭裁决 (b)/(e) 切片，对 NopCredentialAuth 授权判定面）：
+/// 单条访问无登录态 fail-closed 投影——无登录上下文在 user scope 不可见
+/// （归一 ENotFound）、system/NULL scope 全员可读。OAuth 流程全量
+/// （OAuthFlowService/OAuthTokenClient）= 宿主边界声明行，不落测试。
+test "authz decision face: no-login context fail-closed on user scope, system scope readable (WI5 DELTA)" {
+  let no_login : UserContext? = None
+  let admins : Array[String] = ["admin"]
+  // 无登录态 + user scope → ENotFound（存在也看不见）
+  assert_eq(
+    err_kind(() => {
+      check_single_access_visible(
+        true,
+        "c1",
+        Some("user"),
+        Some("u1"),
+        no_login,
+        admins,
+      )
+    }),
+    "ENotFound",
+  )
+  // 无登录态 + system scope / NULL scope（= system）→ 可见
+  assert_eq(
+    err_kind(() => {
+      check_single_access_visible(
+        true,
+        "c1",
+        Some("system"),
+        None,
+        no_login,
+        admins,
+      )
+    }),
+    "ok",
+  )
+  assert_eq(
+    err_kind(() => {
+      check_single_access_visible(true, "c1", None, None, no_login, admins)
+    }),
+    "ok",
+  )
+  // user_id 为空的登录态同样 fail-closed（hasLoginUser 投影）
+  let empty_login : UserContext = { user_id: Some(""), roles: [], }
+  assert_eq(
+    err_kind(() => {
+      check_single_access_visible(
+        true,
+        "c1",
+        Some("user"),
+        Some("u1"),
+        Some(empty_login),
+        admins,
+      )
+    }),
+    "ENotFound",
+  )
+}

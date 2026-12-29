@@ -82,6 +82,7 @@ quality/reconciliation 纯逻辑闭面与 dao 内 _gen 实体最小闭面
 | **质量规则 DSL 解析 / 调度调度器/告警/评分**（MetaQualityCheckpointScheduler/AlertWorkflow/Scorer 族） | **不存在**——宿主或后续 | 宿主（闭裁决 (f)） |
 | **WITH RECURSIVE/复杂方言血缘**（多语句/非 SELECT/UNION） | 显式错误（裁决范围外） | 排除（闭裁决 (a)⑥/(f)） |
 | 治理界面 / profiling/search/connection/security 服务族 | **不存在**——宿主 | 宿主 |
+| WI5 DELTA 残留：SqlColumnLineageExtractor SQL 血缘抽取；调度/checkpoint | 本 WI 增 QualityRuleJudgment 判定面注入闭包块（quality_wbtest） | 宿主（SQL 解析依赖）/宿主 |
 
 **deps 口径（(e)）**：moon.mod 按 owner 行声明 `nop-core`、`nop-eql`；
 上游血缘实消费 nop-orm-eql（未移植模块），两包纯逻辑面实测**零 import**——

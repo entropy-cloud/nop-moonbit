@@ -768,3 +768,115 @@ test "json number: accepted-divergence negatives pinned (WI21 F-3)" {
   // raw control character inside a string literal accepted (upstream rejects)
   assert_eq(json_str(parse_json("\"a\u{0001}b\"")), Some("a\u{0001}b"))
 }
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 AlertThresholdComparator）：告警阈值
+/// 比较器边界真值表——恰在边界（v == t / v == t2）逐操作符真值行 +
+/// Int/Dec 混合数值投影边界（真实度量值由 AlertNum 注入）。
+test "comparator boundary truth table: exact-equality row per operator, mixed AInt/ADec bounds (WI5 DELTA)" {
+  let v = Some(AInt(5L))
+  let t = Some(ADec(5.0))
+  // 边界 v == t 真值行（Int 值 vs Dec 阈值，混合投影）
+  assert_eq(compare_alert_threshold(v, "gt", t, None), false)
+  assert_eq(compare_alert_threshold(v, "gte", t, None), true)
+  assert_eq(compare_alert_threshold(v, "lt", t, None), false)
+  assert_eq(compare_alert_threshold(v, "lte", t, None), true)
+  assert_eq(compare_alert_threshold(v, "eq", t, None), true)
+  assert_eq(compare_alert_threshold(v, "neq", t, None), false)
+  assert_eq(compare_alert_threshold(v, "between", t, Some(AInt(5L))), true)
+  // 边界单侧偏移反向验证
+  assert_eq(compare_alert_threshold(Some(ADec(4.5)), "gte", t, None), false)
+  assert_eq(compare_alert_threshold(Some(AInt(6L)), "lte", t, None), false)
+  assert_eq(compare_alert_threshold(Some(AInt(6L)), "neq", t, None), true)
+  // between 上界闭：恰在 t2 处 true，越界 0.001 即 false（Dec t2 vs Int t1）
+  assert_eq(
+    compare_alert_threshold(
+      Some(ADec(8.0)),
+      "between",
+      Some(AInt(5L)),
+      Some(ADec(8.0)),
+    ),
+    true,
+  )
+  assert_eq(
+    compare_alert_threshold(
+      Some(ADec(8.001)),
+      "between",
+      Some(AInt(5L)),
+      Some(ADec(8.0)),
+    ),
+    false,
+  )
+}
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 AlertEvaluator 阈值比较前置门）：错误门
+/// 序钉死——value/threshold 缺失先于操作符分派（未知操作符 + 阈值缺失
+/// 报 EValueRequired）；between 单点区间（t1 == t2）恰在点处 true。
+test "comparator error precedence: value/threshold gates before operator dispatch; single-point between (WI5 DELTA)" {
+  // 未知操作符 + value 缺失 / 阈值缺失 → EValueRequired（门先于分派）
+  assert_eq(
+    err_kind(fn() raise DataError {
+      ignore(compare_alert_threshold(None, "modulo", Some(ADec(1.0)), None))
+    }),
+    "EValueRequired",
+  )
+  assert_eq(
+    err_kind(fn() raise DataError {
+      ignore(compare_alert_threshold(Some(ADec(1.0)), "modulo", None, None))
+    }),
+    "EValueRequired",
+  )
+  // between + thresholdValue（t1）缺失（非 t2）→ EValueRequired
+  assert_eq(
+    err_kind(fn() raise DataError {
+      ignore(
+        compare_alert_threshold(
+          Some(ADec(1.0)),
+          "between",
+          None,
+          Some(ADec(2.0)),
+        ),
+      )
+    }),
+    "EValueRequired",
+  )
+  // 单点区间 t1 == t2：恰在该点 true，两侧 false
+  assert_eq(
+    compare_alert_threshold(
+      Some(ADec(3.0)),
+      "between",
+      Some(ADec(3.0)),
+      Some(ADec(3.0)),
+    ),
+    true,
+  )
+  assert_eq(
+    compare_alert_threshold(
+      Some(ADec(2.999)),
+      "between",
+      Some(ADec(3.0)),
+      Some(ADec(3.0)),
+    ),
+    false,
+  )
+  assert_eq(
+    compare_alert_threshold(
+      Some(ADec(3.001)),
+      "between",
+      Some(ADec(3.0)),
+      Some(ADec(3.0)),
+    ),
+    false,
+  )
+  // 大小写不敏感混合写法走同一比较面（upstream toLowerCase）
+  assert_eq(
+    compare_alert_threshold(
+      Some(AInt(3L)),
+      "BETWEEN",
+      Some(AInt(2L)),
+      Some(AInt(4L)),
+    ),
+    true,
+  )
+}

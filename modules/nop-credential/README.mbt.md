@@ -75,6 +75,7 @@ CredentialError 十变体。
 | ERR_CREDENTIAL_OWNER_REQUIRED（user 级创建无登录态拒绝） | 码入错误面；创建路径用户/owner 强制规则本体=宿主编排（注入 hasLogin 已可在宿主组装） |
 | ErrorCode .param() 参数机制 | 消息文本载荷折叠（README/错误注释载逐变体映射） |
 | TestResult Timestamp | epoch-millis Int64? 投影 |
+| WI5 DELTA 残留：OAuth 流程全量（OAuthFlowService/OAuthTokenClient）；KMS/vault | 本 WI 增 NopCredentialAuth 授权判定面块（grant 链序 + 无登录 fail-closed）；OAuth = 宿主边界声明行不落测试 | 宿主 |
 
 **零 import（闭裁决 (d)）**：moon.mod 按 owner 行（module map §6.5）声明
 nop-core，包级实测零消费——WI11「声明未消费」口径登记（先例

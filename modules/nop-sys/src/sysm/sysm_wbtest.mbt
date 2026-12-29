@@ -298,3 +298,91 @@ test "LockRecord: is_holding mirrors isHoldingLock (lockerId + version) (INV-L4)
   assert_eq(lock.is_holding(holder_id="h1", version=4L), false)
   assert_eq(lock.is_holding(holder_id="h2", version=3L), false)
 }
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片）：Maker-Checker 审批状态机迁移面以注入闭包
+/// 先例形观察——注入时钟闭包（checkTime）+ 注入批复策略闭包；整条走查
+/// 覆盖 PENDING→APPROVED/REJECTED、终态不可再批复（ENotPending）、
+/// REJECTED 回调入口与 version 单调（真实时间/存储=注入闭包，不落宿主）。
+test "MakerChecker state machine walk: injected clock + policy closures (INV-M4/M5, WI5 DELTA)" {
+  let clock = fn() -> Int64 { 2000L }
+  let submit = fn(sid : String) -> MakerCheckerRecord {
+    MakerCheckerRecord::submit(
+      sid~,
+      biz_obj_name="NopSysDict",
+      biz_obj_id="d1",
+      maker_id="alice",
+      maker_name="Alice",
+      request_action="update",
+      request_data="{}",
+      request_time=Some(1000L),
+      try_result=Some("ok"),
+      cancel_action="cancelUpdate",
+    )
+  }
+  let approve = fn(
+    r : MakerCheckerRecord,
+  ) -> MakerCheckerRecord raise SysError {
+    r.decide(
+      checker_id="bob",
+      checker_name="Bob",
+      approve=true,
+      check_time=Some(clock()),
+    )
+  }
+  let reject = fn(r : MakerCheckerRecord) -> MakerCheckerRecord raise SysError {
+    r.decide(
+      checker_id="bob",
+      checker_name="Bob",
+      approve=false,
+      check_time=Some(clock()),
+      cb_err_code="CB-9",
+      ce_err_msg="回调失败",
+    )
+  }
+  let r = submit("r10")
+  assert_eq(r.status, Pending)
+  assert_eq(r.version, 0L)
+  assert_eq(r.cancel_callback(), None)
+  let ok = approve(r)
+  assert_eq(ok.status, Approved)
+  assert_eq(ok.version, 1L)
+  assert_eq(ok.check_time, Some(2000L))
+  // 终态：APPROVED 对任何批复策略都显式抛 ENotPending（状态机闭面）
+  let again_a = Ok(approve(ok)) catch { e => Err(e) }
+  assert_eq(again_a, Err(ENotPending("r10")))
+  let again_r = Ok(reject(ok)) catch { e => Err(e) }
+  assert_eq(again_r, Err(ENotPending("r10")))
+  // REJECTED 分支：回调入口可见、version 同样单调 +1
+  let no = reject(submit("r11"))
+  assert_eq(no.status, Rejected)
+  assert_eq(no.cancel_callback(), Some("cancelUpdate"))
+  assert_eq(no.cb_err_code, Some("CB-9"))
+  assert_eq(no.version, 1L)
+}
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片）：锁租约边界断言——续约在 now == expireAt
+/// 恰好放行（is_expired 严格小于）、过一 tick 显式 ELeaseExpired；续约后
+/// 旧 version 凭证释放条件删除 0 行面（holderId+version 双条件）。
+test "LockRecord lease boundary: renew at exact expireAt allowed, expired one tick later (INV-L3/L5/L6, WI5 DELTA)" {
+  let lock = mk_lock()
+  // 边界 now == expireAt：续约放行，version 单调 + expireAt 回写
+  assert_eq(lock.is_expired(1000L), false)
+  let at = lock.renew(holder_id="h1", now=1000L, lease_ms=400L)
+  assert_eq(at.version, 4L)
+  assert_eq(at.expire_at, Some(1400L))
+  // 旧 version 凭证不再持有新 version 行
+  assert_eq(at.is_holding(holder_id="h1", version=3L), false)
+  assert_eq(at.is_holding(holder_id="h1", version=4L), true)
+  // 真实时钟 = 注入 now 闭包：过一 tick 后续约显式拒绝
+  let clock = fn() -> Int64 { 1401L }
+  let err = Ok(at.renew(holder_id="h1", now=clock(), lease_ms=400L)) catch {
+    e => Err(e)
+  }
+  assert_eq(err, Err(ELeaseExpired("trade/order")))
+  // 续约后旧 version 释放 = 条件删除 0 行面；新 version 释放成功
+  let e2 = Ok(at.release(holder_id="h1", version=3L)) catch { e => Err(e) }
+  assert_eq(e2, Err(EVersionsMismatch(4L, 3L)))
+  assert_eq(at.release(holder_id="h1", version=4L), true)
+}

@@ -4,6 +4,7 @@
 > 证据：`~/app/nop-entropy/docs-for-ai/03-modules/{nop-datav,nop-duckdb,nop-pdf,nop-ai-gateway}.md`。`[S]` 官方文档。
 > 已交付实现：本文上游研究面中 DuckDB 可移植面（SQL 文本生成/CSV 解析/结果集模型）已落 `modules/nop-duckdb`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.7）。
 > 已交付实现：本文上游研究面中 nop-datav 可移植面（四配置模型/快照投影/ScreenLayoutParser）已落 `modules/nop-datav`、nop-pdf 可移植面（TOC 检测/backfill/Block 族/tabula 几何基元）已落 `modules/nop-pdf`（状态权威：`docs/architecture/nop-moonbit-module-map.md` §6.5/§6.6）。
+> 已交付实现：nop-datav 平台数据引擎兼容 DELTA（AlertThresholdComparator 边界真值表 + 错误门序契约块）已落 `modules/nop-datav`（nop-engine-compat WI5，状态权威：`docs/plans/nop-engine-compat/2026-12-29-9800-wi5-engine-platform-data-compat-plan.md`）。
 
 ## 总表
 

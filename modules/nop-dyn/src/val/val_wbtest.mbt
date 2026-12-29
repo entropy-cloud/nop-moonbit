@@ -392,3 +392,80 @@ test "backfill m2m relations: mapping table -> relation pair sorted (:52-99)" {
   assert_eq(back[0].relation_name, "relA")
   assert_eq(back[1].relation_name, "relZ")
 }
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 NopDynEntityMetaBizModel）：动态实体
+/// meta 校验 face —— 非法 meta 全链 fail-closed 且门序钉死：表名白名单
+/// （:190-194）最先，随后逐 prop 属性名（:415-418）→ 默认值五禁符
+/// （:504-514）→ 未知类型（:553-558），每门携带实名 offender。
+test "project_entity fail-closed gate order: table name, then prop name, default value, sql type (WI5 DELTA)" {
+  let shared : Map[String, Bool] = Map::from_array([])
+  let domains : Map[String, @model.DynDomain] = Map::from_array([])
+  // 门 1：非法表名即使 prop 也不合法，仍最先抛表名错误
+  let bad_table = { ..mk_entity(), table_name: "9x", }
+  let bad_prop = { ..mk_prop("ok"), prop_name: "has space", }
+  match
+    catch_dyn(() => {
+      ignore(project_entity(bad_table, [bad_prop], domains, shared))
+    }) {
+    Some(@model.EInvalidTableName(entity, table)) => {
+      assert_eq(entity, "Order")
+      assert_eq(table, "9x")
+    }
+    _ => abort("expected EInvalidTableName first")
+  }
+  // 门 2：表名合法 → 属性名白名单命中，携带实体名 + 属性名 offender
+  match
+    catch_dyn(() => {
+      ignore(project_entity(mk_entity(), [bad_prop], domains, shared))
+    }) {
+    Some(@model.EInvalidPropName(entity, prop)) => {
+      assert_eq(entity, "e1")
+      assert_eq(prop, "has space")
+    }
+    _ => abort("expected EInvalidPropName")
+  }
+  // 门 3：属性名合法 → 默认值五禁符命中
+  let bad_default = { ..mk_prop("fee"), default_value: Some("1;drop"), }
+  match
+    catch_dyn(() => {
+      ignore(project_entity(mk_entity(), [bad_default], domains, shared))
+    }) {
+    Some(@model.EInvalidDefaultValue(entity, prop, value)) =>
+      assert_eq((entity, prop, value), ("e1", "fee", "1;drop"))
+    _ => abort("expected EInvalidDefaultValue")
+  }
+  // 门 4：属性名/默认值合法 → 未知 StdSqlType 显式抛（fail-closed，不猜）
+  let bad_type = { ..mk_prop("fee"), std_sql_type: "MONEY", }
+  match
+    catch_dyn(() => {
+      ignore(project_entity(mk_entity(), [bad_type], domains, shared))
+    }) {
+    Some(@model.EUnknownStdSqlType(name)) => assert_eq(name, "MONEY")
+    _ => abort("expected EUnknownStdSqlType")
+  }
+  // 全合法 → 整体投影成功（要么整体成功要么显式抛，无半成品泄漏面）
+  let ok = project_entity(mk_entity(), [mk_prop("fee")], domains, shared)
+  assert_eq(ok.columns.length(), 1)
+}
+
+///|
+/// WI5 DELTA（闭裁决 (b) 切片，对 NopDynEntityRelationBizModel 前置变换）：
+/// dynPropMapping 在真表上不进映射分支——按普通列投影、别名/EAV 均不落
+/// （:377-392 虚表分支仅在 is_virtual 时进入）。
+test "project_entity: dynPropMapping on a REAL table projects as a plain column, no alias/EAV (WI5 DELTA)" {
+  let mapped = { ..mk_prop("alpha"), dyn_prop_mapping: Some("col_shared"), }
+  let proj = project_entity(
+    mk_entity(),
+    [mapped],
+    Map::from_array([]),
+    Map::from_array([]),
+  )
+  assert_false(proj.is_virtual)
+  assert_eq(proj.columns.length(), 1)
+  assert_eq(proj.columns[0].name, "alpha")
+  assert_eq(proj.columns[0].prop_id, Some(1))
+  assert_eq(proj.aliases.length(), 0)
+  assert_eq(proj.nop_obj_type_filter, None)
+  assert_false(proj.eav_ext_fields)
+}
