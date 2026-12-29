@@ -107,6 +107,7 @@ Nop 平台内置的 ORM 模型文件（固定 Nop 版本仓库中内置模块的
 - 不要求兼容的仅是承载 ORM 模型的 Java 类/DAO/实体实现、内部代码生成器产物结构、JDBC/Hibernate 等宿主实现；模型文件的外部加载语义与数据库 schema/DDL/迁移可观察语义仍必须对齐。
 - 上述全量清单、哈希对账与数据库 schema/DDL 验证方式由 [nop-compat-suite.md](nop-compat-suite.md) 规定；未完成全量内置 ORM 基线时只能宣称不覆盖数据库层的局部能力，不能宣称 Nop 数据库兼容。
 - 内置模型全量清单的证据面按 49 family 分类 harness 承载：runner 侧处置表（`nop-compat/runner/model_inventory_data.mbt` 单载体：逐族 src/构建副本计数 + `full-load/eval/generate/out-of-scope-carrier` 处置类与能力 roadmap 归属，未知 family fail-closed）+ tools 侧对账/哈希守卫（`nop-compat/tools/reconcile-model-families.mjs` 三方对账、`check-model-hashes.mjs` 可检出子集逐项 sha256）；逐族语义深验由各能力 roadmap 的对应 work item 承载（见处置表 owner 列）。
+- ORM family（162 项）的模型侧全量加载/校验/默认值对账证据面由 model-compat WI2 承载：`nop-compat/tools/check-orm-closure.mjs`（162 fail-closed 闭包计数、src-82 全量加载 + x:schema 挂载契约校验 + booted-VFS 传递闭包解析、build-80 逐 path 在盘同 sha 配对背书——背书≠语义重算、逐实体/属性默认值面抽取，无 DB 执行）+ runner 侧证据记录（`model_orm_closure_data.mbt` 生成单载体 + `model_orm_closure.mbt` typed 对账面，unresolved/srcCovered 缺口一律 fail-closed）。模型侧证据不构成套件侧 `dsl:orm` 覆盖声明；该缺口由 parity 验收 WI4/WI6 通道承载。
 
 ## 5. 对照测试的对象是边界场景与 nop-compat 套件
 
