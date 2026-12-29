@@ -74,6 +74,8 @@ pub fn[T] with_transaction(conn : Connection, f : (Txn) -> T raise) -> T raise {
 }
 ```
 
+MoonBit 侧事务语义面落位 `modules/nop-dao/src/txn`：`TxTemplate::run_in_transaction` 承载 `ITransactionTemplate` 缺省 REQUIRED 传播、REQUIRES_NEW 挂起/恢复与组子事务 Join、`run_without_transaction`、`TransactionListener` afterCommit/afterRollback 事件序、`@Tx`/mutation 默认事务/服务级拦截投影、`@SingleSession` 方法域 session 复用与读写分离只读路由 fail-safe（PRIMARY/UNSET→写库、副本冷却/半开恢复）——事务边界 = 宿主注入闭包（`TxResource`），事件序可观察断言；物理连接与 commit/rollback 执行仍属宿主。
+
 （`Connection`/`Txn` 是 FFI 外部类型；不能假设 MoonBit 能直接开数据库连接。片段已在独立 probe 中通过 `moon check --deny-warn` 的语法检查。）
 
 ## 4. 实体、DTO 与权限
