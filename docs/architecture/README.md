@@ -34,6 +34,8 @@ Use `docs/design/` for app-layer feature and business design. Use `docs/architec
 - `system-baseline.md` - current stack and runtime baseline
 - `module-boundaries.md` - package/module/domain ownership boundaries
 - `nop-moonbit-module-map.md` - target modules/packages and dependency graph for the nop MoonBit port (first batch + full-platform plan)
+- `nop-roadmap-topology.md` - stable roadmap family identity (`R01`–`R19`), dependency direction and eligibility invariants
+- `nop-reference-acceptance.md` - product-level reference usability: claim levels, declared host matrix, J1–J4 reference journeys and gap return
 
 ## Technical Standards
 

@@ -27,6 +27,8 @@ Classify the task before acting; then read the matching guide/owner doc first:
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | place or name any document                                              | `docs/age-guides/doc-organization.md`                                                                     |
 | plan or choose the next work                                            | `docs/age-guides/roadmap-authoring.md` + the roadmap                                                      |
+| identify roadmap family identity / dependency relationships · set dependency direction | `docs/architecture/nop-roadmap-topology.md` + `docs/roadmaps/README.md`                                   |
+| decide product/reference usability (reference journeys, declared host matrix, claim levels) | `docs/architecture/nop-reference-acceptance.md`                                                           |
 | coordinate roadmap/goal execution / accepted-plan delivery              | `docs/age-guides/roadmap-goal-execution.md`                                                               |
 | write/execute/review/close a plan                                       | `docs/age-guides/plan-authoring-and-execution.md`                                                         |
 | run any audit or review                                                 | `docs/age-guides/audit-execution.md` + `docs/skills/README.md`                                            |

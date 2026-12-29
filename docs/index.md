@@ -39,6 +39,8 @@ This `docs/` tree is the durable memory and routing surface for `nop-moonbit`.
 | Run the roadmap → goal-directed → accepted-plan delivery loop | `docs/age-guides/roadmap-goal-execution.md` |
 | Know where a document belongs / how to name it | `docs/age-guides/doc-organization.md` |
 | Choose the next work item | the roadmap in `docs/roadmaps/` + `docs/age-guides/roadmap-authoring.md` |
+| Identify roadmap family identity / dependency direction / eligibility invariants | `docs/architecture/nop-roadmap-topology.md` + `docs/roadmaps/README.md` |
+| Decide product/reference usability (reference journeys, declared host matrix, claim levels) | `docs/architecture/nop-reference-acceptance.md` |
 | Understand the project goal and product shape | `docs/architecture/project-vision.md` → `docs/design/app-overview.md` |
 | Understand the current app-layer baseline | `docs/design/app-overview.md` |
 | Understand the current technical baseline | `docs/architecture/system-baseline.md`, `module-boundaries.md` |
