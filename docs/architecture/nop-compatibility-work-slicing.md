@@ -4,12 +4,12 @@
 
 ## 1. 设计规则
 
-- 每个 roadmap work item 对应一个计划，计划把工作拆成 2–6 个 phase；roadmap 行只写结果面和指向本文对应切片节的引用，不重复切片细节。
+- 每个 roadmap work item 对应一个计划，计划用 2–6 个 phase 做实质工作分解：每个 phase 必须承包一段有独立完成证据的交付，不能把全部开发放进唯一一个 phase，再用“基线确认”“独立审核”“收口”等流程 phase 凑数。最后 phase 可合并独立审核、finding 修复与收口；前面至少有两个实质工作 phase。roadmap 行只写结果面和指向本文对应切片节的引用，不重复切片细节。
 - Work item id 是文件全局身份：切片保留原 id 在一个收窄后的切片上，新切片使用该文件下一个未用编号；不重命名、不复用编号。
 - 一个切片只有一个结果面与一组独立 closure criteria。切片之间的 deps 以 roadmap 行内 `deps:` 为准；与里程碑图冲突时按 [nop-roadmap-topology.md](nop-roadmap-topology.md) 以 work item 行的 `deps:` 为准。
 - 兼容语义权威仍是 [nop-compatibility-scope.md](nop-compatibility-scope.md) §4.2/§4.3/§4.5/§7、各域 owner doc 和固定版本套件契约。本文不新增兼容声明，也不改变 scope authority。固定 pin inventory 的 `asset-*` 族数为 13（1450 items），不是 14；总数保持 49 families / 11008 items。
 - 计划开工时若切片仍缺少足够的设计或裁定细节，计划的第一个 phase 是设计阶段：先把缺失的设计落到 owner doc 或 issue，再实现。需要人类裁决的事项登记 `docs/issues/` 的 issue record，不靠猜测推进。
-- 切片计划的 phase 名可以细化，但必须保持切片边界、单个结果面和 2–6 个 phase 的规模。
+- 切片计划的 phase 名可以细化，但必须保持切片边界、单个结果面和 2–6 个 phase 的实质分解；评审必须检查每个 phase 的交付与退出证据，而非只数 phase。
 
 ## 2. 模型切片（nop-model-compat WI6 → WI6, WI14–WI17）
 
@@ -84,7 +84,7 @@
 - **原始义务与族清单**：view 947、xdef 358、xmeta 1028、xml-model 582，共 4 families / 2915 items。逐族完成清单分类与全量加载/校验，保留 disposition class 的 `full-load` 口径；这些族没有 `eval`/`generate` class，不扩出求值/生成义务。不支持的子集/构造登记唯一 carrier；未知 family fail-closed。xdef/xmeta 的 DSL 加载、Delta/继承与元模型语义仍归 `nop-dsl-compat` 对应 work item，本切片只拥有模型族全量覆盖证据。
 - **交付与验收证据 / carrier 边界**：模型族全量加载/校验证据与套件报告；carrier 是固定 pin inventory + `nop-compat/runner/model_inventory_data.mbt` 的 family 处置行与唯一不支持 carrier。Owner doc 为 `nop-compatibility-scope.md` §4.5；不产生新的 DS1/DSL 语义说明。
 - **deps**：WI1。
-- **计划骨架（4 phases）**：1) 基线确认：固定 pin 计数、哈希守卫与逐族 full-load 口径；2) 四族全量加载/校验与不支持项唯一 carrier 登记；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按实质交付分片）**：1) `view` 947 + `xml-model` 582 两族全量加载/校验证据（含固定 pin 计数与哈希对账）；2) `xdef` 358 + `xmeta` 1028 两族全量加载/校验证据，保留 DSL 语义 owner 边界；3) 四族闭合：不支持项唯一 carrier、未知 family fail-closed 负例与 owner 标签一致性；4) 独立审核、finding 修复与收口。
 
 ### 2.2 WI14 — 资源/配置模型族全量兼容覆盖
 
@@ -92,7 +92,7 @@
 - **原始义务与族清单**：dict 311、i18n 252、beans 529、json-config 108、yaml-config 99、yml-config 24，共 6 families / 1323 items。逐族全量加载/校验并保留 `full-load` 口径；beans/json-config/yaml-config/yml-config 的 IoC 配置加载语义归 `nop-service-runtime-compat` WI1，本切片只拥有模型族全量覆盖证据与唯一不支持 carrier；未知 family fail-closed。
 - **交付与验收证据 / carrier 边界**：资源/配置模型族全量加载/校验证据与套件报告；carrier 是固定 pin inventory、family 处置行与唯一不支持 carrier；语义执行边界不回吞 `nop-service-runtime-compat` WI1 的配置加载义务。
 - **deps**：WI1。
-- **计划骨架（4 phases）**：1) 基线确认与逐族 full-load 清单；2) 六族全量加载/校验与 IoC 边界对账；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按资源族组分片）**：1) `dict` 311 + `i18n` 252 两族全量加载/校验证据；2) `json-config` 108 + `yaml-config` 99 + `yml-config` 24 三族全量加载/校验与 IoC 边界对账；3) `beans` 529 全量加载/校验，闭合六族计数、唯一 unsupported carrier 与 fail-closed 负例；4) 独立审核、finding 修复与收口。
 
 ### 2.3 WI15 — 模板/生成/脚本模型族全量兼容覆盖
 
@@ -100,7 +100,7 @@
 - **原始义务与族清单**：xgen 282、xpl 191、xlib 171、xjs 461、xrun 63、xtask 6、flux 28、prompt 148，共 8 families / 1350 items。逐族全量加载/校验并保留 disposition class：xjs/xrun 的 `eval` 语义归 `nop-dsl-compat` WI8，xpl 的模板/表达式求值面归既有内核/dsl 承载；其余族按 `full-load` 验收。不支持项登记唯一 carrier；未知 family fail-closed。
 - **交付与验收证据 / carrier 边界**：模板/生成/脚本模型族全量加载/校验证据与套件报告；eval 语义位于 `nop-dsl-compat` WI8，本切片不重复申领求值兼容声明；carrier 是 family 处置行与唯一不支持 carrier。
 - **deps**：WI1。
-- **计划骨架（4 phases）**：1) 基线确认与逐族 full-load/eval 边界表；2) 八族全量加载/校验与 eval carrier 对账；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按模型族组分片）**：1) `xgen` 282 + `xpl` 191 + `xlib` 171 的 full-load 证据与模板/求值边界；2) `xjs` 461 + `xrun` 63 + `xtask` 6 的 full-load 证据，登记 eval → `nop-dsl-compat` WI8；3) `flux` 28 + `prompt` 148 的 full-load 证据，并闭合 8 族计数、唯一 unsupported carrier 与 fail-closed 负例；4) 独立审核、finding 修复与收口。
 
 ### 2.4 WI16 — 待裁决模型族支持子集裁定与 49 族 carrier 对账
 
@@ -108,7 +108,7 @@
 - **原始义务与族清单**：mapper 36、register-model 105、xdoc 2、xpt 24、amis-page 1054，共 5 families / 1221 items。为 mapper/register-model/xdoc/xpt 逐族完成支持子集声明与唯一 carrier（不得以内部单测或少量样例冒充）；amis-page 按 `nop-compatibility-scope.md` §6 前端排除登记 out-of-scope carrier。核对 49 族分类矩阵逐族落位、跨 roadmap carrier 唯一、未知 family fail-closed，并完成 49 行 owner 标签对账（标签结果见 §5.2）。本切片的结果是裁定与对账，不是这些族的加载兼容声明。
 - **交付与验收证据 / carrier 边界**：family 分类矩阵 + 支持子集裁定 + 每族唯一 carrier + 49-family 对账证据；Owner doc 为 `nop-compatibility-scope.md` §4.2/§4.5；不把「待裁决」留作兼容声明。
 - **deps**：WI1。
-- **计划骨架（4 phases）**：1) 基线确认：重解析 inventory 与 49 行 carrier，列出待裁决族；2) 逐族支持子集声明、唯一 carrier 落位与 49 族对账；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按裁定对象分片）**：1) `mapper` 36 + `register-model` 105 支持子集声明与唯一 carrier；2) `xdoc` 2 + `xpt` 24 支持子集声明，并把 `amis-page` 1054 按 scope §6 登记为 out-of-scope carrier；3) 49-family carrier 对账（逐行唯一 carrier、0 空白/重复、无 `WI6 登记` 残留）并核对 runner owner 标签；4) 独立审核、finding 修复与收口。
 
 ### 2.5 WI17 — asset-* 资源族批量归类与全量加载/校验
 
@@ -116,7 +116,7 @@
 - **原始义务与族清单**：asset-css 4、asset-csv 10、asset-graphql 6、asset-html 12、asset-java 394、asset-js 97、asset-md 74、asset-other 648、asset-properties 2、asset-sql 16、asset-ts 14、asset-txt 28、asset-xlsx 145，共 13 families / 1450 items（不是 14 族）。按资源族批量归类，保留 `full-load` 口径并逐族全量加载/校验；不支持的子集登记唯一 carrier；未知 family fail-closed。
 - **交付与验收证据 / carrier 边界**：`asset-*` 资源族批量归类表 + 全量加载/校验证据与套件报告；carrier 是固定 pin inventory、family 处置行与唯一不支持 carrier；不做超出 scope §4.2 文件/资源外部语义的新声明。
 - **deps**：WI1。
-- **计划骨架（4 phases）**：1) 基线确认：13 族计数与资源族归类口径；2) 十三族全量加载/校验与唯一 carrier 登记；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按资源组分片）**：1) 先裁定 13 族 full-load 证据形态与边界，再交付文本/标记类 `asset-css` 4、`asset-csv` 10、`asset-graphql` 6、`asset-properties` 2、`asset-txt` 28、`asset-md` 74 六族证据；2) 源码/脚本类 `asset-java` 394、`asset-js` 97、`asset-ts` 14、`asset-sql` 16 四族证据；3) `asset-html` 12、`asset-xlsx` 145、`asset-other` 648 三族证据并闭合 13 族计数、唯一 carrier 与 fail-closed 负例；4) 独立审核、finding 修复与收口。
 
 ## 3. 数据库切片（nop-db-schema-compat WI6 → WI6, WI13）
 
@@ -128,7 +128,7 @@
 - **原始义务**：固定 pin 162 ORM 的加载/解析/校验、引用资源闭包、默认值/继承/Delta 语义、表/列/类型映射/约束/索引/自增/命名等 schema 语义与 DDL 顺序/幂等结果；不得用少量示例或自写模型替代。软迁移生成与 migrate 执行结果不在此切片，归 WI13。
 - **交付与验收证据 / carrier 边界**：`162 ORM 全量 schema/DDL 证据链 + 套件报告`；Owner doc 为 `nop-compatibility-scope.md` §4.5 与 `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`；规范化 schema 对照是证据载体，carrier 是套件报告 + 唯一 `not-run` carrier。
 - **deps**：WI2、WI3、WI5、`nop-model-compat` WI2、`nop-parity-acceptance` WI3。
-- **计划骨架（4 phases）**：1) 基线确认：162 ORM pin、闭包、方言集合与规范化比较口径；2) 逐声明方言全量加载/校验 + schema/DDL 证据；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按验收层分片）**：1) 逐声明方言的固定 pin 162 ORM 全量加载/校验与引用闭包证据，钉死方言集合并对齐 `nop-model-compat` WI2 口径；2) 逐声明方言的规范化 schema 语义证据：表/列/类型映射、默认值/继承/Delta、约束/索引/自增/命名；3) 逐声明方言 DDL 可观察结果矩阵（顺序、幂等、缺失宿主 `not-run` 唯一 carrier，N×162 不抽样）；4) 独立审核、finding 修复与收口。
 
 ### 3.2 WI13 — 162 个内置 ORM 全量 gen-migration/migrate 可观察验收
 
@@ -136,7 +136,7 @@
 - **原始义务**：固定 pin 162 ORM 的 gen-migration 差分、迁移 schema/内容、migration history、changeset 顺序/version comparator、迁移顺序与失败行为，以及实际建库后的迁移结果；与 WI6 共用固定 pin 哈希对账、引用闭包、`digest-consistency` 与 no-sampling 规则。不得只验证迁移 SQL 文本或样例模型。
 - **交付与验收证据 / carrier 边界**：`162 ORM 全量迁移可观察证据链 + 套件报告`；Owner doc 为 `nop-compatibility-scope.md` §4.5 与 `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`；可观察结果含迁移历史/顺序/失败行为；缺失宿主按合法 `not-run` 与唯一 carrier 登记。
 - **deps**：WI6、WI5、`nop-model-compat` WI2、`nop-parity-acceptance` WI3。
-- **计划骨架（4 phases）**：1) 基线确认：162 ORM pin、声明方言、迁移可观察面与 no-sampling 口径；2) 逐方言 gen-migration/migrate 与失败行为证据；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按迁移观察层分片）**：1) 固定 pin 162 ORM 的 gen-migration 输出证据：old→new 差分与 migration schema/内容全量落盘，同时钉死声明方言集合与 no-sampling/哈希对账口径；2) migrate 执行可观察证据：实际建库后的迁移结果、migration history、changeset 顺序与 version comparator；3) 失败行为与 162 ORM × 声明方言矩阵闭合：plan/validate 失败定位、缺失宿主 `not-run` 唯一 carrier、无抽样覆盖与 digest-consistency；4) 独立审核、finding 修复与收口。
 
 ## 4. 引擎格式切片（nop-engine-compat WI7 → WI7, WI15–WI16）
 
@@ -148,7 +148,7 @@
 - **原始义务**：Excel/OOXML 文档格式的字节编码、读写往返损失规则、错误/不支持格式显式拒绝与外部可观察输出；对齐旧 WI7 中 Excel/OOXML 部分的义务。PDF/SVG/Markdown、Word 文档模型/mermaid/converter/tablesaw 与二进制 record 编解码不在本切片，分别归 WI15 / WI16。
 - **交付与验收证据 / carrier 边界**：`Excel/OOXML 文档格式兼容证据 + 可复用夹具`；Owner doc 为 `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；不支持格式登记唯一 carrier。
 - **deps**：`nop-engines-formats` WI25、WI26、`nop-parity-acceptance` WI1。
-- **计划骨架（4 phases）**：1) 基线确认：Excel/OOXML 格式面、字节/往返判定与夹具设计；2) 兼容证据与显式拒绝面；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按格式/能力面分片）**：1) `xlsx` 读写契约、字节编码与往返损失规则证据；2) `pptx`/`docx` 的 OOXML 读写契约、字节编码与往返损失规则证据；3) 三类格式的显式拒绝面、可复用夹具与外部可观察输出闭合（含缺失能力唯一 carrier）；4) 独立审核、finding 修复与收口。
 
 ### 4.2 WI15 — PDF/SVG/Markdown 与缺失 module 边界
 
@@ -156,7 +156,7 @@
 - **原始义务**：PDF/SVG/Markdown 的字节编码、往返损失规则、不支持格式显式拒绝；Word 文档模型（`nop-office-model`/`nop-office-doc-model`）、`nop-mermaid`/`nop-converter`/`nop-tablesaw` 未列入 `nop-engines-formats` 交付清单的部分，按契约扩展承载或显式 `not-run(missing-capability)` 登记唯一 carrier，不得静默裁剪。
 - **交付与验收证据 / carrier 边界**：`PDF/SVG/Markdown 兼容证据 + 缺失 module 边界登记`；Owner doc 为 `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；能力缺失 carrier 唯一且带重开条件。
 - **deps**：`nop-engines-formats` WI27、WI28、WI29、`nop-parity-acceptance` WI1。
-- **计划骨架（4 phases）**：1) 基线确认：三类格式 + 缺失 module 边界清单；2) 格式兼容证据与 `not-run(missing-capability)` 登记；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按格式与边界分片）**：1) 证据通道与缺失 module 边界裁定（未立项 module 不在本片扩实现），并交付 PDF 外部格式证据（字节编码、往返损失、显式拒绝）；2) SVG 外部格式证据（字节编码、往返损失、显式拒绝）；3) Markdown 外部格式证据与缺失 module 的 `not-run(missing-capability)` carrier 登记（重开条件）；4) 独立审核、finding 修复与收口。
 
 ### 4.3 WI16 — 二进制 record 编解码与格式转换
 
@@ -164,7 +164,7 @@
 - **原始义务**：二进制 record 编解码、格式转换、字节编码、往返损失规则与不支持格式显式拒绝；旧 WI7 中这部分合同由本切片承接，不重复 record-mapping 语义（归 `nop-engine-compat` WI6）。
 - **交付与验收证据 / carrier 边界**：`二进制 record 编解码与格式转换兼容证据`；Owner doc 为 `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`；不支持格式登记唯一 carrier。
 - **deps**：`nop-engines-formats` WI24、`nop-parity-acceptance` WI1。
-- **计划骨架（4 phases）**：1) 基线确认：record 编解码与格式转换边界；2) 字节/往返/拒绝证据与夹具；3) 独立审核与 finding 修复；4) 收口与证据归档。
+- **计划骨架（4 phases，按编解码与转换面分片）**：1) 二进制 record 编解码的字节编码、framing/长度/端序与往返损失证据；2) 格式转换的外部字节/内容结果与损失规则证据；3) 不支持/未知格式与畸形输入的显式拒绝、负例与可复用夹具闭合（唯一 carrier）；4) 独立审核、finding 修复与收口。
 
 ## 5. 跨 roadmap 指针与依赖闭环
 
@@ -242,7 +242,7 @@
 
 - 切片数为 10：模型 5（WI6、WI14、WI15、WI16、WI17）、数据库 2（WI6、WI13）、引擎格式 3（WI7、WI15、WI16）；每个切片只有一个结果面与一组 closure criteria。
 - 模型切片族计数为 4 / 6 / 8 / 5 / 13 families，items 为 2915 / 1323 / 1350 / 1221 / 1450，合计 36 families / 8259 items；连同非 WI6 直管族，固定 pin 总账为 49 families / 11008 items。`asset-*` 为 13 families / 1450 items（纠正旧文本的 14）。
-- 每个切片的计划骨架为 4 phases（落在 2–6 phases 内），均从设计/基线确认开始，以独立审核/fix 与收口结束。
+- 每个切片的计划骨架为 4 phases（落在 2–6 phases 内）：前 3 个 phase 是相互独立、各有可核验交付的实质工作分片，最后 1 个 phase 合并独立审核/finding 修复与收口；不存在“基线确认—单一实施—审核—收口”的包装式骨架。
 - deps 闭合：模型五片 → WI1；db WI6 → WI2、WI3、WI5、`nop-model-compat` WI2、`nop-parity-acceptance` WI3；db WI13 → WI6、WI5、`nop-model-compat` WI2、`nop-parity-acceptance` WI3；engine WI7 → `nop-engines-formats` WI25、WI26、`nop-parity-acceptance` WI1；engine WI15 → `nop-engines-formats` WI27–WI29、`nop-parity-acceptance` WI1；engine WI16 → `nop-engines-formats` WI24、`nop-parity-acceptance` WI1。
 - 旧 model WI6、db WI6、engine WI7 的义务逐条落在 §2–§4 的切片内；本设计不改变 scope authority、已勾选 work item 状态或交付声明。
 - 49 行 owner 标签的覆盖审计为 36 行直接 WI6 owner + 10 行登记后缀 + 1 行 `orm` 指针 + 2 行不变的 `api`/`xbiz` = 49；改后无 `WI6 登记` 残留。

@@ -27,3 +27,4 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | 13 | [日志日期组单调递减且同组连续——三振晋级 guard](13-log-date-groups-monotonic-with-guard.md)（已晋级 `tools/check-log-order.mjs`） | 2026-12-28 |
 | 14 | [canonical 序合同面禁用平台 sort——包内排序承载字节稳定合同](14-contract-order-faces-no-platform-sort.md) | 2026-12-29 |
 | 15 | [分歧表概括句须逐分支实证——「均为/无/全部」形断言先列全分支再落笔](15-divergence-table-claims-verify-per-branch.md) | 2026-12-29 |
+| 16 | [phase 数量不是工作分解——每个 phase 必须交付可独立核验的成果](16-phase-count-is-not-work-decomposition.md) | 2026-12-29 |
