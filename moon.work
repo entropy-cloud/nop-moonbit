@@ -39,6 +39,7 @@ members = [
   "modules/nop-biz",
   "modules/nop-auth",
   "modules/nop-rpc",
+  "modules/nop-rpc-model",
   "modules/nop-rule",
   "modules/nop-wf",
   "modules/nop-task",
