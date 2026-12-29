@@ -80,11 +80,35 @@ WI1-WI12 先例（moon.work 第 19 member、suberror 错误面、INV/README/mbti
   替换 → MoonBit 同接受 + 冻结契约测试（响亮化 = 登记面，不做运行时 loud
   拒绝）；缺失 base = loud ERR_XDSL_NOT_FIND_SUPER_NODE 族对齐。
 
+WI5 增量两面（xmeta 模型侧契约——上游无 `XMetaLoader`/`XMetaModel` 类名，
+xmeta 走通用 xdsl-loader 注册装载，实名锚 `RegisterModelDiscovery.java:166`
++ `XLangCoreInitializer.java:76` + `app.registry.xml:225` +
+`xmeta.xdef` 根 `<meta>` 形 + `obj-schema.xdef` L61-71/L97-100 graphql:*
+声明族 + `schema.xdef:30` dict 声明 + `_NopFileRecord.xmeta` 实例形）：
+`check` 包 `xmeta_entry.mbt`（`.xmeta` 文件类型校验入口绑定——`XMETA_FILE_TYPE`/
+`XMETA_SCHEMA_PATH` 注册形常量 + `xmeta_schema_compiled`（挂载 xmeta.xdef →
+WI3 compile 引用排程）+ `validate_xmeta_document`（根 `<meta>` 形判别 +
+WI3 `validate_instance` 全走查，wire-only 零重建））+ 新 `xmeta` 包
+（`entropy-cloud/nop-xdefs/xmeta`）：`xmeta.mbt`（validate 通道——WI4
+`resolve_extends_vfs` 继承链（`_` 前缀同目录相对 base + loud
+ERR_XDSL_NOT_FIND_SUPER_NODE）挂载于 LayeredVfs 形 DeltaVfsLoader + 信封
+`{exitCode, files:[{file,status}], summary}` 复用 WI3 `validate_channel` 面 +
+框架面剥离（`x:*`/`xmlns*` 属性与 `x:gen-extends`/`x:post-extends`/
+`meta-gen:*` gen 相位载体元素不入模型走查——README 降级表行））+
+`meta_decl.mbt`（graphql:* 元数据属性与字典引用的模型侧声明投影面——
+`graphql_decl_face`（obj-schema.xdef L97-100 prop 面 graphql:* attr 族
+parse-and-carry）+ `dict_decl_face`（schema.xdef:30 `dict="string"` 声明面）+
+`carry_graphql_props`/`carry_dict_ref` 实例携带；投影-only，实体映射/
+GraphQL schema 生成 = 后续 WI 零触碰）。
+
 依赖方向：`parse` → `model`；`check` → `model` + `parse` +
 `nop-serialization`（XNode）+ `nop-validate`（collect-all 面）；`delta` →
 `model` + `parse` + `nop-serialization`（XNode）+ `nop-core`（Value，JSON 面）
 + `nop-vfs`（LayeredVfs 挂载接入）；moon.mod 声明
 nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-validate。
+`xmeta` → `model` + `parse` + `check`（校验入口/通道信封复用）+ `delta`
+（WI4 继承链/DeltaVfsLoader wire 复用）+ `nop-serialization`（XNode）+
+`nop-vfs`（LayeredVfs）+ `nop-validate`（collect-all 面）。
 四后端可用。
 
 ## 保真/降级表（上游 xdef 面逐项 owner 归属）
@@ -121,6 +145,11 @@ nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-vali
 | x:schema 元模型解析 | `AbstractDslParser.java:274-295`（ResourceComponentManager classpath VFS） | `check` `VfsSchemaRegistry`（nop-vfs LayeredVfs base 层注入闭包 + load_schema 槽位）+ `CaseWorkspace` 独立 case 层 + `resolve_instance_schema`；真实 classpath 扫描/jar 装载 = 宿主 | ✅ 本期落地面（base 不遮蔽结构保证） |
 | validate 通道外部契约 | `KernelCliValidateCommand.java:42/45/58/61` + `CoreErrors.java:382` + i18n en:246/zh-CN:340 | `check` `validate_channel` 信封投影（exitCode/逐文件 status/summary 两形态逐字面）+ `unknown-model-file-type` 拒绝码钉定；i18n 文本渲染 = 宿主 | ✅ WI3 落地面 |
 | xwf 成功加载通道 | xdsl.md §a channel-gap（kernel-cli 未注册 xwf 模型类型） | 冻结仅 `unknown-model-file-type` 拒绝形（负例测试），success-load 不宣称 | ⚠️ channel-gap 冻结（计划裁决⑦） |
+| xmeta loader/模型类 | 无独立类——通用 xdsl-loader 注册（`RegisterModelDiscovery.java:166`/`XLangCoreInitializer.java:76`/`app.registry.xml:225`）+ 模型类 `ObjMetaImpl`（xmeta.xdef `xdef:name`） | `check` `xmeta_entry.mbt` 注册形常量 + `xmeta_schema_compiled`/`validate_xmeta_document`（WI3 compile/validate_instance wire 复用） | ✅ WI5 落地面 |
+| xmeta 继承/Delta | 同 xdef 面（XDslExtender/DeltaMerger + `_` 前缀同目录相对 base） | `xmeta` 包通道直调 WI4 `delta.resolve_extends_vfs`（LayeredVfs 形 DeltaVfsLoader），零重建 | ✅ WI5 wire-only |
+| xdsl 框架面剥离 | loader 级消费 `x:schema`/`x:extends` 等键；xmlns 非 XNode 模型属性；meta-gen 元素经 gen-extends cp 求值（xpl）消费 | `xmeta` 通道 `strip_xdsl_face`：`x:*`/`xmlns*` 属性剥除 + `x:gen-extends`/`x:post-extends`/`meta-gen:*` 载体元素剔除（cp 求值 = 宿主排除，WI4 降级表行） | ⚠️ 模型边界投影（宿主 xpl 求值降级） |
+| graphql:* 元数据声明族 | `obj-schema.xdef` L61-71/L97-100（`graphql:dictName`/`graphql:dictValueProp`/`graphql:mapper`/`graphql:type` 等） | `xmeta` `graphql_decl_face`（parse-and-carry）+ `carry_graphql_props` 实例携带；实体映射/GraphQL schema 生成 = 后续 WI | ✅ 声明投影落地 / ⬇ 执行投影 Deferred |
+| 字典引用声明 | `schema.xdef:30` `dict="string"` | `xmeta` `dict_decl_face` + `carry_dict_ref`（子 `<schema dict>` 引用）；字典值校验 = WI3 `DictIndex` 注入面 | ✅ 声明投影落地 |
 
 ## 教义核查清单（复审用）
 

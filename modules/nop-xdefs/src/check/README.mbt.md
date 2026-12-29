@@ -65,3 +65,17 @@ collect-all（上游 `XDefConstraintValidator.java` + `XDefRefResolver.java`
   前两者无钉定错误码 = 上游日志面）+ `validate_channel` 投影（未注册类型
   先拒、多文件混合逐文件、exit 0/1）。`xwf` 成功加载形态 channel-gap 不
   宣称（xdsl.md §a），仅冻结拒绝形。
+
+## WI5 增量（xmeta 校验入口绑定）
+
+- `xmeta_entry.mbt`：`.xmeta` 文件类型 → 挂载的 xmeta.xdef 契约的校验入口
+  绑定（上游无 `XMetaLoader`/`XMetaModel` 类名——xmeta 走通用 xdsl-loader
+  注册装载：`RegisterModelDiscovery.java:166` + `XLangCoreInitializer.java:76`
+  + `app.registry.xml:225` `<xdsl-loader fileType="xmeta" schemaPath=
+  "/nop/schema/xmeta.xdef"/>` 逐字面；`XMETA_FILE_TYPE`/`XMETA_SCHEMA_PATH`
+  常量 = 注册形）。`xmeta_schema_compiled` = 注册链投影（按 schemaPath 经
+  注入 registry 装载 → WI3 `compile` 引用解析排程——根 `xdef:ref=
+  "schema/obj-schema.xdef"` 外部引用在此解析，未挂载 = PRef loud）。
+  `validate_xmeta_document` = `.xmeta` 文档入口（根标签非 `<meta>` = loud
+  root-tag 拒绝、不入走查；命中 → WI3 既有 `validate_instance` 全走查，
+  wire-only 零重建）。

@@ -1,0 +1,9 @@
+import {
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-vfs/vfs",
+  "entropy-cloud/nop-validate/error" @validate,
+  "entropy-cloud/nop-xdefs/check",
+  "entropy-cloud/nop-xdefs/delta",
+  "entropy-cloud/nop-xdefs/model",
+  "entropy-cloud/nop-xdefs/parse",
+}
