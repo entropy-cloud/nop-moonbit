@@ -16,7 +16,7 @@ audit-rounds: 0
 ### M1 — 装配与 BizModel 执行语义
 
 - [x] WI1 运行时装配/启动与 ServiceContext 传播兼容（IoC 显式注册表/bean 作用域与生命周期、config/profile 与平台公开服务面配置键的默认/覆盖/非法值拒绝语义（§4.4 第 2 层）、VFS/xdef/BizModel/auth/ORM/GraphQL/REST/RPC 端到端装配；启动/关闭外部可观察行为与 boot-fail 错误签名；user/tenant/txn/attrs 透传与插件边界） (Owner: `docs/moonbit-guide/05-nop-platform/kernel-core.md`; Deliverable: 运行时装配兼容层 + 启动/传播证据; deps: nop-kernel-runtime WI2, nop-kernel-runtime WI13, nop-kernel-runtime WI21, nop-kernel-runtime WI22, nop-kernel-runtime WI24, nop-data-service WI9, nop-parity-acceptance WI1)
-- [ ] WI2 BizModel 执行语义兼容（`@BizQuery`/`@BizMutation`/`@BizAction`、`I*Biz` 同步、`CrudBizModel` 标准方法与自定义方法/重名约束、1–5 参数与 `@RequestBean`、实体/DTO/`@DataBean` 返回、`@BizLoader` 含 `autoCreateField`/`@LazyLoad`/auth、`bo:` 动作、`{bizObj}__{method}` operationName 体系、xmeta/xbiz 驱动的动态与静态 BizObject 注册及解析序、xmeta 可见字段/selection 裁剪、dict `_label`、`@query:` 机制） (Owner: `docs/moonbit-guide/05-nop-platform/service-framework.md`; Deliverable: BizModel 兼容扩展 + 驱动证据; deps: nop-data-service WI9, nop-model-compat WI4, nop-model-compat WI5, nop-parity-acceptance WI1)
+- [x] WI2 BizModel 执行语义兼容（`@BizQuery`/`@BizMutation`/`@BizAction`、`I*Biz` 同步、`CrudBizModel` 标准方法与自定义方法/重名约束、1–5 参数与 `@RequestBean`、实体/DTO/`@DataBean` 返回、`@BizLoader` 含 `autoCreateField`/`@LazyLoad`/auth、`bo:` 动作、`{bizObj}__{method}` operationName 体系、xmeta/xbiz 驱动的动态与静态 BizObject 注册及解析序、xmeta 可见字段/selection 裁剪、dict `_label`、`@query:` 机制） (Owner: `docs/moonbit-guide/05-nop-platform/service-framework.md`; Deliverable: BizModel 兼容扩展 + 驱动证据; deps: nop-data-service WI9, nop-model-compat WI4, nop-model-compat WI5, nop-parity-acceptance WI1)
 
 ### M2 — 认证、权限与横向契约
 
