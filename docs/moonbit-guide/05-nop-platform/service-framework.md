@@ -75,6 +75,7 @@
 | HTTP 路径认证 | 纯函数 `fn is_public(path, config) -> Bool`（可测试） |
 | xmeta 字段可见性 | `fn visible_fields(meta, user) -> Set[String]` |
 | GraphQL 执行器 | 解析 + AST + 执行器（可移植） |
+| `xbiz.xdef` BizModel 模型面 | `modules/nop-biz-model`（BizModel/BizActionModel/BizLoaderModel 结构/语义投影：必需/缺省/唯一面 + auth 声明面 + bo: 内置动作声明面 + GraphQL 操作投影（内部 action 注册不投影）+ `x:extends` wire-only 解析；inventory `xbiz` family 912/912 闭包守卫 `nop-compat/tools/check-xbiz-closure.mjs`；运行时执行/auth 强制=service-runtime WI2/WI4 边界，本 module 只投影模型契约） |
 
 ## 7. 可移植性结论
 
