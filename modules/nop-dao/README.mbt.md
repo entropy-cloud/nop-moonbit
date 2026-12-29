@@ -11,7 +11,7 @@
 ## 包布局（`source = "src"`）
 
 - `driver/`（INV-D1~D4 见 `driver.mbt` 头注）：`Driver` trait（begin/commit/rollback/execute(SqlDesc)->Int32/events）、`DriverEvent`（TxBegin/TxCommit/TxRollback/Exec）、`MockDriver` + `MockDriver::new`、`with_tx(&Driver, () -> Unit raise Error)`；迁移测试（两 W-3 契约测试事件序列逐字节等价 + with_tx 内联测试）+ tx-boundary/MockDriver 事件测试。真实驱动接入 = host 适配层（候选 C），本包零具体驱动实现。
-- `session/`（INV-SE1~SE5 见 `session.mbt` 头注）：显式脏跟踪 `Session`（attach/set/flush 生成参数化 `SqlDesc`，仅 INSERT/UPDATE）+ `SessionError` 有限错误面；`Session.driver : &Driver`（live probe 形态）。WI3 增量（`cascade.mbt` INV-CA1~CA6）：version 乐观锁冲突投影 + 级联保存/删除派发序与孤儿处理（`CascadeGraph` 注入面）+ dirty check 最小更新集（UPDATE 仅变更列）。
+- `session/`（INV-SE1~SE5 见 `session.mbt` 头注）：显式脏跟踪 `Session`（attach/set/flush 生成参数化 `SqlDesc`，仅 INSERT/UPDATE）+ `SessionError` 有限错误面；`Session.driver : &Driver`（live probe 形态）。WI3 增量（`cascade.mbt` INV-CA1~CA6）：version 乐观锁冲突投影 + 级联保存/删除派发序与孤儿处理（`CascadeGraph` 注入面）+ dirty check 最小更新集（UPDATE 仅变更列）。WI2 增量（`entity_state.mbt`/`entity_cache.mbt`/`orm_session.mbt` INV-OS1~OS7）：7 状态机 `EntityState` + identity map `EntityCache` + load/get 分叉（load→PROXY 占位、get miss→null/markMissing）+ save/update/delete 状态门禁 + flush 写序（CascadePass→BatchLoad→WaitDelete→internalFlush→flushChanged MAX=10 守卫）+ 懒加载占位 `proxy_for`；真实 DB = 宿主注入闭包 `OrmRowLoader`，派发序经 `FlushOp` 记录面。
 
 ## 保真/降级表
 
@@ -32,4 +32,4 @@ moon test --target all                          # workspace 全树四后端
 cd modules/nop-dao && moon test --target all    # 成员级四后端
 ```
 
-包级 19 test 块（driver 4 + session 15 = 8 + WI3 cascade 7），四后端绿。`moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。
+包级 34 test 块（driver 4 + session 30 = 8 + WI3 cascade 7 + WI2 状态机/会话语义 15），四后端绿。`moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。
