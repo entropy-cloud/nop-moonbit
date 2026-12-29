@@ -93,16 +93,16 @@ Exit Criteria:
 Targets: Nop 侧 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/{drivers,cases,suite.json}`（全部在 `feat/nop-compat-migration` worktree）；本仓零触碰
 Skill: `nop-git`
 
-- [ ] Add: 按 Phase 1 裁决修订/新增 driver 契约（`drivers/dsl/xlang.md`、XT/XPath 契约、XLib 注册通道分支、`orm.md`/`api-model.md` 落位形态），契约含 §a–§d 四节与 requires/not-run 口径。
-- [ ] Add: 新增 active cases（稳定 `dsl:*#*` ID、`input/` 原格式字节、config/全量模型面按声明支持子集取代表性外部行为；dsl:orm 需求单逐项落 case 或落唯一 carrier）。
-- [ ] Fix/Decision: record 流程——`nop-compat/recorder/nop/record.mjs` 逐 case 跑 Nop 参考，候选 expected 写 staging；独立语义审核 diff 后冻结进 `cases/.../expected/`（候选审核人 ≠ 执行人，回执落 plan/audit）；**不静默重录、断言钉业务不变量**（owner §6）。
-- [ ] Decision: SemVer 升版判定——纯加法 → `1.1.0`（minor）；任何既有 case 语义变化 → major 并单独裁决。**执行前置：Phase 1 人类批准占位点已获显式批准（ask-first 保护：Nop 侧版本发布/重锚为受保护面；未批准则本项挂起并在 Deferred 段裁决，不推进）。** tag `nop-compat-v<new>` 锚定按 WI24 重锚判定口径记录。
-- [ ] Proof: Nop 侧 `validate-suite.mjs` exit 0、新 `suiteDigest` 与 `suite.json` 字段一致；case 数/契约数与 SemVer 差异记录（相对 v1.0.0 的逐 case/契约差异清单）落盘。
+- [x] Add: 按 Phase 1 裁决修订/新增 driver 契约（`drivers/dsl/xlang.md`、XT/XPath 契约、XLib 注册通道分支、`orm.md`/`api-model.md` 落位形态），契约含 §a–§d 四节与 requires/not-run 口径。（Phase 2 commit f26c21bd42：5 契约 draft→frozen；xt.md 新增注册键 dsl:xt，14→15 注册；api-model validate action 定名 `xbiz.validate`——执行期裁决：validate-suite ACTION_PATTERN 禁连字符，语义不变，已在 VERSION-DIFF 登记。）
+- [x] Add: 新增 active cases（稳定 `dsl:*#*` ID、`input/` 原格式字节、config/全量模型面按声明支持子集取代表性外部行为；dsl:orm 需求单逐项落 case 或落唯一 carrier）。（12 个新 case，220→232：xlang×2 channel-gap reject、xt×4 上游语料逐字节、xdsl×3 xlib、xpl×1、orm×1、api-model×1——xbiz 需求单 cli 校验口径项即 api-model 名下 carrier。）
+- [x] Fix/Decision: record 流程——`nop-compat/recorder/nop/record.mjs` 逐 case 跑 Nop 参考（12/12 exit 0，oracle jar sha256 72b70974… 为 worktree 内离线构建），候选 expected 写 staging（/tmp/wi4-p2-staging）；独立语义审核 diff 后冻结进 `cases/.../expected/`（候选审核人 ≠ 执行人，回执落 plan/audit）；**不静默重录、断言钉业务不变量**（owner §6）。独立审核：parity-wi4-record-reviewer（冷启动，≠执行者）PASS——12/12 staging↔frozen 字节恒等、确定性 grep 干净、契约形态逐 case 符合、纯加法 diff 证成（`git diff 1bcb9c91f6 814066199f` 既有 case 零修改）、自跑 validate-suite digest `9d7f2fe7…` 一致、抽 2 case 端到端重录字节恒等；3 minor 不阻塞（record-time digest 不可重建已如实登记、README-only 错误码口径、1 处 JSON 排版）。——`nop-compat/recorder/nop/record.mjs` 逐 case 跑 Nop 参考，候选 expected 写 staging；独立语义审核 diff 后冻结进 `cases/.../expected/`（候选审核人 ≠ 执行人，回执落 plan/audit）；**不静默重录、断言钉业务不变量**（owner §6）。
+- [x] Decision: SemVer 升版判定——纯加法 → `1.1.0`（minor）；任何既有 case 语义变化 → major 并单独裁决（实测：既有 220 case 字节零触碰，纯加法成立）。**执行前置已满足：仓库所有者 2026-12-30 显式批准（见 Phase 1 占位点回填）。** suiteVersion 1.0.0→1.1.0、suiteDigest `bbd87ae8…`→`9d7f2fe7…`；tag `nop-compat-v1.1.0` 按 handoff 留待 Phase 3 全量重验通过后锚定（commit 814066199f 后）。
+- [x] Proof: Nop 侧 `validate-suite.mjs --digest` exit 0（"suite.json + 232 case(s) (registry 232) + digest ok."，声明值=计算值 `9d7f2fe7…`）；差异清单落盘 `nop-compat/nop-compat-suite/VERSION-DIFF-v1.0.0-to-v1.1.0.md`（逐契约 5 改 + 11 未改 + px.md、逐 case 12 行，经独立审核交叉清点一致）。
 
 Exit Criteria:
 
-- [ ] Nop 侧 canonical：契约与 cases 冻结、record 审核回执在案、SemVer 升版 + 批准记录在案、validate-suite/digest 自洽；master 分支与无关文件零触碰（`git status` 证据）。
-- [ ] `docs/logs/` 决策/记录同步。
+- [x] Nop 侧 canonical：契约与 cases 冻结、record 审核回执在案（parity-wi4-record-reviewer PASS，见 record 条目）、SemVer 升版 + 批准记录在案、validate-suite/digest 自洽；master 分支与无关文件零触碰（Nop worktree 收尾 `git status --porcelain`=空、nop-moonbit 全程未触碰，均经执行报告与独立复核证实）。
+- [x] `docs/logs/` 决策/记录同步。（docs/logs/2026/12-30.md Phase 2 条目由协调者于主 checkout 补记——执行期 nop-moonbit 零触碰约束所致，理由在条目内登记。）
 
 ## Phase 3 — Nop 侧重验基线 + 新 pin inventory 再生
 
@@ -140,6 +140,7 @@ Exit Criteria:
 - Phase 1（通道设计裁决）: 五类通道 named decision 全部落盘——xlang/`.xrun` 维持 channel-gap 冻结形态（真实探针：quarkus `run` exit 0/stdout 0 字节/`-o` 不建目录，未编造求值 case）；XT 新建 `dsl:xt` 契约草案、XPath 经 xpl.render 间接钉住并显式登记；XLib 三分支裁决；orm/api-model/xbiz 首 batch 全走 `[FAIL]+unknown-model-file-type` 冻结形态，xbiz 不新建契约（api-model 契约 + 本计划唯一承载）。契约草案落 Nop 侧 `feat/nop-compat-migration` worktree（5 路径未提交）；人类批准阻塞点登记 `docs/issues/ISS-0054-nop-reference-channel-extensions-human-approval.md`；日志落 `docs/logs/2026/12-30.md`。
 - dispatch audit #audit-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-c58d21ea to parity-wi4-phase1-auditor
 - accepted #audit-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-c58d21ea: Phase 1 closure audit PASS by parity-wi4-phase1-auditor（独立子代理，冷启动，与起草/评审/执行互异）——checkbox 真实性、Nop worktree 恰 5 路径、5 份草案与计划/issue 三方一致、ISS-0054 合规、诚实性（无假通过/无越界声明）、关键探针由审计者对 master jar 复跑重现、守卫全绿、镜像零触碰全部独立复证；2 minor（探针临时目录已清理、status=active 为执行中正常态）不阻塞。
+- Phase 2（Nop 侧语料扩容）: parity-wi4-phase2-executor（独立子代理，冷启动）2026-12-30 完成——契约冻结（5 份 draft→frozen，xt.md 注册 dsl:xt，14→15；`xbiz.validate` action 定名执行期裁决）+ 12 个新 active case（220→232）+ SemVer 1.0.0→1.1.0（digest `9d7f2fe7…`）+ VERSION-DIFF manifest；Nop worktree 提交 f26c21bd42、814066199f；tag `nop-compat-v1.1.0` 留待 Phase 3 后锚定。独立语义审核：parity-wi4-record-reviewer（冷启动，≠执行者）PASS——12/12 staging↔frozen 字节恒等、纯加法 diff 证成、validate-suite 自跑一致、抽 2 case 端到端重录字节恒等（receipt 见 Phase 2 record 条目）。
 
 ## Independence Record
 
