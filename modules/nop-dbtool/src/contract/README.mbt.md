@@ -30,6 +30,26 @@ exit_code_for / merge_exit / validate_exit_code。
   （fail-closed DELTA 投影——上游无对应命令面；oracle proper = 接受面）。
 - `cli_dbtool_commands` / `cli_db_migration_subcommands` / `cli_exit_code_for`
   等：CLI 命令词逐字投影 + 退出码 wire（排除 CliDiffCommand/export/import）。
+- `matrix.mbt`（WI5，INV-CM1~CM6）：real-db 兼容矩阵 + 逐方言 live-schema
+  对照证据形——12 方言行（WI5 清单；`mysql5.7` 双登记按 WI1 并入 mysql 行；
+  postgis/h2gis 标注 geo-support mixin 组合事实）× 7 维
+  （connection/transaction/pool/tls/schema/ddl/migration）= 84 格逐格显式
+  登记；11 非 H2 方言全 7 维 = 77 格 `not-run(host-unavailable)`（词面与
+  WI3 INV-MH3 `migrate_channel_status` 一致），H2 = 5 可验证维
+  `run(h2-channel)` + pool/tls 2 宿主边界行；方言/维越界 = fail-closed
+  响亮 DbToolError。上游锚（pin `5b0e96ca`）：
+  `nop-dao/.../dao/dialect/{h2,postgresql,mysql,mariadb,oracle,mssql,db2,
+  duckdb,tdengine,postgis,h2gis}.dialect.xml` 逐文件实名 + `dialect.register-model.xml`
+  + `DialectManager.java` L90–114 selector 链（productName → 方言；
+  无匹配 `ERR_DAO_NO_DIALECT_FOR_DATASOURCE` 响亮 = `dialect_for_product`）。
+  `live_schema_evidence_shape` = 已交付 WI2 DDL faces（`@ddl.ddl_dialect_names`
+  封闭词表成员判定）声明面投影 + WI3 迁移 carrier wire——零 I/O；
+  `h2_offline_evidence_chain` = `migration/channel.mbt` `migrate_h2_chain_steps`
+  决策面纯逻辑延展（不新增真实连接、不冒充 H2 引擎；真实 H2 执行 =
+  parity WI7 live CI 载体）；`host_boundary_rows` = TLS/连接池/OAuth 形
+  宿主行（上游无兼容契约声明，owner §4.3）。
 
-测试：11 test 块（契约向量族：输出形快照/过滤形/响亮形/降级形/拒绝形/remap/
-命令词/退出码 wire）。
+测试：20 test 块（契约向量族：输出形快照/过滤形/响亮形/降级形/拒绝形/remap/
+命令词/退出码 wire；WI5 矩阵族：计数冻结 12/7/84/77/5+2、84 格显式登记、
+not-run 词面一致性、越界 fail-closed、方言行注记、证据形投影、选择链
+fail-loud、宿主边界行、H2 离线形链）。
