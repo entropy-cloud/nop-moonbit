@@ -76,6 +76,8 @@ pub fn[T] with_transaction(conn : Connection, f : (Txn) -> T raise) -> T raise {
 
 MoonBit 侧事务语义面落位 `modules/nop-dao/src/txn`：`TxTemplate::run_in_transaction` 承载 `ITransactionTemplate` 缺省 REQUIRED 传播、REQUIRES_NEW 挂起/恢复与组子事务 Join、`run_without_transaction`、`TransactionListener` afterCommit/afterRollback 事件序、`@Tx`/mutation 默认事务/服务级拦截投影、`@SingleSession` 方法域 session 复用与读写分离只读路由 fail-safe（PRIMARY/UNSET→写库、副本冷却/半开恢复）——事务边界 = 宿主注入闭包（`TxResource`），事件序可观察断言；物理连接与 commit/rollback 执行仍属宿主。
 
+MoonBit 侧多租户/逻辑删除/分片运行时面落位 `modules/nop-dao/src/tenant`、`src/logical_delete`、`src/shard`：租户面承载 `ContextProvider.currentTenantId()` 注入 trait（`TenantProvider`）、persist 前空租户填上下文与跨租户 fail-closed 保护（`EntityPersisterImpl` L447-467/L652-661 投影）、SQL 侧 tenant eq 自动过滤注入（GenSqlHelper 投影，注入可观察）、临时切换全路径恢复与 `orm_disableTenantFilter` 跳过位、`DEFAULT_TENANT_ID="0"` 缺省位、session 一级缓存按 tenantId 分桶与 VFS 资源租户隔离声明；逻辑删除面承载 onSave 删除标志/版本自动初始化、删除转 UPDATE（flag=1 + `newDeleteVersion`，同列仅写版本）、查询自动补 `flag = 0` 过滤与 `orm_disableLogicalDelete`/`compileSql(disableLogicalDelete)` 绕过位；分片面承载 `MissingShardPolicy` 四值闭集（缺分片键 FAIL 抛 `ERR_ORM_SHARD_CONDITION_MISSING` fail-fast）、selector/`ForcedShardSelector`/fanout 归并投影并 wire 消费 db-schema 已交付的 `shardTableName ?? tableName` N 表展开面——租户上下文源/版本源/物理路由均为宿主注入闭包；EQL 编译期默认过滤与分片标记注入归 orm-eql 载体。
+
 （`Connection`/`Txn` 是 FFI 外部类型；不能假设 MoonBit 能直接开数据库连接。片段已在独立 probe 中通过 `moon check --deny-warn` 的语法检查。）
 
 ## 4. 实体、DTO 与权限
