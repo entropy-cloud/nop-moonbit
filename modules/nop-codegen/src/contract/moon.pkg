@@ -1,0 +1,10 @@
+import {
+  "entropy-cloud/nop-biz-model/bizmodel" @biz,
+  "entropy-cloud/nop-codegen/gen",
+  "entropy-cloud/nop-codegen/render",
+  "entropy-cloud/nop-codegen/task",
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-orm-model/ddl",
+  "entropy-cloud/nop-orm-model/model" @mdl,
+  "entropy-cloud/nop-rpc-model/model" @rpc,
+} for "test"

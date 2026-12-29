@@ -128,6 +128,26 @@ pub struct Column {
 }
 ```
 
+## 6b. 移植落位：codegen 模块面与外部生成物契约
+
+MoonBit 侧承载（`modules/nop-codegen`）：
+
+- `task`：生成编排契约（`OutputTarget` 写出点 / `TemplateLoader` 装载 /
+  `GenTask` targetRootPath + content cache + forceOverride / `generate`
+  编排）——对齐上游 `XCodeGenerator extends TemplateFileGenerator` 四要素。
+- `render`：注入 `TemplateRenderer` 契约 + 内置 `MinimalRenderer` 降级缺省
+  （XPL 到来前的模板执行点，换装点在渲染器）。
+- `gen`：最小实体骨架生成器示例面（XNode 模型 → nop-xdefs schema 校验 →
+  渲染 → 编排写出）。
+- `contract`：八家族外部生成物契约向量（实体 `_gen` JavaBean 形、DAO
+  Mapper/`_dao.beans.xml` 形、xmeta 形 + `_` delta 伴生、xbiz、API、REST
+  crud、DDL 方言 create-sql 形、GraphQL 投影级形）。对账一律 projection-level
+  contract face：派生自已交付模型投影面（nop-orm-model/nop-rpc-model/
+  nop-biz-model）+ inventory 钉定摘要，`EXPECTED_*` 计数守卫 fail-closed +
+  篡改探针；不实时再生 Java 源码级产物。上游 GraphQL schema 无静态模板
+  （由 nop-graphql-core 运行时从 xmeta/xbiz 构建），故 GraphQL 家族只钉
+  投影派生形（操作分类 + 字段标量映射）。
+
 ## 7. AI 常见错误
 
 | 不要 | 要 |

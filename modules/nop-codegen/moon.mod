@@ -18,7 +18,10 @@ preferred_target = "wasm"
 source = "src"
 
 import {
+  "entropy-cloud/nop-biz-model@0.1.0",
   "entropy-cloud/nop-core@0.1.0",
+  "entropy-cloud/nop-orm-model@0.1.0",
+  "entropy-cloud/nop-rpc-model@0.1.0",
   "entropy-cloud/nop-serialization@0.1.0",
   "entropy-cloud/nop-validate@0.1.0",
   "entropy-cloud/nop-xdefs@0.1.0",

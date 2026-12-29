@@ -47,10 +47,28 @@ content cache / forceOverride / ITemplateLoader 四要素）；
   `task.generate` 编排写出 MoonBit struct 骨架文本（字段/props/new）；
   端到端测试含换装演示（stub renderer → 输出形随渲染器变化）。
 
+- `contract`（`entropy-cloud/nop-codegen/contract`）：WI5
+  （nop-model-compat 2026-12-29-9300）八家族外部生成物契约向量面——实体
+  （字段集/std-type 映射 + `_gen` JavaBean 可观察产出形）、DAO（Mapper 接口
+  face + `_dao.beans.xml` shape）、xmeta（静态 xmeta 生成 shape + `_` delta
+  伴生）、xbiz（wire nop-biz-model corpus 912 投影 + inventory sha256 逐位
+  守卫）、API（wire nop-rpc-model corpus 4 ApiModel 操作投影 + ApiSpiFace
+  模板落位面）、REST crud（`{Simple}Api.java` + Input/OutputBean shape）、
+  DDL（wire nop-orm-model 封闭方言词表 21 + 双方言 CREATE TABLE 形）、
+  GraphQL 形（投影级契约 face——上游 schema 无静态模板、由 nop-graphql-core
+  运行时从 xmeta/xbiz 构建，故只钉 xbiz action→Query/Mutation/内部注册分类
+  + 实体字段→GraphQL 标量映射派生形）。全家族契约 face 派生自已交付投影面 +
+  inventory 钉定摘要（`nop-builtin-models.json` 11008 items / asset-java 394
+  / pin `5b0e96ca…`），`EXPECTED_*` 冻结常量 fail-closed 计数守卫 + 篡改探针
+  （digest 不符即红 + 模板缺失/越级路径 fail-closed）；零实时再生 Java 源码级
+  产物，suite 零触碰。
+
 依赖方向：`task` → `render` + nop-core（Value scope 域）；`render` →
 nop-core（Value）；`gen` → `task` + `render` + nop-serialization（XNode
 模型解析入口）+ nop-xdefs（schema 校验）+ nop-validate（collect-all）。
-四后端可用。
+`contract`（仅测试面）→ `gen` + `task` + `render` + nop-orm-model
+（model/ddl 投影）+ nop-rpc-model（ApiModel/SPI face + sha256 守卫）+
+nop-biz-model（xbiz corpus/投影）+ nop-core（Value scope 域）。四后端可用。
 
 ## 保真/降级表（上游 codegen 面逐项 owner 归属）
 
@@ -71,6 +89,7 @@ nop-core（Value）；`gen` → `task` + `render` + nop-serialization（XNode
 | 空文件自动删除/autoFormat/normalizeText | `renderTemplate` removeEmpty + json/xml 格式化面 | **不落**——文本后处理族 = 宿主面（渲染器换装后随 XPL 面评估） | ⬇ Deferred |
 | vue/XplToVueTransformer、AntlrParserConfig、CodeGenTracer、initializer 装配 | `vue/`、`antlr/`、`task/CodeGenTracer`、`initialize/` | **不落**——各 owner 对接面（xpl/vue/宿主运行时） | ⬇ Deferred/宿主降级 |
 | gen 示例（模型→骨架） | 上游 orm/api 模型经 xgen 模板产 Java 骨架（guide §5「模型→MoonBit 代码生成器骨架」） | `gen` 最小实体骨架：XNode 模型 + nop-xdefs 校验 + 渲染 → MoonBit struct 骨架（最小落地证明 task/render 契约可用） | ✅ 最小落地（示例面） |
+| 外部生成物契约对账（八家族） | `XCodeGenerator` + per-family `.xgen` 模板（orm-entity `_gen`/DAO Mapper+`_dao.beans.xml`/xmeta/xbiz/api/crud-api/DDL `DdlSqlCreator`+deploy-sql；GraphQL schema 无静态模板=运行时构建） | `contract` 契约向量：投影级 contract face（自持 fixture 模板经 `task.generate` 产出形断言 + wire nop-orm-model/nop-rpc-model/nop-biz-model 已交付投影 + inventory 钉定摘要 + `EXPECTED_*` fail-closed + 篡改探针）；不实时再生 Java 源码级产物 | ✅ WI5 契约 face（2026-12-29-9300） |
 
 ## 教义核查清单（复审用）
 
