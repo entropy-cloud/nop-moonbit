@@ -29,4 +29,4 @@ links:
 2. `nop-kernel-cli` pom 注册 orm/xbiz 模型类型（加 nop-orm / nop-biz 依赖）→ 解锁 `dsl:orm`/`dsl:api-model` 的 `[OK]` validate case 形态。
 3. （关联，非本 issue 主张）Nop 侧 SemVer 升版/tag 发布批准由 parity-wi4 计划 Phase 1 人类批准占位点（`<approver>` / `<approval-record-path>`）承载，不在此重复登记。
 
-批准人 / 批准方式：未指定（占位）。未批准前 carrier 维持现状：channel-gap 冻结 case 形态，本 issue 保持 `open`；获批后在批准记录落盘路径回填并转 `exited`。
+批准人 / 批准方式（2026-12-30 更新）：第 3 关联项（SemVer 升版/tag 发布）已由仓库所有者在协调会话中显式批准——批准 `feat/nop-compat-migration` worktree 内 nop-compat suite 纯加法 minor 升版 `1.0.0 → 1.1.0` 与 tag `nop-compat-v1.1.0` 锚定；批准记录回填于 `docs/plans/nop-parity-acceptance/2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan.md` Phase 1 人类批准占位点。第 1、2 项（Nop 参考实现代码变更）**仍未批准**，本 issue 对这两项保持 `open`；对应通道维持 channel-gap 冻结形态。
