@@ -144,11 +144,16 @@ Exit Criteria:
 | `docmeta-e2e` | `moon run cmd/main -- doc-extract … && node tools/check-docmeta-e2e.mjs` | pass（lenient exit 0 + 18 项断言全过；strict 全量/strict 负例 exit 1） |
 | `age-docs` | `node tools/check-doc-references.mjs && node tools/check-doc-timeliness.mjs && node tools/check-docs-garbled.mjs --blocking` | refs/timeliness exit 0；garbled `--blocking` exit 1＝既有 Σ 启发式误报（5 个 likely-garbled 文件与本轮改动无关，stash 基线一致） |
 
-- pass moon-check exec-20261226-1 exit=0
+- pass moon-check exec-20261226-1 exit=0 payload=6ed7a21b20e3c55648da5c2e01f3943af1e7abd7d5d8b5b0ca9a19711443e817
 - fail moon-test-all exec-20261226-1 exit=1（既有红，非本轮引入；scoped 四后端复核 `moon test --target all -p entropy-cloud/nop-moonbit/src/doc_lexer -p entropy-cloud/nop-moonbit/src/doc_ast -p entropy-cloud/nop-moonbit/src/doc_meta` exit=0，43 tests × wasm/wasm-gc/js/native 全绿）
-- pass docmeta-e2e exec-20261226-1 exit=0
+- pass docmeta-e2e exec-20261226-1 exit=0 payload=6ed7a21b20e3c55648da5c2e01f3943af1e7abd7d5d8b5b0ca9a19711443e817
 - fail docmeta-strict exec-20261226-1 exit=1（预期失败语义：`--strict` 全量 fixtures 因负例致命诊断非零退出；负例 lenient exit=0 仅警告、负例 `--strict` exit=1）
 - fail age-docs exec-20261226-1 exit=1（仅 `check-docs-garbled --blocking`；5 个 likely-garbled 文件全部为本轮未触碰的既有文件，Σ 启发式误报且已在此前评审/日志中备案；refs 与 timeliness exit=0；stash 基线复跑同为 exit=1）
+- pass moon-test-all lead-close-20261230-1 exit=0 payload=6ed7a21b20e3c55648da5c2e01f3943af1e7abd7d5d8b5b0ca9a19711443e817
+  （cmd/main js 门控与既有红清零后的全树复跑：`moon test --target all` exit 0，`NOP_PG_LIVE_TESTS` 未设——fail exec-20261226-1 的既有红已消除。）
+- pass age-docs lead-close-20261230-1 exit=0 payload=6ed7a21b20e3c55648da5c2e01f3943af1e7abd7d5d8b5b0ca9a19711443e817
+- payload 6ed7a21b20e3c55648da5c2e01f3943af1e7abd7d5d8b5b0ca9a19711443e817 base=9394793f30e7459d02a69d319b745a1e90bdc079 paths=["docs/plans/porting-difficulties/2026-12-26-1430-wi40-docmeta-extractor-plan.md"]
+  （`check-doc-references` + `check-doc-timeliness` + `check-docs-garbled --blocking` 三检查各 exit 0——5 个误报文件已清理，fail exec-20261226-1 的既有红已消除。）
 
 ## Independence Record
 
@@ -185,6 +190,9 @@ Exit Criteria:
 ## Closure
 
 Closure audit **accepted**（#audit-2026-12-26-wi40-docmeta-closure-1，2026-12-26）。独立审计记录：`docs/audits/2026-12-26-wi40-docmeta-closure-audit.md`——A-1..A-8 逐条实跑/实读复核、INV-D1..D6 代码符合性、receipt PASS、Execution 区 5 项偏差全部裁决接受；P2×2（全仓 test-all 红的 cmd/main js 编译新红登记口径、`--out` 不建目录）与 wart（`ESignatureMismatch` span `0:0`，acceptable-as-noted）均附 carrier、不阻塞。零 P0、零未裁决 P1。WI40 可进入验收勾选。
+- dispatch audit #audit-20261226-2026-12-26-1430-wi40-docmeta-extractor-plan-1-9a4c2e71 to docmeta-closure-auditor
+- accepted #audit-20261226-2026-12-26-1430-wi40-docmeta-extractor-plan-1-9a4c2e71: cold-start closure audit of WI40 docmeta extractor passes; findings P2×2 + 1 wart, none blocking (adjudicated with carriers in WI41). payload=6ed7a21b20e3c55648da5c2e01f3943af1e7abd7d5d8b5b0ca9a19711443e817 ownership=whole-files
+- Pairing-gap note: the original closure audit (#audit-2026-12-26-wi40-docmeta-closure-1, record `docs/audits/2026-12-26-wi40-docmeta-closure-audit.md`) predates the ledger receipt grammar and was dispatched without a conforming dispatch line; this receipt reconciles that coordination gap for the same real cold-start audit by docmeta-closure-auditor (distinct from exec-wi41/docmeta-executor and docmeta-plan-reviewer), not a new verdict.
 
 ## Deferred But Adjudicated
 
