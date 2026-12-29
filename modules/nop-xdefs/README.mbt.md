@@ -59,10 +59,31 @@ WI1-WI12 先例（moon.work 第 19 member、suberror 错误面、INV/README/mbti
   case 资源结构上不可遮蔽）、`validate_channel.mbt`（validate 通道外部契约
   ——`ValidateResult{exit_code, files, summary}` 信封 + `[OK]/[FAIL]` 逐
   文件形 + 两类拒绝形（FormatError/UnknownBase）+ `unknown-model-file-type`
-  显式拒绝冻结 + 多文件混合投影）。
+  显式拒绝冻结 + 多文件混合投影）。 WI4 增量一面（`delta` 包，`entropy-cloud/nop-xdefs/delta`）：
+  `x:extends` 继承与 Delta 合并语义契约——`merge`（上游 DeltaMerger.java:45-101
+  八分支投影：defNode 无子节点 → 子节点隐式 MERGE_REPLACE :47-52、final 拒覆盖
+  :53-57 + for_prototype 豁免、REMOVE→x:abstract 置位、合并后 `x:override`
+  写回归并算子）+ `merged_override`（OverrideHelper.s_mapping 全表，结果 None →
+  ERR_XDSL_NOT_ALLOW_MERGE_BETWEEN_NODE 面）+ `resolve_extends`
+  （XDslExtender.java:202-247/272-283/303-310/411-436/475-483：csv `x:extends`、
+  `none` 忽略 defaultExtends、`super` → `super:{currentPath}`、同目录相对
+  绝对化（`_` 前缀相对 base）、子节点 extends 先处理、gen-extends 处理后
+  删除、post-extends 确定性末相）+ `delta_layer_path`/`resolve_delta_first_hit`
+  （`_delta/{layerId}/{原路径}` = ResourceHelper.buildDeltaPath:348 形 +
+  DeltaResourceStore:139-146 逐层 first-hit 声明面）+ `DeltaVfsLoader`
+  （WI2 ✓ LayeredVfs 挂载面接入——mounted-not-rebuilt，base/delta 层租户段
+  前缀化挂载便捷门面 + ERR_XDSL_NOT_FIND_SUPER_NODE loud 拒绝）+
+  `json_resolve_extends`/`json_clean_delta`（DeltaJsonLoader.java:38-90 +
+  JsonExtender.java:64-110：静态链 merge、相对→绝对、处理后 `x:override=replace`
+  标记、cleanDelta 去键）。失败形态裁决（Closed Adjudication ③）登记于
+  `src/delta/README.mbt.md` 分歧表：漏 `x:extends="super"` = 上游静默整文件
+  替换 → MoonBit 同接受 + 冻结契约测试（响亮化 = 登记面，不做运行时 loud
+  拒绝）；缺失 base = loud ERR_XDSL_NOT_FIND_SUPER_NODE 族对齐。
 
 依赖方向：`parse` → `model`；`check` → `model` + `parse` +
-`nop-serialization`（XNode）+ `nop-validate`（collect-all 面）；moon.mod 声明
+`nop-serialization`（XNode）+ `nop-validate`（collect-all 面）；`delta` →
+`model` + `parse` + `nop-serialization`（XNode）+ `nop-core`（Value，JSON 面）
++ `nop-vfs`（LayeredVfs 挂载接入）；moon.mod 声明
 nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-validate。
 四后端可用。
 

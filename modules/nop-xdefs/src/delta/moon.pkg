@@ -1,0 +1,8 @@
+import {
+  "entropy-cloud/nop-core/value",
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-vfs/path",
+  "entropy-cloud/nop-vfs/vfs",
+  "entropy-cloud/nop-xdefs/model",
+  "entropy-cloud/nop-xdefs/parse",
+}
