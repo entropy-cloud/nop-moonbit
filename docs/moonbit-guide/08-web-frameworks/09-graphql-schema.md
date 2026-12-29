@@ -128,3 +128,7 @@ W10 executor（`examples/web/graphql_exec/`）可直接消费的本包公开 API
 - `lex(src : String, errs : Array[ParseError]) -> Array[Tok]` 与 `Token`/`Tok` —— W10 通常不需要，供工具面（如 schema diff）使用。
 
 对接约定：W10 不应绕过 `parse()` 直接拼 `ParseOutcome`；错误上报按 `ParseError.pos` 映射回源码位置；AST 无 span，W10 如需定位辅助以 `pos` 为准。
+
+## 8. schema/introspection 投影子包（nop-api-compat WI1）
+
+根包文法面之上，子包 `src/schema/`（包 id `entropy-cloud/nop-graphql-schema/schema`）承载 schema 构建投影（`ObjMetaToGraphQLDefinition.toObjectDefinition` 语义：published/点分名/无类型面过滤、mandatory→NonNull、list→List、操作投影 `{bizObj}__{action}`）、`__schema`/`__type` 响应投影（`__Schema/__Type/__Field/__InputValue/__EnumValue/__Directive/__TypeKind` 面）、`CFG_GRAPHQL_SCHEMA_INTROSPECTION_ENABLED` 配置门禁（关→`nop.err.graphql.introspection-not-enabled`，开但未知 `__` 名→`nop.err.graphql.unknown-builtin-type`；分支序先 gate 后具名）、深度守卫 10、`__typename` 合成 FixedValueFetcher 常量面、五个 `GraphQLErrors` 错误字 literal 类型化拒绝面，以及显式 `excluded_types`/`excluded_fields` 规则的可见性裁剪声明面（published/点分名/无类型面/条件装载分支在 build/introspect 面承载——上游无独立 trim 面）。§4 的文法白名单/排除清单是本子包 schema 拒绝分族（union 定义排除、directives 恒空、subscription 根恒 None）的声明源。证据向量 14 test 块按 nop-compat suite graphql:Query 8 case 的 json-pointer 形状断言组织；introspection 进入请求执行管线的接线随 nop-api-compat WI2。

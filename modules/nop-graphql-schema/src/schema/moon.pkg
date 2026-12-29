@@ -1,0 +1,10 @@
+// WI1 (nop-api-compat): GraphQL schema build / introspection projection subpackage.
+// Upstream anchors (pin 5b0e96ca2489, nop-graphql-core): ObjMetaToGraphQLDefinition
+// (toObjectDefinition), BuiltinSchemaLoader, schema/introspection/__* family,
+// GraphQLEngine CFG_GRAPHQL_SCHEMA_INTROSPECTION_ENABLED gate.
+// Reuses the root package AST type wrappers (zero lexer/parser redo); JSON face via
+// moonbitlang/core only — no I/O, no mooncakes dependency (module plan discipline).
+import {
+  "entropy-cloud/nop-graphql-schema" @gsdl,
+  "moonbitlang/core/json",
+}
