@@ -76,6 +76,7 @@
 | xmeta 字段可见性 | `fn visible_fields(meta, user) -> Set[String]` |
 | GraphQL 执行器 | 解析 + AST + 执行器（可移植） |
 | `xbiz.xdef` BizModel 模型面 | `modules/nop-biz-model`（BizModel/BizActionModel/BizLoaderModel 结构/语义投影：必需/缺省/唯一面 + auth 声明面 + bo: 内置动作声明面 + GraphQL 操作投影（内部 action 注册不投影）+ `x:extends` wire-only 解析；inventory `xbiz` family 912/912 闭包守卫 `nop-compat/tools/check-xbiz-closure.mjs`；运行时执行/auth 强制=service-runtime WI2/WI4 边界，本 module 只投影模型契约） |
+| BizModel 执行语义（注解分族/标准方法重名约束/1–5 参数与 `@RequestBean`/返回形/`@BizLoader`/`bo:` 动作/`{bizObj}__{method}` operationName/`@query:` 取数前缀/BizObject 三态注册解析序/统一后处理/xmeta selection 裁剪与 dict `_label`） | `modules/nop-biz` `src/bizsem/`（执行语义契约投影；注解分族=显式 `SemKind` 注册表 + 可观察 face；三态解析序/xmeta 路径序经 `SemEnv` 注入 trait，VFS/DataLoader=宿主；auth 只投影声明面，数据权限 enforcement=service-runtime WI4；传输层/页面模板层不做） |
 
 ## 7. 可移植性结论
 
