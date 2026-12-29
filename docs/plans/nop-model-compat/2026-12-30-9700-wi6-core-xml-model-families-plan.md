@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: M2-WI6
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, age-docs, plan-check]
@@ -59,7 +59,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 Targets: `nop-compat/runner/`（或沿 WI4 先例的证据承载模块，执行时按 codebase-map 定位）、`docs/architecture/nop-compatibility-work-slicing.md`（如证据形态与 §2.1 出现偏差需回写）、本计划
 Skill: `nop-git`
 
-- [ ] Decision: view 947 与 xml-model 582 两族的加载/校验能力落位模块与 harness 形态钉死（沿 WI4 xbiz 全量 harness 先例：全量遍历可检出 src 项 + inventory `sha256` 对账 + `EXPECTED_VIEW_COUNT=947` / `EXPECTED_XML_MODEL_COUNT=582` fail-closed 计数守卫 + 缺文件/哈希不符探针），记入计划正文或 owner doc。
+- [ ] Decision: view 947 与 xml-model 582 两族的加载/校验能力落位模块与 harness 形态钉死（沿 WI4 xbiz 全量 harness 先例：全量遍历可检出 src 项 + inventory `sha256` 对账 + `EXPECTED_VIEW_COUNT=947` / `EXPECTED_XML_MODEL_COUNT=582` fail-closed 计数守卫 + 缺文件/哈希不符探针），记入计划正文或 owner doc。**落位钉死时必须同步回填 Infrastructure 表 `moon-test-member` / `moon-info` 两行的实际 member 路径（评审 round-1 P2-1 义务：这些 verify key 不得保持占位进入使用）。**
 - [ ] Add: view 族 474 个可检出 src 项逐文件加载/校验向量，构建副本（473，`target/`+`_tmp` 路径段）按 WI1/parity WI3 裁决口径登记 carrier、不做加载断言。
 - [ ] Add: xml-model 族 291 个可检出 src 项逐文件加载/校验向量（src=build 完全一致，全量断言无豁免）。
 - [ ] Proof: 两族全量测试绿 + 计数守卫/探针红路实测（计数漂移、删文件、哈希不符各至少一次负例）；`moon-test-all` / `moon-check` / `moon-check-all` / `moon-fmt` exit 0。
@@ -124,7 +124,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审回执于评审接受时按 ledger 语法落位：dispatch 行 → `- <date>：iteration N，共识 <verdict> #review-<id>` 行；本节现为占位，不预写格式行）
+- dispatch review #review-20261230-2026-12-30-9700-wi6-core-xml-model-families-plan-1-8f3c04b9 to model-wi6-plan-reviewer
+- 2026-12-30：iteration 1，共识 pass #review-20261230-2026-12-30-9700-wi6-core-xml-model-families-plan-1-8f3c04b9
+  （冷启动独立评审：§2.1 切片一致性逐字核对通过（四族计数 947/358/1028/582=2915、4-phase 骨架、owner 边界原文携带）；inventory 与 runner 处置表四族行、守卫工具实存、WI4 xbiz harness 先例落位（modules/nop-biz-model + check-xbiz-closure.mjs）、suite 镜像只读非目标、roadmap 覆盖与非吸收、receipt 区占位规范全部独立复证。findings：P2-1 `moon-test-member`/`moon-info` 占位须在 Phase 1 落位钉死时同步回填实际 member 路径（已采纳：写入 Phase 1 Decision 项义务）；P2-2 「按需」措辞偏软（非阻塞，Exit Criteria 已有「或注明无新决策」可验证出口）；minor 工作树尚未创建（激活前正常，dispatch 时创建）。无 P0/P1。）
 
 ## Verification
 
