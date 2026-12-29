@@ -74,19 +74,19 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 Targets: Nop 侧 `nop-compat-suite/.../suite/drivers/dsl/*.md`（契约修订草案）、本仓 owner doc（如需）、`docs/issues/`（人类裁决项）、本计划
 Skill: `nop-grillme`（裁决评审按需）
 
-- [ ] Decision: 逐通道裁决并落 named decision（每项含证据探针 + 采纳/拒绝 + 残余风险）：
-  - `dsl:xlang` / `.xrun` 可观测输出：裁决 quarkus `nop-cli run` 是否存在/可新增确定性外部产物通道（如 `-o outputDir` 产物、结构化 stdout 信封）；「有通道」→ 修订 `drivers/dsl/xlang.md` §c 为可执行 action 词汇；「无通道且本 WI 不改 Nop cli」→ 按既有 WI10 先例落 channel-gap 冻结 case（错误形态 + 显式标注），**禁止编造求值 case**（owner §6）。默认裁决（Coordinator ruling 1）：不改 Nop cli → channel-gap 冻结 case；求值通道另立 WI/issue 待人类批准。
-  - XT/XPath：确认外部可见面（xt 模板渲染输出 / xpath 求值宿主）与 feature 键位（新 `dsl:xt` 契约 or 并入既有契约），无通道则显式缺口登记 carrier，不留模糊。
-  - XLib impl 业务模型注册通道：裁决 `xlib` impl 注册在哪个外部界面可观测（boot 后行为投影 / 注册拒绝错误形态），落契约分支与 case 形态。
-  - `dsl:orm` / `dsl:api-model` / `dsl:xbiz`：裁决首批 case 形态——channel-gap 冻结形态（`[FAIL]`+`unknown-model-file-type`，orm/xbiz 同批三文件先例）与/或 kernel-cli 注册 orm/xbiz 模型类型后的 `[OK]` validate 形态（若走注册路线，Nop 侧 kernel-cli 变更先经人类批准）；xbiz 需求单逐项落新契约+case 或显式缺口登记唯一 carrier。
-- [ ] Decision: 人类批准占位点【**ask-first 保护，见下**】——Nop 侧 SemVer 升版/发布与任何 Nop 参考实现代码变更的批准人、批准方式在此登记（占位：`<approver>` / `<approval-record-path>`；未获批准前 Phase 2 的版本升版与 tag 步骤阻塞，不猜测推进）。
-- [ ] Add: 人类裁决项（如无既有 owner doc 覆盖）落 `docs/issues/` issue record（ISS 编号），有 owner doc 覆盖的裁决直接落 Nop 侧 driver 契约草案。
-- [ ] Proof: 每项裁决有只读探针实测证据（复用 recorder cli/http driver 或直接命令），裁决文本落盘（契约文件或 issue），无仅存 chat 的决定。
+- [x] Decision: 逐通道裁决并落 named decision（每项含证据探针 + 采纳/拒绝 + 残余风险）：
+  - `dsl:xlang` / `.xrun` 可观测输出：裁决 quarkus `nop-cli run` 是否存在/可新增确定性外部产物通道（如 `-o outputDir` 产物、结构化 stdout 信封）；「有通道」→ 修订 `drivers/dsl/xlang.md` §c 为可执行 action 词汇；「无通道且本 WI 不改 Nop cli」→ 按既有 WI10 先例落 channel-gap 冻结 case（错误形态 + 显式标注），**禁止编造求值 case**（owner §6）。默认裁决（Coordinator ruling 1）：不改 Nop cli → channel-gap 冻结 case；求值通道另立 WI/issue 待人类批准。**裁决=采纳默认：channel-gap 冻结形态**（2026-12-30 复测：canonical `.xrun` `return 2+3` → exit 0/stdout 0 字节/`-o` 不落产物；未定义函数 → `nop.err.xlang.exec.scope-var-is-undefined`；与 WI10 一致）。落盘：Nop 侧 `drivers/dsl/xlang.md` 修订草案（uncommitted，Phase 2 冻结）+ ISS-0054。残余风险：未来通道出现时既有错误形态 case 如实 fail 触发重审。
+  - XT/XPath：确认外部可见面（xt 模板渲染输出 / xpath 求值宿主）与 feature 键位（新 `dsl:xt` 契约 or 并入既有契约），无通道则显式缺口登记 carrier，不留模糊。**裁决=新建 `dsl:xt` 契约（xt.validate，xdsl.validate 同通道词汇）**：xt 模型类型已注册（`xt.register-model.xml`，fileType `xt.xml`），2026-12-30 实测上游两例 `*.xt.xml` validate 全 `[OK]`；**XPath 不另立契约**（无独立外部通道），其求值语义经既有 `xpl.render` 产物字节间接钉住（显式登记非静默遗漏）。落盘：Nop 侧新增 `drivers/dsl/xt.md` 契约草案。残余风险：上游 xt 语料仅 xlang 测试资源，Phase 2 语料选取需逐项审核代表性。
+  - XLib impl 业务模型注册通道：裁决 `xlib` impl 注册在哪个外部界面可观测（boot 后行为投影 / 注册拒绝错误形态），落契约分支与 case 形态。**裁决=三分支：xlib 载体加载经 `xdsl.validate`（`[OK]` + 非法形态确定性错误码，2026-12-30 实测 `node-unexpected-tag-name`/`attr-not-allowed`）；函数语义/未注册拒绝经 `xpl.render`（未定义函数 → `scope-var-is-undefined`，2026-12-30 实测）；boot 后运行时投影归 http/graphql 面（WI5/WI7），本契约不覆盖**。case 形态取前两支，不新增第三通道。落盘：Nop 侧 `drivers/dsl/xdsl.md` 修订草案。
+  - `dsl:orm` / `dsl:api-model` / `dsl:xbiz`：裁决首批 case 形态——channel-gap 冻结形态（`[FAIL]`+`unknown-model-file-type`，orm/xbiz 同批三文件先例）与/或 kernel-cli 注册 orm/xbiz 模型类型后的 `[OK]` validate 形态（若走注册路线，Nop 侧 kernel-cli 变更先经人类批准）；xbiz 需求单逐项落新契约+case 或显式缺口登记唯一 carrier。**裁决=首批形态 channel-gap 冻结**（2026-12-30 复测 `orm.xml`/`xbiz` 均 `[FAIL]`+`unknown-model-file-type`，与 WI11 一致；`[OK]` 形态阻塞于 kernel-cli 注册的人类批准=ISS-0054）；**xbiz 不新建独立 `dsl:xbiz` 契约**——外部可见面已由 `dsl:api-model` 完整承载（cli channel-gap 形态 + graphql/http 投影 case），独立契约为双源重复；需求单逐项落 api-model 名下 case，唯一 carrier=dsl:api-model 契约 + 本计划。落盘：Nop 侧 `drivers/dsl/orm.md`、`drivers/dsl/api-model.md` 修订草案。
+- [x] Decision: 人类批准占位点【**ask-first 保护，见下**】——Nop 侧 SemVer 升版/发布与任何 Nop 参考实现代码变更的批准人、批准方式在此登记（占位：`<approver>` / `<approval-record-path>`；未获批准前 Phase 2 的版本升版与 tag 步骤阻塞，不猜测推进）。**登记完成：占位保持 `<approver>` / `<approval-record-path>` 未回填；Nop 参考实现代码变更批准项已落 ISS-0054（open）；SemVer/publish 批准未获——Phase 2 版本步与 tag 明示阻塞（Deferred But Adjudicated 段裁决=whole plan hold，批准是唯一重开事件）。**
+- [x] Add: 人类裁决项（如无既有 owner doc 覆盖）落 `docs/issues/` issue record（ISS 编号），有 owner doc 覆盖的裁决直接落 Nop 侧 driver 契约草案。**落 ISS-0054（`docs/issues/ISS-0054-nop-reference-channel-extensions-human-approval.md`，open，severity major）：Nop 参考实现通道扩展三项批准点；其余四项通道裁决均有契约/owner 覆盖，落 Nop 侧契约草案（xlang.md/xt.md/xdsl.md/orm.md/api-model.md，uncommitted）。**
+- [x] Proof: 每项裁决有只读探针实测证据（复用 recorder cli/http driver 或直接命令），裁决文本落盘（契约文件或 issue），无仅存 chat 的决定。**探针 2026-12-30 实跑（oracle jar `nop-kernel-cli-2.0.0-SNAPSHOT.jar` + quarkus `nop-cli-2.0.0-BETA.1.jar`，均复用 nop-entropy-master 现有构建产物，零重建零源改；临时输入/输出全部在 `/tmp/wi4-probe/`）：子命令表、`.xrun` run×4（成功/`-o`/错误形态）、validate×7（xrun/orm/xbiz/xlib×3 形态/xt.xml×2）、gen 渲染×8（含未定义函数错误形态）；探针摘要与观察值已写入契约草案 §b/§a 与 ISS-0054 evidence。**
 
 Exit Criteria:
 
-- [ ] 五类通道（xlang/.xrun、XT/XPath、XLib impl 注册、orm/api-model/xbiz）均有 named decision + 落盘载体（契约草案/issue），通道边界与 case 形态无歧义；人类批准占位点已登记，SemVer/publish 阻塞面明示。
-- [ ] `docs/logs/2026/` 按决策落地记录（worktree 规则适用时用 `12-30-nop-parity-acceptance.md`）。
+- [x] 五类通道（xlang/.xrun、XT/XPath、XLib impl 注册、orm/api-model/xbiz）均有 named decision + 落盘载体（契约草案/issue），通道边界与 case 形态无歧义；人类批准占位点已登记，SemVer/publish 阻塞面明示。
+- [x] `docs/logs/2026/` 按决策落地记录（worktree 规则适用时用 `12-30-nop-parity-acceptance.md`）。（本 Phase 的本仓编辑发生在主 checkout（无 nop-parity-acceptance 专用 worktree），并行 worktree 规则不触发；按主仓 `docs/logs/2026/12-30.md` 落记录。）
 
 ## Phase 2 — Nop 侧语料扩容：driver 契约冻结 + active cases record/审核 + SemVer 升版
 
@@ -136,7 +136,10 @@ Exit Criteria:
 
 ## Execution
 
-- Executor: <coordinator-dispatched-executor-session-id>
+- Executor: parity-wi4-executor（独立子代理，冷启动，2026-12-30）
+- Phase 1（通道设计裁决）: 五类通道 named decision 全部落盘——xlang/`.xrun` 维持 channel-gap 冻结形态（真实探针：quarkus `run` exit 0/stdout 0 字节/`-o` 不建目录，未编造求值 case）；XT 新建 `dsl:xt` 契约草案、XPath 经 xpl.render 间接钉住并显式登记；XLib 三分支裁决；orm/api-model/xbiz 首 batch 全走 `[FAIL]+unknown-model-file-type` 冻结形态，xbiz 不新建契约（api-model 契约 + 本计划唯一承载）。契约草案落 Nop 侧 `feat/nop-compat-migration` worktree（5 路径未提交）；人类批准阻塞点登记 `docs/issues/ISS-0054-nop-reference-channel-extensions-human-approval.md`；日志落 `docs/logs/2026/12-30.md`。
+- dispatch audit #audit-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-c58d21ea to parity-wi4-phase1-auditor
+- accepted #audit-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-c58d21ea: Phase 1 closure audit PASS by parity-wi4-phase1-auditor（独立子代理，冷启动，与起草/评审/执行互异）——checkbox 真实性、Nop worktree 恰 5 路径、5 份草案与计划/issue 三方一致、ISS-0054 合规、诚实性（无假通过/无越界声明）、关键探针由审计者对 master jar 复跑重现、守卫全绿、镜像零触碰全部独立复证；2 minor（探针临时目录已清理、status=active 为执行中正常态）不阻塞。
 
 ## Independence Record
 
