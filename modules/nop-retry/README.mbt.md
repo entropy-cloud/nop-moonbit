@@ -59,3 +59,5 @@ Throwable→错误三元组落账投影）。
   - `_NopRetryPolicy.java`（PROP 字段梯，:45-78）；`_NopRetryDaoConstants.java`（BACKOFF_STRATEGY 常量）
   - `RetryEngineImpl.java`（calculateNextTriggerTime :988-1007；handleExecutionFailure :852-871；isImmediateRetryPhase :513-521；deadline :490-495/:838）
   - dao/service/web/app/codegen/scanner/store/dead-letter/callback = 宿主或后续（降级表）
+- `src/policy/input.mbt`（WI3 切片 3，INV-R6）：`NopRetryPolicyInputBean` PROP 梯闭集投影 `RetryPolicyInput`（可空面 + `RetryPolicyInput::empty` CRUD 新建入参）+ `policy_from_input`（None → default_policy 缺省；backoff_strategy dao 码闭集 1/2，非法码 EBadConfig fail-loud）。
+- `src/exec/deadline_wbtest.mbt`（INV-R7，5 块）：deadline 总限集成（未耗尽前越限 → DeadlineExceeded 携末次错误、deadline=0 缺省关闭走满耗尽、耗尽判定先于 deadline）、bean 驱动即时相内触发 deadline、bean 缺省/码闭集/非法码面。测试桩 = 注入 clock/RNG 闭包（INV-E1 同形）。

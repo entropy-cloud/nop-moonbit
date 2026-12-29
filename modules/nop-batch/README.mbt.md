@@ -90,3 +90,4 @@ registered deviation；module map §6.5 行交付时已订正）。
 
 - `src/shard`：range 切分两种（INV-S1）。
 - `src/chk`：chunk 循环/checkpoint 状态机/断点续传投影（INV-C1~C6）。
+- `src/chk/resume_wbtest.mbt`（WI3 切片 3，INV-C6 断言补强，4 块）：失败后 resume 计数回填 + 失败 chunk at-least-once 重放（重跑累计计数断言）、resume 启动闸三拒绝（KILLED/COMPLETED/RUNNING+活租约 start_gate 直驱）与旁路放行、无持久行 fail-loud + worker 换乘、should_rebuild_output 严格 >0 边界。

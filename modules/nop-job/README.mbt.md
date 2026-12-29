@@ -77,3 +77,4 @@ maxExecutionCount/maxFailedCount 上限、pauseCalendars 暂停、onceTask
 
 deps：nop-core（workspace 前置，moon.mod 声明；cron/exec 纯算法包无
 mooncakes 子包消费——闭裁决 (f)）。
+- `src/cron/anchor.mbt`（WI3 切片 3，INV-J2）：AnchorRepeatTrigger 锚点周期过滤装饰器投影——构造期 Guard（every<1 / unit 非 day|week / anchorDate 非 ISO 全 fail-fast）、matchesAnchor（day 整日差 mod every / week floor(整日差/7) mod every，锚点日前永不触发）、anchor_next 扫描过滤（MAX_SCAN=36600 → -1 终止约定）；内层触发器 = 注入闭包，时刻口径 = epoch 秒（本包同前）。测试：`src/cron/anchor_wbtest.mbt`（6 块，含 RP-04 day/week 判别向量）。

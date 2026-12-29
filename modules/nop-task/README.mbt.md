@@ -89,3 +89,8 @@ enum + transition 守卫。
 | REST/治理界面（nop-task-web/service/app） | 不投影 | 宿主 |
 | XML/xdef 解析与 codegen（task.xdef） | 直接构造模型 struct | 宿主或后续 WI |
 | retry/throttle/rateLimit 装饰器运行时（RetryTaskStepWrapper） | 不投影（纯策略面可后续 WI 携带） | 宿主 |
+
+## WI3 增补面（fork/fork-n/parallel + 步骤包装，2026-12-29）
+
+- `src/exec/fork.mbt`（INV-F1~F7，上游锚 `step/{AbstractForkTaskStep,ForkTaskStep,ForkNTaskStep,ParallelTaskStep,TimeoutTaskStepWrapper,RateLimitTaskStepWrapper,ThrottleTaskStepWrapper,TryTaskStepWrapper}.java` + `AsyncJoinType.java`）：fork/parallel 聚合核心（join 四值闭集 anySuccess/anyFailure/allComplete/allSuccess；挂起传播；提前返回未完成分支补取消占位；fork 键 1..n、parallel 键 stepName）、forkN count 运行期上界守卫（CFG_TASK_STEP_MAX_FORK_COUNT 默认 1000，count<=0 空 fork no-op）、超时/限流/节流/try 四包装投影（真实调度/时钟/限流器/信号量 = 注入闭包，并发属宿主）。
+- 测试：`src/exec/fork_wbtest.mbt`（12 块）。

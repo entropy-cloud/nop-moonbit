@@ -85,3 +85,4 @@ app 1/codegen 1/integration 1/meta 0）可移植面为 nop-tcc-core impl 的
   （INV-E4）、`end_async` 优先级路由 + `do_cancel`/`do_confirm` 互斥
   守卫（INV-E5）、批量驱动 + 保守聚合（INV-E6）、`write_with_retry`
   ≤3（INV-E8）、`TccRegistry`（INV-E9）。
+- `src/exec/cancel.mbt`（WI3 切片 2，INV-C10）：cancel 失败路径幂等守卫——`cancel_repeat_decision` 16 态 + null 全闭集决策表（ReDrive={TRYING,TRY_SUCCESS,TRY_UNKNOWN,CANCELLING,CANCEL_FAILED,BEFORE_TIMEOUT,TIMEOUT_FAILED}；BIZ_CANCEL_FAILED → NoBizRetry 终态不可重驱；其余 NoOpDone 含已补偿幂等跳过）、`recover_cancel` cancel 失败族恢复重驱动闭集入口（闭集外相位守卫拒绝）、`cancel_all_idempotent` 按决策表驱动的幂等 cancel-all（跳过分支零状态写、逐分支隔离）。测试：`src/exec/cancel_wbtest.mbt`（9 块）。
