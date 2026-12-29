@@ -48,7 +48,7 @@ fn parse_ok(src : String) -> QOperation raise {
 }
 
 ///|
-test "querydoc parser: heart shape accepted; fragment/variable/alias explicitly rejected" {
+test "querydoc parser: heart shape accepted; variable/alias/operation-name/fragment faces supported (WI2 F3 flip, additive)" {
   // 正例：query + mutation 心形，含参数与子选择集
   match
     parse_query_doc("query { user(id: 1) { id name } users(limit: 2) { id } }") {
@@ -70,17 +70,24 @@ test "querydoc parser: heart shape accepted; fragment/variable/alias explicitly 
     }
     DocErr(msg, pos) => fail("expected ok, got @\{pos}: \{msg}")
   }
-  // 负例 ①：变量（$）→ 词法面 IllegalToken → 显式拒绝
-  assert_true(
-    parse_query_doc("query ($x: Int) { users { id } }") is DocErr(_, _),
-  )
-  // 负例 ②：fragment spread（...）→ 同路径拒绝
-  assert_true(parse_query_doc("query { users { id ...f } }") is DocErr(_, _))
-  // 负例 ③：别名（alias: field）→ 选择集上下文显式拒绝
-  assert_true(parse_query_doc("query { u: users { id } }") is DocErr(_, _))
-  // 负例 ④：操作名不在心形内
-  assert_true(parse_query_doc("query Q1 { users { id } }") is DocErr(_, _))
-  // 负例 ⑤：空选择集 / 尾随内容
+  // WI2 翻转（评审 F3 承接，additive）：以下四形自 WI16 显式拒转为支持
+  // ①变量定义 + 变量引用；②fragment spread（定义体展开）；③别名；④操作名
+  match
+    parse_query_doc(
+      "query Q1($lim: Int = 2) { u: users(limit: $lim) { id ...uFields } } fragment uFields on User { name }",
+    ) {
+    DocOk(op) => {
+      assert_eq(op.name, Some("Q1"))
+      assert_eq(op.var_defs.length(), 1)
+      assert_eq(op.var_defs[0].name, "lim")
+      assert_eq(op.fragments.length(), 1)
+      assert_eq(op.root[0].alias_name, Some("u"))
+      assert_eq(op.root[0].sel.length(), 2) // id + 展开的 name
+      assert_eq(op.root[0].sel[1].name, "name")
+    }
+    DocErr(msg, pos) => fail("WI2 flip expected ok, got @\{pos}: \{msg}")
+  }
+  // 负例（genuinely-unsupported，维持显式拒）：空选择集 / 尾随内容
   assert_true(parse_query_doc("query { }") is DocErr(_, _))
   assert_true(parse_query_doc("query { users { id } } extra") is DocErr(_, _))
 }

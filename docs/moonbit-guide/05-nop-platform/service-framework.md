@@ -57,6 +57,7 @@
 - BizModel 的 action 通过 GraphQL 暴露；xmeta 定义对象字段；selection 决定返回字段。
 - GraphQL 执行器（解析 + 校验 + 字段选择 + 调用 BizModel）是纯逻辑，**可移植**。
 - HTTP/WebSocket 宿主、会话、CSRF 等是 JVM 宿主，**不可移植**。
+- 请求语义契约投影（schema/introspection 面 = `modules/nop-graphql-schema/src/schema`；请求解析/校验/执行面 = `modules/nop-graphql-exec`）：请求信封 bean（operationName/query/variables）+ 单 operation 文档强制（`ERR_GRAPHQL_DOC_OPERATION_SIZE_NOT_ONE`，上游 `GraphQLEngine.parseOperationFromText` 语义——spec 多 operation 选择器不实现，钉上游）+ operationName 未知 → `ERR_GRAPHQL_UNKNOWN_OPERATION`；querydoc 面 = 变量定义（defaults）/别名/命名 fragment（展开 + cycle 防护 + 链深≤maxDepth）/`@skip`/`@include`/`@Exclude` 消费投影，inline fragment 维持显式拒（上游 `GraphQLDocumentParser` 同路径）；mutation 顶层串行链完成序 = 文档序（上游 `GraphQLExecutor` thenCompose 链形）、query 并行发起声明；参数强制 `FIELD_NULL_ARG`/`FIELD_EMPTY_ARG`；响应信封 extensions 承载 `nop-status`/`nop-error-code`（`ApiConstants` 键面）+ errors `locations`；多租户/auth/tx 副作用与 subscription = api WI3 边界。
 
 ## 5. 多租户
 

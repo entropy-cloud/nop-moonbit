@@ -5,9 +5,9 @@
 // docs/moonbit-guide/08-web-frameworks/10-graphql-exec.md 后端矩阵。
 // import 裁决：@vae → entropy-cloud/nop-core/value（统一值模型）、
 // @gql → entropy-cloud/nop-graphql-schema（SDL 子集）、@pgpool → postgres
-// pgpool 子包（ResolverFn 契约的会话面）。core/env、core/utf8、
-// moonbitlang/async 不被四文件使用（async test 已裁为同步 test 块，无 async
-// 依赖），不声明。
+// pgpool 子包（ResolverFn 契约的会话面）。core/env、core/utf8 不被本包使用，
+// 不声明；moonbitlang/async 仅供 wbtest 的 async test 块（WI2 契约向量：
+// mutation 串行链/query 面求值，离线 Fetcher 面）按 for "wbtest" 声明。
 supported_targets = "native+wasm"
 
 import {
@@ -15,3 +15,7 @@ import {
   "entropy-cloud/nop-graphql-schema" @gql,
   "moonbit-community/postgres/pgpool",
 }
+
+import {
+  "moonbitlang/async",
+} for "wbtest"

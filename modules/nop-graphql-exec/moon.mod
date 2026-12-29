@@ -21,4 +21,5 @@ import {
   "entropy-cloud/nop-core@0.1.0",
   "entropy-cloud/nop-graphql-schema@0.1.0",
   "moonbit-community/postgres@0.1.4",
+  "moonbitlang/async@0.22.5",
 }
