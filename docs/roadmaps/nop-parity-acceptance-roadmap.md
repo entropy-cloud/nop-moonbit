@@ -36,7 +36,7 @@ audit-rounds: 0
 ### M4 — 覆盖审计与最终验收
 
 - [ ] WI12 支持声明与 active cases 覆盖审计（逐能力核对 owner doc 支持声明、全部适用 active cases 与证据；无声明/无 active case/内部单测替代/单侧测试一律不得宣称兼容；登记缺口与重开条件） (Owner: `docs/architecture/nop-compatibility-and-parity-testing.md` §5; Deliverable: 覆盖审计报告 + 缺口/carrier 清单; deps: WI3, WI4, WI5, WI6, WI7, WI9, WI11)
-- [ ] WI13 最终全边界 parity 验收（固定 suiteVersion 全部适用 active cases 为 `pass`；数据库层同时满足 162 ORM 全量 + 各声明方言等价 schema/DDL/迁移；生成含 suiteVersion/digest/后端矩阵/carrier/逐 case 结果的最终报告与声明收口，触及 digest/pin 的变更 verify 附 `digest-consistency` 守卫） (Owner: `docs/architecture/nop-compatibility-scope.md` §7; Deliverable: 最终兼容验收报告 + 声明收口文档; deps: WI12, nop-dsl-compat WI8, nop-model-compat WI7, nop-engine-compat WI8, nop-orm-compat WI8, nop-db-schema-compat WI6, nop-service-runtime-compat WI7, nop-api-compat WI9)
+- [ ] WI13 最终全边界 parity 验收（固定 suiteVersion 全部适用 active cases 为 `pass`；数据库层同时满足 162 ORM 全量 + 各声明方言等价 schema/DDL/迁移；生成含 suiteVersion/digest/后端矩阵/carrier/逐 case 结果的最终报告与声明收口，触及 digest/pin 的变更 verify 附 `digest-consistency` 守卫） (Owner: `docs/architecture/nop-compatibility-scope.md` §7; Deliverable: 最终兼容验收报告 + 声明收口文档; deps: WI12, nop-dsl-compat WI8, nop-model-compat WI7, nop-engine-compat WI8, nop-orm-compat WI8, nop-db-schema-compat WI6, nop-db-schema-compat WI13, nop-service-runtime-compat WI7, nop-api-compat WI9)
 
 ### M5 — 最终审核与修复
 

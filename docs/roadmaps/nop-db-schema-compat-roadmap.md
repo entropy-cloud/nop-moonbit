@@ -22,12 +22,13 @@ audit-rounds: 0
 ### M2 — 真实数据库与全量 ORM 门槛
 
 - [x] WI5 真实数据库驱动与 live 宿主兼容（H2/PostgreSQL/MySQL/MariaDB/Oracle/MSSQL/DM/DB2/DuckDB/TDengine/PostGIS/H2GIS 的连接/事务/连接池/TLS/宿主边界；按需驱动 module 以 module map §6.3 注为规划名来源；每个声明方言的真实 schema/DDL/迁移对照；缺宿主按 `not-run(host-unavailable)` 登记，live CI carrier 由 nop-parity-acceptance WI7 提供、本 WI 消费不反向依赖） (Owner: `docs/architecture/nop-compatibility-scope.md` §4.3/§4.5; Deliverable: real-db 兼容矩阵 + 各声明方言 live schema 对照证据; deps: WI3, WI4)
-- [ ] WI6 162 个内置 ORM 全量数据库层验收（固定 pin 清单哈希对账、引用资源闭包、每个声明方言上的加载/校验/DDL/gen-migration/migrate 可观察结果；触及 inventory pin/suite digest 的变更附 `digest-consistency` 守卫；不得以少量示例/自写模型替代全量） (Owner: `docs/architecture/nop-compatibility-scope.md` §4.5; Deliverable: 162 ORM 全量数据库层证据链 + 套件报告; deps: WI2, WI3, WI5, nop-model-compat WI2, nop-parity-acceptance WI3)
+- [ ] WI6 162 个内置 ORM 全量数据库层 schema/DDL 验收（设计见 docs/architecture/nop-compatibility-work-slicing.md §3.1） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §3.1; Deliverable: 162 ORM 全量 schema/DDL 证据链 + 套件报告; deps: WI2, WI3, WI5, nop-model-compat WI2, nop-parity-acceptance WI3)
 - [ ] WI7 schema/数据初始化与迁移编排可观察契约（`nop.orm.init-database-schema` 等平台公开配置键（§4.4 第 2 层）、schema 初始化与 migrate 的顺序/互斥、数据初始化、启动期初始化编排顺序与可观察错误行为；`nop-orm-migration` 分片扩容/机房迁移状态机编排不在本 WI 范围，其兼容归属另行裁决登记) (Owner: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`; Deliverable: 初始化/编排兼容证据 + 报告; deps: WI3, WI5)
+- [ ] WI13 162 个内置 ORM 全量 gen-migration/migrate 可观察验收（设计见 docs/architecture/nop-compatibility-work-slicing.md §3.2） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §3.2; Deliverable: 162 ORM 全量迁移可观察证据链 + 套件报告; deps: WI6, WI5, nop-model-compat WI2, nop-parity-acceptance WI3)
 
 ### M3 — 审核与修复
 
-- [ ] WI8 独立深度审核（方言/DDL/迁移/驱动/162 ORM 全量门槛交付）：冷启动独立审计者复核 schema 双向等价、规范化比较、全量清单无漏项、`not-run` 理由合法性、carrier 唯一性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7)
+- [ ] WI8 独立深度审核（方言/DDL/迁移/驱动/162 ORM 全量门槛交付）：冷启动独立审计者复核 schema 双向等价、规范化比较、全量清单无漏项、`not-run` 理由合法性、carrier 唯一性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI13)
 - [ ] WI9 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI8)
 - [ ] WI10 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查弱证明、宿主冒充、规范化比较漏洞与全量门槛规避；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI9)
 - [ ] WI11 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)

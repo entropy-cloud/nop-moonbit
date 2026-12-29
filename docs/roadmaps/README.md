@@ -55,7 +55,7 @@ Family identity and dependency directions are owned by `docs/architecture/nop-ro
 
 - 验收权威：`docs/architecture/nop-compat-suite.md` 与 `docs/architecture/nop-compatibility-and-parity-testing.md`；兼容声明只由固定 suiteVersion 的全部适用 active cases 为 `pass` 成立，`not-run` 必须带合法 reason 与唯一 carrier。
 - 套件归属：`nop-compat/suite/` 是 Nop 侧 canonical 套件的只读镜像，本仓禁止修改；扩容/换钉由 `nop-parity-acceptance` 按 Nop 侧流程执行。
-- 数据库层硬门槛：固定 pin 的全部 162 个内置 `*.orm.xml` 及引用资源全量加载/校验，并在每个声明方言生成等价 schema/DDL/迁移可观察结果（`nop-model-compat` WI2 + `nop-db-schema-compat` WI6）。
+- 数据库层硬门槛：固定 pin 的全部 162 个内置 `*.orm.xml` 及引用资源全量加载/校验，并在每个声明方言生成等价 schema/DDL/迁移可观察结果（`nop-model-compat` WI2 + `nop-db-schema-compat` WI6/WI13）。
 - 执行前置：`nop-parity-acceptance` WI1–WI3 的 adapter/report/覆盖矩阵框架；各能力 WI 的模块前置见其 Header 与行内 `deps:`。每个 roadmap 同样以独立深度审核 → 修复 → 独立开放式审核 → 修复 → 经验沉淀/清理收口。
 
 ## Cross-Roadmap Priority

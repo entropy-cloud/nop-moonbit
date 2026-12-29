@@ -29,6 +29,7 @@ This `docs/` tree is the durable memory and routing surface for `nop-moonbit`.
 | Name modules/packages, organise GitHub/mooncakes for the nop MoonBit port | `docs/architecture/nop-moonbit-naming-and-packaging.md` |
 | Decide target modules/packages and dependency graph for the nop MoonBit port | `docs/architecture/nop-moonbit-module-map.md` |
 | Decide the Nop compatibility scope (external REST/GraphQL/DSL/config/data boundaries, not internal classes or methods) | `docs/architecture/nop-compatibility-scope.md` |
+| Split or plan oversized Nop compatibility work items (slice boundaries, obligations, deps, per-slice plan-phase skeletons) | `docs/architecture/nop-compatibility-work-slicing.md` |
 | Design or extend the Nop compatibility test suite (`nop-compat`) / decide case format, runner and submodules | `docs/architecture/nop-compat-suite.md` |
 | Contribute or run compatibility tests / audit the `nop-compat` suite | `docs/architecture/nop-compatibility-and-parity-testing.md` |
 | Write MoonBit code (AI-oriented rules) | `docs/architecture/moonbit-dev-guide.md` |

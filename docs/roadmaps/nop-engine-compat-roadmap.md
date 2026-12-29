@@ -23,13 +23,15 @@ audit-rounds: 0
 ### M2 — 交换格式、报表竖切片与协议面
 
 - [x] WI6 record/record-mapping 与通用数据交换兼容（`when`/`mandatory`/`schema`/`optional`/`ignoreWhenEmpty`/`varName`/嵌套 `mapping`/`itemMapping`/`itemFilterExpr`/`flattenFrom`/`flattenTo`/`patternField`/反向映射；JSON/XML/YAML/MessageBean/DTO/Jackson 多态与默认值/未知字段/往返规则） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: record-mapping 交换兼容证据 + 格式契约扩展; deps: nop-engines-formats WI23, nop-kernel-runtime WI1, nop-parity-acceptance WI1)
-- [ ] WI7 文档与二进制格式外部契约兼容（Excel/OOXML docx/xlsx/pptx/PDF/SVG/Markdown/Word model/二进制 record 编解码/格式转换；字节编码、往返损失规则与不支持格式显式拒绝；Word 文档模型/mermaid/converter/tablesaw 未列入 `nop-engines-formats` 交付清单，无独立 module 的部分按契约扩展承载或显式 `not-run(missing-capability)` 登记，不得静默裁剪） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: 文档/二进制格式兼容证据 + 可复用夹具; deps: nop-engines-formats WI24, nop-engines-formats WI25, nop-engines-formats WI26, nop-engines-formats WI27, nop-engines-formats WI28, nop-engines-formats WI29, nop-parity-acceptance WI1)
-- [ ] WI8 报表模型与引擎-格式集成竖切片兼容（report 模型/表达式/布局与 Excel/PDF/DOCX 输出契约；rule→record→excel/PDF 等端到端输入文件到产物/状态的可观察结果） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: 报表/竖切片兼容证据与报告; deps: WI1, WI6, WI7, nop-engines-formats WI30)
+- [ ] WI7 Excel/OOXML 文档格式外部契约兼容（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.1） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.1; Deliverable: Excel/OOXML 文档格式兼容证据 + 可复用夹具; deps: nop-engines-formats WI25, nop-engines-formats WI26, nop-parity-acceptance WI1)
+- [ ] WI8 报表模型与引擎-格式集成竖切片兼容（report 模型/表达式/布局与 Excel/PDF/DOCX 输出契约；rule→record→excel/PDF 等端到端输入文件到产物/状态的可观察结果） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: 报表/竖切片兼容证据与报告; deps: WI1, WI6, WI7, WI15, WI16, nop-engines-formats WI30)
+- [ ] WI15 PDF/SVG/Markdown 与缺失 module 边界（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.2） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.2; Deliverable: PDF/SVG/Markdown 兼容证据 + Word 文档模型/mermaid/converter/tablesaw 边界登记; deps: nop-engines-formats WI27, nop-engines-formats WI28, nop-engines-formats WI29, nop-parity-acceptance WI1)
+- [ ] WI16 二进制 record 编解码与格式转换（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.3） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.3; Deliverable: 二进制 record 编解码与格式转换兼容证据; deps: nop-engines-formats WI24, nop-parity-acceptance WI1)
 
 ### M3 — 审核与修复
 
 - [ ] WI9 MQTT 等协议字节面外部兼容（`nop-mqtt-codec` MQTT v3.1.1 帧编解码/PUBLISH 负载校验/topic 合法性与匹配/订阅 ACL 投影的 `protocol` surface driver 契约消费；字节级 record→verify 对照、帧边界/错误帧拒绝语义与网络传输宿主边界声明；补齐 `nop-first-batch` 收口登记的「protocol 面无 compat WI 承载」缺口） (Owner: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`; Deliverable: protocol 协议字节兼容证据 + 宿主边界声明; deps: nop-first-batch WI8, nop-parity-acceptance WI6)
-- [ ] WI10 独立深度审核（业务引擎/数据引擎/交换格式/协议面/报表竖切片交付）：冷启动独立审计者复核 DSL 求值语义、宿主/可移植边界、字节与状态断言真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9)
+- [ ] WI10 独立深度审核（业务引擎/数据引擎/交换格式/协议面/报表竖切片交付）：冷启动独立审计者复核 DSL 求值语义、宿主/可移植边界、字节与状态断言真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI15, WI16)
 - [ ] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏语义漂移、宿主冒充与弱证明；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
 - [ ] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
@@ -50,7 +52,7 @@ audit-rounds: 0
 - `nop-engines-formats` 正在按 37 个 WI 交付 22 个 module 与集成示例；其中 rule/wf/task/job/batch/retry/tcc 已落地，其余平台引擎与格式/报表尚在推进。
 - `nop-compat` 套件 v1.0.0 中 format/protocol surface 无 active cases，引擎面尚无专门 surface；既有 220 cases 不覆盖这些引擎外部语义。
 - 协议面缺口已登记：`nop-first-batch` 收口记录「`nop-mqtt-codec` 的 `protocol` 外部面无 compat roadmap WI 承载」，由本 roadmap WI9 补位；其 active cases 依赖 `nop-parity-acceptance` WI6 的 Nop 侧扩容。
-- Word 文档模型（`nop-office-model`/`nop-office-doc-model`）、`nop-mermaid`/`nop-converter`/`nop-tablesaw` 未列入 `nop-engines-formats` 交付清单（§6.6 亦未立项），其外部契约按 WI7 的显式降级/拒绝口径处理。
+- Word 文档模型（`nop-office-model`/`nop-office-doc-model`）、`nop-mermaid`/`nop-converter`/`nop-tablesaw` 未列入 `nop-engines-formats` 交付清单（§6.6 亦未立项），其外部契约按 WI15 的显式降级/拒绝口径处理。
 - `support-matrix.json` 各 surface 仍 `not-run(missing-capability)`；内部 module 单测与 examples 不能替代 Nop 兼容证据。
 - 兼容范围与验收口径以 `docs/architecture/nop-compatibility-scope.md` §4.2/§4.3/§7 为准；`nop-compat/suite/` 只读镜像不得修改。
 

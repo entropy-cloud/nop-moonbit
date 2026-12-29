@@ -51,7 +51,7 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- `nop-compat` 套件 v1.0.0 共 220 active cases：本 roadmap 范围内 `config` 4、`dsl` 12（xdef 5、xdsl 2、xmeta 2、xpl 3；xlang 0）、`cli:convert` 4；`cli:db-migration` 173 归 `nop-db-schema-compat` WI3/WI6 承载，graphql/http/rpc/storage 面归服务/API/ORM 兼容 roadmap。
+- `nop-compat` 套件 v1.0.0 共 220 active cases：本 roadmap 范围内 `config` 4、`dsl` 12（xdef 5、xdsl 2、xmeta 2、xpl 3；xlang 0）、`cli:convert` 4；`cli:db-migration` 173 归 `nop-db-schema-compat` WI3/WI13 承载，graphql/http/rpc/storage 面归服务/API/ORM 兼容 roadmap。
 - driver 契约边界：convert 仅 record-mappings/dict 可达、xlsx 不可达；xdef 非 XML 目标格式确定性 unsupported；xpl gen 仅 xgen 可达，xlib impl 依赖未注册业务模型不可达；`xlang` 无可执行外部通道（0 active case）；`.xrun` 仅 quarkus `nop-cli run` 可达且文本输出不可观测；XT/XPath 无独立外部通道；`.xwf` 等 kernel-cli 未注册模型类型仅能冻结 `unknown-model-file-type` 拒绝形态（channel-gap）。
 - 既有 `nop-config`/`nop-vfs`/`nop-xdefs`/`nop-xpl`/`nop-xpath`/`nop-codegen` 覆盖可移植核心；`nop-compat/runner/support-matrix.json` 所有 surface 仍为 `not-run(missing-capability)`，尚不构成外部兼容声明。
 - 兼容范围与验收口径以 `docs/architecture/nop-compatibility-scope.md` §4.2/§4.4/§7 与 `nop-compatibility-and-parity-testing.md` 为准。
@@ -72,7 +72,7 @@ graph LR
 - **外部边界限定**：只验收外部加载/校验/执行/生成的可见结果；不把 `XNode`/AST/内部方法集、解析器实现或内部源码布局写进断言。
 - **显式拒绝**：声明支持子集时必须完整一致；不支持但 Nop 可接受的构造必须显式拒绝并报告不支持，不得静默忽略。通道不可达（xlang 求值、xrun 输出、XLib impl、xlsx、未注册模型类型）按 driver 契约如实登记 channel-gap，不伪装成 DSL 语义失败，也不以无 case 视为通过。
 - **套件单向 oracle**：`nop-compat/suite/` 为固定版本只读镜像；本仓只 verify，不改 expected/删断言；扩容与换钉走 Nop 侧流程并由 `nop-parity-acceptance` 承载。触及 suite digest/inventory pin 的变更 verify 附 `digest-consistency` 守卫。
-- **与兄弟 roadmap 的分工**：配置运行时注入/服务面公开键执行归 `nop-service-runtime-compat` WI1；`graphql:*` 执行投影与 dict `_label` 归 `nop-service-runtime-compat` WI2；模型面 validate/gen/diff 工具通道与内置模型族全量对账归 `nop-model-compat` WI6/WI7；CLI gen-migration/db-migration 通道归 `nop-db-schema-compat`；record/record-mapping 数据交换语义归 `nop-engine-compat` WI6（本仓 WI9 只对齐 convert 通道信封与往返）。
+- **与兄弟 roadmap 的分工**：配置运行时注入/服务面公开键执行归 `nop-service-runtime-compat` WI1；`graphql:*` 执行投影与 dict `_label` 归 `nop-service-runtime-compat` WI2；模型面 validate/gen/diff 工具通道与内置模型族全量对账归 `nop-model-compat` WI6、WI7、WI14–WI17；CLI gen-migration/db-migration 通道归 `nop-db-schema-compat`；record/record-mapping 数据交换语义归 `nop-engine-compat` WI6（本仓 WI9 只对齐 convert 通道信封与往返）。
 - **证据等级**：沿用 `[V]/[S]/[U]`；Nop 语义以固定 pin 的只读源码/文档/record 为依据，不发明规则。
 - **审核与修复**：独立深度审核 → 自动修复 → 独立开放式审核 → 自动修复；报告冻结在 `docs/audits/`，findings 单一 carrier。
 - **完成收口**：最后一个 WI 先沉淀经验，再做行为保持清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。

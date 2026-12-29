@@ -14,7 +14,7 @@ audit-rounds: 0
 
 ### M1 — 验收面与宿主裁定
 
-- [ ] WI1 关闭外部面归属（`nop-graphql-schema` SDL、六个 AI/工具链 module `nop-ai`/`nop-jq`/`nop-code`/`nop-codec`/`nop-http`/`nop-duckdb`，以及归属待裁决模型族）：逐个记录 owner/carrier 指针或显式排除；mapper/register-model/xdoc/xpt 的已存在 owner 是 `nop-model-compat` WI6，指向该 carrier 而不新建第二 owner；owner/carrier 指针写入 `docs/architecture/nop-reference-acceptance.md`，任何兼容排除写入 `docs/architecture/nop-compatibility-scope.md`；不得留下「待裁决」而作 goal claim (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: 外部面 owner/carrier 指针表 + scope 排除更新（如有）)
+- [ ] WI1 关闭外部面归属（`nop-graphql-schema` SDL、六个 AI/工具链 module `nop-ai`/`nop-jq`/`nop-code`/`nop-codec`/`nop-http`/`nop-duckdb`，以及归属待裁决模型族）：逐个记录 owner/carrier 指针或显式排除；mapper/register-model/xdoc/xpt 的已存在 owner 是 `nop-model-compat` WI16，指向该 carrier 而不新建第二 owner；owner/carrier 指针写入 `docs/architecture/nop-reference-acceptance.md`，任何兼容排除写入 `docs/architecture/nop-compatibility-scope.md`；不得留下「待裁决」而作 goal claim (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: 外部面 owner/carrier 指针表 + scope 排除更新（如有）)
 - [ ] WI2 编目并指派所需的 HTTP server、database driver、filesystem/clock/process 与 rendering host provider：每项给出精确 provider 与 work item；初始声明宿主矩阵为 MoonBit native server + live PostgreSQL，HTTP 与 PostgreSQL 可采用既有的进程隔离载体（HTTP 进程 + DB 进程经 IPC/HTTP 桥接，`nop-data-service` WI19 已交付原型、`nop-api-compat` WI9 承载宿主验收）；其他后端与数据库方言只在显式列入矩阵并带 provider/carrier 时进入验收 (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: provider 指派清单 + 更新后的声明宿主矩阵)
 - [ ] WI3 定义可重复的参考旅程 harness 与 result record：覆盖全部声明 journey、外部入口、可观察结果、逐 step `pass`/`fail`/`not-run`/`error` 与 not-run 的合法 reason/唯一 carrier；缺失或 not-run 的 required step fail-closed，不得算通过 (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: harness 设计/记录格式 + run record schema)
 
@@ -23,7 +23,7 @@ audit-rounds: 0
 - [ ] WI4 J1 模型到服务 CRUD：Nop 模型 → 生成/发布服务 → 外部调用 CRUD → PostgreSQL 持久化可观察结果；外部入口、返回结果与持久化结果都必须可观察并进入 run record (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: J1 可重复 run record + 证据; deps: WI2, WI3, nop-model-compat WI5, nop-orm-compat WI8, nop-service-runtime-compat WI7, nop-api-compat WI9)
 - [ ] WI5 J2 Delta 定制：对既有模型/资源应用 Delta 定制，并从声明外部入口观察生效后的返回结果或持久化状态；外部入口、可观察结果与重复运行记录齐备 (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: J2 可重复 run record + 证据; deps: WI2, WI3, nop-dsl-compat WI4, nop-dsl-compat WI5, nop-model-compat WI7, nop-service-runtime-compat WI7, nop-api-compat WI9)
 - [ ] WI6 J3 规则/工作流/任务行为：外部调用触发 rule/workflow/task 流程，观察返回结果与持久化状态/历史；外部入口、可观察结果与重复运行记录齐备 (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: J3 可重复 run record + 证据; deps: WI2, WI3, nop-engine-compat WI1, nop-engine-compat WI2, nop-engine-compat WI3, nop-service-runtime-compat WI7, nop-api-compat WI9)
-- [ ] WI7 J4 报告/交换输出：外部调用产出 report/exchange 工件，返回或落盘的字节/内容可观察；外部入口、可观察结果与重复运行记录齐备 (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: J4 可重复 run record + 证据; deps: WI2, WI3, nop-engine-compat WI6, nop-engine-compat WI7, nop-engine-compat WI8, nop-api-compat WI9)
+- [ ] WI7 J4 报告/交换输出：外部调用产出 report/exchange 工件，返回或落盘的字节/内容可观察；外部入口、可观察结果与重复运行记录齐备 (Owner: `docs/architecture/nop-reference-acceptance.md`; Deliverable: J4 可重复 run record + 证据; deps: WI2, WI3, nop-engine-compat WI6, nop-engine-compat WI7, nop-engine-compat WI8, nop-api-compat WI9, nop-engine-compat WI15, nop-engine-compat WI16)
 
 ### M3 — 持续循环
 
@@ -37,13 +37,13 @@ audit-rounds: 0
 - 边界兼容与套件：`docs/architecture/nop-compatibility-scope.md` §7、`docs/architecture/nop-compat-suite.md`、`docs/architecture/nop-compatibility-and-parity-testing.md` 与固定版本 `nop-compat` suite/runner。
 - 能力提供方：R05–R17 已交付或待交付的能力/兼容 work item（本 roadmap 只消费，不重复其范围）。
 - 宿主/provider：module map §6.8 宿主绑定面；MoonBit native HTTP server、PostgreSQL 驱动与 `moonback`/`postgres.mbt` 生态；进程隔离载体见 `nop-data-service` WI19 与 `nop-api-compat` WI9。
-- 模型族 carrier：mapper/register-model/xdoc/xpt 归 `nop-model-compat` WI6；兼容排除归 `docs/architecture/nop-compatibility-scope.md`。
+- 模型族 carrier：mapper/register-model/xdoc/xpt 归 `nop-model-compat` WI16；兼容排除归 `docs/architecture/nop-compatibility-scope.md`。
 
 ## Current Baseline
 
 - 产品级验收面此前不存在：既有验收只有兼容套件与 module 测试，没有可执行端到端参考旅程的 owner；宿主绑定面也没有 work item。
 - `docs/architecture/nop-reference-acceptance.md` 已声明初始宿主矩阵（MoonBit native server + live PostgreSQL）与 J1–J4，但尚无任何 run record；R19 WI1–WI10 全部未勾。
-- `nop-graphql-schema` SDL 与六个 AI/工具链 module 尚无兼容 carrier；待裁决模型族 mapper/register-model/xdoc/xpt 的既有 owner 是 `nop-model-compat` WI6。
+- `nop-graphql-schema` SDL 与六个 AI/工具链 module 尚无兼容 carrier；待裁决模型族 mapper/register-model/xdoc/xpt 的既有 owner 是 `nop-model-compat` WI16。
 - HTTP+PostgreSQL 的进程隔离形态已由 `nop-data-service` WI19 交付原型、由 `nop-api-compat` WI9 承载宿主验收；该形态是运行时约束，不是兼容失败类别。
 - R19 不拥有、不重复能力/兼容实现；其 WI 只做外部面归属、宿主 provider 指派、旅程验收、gap 回传与独立审核。其他 roadmap 不依赖 R19。
 

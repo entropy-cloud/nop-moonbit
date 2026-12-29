@@ -68,6 +68,6 @@ A failed or `not-run` reference journey creates or points to a work item in the 
 
 ## Surface Ownership
 
-- `nop-model-compat` WI6 owns the unresolved model families mapper, register-model, xdoc and xpt; no second owner is created here.
+- `nop-model-compat` WI16 owns the unresolved model families mapper, register-model, xdoc and xpt; no second owner is created here.
 - `nop-graphql-schema` SDL and the six AI/toolchain modules (`nop-ai`, `nop-jq`, `nop-code`, `nop-codec`, `nop-http`, `nop-duckdb`) have no compatibility carrier yet. R19 WI1 closes each to an owner/carrier pointer in this doc, or records an explicit compatibility exclusion in [nop-compatibility-scope.md](nop-compatibility-scope.md). They are not left unresolved for a goal claim.
 - Compatibility exclusions are owned only by [nop-compatibility-scope.md](nop-compatibility-scope.md); this owner doc never declares a second scope authority. Owner/carrier pointers and gap carriers are recorded here and on the owning roadmap work item.
