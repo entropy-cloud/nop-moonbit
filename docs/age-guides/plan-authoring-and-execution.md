@@ -273,4 +273,4 @@ Exit Criteria:
 
 `## Verification` and `## Closure` start empty and are append-only. No `## Closure Gates` section, no per-Phase status lines, no legacy `> Plan Status:` headers.
 
-The phase blocks above are a minimum shape, not a target count: use 2–6 blocks only as real work slices require. Before drafting, make each phase's deliverable and exit evidence state what will be true after that phase and not before; do not append a baseline/review/closure phase solely to make the phase count look larger.
+The phase blocks above are a minimum shape, not a target count: use 2–6 blocks only as real work slices require. Before drafting, make each phase's deliverable and exit evidence state what will be true after that phase and not before; do not append a baseline/review/closure phase solely to make the phase count look larger. Existing plans are not phase templates: historical plans may put all work in one phase followed by review/closure, so copy the decomposition principle only from an example whose every phase owns a substantive deliverable.
