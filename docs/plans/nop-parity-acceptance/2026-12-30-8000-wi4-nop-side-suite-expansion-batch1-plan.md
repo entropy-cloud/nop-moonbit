@@ -1,0 +1,168 @@
+---
+status: active
+mission: nop-parity-acceptance
+work-item: M2-WI4
+verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, ci-report, support-matrix, inventory, digest-consistency, validate-suite, age-docs, plan-check]
+---
+
+# 2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan Nop 侧套件扩容第一批（DSL/config/全量模型/ORM 面）与镜像换钉
+
+> Source: `docs/roadmaps/nop-parity-acceptance-roadmap.md` WI4（unchecked；deps WI1 ✓、WI3 ✓ 已核）
+> Owner: `docs/architecture/nop-compat-suite.md` §3–§7；流程权威：`docs/architecture/nop-compatibility-and-parity-testing.md` §3–§5；切片边界：`docs/architecture/nop-compatibility-work-slicing.md`（本切片骨架沿用其 §1 计划骨架规则）
+> Related: WI3 遗留 `check-inventory` exit 3 递延项随本 WI 换钉重生（见 WI3 计划 Deferred 段，carrier=parity-wi4）
+> Coordinator scoping rulings（2026-12-30，lead，依据 `docs/context/ai-autonomy-policy.md`）：(1) 本 WI 默认**不修改 Nop 参考实现代码**（含 quarkus `nop-cli`）——无人类批准时 xlang/`.xrun` 走 channel-gap 冻结 case，不得为实现求值通道擅改 Nop cli；(2) Nop 侧 SemVer 升版/tag 发布为 ask-first 保护动作，未获显式人类批准前 Phase 2 版本步与镜像换钉挂起；(3) record 权威维持本仓孵化工具 `nop-compat/recorder/nop/`（Java adapter port 维持既有 defer 顺序）；(4) inventory 边界规则沿用现状：`_vfs` 构建产物不入清单，新 pin 干净 worktree 上重算即可，不要求重建 Nop 构建产物。
+
+## Current Baseline
+
+- **双仓事实（2026-12-30 实测）**：
+  - 本仓 `nop-compat/suite/`（只读镜像）= suiteVersion `1.0.0`、suiteDigest `bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999`、220 active cases（面分布 cli 177 / dsl 12 / http 9 / graphql 8 / storage 5 / rpc 5 / config 4）、14 driver 契约（`suite/suite.json` `drivers` 数组实测，键 `surface:feature`：dsl:xdef dsl:xdsl dsl:xmeta dsl:xlang dsl:xpl dsl:orm dsl:api-model config:bootstrap graphql:Query http:REST rpc:jsonrpc cli:convert cli:db-migration storage:entity-storage）；文件系统另有 15 份契约文件——`drivers/rpc/px.md` 存在但**未注册**进 drivers 数组（WI3 已知：`/px/` 阻塞于 `nop-api-compat` WI9，carrier 在彼处），本 WI 不动 px.md，收口审计对账以「14 注册 / 15 文件」口径理解，不算本 WI 缺口。
+  - 另有 owner doc 陈旧张力待 Phase 4 对账：`docs/architecture/nop-compat-suite.md` L168「现行唯一 digest」句仍写 `df0e242a…`，而 §2/`suite.json`/全仓均为 `bbd87ae8…`（WI25 重锚）；`check-digest-consistency` 因 allowlist 语义当前 exit 0——Phase 4 文档同步须显式核销该句（改 live 或入 allowlist），不留双源矛盾。
+  - Canonical 在 Nop 侧：`nop-entropy` 的 `nop-compat` Maven 模块组（`nop-compat-core/junit/suite/nop` 四子模块），落位于专用 worktree `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`（branch `feat/nop-compat-migration` @ `1bcb9c91f6`，**worktree 当前干净**；语料 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/` digest/版本/case 数与本仓镜像逐字节同值）。`nop-entropy` **master 主 checkout 携带大量无关脏文件（2026-12-30 实测 168 个，执行时须重新实测并以当日数字为准）**——本 WI 一切 Nop 侧写入只发生在专用 worktree/分支，绝不触 master 与无关文件。
+  - Nop 侧 Java record adapter `nop-compat-nop` 仍是占位骨架（pom 描述明文：Java adapter port DEFERRED，`src/test/resources` 仅承载 baseline-wi18 资源）——**record 权威仍是本仓孵化工具 `nop-compat/recorder/nop/`**（`record.mjs` 候选写 staging、`verify.mjs` 只读全量重验；owner `nop-compat-suite.md` §2/§6）。
+- **WI4 名下的已知缺口（WI3 实测留痕，本 WI 承接）**：零 active case 的 driver 契约恰三——`dsl:xlang`、`dsl:orm`、`dsl:api-model`（WI3 覆盖矩阵缺口登记，唯一 carrier=parity-wi4）；`check-inventory` 全量重算面 exit 3（pin `5b0e96ca` 时代 5503 个 `_vfs` 构建产物 listed-but-missing，结构性不可绿，裁决 remedy=在新 pin 重生成 inventory）；`docs/roadmaps/nop-parity-acceptance-roadmap.md` L64 baseline：MoonBit 全 surface 仍 `not-run(missing-capability)`、`format`/`protocol` 无 driver 契约（后者归 WI6，非本 WI）。
+- **通道边界实测先例（driver 契约内冻结）**：`drivers/dsl/xlang.md` —— XLang 求值面在 `nop-kernel-cli` 无通道；quarkus 版 `nop-cli run <file.xrun>` 可执行但文本输出不可观测（stdout 无结果，错误形态可观测）。`drivers/dsl/orm.md` / `drivers/dsl/api-model.md` —— cli validate 通道对 `orm.xml`/`xbiz` 报 `unknown-model-file-type`（kernel-cli classpath 未注册），已显式降级为「channel-gap 冻结形态 or 投影 case（graphql/http surface）」两分支。`drivers/dsl/xdsl.md` —— `xlib` 已注册可 `[OK]`；xwf 未注册为 `[FAIL]` channel-gap 形态。**XT/XPath 面当前无 driver 契约**（`suite/drivers/` 无对应文件）。
+- **换钉机械语义（本仓消费侧）**：语料演进只在 Nop 侧按 §7 SemVer 升版；本仓换钉 = (1) canonical 新字节逐字节拷入镜像 `nop-compat/suite/`；(2) `node nop-compat/tools/embed-suite.mjs nop-compat/suite nop-compat/runner/registry_generated.mbt --matrix nop-compat/runner/support-matrix.json` 再生嵌入 registry（不手改生成物）；(3) `nop-compat/tools/ci-report.sh` 五检链刷新 `nop-compat/reports/latest.json`；(4) `suite.json` `suiteDigest`/`validate-suite --digest` 重算一致；(5) owner doc / roadmap 中 digest/pin 事实同步 + `check-digest-consistency.mjs` 全绿。
+- **在途保护**：`nop-compat/suite/` 本仓禁改 expected——镜像内任何字节变更只能来自 Nop 侧 canonical 的换钉拷贝，且必须伴随 digest 恒等证据。
+
+## Goals
+
+- Nop 侧（`feat/nop-compat-migration` 专用 worktree）扩容第一批语料：DSL/config/全量模型/ORM 面 driver 契约修订与新增 active cases，显式承载：
+  - xlang 求值通道裁决（`.xrun` 可观测输出形态——现契约冻结为「无通道」，本 WI 落通道裁决与首批 case 或显式 channel-gap case）；
+  - XT/XPath 外部可观测面裁决与首批 case/契约；
+  - XLib impl 业务模型注册通道的可观测裁决与 case；
+  - 模型面 `dsl:orm` / `dsl:api-model` / `dsl:xbiz` 需求单落位（channel-gap 冻结形态 case 和/或新注册通道后的 validate case，按 Phase 1 裁决；xbiz 现无 driver 契约、drivers 数组无注册键，本 WI 裁决其契约新建或显式缺口登记 carrier，不留静默遗漏）。
+- Nop 侧证据链：record（staging）→ 独立语义审核 → 冻结进 `expected/` → SemVer 升版（纯加法 → minor，占位人类批准点）→ 固定新 pin 全量重验 → `reports/baseline-wi4.json` 追加（append-only，显式钉 `pinnedCommit`/`suiteDigest`/`mtime`）→ 新 pin inventory 再生（顺带闭合 WI3 递延的 `check-inventory` exit 3）。
+- 本仓消费侧换钉：镜像字节更新 + `registry_generated.mbt` 再生 + `latest.json` 刷新 + digest/pin 事实文档同步 + 全守卫绿；**本仓零改 `suite/expected`、零触碰 Nop 侧**。
+- 全树 MoonBit 四后端门禁不回退（registry/矩阵派生测试随 case 数增长同步再生）。
+
+## Non-Goals
+
+- MoonBit 端 driver 能力实现与矩阵翻转（各能力 roadmap；本 WI 后 MoonBit 对新增 case 仍为 `not-run(missing-capability)`，属合法矩阵派生态）。
+- Nop 参考实现代码变更（含 quarkus `nop-cli` 通道新增、kernel-cli orm/xbiz 模型类型注册）——均需人类显式批准，未批准即维持 channel-gap 冻结形态（见 Coordinator scoping rulings (1)/(2)）。
+- GraphQL/REST/RPC/storage 面 case（WI5）、format/protocol 契约本体（WI6）、live 宿主矩阵（WI7）。
+- `nop-compat-nop` Java adapter port（MIGRATION.md 既有 defer 顺序，非本 WI）。
+- 任何 `nop-entropy` master 分支与无关文件的触碰；任何本仓 `nop-compat/suite/` 的手改。
+
+## Task Route
+
+- Type: `implementation`（Nop 侧套件扩容 + 本仓换钉；含一个前置设计裁决 slice）
+- Owner Docs: `docs/architecture/nop-compat-suite.md`（§3–§7）、`docs/architecture/nop-compatibility-and-parity-testing.md`（§3–§5）、`docs/architecture/nop-compatibility-scope.md`（外部范围判据）、`nop-compat/suite/drivers/**`（契约载体，Nop 侧 canonical）
+- Skill Selection Basis: `.agents/skills/nop-git/SKILL.md`（双仓 worktree/分支纪律）；`nop-grillme` 于 Phase 1 通道裁决评审时按需
+
+## Infrastructure And Config Prereqs
+
+| key | command |
+| --- | --- |
+| `moon-check` | `export PATH="$HOME/.moon/bin:$PATH" && moon check --deny-warn` |
+| `moon-check-all` | `export PATH="$HOME/.moon/bin:$PATH" && moon check --deny-warn --target all` |
+| `moon-fmt` | `export PATH="$HOME/.moon/bin:$PATH" && moon fmt --check` |
+| `moon-test-all` | `export PATH="$HOME/.moon/bin:$PATH" && moon test --target all` |
+| `moon-test-member` | `cd nop-compat/runner && moon test --target all` |
+| `moon-info` | `cd nop-compat/runner && moon info` |
+| `ci-report` | `bash nop-compat/tools/ci-report.sh` |
+| `support-matrix` | `node nop-compat/tools/check-support-matrix.mjs nop-compat/suite nop-compat/runner/support-matrix.json` |
+| `inventory` | `node nop-compat/tools/check-inventory.mjs nop-compat/suite/inventories/nop-builtin-models.json` |
+| `digest-consistency` | `node nop-compat/tools/check-digest-consistency.mjs` |
+| `validate-suite` | `node nop-compat/tools/validate-suite.mjs nop-compat/suite --digest` |
+| `age-docs` | `node tools/check-doc-references.mjs && node tools/check-doc-timeliness.mjs && node tools/check-docs-garbled.mjs --blocking` |
+| `plan-check` | `node tools/plan-status.mjs --check docs/plans/nop-parity-acceptance/2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan.md` |
+
+外部前提：Nop 参考 checkout = `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`（`NOP_COMPAT_WORKTREE` 默认值）；`nop-kernel-cli` jar 构建 + java（cli 通道 record）；dev/H2 boot server + `profile.login` 凭据（投影 case record）；固定测试时钟/种子。
+
+## Phase 1 — 通道设计裁决（xlang/.xrun、XT/XPath、XLib impl 注册、orm/api-model 落位形态）
+
+Targets: Nop 侧 `nop-compat-suite/.../suite/drivers/dsl/*.md`（契约修订草案）、本仓 owner doc（如需）、`docs/issues/`（人类裁决项）、本计划
+Skill: `nop-grillme`（裁决评审按需）
+
+- [ ] Decision: 逐通道裁决并落 named decision（每项含证据探针 + 采纳/拒绝 + 残余风险）：
+  - `dsl:xlang` / `.xrun` 可观测输出：裁决 quarkus `nop-cli run` 是否存在/可新增确定性外部产物通道（如 `-o outputDir` 产物、结构化 stdout 信封）；「有通道」→ 修订 `drivers/dsl/xlang.md` §c 为可执行 action 词汇；「无通道且本 WI 不改 Nop cli」→ 按既有 WI10 先例落 channel-gap 冻结 case（错误形态 + 显式标注），**禁止编造求值 case**（owner §6）。默认裁决（Coordinator ruling 1）：不改 Nop cli → channel-gap 冻结 case；求值通道另立 WI/issue 待人类批准。
+  - XT/XPath：确认外部可见面（xt 模板渲染输出 / xpath 求值宿主）与 feature 键位（新 `dsl:xt` 契约 or 并入既有契约），无通道则显式缺口登记 carrier，不留模糊。
+  - XLib impl 业务模型注册通道：裁决 `xlib` impl 注册在哪个外部界面可观测（boot 后行为投影 / 注册拒绝错误形态），落契约分支与 case 形态。
+  - `dsl:orm` / `dsl:api-model` / `dsl:xbiz`：裁决首批 case 形态——channel-gap 冻结形态（`[FAIL]`+`unknown-model-file-type`，orm/xbiz 同批三文件先例）与/或 kernel-cli 注册 orm/xbiz 模型类型后的 `[OK]` validate 形态（若走注册路线，Nop 侧 kernel-cli 变更先经人类批准）；xbiz 需求单逐项落新契约+case 或显式缺口登记唯一 carrier。
+- [ ] Decision: 人类批准占位点【**ask-first 保护，见下**】——Nop 侧 SemVer 升版/发布与任何 Nop 参考实现代码变更的批准人、批准方式在此登记（占位：`<approver>` / `<approval-record-path>`；未获批准前 Phase 2 的版本升版与 tag 步骤阻塞，不猜测推进）。
+- [ ] Add: 人类裁决项（如无既有 owner doc 覆盖）落 `docs/issues/` issue record（ISS 编号），有 owner doc 覆盖的裁决直接落 Nop 侧 driver 契约草案。
+- [ ] Proof: 每项裁决有只读探针实测证据（复用 recorder cli/http driver 或直接命令），裁决文本落盘（契约文件或 issue），无仅存 chat 的决定。
+
+Exit Criteria:
+
+- [ ] 五类通道（xlang/.xrun、XT/XPath、XLib impl 注册、orm/api-model/xbiz）均有 named decision + 落盘载体（契约草案/issue），通道边界与 case 形态无歧义；人类批准占位点已登记，SemVer/publish 阻塞面明示。
+- [ ] `docs/logs/2026/` 按决策落地记录（worktree 规则适用时用 `12-30-nop-parity-acceptance.md`）。
+
+## Phase 2 — Nop 侧语料扩容：driver 契约冻结 + active cases record/审核 + SemVer 升版
+
+Targets: Nop 侧 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/{drivers,cases,suite.json}`（全部在 `feat/nop-compat-migration` worktree）；本仓零触碰
+Skill: `nop-git`
+
+- [ ] Add: 按 Phase 1 裁决修订/新增 driver 契约（`drivers/dsl/xlang.md`、XT/XPath 契约、XLib 注册通道分支、`orm.md`/`api-model.md` 落位形态），契约含 §a–§d 四节与 requires/not-run 口径。
+- [ ] Add: 新增 active cases（稳定 `dsl:*#*` ID、`input/` 原格式字节、config/全量模型面按声明支持子集取代表性外部行为；dsl:orm 需求单逐项落 case 或落唯一 carrier）。
+- [ ] Fix/Decision: record 流程——`nop-compat/recorder/nop/record.mjs` 逐 case 跑 Nop 参考，候选 expected 写 staging；独立语义审核 diff 后冻结进 `cases/.../expected/`（候选审核人 ≠ 执行人，回执落 plan/audit）；**不静默重录、断言钉业务不变量**（owner §6）。
+- [ ] Decision: SemVer 升版判定——纯加法 → `1.1.0`（minor）；任何既有 case 语义变化 → major 并单独裁决。**执行前置：Phase 1 人类批准占位点已获显式批准（ask-first 保护：Nop 侧版本发布/重锚为受保护面；未批准则本项挂起并在 Deferred 段裁决，不推进）。** tag `nop-compat-v<new>` 锚定按 WI24 重锚判定口径记录。
+- [ ] Proof: Nop 侧 `validate-suite.mjs` exit 0、新 `suiteDigest` 与 `suite.json` 字段一致；case 数/契约数与 SemVer 差异记录（相对 v1.0.0 的逐 case/契约差异清单）落盘。
+
+Exit Criteria:
+
+- [ ] Nop 侧 canonical：契约与 cases 冻结、record 审核回执在案、SemVer 升版 + 批准记录在案、validate-suite/digest 自洽；master 分支与无关文件零触碰（`git status` 证据）。
+- [ ] `docs/logs/` 决策/记录同步。
+
+## Phase 3 — Nop 侧重验基线 + 新 pin inventory 再生
+
+Targets: Nop 侧 `nop-compat/reports/baseline-wi4.json`（在 Nop 侧 report 载体或按既有 baseline 落位约定）、`suite/inventories/nop-builtin-models.json`、本仓零触碰
+Skill: `nop-git`
+
+- [ ] Add: 固定新 pin 全量重验：`nop-compat/recorder/nop/verify.mjs`（只读）跑全部 active cases，产出 `nop-compat-report/1` 状态报告；逐 case `pass/fail/not-run/error` 汇总入 `baseline-wi4.json`，显式钉 `pinnedCommit`（Nop `git rev-parse HEAD`）/`suiteDigest`/`mtime`；旧基线 append-only 保留。
+- [ ] Fix: 新 pin 重生成 inventory（`nop-compat/tools/gen-inventory.mjs`，`check-inventory.mjs` 先断言 HEAD==pin 且被扫路径干净再全量重算比对）；**顺带闭合 WI3 递延的 exit 3（5503 listed-but-missing）**——裁决 5503 项在新 pin 口径下的归属（构建产物不入 `_vfs` 清单即消失，或按 owner 规则显式处置），不掩盖不跳过。
+- [ ] Proof: `check-inventory.mjs` exit 0（新 pin）；verify 报告四态计数与 not-run reasons 全量落盘；任何 fail/error 项有唯一 carrier（`docs/issues/` 或 roadmap WI），不冒充通过。
+
+Exit Criteria:
+
+- [ ] `baseline-wi4.json` 在案（pinnedCommit/suiteDigest/mtime 三锚），新 pin inventory 重算绿，fail/not-run 项 carrier 全闭合。
+- [ ] `docs/logs/` 同步。
+
+## Phase 4 — 本仓镜像换钉 + digest 守卫绿 + 独立审核与收口
+
+Targets: 本仓 `nop-compat/suite/**`（只读镜像的换钉拷贝）、`nop-compat/runner/registry_generated.mbt`、`nop-compat/reports/latest.json`、`docs/architecture/nop-compat-suite.md`、`docs/roadmaps/nop-parity-acceptance-roadmap.md`（baseline 行事实同步）、`docs/logs/`、本计划
+Skill: `nop-git`
+
+- [ ] Add: canonical 新字节逐字节拷入镜像 `nop-compat/suite/`（digest 恒等证据：Nop 侧与本仓 `validate-suite --digest` 同值）；本仓不改任何 expected 语义（字节来源唯一 = canonical）。
+- [ ] Fix: `embed-suite.mjs --matrix` 再生 `registry_generated.mbt`（不手改）；`ci-report.sh` 五检链刷新 `reports/latest.json`；runner 派生矩阵/覆盖矩阵数据面随新 case 数同步再生（如涉 `coverage_matrix_data.mbt` 等派生常量，经工具/再生教义更新，不手改生成面）。
+- [ ] Add: digest/pin 事实文档同步：`nop-compat-suite.md` §2/§7 当前值段、roadmap L64 baseline 行更新为新 suiteVersion/digest/pin/case 数；`check-digest-consistency.mjs` 全绿（历史值按 allowlist 语义落 allowlist，非历史值一律改 live）。
+- [ ] Proof: `moon-check` / `moon-check-all` / `moon-fmt` / `moon-test-all`（四后端全绿不回退）/ `moon-test-member` / `moon-info`（mbti 零 tracked diff）/ `ci-report` / `support-matrix` / `inventory` / `digest-consistency` / `validate-suite` / `age-docs` / `plan-check` 全 exit 0（RAW 逐项实跑）。
+- [ ] Follow-up→本 Phase 内: 独立审核（≠执行人≠起草人）复核：镜像只读性（expected 无本仓手改）、双仓 digest 恒等、record→审核→SemVer→baseline→换钉证据链完整、WI3 递延项闭合；finding 修复后复审；`commit-plan.mjs --snapshot/--commit` 按显式路径交付（payload + ownership=whole-files 回执）。
+
+Exit Criteria:
+
+- [ ] 全 verify key exit 0；双仓 digest 恒等证据在案；WI4 全部缺口载体（xlang/orm/api-model/xbiz/XT/XPath/XLib 注册）逐项 landed / adjudicated（无 `optional/consider` 残留）；`nop-compat-suite.md` L168 陈旧 digest 句已核销；独立审核 accepted 回执在案。
+- [ ] `docs/logs/2026/12-30-nop-parity-acceptance.md`（或主 checkout 侧共享面按 worktree 规则落位）收口一节；record-note 评估（bug note / lesson 是否立项）完成并记录结论。
+
+## Execution
+
+- Executor: <coordinator-dispatched-executor-session-id>
+
+## Independence Record
+
+- Plan author: lead（草案产出：冷启动子代理 parity-wi4-planner，只读研究） · Plan review: <reviewer-session-id> · Executor: <executor-session-id> · Closure audit: <auditor-session-id>（三者互异、冷启动；Nop 侧 record 语义审核人另派，≠ executor）
+
+## Draft Review Record
+
+- dispatch review #review-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-b3f71c25 to parity-wi4-plan-reviewer
+- 2026-12-30：iteration 1，共识 needs-changes #review-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-b3f71c25
+  （冷启动独立复核（逐项自证，非采信起草方）：机械事实全部独立复算一致（suite.json v1.0.0/digest/220 cases/面分布/14 注册键；零 case 契约恰为 dsl:xlang/orm/api-model；Nop worktree 干净 @1bcb9c91f6；record 权威/换钉机械/verify 命令映射/依赖与 Non-Goals 边界/ask-first 占位/phase 分解均符合）。findings：P0-1 计划带零评审回执即 `status: active`（改为 draft，评审接受时评审者翻 active）；P1-1 roadmap 行明载 `dsl:xbiz` 需求单而计划全链遗漏（Goals/Phase 1/Phase 4 exit criteria 补齐）；P2-1 px.md 存在但未注册（14 注册/15 文件口径落盘）；P2-2 master 脏文件数 volatile（改「执行时重新实测」措辞）；P2-3 `nop-compat-suite.md` L168 陈旧 digest 句须 Phase 4 显式核销。五项均已于本版修订采纳。）
+- dispatch review #review-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-2-4e9a02d7 to parity-wi4-plan-reviewer
+- 2026-12-30：iteration 2，共识 pass #review-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-2-4e9a02d7
+  （冷启动二轮复核：五项 round-1 findings 逐项 spot-check 确认折叠到位；机械门禁复跑仅剩预期 draft 期状态；205 份计划 0 malformed review conclusion；round-1 机械事实验证（digest/case 数/worktree/工具/命令映射）在 diff 后不回退。residual（不阻塞）：round-1 verdict token `needs-changes` 为拒绝语义、可解析。评审方按 guide 于接受时翻 status → active。）
+
+## Verification
+
+（执行者按 gate key 落 `- pass <key> <runId> exit=<code> [payload=<hash>]` 行；SemVer/发布批准记录以人类批准占位点的落盘路径引用于此）
+
+## Closure
+
+（closure audit 回执于 Phase 4 独立审核接受时按 ledger 语法落位：`- dispatch audit #audit-...-1-<8hex> to <auditor>` + `- accepted <id>: <结论> payload=<64hex> ownership=whole-files`）
+
+## Deferred But Adjudicated
+
+### SemVer 升版 / tag 发布若未获人类批准
+
+- Classification: `watch-only residual`
+- Why Not Blocking Closure: ask-first 保护面；若批准未到位，Phase 2 版本步挂起，镜像换钉与语料冻结可按「未升版不换钉」裁决顺延——**但镜像不换钉则本 WI 结果面未闭合，实际处置=whole plan hold**，批准是唯一重开事件。
+- Successor Required: `no`（批准后本计划内继续）
