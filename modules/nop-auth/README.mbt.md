@@ -49,6 +49,10 @@
 | `AuthRoleModel`/`AuthRoleResourceModel` 等 `_gen` DSL 载体 | **不移植**（装载=宿主；裁决④） |
 | 登录流程/扫码/MFA 编排、GraphQL 权限面 | **宿主**（Non-Goal） |
 | nop-biz `ServiceContext` 提取 UserCtx | `extract_user_ctx`（user/tenant 直取 + attrs `roles` 键；真实消费，⑥不降级） |
+| enable-action-auth 开关门（beans `@cfg:nop.auth.enable-action-auth\|false` + `SiteMapProviderImpl` L225-253 gate 分支 + `GraphQLEngine` L169/391 true+无 checker fail） | **`dataauth`**：`resolve_enable_action_auth` 缺省 false fail-closed + 显式覆盖 precedence + `gate_action_permitted`（off→跳过、on→wire acauth）+ `site_filter_applied`/`contains_role`（WI4 ①） |
+| 数据库驱动权限（`CFG_AUTH_USE_DATA_AUTH_TABLE` + dao `NopAuthRoleDataAuth` + `mergeRoleAuth` L117-137） | **`dataauth`**：`RoleDataAuthRow` 宿主 DB 声明行（真实 DB 执行 = 宿主边界，WI4 裁决④不重造）→ roleIds csv→set/priority 缺省 100/filterConfig-whenConfig 保形 → `to_acauth_obj` 谓词注入闭包 wire 首中（WI4 ②） |
+| 内置 action-auth/data-auth 模型资源（app/nop-auth-web 四资源） | **`dataauth`**：4 资源名/extends 链/维度闭集投影（50 权限闭集、delta 层 +3 SUBM/0 权限配对、`<objs/>` 空→obj 未登记 wire 放行；fail-closed 成员判定）（WI4 ③） |
+| when/roleDecider/check（`DataAuthModel` L21-45 + `ObjDataAuthModel` L25-49） | **`dataauth`**：`role_auth_face`/`decide_dynamic_roles`/`pick_role_auth` 注入闭包确认面——when XPL 求值 = 宿主闭包（WI4 ④） |
 
 ## 测试入口
 
@@ -58,4 +62,4 @@ moon test --target all                          # workspace 全树四后端
 cd modules/nop-auth && moon test --target all   # 成员级四后端
 ```
 
-pathauth 12 test（判定序矩阵 + 通配向量含 `*a*` 跨 `/` 子串）、acauth 14 test（操作判定矩阵 + 数据权限投影 + 提取路径）、loginsess 13 test（INV-LS1~LS10 登录/会话契约向量，WI3），四后端绿。`moon check --deny-warn` / `moon fmt --check` / `moon info` 随 workspace 门禁执行。
+pathauth 12 test（判定序矩阵 + 通配向量含 `*a*` 跨 `/` 子串）、acauth 14 test（操作判定矩阵 + 数据权限投影 + 提取路径）、loginsess 13 test（INV-LS1~LS10 登录/会话契约向量，WI3）、dataauth 12 test（INV-DA1~DA5 开关门/声明形/资源对账/动态角色面，WI4），四后端绿。`moon check --deny-warn` / `moon fmt --check` / `moon info` 随 workspace 门禁执行。
