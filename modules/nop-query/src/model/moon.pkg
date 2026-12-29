@@ -1,3 +1,4 @@
 import {
+  "entropy-cloud/nop-core/value" @vae,
   "entropy-cloud/nop-eql" @eql,
 }

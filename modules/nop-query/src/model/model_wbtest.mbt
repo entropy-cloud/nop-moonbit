@@ -157,3 +157,156 @@ test "contains_group_field 命中/未命中" {
   assert_true(contains_group_field([grp("org")], "org"))
   assert_false(contains_group_field([grp("org")], "dept"))
 }
+
+///|
+/// INV-QF1 直映集合逐操作投影矩阵（FilterBeans FILTER_OP_* → Cond）
+fn leaf_node(op : String, name : String, v : @vae.Value) -> FilterNode {
+  FilterNode::leaf(op, name, v)
+}
+
+///|
+test "Filter TreeBean 直映族：比较六操作/in/like 派生三操作/isNull/notNull → Cond（INV-QF1）" {
+  assert_eq(
+    filter_to_cond(leaf_node("eq", "a", @vae.VInt(1L))),
+    @eql.Cond::Compare(
+      @eql.Expr::Col("a"),
+      @eql.CmpOp::CmpEq,
+      @eql.Expr::Lit(@vae.VInt(1L)),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("ne", "a", @vae.VInt(1L))),
+    @eql.Cond::Compare(
+      @eql.Expr::Col("a"),
+      @eql.CmpOp::CmpNe,
+      @eql.Expr::Lit(@vae.VInt(1L)),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("gt", "a", @vae.VInt(1L))),
+    @eql.Cond::Compare(
+      @eql.Expr::Col("a"),
+      @eql.CmpOp::CmpGt,
+      @eql.Expr::Lit(@vae.VInt(1L)),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("ge", "a", @vae.VInt(1L))),
+    @eql.Cond::Compare(
+      @eql.Expr::Col("a"),
+      @eql.CmpOp::CmpGe,
+      @eql.Expr::Lit(@vae.VInt(1L)),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("lt", "a", @vae.VInt(1L))),
+    @eql.Cond::Compare(
+      @eql.Expr::Col("a"),
+      @eql.CmpOp::CmpLt,
+      @eql.Expr::Lit(@vae.VInt(1L)),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("le", "a", @vae.VInt(1L))),
+    @eql.Cond::Compare(
+      @eql.Expr::Col("a"),
+      @eql.CmpOp::CmpLe,
+      @eql.Expr::Lit(@vae.VInt(1L)),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(FilterNode::multi("in", "a", [@vae.VInt(1L), @vae.VInt(2L)])),
+    @eql.Cond::In(@eql.Expr::Col("a"), [@vae.VInt(1L), @vae.VInt(2L)]),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("like", "a", @vae.VStr("x%"))),
+    @eql.Cond::Like(@eql.Expr::Col("a"), @eql.Expr::Lit(@vae.VStr("x%"))),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("contains", "a", @vae.VStr("bc"))),
+    @eql.Cond::Like(@eql.Expr::Col("a"), @eql.Expr::Lit(@vae.VStr("%bc%"))),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("startsWith", "a", @vae.VStr("bc"))),
+    @eql.Cond::Like(@eql.Expr::Col("a"), @eql.Expr::Lit(@vae.VStr("bc%"))),
+  )
+  assert_eq(
+    filter_to_cond(leaf_node("endsWith", "a", @vae.VStr("bc"))),
+    @eql.Cond::Like(@eql.Expr::Col("a"), @eql.Expr::Lit(@vae.VStr("%bc"))),
+  )
+  assert_eq(
+    filter_to_cond(FilterNode::leaf("isNull", "a", @vae.VNull)),
+    @eql.Cond::IsNull(@eql.Expr::Col("a")),
+  )
+  assert_eq(
+    filter_to_cond(FilterNode::leaf("notNull", "a", @vae.VNull)),
+    @eql.Cond::IsNotNull(@eql.Expr::Col("a")),
+  )
+}
+
+///|
+test "Filter TreeBean 组合族 and/or + 非直映集合显式报错（INV-QF1）" {
+  let l = leaf_node("eq", "a", @vae.VInt(1L))
+  let r2 = leaf_node("eq", "b", @vae.VInt(2L))
+  assert_eq(
+    filter_to_cond(FilterNode::group("and", [l, r2])),
+    @eql.Cond::And(
+      @eql.Cond::Compare(
+        @eql.Expr::Col("a"),
+        @eql.CmpOp::CmpEq,
+        @eql.Expr::Lit(@vae.VInt(1L)),
+      ),
+      @eql.Cond::Compare(
+        @eql.Expr::Col("b"),
+        @eql.CmpOp::CmpEq,
+        @eql.Expr::Lit(@vae.VInt(2L)),
+      ),
+    ),
+  )
+  assert_eq(
+    filter_to_cond(FilterNode::group("or", [l, r2])),
+    @eql.Cond::Or(
+      @eql.Cond::Compare(
+        @eql.Expr::Col("a"),
+        @eql.CmpOp::CmpEq,
+        @eql.Expr::Lit(@vae.VInt(1L)),
+      ),
+      @eql.Cond::Compare(
+        @eql.Expr::Col("b"),
+        @eql.CmpOp::CmpEq,
+        @eql.Expr::Lit(@vae.VInt(2L)),
+      ),
+    ),
+  )
+  // 非直映集合（not/between 族/blank 族/regex/sql/alwaysTrue/alwaysFalse/notIn）显式报错
+  for
+    op in [
+      "not", "between", "notIn", "isBlank", "isEmpty", "regex", "sql", "alwaysTrue",
+      "alwaysFalse", "length",
+    ] {
+    assert_eq(filter_err_op(FilterNode::group(op, [l])), "unsupported:\{op}")
+  }
+  // and/or 空子节点 → 报错（无恒真/恒假 Cond 形）
+  assert_eq(
+    filter_err_op(FilterNode::group("and", [])),
+    "unsupported:and(!children)",
+  )
+  assert_eq(
+    filter_err_op(FilterNode::group("or", [])),
+    "unsupported:or(!children)",
+  )
+  // like 派生操作非字符串值 → 报错
+  assert_eq(
+    filter_err_op(leaf_node("contains", "a", @vae.VInt(1L))),
+    "unsupported:contains(!str)",
+  )
+}
+
+///|
+fn filter_err_op(node : FilterNode) -> String {
+  let _ = filter_to_cond(node) catch {
+    EUnsupportedFilterOp(op=o) => return "unsupported:\{o}"
+    _ => return "other"
+  }
+  "ok"
+}

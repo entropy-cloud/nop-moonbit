@@ -95,6 +95,25 @@ QueryBean（含 owner 字段）
 
 DQL 的 split/merge 是**完全可离线测试**的算法：给一个 `QueryBean`，断言拆分出的主/子查询与合并结果。这应是移植的第一优先级。
 
+### 6a. MoonBit 交付对照（nop-query）
+
+`modules/nop-query/` 承载本节 DQL 面 + sql-lib 面（model/exec/sqllib 三包）：
+
+| Nop | MoonBit |
+| --- | --- |
+| `MdxQuerySplitter.split`/主子表拆分/维度推断 | `exec` 包 `split`/`infer_main_dims`（INV-QM5 三规则） |
+| `MdxQueryExecutor` 内存 Hash Join 合并 | `exec` 包 `execute`（dimIndex 对齐、IN 分片 1000、NULL 保留） |
+| `DaoQueryHelper.queryToCountSql` | `exec` 包 `query_to_count_sql`（fields/orderBy/limit/distinct/timeout 不进 count 形） |
+| `OrmEntityDao.existsByQuery` | `exec` 包 `exists_by_query`（只判主查询——子表字段是投影不是行过滤，子查询不构造不执行） |
+| `SqlLibManager.getSqlItemModel`/双段 invoke | `sqllib` 包 `get_sql_item`/`get_sql_item_at`（全名最后一个 '.' 拆分 + `/…/<classPath>.sql.lib` 路径形） |
+| `SqlLibManager.buildQueryBean`/`QuerySqlItemModel.invoke` | `sqllib` 包 `invoke`（`<query>` 模板闭包出 QueryBean；method 缺省 range 有值=findPage 否则 findAll；findPage offset/limit 回写，range 缺省 0/10） |
+| `SqlFiledRowMapper.mapRow` | `sqllib` 包 `map_row`（'.' 列名嵌套 + compute 计算字段 + as）+ 结果形态 `RMap`/`RColumn`/`REntity` |
+| `FilterBeans` FILTER_OP_* → TreeBean | `model` 包 `filter_to_cond`（可直映集合投影 Cond；非直映集合显式报错） |
+| `QueryBean.timeout` | 模型字段保留；split/count/exists SQL 无承载位（sql-lib 执行链不消费） |
+| `CrudBizModel` biz 方法面 | 不在本 module（service-runtime 面单独交付）；本 module 仅 query/store 面 |
+
+模板渲染（xpl）与真实 JDBC/ORM 会话执行 = 宿主；执行经注入 `QueryRunner`/`ModelResolver` 闭包离线测试（stub 行集）。
+
 ## 7. 移植优先级
 
 1. `QueryBean` 模型 + `split` + 维度推断 + 维度过滤（纯算法）。

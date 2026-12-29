@@ -127,6 +127,7 @@ fn split_err_kind(q : @mdl.QueryBean, r : &ModelResolver) -> String {
     @mdl.EDimFieldsMismatch(..) => return "mismatch"
     @mdl.EInvalidJoin(..) => return "invalid-join"
     @mdl.EUnknownRelation(owner_alias=o) => return "unknown-rel:\{o}"
+    _ => return "other"
   }
   "ok"
 }
@@ -555,4 +556,114 @@ test "非聚合主查询走 nop-eql Select 面：DISTINCT/ORDER BY/分页形态�
   // Postgres 方言分页形态（nop-eql emit_pagination）
   assert_true(run.sqls[0].contains("OFFSET 10 ROWS"))
   assert_true(run.sqls[0].contains("FETCH FIRST 5 ROWS ONLY"))
+}
+
+///|
+test "count 优化面：count 形与列表形解耦——fields/orderBy/limit/distinct/timeout 不进 count 形（INV-QC1 DaoQueryHelper:274）" {
+  let r = resolver()
+  let base : @mdl.QueryBean = {
+    ..default_query(),
+    fields: Some([fld("name")]),
+    filter: Some(
+      @eql.Cond::Compare(
+        @eql.Expr::Col("a"),
+        @eql.CmpOp::CmpEq,
+        @eql.Expr::Lit(@vae.VInt(1L)),
+      ),
+    ),
+    left_join_props: Some(["p.sub"]),
+    order_by: Some([
+      { owner: None, name: "name", desc: true, nulls_first: None, },
+    ]),
+    limit: 5,
+    offset: 10L,
+    distinct: true,
+    timeout: Some(7),
+  }
+  let desc = query_to_count_sql(base, r)
+  assert_eq(
+    desc.sql,
+    "select count(1) from \"t_main\" left join o.p.sub where \"a\" = ?",
+  )
+  assert_eq(desc.values, [@vae.VInt(1L)])
+  // timeout/列表形字段不进 count 形：去掉 timeout 后 count 形逐字一致（含值序）
+  let no_timeout : @mdl.QueryBean = { ..base, timeout: None, }
+  assert_eq(query_to_count_sql(no_timeout, r).sql, desc.sql)
+  assert_eq(query_to_count_sql(no_timeout, r).values, desc.values)
+  // sourceName 缺省回退 resolver 主实体
+  let no_src : @mdl.QueryBean = { ..default_query(), source_name: None, }
+  assert_eq(
+    query_to_count_sql(no_src, r).sql,
+    "select count(1) from \"t_main\"",
+  )
+}
+
+///|
+fn count_err_kind(q : @mdl.QueryBean, r : &ModelResolver) -> String {
+  let _ = query_to_count_sql(q, r) catch {
+    @mdl.EInvalidPropPath(path=p) => return "bad:\{p}"
+    _ => return "other"
+  }
+  "ok"
+}
+
+///|
+test "count 优化面：非法 left join prop path 显式报错（Guard.checkArgument 投影）" {
+  let r = resolver()
+  let bad : @mdl.QueryBean = {
+    ..default_query(),
+    left_join_props: Some(["a;drop"]),
+  }
+  assert_eq(count_err_kind(bad, r), "bad:a;drop")
+}
+
+///|
+test "边界族：timeout 不透传且无 SQL 位 / distinct 进主查询 SQL / disableLogicalDelete 只承载在模型位（宿主 session 语义）" {
+  let r = resolver()
+  // timeout：split 产物无字段位，执行 SQL 与 timeout=None 逐字一致（INV-QX2 排除钉定）
+  let with_timeout : @mdl.QueryBean = {
+    ..default_query(),
+    fields: Some([fld("name")]),
+    timeout: Some(5),
+  }
+  let parts = split(with_timeout, r)
+  assert_eq(parts.length(), 1)
+  let run_a = runner_of([[]])
+  let _ = execute(with_timeout, r, run_a)
+  let run_b = runner_of([[]])
+  let _ = execute({ ..with_timeout, timeout: None, }, r, run_b)
+  assert_eq(run_a.sqls[0], run_b.sqls[0])
+  assert_false(@mdl.pass_through_fields().contains("timeout"))
+  // distinct：透传清单第 9 项，进主查询 SQL 文本
+  let distinct_q : @mdl.QueryBean = {
+    ..default_query(),
+    fields: Some([fld("name")]),
+    distinct: true,
+  }
+  let run_c = runner_of([[]])
+  let _ = execute(distinct_q, r, run_c)
+  assert_true(run_c.sqls[0].contains("SELECT DISTINCT"))
+  // disableLogicalDelete：透传复制到主查询模型位；SQL 文本无承载位（逻辑删除过滤=宿主 session 语义）
+  let dld : @mdl.QueryBean = {
+    ..default_query(),
+    fields: Some([fld("name")]),
+    disable_logical_delete: true,
+  }
+  let main = split(dld, r)[0]
+  assert_true(main.disable_logical_delete)
+  let run_d = runner_of([[]])
+  let _ = execute(dld, r, run_d)
+  let run_e = runner_of([[]])
+  let _ = execute({ ..dld, disable_logical_delete: false, }, r, run_e)
+  assert_eq(run_d.sqls[0], run_e.sqls[0])
+  // existsByQuery 主查询边界（INV-QX5 OrmEntityDao:591）：子表字段不产生第二次执行
+  let ghost : @mdl.QueryBean = {
+    ..default_query(),
+    fields: Some([fld("name"), owned("orders", "amount")]),
+  }
+  let run_f = runner_of([[[@vae.VStr("a")]]])
+  let exists = exists_by_query(ghost, r, run_f)
+  assert_true(exists)
+  assert_eq(run_f.sqls.length(), 1)
+  assert_false(run_f.sqls[0].contains("t_orders"))
 }

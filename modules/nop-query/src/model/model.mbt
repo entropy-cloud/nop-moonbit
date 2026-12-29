@@ -120,6 +120,9 @@ pub(all) suberror QueryModelError {
   EDimFieldsMismatch(source_name~ : String, sub_source_name~ : String)
   EInvalidJoin(collection_name~ : String)
   EUnknownRelation(owner_alias~ : String)
+  EUnsupportedFilterOp(op~ : String)
+  EInvalidPropPath(path~ : String)
+  EKindMismatch(sql_name~ : String, kind~ : String)
 }
 
 ///|
