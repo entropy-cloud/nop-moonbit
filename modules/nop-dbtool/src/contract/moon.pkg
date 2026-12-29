@@ -1,0 +1,8 @@
+import {
+  "entropy-cloud/nop-eql" @eql,
+  "entropy-cloud/nop-orm-model/model" @mdl,
+  "entropy-cloud/nop-orm-model/ddl",
+  "entropy-cloud/nop-dbtool/meta",
+  "entropy-cloud/nop-dbtool/sync",
+  "entropy-cloud/nop-dbtool/migration" @mig,
+}

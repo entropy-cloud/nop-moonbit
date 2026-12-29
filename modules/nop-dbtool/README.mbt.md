@@ -1,7 +1,9 @@
 # entropy-cloud/nop-dbtool
 
-数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（M1-WI4，nop-data-service）。
-JDBC 连接/驱动与迁移 CLI = 宿主面，不在本 module。
+数据库元信息探测、表结构比较/同步、迁移 SQL 文本生成（M1-WI4，nop-data-service）
++ diff/useless-diff/type-change 外部输出契约投影、reverse-db 边界（oracle-reverse
+词表单项 + 不支持项显式拒绝）与 dbtool CLI 命令面投影（WI4，nop-db-schema-compat）。
+JDBC 连接/驱动与迁移 CLI 执行 = 宿主面，不在本 module。
 
 ## 来源与保真（上游探针钉，ISS-0045 形）
 
@@ -23,6 +25,7 @@ OrmDbDiffer.java:665L。
 | `meta` | DataBaseMeta 封闭容器 + 私有 DbProbe trait + 名字归一 | DataBaseMeta.java / TableSchemaMeta.java / JdbcMetaDiscovery.java（宿主） |
 | `sync` | compare（复用 WI3 diff_models）+ sync_ddl（OrmDbDiffer 档序覆写） | OrmModelDiffer.java / OrmDbDiffer.java |
 | `migration` | WI3 迁移面：gen-migration 差分 / migration.xml 模型+serializer / version comparator / migrate-plan-validate 三命令语义 / `nop.db.migration.*` 15 键（复用 nop-config 拒绝面）/ 历史表投影 / 失败码映射 / §b.2 `cli.migrate.h2` 通道契约决策面 | MigrationChangeGenerator.java / ColumnRenamePairing.java / MigrationVersionComparator.java / DbMigrationModel.java / CliDbMigration{Migrate,Plan,Validate}Command.java / AbstractDbMigrationCommand.java / DbMigrationOptions.java / DbMigrationExitCodes.java / MigrationEntryConfig.java L52–L65 / MigrationLedgerModel.java / NopDbMigrationHistory.java / drivers/cli/db-migration.md §b.2（详见 `src/migration/README.mbt.md`） |
+| `contract` | WI4 外部契约面：diff/useless-diff/type-change 外部输出形 + sync-DDL 外部形 + 探测外部形/unknown-type 降级 + reverse-db 词表单项拒绝面 + dbtool CLI 命令词/退出码 wire | JdbcMetaDiscovery.java L343–L358（降级投影）/ OrmDbDiffer.isUselessDiff L342 / oracle-reverse.dialect.xml（DATE→DATETIME、alterColumnRequiresFullDefinition、supportDdlTransaction）/ CliReverseDbCommand.java / CliGenMigrationCommand.java / CliDbMigration{Migrate,Plan,Validate,Generate}Command.java @Command name 位（详见 `src/contract/README.mbt.md`） |
 
 依赖：`nop-core`（value_eq/Value——defaultValue 比较）、`nop-config`（source 包
 拒绝面复用——WI3 配置键接线，additive import）、`nop-eql`（Dialect/quote_ident）、
@@ -40,6 +43,13 @@ WI8/WI3⑤ 先例）。`nop-orm-model` **不反向依赖** dbtool（WI3 落位�
   OrmDbDiffer：表 add → update → remove；update 表内 = add 列 → drop 索引 →
   drop 唯一键 → drop 列 →（列 modify 响亮）→ add 唯一键 → add 索引；语句发射
   复用 WI3 `apply_diff` 单操作面，唯一私有发射 = `ALTER TABLE … DROP CONSTRAINT`。
+- 外部输出契约（WI4，Closed Adjudication ⑤ wire 裁决）：diff/过滤/响亮 =
+  WI2 `nop-orm-model/ddl` `diff_models_checked`（含 filter_useless_ops +
+  check_column_changes_loud）零复制消费；sync-DDL 外部形 = 本 module sync
+  包 `sync_ddl` 零重做；退出码 = WI3 migration 包三投影函数零重做；type-change
+  = 响亮语义投影（上游 grep `typeChange|type-change` 零字面）；reverse-db
+  拒绝面 = fail-closed DELTA 投影（上游无对应命令面），词表 = WI1 单项
+  `oracle-reverse`，DDL 拒绝 wire `DdlDialect::require_ddl_face`（INV-DD2）。
 
 ## 保真 / 降级表（逐文件）
 
@@ -56,10 +66,13 @@ WI8/WI3⑤ 先例）。`nop-orm-model` **不反向依赖** dbtool（WI3 落位�
 | nop-dbtool-web（CLI/Web） | 降级=宿主 | 迁移工具 CLI = 宿主 |
 | defaultValue 字面量转义（OrmModelDiffer.convertPropValue） | 投影降级 | 结构化 @vae.Value 载荷经 value_eq 键比较；VStr 命中封闭函数名清单按名归一（上游自认无法区分字符串与函数名——注记保留）；引号字面量转义由宿主发现侧承担 |
 | 列 modify（上游 modifyColumn/DdlSqlCreator） | 响亮降级 | 超 WI3 八操作封闭集 → DbToolError::EUnsupportedOp（列类型变更同响亮）；不扩 nop-orm-model pub face |
+| oracle-reverse.dialect.xml（逆向 helper 方言） | 投影 | 三语义位逐字（DATE→DATETIME remap / alterColumnRequiresFullDefinition=true / supportDdlTransaction=false）；逆向内省接受面 + DDL 发射显式拒绝（上游无对应命令面——fail-closed DELTA 投影，Closed Adjudication ④） |
+| JdbcMetaDiscovery unknown-type 分支（L343–358） | 投影（降级非拒绝） | 回退 OTHER/ARRAY/空 + ignoreUnknownType=true → VARCHAR 降级；false → OTHER 告警继续；JDBC 类型映射本体 = 宿主 |
+| CliDiffCommand / CliExportDbCommand / CliImportDbCommand | 不移植 | 通用 JsonDiffer 面 / batch 面（Closed Adjudication ⑦ 排除）；宿主 CLI 封装 |
 
 ## 发布要件
 
-- INV ×3：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）、migration INV-MV1~3/MG1~5/MM1~3/MC1~4/MD1~6/ML1~3/MH1~3（各文件头注）。
-- README ×3：`src/meta/README.mbt.md`、`src/sync/README.mbt.md`、`src/migration/README.mbt.md`。
-- `moon info` mbti ×3（pkg.generated.mbti）。
+- INV ×4：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）、migration INV-MV1~3/MG1~5/MM1~3/MC1~4/MD1~6/ML1~3/MH1~3（各文件头注）、contract INV-CO1~CO6/RV1~RV4/CC1~CC4（`contract.mbt`/`reverse.mbt`/`command.mbt` 头注）。
+- README ×4：`src/meta/README.mbt.md`、`src/sync/README.mbt.md`、`src/migration/README.mbt.md`、`src/contract/README.mbt.md`。
+- `moon info` mbti ×4（pkg.generated.mbti）。
 - moon.work 第 37 member；四后端全绿；Nop 侧零触碰。

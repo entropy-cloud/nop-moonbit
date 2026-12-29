@@ -196,4 +196,4 @@ pub fn to_sql(expr : SqlExpr, dialect : Dialect, cap : Capability) -> String rai
 
 这不改变 `platform-landscape.md` 的相关性评级（持久化=中），但把“中”具体化为“核心可移植、边界在数据库宿主”。
 
-> MoonBit 交付对照：ORM 模型/DDL/迁移生成面已落地 `modules/nop-orm-model`（模型+类型映射+DDL+diff）与 `modules/nop-dbtool`（元信息 wrapper+同步排序）；驱动/session 面=`modules/nop-dao`（自 nop-eql 迁出）；本页其余运行时面按 ISS-0009 归 moonorm/宿主。
+> MoonBit 交付对照：ORM 模型/DDL/迁移生成面已落地 `modules/nop-orm-model`（模型+类型映射+DDL+diff）与 `modules/nop-dbtool`（元信息 wrapper+同步排序+外部输出契约投影：diff/useless-diff/type-change 外部形、reverse-db 边界 `oracle-reverse` 词表单项+不支持项显式拒绝、dbtool CLI 命令面投影）；驱动/session 面=`modules/nop-dao`（自 nop-eql 迁出）；本页其余运行时面按 ISS-0009 归 moonorm/宿主。
