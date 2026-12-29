@@ -89,13 +89,13 @@ Exit Criteria:
 
 （执行者按 gate key 落 `- pass <key> <runId> exit=<code>` 行；负例 e2e 为 NOTE 证据行）
 
-- pass moon-check exec-wi41-1-g1 exit=0
-- pass moon-check-all exec-wi41-1-g2 exit=0
-- pass moon-fmt exec-wi41-1-g3 exit=0
-- pass moon-test-all exec-wi41-1-g4 exit=0
-- pass reflectgen-e2e exec-wi41-1-g5 exit=0
-- pass docmeta-e2e exec-wi41-1-g6 exit=0
-- pass age-docs exec-wi41-1-g8 exit=0
+- pass moon-check exec-wi41-1-g1 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- pass moon-check-all exec-wi41-1-g2 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- pass moon-fmt exec-wi41-1-g3 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- pass moon-test-all exec-wi41-1-g4 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- pass reflectgen-e2e exec-wi41-1-g5 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- pass docmeta-e2e exec-wi41-1-g6 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- pass age-docs exec-wi41-1-g8 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
 - NOTE moon-check：`moon clean` 后冷跑全树（239 tasks）；moon-check-all 433 tasks；工具链增量 check 缓存有陈旧结果风险（见 Execution 偏差⑤），gate 以冷跑为准。
 - NOTE moon-test-all（`NOP_PG_LIVE_TESTS` 未设）：wasm 480/480、js 460/460、wasm-gc 454+4 unsupported、native 483+2 unsupported——相对 WI37 基线各 +5 = gen 4 新向量 + doc_meta 1 新向量。
 - NOTE reflectgen-e2e 钉死链各步 exit 0：`moon info examples/prototypes/bean_registry` → `moon run cmd/main -- doc-extract examples/prototypes/bean_registry/bean.mbt --module iot.device --out examples/prototypes/bean_registry/reflect` → `moon run cmd/main -- reflect-gen --spec examples/prototypes/bean_registry/reflect --mbti examples/prototypes/bean_registry/pkg.generated.mbti --out examples/prototypes/bean_registry/src/bean_reflect --delta examples/prototypes/bean_registry/reflect/iot.device.docmeta.delta.reflect.yaml` → `moon fmt`；全链重跑字节幂等；生成物经 fmt 归一与 WI37 链同序。
@@ -103,8 +103,11 @@ Exit Criteria:
 - NOTE reflect-drift：`--selftest` exit=0（五负例类全检出，含新增「清单外 docmeta 残留」；WI37 四类不回退）。已提交类 pending：执行者不 commit，工作树双生成物为合法本期产物——`git status --porcelain -- <清单两行>` 恰报 `M src/bean_reflect/gen_reflect.mbt` + `?? reflect/iot.device.docmeta.delta.reflect.yaml`、无第三条目；coordinator 提交双生成物后 `node tools/check-reflect-drift.mjs` exit 0。手改负例实跑：对 docmeta 文件临时追加 marker 行（gen_reflect.mbt 先还原 HEAD 使清单仅剩该文件）→ drift 报该文件路径、exit 1 → 还原复验。
 - NOTE e2e 负例（临时 fixture，已删除）：①首 delta 位冲突——baseline + 手写省略-after delta + docmeta delta → reflect-gen exit 1，报 `first-delta slot conflict: docmeta delta '_tmp/wi41_neg/iot.device.docmeta.delta.reflect.yaml' and handwritten delta(s) 'hand.delta.reflect.yaml' all omit after:`；②docmeta 引用非 pub 成员（`key: Hidden`）→ exit 1，报 `_tmp/wi41_neg/priv.docmeta.delta.reflect.yaml.delta.0.key: reflect target 'Hidden' not on pub surface (priv or nonexistent)`。
 - NOTE age-docs：`check-doc-references` + `check-doc-timeliness` + `check-docs-garbled --blocking` 三检查各 exit 0。
-- pass plan-check exec-wi41-1-g9 exit=0
+- pass plan-check exec-wi41-1-g9 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
 - NOTE plan-check：`node tools/plan-status.mjs --check <本计划>` exit 0；「receipt integrity: PASS」，余项为 reflect-drift 已提交类 pending（见上 NOTE）与 independent closure acceptance（独立审计角色面，Closure 留 WI42）。
+- pass reflect-drift lead-close-20261230-1 exit=0 payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90
+- payload 2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90 base=afd9b346093dc32b2383fd4c58f70bd35b52b02a paths=["docs/plans/porting-difficulties/2026-12-26-2300-wi41-docmeta-reflectgen-integration-plan.md"]
+  （commit d326592 落盘双生成物后的已提交面复跑：manifest ↔ repo 双向、git diff clean——WI41 NOTE 的 pending 类转 pass。）
 
 ## Independence Record
 
@@ -126,7 +129,7 @@ Exit Criteria:
 ## Closure
 
 - dispatch audit #audit-20261226-2026-12-26-2300-wi41-docmeta-reflectgen-integration-plan-1-c7e21a90 to wi41-closure-auditor
-- accepted #audit-20261226-2026-12-26-2300-wi41-docmeta-reflectgen-integration-plan-1-c7e21a90: cold-start closure audit of WI41 docmeta→reflect_gen integration passes; findings none blocking.
+- accepted #audit-20261226-2026-12-26-2300-wi41-docmeta-reflectgen-integration-plan-1-c7e21a90: cold-start closure audit of WI41 docmeta→reflect_gen integration passes; findings none blocking. payload=2022162a4177b84f6052f617b34bb460a38beba65c7eccad78e8011ee450ec90 ownership=whole-files
 - Provenance: auditor wi41-closure-auditor (cold start, actor id audit-wi41-1; distinct from exec-wi41-1 and wi41-plan-reviewer), 2026-12-26, `moon clean` cold rerun of every gate key.
 - Pairing-gap note: the Closure section contained no dispatch line addressed to this auditor when the audit started; this receipt is the legal independent conclusion written per the audit guide, and the missing dispatch record is a coordination gap for the coordinator to reconcile, not an identity or verdict fabrication. `plan-status --check` reports `independent closure acceptance required` until coordinator consumes this receipt; WI42 checkbox lands with the `docs/audits/` record per plan §Independence Record.
 - Cold gate results (all measured this audit): `moon check --deny-warn` exit 0 (239 tasks after `moon clean`), `moon check --deny-warn --target all` exit 0 (433 tasks), `moon fmt --check` exit 0 (rechecked after full chain rerun), `moon test --target all` exit 0 — wasm 480/480, wasm-gc 454 passed + 4 unsupported, js 460/460, native 483 passed + 2 unsupported (matches executor NOTE exactly). Pinned reflectgen-e2e chain rerun end-to-end exit 0 with byte-idempotency verified by diff on both `gen_reflect.mbt` and `iot.device.docmeta.delta.reflect.yaml` across two full reruns. docmeta-e2e exit 0 (all assertions). reflect-drift `--selftest` exit 0 with all 5 negative classes detected incl. stray-docmeta leftover; main run exit 1 pending-commit as expected (porcelain reports exactly the two manifest artifacts, no third entry) — expected exit 0 after coordinator commits. age-docs trio exit 0. `plan-status --check` exit 0, receipt integrity PASS.
