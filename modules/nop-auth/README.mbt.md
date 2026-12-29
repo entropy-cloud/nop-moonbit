@@ -1,6 +1,6 @@
 # nop-auth
 
-`entropy-cloud/nop-auth` 是 nop 平台 MoonBit 移植的三层权限判定纯逻辑面 module（WI10 nop-data-service）：HTTP 路径认证判定序 + `*` 通配匹配（`pathauth`）、操作权限判定与数据权限投影到 nop-eql `Cond`（`acauth`）、最小 User/Role 模型。JWT/密码编码/TOTP/verifycode/session-id 生成 = 宿主（教义：零自有密码学/随机数）；SiteMap 提供者/装载/菜单过滤 = 宿主（判定核可移植）。
+`entropy-cloud/nop-auth` 是 nop 平台 MoonBit 移植的三层权限判定纯逻辑面 module（WI10 nop-data-service + service-runtime WI3）：HTTP 路径认证判定序 + `*` 通配匹配（`pathauth`）、操作权限判定与数据权限投影到 nop-eql `Cond`（`acauth`）、登录/会话外部契约声明面（`loginsess`）、最小 User/Role 模型。JWT 签发（KID/密钥管理）/密码编码/TOTP/verifycode/session-id 生成 = 宿主（教义：零自有密码学/随机数）；SiteMap 提供者/装载/菜单过滤 = 宿主（判定核可移植）；SSO/OAuth、短信/邮件发送通道 = 宿主（WI3 裁决④）。
 
 ## Derivation（上游探锚 + 封闭裁决）
 
@@ -17,6 +17,7 @@
 
 - `pathauth/`：`AuthFilterConfig{public_paths, login_url, auth_paths, default_public}` + `is_public_path` 判定序 + `match_simple_pattern` 五形态通配（非正则、跨 `/`）。
 - `acauth/`：`UserCtx`/`RoleDataAuth`/`ResourceRoles` + `extract_user_ctx`（nop-biz ServiceContext 提取）+ `is_action_permitted`（∩ 语义、隐式 ROLE_USER、admin-skip 开关）+ `apply_data_auth`（优先级排序投影到 nop-eql `Cond`；obj 缺→原样放行、无 roleAuth→`ENoDataAuth`）+ `AuthError` suberror（`ENoDataAuth`/`EUnknown`）。
+- `loginsess/`（service-runtime WI3，封闭裁决③）：登录/会话外部契约**声明面**投影——令牌用途/KID/claims 键常量（`JwtHelper` L55-57 + `AuthApiConstants` L74-85 + `JwtAuthTokenProvider` L22-24）、`AuthToken` 七面（`AuthToken.java` L16-22）、`to_auth_token`/`parse_token_face`/`gen_token_claims`（`JwtHelper` L67-77/L142-176/L193-219——真实验签/签名 = 宿主注入）、配置开关面（`AuthCoreConfigs` L20-35 + `nop.auth.service-public` 缺省 false fail-closed + `nop.login.return-user-id` 缺省 true）、密码策略判定序（`DefaultPasswordPolicy` L88-125）+ 编码器 kind 注册表、MFA 三分支 + `nop.auth.mfa.enabled` 门 + 扫码通道声明注册、四类路径（登录/静态/文件/健康）声明投影 wire `pathauth::is_public_path`（判定序零重做）。
 
 ## 保真/降级表
 
@@ -29,6 +30,11 @@
 | `totp/TOTPAuthenticator` + `Base32` | **宿主**（裁决⑤新增红线面） |
 | `verifycode/IVerifyCodeGenerator` 族 | **宿主**（随机数红线） |
 | `login/RandomSessionIdGenerator` | **宿主**（随机数红线） |
+| JWT 签发面：KID 密钥表管理、HMAC-SHA256 签名/验签、legacy 令牌密钥、`SignedJWT` 序列化 | **宿主**（WI3 裁决④：零自有密码学；MoonBit 只投 `TokenFace`/claims 装配声明面） |
+| SSO/OAuth 端点与通道（`nop-oauth`、`ChannelBindService` OAuth 网络边界） | **宿主**（WI3 裁决④/⑥；MoonBit 只投 `scan_login_channels` 声明注册） |
+| 短信/邮件发送通道（`SmsCodeStore`/`EmailCodeStore` 发送侧） + `totp/TOTPAuthenticator` | **宿主**（WI3 裁决④；store 判定输入面不搬） |
+| beans 装载/feature 门（`auth-service.beans.xml` 装配、`nop.auth.quarkus-dev-public`/`nop.auth.download-file-public` feature 求值） | **宿主**（WI3：MoonBit 投 `default_auth_declarations` 声明面，不装载） |
+| 登录流程编排（`LoginServiceImpl` 会话/审计/ORM 面）、`AuthHttpServerFilter` 过滤器链 | **宿主**（Non-Goal） |
 | SiteMap 提供者/DAO 装载/菜单过滤（`SiteMapProviderImpl` 装载面） | **宿主**（裁决②：判定核可移植） |
 | `SiteCacheData` permission→roles 纯集合判定 + `containsRole` 隐式 ROLE_USER | `is_action_permitted` 纯函数（可移植锚） |
 | `DefaultActionAuthChecker` admin-skip（`CFG_AUTH_SKIP_CHECK_FOR_ADMIN`，ROLE_ADMIN/`nop-admin`） | `is_action_permitted` 显式 `admin_skip: Bool` 参数（投影偏离：配置开关→参数） |
@@ -52,4 +58,4 @@ moon test --target all                          # workspace 全树四后端
 cd modules/nop-auth && moon test --target all   # 成员级四后端
 ```
 
-pathauth 12 test（判定序矩阵 + 通配向量含 `*a*` 跨 `/` 子串）、acauth 14 test（操作判定矩阵 + 数据权限投影 + 提取路径），四后端绿。`moon check --deny-warn` / `moon fmt --check` / `moon info` 随 workspace 门禁执行。
+pathauth 12 test（判定序矩阵 + 通配向量含 `*a*` 跨 `/` 子串）、acauth 14 test（操作判定矩阵 + 数据权限投影 + 提取路径）、loginsess 13 test（INV-LS1~LS10 登录/会话契约向量，WI3），四后端绿。`moon check --deny-warn` / `moon fmt --check` / `moon info` 随 workspace 门禁执行。
