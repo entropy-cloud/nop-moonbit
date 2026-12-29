@@ -22,7 +22,7 @@ audit-rounds: 0
 
 ### M2 — 交换格式、报表竖切片与协议面
 
-- [ ] WI6 record/record-mapping 与通用数据交换兼容（`when`/`mandatory`/`schema`/`optional`/`ignoreWhenEmpty`/`varName`/嵌套 `mapping`/`itemMapping`/`itemFilterExpr`/`flattenFrom`/`flattenTo`/`patternField`/反向映射；JSON/XML/YAML/MessageBean/DTO/Jackson 多态与默认值/未知字段/往返规则） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: record-mapping 交换兼容证据 + 格式契约扩展; deps: nop-engines-formats WI23, nop-kernel-runtime WI1, nop-parity-acceptance WI1)
+- [x] WI6 record/record-mapping 与通用数据交换兼容（`when`/`mandatory`/`schema`/`optional`/`ignoreWhenEmpty`/`varName`/嵌套 `mapping`/`itemMapping`/`itemFilterExpr`/`flattenFrom`/`flattenTo`/`patternField`/反向映射；JSON/XML/YAML/MessageBean/DTO/Jackson 多态与默认值/未知字段/往返规则） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: record-mapping 交换兼容证据 + 格式契约扩展; deps: nop-engines-formats WI23, nop-kernel-runtime WI1, nop-parity-acceptance WI1)
 - [ ] WI7 文档与二进制格式外部契约兼容（Excel/OOXML docx/xlsx/pptx/PDF/SVG/Markdown/Word model/二进制 record 编解码/格式转换；字节编码、往返损失规则与不支持格式显式拒绝；Word 文档模型/mermaid/converter/tablesaw 未列入 `nop-engines-formats` 交付清单，无独立 module 的部分按契约扩展承载或显式 `not-run(missing-capability)` 登记，不得静默裁剪） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: 文档/二进制格式兼容证据 + 可复用夹具; deps: nop-engines-formats WI24, nop-engines-formats WI25, nop-engines-formats WI26, nop-engines-formats WI27, nop-engines-formats WI28, nop-engines-formats WI29, nop-parity-acceptance WI1)
 - [ ] WI8 报表模型与引擎-格式集成竖切片兼容（report 模型/表达式/布局与 Excel/PDF/DOCX 输出契约；rule→record→excel/PDF 等端到端输入文件到产物/状态的可观察结果） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: 报表/竖切片兼容证据与报告; deps: WI1, WI6, WI7, nop-engines-formats WI30)
 
