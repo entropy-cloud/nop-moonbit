@@ -13,3 +13,13 @@
 ## 契约来源
 
 - 本计划 Phase 2 record 行（最小 API + 测试）；NOP 记录交换面语义留后端消费 WI 扩展。
+
+## WI6 交换面接线（plan 2026-12-29-9100，映射级语义归属 `entropy-cloud/nop-record`）
+
+- **face 对应（本包源零触碰）**：`RecordRow` ↔ record-mapping 的 mapping 目标行面；`RecordCodec`
+  定界行 ↔ record-mapping flatten 线形（`{prefix}-{index}-{prop}`，`entropy-cloud/nop-record`
+  `flatten_list_parse` / `flatten_list_generate`）——两者同为记录交换投影，编码职责不重叠。
+- **未知字段契约**：本包编解码按 `RecordRow.names` 显式闭集自描述，无 unknown 语义命中；mapping 级
+  `ignoreUnknownFields` / 往返收敛语义由 `entropy-cloud/nop-record` `RecordMapping::check_unknown_fields`
+  承载（映射面），后端消费 WI 在行编解码上接线。
+- **MessageBean**：上游 pin 无通用 MessageBean 交换面 → `not-run(missing-capability)` 登记（不虚构）。

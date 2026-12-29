@@ -369,3 +369,465 @@ test "X8 peek DSL: parse + text buffer match (GET/and/or/not/wildcard/hex)" {
   assert_eq(buf.peek_next(-1, 2), None)
   assert_eq(buf.peek_next(8, 0), Some(""))
 }
+
+/// WI6 DELTA 测试（Closed Adjudication (c) 八条 residue）：X9 itemMapping
+/// 应用（list/map 元素逐项 mapObject）/ X10 itemFilterExpr 过滤应用 /
+/// X11 flattenFrom/flattenTo FlattenListProcessor 语义 / X12 patternField
+/// 展开 / X13 反向映射命名 / X14 mapping 级面（before/afterMapping、
+/// ignoreUnknownFields、fromClass/toClass DTO 载体、baseMapping 声明）/
+/// X15 schema 投影降级面 / X16 组合往返（flatten + itemMapping + 未知字段）。
+
+///|
+test "X9 itemMapping application: list + map element mapObject" {
+  // element mapping: v -> out (doubling via injected valueExpr)
+  let item_map = {
+    ..RecordMapping::new("itemMap"),
+    fields: [
+      {
+        ..FieldMapping::new("out"),
+        from: Some("v"),
+        value_expr: Some({
+          call: fn(_s, v : @m.Value) {
+            match v {
+              @m.VInt(n) => @m.VInt(n * 2L)
+              _ => v
+            }
+          },
+        }),
+      },
+    ],
+  }
+  let f = {
+    ..FieldMapping::new("items"),
+    from: Some("list"),
+    item_mapping: Some(item_map),
+  }
+  let source : Map[String, @m.Value] = Map([
+    (
+      "list",
+      @m.VList([
+        @m.VMap(Map([("v", @m.VInt(1L))])),
+        @m.VMap(Map([("v", @m.VInt(2L))])),
+      ]),
+    ),
+  ])
+  let target : Map[String, @m.Value] = Map([])
+  f.apply_field(source, target, Map([]))
+  assert_eq(
+    target.get("items"),
+    Some(
+      @m.VList([
+        @m.VMap(Map([("out", @m.VInt(2L))])),
+        @m.VMap(Map([("out", @m.VInt(4L))])),
+      ]),
+    ),
+  )
+  // map branch: per-entry keyed application
+  let f2 = {
+    ..FieldMapping::new("entries"),
+    from: Some("map"),
+    item_mapping: Some(item_map),
+  }
+  let source2 : Map[String, @m.Value] = Map([
+    ("map", @m.VMap(Map([("a", @m.VMap(Map([("v", @m.VInt(5L))])))]))),
+  ])
+  let target2 : Map[String, @m.Value] = Map([])
+  f2.apply_field(source2, target2, Map([]))
+  assert_eq(
+    target2.get("entries"),
+    Some(@m.VMap(Map([("a", @m.VMap(Map([("out", @m.VInt(10L))])))]))),
+  )
+  // scalar shape -> ERR_RECORD_FIELD_NOT_COLLECTION_TYPE
+  let source3 : Map[String, @m.Value] = Map([("list", @m.VInt(1L))])
+  match
+    attempt(fn() raise MappingError { f.apply_field(source3, Map([]), Map([])) }) {
+    Some(MappingError::EFieldNotCollectionType(name, label)) => {
+      assert_eq(name, "items")
+      assert_eq(label, "1")
+    }
+    _ => assert_false(true)
+  }
+  // null + mandatory -> mandatory error; null + non-mandatory -> skipped
+  let fnull = {
+    ..FieldMapping::new("items"),
+    from: Some("zzz"),
+    item_mapping: Some(item_map),
+    mandatory: true,
+  }
+  match
+    attempt(fn() raise MappingError {
+      fnull.apply_field(Map([]), Map([]), Map([]))
+    }) {
+    Some(MappingError::EFieldMandatory(_)) => ()
+    _ => assert_false(true)
+  }
+  let fskip = {
+    ..FieldMapping::new("items"),
+    from: Some("zzz"),
+    item_mapping: Some(item_map),
+  }
+  let t3 : Map[String, @m.Value] = Map([])
+  fskip.apply_field(Map([]), t3, Map([]))
+  assert_eq(t3.get("items"), None)
+}
+
+///|
+test "X10 itemFilterExpr applied per element before item mapping" {
+  let item_map = {
+    ..RecordMapping::new("itemMap"),
+    fields: [{ ..FieldMapping::new("out"), from: Some("v"), }],
+  }
+  let keep_odd = {
+    call: fn(_s, value : @m.Value) {
+      match value {
+        @m.VMap(m) =>
+          match m.get("v") {
+            Some(@m.VInt(n)) => @m.VBool(n % 2L == 1L)
+            _ => @m.VBool(false)
+          }
+        _ => @m.VBool(false)
+      }
+    },
+  }
+  let f = {
+    ..FieldMapping::new("items"),
+    from: Some("list"),
+    item_mapping: Some(item_map),
+    item_filter_expr: Some(keep_odd),
+  }
+  let source : Map[String, @m.Value] = Map([
+    (
+      "list",
+      @m.VList([
+        @m.VMap(Map([("v", @m.VInt(1L))])),
+        @m.VMap(Map([("v", @m.VInt(2L))])),
+        @m.VMap(Map([("v", @m.VInt(3L))])),
+      ]),
+    ),
+  ])
+  let target : Map[String, @m.Value] = Map([])
+  f.apply_field(source, target, Map([]))
+  assert_eq(
+    target.get("items"),
+    Some(
+      @m.VList([
+        @m.VMap(Map([("out", @m.VInt(1L))])),
+        @m.VMap(Map([("out", @m.VInt(3L))])),
+      ]),
+    ),
+  )
+}
+
+///|
+test "X11 flattenFrom/flattenTo FlattenListProcessor semantics" {
+  // flattenFrom: `{prefix}-{index}-{prop}` keys -> ordered list of maps
+  let source : Map[String, @m.Value] = Map([
+    ("addr-2-street", @m.VString("Oak")),
+    ("addr-1-street", @m.VString("Main")),
+    ("addr-1-zip", @m.VString("111")),
+    ("unrelated", @m.VInt(1L)),
+  ])
+  let rows = flatten_list_parse("addr", source)
+  assert_eq(rows.length(), 2)
+  assert_eq(rows[0].get("street"), Some(@m.VString("Main")))
+  assert_eq(rows[0].get("zip"), Some(@m.VString("111")))
+  assert_eq(rows[1].get("street"), Some(@m.VString("Oak")))
+  // malformed keys -> EFlattenBadFieldName (non-int index / no index)
+  match
+    attempt(fn() raise MappingError {
+      ignore(flatten_list_parse("addr", Map([("addr-x-street", @m.VNull)])))
+    }) {
+    Some(MappingError::EFlattenBadFieldName(_)) => ()
+    _ => assert_false(true)
+  }
+  match
+    attempt(fn() raise MappingError {
+      ignore(flatten_list_parse("addr", Map([("addr-", @m.VNull)])))
+    }) {
+    Some(MappingError::EFlattenBadFieldName(_)) => ()
+    _ => assert_false(true)
+  }
+  match
+    attempt(fn() raise MappingError {
+      ignore(flatten_list_parse("addr", Map([("addr-1", @m.VNull)])))
+    }) {
+    Some(MappingError::EFlattenBadFieldName(_)) => ()
+    _ => assert_false(true)
+  }
+  // flattenTo: list of maps -> `{prefix}-{index}-{prop}` keys (1-based)
+  let target : Map[String, @m.Value] = Map([])
+  flatten_list_generate(
+    "out",
+    [Map([("a", @m.VInt(1L))]), Map([("b", @m.VString("x"))])],
+    target,
+  )
+  assert_eq(target.get("out-1-a"), Some(@m.VInt(1L)))
+  assert_eq(target.get("out-2-b"), Some(@m.VString("x")))
+  // dotted prop path generates nested maps on generate
+  let target2 : Map[String, @m.Value] = Map([])
+  flatten_list_generate("f", [Map([("p.q", @m.VBool(true))])], target2)
+  assert_eq(target2.get("f-1-p"), Some(@m.VMap(Map([("q", @m.VBool(true))]))))
+  // field-level wiring: flattenFrom replaces the from-lookup
+  let fm = {
+    ..FieldMapping::new("addr"),
+    flatten_from: true,
+    item_mapping: Some({
+      ..RecordMapping::new("row"),
+      fields: [{ ..FieldMapping::new("street"), from: Some("street"), }],
+    }),
+  }
+  let t3 : Map[String, @m.Value] = Map([])
+  fm.apply_field(source, t3, Map([]))
+  assert_eq(
+    t3.get("addr"),
+    Some(
+      @m.VList([
+        @m.VMap(Map([("street", @m.VString("Main"))])),
+        @m.VMap(Map([("street", @m.VString("Oak"))])),
+      ]),
+    ),
+  )
+  // flattenTo writes flattened keys instead of the field name
+  let ft = {
+    ..FieldMapping::new("addr"),
+    flatten_from: true,
+    flatten_to: true,
+  }
+  let t4 : Map[String, @m.Value] = Map([])
+  ft.apply_field(source, t4, Map([]))
+  assert_eq(t4.get("addr"), None)
+  assert_eq(t4.get("addr-1-street"), Some(@m.VString("Main")))
+  assert_eq(t4.get("addr-2-street"), Some(@m.VString("Oak")))
+}
+
+///|
+test "X12 patternField expansion (glob match, ignore, dynamic gen)" {
+  let pf = {
+    ..PatternField::new(),
+    from_pattern: Some("dyn.*"),
+    to: Some("renamed"),
+    compute_expr: Some(const_eval(@m.VString("gen"))),
+  }
+  let pf_ignore = {
+    ..PatternField::new(),
+    from_pattern: Some("skip.*"),
+    ignore: true,
+  }
+  let pf_dyn = {
+    ..PatternField::new(),
+    to: Some("only"),
+    compute_expr: Some(const_eval(@m.VInt(7L))),
+  }
+  let source : Map[String, @m.Value] = Map([
+    ("dyn.a", @m.VInt(1L)),
+    ("dyn.b", @m.VInt(2L)),
+    ("skip.me", @m.VInt(3L)),
+    ("plain", @m.VInt(4L)),
+  ])
+  let processed : Array[String] = []
+  let generated = process_pattern_fields(
+    [pf, pf_ignore, pf_dyn],
+    source,
+    processed,
+  )
+  // both matched dyn.* fields generate (to applied), skip.* consumed by
+  // ignore (no config), the no-pattern dynamic gen emits `only`
+  assert_eq(generated.length(), 3)
+  assert_eq(generated[0].name, "renamed")
+  assert_eq(generated[0].from, Some("dyn.a"))
+  assert_eq(generated[1].name, "renamed")
+  assert_eq(generated[1].from, Some("dyn.b"))
+  assert_eq(generated[2].name, "only")
+  assert_eq(generated[2].from, None)
+  assert_eq(processed, ["dyn.a", "dyn.b", "skip.me"])
+  // application through map_object: declared fields first, generated after
+  let mapping = {
+    ..RecordMapping::new("m"),
+    fields: [{ ..FieldMapping::new("keep"), from: Some("plain"), }],
+    pattern_fields: [pf, pf_ignore, pf_dyn],
+  }
+  let target : Map[String, @m.Value] = Map([])
+  mapping.map_object(source, target, Map([]))
+  assert_eq(target.get("keep"), Some(@m.VInt(4L)))
+  assert_eq(target.get("renamed"), Some(@m.VString("gen")))
+  assert_eq(target.get("only"), Some(@m.VInt(7L)))
+  assert_eq(target.get("skip.me"), None)
+  // glob: `*` matches exactly one dot segment
+  assert_true(glob_match("a.*.c", "a.b.c"))
+  assert_false(glob_match("a.*.c", "a.b.d"))
+  assert_false(glob_match("a.*", "a.b.c"))
+  assert_true(glob_match("*", "anything"))
+}
+
+///|
+test "X13 reverse mapping name (MarkdownDslResourceLoader face)" {
+  assert_eq(reverse_mapping_name("pkg.sub.a_to_b"), "pkg.sub.b_to_a")
+  assert_eq(reverse_mapping_name("a_to_b"), "b_to_a")
+  // package prefix ends at the last dot BEFORE the _to_
+  assert_eq(reverse_mapping_name("pkg.v1_to_v2"), "pkg.v2_to_v1")
+  assert_eq(reverse_mapping_name("no.to.marker"), "no.to.marker")
+  assert_eq(reverse_mapping_name("plain_to"), "plain_to")
+  assert_eq(reverse_mapping_name(""), "")
+  // the FIRST _to_ wins and the rest stays in the to-part
+  assert_eq(reverse_mapping_name("a_to_b_to_c"), "b_to_c_to_a")
+}
+
+///|
+test "X14 mapping-level faces: hooks, ignoreUnknownFields, DTO carrier, baseMapping" {
+  let order : Array[String] = []
+  let before = {
+    call: fn(_s, _v : @m.Value) {
+      order.push("before")
+      @m.VBool(true)
+    },
+  }
+  let skip_all = {
+    call: fn(_s, _v : @m.Value) {
+      order.push("before")
+      @m.VBool(false)
+    },
+  }
+  let after = {
+    call: fn(_s, _v : @m.Value) {
+      order.push("after")
+      @m.VNull
+    },
+  }
+  let mapping = {
+    ..RecordMapping::new("dto"),
+    // DTO carrier face: fromClass/toClass class-mapping carrier (no generic
+    // MessageBean surface upstream — not-run(missing-capability) registration)
+    from_class: Some("io.nop.FromDto"),
+    to_class: Some("io.nop.ToDto"),
+    base_mapping: Some("baseMappingName"),
+    ignore_unknown_fields: true,
+    before_mapping: Some(before),
+    after_mapping: Some(after),
+    fields: [{ ..FieldMapping::new("a"), from: Some("a"), }],
+  }
+  assert_eq(mapping.from_class, Some("io.nop.FromDto"))
+  assert_eq(mapping.to_class, Some("io.nop.ToDto"))
+  assert_eq(mapping.base_mapping, Some("baseMappingName"))
+  let source : Map[String, @m.Value] = Map([
+    ("a", @m.VInt(1L)),
+    ("extra", @m.VString("x")),
+  ])
+  let target : Map[String, @m.Value] = Map([])
+  mapping.map_object(source, target, Map([]))
+  assert_eq(order, ["before", "after"])
+  assert_eq(target.get("a"), Some(@m.VInt(1L)))
+  // ignoreUnknownFields=true: unknown source keys dropped silently
+  let unknown = mapping.check_unknown_fields(source)
+  assert_eq(unknown, ["extra"])
+  // falsy beforeMapping skips the body entirely (no fields, no after)
+  let blocked = { ..mapping, before_mapping: Some(skip_all), }
+  let order2 : Array[String] = []
+  let _ = order2
+  let target2 : Map[String, @m.Value] = Map([])
+  blocked.map_object(source, target2, Map([]))
+  assert_eq(target2.get("a"), None)
+  // ignoreUnknownFields=false raises EUnknownFields
+  let strict = { ..RecordMapping::new("strict"), fields: mapping.fields, }
+  match
+    attempt(fn() raise MappingError {
+      ignore(
+        strict.check_unknown_fields(Map([("a", @m.VNull), ("zzz", @m.VNull)])),
+      )
+    }) {
+    Some(MappingError::EUnknownFields(names)) => assert_eq(names, ["zzz"])
+    _ => assert_false(true)
+  }
+  // clean source passes
+  assert_eq(strict.check_unknown_fields(Map([("a", @m.VNull)])), [])
+}
+
+///|
+test "X15 schema projected-declared face (degraded, host execution)" {
+  // ISchema(:172) is carried as a declared reference only; execution =
+  // host / nop-validate schema layer (Closed Adjudication (c) residue 7)
+  let f = {
+    ..FieldMapping::new("s"),
+    from: Some("a"),
+    schema: Some("io.nop.schemas.MySchema"),
+  }
+  assert_eq(f.schema, Some("io.nop.schemas.MySchema"))
+  // schema declaration does not alter the apply pipeline
+  let source : Map[String, @m.Value] = Map([("a", @m.VInt(3L))])
+  let target : Map[String, @m.Value] = Map([])
+  f.apply_field(source, target, Map([]))
+  assert_eq(target.get("s"), Some(@m.VInt(3L)))
+  // pattern fields carry the declared schema into generated configs
+  let pf = {
+    ..PatternField::new(),
+    from_pattern: Some("d"),
+    schema: Some("schemaRef"),
+    when: Some(const_eval(@m.VBool(true))),
+  }
+  let generated = process_pattern_fields([pf], Map([("d", @m.VNull)]), [])
+  assert_eq(generated.length(), 1)
+  assert_eq(generated[0].schema, Some("schemaRef"))
+  assert_eq(generated[0].when is Some(_), true)
+}
+
+///|
+test "X16 composed round trip: flatten in, itemMapping, flatten out, unknown fields" {
+  let row_map = {
+    ..RecordMapping::new("row"),
+    ignore_unknown_fields: true,
+    fields: [
+      { ..FieldMapping::new("name"), from: Some("name"), },
+      {
+        ..FieldMapping::new("age"),
+        from: Some("age"),
+        data_type: Some(@m.DTInt),
+      },
+    ],
+  }
+  let mapping = {
+    ..RecordMapping::new("people"),
+    ignore_unknown_fields: true,
+    fields: [
+      {
+        ..FieldMapping::new("people"),
+        flatten_from: true,
+        item_mapping: Some(row_map),
+        flatten_to: true,
+      },
+    ],
+  }
+  // wire shape: p-{index}-{prop} rows with an extra (dropped) column
+  let source : Map[String, @m.Value] = Map([
+    ("people-1-name", @m.VString("ann")),
+    ("people-1-age", @m.VString("31")),
+    ("people-1-extra", @m.VString("dropped")),
+    ("people-2-name", @m.VString("bob")),
+    ("people-2-age", @m.VString("27")),
+  ])
+  let target : Map[String, @m.Value] = Map([])
+  mapping.map_object(source, target, Map([]))
+  assert_eq(target.get("people-1-name"), Some(@m.VString("ann")))
+  assert_eq(target.get("people-1-age"), Some(@m.VInt(31L)))
+  assert_eq(target.get("people-2-name"), Some(@m.VString("bob")))
+  assert_eq(target.get("people-2-age"), Some(@m.VInt(27L)))
+  // unknown columns dropped silently (mapping-level ignoreUnknownFields)
+  assert_eq(target.get("people-1-extra"), None)
+  assert_eq(target.get("p-1-name"), None)
+  // all wire keys consumed through the flatten prefix -> no unknown fields
+  let strict = { ..mapping, ignore_unknown_fields: false, }
+  assert_eq(strict.check_unknown_fields(source), [])
+  // a key outside the flatten prefix raises on the strict variant
+  let source2 : Map[String, @m.Value] = Map([
+    ("people-1-name", @m.VString("ann")),
+    ("people-1-age", @m.VString("31")),
+    ("note", @m.VString("unconsumed")),
+  ])
+  match
+    attempt(fn() raise MappingError {
+      ignore(strict.check_unknown_fields(source2))
+    }) {
+    Some(MappingError::EUnknownFields(names)) => assert_eq(names, ["note"])
+    _ => assert_false(true)
+  }
+  // ... and is dropped silently when ignoreUnknownFields=true
+  assert_eq(mapping.check_unknown_fields(source2), ["note"])
+}

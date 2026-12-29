@@ -24,6 +24,10 @@ pub(all) struct ValueMapper {
 /// itemFilterExpr(:108) / defaultValue / mandatory / ignoreWhenEmpty /
 /// virtual / varName / optional-flatten family carried as booleans /
 /// data_type = IGenericType(:186) projected onto the StdDataType subset.
+/// WI6 DELTA slots (Closed Adjudication (c)): itemMapping(:121 resolved
+/// injection — ref resolution by name = host, the RESOLVED config is injected)
+/// / schema(:172 ISchema projected-declared — execution = host / nop-validate
+/// schema layer) / flattenFrom(:80) / flattenTo(:87) booleans.
 pub(all) struct FieldMapping {
   name : String
   from : String?
@@ -40,6 +44,10 @@ pub(all) struct FieldMapping {
   mandatory : Bool
   ignore_when_empty : Bool
   is_virtual : Bool
+  schema : String?
+  item_mapping : RecordMapping?
+  flatten_from : Bool
+  flatten_to : Bool
 }
 
 ///|
@@ -62,6 +70,10 @@ pub fn FieldMapping::new(name : String) -> FieldMapping {
     mandatory: false,
     ignore_when_empty: false,
     is_virtual: false,
+    schema: None,
+    item_mapping: None,
+    flatten_from: false,
+    flatten_to: false,
   }
 }
 

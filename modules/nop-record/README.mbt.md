@@ -82,3 +82,20 @@ STRING/ANY/null-decl + EConvertFailed 错误路径）+ peek DSL 解析器
 | repeatUntil/repeatCountExpr/switchOnExpr 循环编排 | EvalHook 形状保留；循环执行 = 宿主 | 依赖 reader 控制流 |
 | RecordTemplateManager 模板生成 | 宿主（xlang 注入求值器已承载表达式面） | 闭裁决 (d) 实消费登记于 deps 行，不移植模板机制 |
 | `_gen` 其余 meta 类（_PacketCodecModel/_RecordFileMeta/_RecordPaginationMeta 等） | 未圈定 → 后续 WI | codec/file body 属 WI24/宿主 |
+
+**WI6 增量面（plan 2026-12-29-9100，Closed Adjudication (c) 八条 residue，X1-X8/M1-M7 零重做）**：
+itemMapping 应用（resolved 注入 + list/map 元素 mapObject）、itemFilterExpr 应用（注入闭包，求值=dsl WI6）、
+flattenFrom/flattenTo FlattenListProcessor 语义（`{prefix}-{index}-{prop}` 线形）、patternField 展开
+（glob 投影）、反向映射命名（`_to_` 首现交换）、mapping 级面（before/afterMapping + baseMapping 声明 +
+ignoreUnknownFields + fromClass/toClass DTO 载体）、schema 投影降级声明、mapping 级未知字段/往返语义。
+MessageBean：上游 pin 无通用面 → `not-run(missing-capability)` 登记，不实现。证据 = mapping_wbtest
+X9-X16（8 新块）。增量降级行：
+
+| 面 | 处置 | 依据 |
+| --- | --- | --- |
+| patternField `to` 表达式模板（capture vars） | 字面目标名投影（None=保留源名） | evaluateToExpression = xlang 注入求值（dsl WI6 载体）；本面按声明面投影 |
+| fromPattern 匹配器 | 点段 `*` glob 子集 | ICompiledPathMatcher ant 风格全谱 = 宿主 |
+| itemMapping 元素值域 | map-backed（VMap 行；标量 EFieldNotCollectionType） | 上游 bean 元素经 makeTargetObject 构造 = 宿主构造面 |
+| schema 字段面 | `schema : String?` 声明引用，不执行 | ISchema(:172) 执行 = 宿主 / nop-validate schema 层（裁决 (c)7） |
+| 通用 MessageBean 交换面 | `not-run(missing-capability)` | pin 处仅具体 bean（RuleLog/Mqtt）；裁决 (a) 禁虚构 |
+| mapping 级未知字段宿主执行点 | 投影为 `RecordMapping::check_unknown_fields` | 上游执行点在 markdown/json 宿主 |

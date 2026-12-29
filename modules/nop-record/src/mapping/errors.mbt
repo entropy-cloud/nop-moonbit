@@ -21,4 +21,9 @@ pub(all) suberror MappingError {
   /// Sub-mapping reference (`mapping` / itemMapping) = host traversal;
   /// fail-closed in the pure face.
   ESubMappingHost(String)
+  /// ERR_RECORD_INVALID_FLATTEN_LIST_FIELD_NAME — flatten key without an
+  /// int index segment (FlattenListProcessor.parseField guard).
+  EFlattenBadFieldName(String)
+  /// Mapping-level unknown source fields with ignoreUnknownFields=false.
+  EUnknownFields(Array[String])
 }
