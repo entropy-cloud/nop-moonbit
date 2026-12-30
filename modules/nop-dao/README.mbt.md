@@ -85,4 +85,4 @@ cd modules/nop-dao && moon test --target all    # 成员级四后端
 
 ### 测试入口增量
 
-`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块。WI9 增量：`cache` 包 12 test 块（五契约族 + 边界登记 + 版本化值兼容解包）+ slice C11/C12 两块（占位消费 + 租户隔离切片），包级合计 127 test 块，四后端绿（全树现值 wasm 2658 / wasm-gc 2601 / js 2603 / native 2663，unsupported 4/2 为 target 依赖既有位）。
+`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块。WI9 增量：`cache` 包 13 test 块（五契约族 + 边界登记 + 版本化值兼容解包）+ slice C11/C12 两块（占位消费 + 租户隔离切片），包级合计 128 test 块，四后端绿（全树现值 wasm 2658 / wasm-gc 2601 / js 2603 / native 2663，unsupported 4/2 为 target 依赖既有位）。

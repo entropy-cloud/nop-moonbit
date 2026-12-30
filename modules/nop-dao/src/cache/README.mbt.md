@@ -34,6 +34,6 @@ wire 消费：`modules/nop-cache` `contract.Cache` trait（`[String, Value]` 单
 
 ## 测试
 
-`cache_wbtest.mbt` 12 test 块：五契约族（region/键形态与模型位、读写穿透与一级命中优先、失效 + fence/CAS + 事务聚合 listener、租户键隔离 + 逻辑删除交互、批量与查询级聚合失效）+ 边界登记表 + 版本化值兼容解包；切片位见 `slice_wbtest.mbt` C11/C12（占位消费 + 租户隔离切片）。
+`cache_wbtest.mbt` 13 test 块：五契约族（region/键形态与模型位、读写穿透与一级命中优先、失效 + fence/CAS + 事务聚合 listener、租户键隔离 + 逻辑删除交互、批量与查询级聚合失效）+ 边界登记表 + 版本化值兼容解包；切片位见 `slice_wbtest.mbt` C11/C12（占位消费 + 租户隔离切片）。
 
 - 投影差注记（收口复审观察 2）：read_through CAS 败者丢弃 loader 结果返回 miss（上游 repairGlobalCache 败者仍使用已载 DB 值仅跳过回填）；单线程重入投影下安全（无陈旧数据落地、调用方重载），如实登记。
