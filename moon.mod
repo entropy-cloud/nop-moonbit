@@ -32,6 +32,10 @@ import {
   "entropy-cloud/nop-xpl@0.1.0",
   "entropy-cloud/nop-eql@0.1.0",
   "entropy-cloud/nop-graphql-schema@0.1.0",
+  // WI17 asset-* 加载面 additive 声明（worktree 成员模块本地解析；
+  // runner moon.pkg 消费见 nop-compat/runner/moon.pkg OQ6 注）。
+  "entropy-cloud/nop-duckdb@0.1.0",
+  "entropy-cloud/nop-markdown-ext@0.1.0",
   "entropy-cloud/nop-graphql-exec@0.1.0",
   "entropy-cloud/nop-postgres@0.1.0",
 }

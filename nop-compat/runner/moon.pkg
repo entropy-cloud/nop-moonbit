@@ -18,4 +18,10 @@ import {
   "entropy-cloud/nop-xpl/gen" @xplgen,
   "entropy-cloud/nop-xpl/ast" @xplast,
   "entropy-cloud/nop-xpl/parse",
+  // WI17 asset-* 十三族加载面 additive 依赖（wbtest 消费；OQ6 定案：
+  // graphql/csv/md 三面在树可消费，nop-excel 不加——端口侧无 workbook
+  // 读取面可消费，xlsx 走登记向量面，见 model_asset_corpus.mbt 头注）。
+  "entropy-cloud/nop-graphql-schema" @gql,
+  "entropy-cloud/nop-duckdb/tabular",
+  "entropy-cloud/nop-markdown-ext/markdown" @md,
 }
