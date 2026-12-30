@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI13
 verify: [digest-consistency, report-cli, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -13,7 +13,7 @@ verify: [digest-consistency, report-cli, age-docs, plan-check, check-plan-receip
 > (1) **suite v1.1.0 dsl surface 实态（逐 case 实数）**：232 active cases——`dsl:xdef` 5、`dsl:xdsl` 5、`dsl:xlang` 2、`dsl:xmeta` 2、`dsl:xpl` 4、`dsl:xt` 4、**`dsl:orm` 1（orm-minimal-cli-gap，channel-gap 冻结形）**、**`dsl:api-model` 1（xbiz-minimal-cli-gap 冻结形）**。两者唯一 case 均为 `[FAIL]` + `unknown-model-file-type` 冻结快照，非 `[OK]` 覆盖；**无独立 `dsl:xbiz` feature 键**（parity WI4 通道裁决：xbiz 外部面由 api-model 契约承载，不新建契约）。
 > (2) **driver 契约面实态**：`drivers/dsl/orm.md`/`api-model.md` 已声明 `orm.validate`/`xbiz.validate` action 词汇位（沿 `xdef.validate` §b 形：工作区复制 + `{exitCode, files, summary}` json-normalized）并显式登记 cli 通道不可达 → 首批 case = channel-gap 冻结形、「`[OK]` 形态 = ISS-0054 人类批准点」。ORM 语义经 graphql 投影两例、xbiz 经 graphql+http 投影两例部分承载。
 > (3) **WI7 交付锚（消费，不重复登记）**：owner doc `model-first-and-codegen.md` §9 Deferred 行「登记归 WI13 缺口单」+ D-1/D-2（doc-scoped）；runner README model-channel note 三点互证；coverage_matrix 零 case 契约 carrier 守卫。**本计划 = 消费端**：Deferred 行兑现为具名需求单文档，§9/runner note 仅指针级回写，不新增登记事实。
-> (4) **WI1/WI2 证据面（消费）**：inventory pin `8d1d72ab` 11008 items/49 families/162 ORM；WI2 `check-orm-closure.mjs` 162/162 MoonBit 侧闭包（裁决⑤：不宣称 suite 侧覆盖，缺口 carrier=parity-wi4）；WI7 夹具花名册四语料钉定样本可作 case 语料粒度先例。
+> (4) **WI1/WI2 证据面（消费）**：inventory pin `8d1d72abfe` 10925 items/49 families/orm 162/xbiz 912/xmeta 1033/xdef 368（评审 F1 勘误口径）；WI2 `check-orm-closure.mjs` 162/162 MoonBit 侧闭包（裁决⑤：不宣称 suite 侧覆盖，缺口 carrier=parity-wi4）；WI7 夹具花名册四语料钉定样本可作 case 语料粒度先例。
 > (5) **parity 通道实态**：parity WI4 ✓ batch-1（含模型面需求单承载职责）；WI6 未勾（scope=format/protocol）。**模型面后续批次 carrier 归属为 OQ1**。
 > (6) **登记面裁决**：需求单落 `docs/requirements/`（stable name、current-tense；doc-organization 规则）；不建 machine-readable registry（消费方 WI8 按名读 doc 已足够——OQ2 备选留档）；roadmap WI13 勾选零触碰。
 > (7) **OQ3 预裁**：162 ORM 全量 vs 代表性钉定——裁决规则落需求单 §2（沿 WI2 裁决⑤口径：闭包守卫背书全量性、suite 钉定代表形，执行期定案）；OQ4 裁定：零代码改动 → verify 不加 MoonBit 键（scoped 排除显式声明，非遗漏）。
@@ -28,7 +28,7 @@ verify: [digest-consistency, report-cli, age-docs, plan-check, check-plan-receip
 ## Goals
 
 - **需求单文档交付**：`docs/requirements/nop-model-dsl-surface-gap-requirements.md`（stable name，current-tense）两层内容：
-  - **缺口清单（scenario 级）**——surface:feature × 场景维（加载/校验/Delta/继承/默认值/投影）逐格登记：现状/目标形态/阻塞条件/唯一 carrier/等级；行编号 `GAP-<FEATURE>-nn`；至少覆盖：`dsl:orm`——162 ORM 全量加载/校验（现 0 例 `[OK]`）、`x:extends` 继承链、`_vfs/_delta` 覆盖、默认值语义对账、ORM→codegen 投影 case；`dsl:api-model`——4 项 api family 逐项加载/校验、必需 `ext` 属性/API vs SPI 校验；`dsl:xbiz`（api-model 名下）——912 项加载/校验、继承/gen-extends/post-extends、`bo:`/自定义动作/auth 声明校验、GraphQL/REST 投影扩容；`dsl:xmeta`——Delta/继承/默认值扩容（现 2 例 vs 1028 项族）；`dsl:xdef`——校验场景扩容（现 5 例 vs 358 项族）。每行携带「登记项不得视为已覆盖」。
+  - **缺口清单（scenario 级）**——surface:feature × 场景维（加载/校验/Delta/继承/默认值/投影）逐格登记：现状/目标形态/阻塞条件/唯一 carrier/等级；行编号 `GAP-<FEATURE>-nn`；至少覆盖：`dsl:orm`——162 ORM 全量加载/校验（现 0 例 `[OK]`）、`x:extends` 继承链、`_vfs/_delta` 覆盖、默认值语义对账、ORM→codegen 投影 case；`dsl:api-model`——4 项 api family 逐项加载/校验、必需 `ext` 属性/API vs SPI 校验；`dsl:xbiz`（api-model 名下）——912 项加载/校验（pin 现值）、继承/gen-extends/post-extends、`bo:`/自定义动作/auth 声明校验、GraphQL/REST 投影扩容；`dsl:xmeta`——Delta/继承/默认值扩容（现 2 例 vs 1033 项族）；`dsl:xdef`——校验场景扩容（现 5 例 vs 368 项族）。每行携带「登记项不得视为已覆盖」。
   - **driver 契约需求**——逐 feature 声明扩容 case 的 action 词汇（复用既有词汇位，零新 action）、expected 形（`{exitCode, files, summary}` json-normalized）、语料选取口径（实名 + inventory sha256 钉定，WI7 先例；全量 vs 代表性裁决规则 OQ3）、record 通道（Nop 侧 recorder）、验收规则（登记项在 support-matrix/报告中 not-run/carrier 口径，永不计 pass）、ISS-0054 重开条件。
 - **登记锚闭环**：§9 Deferred 行与 runner README model-channel note 补具名指针（指针级单行更新，事实零新增零重复）；roadmap 零 diff。
 - **需求可消费性**：结构化到 WI8 深审可按 `GAP-*` 行号逐行引用、parity 后续 batch 逐项认领。
@@ -42,7 +42,7 @@ verify: [digest-consistency, report-cli, age-docs, plan-check, check-plan-receip
 - 任何 MoonBit 代码/测试新增（本 WI 为登记/需求单；MoonBit 证据面 WI1–WI7 已交付——verify 键 scoped 排除显式声明）。
 - runner adapter 新增与 caseOverride 翻转。
 - suite 侧登记项视作已覆盖（登记 ≠ 覆盖）。
-- 逐文件 11008 items 清单复制入需求单（scenario 级 + inventory 引用；inventory 为唯一全量权威）。
+- 逐文件 10925 items 清单复制入需求单（scenario 级 + inventory 引用；inventory 为唯一全量权威）。
 - xbiz 独立 `dsl:xbiz` 契约新建（parity WI4 通道裁决：api-model 契约承载）。
 - roadmap 任何勾选变更（coordinator 专属）。
 
@@ -72,6 +72,7 @@ verify: [digest-consistency, report-cli, age-docs, plan-check, check-plan-receip
 Targets: 需求单 doc 缺口清单节，`docs/logs/{year}/{month}-{day}-nop-model-compat.md`
 Skill: none
 
+- [ ] Add: 族规模复核——以镜像 `nop-compat/suite/inventories/nop-builtin-models.json` 现值（pin `8d1d72abfe`：10925/49/orm 162/xbiz 912/xmeta 1033/xdef 368）复核全部族规模引用，禁沿用 WI1 旧 pin 时代计数（评审 F1）。
 - [ ] Add: 只读探针收口——`suite.json` v1.1.0 dsl surface 逐 feature case 分桶实数复核；`drivers/dsl/*.md` 八契约词汇位与 channel-gap 裁决行实读；WI7 `model-tool-compat` 向量与夹具花名册引用口径确认；WI1 inventory 族规模/WI2 闭包守卫结论引用确认；§9 Deferred 行与 runner note 逐字实读（指针回写锚定位）。
 - [ ] Decision: 缺口矩阵裁决——scenario 维 × feature 键逐格定稿：现状/目标/阻塞/carrier/等级；`GAP-<FEATURE>-nn` 命名规则定案；「全量 vs 代表性钉定」逐 feature 裁决（OQ3 预裁口径：闭包守卫背书全量性、suite 钉定代表形）；「登记项不得视为已覆盖」逐行携带。
 - [ ] Proof: 矩阵每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
@@ -127,7 +128,15 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审期落 dispatch review 行 + iteration 共识行；修复后翻 active。）
+- dispatch review #review-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-1-3d91c7f5 to mwi13-plan-reviewer
+- 2026-12-31：iteration 1，共识 needs-changes #review-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-1-3d91c7f5
+  （冷启动独立评审逐项复核：格式/回执语法与 WI7 模板逐节吻合；6 verify 键全实存——零 MoonBit 键配三处显式 scoped 排除声明诚实自洽；roadmap WI13 全行核符 deps WI1–WI4 全勾；suite.json dsl 分桶实数逐位核符、两 gap case 亲读为 channel-gap 冻结形、drivers 契约词汇位与 ISS-0054 批准点行逐字在案、§9/runner/roadmap 三点锚全实存、parity WI4 batch-1 措辞核符、requirements 落位规则核符。1 处 must-fix：F1 inventory pin/计数错配——「8d1d72ab+11008/1028/358」混用新 pin 与 WI1 旧 pin 时代计数，实数 10925/1033/368（已折叠统一为 pin `8d1d72abfe` 现值 + Phase 1 增族规模复核指令禁沿旧数）。修复后 delta 复核即可，无需重派冷启动。）
+- dispatch review #review-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-2-7e4a1b09 to mwi13-plan-reviewer
+- 2026-12-31：iteration 2，共识 needs-changes #review-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-2-7e4a1b09
+  （delta 复核（git diff ef2376d 亲读 9 行全审）：F1 折叠不完整——Goals/Phase-1 两处已折核符，残留两处（R1 探针(4) L16、R2 Non-Goals L45 仍 11008/8d1d72ab）；**流程旗标：pass 门禁未过即翻 active——回滚 draft 待残留修复 + round-3 delta 复核后再翻**。折区外零回退实证。本轮教训再证 lesson 09 增补口径：折叠声明必须全文件 grep 实证（本 coordinator 连续第三次同模式失误——已列 WI14 类复盘收割清单）。）
+- dispatch review #review-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-3-c85f21d4 to mwi13-plan-reviewer
+- 2026-12-31：iteration 3，共识 pass #review-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-3-c85f21d4
+  （冷启动独立评审 round-3 delta 确认（非重派）。git diff ef2376d 全 diff 亲读：R1 修正核符——探针(4) L16 与镜像 inventory（pinnedCommit `8d1d72abfed0…`）逐位吻合；R2 修正核符——Non-Goals L45「逐文件 10925 items」；流程旗标兑现——status 回滚 draft、round-2 回执逐字转录含原文。残留 `11008` 仅存回执 prose 引文（逐字记录非规范主张，合规）。折区外零回退全项维持 round-1 实证。计划可翻 active。）
 
 ## Verification
 
