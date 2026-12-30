@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI17
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -139,7 +139,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写。dispatch 行精确文法 `- dispatch review #id to actor`——裁定 3。）
+- dispatch review #review-20261231-2026-12-31-13900-wi17-model-asset-families-batch-classification-full-load-plan-1-a8f31d62 to mwi17-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-13900-wi17-model-asset-families-batch-classification-full-load-plan-1-a8f31d62
+  （独立冷启动评审全检自 repo 证据重推：12 verify 键全实存、check-inventory 第三次承继口径一致、目录实参/尾换行/proof 节归属/dispatch 文法四教训核符；§2.5 四相骨架逐族逐相全等、旧值 1450/648/28 在案勘误锚正当；inventory 自数十三族逐格全等 1427=726+701（reconcile 权威 isBuildCopy 规则重算）；处置表 13 行全等；两守卫本机实跑 exit 0（nopDir HEAD cc59fa9a 漂移、src 零漂移）；真实加载器三处在树；sql lexer/properties parser 全树无实证；WI13 GAP 零行；WI16 Closure 670/670 在案。裁定 (1)–(12) 一致（裁定 11 与 WI16 deferred reopening 不触发自洽）。反 slack 与范围诚实全过。两处非阻塞观察供 executor：(O-1) 裁定 12 标签 OQ1–OQ5 vs 清单含 OQ6——按 OQ6 实项执行；(O-2) 「第三次承继」计数依 WI14 立案原点口径。计划文本零修改。pass。）
 
 ## Verification
 
