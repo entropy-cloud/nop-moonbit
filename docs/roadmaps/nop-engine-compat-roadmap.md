@@ -26,7 +26,7 @@ audit-rounds: 0
 - [x] WI7 Excel/OOXML 文档格式外部契约兼容（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.1） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.1; Deliverable: Excel/OOXML 文档格式兼容证据 + 可复用夹具; deps: nop-engines-formats WI25, nop-engines-formats WI26, nop-parity-acceptance WI1)
 - [ ] WI8 报表模型与引擎-格式集成竖切片兼容（report 模型/表达式/布局与 Excel/PDF/DOCX 输出契约；rule→record→excel/PDF 等端到端输入文件到产物/状态的可观察结果） (Owner: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`; Deliverable: 报表/竖切片兼容证据与报告; deps: WI1, WI6, WI7, WI15, WI16, nop-engines-formats WI30)
 - [x] WI15 PDF/SVG/Markdown 与缺失 module 边界（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.2） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.2; Deliverable: PDF/SVG/Markdown 兼容证据 + Word 文档模型/mermaid/converter/tablesaw 边界登记; deps: nop-engines-formats WI27, nop-engines-formats WI28, nop-engines-formats WI29, nop-parity-acceptance WI1)
-- [ ] WI16 二进制 record 编解码与格式转换（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.3） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.3; Deliverable: 二进制 record 编解码与格式转换兼容证据; deps: nop-engines-formats WI24, nop-parity-acceptance WI1)
+- [x] WI16 二进制 record 编解码与格式转换（设计见 docs/architecture/nop-compatibility-work-slicing.md §4.3） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §4.3; Deliverable: 二进制 record 编解码与格式转换兼容证据; deps: nop-engines-formats WI24, nop-parity-acceptance WI1)
 
 ### M3 — 审核与修复
 
