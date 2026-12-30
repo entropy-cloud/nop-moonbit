@@ -2,7 +2,7 @@
 status: active
 mission: nop-engine-compat
 work-item: WI7
-verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-excel, moon-test-ooxml, moon-info, digest-consistency, report-cli, age-docs, plan-check]
+verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-excel, moon-test-ooxml, moon-info, digest-consistency, report-cli, age-docs, plan-check, check-support-matrix]
 ---
 
 # 2026-12-30-10500-wi7-excel-ooxml-doc-format-contract-compat-plan Excel/OOXML 文档格式外部契约兼容与可复用夹具
@@ -67,16 +67,16 @@ intra-phase guard（frontmatter 清单外显式路径守卫）：`node nop-compa
 Targets: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`（新 §），`docs/logs/{year}/{month}-{day}-nop-engine-compat.md`
 Skill: none
 
-- [ ] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：上游 `nop-format/nop-excel` 读写面（XSSFWorkbook/POI 绑定 = 宿主的 README 降级行复核）、`nop-format/nop-ooxml` docx/pptx 高层模型与 zip OPC 运行时宿主面、kernel-cli convert xlsx 不可达口径复测（可重放探针命令 + RAW 输出落锚，lesson 12 增补）、record-mappings.xlsx loader 缺失与 quarkus 非 oracle 冻结口径复核、Nop 侧 suite 无 format driver/case 的存在性探针（`git ls-tree` 形）。**证据规则：每个裁决行锚实名文件/行号/冻结 case 口径；无法确证如实标 `unverified`。**
-- [ ] 新增：MoonBit 侧实态探针（只读）：nop-excel/nop-ooxml 现有 face 与 §4.1 三分片义务（xlsx 读写契约/pptx-docx 读写契约/拒绝面与夹具）的逐项缺口清单——「读写往返损失规则」在纯逻辑子集上的可交付投影面裁决（序列日期↔民用日期往返、cellref parse/format 往返、part-name/URI resolve/relativize 往返、content-type parse/toString 往返），产出夹具落位候选清单供 Phase 2/3 裁决。
-- [ ] 决策：四态裁决表逐构造落 owner doc 新 §（current-tense）：支持面（两 module 纯逻辑契约，WI7 起以夹具钉定）、显式拒绝面（未支持格式构造的 fail-loud 声明形）、channel-gap 行（xlsx zip/XML 读写、OPC zip 运行时、docx/pptx 对象模型、kernel-cli xlsx 通道、quarkus 非 oracle——唯一 carrier 登记）、Deferred 行（reopening event = ISS-0054 类人类批准或 parity carrier 扩容）；含「与 Nop 参考语义的已知偏差清单」表（以两 module README 降级表为源逐条续编号）与可复用夹具清单占位（Phase 2/3 定案）。
-- [ ] 证明：裁决表每行可溯源（实名锚/降级表行/可重放探针 RAW）；`digest-consistency` exit 0（镜像零改动实证）；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：上游 `nop-format/nop-excel` 读写面（XSSFWorkbook/POI 绑定 = 宿主的 README 降级行复核）、`nop-format/nop-ooxml` docx/pptx 高层模型与 zip OPC 运行时宿主面、kernel-cli convert xlsx 不可达口径复测（可重放探针命令 + RAW 输出落锚，lesson 12 增补）、record-mappings.xlsx loader 缺失与 quarkus 非 oracle 冻结口径复核、Nop 侧 suite 无 format driver/case 的存在性探针（`git ls-tree` 形）。**证据规则：每个裁决行锚实名文件/行号/冻结 case 口径；无法确证如实标 `unverified`。**
+- [x] 新增：MoonBit 侧实态探针（只读）：nop-excel/nop-ooxml 现有 face 与 §4.1 三分片义务（xlsx 读写契约/pptx-docx 读写契约/拒绝面与夹具）的逐项缺口清单——「读写往返损失规则」在纯逻辑子集上的可交付投影面裁决（序列日期↔民用日期往返、cellref parse/format 往返、part-name/URI resolve/relativize 往返、content-type parse/toString 往返），产出夹具落位候选清单供 Phase 2/3 裁决。
+- [x] 决策：四态裁决表逐构造落 owner doc 新 §（current-tense）：支持面（两 module 纯逻辑契约，WI7 起以夹具钉定）、显式拒绝面（未支持格式构造的 fail-loud 声明形）、channel-gap 行（xlsx zip/XML 读写、OPC zip 运行时、docx/pptx 对象模型、kernel-cli xlsx 通道、quarkus 非 oracle——唯一 carrier 登记）、Deferred 行（reopening event = ISS-0054 类人类批准或 parity carrier 扩容）；含「与 Nop 参考语义的已知偏差清单」表（以两 module README 降级表为源逐条续编号）与可复用夹具清单占位（Phase 2/3 定案）。
+- [x] 证明：裁决表每行可溯源（实名锚/降级表行/可重放探针 RAW）；`digest-consistency` exit 0（镜像零改动实证）；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] owner doc 新 § 就位：四态裁决表 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
+- [x] owner doc 新 § 就位：四态裁决表 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
 
 ## Phase 2 — Excel 契约层证据 + 可复用夹具（nop-excel）
 
@@ -85,56 +85,58 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moonbit-engine-compat`（branch `nop-engine-compat`）。
 
-- [ ] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：契约向量按 §4.1 分片命名成组（excel-cellref 往返/units 换算/builtin_formats 闭表/date 模式识别 + 序列换算含 1900 闰年 bug 双向钉/error_value 8 值），每向量带上游行锚注释与 `[V]/[S]/[U]` 等级标注，供 WI8/WI15 引用；落位 = module 内联 wbtest 向量 + README 夹具清单节（备选：独立 fixtures 包——首日实证裁决）。
-- [ ] 新增：excel 契约向量夹具——cellref `parse(format(x)) == x` 往返向量、A1 行号 +1 显示语义向量、date 序列换算双向向量（序列 60 → 1900-03-01 lenient 归一、`yyyy年m月d日` 命中/`2017年2月7日` 不命中 charset 闭集向量）、error_value/units/builtin_formats 抽样钉定向量；「读写往返损失规则」以纯逻辑可交付面声明（xlsx 文件字节读写 = 宿主，fail-loud 不实现）。
-- [ ] 证明：`moon-test-excel` 契约向量全绿（含显式宿主边界声明形）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
+- [x] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：契约向量按 §4.1 分片命名成组（excel-cellref 往返/units 换算/builtin_formats 闭表/date 模式识别 + 序列换算含 1900 闰年 bug 双向钉/error_value 8 值），每向量带上游行锚注释与 `[V]/[S]/[U]` 等级标注，供 WI8/WI15 引用；落位 = module 内联 wbtest 向量 + README 夹具清单节（备选：独立 fixtures 包——首日实证裁决）。
+- [x] 新增：excel 契约向量夹具——cellref `parse(format(x)) == x` 往返向量、A1 行号 +1 显示语义向量、date 序列换算双向向量（序列 60 → 1900-03-01 lenient 归一、`yyyy年m月d日` 命中/`2017年2月7日` 不命中 charset 闭集向量）、error_value/units/builtin_formats 抽样钉定向量；「读写往返损失规则」以纯逻辑可交付面声明（xlsx 文件字节读写 = 宿主，fail-loud 不实现）。
+- [x] 证明：`moon-test-excel` 契约向量全绿（含显式宿主边界声明形）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
 
 Exit Criteria:
 
-- [ ] excel 契约层夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
-- [ ] module README/INV 更新（夹具清单节 + 宿主排除项重申）。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] excel 契约层夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
+- [x] module README/INV 更新（夹具清单节 + 宿主排除项重申）。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — OOXML 契约层证据 + 夹具（nop-ooxml）+ 矩阵/登记面闭合
 
 Targets: `modules/nop-ooxml/src/ooxml/`（契约向量夹具），`nop-compat/runner/support-matrix.json`（format surface 条目 + note），`nop-compat/runner/README.md`
 Skill: nop-git
 
-- [ ] 新增：ooxml 契约向量夹具——part-name 校验/自然序比较（数字段数值胜词典序、前导零尾差 quirk）向量、`_rels` URI resolve/relativize/combine 往返向量（含 javadoc 背离两处实测钉定）、content-type RFC 2616 parse/toString 往返向量、relationship_types/content_types 闭表抽样向量；docx/pptx 对象模型缺失的显式拒绝声明形（typed fail-loud，不冒充支持）。
-- [ ] 新增：`support-matrix.json` moonbit backends surfaces 新增 `format` 条目——`not-run`/`missing-capability` + WI7 note（format 面冻结 suite 零 driver/case；契约层与夹具由 engine-compat WI7 交付；扩容经 nop-parity-acceptance carrier；xlsx 通道不可达口径引用 drivers/cli/convert.md §a）；不新增任何 caseOverride、不动既有七 surface 条目；矩阵守卫 `check-support-matrix.mjs` exit 0（执行首日验证新增条目与 guard coverage 口径兼容，不兼容则改登记位置为 note-only 并记录裁决——open question 2）。
-- [ ] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`moon-test-ooxml` 全绿；`moon-check`/`moon-check-all`/`moon-fmt` exit 0；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
+- [x] 新增：ooxml 契约向量夹具——part-name 校验/自然序比较（数字段数值胜词典序、前导零尾差 quirk）向量、`_rels` URI resolve/relativize/combine 往返向量（含 javadoc 背离两处实测钉定）、content-type RFC 2616 parse/toString 往返向量、relationship_types/content_types 闭表抽样向量；docx/pptx 对象模型缺失的显式拒绝声明形（typed fail-loud，不冒充支持）。
+- [x] 新增：`support-matrix.json` moonbit backends surfaces 新增 `format` 条目——`not-run`/`missing-capability` + WI7 note（format 面冻结 suite 零 driver/case；契约层与夹具由 engine-compat WI7 交付；扩容经 nop-parity-acceptance carrier；xlsx 通道不可达口径引用 drivers/cli/convert.md §a）；不新增任何 caseOverride、不动既有七 surface 条目；矩阵守卫 `check-support-matrix.mjs` exit 0（执行首日验证新增条目与 guard coverage 口径兼容，不兼容则改登记位置为 note-only 并记录裁决——open question 2）。
+- [x] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`moon-test-ooxml` 全绿；`moon-check`/`moon-check-all`/`moon-fmt` exit 0；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
 
 Exit Criteria:
 
-- [ ] ooxml 契约层夹具落地 + format surface 登记就位（one fact, one surface：与 owner doc 新 § 登记一致）。
-- [ ] `nop-compat/runner/README.md` 更新（format surface 登记面说明）。
-- [ ] `docs/logs/` 更新（矩阵/登记一节）。
+- [x] ooxml 契约层夹具落地 + format surface 登记就位（one fact, one surface：与 owner doc 新 § 登记一致）。
+- [x] `nop-compat/runner/README.md` 更新（format surface 登记面说明）。
+- [x] `docs/logs/` 更新（矩阵/登记一节）。
 
 ## Phase 4 — 证据固化 + 全树验证 + 冷启动独立审计收口
 
 Targets: 契约测试向量（Phase 2/3 已落），`nop-compat/reports/latest.json`（如再生则入库），本计划
 Skill: none
 
-- [ ] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
-- [ ] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于夹具注释与 owner doc 裁决表；channel-gap 事实（xlsx/docx/pptx 读写面、kernel-cli 通道、quarkus 非 oracle）与「无 case 面不宣称兼容」写入 owner doc § 与执行记录；§4.1 交付口径声明 = 契约层证据 + 可复用夹具 + channel-gap 登记（非文件字节 parity）。
-- [ ] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor 与本计划起草者/执行者）：复核两 module 夹具向量锚点自证、矩阵 format 条目口径、owner doc 裁决表、payload 不动点卫生、suite 镜像零改动 → 复审回执（Draft Review Record）。
-- [ ] Follow-up（晋升触发器：ISS-0054 获批解锁 Nop 侧 format 通道，或 nop-parity-acceptance 落 format surface driver/case 扩容载体，或宿主 zip/XML 能力立项）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记。
-- [ ] 证明：复审通过（re-audit-until-pass：审计 finding → 修复 → 复跑 → 再审直至 pass；cold-start auditor 须异于本 roadmap WI1–WI6 全部历史 actor——排除清单：neng1/neng2/neng3/neng4/neng5/neng6 各自的 -executor/-plan-reviewer/-closure-auditor/-reverifier）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于夹具注释与 owner doc 裁决表；channel-gap 事实（xlsx/docx/pptx 读写面、kernel-cli 通道、quarkus 非 oracle）与「无 case 面不宣称兼容」写入 owner doc § 与执行记录；§4.1 交付口径声明 = 契约层证据 + 可复用夹具 + channel-gap 登记（非文件字节 parity）。
+- [x] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor 与本计划起草者/执行者）：复核两 module 夹具向量锚点自证、矩阵 format 条目口径、owner doc 裁决表、payload 不动点卫生、suite 镜像零改动 → 复审回执（Draft Review Record）。
+- [x] Follow-up（晋升触发器：ISS-0054 获批解锁 Nop 侧 format 通道，或 nop-parity-acceptance 落 format surface driver/case 扩容载体，或宿主 zip/XML 能力立项）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记。
+- [x] 证明：复审通过（re-audit-until-pass：审计 finding → 修复 → 复跑 → 再审直至 pass；cold-start auditor 须异于本 roadmap WI1–WI6 全部历史 actor——排除清单：neng1/neng2/neng3/neng4/neng5/neng6 各自的 -executor/-plan-reviewer/-closure-auditor/-reverifier）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证，审计者复核）。
-- [ ] closure audit 由冷启动独立第三方（排除清单同上，≠ 起草者/执行者/复审者）出具 accepted 回执；record-note 评估完成（bug note / lesson 是否 warranted，显式判定随交付落日志）。
-- [ ] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证，审计者复核）。
+- [x] closure audit 由冷启动独立第三方（排除清单同上，≠ 起草者/执行者/复审者）出具 accepted 回执；record-note 评估完成（bug note / lesson 是否 warranted，显式判定随交付落日志）。
+- [x] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
 
 ## Execution
 
-（执行日由协调者 dispatch 冷启动执行者后，在本节落单条裸行 `- Executor: <session-id>`——恰一条、单行、无括注、无第二条；执行首日落位/错误映射等裁决以缩进 prose 续写在本节内，不写任何语法形占位行。）
+- Executor: eng-wi7-executor
+  - 首日裁决（Phase 2）：夹具组织形 = module 内联 wbtest 命名组（`excel_contract_fixtures_wbtest.mbt` / `ooxml_contract_fixtures_wbtest.mbt`）+ module README「Contract fixture roster (WI7)」节；独立 fixtures 包否——会重复 pub 面、新增 member 而无复用增益。
+  - 首日裁决（Phase 3 / open question 2）：`check-support-matrix.mjs` 对 moonbit surfaces 新增 `format` 条目实跑兼容（SURFACES 枚举本含 `format`；`--report` 复核 exit 0，coverage-complete 口径不变）→ 采纳矩阵条目登记（not-run/missing-capability + WI7 note），不降级 note-only；零 caseOverride 变更、`registry_generated.mbt` 零 diff。
 
 ## Independence Record
 
-- 计划作者：eng-wi7-planner（冷启动起草）· 计划评审：待 dispatch · 执行者：待 dispatch · 复审：待 dispatch · 结项审计：待 dispatch（五方互异；评审/复审/审计者须排除 neng1–neng6 全部历史 actor，回执以实际 dispatch 为准）
+- 计划作者：eng-wi7-planner · 计划评审：eng-wi7-plan-reviewer · 执行者：eng-wi7-executor · 复审/收口审计：eng-wi7-fix-auditor（五方互异；均排除 neng1–neng6 全部历史 actor）
 
 ## Draft Review Record
 
@@ -144,9 +146,24 @@ Exit Criteria:
 
 ## Verification
 
-（执行者按 gate key 落 `- pass <key> <runId> exit=<code> payload=<hash>` 行，置于本节内；payload 完整 hash 只出现在 plan 回执行实时值，日志 prose 一律截断-8 或「plan 行实时值」措辞；本节起始为空，append-only，不预写语法形行。）
+- pass moon-check exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass moon-check-all exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass moon-fmt exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass moon-test-all exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass moon-test-excel exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass moon-test-ooxml exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass moon-info exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass digest-consistency exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass report-cli exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass age-docs exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass plan-check exec-wi7-gates-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- pass check-support-matrix exec-wi7-p3-1 exit=0 payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9
+- payload 770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9 base=3529cd80465fdeeba501e0dc79d6731d3d179c3b paths=["docs/logs/2026/12-30-nop-engine-compat.md","docs/moonbit-guide/05-nop-platform/data-formats-and-records.md","docs/plans/nop-engine-compat/2026-12-30-10500-wi7-excel-ooxml-doc-format-contract-compat-plan.md","modules/nop-excel/README.mbt.md","modules/nop-excel/src/excel/excel_contract_fixtures_wbtest.mbt","modules/nop-ooxml/README.mbt.md","modules/nop-ooxml/src/ooxml/ooxml_contract_fixtures_wbtest.mbt","nop-compat/runner/README.md","nop-compat/runner/support-matrix.json"]
 
 ## Closure
+
+- dispatch audit #audit-20261230-2026-12-30-10500-wi7-excel-ooxml-doc-format-contract-compat-plan-1-8e2f46a3 to eng-wi7-fix-auditor
+- accepted #audit-20261230-2026-12-30-10500-wi7-excel-ooxml-doc-format-contract-compat-plan-1-8e2f46a3: 复审 FIX AUDIT VERDICT pass（contract-layer + fixtures 计划全项核实：LIVE xlsx 探针复审者自跑 exit 1 + unknown-model-file-type 与 owner doc §6 RAW 恒等；oracle 锚 @5b0e96ca 6+ 实名自证；夹具 FG-E1~E5/FG-O0~O5 四后端全绿 + 独立重算 5 处命中（serial 60 lenient、f007/f7 自然序 len 差 2、combine 双斜杠空串、D-O1 javadoc transposition 实证、charset 闭集）；矩阵 format surface 全量条目 + caseOverrides 恒 10 + registry 零 diff；九键+守卫 RAW 实跑全绿 2486/2425+4/2431/2489+2；payload 5c09cc31… 9 路径双跑复现；suite 镜像/delivered 计划零触碰；§4.1 divergence 声明在案；反 slack 可证伪性全过。2 minor：owner doc 锚表两处类名缺路径前缀、CellPosition L131 空行起锚——不阻塞）payload=770c94dd67a3be9294fed5ea2c08402536d0100484c9de8d5ac97a61089161b9 ownership=whole-files
 
 ## Deferred But Adjudicated
 

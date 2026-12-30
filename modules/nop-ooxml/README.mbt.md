@@ -65,6 +65,21 @@ nop-ooxml-common 内 ~2.2k 行中 zip/XML 无关纯函数子集（Closed Adjudic
 | --- | --- | --- |
 | `src/ooxml` | relationship_types（URI 闭表）/ content_types（MIME 默认 + 扩展映射）/ namespaces（OPC namespace + TargetMode）/ office_xml_relation（struct + OfficeConstants）/ errors（错误码面）/ part_name（M1.x 校验 + 自然序比较）/ packaging_uri（rel-part-name/resolve/relativize/combine/create_part_name/encode/decode/filename）/ content_type（RFC 2616 解析核） | INV-O1~O11 |
 
+## Contract fixture roster (WI7)
+
+Named contract fixture groups live in `src/ooxml/ooxml_contract_fixtures_wbtest.mbt`
+(inline wbtest vectors — day-1 adjudication: same rationale as nop-excel;
+referenceable by name for WI8/WI15). Grades `[V]/[S]/[U]` as in nop-excel:
+
+| 组名 | 面 | 锚（pin 5b0e96ca） | 等级 |
+| --- | --- | --- | --- |
+| FG-O0 | 宿主边界声明：zip OPC 容器运行时（OfficePackage/\*Part/IOfficeBinaryDataProcessor）与 docx/pptx 高层对象模型（POI/docx4j 绑定）= 宿主，无 API 面（absence = fail-loud typed declaration 形），绝不冒充支持 | README 降级表 (b)/(d) 行；上游 `nop-ooxml-docx` 19 main java / `nop-ooxml-pptx` 5 main java @pin（WI7 探针） | [V] |
+| FG-O1 | ooxml-partname-validate：M1.x 校验矩阵 + typed `ERR_OOXML_INVALID_PART_PATH` 拒绝形 | `PackagePartName.java` M1.1/M1.3-M1.10 | [V] |
+| FG-O2 | ooxml-partname-natural-order：数字段数值胜词典序（lowercase 先行，javadoc 背离钉 D-O2）；前导零数值相等后长度尾差裁决（`/f007.png` vs `/f7.png` = 2，无回落 0，钉 D-O3） | `PackagePartName.java` compare L433/L449 | [V] |
+| FG-O3 | ooxml-uri-roundtrip：resolve/relativize/combine 往返；javadoc 背离钉 D-O1（relativizeURI javadoc 例实参转置 → `'../document.xml'`）；combine 双斜杠 → `""` quirk；encode/decode 往返 | `PackagingURIHelper.java` L257/L445/L460/L224/L237/L669/L508 | [V] |
+| FG-O4 | ooxml-content-type-rfc2616：parse/toString 往返（参数插入序投影）+ typed `ERR_OOXML_INVALID_FORMAT` 拒绝形 | `internal/ContentType.java` 全文 252 行 | [V] |
+| FG-O5 | ooxml-closed-tables：relationship_types/content_types 抽样钉定（docx 扩展无默认表项 = 上游 null 面） | `PackageRelationshipTypes.java` L36-L131、`ContentTypes.java` L34-86/L118-136 | [V] |
+
 ## 保真 / 降级表
 
 | 上游面 | 本 module 形态 | 状态 |

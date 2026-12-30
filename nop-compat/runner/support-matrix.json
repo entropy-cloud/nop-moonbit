@@ -39,6 +39,11 @@
      "reason": "missing-capability",
      "note": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
     },
+    "format": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "WI7: format surface stays not-run(missing-capability) — frozen suite v1.1.0 declares zero format drivers and zero format cases (INV-WI1-R1 forbids undeclared driver registration), so this entry registers carrier ownership only: Excel/OOXML contract-layer evidence + reusable fixture groups (modules/nop-excel FG-E0..E5, modules/nop-ooxml FG-O0..O5) are delivered by nop-engine-compat WI7; surface expansion (format driver/case) goes through the nop-parity-acceptance carrier; the xlsx exchange channel is unreachable on kernel-cli (no record-mappings.xlsx loader — live probe nop.err.core.component.unknown-model-file-type, drivers/cli/convert.md §a); xlsx/docx/pptx file byte read/write is a host-boundary face (owner doc docs/moonbit-guide/05-nop-platform/data-formats-and-records.md § WI7)"
+    },
     "storage": {
      "status": "not-run",
      "reason": "missing-capability",

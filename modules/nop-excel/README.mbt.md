@@ -58,6 +58,26 @@ ExcelErrorValue 错误值枚举面 + ExcelConstants 纯常量面 + ExcelErrors �
 | --- | --- | --- |
 | `src/excel` | cellref（A1↔行列 + CellPosition/CellRange 投影 + sheet 引用）/ units / fontwidth / builtin_formats / date（模式识别 + 序列日期）/ error_value / constants / errors | INV-E1~E10 |
 
+## Contract fixture roster (WI7)
+
+Named contract fixture groups live in `src/excel/excel_contract_fixtures_wbtest.mbt`
+(inline wbtest vectors — day-1 adjudication: a separate fixtures package would
+duplicate the pub face and add a member for no reuse gain; the named wbtest
+groups are referenceable by name for WI8/WI15). Each vector carries an upstream
+line anchor (pin `5b0e96ca`) and a grade `[V]`（探针实证）/[S]（源码引用）/[U]（诚实未证）:
+
+| 组名 | 面 | 锚（pin 5b0e96ca） | 等级 |
+| --- | --- | --- | --- |
+| FG-E0 | 宿主边界声明：xlsx 文件字节读写（zip + XML + POI XSSFWorkbook 运行时）= 宿主，无 API 面（absence = fail-loud），绝不静默降级 | README 降级表 (b)/(d) 行；live 探针 `nop.err.core.component.unknown-model-file-type`（WI7 log） | [V] |
+| FG-E1 | excel-cellref-roundtrip：`parse(format(x)) == x` 双向 + A1 行号 +1 显示语义（0-based 内部 / 1-based 显示） | `ExcelCellRef.java` L14/L73、`CellReferenceHelper.java` L38/L71/L92、`CellPosition.java` L44-53/L131-155 | [V] |
+| FG-E2 | excel-date-serialization：序列↔民用双向；1900 闰年 bug lenient 行（序列 60 → 1900-03-01；`value>=60 → value++`）；charset 闭集向量（`yyyy年m月d日` 命中 / `2017年2月7日` 不命中）；1904 窗口 | `ExcelDateHelper.java` L105-134/L245-263（注释 L251-253）/L448-531/L538-561 | [V] |
+| FG-E3 | excel-error-value：8 值闭集 `get_text`/`from_text` 往返 + 未知文本 typed absence | `ExcelErrorValue.java` L14-63/L75-82/L91-98 | [V] |
+| FG-E4 | excel-units：EMU/pt/px 换算向量 + 常量钉定 | `UnitsHelper.java` L46-48/L68/L97/L107/L117 | [V] |
+| FG-E5 | excel-builtin-formats：id↔格式串闭表抽样 + `FIRST_USER_DEFINED_FORMAT_INDEX=164` | `BuiltinFormats.java` L64/L68-79/L111/L125 | [V] |
+
+读写往返损失规则（纯逻辑可交付面声明）：本 module 只承载纯逻辑契约层；xlsx
+文件字节读写为宿主面（FG-E0），文件级往返损失不可在本面观察，也不冒充兼容。
+
 ## 保真 / 降级表
 
 | 上游面 | 本 module 形态 | 状态 |

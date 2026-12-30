@@ -9,6 +9,7 @@
 - 仅 `moonbitlang/core/json`（stdlib）+ 仓内 `entropy-cloud/nop-*` module（`nop-config/source`、`nop-core/value`、`nop-rule/*`、`nop-serialization/xml`，各 WI 增量引入）；不引第三方 MoonBit 依赖；
 - 库代码无 panic/failfast，全部诊断走 `Result[T, String]`，错误消息带 `suite.json:<json path>` / `case.json:<json path>` 位置上下文；
 - 不把兼容性测试混入已发布的 MoonBit `nop-*` 运行时 module；迁移到 `nop-entropy` 后，Nop 侧 Java runner/core 在 `nop-compat-core`/`nop-compat-junit`/`nop-compat-nop`，本目录保留为 MoonBit adapter 消费方。
+- format surface 登记（WI7）：`support-matrix.json` moonbit surfaces 含 `format` 条目 `not-run(missing-capability)`——冻结 suite v1.1.0 零 format driver/case（INV-WI1-R1 禁止未声明注册），本 runner 零 format adapter；Excel/OOXML 契约层证据与可复用夹具由 `modules/nop-excel`（FG-E0–E5）/`modules/nop-ooxml`（FG-O0–O5）承载，format 面 driver/case 扩容经 nop-parity-acceptance carrier；xlsx 通道 kernel-cli 不可达（`drivers/cli/convert.md` §a）。
 
 ## 模块（单包，lower_snake_case）
 

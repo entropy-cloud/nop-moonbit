@@ -107,7 +107,54 @@ pub fn apply_rules(input : Map[String, Value], rules : Array[FieldRule]) -> Resu
 | 在 MoonBit 里做 PDF 渲染 | 解析可移植，渲染靠宿主 |
 | 忽略编码/字节序 | 显式 UTF-8/UTF-16/端序 |
 
-## 6. 证据
+## 6. Excel/OOXML 外部契约四态裁决（engine-compat WI7）
+
+范围口径：本节裁决 Excel/OOXML 文档格式面的**纯逻辑契约层**可交付面与边界登记；不承诺 xlsx/docx/pptx 文件字节读写 parity（§3「Zip 容器 + XML」类的宿主面）。Oracle 全程只读：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）与 `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`（@ `cc59fa9a`）。
+
+探针证据锚（replayable，探针工作区为 Nop 侧 gitignored `_tmp/`）：
+
+- **kernel-cli convert xlsx 不可达（live 复测，WI7）**：在 `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration` 执行 `java -jar nop-kernel/nop-kernel-cli/target/nop-kernel-cli-2.0.0-SNAPSHOT.jar convert _tmp/wi7-probe/probe.record-mappings.xlsx -o "$PWD/_tmp/wi7-probe/out.record-mappings.xlsx"`（输入为最小 xlsx 名形占位文件，RAW 输出落 `_tmp/wi7-probe/probe.log`）→ **exit 1**，行首异常行 `io.nop.api.core.exceptions.NopException: NopException[seq=1,status=-1,errorCode=nop.err.core.component.unknown-model-file-type,params={fileType=record-mappings.xlsx},desc=未知的模型文件类型:record-mappings.xlsx]`——`record-mappings.xlsx` loader 未在 kernel-cli 注册，与 `nop-compat/suite/drivers/cli/convert.md` §a 冻结口径一致；quarkus `nop-cli` convert 失败 exit code 不可靠，非 oracle（同 §a）。
+- **suite 无 format driver/case 存在性探针**：`git ls-tree -r --name-only HEAD`（migration checkout @ `cc59fa9a`）下 suite drivers/ 仅 cli/config/dsl/graphql/http/rpc/storage/xt(px) 目录形（17 份契约 md，零 `drivers/format/`），suite cases/ 零 `format/` 目录——INV-WI1-R1 禁止注册未声明 driver。
+- **nop-excel 读写面宿主行复核**：pin `5b0e96ca` 下 `git grep -l "org.apache.poi" -- nop-format/nop-excel` 命中 13 文件（POI 绑定面）；宿主目录实测在树（`imp/`、`chart/`、`renderer/`、`print/`、`resolver/`、`model/`、`format/`、`util/`）；POI `XSSFWorkbook` 仅以注释引用于上游 `UnitsHelper.java` L61（数字宽度常数来源注记，非运行时依赖）。
+- **nop-ooxml 宿主面复核**：pin `5b0e96ca` 下模块族实测 `nop-ooxml-common/-docx/-markdown/-pptx/-xlsx`；`nop-ooxml-docx` main java 19 文件、`nop-ooxml-pptx` 5 文件（高层对象模型 = 宿主）；zip OPC 运行时面实测于 `nop-ooxml-common`（`OfficePackage.java`/`impl/ResourceOfficePackagePart.java`/`IOfficePackagePart.java`，`git grep -l "ZipResourceStore\|IZipOutput"` 命中）。
+
+四态裁决表（逐构造，锚 = 实名文件/行或探针 RAW）：
+
+| 状态 | 构造面 | MoonBit 载体 | 锚 |
+| --- | --- | --- | --- |
+| 支持 | cellref A1↔行列 parse/format 往返、A1 行号 +1 显示语义、CellPosition/CellRange、safe_sheet_name | `modules/nop-excel` FG-E1 | `ExcelCellRef.java` L14/L73、`CellReferenceHelper.java` L38/L71/L92、`CellPosition.java` L44-53/L131-155 |
+| 支持 | units EMU/pt/px 换算、fontwidth 查表、builtin_formats 闭表、constants、error_value 8 值 | FG-E4/FG-E5/FG-E3 + README 逐文件表 | `UnitsHelper.java` L46-48/L68/L97/L107/L117、`BuiltinFormats.java` L64/L68-79/L111/L125、`ExcelErrorValue.java` L14-63 |
+| 支持 | date 模式识别（charset 闭集、数字不命中）+ 序列日期↔民用日期双向（1900 闰年 bug 兼容：序列 60 → 1900-03-01 lenient、`value>=60 → value++`） | FG-E2 | `ExcelDateHelper.java` L105-134/L245-263/L448-531/L538-561 |
+| 支持 | OPC part-name M1.x 校验 + 自然序比较（数字段数值胜词典序、前导零长度尾差 quirk） | `modules/nop-ooxml` FG-O1/FG-O2 | `PackagePartName.java` M1.x、compare L433/L449 |
+| 支持 | `_rels` URI resolve/relativize/combine/encode/decode、relationship-part 派生 | FG-O3 | `PackagingURIHelper.java` L257/L445/L460/L224/L237/L541/L577/L669/L508 |
+| 支持 | content-type RFC 2616 解析核 + relationship_types/content_types/namespaces 闭表 | FG-O4/FG-O5 | `internal/ContentType.java`（252 行）、`PackageRelationshipTypes.java` L36-L131、`ContentTypes.java` L34-86/L118-136 |
+| 显式拒绝 | 未校验通过的 part-name / 非法 content-type / 非法 URI：typed fail-loud（`ERR_OOXML_INVALID_PART_PATH`/`ERR_OOXML_INVALID_FORMAT`/`FailInvalidUri`），不发明兼容行为 | FG-O1/FG-O4 拒绝形向量 | 各 typed Err 载体（module README 保真表「投影」行） |
+| channel-gap | xlsx zip/XML 文件字节读写 + POI 运行时 | 无 API 面（宿主，absence = fail-loud） | FG-E0；探针「nop-excel 读写面宿主行复核」（13 POI 文件 @pin）；README 降级表 (b)/(d) |
+| channel-gap | OPC zip 容器运行时、XML 解析/生成、docx/pptx 高层对象模型 | 无 API 面（宿主） | FG-O0；探针「nop-ooxml 宿主面复核」（docx 19 / pptx 5 main java、`OfficePackage.java` zip 面实锚）；README 降级表 (b)/(d) |
+| channel-gap | kernel-cli convert xlsx 交换通道 | 不落 case、不冒充 | live 探针 RAW（`unknown-model-file-type`，exit 1）；`nop-compat/suite/drivers/cli/convert.md` §a |
+| channel-gap | quarkus nop-cli convert 通道（含 xlsx loader） | 非 oracle（失败形态 exit code 不可靠），不用于证据 | `nop-compat/suite/drivers/cli/convert.md` §a |
+| Deferred | format surface driver/case 扩容（xlsx/docx/pptx 文件级 parity） | 不在本计划；reopening event = ISS-0054 类人类批准或 nop-parity-acceptance 落 format carrier | `support-matrix.json` moonbit surfaces `format` 条目（not-run/missing-capability + WI7 note） |
+
+与 Nop 参考语义的已知偏差清单（源 = 两 module README 降级表，续 D- 序号；D-1 起为本清单起点）：
+
+| # | 偏差 | 上游面 | 本面形态 | 源 |
+| --- | --- | --- | --- | --- |
+| D-1 | `isValidExcelDate` 负值守卫收窄 | `value > -Double.MIN_VALUE` | `value >= 0.0`（负序列日仅源于 BAD_DATE） | nop-excel README 降级表 |
+| D-2 | NopException `.param()` 载荷折叠 | ErrorCode 参数化载荷 | ExcelFail/OoxmlFail 变体载荷折叠，`code()` 面保留 | 两 module README 降级表 |
+| D-3 | `parse` null 返回 → typed Result | 上游 null 形 | `Result[.., ExcelFail/OoxmlFail]` | 两 module README 投影行 |
+| D-4 | `java.net.URI` 投影不完整 | toURI 10 步归一化 | path-string 面 + step-5 反斜杠归一化 + RFC 3986 merge/remove_dot_segments 手写；其余 toURI 步未取 | nop-ooxml README 降级表 |
+| D-5 | decodeURI 逐 %HH → char（POI quirk） | 非双射 | UTF-8 字节序列合成（encode/decode 双射保持）；astral 码点 → U+FFFD | nop-ooxml README 降级表 |
+| D-6 | 自然序 javadoc 背离（D-O2/D-O3 钉） | javadoc 称 mixed-case 词典序 | 代码为准：lowercase 先行、数字段数值胜、前导零长度尾差无回落 0 | nop-ooxml README 关键发现 + FG-O2 |
+| D-7 | relativizeURI javadoc 例实参转置（D-O1 钉） | javadoc 示例 | 代码为准：`'../document.xml'` 形 | nop-ooxml README 关键发现 + FG-O3 |
+| D-8 | combine 双斜杠分支返回空串 | 上游 L237 原样 quirk | verbatim 镜像 | nop-ooxml README + FG-O3 |
+| D-9 | ContentType 参数 HashMap 序 | 无序 | Array[(K,V)] 插入序（toString 确定性投影） | nop-ooxml README 投影行 |
+| D-10 | compare(BigInteger) | 任意精度数字段 | Int64 投影（超 Int64 数字段名落闭面之外） | nop-ooxml README 降级表 |
+| D-11 | encode 空白集 / decode 守卫 | `Character.isWhitespace` 全表 | ASCII 空白 + NBSP 闭集；`(length - i) < 2` 字面守卫 typed Err | nop-ooxml README 降级表 |
+| D-12 | UnitsHelper 299 行子集限定 | 全量 | 换算子集（fixedPointToDouble/列宽像素公式未取） | nop-excel README 降级表 |
+
+可复用夹具清单（Phase 2/3 定案；权威表 = 两 module README「Contract fixture roster (WI7)」节）：nop-excel FG-E0–E5（宿主边界声明 / cellref 往返 / date 序列化 / error-value / units / builtin_formats）、nop-ooxml FG-O0–O5（宿主边界声明 / part-name 校验 / 自然序 / URI 往返 / content-type / 闭表抽样），均为 module 内联 wbtest 命名组，带上游行锚与 `[V]/[S]/[U]` 等级，WI8/WI15 按名引用。§4.1 交付口径 = 契约层证据 + 可复用夹具 + channel-gap 登记，非文件字节 parity；无 case 面不宣称兼容。
+
+## 7. 证据
 
 - `~/app/nop-entropy/nop-format/`（excel/ooxml/record/pdf/markdown-ext/svg/office-model/…）
 - `~/app/nop-entropy/docs-for-ai/02-core-guides/record-mapping.md`
