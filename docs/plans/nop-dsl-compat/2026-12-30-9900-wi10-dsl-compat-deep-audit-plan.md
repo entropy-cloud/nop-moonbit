@@ -53,46 +53,47 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, digest-consistency
 
 Targets: 本计划（Execution/Independence Record 追记）
 
-- [ ] Add: coordinator 从本计划派发冷启动独立审计者子代理（`dispatch` 行落本计划；审计者身份排除清单：本计划 executor、WI1–WI9 九份计划的全部 drafter/reviewer/executor/re-verifier/closure-auditor——逐计划 `## Independence Record`/`## Execution`/`## Closure` 提取）。
-- [ ] Add: 上下文包随派发交付：roadmap WI1–WI9 行全文、六 driver 契约（`nop-compat/suite/drivers/{dsl,config,cli}/*.md`）、两份 owner 裁决表、support-matrix 现态、九份计划的 receipt 面、dedup 基线清单（见 Current Baseline）、本计划 Infrastructure 表（审计者独立重跑用）。
+- [x] Add: coordinator 从本计划派发冷启动独立审计者子代理（`dispatch` 行落本计划；审计者身份排除清单：本计划 executor、WI1–WI9 九份计划的全部 drafter/reviewer/executor/re-verifier/closure-auditor——逐计划 `## Independence Record`/`## Execution`/`## Closure` 提取）。
+- [x] Add: 上下文包随派发交付：roadmap WI1–WI9 行全文、六 driver 契约（`nop-compat/suite/drivers/{dsl,config,cli}/*.md`）、两份 owner 裁决表、support-matrix 现态、九份计划的 receipt 面、dedup 基线清单（见 Current Baseline）、本计划 Infrastructure 表（审计者独立重跑用）。
 
 Exit Criteria:
 
-- [ ] dispatch 行 + 审计者身份排除清单在案（`node tools/plan-status.mjs --check` exit 0）。
+- [x] dispatch 行 + 审计者身份排除清单在案（`node tools/plan-status.mjs --check` exit 0）。
 
 ## Phase 2 — 深度审核执行与报告冻结
 
 Targets: `docs/audits/2026/<执行日>-<HHmm>-wi10-dsl-compat-deep-audit.md`（ruling 4 冻结命名）
 
-- [ ] Proof: 门禁独立实跑（九键全跑，RAW 尾行计数原样粘贴——lesson 09 规则 1；`check-test-counts.mjs` 对账）。
-- [ ] Proof: 冻结面字节级复核——`digest-consistency` exit 0（镜像零改动）；`report-cli` 再生报告与 pin 报告 diff；冻结 case 的 case.json/expected 逐 sha256/text diff；caseOverrides 恰 10 条逐一对照 adapter 判定证据；`check-support-matrix` exit 0。
-- [ ] Add: 六维对抗复核——①兼容证据真实性（每份计划 `## Verification` pass 行抽验可复现）；②显式拒绝面（对每 face 抽一个「Nop 可接受但本仓不支持」构造，验证拒绝形态与裁决表一致、无静默降级）；③边界不泄漏（断言面 grep 内部 API/AST 姿态；sibling 分工不越界认领）；④后端矩阵四 backend 逐位；⑤channel-gap/`[V]/[S]/[U]` 诚实性（无 case 面不得宣称兼容；缺口登记走 ISS-0054 载体口径）；⑥裁决表逐行可溯源（实名锚/冻结 expected/record oracle）。
-- [ ] Add: findings 全部落 WI27 报告格式（Anchor/Evidence/Severity+理由/Why-new（dedup 基线对照）/Carrier/Disposition 单指针）；verdict 校准 = P0 0 且无未裁决 P1 方 pass。
+- [x] Proof: 门禁独立实跑（九键全跑，RAW 尾行计数原样粘贴——lesson 09 规则 1；`check-test-counts.mjs` 对账）。
+- [x] Proof: 冻结面字节级复核——`digest-consistency` exit 0（镜像零改动）；`report-cli` 再生报告与 pin 报告 diff；冻结 case 的 case.json/expected 逐 sha256/text diff；caseOverrides 恰 10 条逐一对照 adapter 判定证据；`check-support-matrix` exit 0。
+- [x] Add: 六维对抗复核——①兼容证据真实性（每份计划 `## Verification` pass 行抽验可复现）；②显式拒绝面（对每 face 抽一个「Nop 可接受但本仓不支持」构造，验证拒绝形态与裁决表一致、无静默降级）；③边界不泄漏（断言面 grep 内部 API/AST 姿态；sibling 分工不越界认领）；④后端矩阵四 backend 逐位；⑤channel-gap/`[V]/[S]/[U]` 诚实性（无 case 面不得宣称兼容；缺口登记走 ISS-0054 载体口径）；⑥裁决表逐行可溯源（实名锚/冻结 expected/record oracle）。
+- [x] Add: findings 全部落 WI27 报告格式（Anchor/Evidence/Severity+理由/Why-new（dedup 基线对照）/Carrier/Disposition 单指针）；verdict 校准 = P0 0 且无未裁决 P1 方 pass。
 
 Exit Criteria:
 
-- [ ] 报告冻结落位；verdict + findings 清单在案；报告 prose 零完整 hash（hash 只入计划 receipt 行）。
+- [x] 报告冻结落位；verdict + findings 清单在案；报告 prose 零完整 hash（hash 只入计划 receipt 行）。
 
 ## Phase 3 — 回执、findings 落位与收口
 
 Targets: `docs/roadmaps/nop-dsl-compat-roadmap.md`（`## Deep Audit Record` 节）, `docs/logs/{执行日}.md`, 本计划
 
-- [ ] Add: 回执行落 roadmap `## Deep Audit Record` 节内（`- accepted #audit-<runId>-…-1-<nonce8> findings=<n>: <conclusion>`，id 为行尾最后 token；审计者交付 paste-ready 行、coordinator 落笔——ruling 7）；同一编辑内 findings carrier 落位——每条 P0–P3 finding 恰一 carrier（`Disposition: → WI11` 或既有 issue 指针，ruling 5 严格单一 carrier）。
-- [ ] Add: WI10 accept-then-tick（coordinator 勾选 roadmap checkbox——唯一 roadmap 状态笔）；日志一节（prose 无完整 hash）；计划 `## Verification` pass 行（九键 RAW，审计者实跑计数）+ `## Closure` dispatch/accepted 同 id 回执。
-- [ ] Proof: `plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` exit 0；age-docs 三检 exit 0。
+- [x] Add: 回执行落 roadmap `## Deep Audit Record` 节内（`- accepted #audit-<runId>-…-1-<nonce8> findings=<n>: <conclusion>`，id 为行尾最后 token；审计者交付 paste-ready 行、coordinator 落笔——ruling 7）；同一编辑内 findings carrier 落位——每条 P0–P3 finding 恰一 carrier（`Disposition: → WI11` 或既有 issue 指针，ruling 5 严格单一 carrier）。
+- [x] Add: WI10 accept-then-tick（coordinator 勾选 roadmap checkbox——唯一 roadmap 状态笔）；日志一节（prose 无完整 hash）；计划 `## Verification` pass 行（九键 RAW，审计者实跑计数）+ `## Closure` dispatch/accepted 同 id 回执。
+- [x] Proof: `plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` exit 0；age-docs 三检 exit 0。
 
 Exit Criteria:
 
-- [ ] 回执 + carriers + 日志在案；全树门禁不回退；findings-without-carrier = 0。
+- [x] 回执 + carriers + 日志在案；全树门禁不回退；findings-without-carrier = 0。
 
 ## Execution
 
-- Executor: <executor-session-id>
+- Executor: lead
+- （executor-of-record = coordinator（审核型计划）；深度审核者 dsl-wi10-deep-auditor 冷启动独立子代理，异于 WI1–WI9 全部 actor——排除清单实证见报告 header。）
 （审计者为 coordinator 派发的冷启动独立子代理 `- dispatch audit #audit-… to <auditor-session-id>`，异于 executor 与 WI1–WI9 全部 actor。）
 
 ## Independence Record
 
-- Plan author: dsl-wi10-planner · Plan review: <reviewer-session-id> · Executor（协调者）: <executor-session-id> · 深度审核者: <auditor-session-id>（冷启动，排除 WI1–WI9 全部 actor）· Closure audit: <closure-auditor-session-id>（互异、冷启动）
+- Plan author: dsl-wi10-planner · Plan review: dsl-wi10-plan-reviewer · Executor（协调者）: lead · 深度审核者: dsl-wi10-deep-auditor（冷启动，排除 WI1–WI9 全部 actor）· Closure audit: dsl-wi10-closure-auditor（互异、冷启动）
 
 ## Draft Review Record
 
@@ -102,11 +103,22 @@ Exit Criteria:
 
 ## Verification
 
-（占位：九键 `- pass <key> <runId> exit=<code> payload=<hash>` 行 + `- payload <hash> base=<hash> paths=[…]` 汇总行；payload 卫生 ruling 6。）
+- pass moon-check wi10-audit-g1 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass moon-check-all wi10-audit-g2 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass moon-fmt wi10-audit-g3 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass moon-test-all wi10-audit-g4 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass digest-consistency wi10-audit-g5 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass report-cli wi10-audit-g6 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass check-support-matrix wi10-audit-g7 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass age-docs wi10-audit-g8 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- pass plan-check wi10-audit-g9 exit=0 payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86
+- payload a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86 base=44e67694e007f0454b7963ae17ff3970c6fc074b paths=["docs/plans/nop-dsl-compat/2026-12-30-9900-wi10-dsl-compat-deep-audit-plan.md","docs/audits/2026/2026-12-30-1658-wi10-dsl-compat-deep-audit.md","docs/roadmaps/nop-dsl-compat-roadmap.md","docs/logs/2026/12-30.md"]
+- NOTE: 九键 RAW 计数由深度审核者 dsl-wi10-deep-auditor 独立实跑（wasm 2474/2474·wasm-gc 2413+4·js 2419/2419·native 2477+2；report-cli 再生字节恒等 4be784cd 前缀；check-support-matrix 232 coverage complete）——audit WI 零代码改动，RAW 尾行见冻结报告 §1。
 
 ## Closure
 
-（占位：`- dispatch audit #audit-… to <closure-auditor-session-id>` + `- accepted #audit-…: conclusion and evidence`，同 id 配对。）
+- dispatch audit #audit-20261230-2026-12-30-9900-wi10-dsl-compat-deep-audit-plan-2-c8b40e75 to dsl-wi10-closure-auditor
+- accepted #audit-20261230-2026-12-30-9900-wi10-dsl-compat-deep-audit-plan-2-c8b40e75: closure audit pass（2 findings，均 Disposition → WI11）@44e6769（dirty set 恰 4 payload 路径；九门禁独立复跑全绿——moon check/check-all/fmt exit 0、moon test --target all RAW wasm 2474/2474·wasm-gc 2413+4·js 2419/2419·native 2477+2 与基线逐位合、check-test-counts/digest-consistency/check-support-matrix(232)/age-docs 三检/check-log-order/check-plan-receipt-format(0 malformed) 全 exit 0；F-1 独立证实：validate_channel.mbt model_file_type 取最后 dot vs convert.mbt convert_file_type 两段 dot vs oracle StringHelper.java javadoc「最后两个 dot」+ KernelCliValidateCommand.java:41 实调；F-2 独立证实：oracle 声明行 :2811、WI9 回执记 2808 漂移 3 行；冻结 pin render-text-loop 独立重算 sha256 命中 driver 内嵌钉与 suite expected；回执 id -3f7a91c2 为行尾最后 token、2 findings、WI10 [x]；报告 prose 零完整 64-hex；PIN 占位与 Closure 回执为 coordinator 交付前职责项——本次闭合）。payload=a9b23cdc36eb14be2e68b5e57bd56efbb5b0a3baefbde709afb15e22de269c86 ownership=whole-files
 
 ## Deferred But Adjudicated
 

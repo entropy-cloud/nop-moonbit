@@ -33,7 +33,7 @@ audit-rounds: 0
 
 ### M3 — 审核与修复
 
-- [ ] WI10 独立深度审核（配置/VFS/元模型/语言/模板/CLI 交付）：冷启动独立审计者复核兼容证据、显式拒绝面、边界不泄漏与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9)
+- [x] WI10 独立深度审核（配置/VFS/元模型/语言/模板/CLI 交付）：冷启动独立审计者复核兼容证据、显式拒绝面、边界不泄漏与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9)
 - [ ] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
 - [ ] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
@@ -78,3 +78,5 @@ graph LR
 - **完成收口**：最后一个 WI 先沉淀经验，再做行为保持清理；发现需行为变更的问题另立 WI/issue，不在清理中夹带。
 
 ## Deep Audit Record
+
+- accepted #audit-20261230-2026-12-30-9900-wi10-dsl-compat-deep-audit-plan-1-3f7a91c2 findings=2: 2026-12-30 WI10 冷启动深度审核 pass @44e6769（九键门禁逐位合基线 RAW 2474/2413+4/2419/2477+2；10 冻结 caseOverrides 钉值逐字节命中；六 face 拒绝探针全合裁决表零静默降级；oracle @cc59fa9a 抽 12 锚 11 命中；F-1 P2=validate 通道 model_file_type 单 dot 解析≠上游两段 dot 语义致多段模型名拒绝面类型分歧、F-2 P3=WI9 回执 StringHelper 锚行 2808→2811 漂移；均 carrier WI11）#audit-20261230-2026-12-30-9900-wi10-dsl-compat-deep-audit-plan-1-3f7a91c2
