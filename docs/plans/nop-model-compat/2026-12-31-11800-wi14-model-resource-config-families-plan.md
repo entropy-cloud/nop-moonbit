@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI14
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, check-inventory, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -75,7 +75,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 Targets: `nop-compat/runner/model_inventory_data.mbt`、`nop-compat/tools/`（生成器扩族）、`nop-compat/runner/`（corpus/wbtest 落位）、`modules/nop-datav`（只读消费向量）、本计划
 Skill: `nop-git`
 
-- [ ] Decision: 裁定 (7) 重钉载体与范围钉死——处置表 49 行计数全量按 inventory `8d1d72abfe` 现值再生（生成/校验逻辑零变更，additive 数据面）；dict/i18n 证据落位模块与 harness 形态钉死；回填 `moon-test-member`/`moon-info` 实际 member 路径。
+- [ ] Decision: 裁定 (7) 重钉载体与范围钉死（含评审 O-1：inventory 头 nopDir 字段与门禁实跑目录对齐；O-2：勘误锚正文同时覆盖 roadmap WI1 行「11008」叙述面偏差）——处置表 49 行计数全量按 inventory `8d1d72abfe` 现值再生（生成/校验逻辑零变更，additive 数据面）；dict/i18n 证据落位模块与 harness 形态钉死；回填 `moon-test-member`/`moon-info` 实际 member 路径。
 - [ ] Add: 处置表重钉后三方恒等实证实跑：`reconcile-model-families`/`check-model-hashes`（v1.1.0 nopDir）exit 0、`model_inventory_check()` 绿；旧 pin 计数退役勘误锚落本计划正文。
 - [ ] Add: dict 族可检出 src 项逐文件加载向量（真实加载器 + inventory sha256 钉定）+ `EXPECTED_DICT_COUNT/SRC/BUILD` fail-closed 守卫；i18n 族同形 corpus 向量 + 守卫（OQ5 执行期定案）。
 - [ ] Proof: 两族全量测试绿 + 负例红路实测（计数漂移、缺文件、哈希不符、畸形/不可加载各至少一次）；门禁四键 exit 0。
@@ -140,7 +140,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写。）
+- dispatch review #review-20261231-2026-12-31-11800-wi14-model-resource-config-families-plan-1-4068eb7c to mwi14-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-11800-wi14-model-resource-config-families-plan-1-4068eb7c
+  （冷启动独立评审逐项重推全 pass：六族清单与 §2.2 逐字一致；13 verify 键全实核（reconcile 实跑 exit 1 漂移明细逐行吻合/check-model-hashes drift 行实出/check-inventory file-arg 形核符）；inventory 六族逐族自数 = 311/252/506/108/99/24 = 1300 与计划全量一致；§2.2 旧计数勘误锚（裁定 8）为正确处理；处置表六族行 owner/classes/carrier 实读核符、重钉前置义务与边界裁定成立；dict 真实加载器在树；WI13 需求单 19 条 GAP 行零行指向本六族——消费口径诚实。反 slack 面齐全（逐族 EXPECTED_* 守卫/四类负例/唯一 carrier/1300 聚合守卫篡改即红）。范围诚实三处文字钉死。两处非阻塞观察供 executor 吸收：(O-1) inventory 头 nopDir 字段须与门禁实跑目录对齐否则 exit 0 不可达；(O-2) roadmap WI1 行「11008 items」叙述面偏差——勘误锚正文同时覆盖此行。）
 
 ## Verification
 
