@@ -28,3 +28,25 @@ WI24 二进制 record 编解码包（INV 注释钉定于各文件头；上游探
 - **INV-C6 零 import**：moon.mod 声明 nop-core + nop-record（owner 行），包级
   零 import——WI11「声明未消费」口径（闭裁决 (e)：record face 为局部闭面投影、
   type decider 为注入闭包）。
+
+## Contract fixture roster (WI16)
+
+命名组文件 = `codec_contract_fixtures_wbtest.mbt`（上游行锚 pin
+`5b0e96ca2489a6df411fd9bd87d782e1d67149e2`，`nop-format/nop-record/src/main/java/io/nop/record/…`；
+`[V]` = 本仓断言实锚向量 / `[S]` = 上游源码行锚 / `[U]` = 不可达或宿主声明形）。
+WI8/WI10 按组名引用：
+
+| 组 | 面 | 等级 |
+| --- | --- | --- |
+| codec-frame | framing 参数矩阵 lengthFieldLength 1\|2\|3\|4\|8 × endian × offset × adjustment 往返 + 逐字节向量（u32be `00 00 00 03`、u16le `03 00`、u24）+ 判定链逐分支（negative/too-small/too-large/unsupported/strip 拒绝）+ encode 宽度内低位截断（体 300、1 字节长度字段 → `0x2C`） | [V] |
+| codec-buffer | 定宽 be/le 家族逐字节向量（u8/u16/u24/u32/u64 + f64be(1.5)=`3F F8`、f64le(-2.5) 尾 `C0`）+ read 越界 NoEnoughData | [V]（ByteBuf 触点 = 宿主 [S]） |
+| codec-scalar | TU8–TI64/TF64/TBool 闭域逐类型字节向量 + 往返 + 值域越界 typed 拒绝（TU8 300 / TU16 65536 → DecodeLengthTooLong） | [V]（StdDataType 二进制子集 [S]） |
+| codec-field | FixedStr(5) 补空格 `61 62 20 20 20`/裁尾空格/超长失败 + LV 空体 `00 00`（len<=0 → 空投影）/roundtrip/超 u16 拒绝 | [V]（AbstractFixedLengthAsciiCodec L47-61、LVFieldBinaryCodec L28-48 [S]） |
+| codec-record | schema 序往返（值乱序仍按 schema 序）+ FieldMissing/UnknownFieldType 拒绝 + 零字段 schema 形 | [V]（Serializer writeField0 L31-49、Deserializer readField0 L119-145 [S]） |
+| codec-convert | 帧 → RecordValue → JSON 文本投影往返 + 损失规则 L1–L5 显式钉定（FixedStr pad 不入投影 / LV len=0 空投影 / TU64 Int64 承载位形保留 / TF64 文本稳定环 / TBool 归一）+ 零字段 schema `{}` 形 + truncated 帧 typed 拒绝声明；嵌套 record = 元模型面 [U] 不冒充 | [V]（nop-record StdDataType 矩阵面 [S]） |
+
+宿主边界声明（各组头注 + module README 降级表，absence = fail-loud）：
+Netty 传输/粘包累积/ByteBuf、RecordObjectMeta 元模型驱动、IEvalFunction type
+decider、lengthFieldCodec 自定义、BitmapTag/CountArray/Dyn*/EOL/Static/Bean
+codec 全家、字段 hooks；FLOAT(f32)→DOUBLE 承载损失点向量显式标注（D-34，
+不新增位级投影）。
