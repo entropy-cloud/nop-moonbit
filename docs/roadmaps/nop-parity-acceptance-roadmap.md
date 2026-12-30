@@ -59,9 +59,9 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- 套件 v1.0.0：220 active cases（`cli:db-migration` 173、`cli:convert` 4、`dsl` 12、`graphql` 8、`http:REST` 9、`rpc:jsonrpc` 5、`storage` 5、`config` 4）；Nop 参考基线 `reports/baseline-wi18.json` 220/220 pass；digest 锁定且 `nop-compat/suite/` 为只读镜像。
-- 固定 pin inventory：11008 items / 49 families / 162 个 `*.orm.xml` / 21 项 `dialectRegistry`；`cli:db-migration` 中仅 `h2-migrate-observable` 有真实 JDBC 可观察 migrate case。
-- `nop-compat/runner/support-matrix.json` 中 MoonBit 所有 surface 仍为 `not-run(missing-capability)`，`reports/latest.json` 为矩阵派生的 not-run 220 汇总（suiteVersion `1.0.0` / digest `bbd87ae8…`）；runner 核心（四 comparator/8 类断言/report 模型/SPI/矩阵派生报告，64 例四后端单测）已由 nop-compat-suite WI3/WI13 交付，MoonBit 侧尚无真实 driver 执行 adapter 与能力翻转；`suite/drivers/` 共 15 份契约，`format`/`protocol` surface 尚无 driver 契约。
+- 套件 v1.1.0（WI4 batch-1 换钉，tag `nop-compat-v1.1.0` @ `cc59fa9ab0`）：232 active cases（`cli:db-migration` 173、`cli:convert` 4、`dsl` 23、`graphql` 8、`http:REST` 9、`rpc:jsonrpc` 5、`storage` 5、`config` 4）；Nop 参考基线 `reports/baseline-wi4.json`：59 pass / 0 fail / 0 error / 173 not-run(`host-unavailable`，carrier=ISS-0055)；digest `65e812b8…` 锁定且 `nop-compat/suite/` 为只读镜像（digest 溯源 `9d7f2fe7…`→`268726b6…`→`65e812b8…`，round-2 重钉根因=round-1 清单扫描 pin/HEAD 时序缺口，卫生规则=仅当 HEAD==被扫描状态时钉 pin；round-1「1 项 nop-ai sha 漂移」经复建证伪为临时构建污染红鲱鱼，round-2 终态 0 项 sha delta）。
+- 固定 pin inventory（Nop pin `8d1d72abfe`）：10925 items / 49 families / 162 个 `*.orm.xml` / 21 项 `dialectRegistry`；`cli:db-migration` 中仅 `h2-migrate-observable` 有真实 JDBC 可观察 migrate case。
+- `nop-compat/runner/support-matrix.json` 中 MoonBit 所有 surface 仍为 `not-run(missing-capability)`，`reports/latest.json` 为矩阵派生的 not-run 232 汇总（suiteVersion `1.1.0` / digest `65e812b8…`）；runner 核心（四 comparator/8 类断言/report 模型/SPI/矩阵派生报告，64 例四后端单测）已由 nop-compat-suite WI3/WI13 交付，MoonBit 侧尚无真实 driver 执行 adapter 与能力翻转；`suite/drivers/` 共 15 份契约，`format`/`protocol` surface 尚无 driver 契约。
 - 能力缺口：`xlang` 0、`/px/` 0、typed RPC 0、`format` 0、`protocol` 0 active cases；`/px/` 单服务不可达全部 `not-run(host-unavailable)`；既有 module 单测与示例不能替代兼容证据。
 
 ## Dependency Graph

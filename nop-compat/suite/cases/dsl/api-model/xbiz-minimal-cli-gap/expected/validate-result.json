@@ -1,0 +1,10 @@
+{
+  "exitCode": 1,
+  "files": [
+    {
+      "file": "xbiz/minimal.xbiz",
+      "status": "FAIL"
+    }
+  ],
+  "summary": "1 of 1 file(s) failed."
+}

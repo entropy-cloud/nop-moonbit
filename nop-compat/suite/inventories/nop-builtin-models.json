@@ -1,8 +1,8 @@
 {
   "schema": "nop-compat-inventory/1",
-  "pinnedCommit": "5b0e96ca2489a6df411fd9bd87d782e1d67149e2",
-  "nopDir": "../nop-entropy-wt/nop-entropy-master",
-  "generatedAt": "2026-12-27T17:23:43.028Z",
+  "pinnedCommit": "8d1d72abfed097be5f79d31a076950ad9a54b8fc",
+  "nopDir": "../nop-entropy-wt/nop-compat-migration",
+  "generatedAt": "2026-12-30T00:50:54.789Z",
   "caliber": {
     "builtinBoundary": "every regular file under a `_vfs` path segment of the pinned Nop worktree (src/test `_vfs` fixtures and target/_tmp resource copies included; non-_vfs resources excluded)",
     "familyRule": "curated extension map (orm/xdef/xmeta/xbiz/xdsl-family/dict/double-extension xml families); semantic yaml suffix tokens (amis-page/prompt/i18n/flux); fallback by plain extension",
@@ -51,7 +51,7 @@
     },
     {
       "family": "asset-other",
-      "count": 648
+      "count": 633
     },
     {
       "family": "asset-properties",
@@ -67,7 +67,7 @@
     },
     {
       "family": "asset-txt",
-      "count": 28
+      "count": 20
     },
     {
       "family": "asset-xlsx",
@@ -75,7 +75,7 @@
     },
     {
       "family": "beans",
-      "count": 529
+      "count": 506
     },
     {
       "family": "data-auth",
@@ -103,7 +103,7 @@
     },
     {
       "family": "mapper",
-      "count": 36
+      "count": 6
     },
     {
       "family": "migration",
@@ -135,7 +135,7 @@
     },
     {
       "family": "stream",
-      "count": 126
+      "count": 102
     },
     {
       "family": "task",
@@ -151,7 +151,7 @@
     },
     {
       "family": "xdef",
-      "count": 358
+      "count": 368
     },
     {
       "family": "xdoc",
@@ -167,19 +167,19 @@
     },
     {
       "family": "xlib",
-      "count": 171
+      "count": 173
     },
     {
       "family": "xmeta",
-      "count": 1028
+      "count": 1033
     },
     {
       "family": "xml-model",
-      "count": 582
+      "count": 581
     },
     {
       "family": "xpl",
-      "count": 191
+      "count": 190
     },
     {
       "family": "xpt",
@@ -195,7 +195,7 @@
     },
     {
       "family": "xwf",
-      "count": 168
+      "count": 170
     },
     {
       "family": "yaml-config",
@@ -3639,12 +3639,6 @@
       "sha256": "de2575958a0980f68f2aaa7870c07bbe94ea1e1feeea16758885ae96a1e77435"
     },
     {
-      "path": "nop-ai/nop-ai-core/target/test-classes/_vfs/nop/ai/pricing/_default.pricing.xml.bak",
-      "relPath": "nop/ai/pricing/_default.pricing.xml.bak",
-      "family": "asset-other",
-      "sha256": "de2575958a0980f68f2aaa7870c07bbe94ea1e1feeea16758885ae96a1e77435"
-    },
-    {
       "path": "nop-ai/nop-ai-core/target/test-classes/_vfs/nop/ai/pricing/test-invalid.pricing.xml",
       "relPath": "nop/ai/pricing/test-invalid.pricing.xml",
       "family": "xml-model",
@@ -3854,7 +3848,7 @@
       "path": "nop-ai/nop-ai-gateway/src/main/resources/_vfs/nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "relPath": "nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "family": "beans",
-      "sha256": "e12500edd516f443c1c543d3cb7905215e3cbba5e594165c8df2f9a2b50d8a55"
+      "sha256": "06f5df4bfb490a3a5238d0e83e4dc9e81faec97edefabfa4057a21b891698b35"
     },
     {
       "path": "nop-ai/nop-ai-gateway/src/main/resources/_vfs/nop/autoconfig/nop-ai-gateway.beans",
@@ -4118,7 +4112,7 @@
       "path": "nop-ai/nop-ai-gateway/target/classes/_vfs/nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "relPath": "nop/ai/gateway/beans/ai-gateway-defaults.beans.xml",
       "family": "beans",
-      "sha256": "e12500edd516f443c1c543d3cb7905215e3cbba5e594165c8df2f9a2b50d8a55"
+      "sha256": "06f5df4bfb490a3a5238d0e83e4dc9e81faec97edefabfa4057a21b891698b35"
     },
     {
       "path": "nop-ai/nop-ai-gateway/target/classes/_vfs/nop/autoconfig/nop-ai-gateway.beans",
@@ -6500,7 +6494,7 @@
       "path": "nop-ai/nop-ai-web/src/main/resources/_vfs/nop/ai/auth/_nop-ai.action-auth.xml",
       "relPath": "nop/ai/auth/_nop-ai.action-auth.xml",
       "family": "action-auth",
-      "sha256": "7590c7587b9d04432a22bf329d118bd9b6c1bbc1f563a74190846a826ecdd257"
+      "sha256": "7cf735cb43883285088186619976d324c7dd2bd51c5f550b7ae683da4fa498be"
     },
     {
       "path": "nop-ai/nop-ai-web/src/main/resources/_vfs/nop/ai/auth/nop-ai.action-auth.xml",
@@ -11151,18 +11145,6 @@
       "sha256": "0fd4079e738290b21cb6f86b131c1305b221df65589921927b1aab29dbd2f0d4"
     },
     {
-      "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/.DS_Store",
-      "relPath": ".DS_Store",
-      "family": "asset-other",
-      "sha256": "f1ea5cf4a4b275f8aaa525580f616a26e95261e8bf71c0a34582487c20285086"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/.DS_Store",
-      "relPath": "_delta/.DS_Store",
-      "family": "asset-other",
-      "sha256": "21a094695da977f6633003fc8c84c317d675f808dc4d5c24a7f92a051016c15b"
-    },
-    {
       "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/default/nop/auth/pages/NopAuthRole/NopAuthRole.view.xml",
       "relPath": "_delta/default/nop/auth/pages/NopAuthRole/NopAuthRole.view.xml",
       "family": "view",
@@ -11175,34 +11157,10 @@
       "sha256": "d9daba798044194b9546d4c887c611be4e3b6194dd01a80f9ddec49b353c4530"
     },
     {
-      "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/test/.DS_Store",
-      "relPath": "_delta/test/.DS_Store",
-      "family": "asset-other",
-      "sha256": "06688f27fb4493d91687122a736dcb14b0c02a8486d6e85a2f814b91d8d6a914"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/test/nop/.DS_Store",
-      "relPath": "_delta/test/nop/.DS_Store",
-      "family": "asset-other",
-      "sha256": "5c3f741a25b480efed5c2235fe8b57e9e851b02ed7c9cf5299cfa2906935fe2a"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/test/nop/auth/.DS_Store",
-      "relPath": "_delta/test/nop/auth/.DS_Store",
-      "family": "asset-other",
-      "sha256": "152624acef90ba80f45904aa8449d72ef5f23ee92369acc0caaf75ef4f1c7992"
-    },
-    {
       "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/test/nop/auth/model/NopAuthRole/NopAuthRole.xmeta",
       "relPath": "_delta/test/nop/auth/model/NopAuthRole/NopAuthRole.xmeta",
       "family": "xmeta",
       "sha256": "fcc48626e93c6dd89783c18a6e91ba01fd16b07d0c5e2bf8c1c5b9e7fd4a4636"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/test/nop/auth/pages/.DS_Store",
-      "relPath": "_delta/test/nop/auth/pages/.DS_Store",
-      "family": "asset-other",
-      "sha256": "a2e29cee2a3b0cece6972db84aa2ed0c888e9f91c3b4bcd3033b6bd39d71d17e"
     },
     {
       "path": "nop-auth/nop-auth-web/src/test/resources/_vfs/_delta/test/nop/auth/pages/NopAuthRole/NopAuthRole.view.xml",
@@ -12297,18 +12255,6 @@
       "sha256": "0fd4079e738290b21cb6f86b131c1305b221df65589921927b1aab29dbd2f0d4"
     },
     {
-      "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/.DS_Store",
-      "relPath": ".DS_Store",
-      "family": "asset-other",
-      "sha256": "f1ea5cf4a4b275f8aaa525580f616a26e95261e8bf71c0a34582487c20285086"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/.DS_Store",
-      "relPath": "_delta/.DS_Store",
-      "family": "asset-other",
-      "sha256": "21a094695da977f6633003fc8c84c317d675f808dc4d5c24a7f92a051016c15b"
-    },
-    {
       "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/default/nop/auth/pages/NopAuthRole/NopAuthRole.view.xml",
       "relPath": "_delta/default/nop/auth/pages/NopAuthRole/NopAuthRole.view.xml",
       "family": "view",
@@ -12321,34 +12267,10 @@
       "sha256": "d9daba798044194b9546d4c887c611be4e3b6194dd01a80f9ddec49b353c4530"
     },
     {
-      "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/test/.DS_Store",
-      "relPath": "_delta/test/.DS_Store",
-      "family": "asset-other",
-      "sha256": "06688f27fb4493d91687122a736dcb14b0c02a8486d6e85a2f814b91d8d6a914"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/test/nop/.DS_Store",
-      "relPath": "_delta/test/nop/.DS_Store",
-      "family": "asset-other",
-      "sha256": "5c3f741a25b480efed5c2235fe8b57e9e851b02ed7c9cf5299cfa2906935fe2a"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/test/nop/auth/.DS_Store",
-      "relPath": "_delta/test/nop/auth/.DS_Store",
-      "family": "asset-other",
-      "sha256": "152624acef90ba80f45904aa8449d72ef5f23ee92369acc0caaf75ef4f1c7992"
-    },
-    {
       "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/test/nop/auth/model/NopAuthRole/NopAuthRole.xmeta",
       "relPath": "_delta/test/nop/auth/model/NopAuthRole/NopAuthRole.xmeta",
       "family": "xmeta",
       "sha256": "fcc48626e93c6dd89783c18a6e91ba01fd16b07d0c5e2bf8c1c5b9e7fd4a4636"
-    },
-    {
-      "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/test/nop/auth/pages/.DS_Store",
-      "relPath": "_delta/test/nop/auth/pages/.DS_Store",
-      "family": "asset-other",
-      "sha256": "a2e29cee2a3b0cece6972db84aa2ed0c888e9f91c3b4bcd3033b6bd39d71d17e"
     },
     {
       "path": "nop-auth/nop-auth-web/target/test-classes/_vfs/_delta/test/nop/auth/pages/NopAuthRole/NopAuthRole.view.xml",
@@ -14427,12 +14349,6 @@
       "sha256": "320d3da78b72d089bdf411d929b3fd6cabaa84ec892322ca0ab0ff03edb63a94"
     },
     {
-      "path": "nop-code/nop-code-core/target/test-classes/_vfs/_delta/test/code-semantics/demo/facet.code-semantics.xml",
-      "relPath": "_delta/test/code-semantics/demo/facet.code-semantics.xml",
-      "family": "xml-model",
-      "sha256": "08fa157f7442a320f3ed17593287c080e7e0ffeba9ddef0d7940c8f258310dbe"
-    },
-    {
       "path": "nop-code/nop-code-core/target/test-classes/_vfs/test/code-semantics/broken/missing-id.code-semantics.xml",
       "relPath": "test/code-semantics/broken/missing-id.code-semantics.xml",
       "family": "xml-model",
@@ -16015,30 +15931,6 @@
       "sha256": "295dcef22fb6bd74d2ba5494f40f28b0f374042c78e67195852fd578eab0401c"
     },
     {
-      "path": "nop-code/nop-code-service/target/test-classes/_vfs/nop/test/resdep/base.beans.xml",
-      "relPath": "nop/test/resdep/base.beans.xml",
-      "family": "beans",
-      "sha256": "bbe79a36d9b9ea48f25f64b6785161a8d83951f9a7a07aaa242c8ac99cb0546a"
-    },
-    {
-      "path": "nop-code/nop-code-service/target/test-classes/_vfs/nop/test/resdep/base.xmeta",
-      "relPath": "nop/test/resdep/base.xmeta",
-      "family": "xmeta",
-      "sha256": "c66f1bb0bd0de0746d8d1f375359715959347f705bbdf694d3e342b811535fdf"
-    },
-    {
-      "path": "nop-code/nop-code-service/target/test-classes/_vfs/nop/test/resdep/broken.beans.xml",
-      "relPath": "nop/test/resdep/broken.beans.xml",
-      "family": "beans",
-      "sha256": "44292b81d8c644bbd697f2d14799128e7710de79f5285bc70e70ed5ea658bc68"
-    },
-    {
-      "path": "nop-code/nop-code-service/target/test-classes/_vfs/nop/test/resdep/child.beans.xml",
-      "relPath": "nop/test/resdep/child.beans.xml",
-      "family": "beans",
-      "sha256": "fa82463800f8ea72d270f0ee8f6eb947f2e2371a591f794ae5576efad78297a7"
-    },
-    {
       "path": "nop-code/nop-code-web/src/main/resources/_vfs/i18n/en/_nop-code-web.i18n.yaml",
       "relPath": "i18n/en/_nop-code-web.i18n.yaml",
       "family": "i18n",
@@ -17225,6 +17117,126 @@
       "relPath": "nop/code/beans/test-mock.beans.xml",
       "family": "beans",
       "sha256": "3d3e35f81d7cd161b9729a2e851092cf3e4de9efcca238910c5de835b1e7534a"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/coder-prompts/input/_vfs/nop/ai/schema/coder/prompts.xdef",
+      "relPath": "nop/ai/schema/coder/prompts.xdef",
+      "family": "xdef",
+      "sha256": "b9858cdd86165797b5edcf12ac11428ddcae5c9b74741ab267118ff18f195dc5"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/coder-record-file/input/_vfs/nop/ai/schema/coder/record-file.xdef",
+      "relPath": "nop/ai/schema/coder/record-file.xdef",
+      "family": "xdef",
+      "sha256": "9cc3447b947c2423752cd64b134f8b24179f50a526e9e04faf62f83327a78170"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/error-malformed-xml/input/_vfs/test/broken-format.xdef",
+      "relPath": "test/broken-format.xdef",
+      "family": "xdef",
+      "sha256": "526fa26ad52dc6f382d43923d66582422e6b64a610057019cd65960a6a795e75"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/error-unknown-schema/input/_vfs/test/unknown-base.xdef",
+      "relPath": "test/unknown-base.xdef",
+      "family": "xdef",
+      "sha256": "53b9606d5eb6b3f214cd3e4c8659b1bbce6e96c05052f8a51cc327f42d42a260"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/extends-basic/input/_vfs/test/xmeta-ext.xdef",
+      "relPath": "test/xmeta-ext.xdef",
+      "family": "xdef",
+      "sha256": "8acbb808589007392c176a890af87c5429db0710e6062465db268b5cebdb3112"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdsl/wf-conditional-branch-cli-gap/input/_vfs/nop/wf/examples/conditional-branch/v1.xwf",
+      "relPath": "nop/wf/examples/conditional-branch/v1.xwf",
+      "family": "xwf",
+      "sha256": "49c9ac66277eb0e10bf4d582fc997088c603b882f36aca70cf82ae1a3c2f8162"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdsl/wf-dingflow-xlib-load/input/_vfs/nop/wf/xlib/dingflow-gen.xlib",
+      "relPath": "nop/wf/xlib/dingflow-gen.xlib",
+      "family": "xlib",
+      "sha256": "b545faff3195057c6a3d698704cff91aed4e6852a95a82ef119c9e8682ab7fa5"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xmeta/file-record-delta/input/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "relPath": "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "family": "xmeta",
+      "sha256": "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xmeta/file-record-extends/input/_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      "relPath": "nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      "family": "xmeta",
+      "sha256": "848427828191fa899b7a4f3526a5e5e71b11a031e8ce4c794b84b2de2ac91c17"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xmeta/file-record-extends/input/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "relPath": "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "family": "xmeta",
+      "sha256": "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdef/coder-prompts/input/_vfs/nop/ai/schema/coder/prompts.xdef",
+      "relPath": "nop/ai/schema/coder/prompts.xdef",
+      "family": "xdef",
+      "sha256": "b9858cdd86165797b5edcf12ac11428ddcae5c9b74741ab267118ff18f195dc5"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdef/coder-record-file/input/_vfs/nop/ai/schema/coder/record-file.xdef",
+      "relPath": "nop/ai/schema/coder/record-file.xdef",
+      "family": "xdef",
+      "sha256": "9cc3447b947c2423752cd64b134f8b24179f50a526e9e04faf62f83327a78170"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdef/error-malformed-xml/input/_vfs/test/broken-format.xdef",
+      "relPath": "test/broken-format.xdef",
+      "family": "xdef",
+      "sha256": "526fa26ad52dc6f382d43923d66582422e6b64a610057019cd65960a6a795e75"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdef/error-unknown-schema/input/_vfs/test/unknown-base.xdef",
+      "relPath": "test/unknown-base.xdef",
+      "family": "xdef",
+      "sha256": "53b9606d5eb6b3f214cd3e4c8659b1bbce6e96c05052f8a51cc327f42d42a260"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdef/extends-basic/input/_vfs/test/xmeta-ext.xdef",
+      "relPath": "test/xmeta-ext.xdef",
+      "family": "xdef",
+      "sha256": "8acbb808589007392c176a890af87c5429db0710e6062465db268b5cebdb3112"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdsl/wf-conditional-branch-cli-gap/input/_vfs/nop/wf/examples/conditional-branch/v1.xwf",
+      "relPath": "nop/wf/examples/conditional-branch/v1.xwf",
+      "family": "xwf",
+      "sha256": "49c9ac66277eb0e10bf4d582fc997088c603b882f36aca70cf82ae1a3c2f8162"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xdsl/wf-dingflow-xlib-load/input/_vfs/nop/wf/xlib/dingflow-gen.xlib",
+      "relPath": "nop/wf/xlib/dingflow-gen.xlib",
+      "family": "xlib",
+      "sha256": "b545faff3195057c6a3d698704cff91aed4e6852a95a82ef119c9e8682ab7fa5"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xmeta/file-record-delta/input/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "relPath": "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "family": "xmeta",
+      "sha256": "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xmeta/file-record-extends/input/_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      "relPath": "nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      "family": "xmeta",
+      "sha256": "848427828191fa899b7a4f3526a5e5e71b11a031e8ce4c794b84b2de2ac91c17"
+    },
+    {
+      "path": "nop-compat/nop-compat-suite/target/classes/nop/compat/suite/cases/dsl/xmeta/file-record-extends/input/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "relPath": "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      "family": "xmeta",
+      "sha256": "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e"
     },
     {
       "path": "nop-core-framework/nop-ioc/src/test/resources/_vfs/nop/ioc/test-start-failure-e2e.beans.xml",
@@ -31905,48 +31917,6 @@
       "sha256": "525a0dab091b117b6e19a6c5220882793e3dd348dfc00d189e5c9ead604a8f18"
     },
     {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/smoke-dep.txt",
-      "relPath": "test/chain/smoke-dep.txt",
-      "family": "asset-txt",
-      "sha256": "e788103ee15318fcd2af9b73b4ebbb33a903b020de7b307d71f5fed0f433e548"
-    },
-    {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/smoke-model.txt",
-      "relPath": "test/chain/smoke-model.txt",
-      "family": "asset-txt",
-      "sha256": "ca0df2c95aa144c1d0ff2ff3c8f967fdc1de9ef0c4120b3726416701b519d619"
-    },
-    {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/ttl-object.txt",
-      "relPath": "test/chain/ttl-object.txt",
-      "family": "asset-txt",
-      "sha256": "ec31682fde561917952ff78a7a8adeffd0febc372dd26871916c46c630381b45"
-    },
-    {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/win1-dep.txt",
-      "relPath": "test/chain/win1-dep.txt",
-      "family": "asset-txt",
-      "sha256": "f451a61749c611ba0fa0e16c61831db44f38c611dff25879cf271a24c81a88b6"
-    },
-    {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/win1-model.txt",
-      "relPath": "test/chain/win1-model.txt",
-      "family": "asset-txt",
-      "sha256": "ca0df2c95aa144c1d0ff2ff3c8f967fdc1de9ef0c4120b3726416701b519d619"
-    },
-    {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/win2-dep.txt",
-      "relPath": "test/chain/win2-dep.txt",
-      "family": "asset-txt",
-      "sha256": "8b53639f152c8fc6ef30802fde462ba0be9cf085f7580dc69efd72e002abbb35"
-    },
-    {
-      "path": "nop-kernel/nop-core/target/test-classes/_vfs/test/chain/win2-model.txt",
-      "relPath": "test/chain/win2-model.txt",
-      "family": "asset-txt",
-      "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990"
-    },
-    {
       "path": "nop-kernel/nop-core/target/test-classes/sub/_vfs/my.txt",
       "relPath": "my.txt",
       "family": "asset-txt",
@@ -32045,186 +32015,6 @@
           "target": "ai/module_type"
         }
       ]
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiChatRequest.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiChatRequest.mapper.xml",
-      "family": "mapper",
-      "sha256": "db9032e952edd6de7eaf2048c05a012e324fac70cc5dec7e3bfbe10e756b9388"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiChatResponse.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiChatResponse.mapper.xml",
-      "family": "mapper",
-      "sha256": "dc253553b83b24724cd8d1020111073f6aede89354dd454a28eb549109343c85"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiGenFile.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiGenFile.mapper.xml",
-      "family": "mapper",
-      "sha256": "a4edbd98c92174138ef95abab87726043346283dcf5b863c31f28f954b06268a"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiGenFileHistory.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiGenFileHistory.mapper.xml",
-      "family": "mapper",
-      "sha256": "1d378ea80f60763997cbcb0dd65e520176d14e3bda75f93b35314d1ffa2256f1"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiKnowledge.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiKnowledge.mapper.xml",
-      "family": "mapper",
-      "sha256": "5022948337085e628dbdbfaed1d9ad31cf499a31540f1c295053d41e63ffaa9f"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiModel.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiModel.mapper.xml",
-      "family": "mapper",
-      "sha256": "536ffe38338143fd3852a895dd0b98ec3d9f74ecac354bae3b950e8d46577a73"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiProject.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiProject.mapper.xml",
-      "family": "mapper",
-      "sha256": "128c22690cf6d30872b24e7f82ef19d4c6159ce46828ec2f2b9fa64bb95164bd"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiProjectConfig.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiProjectConfig.mapper.xml",
-      "family": "mapper",
-      "sha256": "fccf9dcce9e75eac3132069f516523193df30d963e374cc030b3aafd846eadb2"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiProjectRule.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiProjectRule.mapper.xml",
-      "family": "mapper",
-      "sha256": "1edc26d37b463eca2813768ef1229f6eff38aae55b46b82bae791e25ee40a228"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiPromptTemplate.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiPromptTemplate.mapper.xml",
-      "family": "mapper",
-      "sha256": "fd37e68aa3b5d6f9894b6a8216b33abd2721f8eb308308d29e442f1478804b49"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiPromptTemplateHistory.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiPromptTemplateHistory.mapper.xml",
-      "family": "mapper",
-      "sha256": "15750941534bfedfd9da02474fd4ce4e3c1cfd3a8534ea50490b9c8658e94111"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiRequirement.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiRequirement.mapper.xml",
-      "family": "mapper",
-      "sha256": "3ed7bbf66065d0d525fb1419390a4df38dd7d67a5c962e1f8d34f34eb88617e7"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiRequirementHistory.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiRequirementHistory.mapper.xml",
-      "family": "mapper",
-      "sha256": "f1343963c1a81c0cdb92f0821fc22d5f1b5021a41b495a894d673002f74cb6cb"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiTestCase.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiTestCase.mapper.xml",
-      "family": "mapper",
-      "sha256": "f3956f8b83a0060f213d8d18d5ea46823869d5e52c7df058f4095904b923ea52"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/NopAiTestResult.mapper.xml",
-      "relPath": "nop/ai/mapper/NopAiTestResult.mapper.xml",
-      "family": "mapper",
-      "sha256": "e4658789d14b872df06465f02159889f0645d7cc487997b0ae28851d82f8b53d"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiChatRequest.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiChatRequest.mapper.xml",
-      "family": "mapper",
-      "sha256": "14c890c827e5c730cb495e808ddf8064a83a769a4e051edf582928aeb80eb7e2"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiChatResponse.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiChatResponse.mapper.xml",
-      "family": "mapper",
-      "sha256": "56441cbaf32013ef6a56eb5bf4ce2c38d757b4eb24076b1f7639a40842de6f99"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiGenFile.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiGenFile.mapper.xml",
-      "family": "mapper",
-      "sha256": "a08c75afd75326cb8d5508fb79d45535cafdf60a1336e9d34b295315b9a0ae2b"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiGenFileHistory.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiGenFileHistory.mapper.xml",
-      "family": "mapper",
-      "sha256": "323f95668c45102d769aae61345b52f56446d3762bc3c5d4defab0f673c945fb"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiKnowledge.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiKnowledge.mapper.xml",
-      "family": "mapper",
-      "sha256": "56025c96effc93065eabad36c3289f2ca6acddccb2c7e9d591e0403b25bbba13"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiModel.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiModel.mapper.xml",
-      "family": "mapper",
-      "sha256": "bd78f93a7116594febb319180b72a25e69a7dff83fad7c4b4b35a96d895d9ea8"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiProject.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiProject.mapper.xml",
-      "family": "mapper",
-      "sha256": "697a159109c4014be1a1065c13cffe41ed8385034751b894c9514057ee9e082f"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiProjectConfig.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiProjectConfig.mapper.xml",
-      "family": "mapper",
-      "sha256": "be0f4651a3f353e0e8945fe4f968a018c85cc0a3e67e4575570df78a7448dc8c"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiProjectRule.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiProjectRule.mapper.xml",
-      "family": "mapper",
-      "sha256": "2a16ef0eaebd8e4fea0bf89c6c997c13f45dd2b08c548d940d3c4dcca1b73e77"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiPromptTemplate.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiPromptTemplate.mapper.xml",
-      "family": "mapper",
-      "sha256": "48c7d48bb3fa422a2f057ddefb1555b8f2768a4c79187f9fc4e20a85ef91da74"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiPromptTemplateHistory.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiPromptTemplateHistory.mapper.xml",
-      "family": "mapper",
-      "sha256": "6ed6e1bdbd73c82d47d2f61c3c280d98f11208633dc41a89f8d1fe9a97028a59"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiRequirement.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiRequirement.mapper.xml",
-      "family": "mapper",
-      "sha256": "ad183e2e724650d7ccbcb725b5e392fc5b734928c11da4a9d89b2eefaee3ea35"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiRequirementHistory.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiRequirementHistory.mapper.xml",
-      "family": "mapper",
-      "sha256": "4d49983212a9969fd63d9ef27da0a9859014378a678fcdf58f491ebc0dd3a4af"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiTestCase.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiTestCase.mapper.xml",
-      "family": "mapper",
-      "sha256": "ebe02d1d5a68ed78199a1f0d49b92ad16291373247bcc8b893c3ad5675c660bf"
-    },
-    {
-      "path": "nop-kernel/nop-kernel-cli/target/gen/nop-ai-dao/src/main/resources/_vfs/nop/ai/mapper/_gen/_NopAiTestResult.mapper.xml",
-      "relPath": "nop/ai/mapper/_gen/_NopAiTestResult.mapper.xml",
-      "family": "mapper",
-      "sha256": "8db87d5da07a7bd2b1cf5db9cef8047cd70aa98aff5d8743057e44fb99c62a7e"
     },
     {
       "path": "nop-kernel/nop-kernel-cli/target/test-classes/_vfs/test/demo.orm.xml",
@@ -32558,7 +32348,7 @@
       "path": "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db-migration/migration.xdef",
       "relPath": "nop/schema/db-migration/migration.xdef",
       "family": "xdef",
-      "sha256": "486c0c5233c859eb59cf78b46cd4bd0fcf42eac454e3c4e449cf20182d0c9851"
+      "sha256": "e5dd4f65b92260980075f3332e502df630db46cb70177c5a46bedf8123c7925f"
     },
     {
       "path": "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db/export-db.xdef",
@@ -33290,7 +33080,7 @@
       "path": "nop-kernel/nop-xdefs/target/classes/_vfs/nop/schema/db-migration/migration.xdef",
       "relPath": "nop/schema/db-migration/migration.xdef",
       "family": "xdef",
-      "sha256": "486c0c5233c859eb59cf78b46cd4bd0fcf42eac454e3c4e449cf20182d0c9851"
+      "sha256": "e5dd4f65b92260980075f3332e502df630db46cb70177c5a46bedf8123c7925f"
     },
     {
       "path": "nop-kernel/nop-xdefs/target/classes/_vfs/nop/schema/db/export-db.xdef",
@@ -35343,18 +35133,6 @@
       "relPath": "test/tasks/a.xtask",
       "family": "xtask",
       "sha256": "4f3c61b045596a3dfc85b86824ca591aa277e7d68726244197ffd01401182cca"
-    },
-    {
-      "path": "nop-kernel/nop-xlang/target/test-classes/_vfs/test/tasks/b.xpl",
-      "relPath": "test/tasks/b.xpl",
-      "family": "xpl",
-      "sha256": "773f141356fd922a3ce388ac78b1addfe45b4895c44ed42358d273f37a7bb4a6"
-    },
-    {
-      "path": "nop-kernel/nop-xlang/target/test-classes/_vfs/test/tasks/result.txt",
-      "relPath": "test/tasks/result.txt",
-      "family": "asset-txt",
-      "sha256": "3b5ba3e67fcf29e93083792348d1f557b85a5b56e7e3d94fd2a3898416f9084e"
     },
     {
       "path": "nop-kernel/nop-xlang/target/test-classes/_vfs/test/test-bean-value-prop.xdef",
@@ -42640,7 +42418,7 @@
       "path": "nop-persistence/nop-db-migration/src/test/resources/_vfs/nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "relPath": "nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "family": "migration",
-      "sha256": "a9cb040506f33273679c7c817cbd5b3692cc233acce8f397dc7da8cfc1e246c9"
+      "sha256": "387337cd331281943bb50853b586eab0f3af3d2fa052ffee79ad35c96997ce9f"
     },
     {
       "path": "nop-persistence/nop-db-migration/src/test/resources/_vfs/nop/db-migration/v2-invalid/V2.0.1__default_mutex_invalid.migration.xml",
@@ -43432,7 +43210,7 @@
       "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "relPath": "nop/db-migration/v2-contract/V2.0.0__v2_all_elements.migration.xml",
       "family": "migration",
-      "sha256": "a9cb040506f33273679c7c817cbd5b3692cc233acce8f397dc7da8cfc1e246c9"
+      "sha256": "387337cd331281943bb50853b586eab0f3af3d2fa052ffee79ad35c96997ce9f"
     },
     {
       "path": "nop-persistence/nop-db-migration/target/test-classes/_vfs/nop/db-migration/v2-invalid/V2.0.1__default_mutex_invalid.migration.xml",
@@ -50047,12 +49825,6 @@
       "sha256": "ddd5b8e207b5323c6c8cc1d5ac662936241ec5410b9a48f2746d70142413575a"
     },
     {
-      "path": "nop-stream/nop-stream-connector-jdbc/target/classes/_vfs/nop/stream/beans/connector-jdbc.beans.xml",
-      "relPath": "nop/stream/beans/connector-jdbc.beans.xml",
-      "family": "beans",
-      "sha256": "ddd5b8e207b5323c6c8cc1d5ac662936241ec5410b9a48f2746d70142413575a"
-    },
-    {
       "path": "nop-stream/nop-stream-connector-kafka/src/main/resources/_vfs/nop/stream/beans/connector-kafka.beans.xml",
       "relPath": "nop/stream/beans/connector-kafka.beans.xml",
       "family": "beans",
@@ -50479,60 +50251,6 @@
       "sha256": "2ea1a7360d53338b221293617608127c8746939fc0ceca386ee7c5f8d77d18fe"
     },
     {
-      "path": "nop-stream/nop-stream-fraud-example/target/classes/_vfs/nop/stream/demo/fraud-s1-cdc.stream.xml",
-      "relPath": "nop/stream/demo/fraud-s1-cdc.stream.xml",
-      "family": "stream",
-      "sha256": "b2dc68df59cb7dd2f4b3821feda13ac08eaceaea47443246db47d3703148169e"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/classes/_vfs/nop/stream/demo/fraud-s2-file-delta.stream.xml",
-      "relPath": "nop/stream/demo/fraud-s2-file-delta.stream.xml",
-      "family": "stream",
-      "sha256": "419a7675bfc7b8e9d5faef8058d0a1e39431a32953e68a622d2cad968c4fa8f0"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/classes/_vfs/nop/stream/demo/fraud-s2-file.stream.xml",
-      "relPath": "nop/stream/demo/fraud-s2-file.stream.xml",
-      "family": "stream",
-      "sha256": "ccabdbf993de3a6cdbffc3578eb2e9428780dfa1d3b3955ea74755adfd1fe4f5"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/test-classes/_vfs/nop/stream/test/fraud-cancel-xpl.stream.xml",
-      "relPath": "nop/stream/test/fraud-cancel-xpl.stream.xml",
-      "family": "stream",
-      "sha256": "ab9121f96529028fd2b4fd586b0fb6fc83ce337da69b54fcf857434cdbabf00d"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/test-classes/_vfs/nop/stream/test/fraud-conf-validate-bad-edge.stream.xml",
-      "relPath": "nop/stream/test/fraud-conf-validate-bad-edge.stream.xml",
-      "family": "stream",
-      "sha256": "d6e3aec3ce06c217a4fd7e125b55bf4b9b6bb67028c00e47f3283e232234044f"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/test-classes/_vfs/nop/stream/test/fraud-parallel-2pc-file.stream.xml",
-      "relPath": "nop/stream/test/fraud-parallel-2pc-file.stream.xml",
-      "family": "stream",
-      "sha256": "f6f4b3be4fa7f2f4507f556313c9cd8d0b5206309e86fc2e2a5cbe3234894767"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/test-classes/_vfs/nop/stream/test/fraud-parallel-2pc-jdbc-p3.stream.xml",
-      "relPath": "nop/stream/test/fraud-parallel-2pc-jdbc-p3.stream.xml",
-      "family": "stream",
-      "sha256": "eb09be3008c4f579aa94c5b54ad6174b6966d3a5876526be6c52128106495267"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/test-classes/_vfs/nop/stream/test/fraud-parallel-2pc-jdbc.stream.xml",
-      "relPath": "nop/stream/test/fraud-parallel-2pc-jdbc.stream.xml",
-      "family": "stream",
-      "sha256": "2352b1fc2f6834ca7564a825ccef5879ad0b95d3e7f23dec8ffe17771ebb6796"
-    },
-    {
-      "path": "nop-stream/nop-stream-fraud-example/target/test-classes/_vfs/nop/stream/test/fraud-per-transform-parallelism.stream.xml",
-      "relPath": "nop/stream/test/fraud-per-transform-parallelism.stream.xml",
-      "family": "stream",
-      "sha256": "2ea1a7360d53338b221293617608127c8746939fc0ceca386ee7c5f8d77d18fe"
-    },
-    {
       "path": "nop-stream/nop-stream-runtime/src/main/resources/_vfs/nop/stream/_module",
       "relPath": "nop/stream/_module",
       "family": "asset-other",
@@ -50744,222 +50462,6 @@
     },
     {
       "path": "nop-stream/nop-stream-runtime/src/test/resources/_vfs/nop/stream/test/xdsl-e9-tdengine-window.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e9-tdengine-window.stream.xml",
-      "family": "stream",
-      "sha256": "790c5ae514a48619e1e8f34da029991323f4e0d6407d6025e73cfc30408a35a9"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/classes/_vfs/nop/stream/_module",
-      "relPath": "nop/stream/_module",
-      "family": "asset-other",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/classes/_vfs/nop/stream/beans/stream-control-rpc.beans.xml",
-      "relPath": "nop/stream/beans/stream-control-rpc.beans.xml",
-      "family": "beans",
-      "sha256": "5a00ac02909236317b0220839ae98cb444290f968b4715f3577350eeef681b85"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/classes/_vfs/nop/stream/beans/stream-data-plane.beans.xml",
-      "relPath": "nop/stream/beans/stream-data-plane.beans.xml",
-      "family": "beans",
-      "sha256": "1659e9998219c8ff8e965f0243f447b73846a53eeb2c87ee074b27dc10924e27"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/classes/_vfs/nop/stream/conf/metrics.properties.template",
-      "relPath": "nop/stream/conf/metrics.properties.template",
-      "family": "asset-other",
-      "sha256": "8e0c3013b7144b7c7c056b8318b31a3d27e9d397b4cf6730a6bdd4dcb2b94d9c"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/test-dim-lookup-pipeline.beans.xml",
-      "relPath": "nop/stream/test/test-dim-lookup-pipeline.beans.xml",
-      "family": "beans",
-      "sha256": "74d9d7a411fa0ba40676fc0ce3460a7bccc8e35f712a05c44683eb774cabbfed"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/test-dim-lookup-pipeline.stream.xml",
-      "relPath": "nop/stream/test/test-dim-lookup-pipeline.stream.xml",
-      "family": "stream",
-      "sha256": "7be5f7e623bfcb8c928c9a0fa8753a72359026ec078f0436fc0059d34edc7eab"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/test-rate-limit-e2e.beans.xml",
-      "relPath": "nop/stream/test/test-rate-limit-e2e.beans.xml",
-      "family": "beans",
-      "sha256": "a49f88443104c1a7b535835864745f0facfb1fb22f3c57803928299fddb8928e"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/test-side-output-pipeline.beans.xml",
-      "relPath": "nop/stream/test/test-side-output-pipeline.beans.xml",
-      "family": "beans",
-      "sha256": "49a15cf0c27ef0a16fa31b4cef8127159ecb07998f8334f8b63c122db168797d"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/test-side-output-pipeline.stream.xml",
-      "relPath": "nop/stream/test/test-side-output-pipeline.stream.xml",
-      "family": "stream",
-      "sha256": "a6af555550dfc9b099c24d0a280cc7f925fa4db02369e96cbd3fbc4c495bb678"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/test-table-id-e2e.beans.xml",
-      "relPath": "nop/stream/test/test-table-id-e2e.beans.xml",
-      "family": "beans",
-      "sha256": "02819d1940d3434df00595a826ae518f0cf436f069a14fc9bdbe361c46719fc4"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/wi21-stability.beans.xml",
-      "relPath": "nop/stream/test/wi21-stability.beans.xml",
-      "family": "beans",
-      "sha256": "ba3a5a79b617aa69672a884ad8d8f1a526ac40666ece43fd2bf37b398faf97ff"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/wi21-stability.stream.xml",
-      "relPath": "nop/stream/test/wi21-stability.stream.xml",
-      "family": "stream",
-      "sha256": "7f0d4c3f630b529d638fce25f251ba4a1d2718097a3be17bc25ca22af3945325"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e1-statemachine.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e1-statemachine.beans.xml",
-      "family": "beans",
-      "sha256": "ddd4e90398e1c2dbd69913c019628f70a13dc79ebe21cf98b105dc46ab69f8c7"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e1-statemachine.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e1-statemachine.stream.xml",
-      "family": "stream",
-      "sha256": "eb1008ec9ebb5f9391dd4daae4a37ff0ea90ab1dbc5681779574f47b2fc43bae"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e10-hazelcast-window.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e10-hazelcast-window.beans.xml",
-      "family": "beans",
-      "sha256": "f9d18a513bb6cc04c6bb98c93547aba1733a31cfae8b5d85540ee5070fbf5c6c"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e10-hazelcast-window.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e10-hazelcast-window.stream.xml",
-      "family": "stream",
-      "sha256": "31c8da4d8aded73c8f6e62abe3150b69b4f71934ba3a3e29d1f5a3866c342b37"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e11-enrichment.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e11-enrichment.beans.xml",
-      "family": "beans",
-      "sha256": "675245d275633df9bc57210f0125b014e57fa6e0b6415dee79672da3986be1ee"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e11-enrichment.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e11-enrichment.stream.xml",
-      "family": "stream",
-      "sha256": "e6f2a7d8d9949732c62d05feca3a2562ca8b0f0215901c49db86935b8580aa2c"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e12-early-tail.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e12-early-tail.beans.xml",
-      "family": "beans",
-      "sha256": "ac7527f3b38723445ba2eedc00fa5edf2dfa4500fdfbb72234400434cedf1f60"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e12-early-tail.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e12-early-tail.stream.xml",
-      "family": "stream",
-      "sha256": "6ef16b5c0f28687b63cce2d4360c7e5ce4f88e10296fa8d4fcac4d394b3079ee"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e2-topspeed.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e2-topspeed.beans.xml",
-      "family": "beans",
-      "sha256": "5dc09edc63f359e4f276168d74da65d380110f3f4bfc5fa0b14aa9c956e1bbea"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e2-topspeed.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e2-topspeed.stream.xml",
-      "family": "stream",
-      "sha256": "cbf846720da770fadaec39530cc1074509378acf0976eb20db56b946328a356e"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e3-sideoutput.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e3-sideoutput.beans.xml",
-      "family": "beans",
-      "sha256": "8e9cdfdcb4bafb09c383af7fae0dc044ea28db16e8e1ee8f3f7b660ea99ff792"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e3-sideoutput.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e3-sideoutput.stream.xml",
-      "family": "stream",
-      "sha256": "23764df5eb8a74c7f4daee4575e99abb8d21746694180652ca6955fd3a6b03f9"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e4-windowjoin.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e4-windowjoin.beans.xml",
-      "family": "beans",
-      "sha256": "a1692fd86f6fb7f8f03ace1c136726739c6ccc0d2a887d0eaf48d4a11aed1847"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e4-windowjoin.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e4-windowjoin.stream.xml",
-      "family": "stream",
-      "sha256": "d2a4f3c1cee640c4730558207a61c0d630e55c35d4c8650483e685587139192b"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e5-newstimer.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e5-newstimer.beans.xml",
-      "family": "beans",
-      "sha256": "2f282d8cd392451f335b79fec7dd68117b0bd64528f57d652ef7d40d4425fed1"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e5-newstimer.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e5-newstimer.stream.xml",
-      "family": "stream",
-      "sha256": "99e6dab4a7ef6ef09544d50e2c6350f715eb921c980dbf7ad0ccfa4e9d29d2f6"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e6-async.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e6-async.beans.xml",
-      "family": "beans",
-      "sha256": "00635ce1b64ecb72c38d9c1dcdd2d12f728f81e9c3f947de036f0d846ea34648"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e6-async.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e6-async.stream.xml",
-      "family": "stream",
-      "sha256": "283a66fbd69967b268dbebe2d49179b7e4683343bb6a871128840a25ae24ae9a"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e7-tablesql.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e7-tablesql.beans.xml",
-      "family": "beans",
-      "sha256": "af110b7385fe8093e3a9d576e70a2f30e857eedb305a78a266766fbec6b4eb80"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e7-tablesql.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e7-tablesql.stream.xml",
-      "family": "stream",
-      "sha256": "70261a7cd7b1c1a626e9c514377fe9f593641a683fab89c78ce262bd2053d9a6"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e8-seatunnel-multi.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e8-seatunnel-multi.beans.xml",
-      "family": "beans",
-      "sha256": "d88f9c9392e95391b4936aafb265885067bda47c6ab8a37c7b4999e803dfb388"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e8-seatunnel-multi.stream.xml",
-      "relPath": "nop/stream/test/xdsl-e8-seatunnel-multi.stream.xml",
-      "family": "stream",
-      "sha256": "01253b2fcd2f615e3d700d3c1134ab9e853fc4aa5e67bc9424c74abedfb3e742"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e9-tdengine-window.beans.xml",
-      "relPath": "nop/stream/test/xdsl-e9-tdengine-window.beans.xml",
-      "family": "beans",
-      "sha256": "d7d1dd5adb9e70ebc5d1778604ba32a9d107f5ae7526add9af92e76652c1263f"
-    },
-    {
-      "path": "nop-stream/nop-stream-runtime/target/test-classes/_vfs/nop/stream/test/xdsl-e9-tdengine-window.stream.xml",
       "relPath": "nop/stream/test/xdsl-e9-tdengine-window.stream.xml",
       "family": "stream",
       "sha256": "790c5ae514a48619e1e8f34da029991323f4e0d6407d6025e73cfc30408a35a9"

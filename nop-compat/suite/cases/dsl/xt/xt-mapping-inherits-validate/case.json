@@ -1,0 +1,34 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xt#xt-mapping-inherits-validate",
+  "title": "upstream xt transform (mapping + inherits + apply-mapping/xpath) loads and validates via the registered xt model type",
+  "surface": "dsl",
+  "feature": "xt",
+  "scenario": "xt-mapping-inherits-validate",
+  "steps": [
+    {
+      "id": "xt",
+      "action": "xt.validate",
+      "input": {
+        "root": "input",
+        "entry": "io/nop/xlang/xt/mapping-inherits.xt.xml",
+        "params": {
+          "files": [
+            "io/nop/xlang/xt/mapping-inherits.xt.xml"
+          ]
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 0 },
+        { "type": "array-length", "pointer": "/files", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/files/0/status", "value": "OK" },
+        { "type": "json-pointer-equals", "pointer": "/files/0/file", "value": "io/nop/xlang/xt/mapping-inherits.xt.xml" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

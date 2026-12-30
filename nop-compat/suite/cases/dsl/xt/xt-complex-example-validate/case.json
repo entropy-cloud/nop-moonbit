@@ -1,0 +1,34 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xt#xt-complex-example-validate",
+  "title": "upstream xt transform (template + each + copy-node + copy-body + custom tags) loads and validates via the registered xt model type",
+  "surface": "dsl",
+  "feature": "xt",
+  "scenario": "xt-complex-example-validate",
+  "steps": [
+    {
+      "id": "xt",
+      "action": "xt.validate",
+      "input": {
+        "root": "input",
+        "entry": "io/nop/xlang/xt/complex-example.xt.xml",
+        "params": {
+          "files": [
+            "io/nop/xlang/xt/complex-example.xt.xml"
+          ]
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 0 },
+        { "type": "array-length", "pointer": "/files", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/files/0/status", "value": "OK" },
+        { "type": "json-pointer-equals", "pointer": "/files/0/file", "value": "io/nop/xlang/xt/complex-example.xt.xml" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

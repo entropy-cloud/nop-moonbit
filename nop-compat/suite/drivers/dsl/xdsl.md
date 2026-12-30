@@ -6,6 +6,8 @@
 
 **通道边界实测（WI10，Nop HEAD `7154bbd9516a`）**：`xlib` 模型类型在 nop-kernel-cli 内已注册，validate 可加载；`.xwf`（workflow）模型类型仅在 nop-wf 模块 classpath 注册，kernel-cli 与 quarkus 版 `nop-runner/nop-cli` 的 validate 均报 `nop.err.core.component.unknown-model-file-type` —— xwf 的**成功加载**形态在本通道不可达（需要完整应用 boot；全量 xwf 加载/执行语料由后续 server 面工作项承接）。当前 case 仅允许冻结两类外部事实：已注册 xdsl 类型（如 xlib）的 `[OK]` 形态，与未注册类型（如 xwf）的 `[FAIL]` + `unknown-model-file-type` 边界形态（显式标注 channel-gap，不伪装成 DSL 语义错误）。
 
+**WI4 XLib impl 注册通道裁决（2026-12-30，Phase 2 已冻结）**：XLib impl（Java `@XLib` 实现类注册 / xlib 函数可用性）的可观测界面裁决为三支：**(1) 注册载体加载**——xlib 文件本身经本契约 `xdsl.validate` 通道可观测（2026-12-30 复测：最小形态 `lib` 根 xlib 文件 → `[OK]`；非法根标签 → 确定性 `nop.err.xlang.xdsl.node-unexpected-tag-name`，非法属性 → `nop.err.xlang.xdsl.attr-not-allowed`，均正常快照对照形态）；**(2) 函数语义/未注册拒绝**——xlib 函数的实际执行与未注册函数的确定性拒绝经 `xpl.render` gen 通道可观测（2026-12-30 实测：模板脚本调用未定义函数 → exit 1 + `nop.err.xlang.exec.scope-var-is-undefined`，xpl.md 通道既有覆盖）；**(3) boot 后运行时投影**（注册 impl 在完整应用内的可用性）属 http/graphql 投影面（WI5/WI7 载体），本契约不覆盖。XLib impl 注册的 case 形态取 (1)+(2)：xlib `[OK]` validate case + xpl.render 通道钉住的未注册函数拒绝错误码 case。已落 case（Phase 2）：**(1)** `dsl:xdsl#xlib-minimal-load`（`[OK]`）、`dsl:xdsl#xlib-invalid-root-tag`（reject）、`dsl:xdsl#xlib-invalid-attr`（reject）；**(2)** `dsl:xpl#render-undefined-function`（exit 1 + `nop.err.xlang.exec.scope-var-is-undefined`）。不再新增第三通道。
+
 ## §b action 词汇与 step input/expected 形态
 
 - `xdsl.validate`：校验一个 xdsl 文件。形态与 `xdef.validate` 完全一致（同一 cli validate 通道，仅 feature 不同）：

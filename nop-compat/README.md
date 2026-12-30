@@ -4,8 +4,8 @@
 
 ## Canonical 归属与只读镜像声明
 
-- **Canonical**：`nop-entropy` 仓 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/`（分支 `feat/nop-compat-migration` @ commit `1bcb9c91f6ae7d9adf2d07ead91e11ff2968d41a`（WI25 交付门 F5 清单再生提交；前序：WI24 F-3 docs 同步 `687ec179fcbf…`、语料基点 `d93239574060…`），base `40c45224cbba1936ea9c4a4b7a6dd50eb7b3d052`；digest `bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999`，suiteVersion `1.0.0`）。语料演进在该仓按 SemVer 升版进行。
-- **本仓 `nop-compat/suite/` = 固定版本（v1.0.0）只读镜像**：字节与 canonical 逐字节恒等，digest 锁定为 `bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999`（`validate-suite` 每次校验即重算该摘要）。**禁止在本仓新增/修改/删除 `suite/` 下任何文件**——任何语料变更（含本声明文件所在目录内的改动）都会破坏 digest 锁定；镜像升级 = 显式换钉（拉取新冻结字节 + digest 锁更新 + 门禁复跑）。
+- **Canonical**：`nop-entropy` 仓 `nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/`（分支 `feat/nop-compat-migration` @ commit `cc59fa9ab0`（tag `nop-compat-v1.1.0`；前序基点：WI4 Phase 2/3（含 round-2 重钉）`f26c21bd42`/`814066199f`/`8d1d72abfe`/`cc59fa9ab0`，更早 WI25 F5 `1bcb9c91f6…`），base `40c45224cbba1936ea9c4a4b7a6dd50eb7b3d052`；digest `65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1`，suiteVersion `1.1.0`）。语料演进在该仓按 SemVer 升版进行。
+- **本仓 `nop-compat/suite/` = 固定版本（v1.1.0）只读镜像**：字节与 canonical 逐字节恒等，digest 锁定为 `65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1`（`validate-suite` 每次校验即重算该摘要）。**禁止在本仓新增/修改/删除 `suite/` 下任何文件**——任何语料变更（含本声明文件所在目录内的改动）都会破坏 digest 锁定；镜像升级 = 显式换钉（拉取新冻结字节 + digest 锁更新 + 门禁复跑）。
 - 镜像只读声明落在本 README 而非 `suite/` 目录内新增声明文件：digest 算法覆盖 `suite/` 全目录（除 `suite.json` 外逐文件入摘要），在镜像目录内加文件即改变摘要，与零字节变化不变式冲突——这是显式裁决，非遗漏。
 - **冻结 tag 锚（WI24 重锚）**：消费 tag `nop-compat-v1.0.0` 现锚定本仓交付 HEAD（含与本镜像逐字节恒等的语料，digest 即上值 `bbd87ae8…`）；原锚 `23cddc2b` 为 WI19 初冻语料（digest `3b07d385…`），因 inventory 元数据再生（patch=metadata 判定，`suiteVersion` 保持 `1.0.0`）于 WI24 重锚——判定记录见 owner `docs/architecture/nop-compat-suite.md` §7，历史锚点记录于 `docs/logs/2026/12-27.md`。
 - **record 权威**：`nop-compat-nop` Java adapter 落地前，`recorder/nop`（本目录）保持 record 权威；adapter 落地后 record 权威移交 `nop-compat-nop`（WI21 终审核对双仓 canonical 唯一性）。canonical 切换门 = digest 恒等 + 独立复审（WI20 评审裁决，替代 MIGRATION.md §3 第 5 步原 adapter-baseline 先决门）。

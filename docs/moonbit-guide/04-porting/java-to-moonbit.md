@@ -137,7 +137,7 @@ Java 生态最不能直译的部分：
 - **同步走守卫**：digest 锁定 + 守卫脚本族（见 [03-engineering/testing.md](../03-engineering/testing.md) §8 derive-embed-assert-gate），不靠人肉同步多点引用。
 - **发现问题走 issue/上游**，不改本地副本。
 
-落地实例：`nop-compat`（recorder 为 record 面、adapter/runner 为 verify 面、digest 以 `check-digest-consistency.mjs` 守卫门禁所指 live digest 为准，当前 `bbd87ae8…` 锁定），设计见 `docs/architecture/nop-compat-suite.md`；教训背景见 `docs/lessons/07-golden-corpus-verify-only-consumer.md`。
+落地实例：`nop-compat`（recorder 为 record 面、adapter/runner 为 verify 面、digest 以 `check-digest-consistency.mjs` 守卫门禁所指 live digest 为准（随 Nop 侧 SemVer 升版换钉演进）），设计见 `docs/architecture/nop-compat-suite.md`；教训背景见 `docs/lessons/07-golden-corpus-verify-only-consumer.md`。
 
 ## 9. 证据
 

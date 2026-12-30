@@ -2,12 +2,13 @@
 ///
 /// Derived face (WI1 dialect-matrix precedent): this file is the single
 /// carrier of the WI3 three-way reconciliation inputs, pinned to the frozen
-/// suite mirror v1.0.0 (digest `bbd87ae8…3f999`) at the recorded Nop pin
-/// `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`:
-/// - Side A: the 14 driver contracts declared by `suite.json` `drivers`
+/// suite mirror v1.1.0 (digest `65e812b8…b5b1`) at the recorded Nop pin
+/// `8d1d72abfe` (tag `nop-compat-v1.1.0`); the dialect-matrix pin constant
+/// (`5b0e96ca…`, WI2 face, nop-entropy-master) is a separate recorded face:
+/// - Side A: the 15 driver contracts declared by `suite.json` `drivers`
 ///   (`<surface>:<feature>` keys, suite.json order, cold-start re-counted).
 /// - Side B: active case ids come from the EMBEDDED registry table at runtime
-///   (`embed_registry_table().case_ids`, 220 ids) — never re-listed here.
+///   (`embed_registry_table().case_ids`, 232 ids) — never re-listed here.
 /// - Side C: capability-roadmap delivery states reduced to driver keys
 ///   (today: dsl / db-schema / engine / model / orm / service-runtime
 ///   delivered + parity WI1/WI2 delivered; nop-api-compat WI1 blocked → its
@@ -22,12 +23,12 @@
 /// recorded as evidence on that row, never as a second gap.
 
 ///|
-/// Side A: the 14 declared driver-contract keys, suite.json order.
+/// Side A: the 15 declared driver-contract keys, suite.json order.
 pub fn coverage_driver_keys() -> Array[String] {
   [
     "dsl:xdef", "dsl:xdsl", "dsl:xmeta", "dsl:xlang", "dsl:xpl", "dsl:orm", "dsl:api-model",
     "config:bootstrap", "graphql:Query", "http:REST", "rpc:jsonrpc", "cli:convert",
-    "cli:db-migration", "storage:entity-storage",
+    "cli:db-migration", "storage:entity-storage", "dsl:xt",
   ]
 }
 
@@ -51,7 +52,9 @@ pub fn coverage_capability_rows() -> Array[CoverageCapability] {
     CoverageCapability::{
       name: "dsl",
       delivered: true,
-      keys: ["dsl:xdef", "dsl:xdsl", "dsl:xmeta", "dsl:xlang", "dsl:xpl"],
+      keys: [
+        "dsl:xdef", "dsl:xdsl", "dsl:xmeta", "dsl:xlang", "dsl:xpl", "dsl:xt",
+      ],
     },
     CoverageCapability::{
       name: "db-schema",
@@ -90,16 +93,12 @@ pub fn coverage_capability_rows() -> Array[CoverageCapability] {
 
 ///|
 /// Gap registration: every driver contract with zero active cases must appear
-/// here with its UNIQUE carrier. Cold-start enumeration (executor, pinned
-/// mirror): exactly `dsl:orm`, `dsl:api-model`, `dsl:xlang` — all carried by
-/// parity WI4 (roadmap M2 WI4 line). An unlisted zero-case contract is a
+/// here with its UNIQUE carrier. WI4 batch-1 repin (2026-12-30, mirror v1.1.0
+/// / 232 cases): every driver contract now has ≥1 active case, so the
+/// registered gap set is empty. An unlisted zero-case contract is a
 /// reconciliation Err, never a silent pass.
 pub fn coverage_zero_case_carriers() -> Array[(String, String)] {
-  [
-    ("dsl:api-model", "parity-wi4"),
-    ("dsl:orm", "parity-wi4"),
-    ("dsl:xlang", "parity-wi4"),
-  ]
+  []
 }
 
 ///|
@@ -112,7 +111,7 @@ pub fn coverage_px_face_carrier() -> String {
 
 ///|
 /// codeChecks full-list face: the deduplicated codeCheck ids enumerated over
-/// all 220 active cases. Cold-start enumeration (executor, 2026-12-29): every
+/// all 232 active cases. Cold-start re-enumeration (WI4 Phase 4, 2026-12-30): every
 /// `codeChecks` array in `cases/**/case.json` is empty, so the deduplicated
 /// list is empty and the both-sides per-name check is vacuously complete
 /// (zero misses). The MoonBit-side same-name symbol list mirrors it; a future
@@ -144,6 +143,6 @@ pub(all) struct BaselineLock {
 pub fn baseline_lock_record() -> BaselineLock {
   BaselineLock::{
     pinned_commit: "5b0e96ca2489a6df411fd9bd87d782e1d67149e2",
-    suite_digest: "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
+    suite_digest: "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1",
   }
 }

@@ -92,6 +92,12 @@ const LINE_ALLOWLIST = [
   /Nop commit [0-9a-f]{8,40}/, // first-case recording commit (historical provenance)
   /`d9323957/, // pre-WI24 canonical HEAD (corpus-carrier commit, superseded by F-3 docs sync commit 687ec179)
   /2147483648/, // prose number (2^31 exponent-wrap example, lesson 15) — a decimal magnitude, never a digest/pin/branch token
+  /220 case @ v1\.0\.0\/digest/, // WI20 migration acceptance criterion (historical, pinned to the v1.0.0 freeze)
+  /v1\.0 冻结字节自/, // Nop-side frozen worktree docs-for-ai canonical blurb (read-only repo; superseded wording stays at v1.0.0)
+  /`suiteVersion` `1\.0\.0`，digest/, // Nop-side frozen docs-for-ai digest line (read-only repo, pre-WI4 wording)
+  /`1bcb9c91f6/, // WI25 F5 predecessor canonical commit (superseded by tag nop-compat-v1.1.0 @ 8d1d72abfe)
+  /`f26c21bd42/, // WI4 Phase 2 corpus-freeze predecessor commit (superseded by tag nop-compat-v1.1.0)
+  /为历史锚点/, // explicit historical-anchor labeling (previous frozen values kept as history)
 ];
 
 // Hex token: any full lowercase-hex run of ≥8 chars, bounded by non-hex on

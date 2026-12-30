@@ -3,8 +3,9 @@
 /// 形态对齐 dialect_matrix_tests.mbt 先例：全部内联 fixture、零宿主读取
 /// （runner 测试铁律）。真实面经嵌入 registry（embed doctrine）跑三方对账；
 /// 负例经 `coverage_reconcile_with` 注入变异 fixture 钉定拒绝行为。
-/// 数值全部为执行者冷启动实测钉定（2026-12-29，镜像 v1.0.0 /
-/// digest `bbd87ae8…3f999` / pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）。
+/// 数值全部为执行者冷启动实测钉定（WI4 Phase 4 重钉 2026-12-30，镜像 v1.1.0 /
+/// digest `65e812b8…b5b1` / Nop pin `8d1d72abfe` = tag `nop-compat-v1.1.0`；
+/// dialect-matrix pin `5b0e96ca…` 为 WI2 独立记录面，不随套件换钉变更）。
 
 ///|
 fn coverage_capability_rows_fixture() -> Array[CoverageCapability] {
@@ -12,18 +13,19 @@ fn coverage_capability_rows_fixture() -> Array[CoverageCapability] {
 }
 
 ///|
-/// 守卫 1：真实三方对账（嵌入 registry 220 case ↔ 14 driver 契约 ↔ 能力表）。
-/// 面分布 cli 177 / dsl 12 / http 9 / graphql 8 / storage 5 / rpc 5 / config 4；
-/// declared-supported 恰 11 个键；零 case 缺口恰 3 条（carrier=parity-wi4）。
+/// 守卫 1：真实三方对账（嵌入 registry 232 case ↔ 15 driver 契约 ↔ 能力表）。
+/// 面分布 cli 177 / dsl 23 / http 9 / graphql 8 / storage 5 / rpc 5 / config 4；
+/// declared-supported 恰 14 个键（dsl:api-model 因 api 能力 blocked 不入）；零
+/// case 缺口为空（WI4 batch-1 后每契约 ≥1 active case）。
 test "coverage matrix: real three-way reconciliation over the embedded registry" {
   let matrix = match coverage_reconcile() {
     Ok(m) => m
     Err(e) => fail("\{e}")
   }
-  assert_eq(matrix.case_count, 220)
-  assert_eq(matrix.rows.length(), 14)
-  assert_eq(matrix.gaps.length(), 3)
-  assert_eq(matrix.declared_supported_count, 11)
+  assert_eq(matrix.case_count, 232)
+  assert_eq(matrix.rows.length(), 15)
+  assert_eq(matrix.gaps.length(), 0)
+  assert_eq(matrix.declared_supported_count, 14)
   // 逐键计数（join key `<surface>:<feature>`）。
   let expected : Map[String, Int32] = Map([])
   for kv in coverage_expected_counts() {
@@ -36,38 +38,31 @@ test "coverage matrix: real three-way reconciliation over the embedded registry"
       None => fail("matrix row '\{row.key}' missing from pinned counts")
     }
   }
-  // 面分布合计：220 = 173+4+4+5+5+2+2+3+8+9+5+5（dsl 12 = 5+2+2+3）。
+  // 面分布合计：232 = 173+4+4+5+5+2+2+3+2+4+4+8+9+5+5（dsl 23 = 5+5+2+2+4+4+1）。
   let mut total = 0
   for row in matrix.rows {
     total += row.active_cases
   }
-  assert_eq(total, 220)
+  assert_eq(total, 232)
 }
 
 ///|
-/// 守卫 2：零 case 缺口登记恰为 `dsl:api-model`/`dsl:orm`/`dsl:xlang`，
-/// 唯一 carrier=parity WI4；orm 今日仅 inventory 背书并入 dsl:orm 行、
-/// 不重复登记（orm 行 capability=orm、gap_carrier 唯一）。
-test "coverage matrix: gap registration is exactly the three zero-case contracts" {
+/// 守卫 2：WI4 batch-1 后零 case 缺口集为空（xlang/orm/api-model 均已有
+/// active case）；orm 行仍由 orm 能力唯一持有、恰好一行。
+test "coverage matrix: zero-case gap set is empty after WI4 batch-1 repin" {
   let matrix = match coverage_reconcile() {
     Ok(m) => m
     Err(e) => fail("\{e}")
   }
-  assert_eq(matrix.gaps.length(), 3)
-  let mut keys = ""
-  for g in matrix.gaps {
-    keys = keys + g.key + ","
-    assert_eq(g.gap_carrier, Some("parity-wi4"))
-    assert_eq(g.active_cases, 0)
-    assert_eq(g.declared_supported, false)
-  }
-  assert_eq(keys, "dsl:xlang,dsl:orm,dsl:api-model,")
-  // orm capability owns dsl:orm once; no second orm gap row exists.
+  assert_eq(matrix.gaps.length(), 0)
+  assert_eq(coverage_zero_case_carriers().length(), 0)
+  // orm capability owns dsl:orm once; no second orm row exists.
   let mut orm_rows = 0
   for row in matrix.rows {
     if row.key == "dsl:orm" {
       orm_rows += 1
       assert_eq(row.capability, "orm")
+      assert_eq(row.active_cases, 1)
     }
   }
   assert_eq(orm_rows, 1)
@@ -199,11 +194,11 @@ test "coverage matrix: px face is a deferred carrier, never a pass" {
       fail("/px/ must not join the three-way matrix as a key")
     }
   }
-  assert_eq(matrix.declared_supported_count, 11)
+  assert_eq(matrix.declared_supported_count, 14)
 }
 
 ///|
-/// 守卫 6：codeChecks 全清单（220 case 去重 = 空集）与同名双侧核对
+/// 守卫 6：codeChecks 全清单（232 case 去重 = 空集）与同名双侧核对
 /// ——今日零 miss（双侧皆空、vacuous complete）；非空双侧正/负例钉定。
 test "codechecks: real face is empty-complete and both-sides misses carry gaps" {
   let declared = codechecks_declared_ids()
@@ -258,7 +253,7 @@ test "baseline lock: mirror-declared pin/digest equal the recorded constants" {
   assert_eq(lock.pinned_commit, "5b0e96ca2489a6df411fd9bd87d782e1d67149e2")
   assert_eq(
     lock.suite_digest,
-    "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
+    "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1",
   )
   match baseline_lock_verify(lock.pinned_commit, lock.suite_digest) {
     Ok(_) => ()

@@ -1,0 +1,34 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:api-model#xbiz-minimal-cli-gap",
+  "title": "xbiz model is not loadable via the cli channel (unknown-model-file-type channel gap, pinned; dsl:xbiz requirement carrier)",
+  "surface": "dsl",
+  "feature": "api-model",
+  "scenario": "xbiz-minimal-cli-gap",
+  "steps": [
+    {
+      "id": "api-model",
+      "action": "xbiz.validate",
+      "input": {
+        "root": "input",
+        "entry": "xbiz/minimal.xbiz",
+        "params": {
+          "files": [
+            "xbiz/minimal.xbiz"
+          ]
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 1 },
+        { "type": "array-length", "pointer": "/files", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/files/0/status", "value": "FAIL" },
+        { "type": "json-pointer-equals", "pointer": "/files/0/file", "value": "xbiz/minimal.xbiz" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

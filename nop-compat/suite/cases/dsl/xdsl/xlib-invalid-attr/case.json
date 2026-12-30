@@ -1,0 +1,34 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xdsl#xlib-invalid-attr",
+  "title": "xlib with a not-allowed attribute is rejected with a deterministic load error",
+  "surface": "dsl",
+  "feature": "xdsl",
+  "scenario": "xlib-invalid-attr",
+  "steps": [
+    {
+      "id": "xdsl",
+      "action": "xdsl.validate",
+      "input": {
+        "root": "input",
+        "entry": "xlib/badattr.xlib",
+        "params": {
+          "files": [
+            "xlib/badattr.xlib"
+          ]
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 1 },
+        { "type": "array-length", "pointer": "/files", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/files/0/status", "value": "FAIL" },
+        { "type": "json-pointer-equals", "pointer": "/files/0/file", "value": "xlib/badattr.xlib" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

@@ -58,8 +58,8 @@ pub fn DriverRegistry::new() -> DriverRegistry {
 }
 
 ///|
-/// Declare the driver-contract list from a parsed suite manifest (the 14
-/// contracts of the pinned v1.0.0 mirror). Duplicate `surface:feature`
+/// Declare the driver-contract list from a parsed suite manifest (the contracts of
+/// the pinned v1.1.0 mirror). Duplicate `surface:feature`
 /// declarations are rejected — the suite parser already enforces per-entry
 /// shape; uniqueness across the list is a registry invariant.
 pub fn DriverRegistry::declare_contracts(

@@ -886,12 +886,12 @@ test "embed: unsorted or escaping file paths rejected" {
 test "report: embedded registry + support matrix generate all not-run(missing-capability)" {
   let registry = embed_registry_table()
   // matrix↔registry consistency against the REAL embedded corpus
-  assert_eq(registry.suite_version, "1.0.0")
+  assert_eq(registry.suite_version, "1.1.0")
   assert_eq(
     registry.suite_digest,
-    "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
+    "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1",
   )
-  assert_eq(registry.case_ids.length(), 220)
+  assert_eq(registry.case_ids.length(), 232)
   assert_eq(validate_registry_table(registry) is Ok(_), true)
   let report = match report_from_registry(registry) {
     Ok(r) => r
@@ -899,7 +899,7 @@ test "report: embedded registry + support matrix generate all not-run(missing-ca
   }
   assert_eq(report.suite_version, registry.suite_version)
   assert_eq(report.suite_digest, registry.suite_digest)
-  assert_eq(report.results.length(), 220)
+  assert_eq(report.results.length(), 232)
   // not-run must carry the reason; every not-run case/step aggregates to not-run
   for r in report.results {
     assert_eq(r.status, NotRun)
@@ -908,7 +908,7 @@ test "report: embedded registry + support matrix generate all not-run(missing-ca
     assert_eq(r.steps[0].reason, Some(MissingCapability))
   }
   let summary = report_summary(report)
-  assert_eq(summary.not_run, 220)
+  assert_eq(summary.not_run, 232)
   assert_eq(summary.pass, 0)
   assert_eq(summary.fail, 0)
   assert_eq(summary.error, 0)

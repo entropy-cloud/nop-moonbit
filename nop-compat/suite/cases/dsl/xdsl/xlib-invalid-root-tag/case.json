@@ -1,0 +1,34 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xdsl#xlib-invalid-root-tag",
+  "title": "xlib with an unexpected root tag is rejected with a deterministic load error",
+  "surface": "dsl",
+  "feature": "xdsl",
+  "scenario": "xlib-invalid-root-tag",
+  "steps": [
+    {
+      "id": "xdsl",
+      "action": "xdsl.validate",
+      "input": {
+        "root": "input",
+        "entry": "xlib/badtag.xlib",
+        "params": {
+          "files": [
+            "xlib/badtag.xlib"
+          ]
+        }
+      },
+      "expected": {
+        "file": "expected/validate-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 1 },
+        { "type": "array-length", "pointer": "/files", "value": 1 },
+        { "type": "json-pointer-equals", "pointer": "/files/0/status", "value": "FAIL" },
+        { "type": "json-pointer-equals", "pointer": "/files/0/file", "value": "xlib/badtag.xlib" }
+      ],
+      "codeChecks": []
+    }
+  ]
+}

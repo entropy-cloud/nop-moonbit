@@ -13,8 +13,8 @@
 /// the host.
 ///
 /// INV-WI1-E1 (pin): a session refuses a suite manifest whose
-/// version/digest drifts from the pinned v1.0.0 mirror
-/// (bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999) —
+/// version/digest drifts from the pinned v1.1.0 mirror
+/// (65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1) —
 /// drift is a runner error, never a silent pass.
 /// INV-WI1-E2 (degradation table, frozen report model):
 ///   unsupported action / unregistered contract -> not-run(unsupported-backend)
@@ -28,26 +28,26 @@
 /// uniqueness, no report-cli/CI integration — those are WI2-exclusive.
 
 ///|
-/// Pinned mirror digest: `nop-compat/suite/` is a read-only v1.0.0 mirror
+/// Pinned mirror digest: `nop-compat/suite/` is a read-only v1.1.0 mirror
 /// (ISS-0045 path@pin form); an execution session refuses a suite manifest
 /// whose digest or version drifts from the pin (mismatch = runner error,
 /// never a silent pass).
 pub fn suite_digest_pinned() -> String {
-  "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999"
+  "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1"
 }
 
 ///|
 /// Pinned mirror suite version (frozen v1.0.0).
 pub fn suite_version_pinned() -> String {
-  "1.0.0"
+  "1.1.0"
 }
 
 ///|
-/// Verify a parsed suite manifest against the pinned v1.0.0 mirror digest.
+/// Verify a parsed suite manifest against the pinned v1.1.0 mirror digest.
 pub fn check_suite_pin(suite : SuiteManifest) -> Result[Unit, String] {
   if suite.suite_digest != suite_digest_pinned() {
     return Err(
-      "suite digest '\{suite.suite_digest}' does not match the pinned v1.0.0 mirror digest '\{suite_digest_pinned()}'",
+      "suite digest '\{suite.suite_digest}' does not match the pinned v1.1.0 mirror digest '\{suite_digest_pinned()}'",
     )
   }
   if suite.suite_version != suite_version_pinned() {

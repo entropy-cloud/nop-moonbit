@@ -1,0 +1,10 @@
+{
+  "exitCode": 1,
+  "files": [
+    {
+      "file": "xlib/badtag.xlib",
+      "status": "FAIL"
+    }
+  ],
+  "summary": "1 of 1 file(s) failed."
+}

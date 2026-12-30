@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-support-matrix/1",
-  "suiteVersion": "1.0.0",
+  "suiteVersion": "1.1.0",
   "backends": {
     "moonbit": {
       "default": {

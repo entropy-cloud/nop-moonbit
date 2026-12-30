@@ -1,6 +1,6 @@
 {
   "schema": "nop-compat-suite/1",
-  "suiteVersion": "1.0.0",
+  "suiteVersion": "1.1.0",
   "caseSchema": "nop-compat-case/1",
   "surfaces": [
     "http",
@@ -89,6 +89,11 @@
       "surface": "storage",
       "feature": "entity-storage",
       "contract": "drivers/storage/entity-storage.md"
+    },
+    {
+      "surface": "dsl",
+      "feature": "xt",
+      "contract": "drivers/dsl/xt.md"
     }
   ],
   "cases": [
@@ -971,7 +976,55 @@
     {
       "id": "cli:db-migration#orm-test-orm-simple-copy2",
       "path": "cases/cli/db-migration/orm-test-orm-simple-copy2"
+    },
+    {
+      "id": "dsl:xlang#xrun-unknown-root-tag-cli-gap",
+      "path": "cases/dsl/xlang/xrun-unknown-root-tag-cli-gap"
+    },
+    {
+      "id": "dsl:xlang#xrun-unknown-tag-attr-cli-gap",
+      "path": "cases/dsl/xlang/xrun-unknown-tag-attr-cli-gap"
+    },
+    {
+      "id": "dsl:xt#xt-simple-value-validate",
+      "path": "cases/dsl/xt/xt-simple-value-validate"
+    },
+    {
+      "id": "dsl:xt#xt-template-apply-validate",
+      "path": "cases/dsl/xt/xt-template-apply-validate"
+    },
+    {
+      "id": "dsl:xt#xt-mapping-inherits-validate",
+      "path": "cases/dsl/xt/xt-mapping-inherits-validate"
+    },
+    {
+      "id": "dsl:xt#xt-complex-example-validate",
+      "path": "cases/dsl/xt/xt-complex-example-validate"
+    },
+    {
+      "id": "dsl:xdsl#xlib-minimal-load",
+      "path": "cases/dsl/xdsl/xlib-minimal-load"
+    },
+    {
+      "id": "dsl:xdsl#xlib-invalid-root-tag",
+      "path": "cases/dsl/xdsl/xlib-invalid-root-tag"
+    },
+    {
+      "id": "dsl:xdsl#xlib-invalid-attr",
+      "path": "cases/dsl/xdsl/xlib-invalid-attr"
+    },
+    {
+      "id": "dsl:xpl#render-undefined-function",
+      "path": "cases/dsl/xpl/render-undefined-function"
+    },
+    {
+      "id": "dsl:orm#orm-minimal-cli-gap",
+      "path": "cases/dsl/orm/orm-minimal-cli-gap"
+    },
+    {
+      "id": "dsl:api-model#xbiz-minimal-cli-gap",
+      "path": "cases/dsl/api-model/xbiz-minimal-cli-gap"
     }
   ],
-  "suiteDigest": "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999"
+  "suiteDigest": "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1"
 }

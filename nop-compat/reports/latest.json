@@ -1,7 +1,7 @@
 {
   "schema": "nop-compat-report/1",
-  "suiteVersion": "1.0.0",
-  "suiteDigest": "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
+  "suiteVersion": "1.1.0",
+  "suiteDigest": "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1",
   "results": [
     {
       "id": "dsl:xdef#extends-basic",
@@ -2862,12 +2862,168 @@
           "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
         }
       ]
+    },
+    {
+      "id": "dsl:xlang#xrun-unknown-root-tag-cli-gap",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xlang#xrun-unknown-tag-attr-cli-gap",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xt#xt-simple-value-validate",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xt#xt-template-apply-validate",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xt#xt-mapping-inherits-validate",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xt#xt-complex-example-validate",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdsl#xlib-minimal-load",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdsl#xlib-invalid-root-tag",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xdsl#xlib-invalid-attr",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:xpl#render-undefined-function",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:orm#orm-minimal-cli-gap",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
+    },
+    {
+      "id": "dsl:api-model#xbiz-minimal-cli-gap",
+      "status": "not-run",
+      "reason": "missing-capability",
+      "steps": [
+        {
+          "id": "run",
+          "status": "not-run",
+          "reason": "missing-capability",
+          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+        }
+      ]
     }
   ],
   "summary": {
     "pass": 0,
     "fail": 0,
-    "not-run": 220,
+    "not-run": 232,
     "error": 0,
     "status": "not-run"
   },

@@ -1,0 +1,7 @@
+{
+  "exitCode": 1,
+  "errorCodes": [
+    "nop.err.xlang.exec.scope-var-is-undefined"
+  ],
+  "outputs": []
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orm x:schema="/nop/schema/orm/orm.xdef" xmlns:x="/nop/schema/xdsl.xdef">
+  <entities>
+    <entity name="io.nop.compat.demo.Pad" tableName="nop_compat_pad">
+      <columns>
+        <column name="id" propId="1" code="ID" dbName="id" primaryKey="true" type="VARCHAR" precision="32" mandatory="true"/>
+      </columns>
+    </entity>
+  </entities>
+</orm>

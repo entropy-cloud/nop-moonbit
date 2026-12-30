@@ -5,7 +5,7 @@
 
 ## 场景 / Scenario
 
-nop-compat adapter/runner 把 Java 侧（Nop 官方仓）录制并冻结的 220-case golden 语料当作比对基准：MoonBit 侧代码只读消费语料（digest 以 `check-digest-consistency.mjs` 守卫门禁所指 live digest 为准，当前 `bbd87ae8…` 锁定），本仓持有只读镜像并在仓库文档钉死「canonical 在 Nop 分支 `feat/nop-compat-migration`，本仓不做第二权威」；凡涉及写回语料的改动一律回到 Nop 侧分支录制/审核后重新镜像。
+nop-compat adapter/runner 把 Java 侧（Nop 官方仓）录制并冻结的 220-case golden 语料当作比对基准：MoonBit 侧代码只读消费语料（digest 以 `check-digest-consistency.mjs` 守卫门禁所指 live digest 为准（随 Nop 侧 SemVer 升版换钉演进，不在此钉死具体值）），本仓持有只读镜像并在仓库文档钉死「canonical 在 Nop 分支 `feat/nop-compat-migration`，本仓不做第二权威」；凡涉及写回语料的改动一律回到 Nop 侧分支录制/审核后重新镜像。
 
 ## 根因 / Root Cause
 

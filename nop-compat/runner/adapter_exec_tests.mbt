@@ -31,7 +31,7 @@ fn tj(text : String) -> Json {
 /// order), the full 14-contract driver list, one registered-shape case.
 fn pinned_suite_json() -> String {
   jq([
-    "{\"schema\": \"nop-compat-suite/1\",", "\"suiteVersion\": \"1.0.0\",", "\"caseSchema\": \"nop-compat-case/1\",",
+    "{\"schema\": \"nop-compat-suite/1\",", "\"suiteVersion\": \"1.1.0\",", "\"caseSchema\": \"nop-compat-case/1\",",
     "\"surfaces\": [\"http\", \"graphql\", \"rpc\", \"dsl\", \"config\", \"storage\", \"format\", \"protocol\", \"cli\"],",
     "\"comparators\": [\"json-normalized\", \"text-exact\", \"bytes-exact\", \"numeric-close\"],",
     "\"drivers\": [", "{\"surface\": \"dsl\", \"feature\": \"xdef\", \"contract\": \"drivers/dsl/xdef.md\"},",
@@ -49,7 +49,7 @@ fn pinned_suite_json() -> String {
     "{\"surface\": \"cli\", \"feature\": \"db-migration\", \"contract\": \"drivers/cli/db-migration.md\"},",
     "{\"surface\": \"storage\", \"feature\": \"entity-storage\", \"contract\": \"drivers/storage/entity-storage.md\"}",
     "],", "\"cases\": [", "{\"id\": \"dsl:xdef#adapter-exec\", \"path\": \"cases/dsl/xdef/adapter-exec\"}",
-    "],", "\"suiteDigest\": \"bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999\"",
+    "],", "\"suiteDigest\": \"65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1\"",
     "}",
   ])
 }
@@ -148,7 +148,7 @@ fn exec_stub_driver() -> ExecStubDriver {
 }
 
 ///|
-/// Registry with the 14 contracts declared from the pinned fixture.
+/// Registry with the contracts declared from the pinned fixture.
 fn pinned_registry() -> DriverRegistry {
   let registry = DriverRegistry::new()
   let suite = match parse_suite(pinned_suite_json()) {
@@ -210,7 +210,7 @@ test "registry: register/lookup/duplicate/undeclared" {
 }
 
 ///|
-test "registry: full registration over all 14 contracts" {
+test "registry: full registration over the pinned fixture contracts" {
   let registry = pinned_registry()
   let suite = match parse_suite(pinned_suite_json()) {
     Ok(s) => s
@@ -227,12 +227,12 @@ test "registry: full registration over all 14 contracts" {
 }
 
 ///|
-test "pin: digest and version mirror the v1.0.0 read-only image" {
+test "pin: digest and version mirror the v1.1.0 read-only image" {
   assert_eq(
     suite_digest_pinned(),
-    "bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
+    "65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1",
   )
-  assert_eq(suite_version_pinned(), "1.0.0")
+  assert_eq(suite_version_pinned(), "1.1.0")
   let suite = match parse_suite(pinned_suite_json()) {
     Ok(s) => s
     Err(_) => panic()
@@ -244,7 +244,7 @@ test "pin: digest and version mirror the v1.0.0 read-only image" {
 ///|
 test "pin: digest drift is refused" {
   let drifted = pinned_suite_json().replace(
-    old="bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999",
+    old="65e812b832271bd2946aa063aa65dae1a6d991e9f170ffc3f51449e92e9db5b1",
     new="adca8d57f8c30ee1417b6c7135e473a8eb1e940ff867e3dab7c926bcc4387423",
   )
   let suite = match parse_suite(drifted) {

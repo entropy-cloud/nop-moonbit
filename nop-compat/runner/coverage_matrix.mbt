@@ -179,7 +179,7 @@ pub fn coverage_reconcile_with(
 }
 
 ///|
-/// The real WI3 face: reconcile the 14 declared contracts and the pinned
+/// The real WI3 face: reconcile the declared contracts and the pinned
 /// per-key expectations against the EMBEDDED registry's active case ids.
 pub fn coverage_reconcile() -> Result[CoverageMatrix, String] {
   coverage_reconcile_with(
@@ -193,19 +193,20 @@ pub fn coverage_reconcile() -> Result[CoverageMatrix, String] {
 
 ///|
 /// Pinned per-key active-case counts (cold-start enumeration over the frozen
-/// v1.0.0 mirror; guard-tested against the embedded registry).
+/// v1.1.0 mirror; guard-tested against the embedded registry).
 pub fn coverage_expected_counts() -> Array[(String, Int32)] {
   [
     ("cli:db-migration", 173),
     ("cli:convert", 4),
     ("config:bootstrap", 4),
-    ("dsl:api-model", 0),
-    ("dsl:orm", 0),
+    ("dsl:api-model", 1),
+    ("dsl:orm", 1),
     ("dsl:xdef", 5),
-    ("dsl:xdsl", 2),
-    ("dsl:xlang", 0),
+    ("dsl:xdsl", 5),
+    ("dsl:xlang", 2),
     ("dsl:xmeta", 2),
-    ("dsl:xpl", 3),
+    ("dsl:xpl", 4),
+    ("dsl:xt", 4),
     ("graphql:Query", 8),
     ("http:REST", 9),
     ("rpc:jsonrpc", 5),

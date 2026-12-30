@@ -1,0 +1,35 @@
+{
+  "schema": "nop-compat-case/1",
+  "id": "dsl:xpl#render-undefined-function",
+  "title": "gen render calling an undefined function fails with scope-var-is-undefined (xlib unregistered-function rejection branch)",
+  "surface": "dsl",
+  "feature": "xpl",
+  "scenario": "render-undefined-function",
+  "steps": [
+    {
+      "id": "render",
+      "action": "xpl.render",
+      "input": {
+        "root": "input",
+        "entry": "model/prompts.xdef",
+        "params": {
+          "files": [
+            "model/prompts.xdef",
+            "tpl/render.xgen"
+          ],"template": "out=/tpl"
+        }
+      },
+      "expected": {
+        "file": "expected/render-result.json",
+        "comparator": "json-normalized"
+      },
+      "assertions": [
+        { "type": "json-pointer-equals", "pointer": "/exitCode", "value": 1 },
+        { "type": "array-length", "pointer": "/outputs", "value": 0 },
+        { "type": "json-pointer-equals", "pointer": "/errorCodes/0", "value": "nop.err.xlang.exec.scope-var-is-undefined" },
+        { "type": "json-pointer-equals", "pointer": "/errorCodes", "value": ["nop.err.xlang.exec.scope-var-is-undefined"] }
+      ],
+      "codeChecks": []
+    }
+  ]
+}
