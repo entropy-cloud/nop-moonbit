@@ -152,9 +152,9 @@ export async function main(argv = process.argv.slice(2)) {
   // Per-family three-way closure.
   for (const [f, row] of tableRows) {
     if (recount.get(f) !== row.total)
-      fail(msgs, `family '${f}': item recount ${recount.get(f)} != table total ${row.total}`);
+      fail(msgs, `family '${f}': item recount ${recount.get(f) ?? 0} != table total ${row.total}`);
     if (declared.get(f) !== row.total)
-      fail(msgs, `family '${f}': inventory declared ${declared.get(f)} != table total ${row.total}`);
+      fail(msgs, `family '${f}': inventory declared ${declared.get(f) ?? 0} != table total ${row.total}`);
     if ((srcCount.get(f) ?? 0) !== row.src)
       fail(msgs, `family '${f}': src recount ${srcCount.get(f) ?? 0} != table src ${row.src}`);
     if (row.total !== row.src + row.build)
