@@ -101,3 +101,32 @@ ICellSetExecutable 族）+ XptErrors/param/auth 错误码面 + XptConstants）�
 | markProxy Guard（!isProxyCell() fail-loud） | null-safe 幂等 walk（乱边容忍） | 降级表登记 |
 | IXptRuntime i18n/dict/SQL 安全/子报表/cleanup/formula 族 | 未取（宿主 runtime 面） | 闭裁决 (a) 子集限定 |
 | 对象同一性（IdentityHashMap/引用 contains） | table 分配 seq 序号承载（cell_same） | 降级表登记 |
+
+## WI8 声明消费闭裁决（first-of-kind「声明已消费」翻转，ruling 9 选项 (i)）
+
+本 module moon.mod 原为 WI11「声明未消费」家族（声明 nop-core + nop-xlang、包级零 import）。WI8 竖切片集成夹具翻转记法首例：追加声明依赖 `entropy-cloud/nop-rule@0.1.0`、`entropy-cloud/nop-record@0.1.0`、`entropy-cloud/nop-record-codec@0.1.0`，经 `src/report/moon.pkg` `import { ... } for "wbtest"` 五包导入（tree/matrix/model/mapping/codec），**仅集成夹具消费**（`report_slice_fixtures_wbtest.mbt`）；便携面本体仍零 import。nop-pdf/nop-ooxml 保持 declared-unconsumed（宿主渲染）；nop-excel 维持 Xpt 模板语义消费（闭裁决 (a)）。偏差对齐 owner doc `data-formats-and-records.md` §10（D-37–D-41，权威源 §10 首段钉定）。
+
+## 值域桥损失规则表（WI8，对齐 §10 D-37）
+
+| 桥段 | 上游形 | 本面投影 | 损失/拒绝 |
+| --- | --- | --- | --- |
+| rule `Value.VDec` → record `Value.VFloat` | BigDecimal(unscaled, scale) | 最近 f64（unscaled·10⁻ˢᶜᵃˡᵉ） | 精度损失（loss 登记 `rule.dec->record.f64`） |
+| rule/record `VInt(Int64)` → codec `FieldValue.VInt` | long | Int64 直投（TI64 往返无损） | 无 |
+| record `VInt` → XptValue `VInt(Int32)` | long | 越出 Int32 域 → `BridgeReject::Int32Overflow` fail-loud | 显式拒绝（不截断） |
+| record `VString` → codec `TFixedStr(n)` | 定长 ASCII | 超长 → `DecodeLengthTooLong` fail-loud；尾随空格 decode 裁尾 | 拒绝 + 裁尾损失 |
+| record `VFloat` → codec `TF64`/XptValue `VDouble` | double | 位投影往返 | 无损 |
+| record `VList` → XptValue `VList` | Collection | 逐项递归；空列表 → `value_to_iterator` 空展开 | 无 |
+| record `VMap` → XptValue | Map | 无投影 → `BridgeReject::MapProjection` fail-loud | 显式拒绝 |
+| codec `VBytes` → XptValue | byte[] | hex 文本投影 | loss 登记 `codec.bytes->hex-text` |
+| 错误族贯通 | NopException 单族 | RuleError(5)/MappingError(7)/CodecError(10)/XptFail 变体族逐段保留，断言终态错误码 + 阶段标识 | D-40 |
+
+## Contract fixture roster (WI8) — `report-slice` 命名组
+
+文件：`src/report/report_slice_fixtures_wbtest.mbt`（module 内联 wbtest 命名组，带上游行锚与等级；既有夹具组零新增向量零触碰；消费形裁决见 owner doc §10 D-41）。
+
+| 组 | 内容 | 等级 |
+| --- | --- | --- |
+| slice-bridge | 值域桥逐项往返 + 损失点：rule Value→record Value（Dec→f64 精度损失登记）、Int64 载体经 codec TI64 无损 + Int32 越界 fail-loud、FixedStr 补空格/裁尾/超长拒绝、f64 位投影、list/nested/empty 投影、VMap 拒绝、VBytes hex 损失 | [V]（损失规则逐项断言）+ [S]（桥面 = 本计划新增集成面锚 §10） |
+| slice-e2e | rule 决策树（first-match）+ 决策矩阵（行列交叉/缺格 NULL_ACTION）→ 值桥 → record-mapping（from/valueMapper/computeExpr 注入闭包/StdDataType）→ codec encode_packet/decode_packet 往返 → XptValue → Xpt 模板（merge/span + r 展开多行）→ TableExpander 展开 → ExpandedTable 确定性 JSON 文本 `r0[TITLE#-1=REPORT];r1[A#0=HIGH,B#-1=120];…` + 状态行 `status=ok rows=4 cols=3`；空展开 shouldRemoveEmpty 删除形；expandInplaceCount 复用（CellRowExpander.java :131/:209-212）。值求值由驱动注入（编排 = 宿主） | [V]（产物逐字断言）+ [S]（展开链行锚探针 A） |
+| slice-reject | 全链 typed 拒绝传播：rule EOutputEmpty/EWeightSizeMismatch/EDimOverflow、mapping EFieldMandatory/EConvertFailed、codec UnsupportedPacketLengthFieldLength/AttributeNotImplemented/NoEnoughData/FieldMissing、report MissingVarCell/MaxExpandRowsExceeded——逐段注入断言终态错误码 + 阶段标识 | [V] |
+| slice-consume | codec-* 家族经声明依赖实调用（encode_packet/decode_packet/encode_field/decode_field）；FG-E1 锚经本包 A1 投影面 position_to_ab_string 按名断言（FG-E 向量仍在 modules/nop-excel，零新增）；XptExpandType r/c 语义消费面；宿主渲染/文件通道 typed fail-loud 码面声明（ERR_XPT_UNSUPPORTED_RENDER_TYPE/unsupported-xpt-file-type；FG-O*/pdf-*/svg-*/markdown-* 家族按名引用、向量零触碰） | [V] + [S] |

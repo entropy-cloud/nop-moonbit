@@ -36,3 +36,15 @@
 // faces projected in-package, evaluator injected) — WI11 「声明未消费」
 // registration; nop-record/nop-pdf/nop-ooxml/nop-excel declared narrowing in
 // README.mbt.md per the WI11 family.
+// WI8 vertical-slice (first-of-kind declared-consumed flip, ruling 9 option
+// (i)): the integration fixtures (report_slice_fixtures_wbtest.mbt) consume
+// the rule / record / codec segment faces by name. Zero imports for the
+// portable face itself — the flip is additive and fixture-scoped.
+import {
+  "entropy-cloud/nop-core/value" @vae,
+  "entropy-cloud/nop-rule/tree",
+  "entropy-cloud/nop-rule/matrix",
+  "entropy-cloud/nop-record/model" @recm,
+  "entropy-cloud/nop-record/mapping",
+  "entropy-cloud/nop-record-codec/codec",
+} for "wbtest"

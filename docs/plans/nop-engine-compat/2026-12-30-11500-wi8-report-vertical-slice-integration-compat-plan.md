@@ -72,16 +72,16 @@ Nop 侧 oracle（全程只读）：固定 checkout `/Volumes/data2/app/nop-entro
 Targets: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`（新 §10），`docs/logs/{year}/{month}-{day}-nop-engine-compat.md`
 Skill: none
 
-- [ ] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：`nop-report-core` engine/expand 判定链（TableExpander r/c 分派、父格回队、expandInplaceCount 复用）与 expr 注入面复核、`core/record/` dataset IO 宿主面复核、`nop-report-pdf`（31 main）/`nop-report-docx`（10 main）宿主渲染计数复核（57/16 为含 test 全量——评审 P1-1 勘误口径）、`nop-format/nop-excel` Xpt*Model 模板消费面行锚、kernel-cli/quarkus 子命令族 report 通道缺失存在性探针、上游 xpt/报表测试资源存在性探针（衍生锚，不拷贝）。**证据规则：每个裁决行锚实名文件/行号/冻结口径；无法确证如实标 `unverified`。**
-- [ ] 新增：MoonBit 侧实态探针（只读）：四个交付 module（nop-rule/nop-record/nop-record-codec/nop-report）导出面对读——值域三态（`Value/Dec` vs `FieldValue/RecordValue` vs `XptValue`）逐构造桥投影清单与损失点清单；端到端主链可组合性裁决（每段输入/输出形、错误类型贯通形）；产出夹具落位候选清单供 Phase 2/3 裁决。
-- [ ] 决策：四态裁决表逐构造落 owner doc §10（current-tense）：支持面、显式拒绝面（各段 typed 拒绝形 + 全链错误传播形——RuleError/CodecError 十变体/XptFail/mapping Err 逐码贯通）、channel-gap 行（xlsx/pdf/docx 文件字节输出宿主、dataset/record IO 宿主、kernel-cli/quarkus report 通道不可达——唯一 carrier 登记 + 重开条件）、Deferred 行；含偏差清单表（自 D-37 续号，权威源在 §10 首段钉定）与集成夹具清单占位。
-- [ ] 证明：裁决表每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：`nop-report-core` engine/expand 判定链（TableExpander r/c 分派、父格回队、expandInplaceCount 复用）与 expr 注入面复核、`core/record/` dataset IO 宿主面复核、`nop-report-pdf`（31 main）/`nop-report-docx`（10 main）宿主渲染计数复核（57/16 为含 test 全量——评审 P1-1 勘误口径）、`nop-format/nop-excel` Xpt*Model 模板消费面行锚、kernel-cli/quarkus 子命令族 report 通道缺失存在性探针、上游 xpt/报表测试资源存在性探针（衍生锚，不拷贝）。**证据规则：每个裁决行锚实名文件/行号/冻结口径；无法确证如实标 `unverified`。**
+- [x] 新增：MoonBit 侧实态探针（只读）：四个交付 module（nop-rule/nop-record/nop-record-codec/nop-report）导出面对读——值域三态（`Value/Dec` vs `FieldValue/RecordValue` vs `XptValue`）逐构造桥投影清单与损失点清单；端到端主链可组合性裁决（每段输入/输出形、错误类型贯通形）；产出夹具落位候选清单供 Phase 2/3 裁决。
+- [x] 决策：四态裁决表逐构造落 owner doc §10（current-tense）：支持面、显式拒绝面（各段 typed 拒绝形 + 全链错误传播形——RuleError/CodecError 十变体/XptFail/mapping Err 逐码贯通）、channel-gap 行（xlsx/pdf/docx 文件字节输出宿主、dataset/record IO 宿主、kernel-cli/quarkus report 通道不可达——唯一 carrier 登记 + 重开条件）、Deferred 行；含偏差清单表（自 D-37 续号，权威源在 §10 首段钉定）与集成夹具清单占位。
+- [x] 证明：裁决表每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] owner doc §10 就位：四态裁决表 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节）。
+- [x] owner doc §10 就位：四态裁决表 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节）。
 
 ## Phase 2 — 竖切片集成夹具 + 值域桥（nop-report 集成面）
 
@@ -90,57 +90,62 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moonbit-engine-compat`（branch `nop-engine-compat`）；确认 §10 编号无冲突；裁决 moon.mod 声明消费依赖口径（ruling 9 选项 (i)）写入 Execution 记录。
 
-- [ ] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：`report-slice` 命名组四族——slice-bridge/slice-e2e/slice-reject/slice-consume；每向量带上游行锚注释与 `[V]/[S]/[U]` 等级，供 WI10 深度审核按名引用。
-- [ ] 新增：集成夹具落位——slice-e2e 端到端主链向量（含多行/列展开、merge/span、expandIndex 复用、空展开删除形）；slice-bridge 值域桥逐项损失向量（Dec 精度、Int64 承载、FixedStr 裁尾、f64 位投影、列表/嵌套/空投影）；slice-reject 全链拒绝传播向量（每段注入非法输入，断言终态错误码 + 阶段标识）；slice-consume 消费向量（FG-E*/FG-O*/pdf-*/svg-*/markdown-*/codec-* 各按名引用导出面作分段断言）。宿主面显式拒绝声明形。moon.mod 声明消费追加 + module README 闭裁决段与 module map 行同步回写（偏差对齐 §10）。
-- [ ] 证明：`moon-test-report` 集成向量全绿（既有 33 测试零回退）；`moon-test-rule`/`moon-test-record`/`moon-test-record-codec` 全绿；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
+- [x] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：`report-slice` 命名组四族——slice-bridge/slice-e2e/slice-reject/slice-consume；每向量带上游行锚注释与 `[V]/[S]/[U]` 等级，供 WI10 深度审核按名引用。
+- [x] 新增：集成夹具落位——slice-e2e 端到端主链向量（含多行/列展开、merge/span、expandIndex 复用、空展开删除形）；slice-bridge 值域桥逐项损失向量（Dec 精度、Int64 承载、FixedStr 裁尾、f64 位投影、列表/嵌套/空投影）；slice-reject 全链拒绝传播向量（每段注入非法输入，断言终态错误码 + 阶段标识）；slice-consume 消费向量（FG-E*/FG-O*/pdf-*/svg-*/markdown-*/codec-* 各按名引用导出面作分段断言）。宿主面显式拒绝声明形。moon.mod 声明消费追加 + module README 闭裁决段与 module map 行同步回写（偏差对齐 §10）。
+- [x] 证明：`moon-test-report` 集成向量全绿（既有 33 测试零回退）；`moon-test-rule`/`moon-test-record`/`moon-test-record-codec` 全绿；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
 
 Exit Criteria:
 
-- [ ] `report-slice` 集成夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
-- [ ] module README 更新（集成夹具清单节 + 宿主排除项重申 + 值域桥损失规则表，偏差自 D-37 续号对齐 owner doc §10）；moon.mod/module map 回写一致。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] `report-slice` 集成夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
+- [x] module README 更新（集成夹具清单节 + 宿主排除项重申 + 值域桥损失规则表，偏差自 D-37 续号对齐 owner doc §10）；moon.mod/module map 回写一致。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — 通道边界登记 + 矩阵口径闭合
 
 Targets: `nop-compat/runner/support-matrix.json`（format surface note 续写），`nop-compat/runner/README.md`
 Skill: nop-git
 
-- [ ] 新增：通道边界登记——owner doc §10 内 channel-gap 唯一 carrier 行（ISS-0054 族行锚；重开条件在案）；`support-matrix.json` format surface note 续写 WI8 carrier 句（零 caseOverride、零 runner adapter、不动既有条目与 WI7/WI15/WI16 三段；guard 实跑 exit 0——执行首日验证兼容，不兼容则登记位置改 owner-doc-only 并记录裁决）。
-- [ ] 新增：`nop-compat/runner/README.md` 续写 format surface note 说明（WI8 段：竖切片集成证据 + `report-slice` 夹具组指针）。
-- [ ] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
+- [x] 新增：通道边界登记——owner doc §10 内 channel-gap 唯一 carrier 行（ISS-0054 族行锚；重开条件在案）；`support-matrix.json` format surface note 续写 WI8 carrier 句（零 caseOverride、零 runner adapter、不动既有条目与 WI7/WI15/WI16 三段；guard 实跑 exit 0——执行首日验证兼容，不兼容则登记位置改 owner-doc-only 并记录裁决）。
+- [x] 新增：`nop-compat/runner/README.md` 续写 format surface note 说明（WI8 段：竖切片集成证据 + `report-slice` 夹具组指针）。
+- [x] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
 
 Exit Criteria:
 
-- [ ] 通道边界登记就位（one fact, one surface）。
-- [ ] `nop-compat/runner/README.md` 更新。
-- [ ] `docs/logs/` 更新（矩阵/登记一节）。
+- [x] 通道边界登记就位（one fact, one surface）。
+- [x] `nop-compat/runner/README.md` 更新。
+- [x] `docs/logs/` 更新（矩阵/登记一节）。
 
 ## Phase 4 — 证据固化 + 全树验证 + 冷启动独立审计收口
 
 Targets: 集成测试向量（Phase 2/3 已落），`nop-compat/reports/latest.json`（如再生则入库），本计划
 Skill: none
 
-- [ ] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
-- [ ] 证明：证据等级 `[V]/[S]/[U]` 逐条标注；channel-gap 事实与「无 case 面不宣称兼容」「竖切片 = 分段锚 + 全链产物，非上游端到端文件 oracle」写入 owner doc §10 与执行记录；交付口径声明 = 值域桥 + 集成夹具 + 通道边界登记（非文件字节 parity）。
-- [ ] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor、eng-wi7 四 actor、eng-wi15 四 actor、eng-wi16 四 actor 及本计划起草者/执行者）：复核 `report-slice` 向量锚点自证、值域桥损失规则逐项、既有夹具组零触碰 diff、moon.mod/module map 回写一致性、矩阵 format note 口径、owner doc §10 与通道边界登记行、payload 不动点卫生、suite 镜像零改动 → 复审回执。
-- [ ] Follow-up（晋升触发器：ISS-0054 获批解锁 report/format 通道，或 parity carrier 落 format/report driver/case，或 nop-report 扩面 WI 立项）：登记触发条件于 Deferred 段与 owner doc §10。
-- [ ] 证明：复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI16 全部历史 actor）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 证明：证据等级 `[V]/[S]/[U]` 逐条标注；channel-gap 事实与「无 case 面不宣称兼容」「竖切片 = 分段锚 + 全链产物，非上游端到端文件 oracle」写入 owner doc §10 与执行记录；交付口径声明 = 值域桥 + 集成夹具 + 通道边界登记（非文件字节 parity）。
+- [x] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor、eng-wi7 四 actor、eng-wi15 四 actor、eng-wi16 四 actor 及本计划起草者/执行者）：复核 `report-slice` 向量锚点自证、值域桥损失规则逐项、既有夹具组零触碰 diff、moon.mod/module map 回写一致性、矩阵 format note 口径、owner doc §10 与通道边界登记行、payload 不动点卫生、suite 镜像零改动 → 复审回执。
+- [x] Follow-up（晋升触发器：ISS-0054 获批解锁 report/format 通道，或 parity carrier 落 format/report driver/case，或 nop-report 扩面 WI 立项）：登记触发条件于 Deferred 段与 owner doc §10。
+- [x] 证明：复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI16 全部历史 actor）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单 13 项（评审 P1-2 勘误：实际键数 13））实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）。
-- [ ] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
-- [ ] `docs/logs/` 更新（验证收口一节）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单 13 项（评审 P1-2 勘误：实际键数 13））实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）。
+- [x] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
+- [x] `docs/logs/` 更新（验证收口一节）。
 
 ## Execution
 
-- Executor: <actual-session-id>
-- （执行期记录：首日裁决（§10 编号/moon.mod 口径/矩阵 note 兼容性）落此处。）
+- Executor: eng-wi8-executor
+- （executor-of-record：eng-wi8-executor，cold-start，与计划起草者/评审互异——裸行后附注沿 WI13 先例。）
+- 执行首日裁决（2026-12-30，实探在案）：
+  - (a) **§10 编号确认**：owner doc 现有 §1–§9（§9 = WI16），新节落 **§10** 无冲突——为 §6/§7/§9 的兄弟节，零触碰既有节。
+  - (b) **moon.mod 声明消费口径（ruling 9 选项 (i)，first-of-kind「声明已消费」翻转）**：`modules/nop-report/moon.mod` 追加 `entropy-cloud/nop-record@0.1.0`、`entropy-cloud/nop-record-codec@0.1.0`、`entropy-cloud/nop-rule@0.1.0` 三条声明依赖（竖切片主链按名实消费：rule 段求值、record 段 mapping/model 值域、codec 段 packet 往返）；`src/report/moon.pkg` 增五包 import（tree/matrix/model/mapping/codec）。对 WI30 闭裁决 (c)「声明未消费」面为 additive 修订；nop-record-codec 传递依赖 nop-record 无环（三 module 均不依赖 nop-report，实测 moon.mod 在案）。WI11「声明未消费」记法家族不改写；本翻转即 first-of-kind 记法首例。
+  - (c) **slice-consume 消费形裁决（对齐 owner doc §10 D-41）**：codec-* 家族 = 经声明依赖实调用导出面（encode_packet/decode_packet/decode_field）；FG-E*/FG-O*/pdf-*/svg-*/markdown-* 家族 = 按名引用其权威锚（跨 module 夹具向量零新增零触碰；FG-E 系锚经 nop-report 同域 A1 投影面 position_to_ab_string 断言；宿主通道面以 typed fail-loud 码面声明断言——ERR_XPT_UNSUPPORTED_RENDER_TYPE/unsupported-xpt-file-type）。不追加 nop-excel/nop-ooxml/nop-pdf/nop-svg/nop-markdown-ext 依赖（超出 ruling 9 依赖清单；宿主/语义消费口径不变）。
+  - (d) **矩阵 note 兼容性首日验证**：Phase 3 执行 `check-support-matrix` 3 参 guard 实跑（见 Phase 3 记录）；兼容则直接续写 WI8 carrier 句，不兼容则登记 owner-doc-only 回落。
 
 ## Independence Record
 
-- 计划作者：eng-wi8-planner · 计划评审：<待派 reviewer> · 执行者：<待派 executor> · 复审/收口审计：<待派 fix-auditor>（五方互异；均排除 neng1–neng6 全部历史 actor、eng-wi7 四 actor、eng-wi15 四 actor 与 eng-wi16 四 actor）
+- 计划作者：eng-wi8-planner · 计划评审：eng-wi8-plan-reviewer · 执行者：eng-wi8-executor · 复审/收口审计：eng-wi8-fix-auditor（五方互异；均排除 neng1–neng6 全部历史 actor、eng-wi7 四 actor、eng-wi15 四 actor 与 eng-wi16 四 actor）
 
 ## Draft Review Record
 
@@ -157,11 +162,31 @@ Exit Criteria:
 
 ## Verification
 
-（全部门禁 RAW pass 行 + payload 行落此处；草案态零预写。）
+（全部门禁 RAW pass 行 + payload 行；runId exec-wi8-*，2026-12-30，moon 0.1.20261207。frontmatter verify 实际键清单 = 14 键——正文 P1-2「13 键」勘误计数与 frontmatter 实点不符，按实点全量出具 pass 行；scoped 面如实标注。）
+
+- pass moon-check exec-wi8-1 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-check-all exec-wi8-1 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-fmt exec-wi8-1 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-test-all exec-wi8-2 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-test-report exec-wi8-3 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-test-record exec-wi8-3 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-test-record-codec exec-wi8-3 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-test-rule exec-wi8-3 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass moon-info exec-wi8-4 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass digest-consistency exec-wi8-5 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass report-cli exec-wi8-5 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass age-docs exec-wi8-5 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass plan-check exec-wi8-5 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+- pass check-support-matrix exec-wi8-5 exit=0 payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8
+
+- payload c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8 base=f1692e8ab865fa8b1fad3fb3acc6e68fdb0e11df paths=["docs/architecture/nop-moonbit-module-map.md","docs/logs/2026/12-30-nop-engine-compat.md","docs/moonbit-guide/05-nop-platform/data-formats-and-records.md","docs/plans/nop-engine-compat/2026-12-30-11500-wi8-report-vertical-slice-integration-compat-plan.md","modules/nop-report/README.mbt.md","modules/nop-report/moon.mod","modules/nop-report/src/report/moon.pkg","modules/nop-report/src/report/report_slice_fixtures_wbtest.mbt","nop-compat/runner/README.md","nop-compat/runner/support-matrix.json"]
+
+RAW 实记：moon-test-all 四后端 wasm 2529/2529、wasm-gc 2472 总量/2468 passed + 4 unsupported（存量）、js 2474/2474、native 2534 总量/2532 passed + 2 unsupported（存量）；`check-test-counts.mjs 2529,2472,2474,2534` exit 0。成员级（scoped = 单 module 复跑，workspace 增量计数）nop-report/nop-record/nop-record-codec/nop-rule `moon test --target all` 全绿（native tail 2534 总量/2532 passed + 2 存量）。`report-cli` regen 后 `nop-compat/reports/latest.json` md5 280e573beea48eecad69e374a5b7b42a 逐字节一致（caseOverrides 恒 10、suiteVersion 1.1.0）。`moon info` 四包（nop-report/nop-rule/nop-record/nop-record-codec）零 tracked mbti diff。既有夹具组零触碰（git status 实证仅本计划路径集）。
 
 ## Closure
 
-（草案态零预写；dispatch audit 行 + accepted 回执由收口审计实时落此，`payload=` + `ownership=whole-files` 实时值，行内禁 `findings=`。）
+- dispatch audit #audit-20261230-2026-12-30-11500-wi8-report-vertical-slice-integration-compat-plan-1-e56b02d7 to eng-wi8-fix-auditor
+- accepted #audit-20261230-2026-12-30-11500-wi8-report-vertical-slice-integration-compat-plan-1-e56b02d7: 复审 FIX AUDIT VERDICT pass（M2 集成收官片全项核实：门禁十四键 RAW 实跑全绿 2529/2468+4/2474/2532+2；payload 1e7b7ee3… 十文件双跑复现、14+1 行全携现值；上游锚 @pin 5b0e96ca merge-base 祖先验证 + TableExpander/CellRowExpander/ExpandedTable 行锚逐一命中；moon.mod first-of-kind 声明消费翻转实证（三依赖真消费，`for "wbtest"` 语法有在案先例且编译）；夹具 12 向量独立重算 5 处全中（e2e 产物串重导、Int32 溢出 fail-loud、14 字节包往返、分段拒绝终态、expandInplaceCount 复用语义）；七 module 零触碰/零 adapter/suite 零改动。勘误注记（WI15/WI16 prose-errata 先例，零门禁影响）：正文「13 项」实为 14 键全过；日志支持计数与向量数/增量若干处口径偏差（6→5 行、12 向量 33→45、+12/后端）；矩阵 note WI8 段分隔符 cosmetic）。评审结论行实时落盘，回执 token 合规）payload=c06eb6c4a6f2d61ed03ff194ba1433d430a036570eacb05aed7b8e10d8a4d1a8 ownership=whole-files
 
 ## Deferred But Adjudicated
 
