@@ -109,14 +109,14 @@ Exit Criteria:
 Targets: Nop 侧 `nop-compat/reports/baseline-wi4.json`（在 Nop 侧 report 载体或按既有 baseline 落位约定）、`suite/inventories/nop-builtin-models.json`、本仓零触碰
 Skill: `nop-git`
 
-- [ ] Add: 固定新 pin 全量重验：`nop-compat/recorder/nop/verify.mjs`（只读）跑全部 active cases，产出 `nop-compat-report/1` 状态报告；逐 case `pass/fail/not-run/error` 汇总入 `baseline-wi4.json`，显式钉 `pinnedCommit`（Nop `git rev-parse HEAD`）/`suiteDigest`/`mtime`；旧基线 append-only 保留。
-- [ ] Fix: 新 pin 重生成 inventory（`nop-compat/tools/gen-inventory.mjs`，`check-inventory.mjs` 先断言 HEAD==pin 且被扫路径干净再全量重算比对）；**顺带闭合 WI3 递延的 exit 3（5503 listed-but-missing）**——裁决 5503 项在新 pin 口径下的归属（构建产物不入 `_vfs` 清单即消失，或按 owner 规则显式处置），不掩盖不跳过。
-- [ ] Proof: `check-inventory.mjs` exit 0（新 pin）；verify 报告四态计数与 not-run reasons 全量落盘；任何 fail/error 项有唯一 carrier（`docs/issues/` 或 roadmap WI），不冒充通过。
+- [x] Add: 固定新 pin 全量重验：`nop-compat/recorder/nop/verify.mjs`（只读）跑全部 232 active cases；四态 pass=59 fail=0 error=0 not-run=173（verify exit 1，not-run 即非零——合法终态）。173 全部为 cli:db-migration 面，reason `host-unavailable`：record-meta 钉定的 oracle jar（sha256 2629d163…）字节已无任何磁盘副本（四处搜寻证伪），诚实 not-run，唯一 carrier=ISS-0055；非 db-migration 面全绿（config 4 组 boot/含 boot-fail 签名、graphql/http/rpc/storage 对 worktree 构建 dev server、cli validate/convert H-4 pins 成立）。`baseline-wi4.json` 落 `nop-compat/reports/`（schema 同 baseline-wi18 + notes），锚 suiteVersion 1.1.0 / suiteDigest 268726b6…（终态）/ pinnedCommit 814066199f… / mtime；notes 记录 pre-regen-verify 溯源（9d7f2fe7… 时点、inventory 无关）、173 not-run+ISS-0055、5502-vs-5503 差值与 .DS_Store 发现、6 个离线构建失败模块；baseline-wi18 append-only 未触碰。
+- [x] Fix: 新 pin 重生成 inventory——经协调者裁决 A（不降 EXPECTED_ORM_COUNT 基线，先在 worktree 做离线构建再生构建面）：`mvn -o -fn package -DskipTests` 后终态盘面 **10925 items / orm=162**（162 硬门槛经构建面恢复，EXPECTED_ORM_COUNT 未动）；`check-inventory.mjs` **exit 0**（HEAD==pin、扫描路径干净、sha/family/edges 重算，pre/post commit 各跑一次）——**WI3 递延 exit 3（5503 listed-but-missing）闭合**：5502 实测项 = 5496 `/target/` 构建产物 + 6 `.DS_Store` 垃圾文件（master-only），10 新增项 = suite case `input/_vfs` fixtures；6 个离线构建失败模块如实入册。digest 重钉按裁决 B：suite.json `9d7f2fe7…`→`268726b6…`，git diff --stat 证成 diff 仅 inventory + digest 字段，`validate-suite --digest` exit 0（232 cases registry 232），VERSION-DIFF 附录记录派生再生事件。tag `nop-compat-v1.1.0` 于终态验证提交 8d1d72abfe 锚定（annotated，引 suiteVersion/digest/232 cases/59 pass+173 not-run(ISS-0055)），未推送。
+- [x] Proof: `check-inventory.mjs` exit 0（新 pin，复跑两次）；verify 四态计数与 not-run reasons 全量落盘 baseline-wi4.json；0 fail/error——173 not-run 项唯一 carrier=ISS-0055（docs/issues/ 已入库 commit f52e3ae），不冒充通过。
 
 Exit Criteria:
 
-- [ ] `baseline-wi4.json` 在案（pinnedCommit/suiteDigest/mtime 三锚），新 pin inventory 重算绿，fail/not-run 项 carrier 全闭合。
-- [ ] `docs/logs/` 同步。
+- [x] `baseline-wi4.json` 在案（pinnedCommit 814066199f… / suiteDigest 268726b6… / mtime 三锚），新 pin inventory 重算绿（exit 0），not-run 项 carrier 全闭合（ISS-0055）；0 fail/error。
+- [x] `docs/logs/` 同步。（docs/logs/2026/12-30.md Phase 3 条目由协调者于主 checkout 补记——本 Phase nop-moonbit 零触碰约束同 Phase 2。）
 
 ## Phase 4 — 本仓镜像换钉 + digest 守卫绿 + 独立审核与收口
 
@@ -140,6 +140,7 @@ Exit Criteria:
 - Phase 1（通道设计裁决）: 五类通道 named decision 全部落盘——xlang/`.xrun` 维持 channel-gap 冻结形态（真实探针：quarkus `run` exit 0/stdout 0 字节/`-o` 不建目录，未编造求值 case）；XT 新建 `dsl:xt` 契约草案、XPath 经 xpl.render 间接钉住并显式登记；XLib 三分支裁决；orm/api-model/xbiz 首 batch 全走 `[FAIL]+unknown-model-file-type` 冻结形态，xbiz 不新建契约（api-model 契约 + 本计划唯一承载）。契约草案落 Nop 侧 `feat/nop-compat-migration` worktree（5 路径未提交）；人类批准阻塞点登记 `docs/issues/ISS-0054-nop-reference-channel-extensions-human-approval.md`；日志落 `docs/logs/2026/12-30.md`。
 - dispatch audit #audit-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-c58d21ea to parity-wi4-phase1-auditor
 - accepted #audit-20261230-2026-12-30-8000-wi4-nop-side-suite-expansion-batch1-plan-1-c58d21ea: Phase 1 closure audit PASS by parity-wi4-phase1-auditor（独立子代理，冷启动，与起草/评审/执行互异）——checkbox 真实性、Nop worktree 恰 5 路径、5 份草案与计划/issue 三方一致、ISS-0054 合规、诚实性（无假通过/无越界声明）、关键探针由审计者对 master jar 复跑重现、守卫全绿、镜像零触碰全部独立复证；2 minor（探针临时目录已清理、status=active 为执行中正常态）不阻塞。
+- Phase 3（Nop 侧重验基线 + inventory 再生）: parity-wi4-phase3-executor（独立子代理，冷启动）2026-12-30 完成——verify 59/0/0/173（not-run=ISS-0055 carrier）；构建面再生使 orm=162/10925 items、check-inventory exit 0（WI3 exit-3 闭合）；digest 重钉 268726b6…（diff 仅 inventory+digest 字段）；baseline-wi4.json 三锚落盘；tag nop-compat-v1.1.0 锚定于 8d1d72abfe（未推送）。两项 blocker 经协调者裁决（A：不降 162 基线改构建再生；B：digest 派生再生批准）。
 - Phase 2（Nop 侧语料扩容）: parity-wi4-phase2-executor（独立子代理，冷启动）2026-12-30 完成——契约冻结（5 份 draft→frozen，xt.md 注册 dsl:xt，14→15；`xbiz.validate` action 定名执行期裁决）+ 12 个新 active case（220→232）+ SemVer 1.0.0→1.1.0（digest `9d7f2fe7…`）+ VERSION-DIFF manifest；Nop worktree 提交 f26c21bd42、814066199f；tag `nop-compat-v1.1.0` 留待 Phase 3 后锚定。独立语义审核：parity-wi4-record-reviewer（冷启动，≠执行者）PASS——12/12 staging↔frozen 字节恒等、纯加法 diff 证成、validate-suite 自跑一致、抽 2 case 端到端重录字节恒等（receipt 见 Phase 2 record 条目）。
 
 ## Independence Record
