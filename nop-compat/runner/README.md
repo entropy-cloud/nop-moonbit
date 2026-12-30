@@ -10,6 +10,7 @@
 - 库代码无 panic/failfast，全部诊断走 `Result[T, String]`，错误消息带 `suite.json:<json path>` / `case.json:<json path>` 位置上下文；
 - 不把兼容性测试混入已发布的 MoonBit `nop-*` 运行时 module；迁移到 `nop-entropy` 后，Nop 侧 Java runner/core 在 `nop-compat-core`/`nop-compat-junit`/`nop-compat-nop`，本目录保留为 MoonBit adapter 消费方。
 - format surface 登记（WI7）：`support-matrix.json` moonbit surfaces 含 `format` 条目 `not-run(missing-capability)`——冻结 suite v1.1.0 零 format driver/case（INV-WI1-R1 禁止未声明注册），本 runner 零 format adapter；Excel/OOXML 契约层证据与可复用夹具由 `modules/nop-excel`（FG-E0–E5）/`modules/nop-ooxml`（FG-O0–O5）承载，format 面 driver/case 扩容经 nop-parity-acceptance carrier；xlsx 通道 kernel-cli 不可达（`drivers/cli/convert.md` §a）。
+- format surface note 续写（WI15）：PDF/SVG/Markdown 契约层证据与可复用夹具由 `modules/nop-pdf`（pdf-toc/pdf-backfill/pdf-geom/pdf-cmp/pdf-census）/`modules/nop-svg`（svg-path/svg-transform/svg-matrix）/`modules/nop-markdown-ext`（markdown-fence/markdown-normalize/markdown-serialize）承载，五缺失 module（office-model/office-doc-model/mermaid/converter/tablesaw）以 `not-run(missing-capability)` 唯一 carrier 登记于 owner doc `data-formats-and-records.md` § WI15（含 main java 计数锚与重开条件）；本续写零 runner adapter、零 caseOverride 翻转（`registry_generated.mbt` 零 diff），`check-support-matrix` 3 参 guard 实跑 exit 0（首日定案：note 续写与 guard coverage 口径兼容，未走 owner-doc-only 回落）。
 
 ## 模块（单包，lower_snake_case）
 

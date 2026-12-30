@@ -83,3 +83,28 @@
 // arithmetic; ImageCensusEntry L17 constructor arg order verbatim), errors
 // (PdfErrors ARG_* / 8 ERR_* code strings verbatim + typed PdfFail carrier,
 // ErrorCode.define mechanism = host).
+
+// Contract fixture roster (WI15; engine-compat): `pdf_contract_fixtures_wbtest.mbt`
+// named groups, each vector with upstream line anchor + [V]/[S]/[U] grade,
+// referenceable BY NAME from WI8/WI16:
+// - pdf-toc: TOC_ENTRY_RE three-form detection roundtrip (physical /
+//   logical `3-1` / Chinese volume `附件一-1`) [V] (TocLineDetector.java L19);
+//   keyify/keyMatch double-sided prefix roundtrip + find_line [S]
+//   (TocKeys.java L46/L55/L65; NFKC degradation D-13).
+// - pdf-backfill: pageOffset acceptance scan off 2..40 four-way adoption [V]
+//   (TocBackfiller.java L197 + headingize :229-270); monotonic scan route
+//   (logical refs, prefix fallback ≤ 12, honest unmatched, no page-top
+//   fallback) [V] (L55); claimed/usedLines dedup [V]; NaN guard "V17" ref
+//   whole-entry discard [V] (headingize :182).
+// - pdf-geom: Rectangle ill-defined order + Ruling normalize roundtrip [V]
+//   (Rectangle.java L19/L32; Ruling.java L34); CohenSutherlandClipping
+//   stale-region semantics (boundary point replaces probed side; totally
+//   outside → None; MINIMUM_DELTA) [V] (CohenSutherlandClipping.java L21/L68).
+// - pdf-cmp: four comparators ordering roundtrip (antisymmetry + total order)
+//   [V] (cmp/*.java L15/L22/L24/L30).
+// - pdf-census: DocumentStats accumulate + ImageCensusEntry arg-order
+//   roundtrip [V] (DocumentStats.java L15-21; ImageCensusEntry.java L17).
+// - pdf-host-boundary: fail-loud declaration — PDFBox parse / text
+//   extraction / render / image export / verify golden / pdf generation IO
+//   are HOST (Closed Adjudication (b)/(d), zero transcription; the boundary
+//   is an absence, not an API).

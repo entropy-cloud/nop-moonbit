@@ -34,3 +34,12 @@ commonmark 非 flexmark、无 XXmlNode——Closed Adjudication 源实态）。
   实测零消费——WI11「声明未消费」口径登记（先例
   WI12/13/14/15/16/25/26/27/28）。AST 遍历载体、commonmark 管线/SPI、
   资源 IO=宿主（Closed Adjudication (b)/(d)）。
+
+## Contract fixture roster (WI15)
+
+`markdown_contract_fixtures_wbtest.mbt` named groups（每向量带上行锚 + `[V]/[S]/[U]` 等级，WI8/WI16 按名引用）：
+
+- `markdown-fence`：`$$` 开/闭谓词闭集向量（count==2 && trim=="$$"，`MathBlockParser.java` L68-83）+ indent<4 守卫 typed 拒绝（`EFenceOverIndent`，Factory.tryStart L60-73）[V]。
+- `markdown-normalize`：maxBacktickRunLength + fence max(3, run+1) 反早闭（`MarkdownNormalizer.java` L146-165）[V]；collectUntilUnescapedDollar 反斜杠感知扫描四向量（转义对/尾随 `\`/停于未转义 `$`）（L210-222）[V]；normalizeMathNode 配对 + 未配对 `$` 原样保留（L167-207，修复注释 L180/L188）+ should_normalize_math 守卫（L192-198）[V]。
+- `markdown-serialize`：发射规则投影（block: `$$`/line/literal/`$$`/block；node: `$`/literal/`$`；Line→"\n"、Block→"\n\n" 载体投影 D-25；`MathNodeRenderer.java` L26-37）+ literal mut 载体 set/get 面 [V]。
+- `markdown-host-boundary`：宿主面 fail-loud 声明形（commonmark 管线/SPI/IResource IO = 宿主，零转写）[S]。

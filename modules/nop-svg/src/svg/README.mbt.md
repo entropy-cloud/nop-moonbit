@@ -51,3 +51,12 @@
 // SEG_ARCTO = 4321 with exactly 7 coords, WIND_NON_ZERO for path data;
 // to_svg_string rebuilds the SVGPath.toSVGString M/L/Q/C/A/Z form (roundtrip
 // stable under parse).
+
+## Contract fixture roster (WI15)
+
+`svg_contract_fixtures_wbtest.mbt` named groups（每向量带上行锚 + `[V]/[S]/[U]` 等级，WI8/WI16 按名引用）：
+
+- `svg-path`：`d` 全命令字母 + 隐式重复 + 相对/绝对事件对 + 科学计数 + 弧 flag 闭域（'0'/'1'，'2' typed 拒绝）往返 [V]（`SVGPathParser.java` L66-L207）；行/列错误定位向量（trailing junk → EUnexpectedChar cur 锚定；列含上游 pushback 怪癖）[V]（`SVGErrors.java` L14）。
+- `svg-transform`：六函数 parse→Matrix 往返（matrix 6 参 / translate 单式 / scale 单式 / rotate 中心形 / skewX/skewY）+ `)` 不消费怪癖双向钉定（L227/L317/L375）[V]；typed 拒绝定位向量（EExpectedChar/EUnexpectedChar 实值锚定）[V]。
+- `svg-matrix`：rotate_about = T·R·T⁻¹ 合成等价 + 中心形数值钉定 + AWT concatenate 追加者先施 + invert 行列式 roundtrip（M·M⁻¹=I）+ det==0 → EMatrixInvertFail fail-loud [V]（`SVGTransform.java` L102/L109/L116/L181）；computeArc radii scaling guard / sign / ±360 sweep + arcTo 退化守卫 [V]（`SVGPath.java` L162/L117）。
+- `svg-host-boundary`：宿主面 fail-loud 声明形（AWT/XXml/渲染/序列化 = 宿主，零转写）[S]。

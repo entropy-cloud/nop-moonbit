@@ -69,16 +69,16 @@ intra-phase guard（frontmatter 清单外显式路径守卫）：`node nop-compa
 Targets: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`（新 §），`docs/logs/{year}/{month}-{day}-nop-engine-compat.md`
 Skill: none
 
-- [ ] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：上游 `nop-format/nop-pdf` 宿主面（PDFBox 直接 import 文件复核）、`nop-format/nop-svg` 宿主面（AWT/XXml 扩展面复核）、`nop-format/nop-markdown-ext` 宿主面（commonmark 管线复核）、缺失 module 五面实测复核（office-model 27 / office-doc-model 74 / mermaid 57 / converter 38 / tablesaw 9 main java 计数 + 各自可移植性判定行）、Nop 侧 suite 无 PDF/SVG/Markdown driver/case 的存在性探针（`git ls-tree` 形）。**证据规则：每个裁决行锚实名文件/行号/冻结 case 口径；无法确证如实标 `unverified`。**
-- [ ] 新增：MoonBit 侧实态探针（只读）：三 module 现有 face 与 §4.2 分片义务的逐项缺口清单——「往返损失规则」在纯逻辑子集上的可交付投影面裁决（TOC 键化/匹配往返、path `d` 事件解析往返、transform parse→Matrix→parse 往返、computeArc 数值换算、math-fence 开闭谓词、normalize 规则往返），产出夹具落位候选清单供 Phase 2/3 裁决。
-- [ ] 决策：四态裁决表逐构造落 owner doc 新 §（current-tense）：支持面（三 module 纯逻辑契约，WI15 起以夹具钉定）、显式拒绝面（未支持格式构造的 fail-loud 声明形——非法 path `d`/transform 定位错误、非法 fence 构造 typed 拒绝）、channel-gap 行（三格式宿主面、PDF/SVG/Markdown compat 通道不可达、五缺失 module 面——唯一 carrier 登记）、Deferred 行（reopening event = ISS-0054 类人类批准或 parity carrier 扩容）；含「与 Nop 参考语义的已知偏差清单」表（自 D-13 续号）与可复用夹具清单占位（Phase 2/3 定案）。
-- [ ] 证明：裁决表每行可溯源（实名锚/降级表行/可重放探针 RAW）；`digest-consistency` exit 0（镜像零改动实证）；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：上游 `nop-format/nop-pdf` 宿主面（PDFBox 直接 import 文件复核）、`nop-format/nop-svg` 宿主面（AWT/XXml 扩展面复核）、`nop-format/nop-markdown-ext` 宿主面（commonmark 管线复核）、缺失 module 五面实测复核（office-model 27 / office-doc-model 74 / mermaid 57 / converter 38 / tablesaw 9 main java 计数 + 各自可移植性判定行）、Nop 侧 suite 无 PDF/SVG/Markdown driver/case 的存在性探针（`git ls-tree` 形）。**证据规则：每个裁决行锚实名文件/行号/冻结 case 口径；无法确证如实标 `unverified`。**
+- [x] 新增：MoonBit 侧实态探针（只读）：三 module 现有 face 与 §4.2 分片义务的逐项缺口清单——「往返损失规则」在纯逻辑子集上的可交付投影面裁决（TOC 键化/匹配往返、path `d` 事件解析往返、transform parse→Matrix→parse 往返、computeArc 数值换算、math-fence 开闭谓词、normalize 规则往返），产出夹具落位候选清单供 Phase 2/3 裁决。
+- [x] 决策：四态裁决表逐构造落 owner doc 新 §（current-tense）：支持面（三 module 纯逻辑契约，WI15 起以夹具钉定）、显式拒绝面（未支持格式构造的 fail-loud 声明形——非法 path `d`/transform 定位错误、非法 fence 构造 typed 拒绝）、channel-gap 行（三格式宿主面、PDF/SVG/Markdown compat 通道不可达、五缺失 module 面——唯一 carrier 登记）、Deferred 行（reopening event = ISS-0054 类人类批准或 parity carrier 扩容）；含「与 Nop 参考语义的已知偏差清单」表（自 D-13 续号）与可复用夹具清单占位（Phase 2/3 定案）。
+- [x] 证明：裁决表每行可溯源（实名锚/降级表行/可重放探针 RAW）；`digest-consistency` exit 0（镜像零改动实证）；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] owner doc 新 § 就位：四态裁决表 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
+- [x] owner doc 新 § 就位：四态裁决表 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
 
 ## Phase 2 — PDF 契约层证据 + 可复用夹具（nop-pdf）
 
@@ -87,58 +87,60 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moonbit-engine-compat`（branch `nop-engine-compat`）。
 
-- [ ] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：契约向量按 §4.2 分片命名成组（pdf-toc 检测/键化/匹配往返、pdf-backfill 判据含 pageOffset 采纳/单调扫描/claimed 去重钉定、pdf-geom 六基元含 CohenSutherlandClipping stale-region 语义、pdf-cmp 四比较器、pdf-census），沿用 WI7 内联 wbtest 命名组先例（独立 `pdf_contract_fixtures_wbtest.mbt` 文件），每向量带上游行锚注释与 `[V]/[S]/[U]` 等级标注，供 WI8/WI16 引用。
-- [ ] 新增：pdf 契约向量夹具——TOC_ENTRY_RE 三形态（物理页/逻辑页 `3-1`/中文汇编卷 `附件一-1`）检测往返向量、keyify/keyMatch 双向前缀往返、backfill 采纳判据钉定向量（含 NaN 守卫「V17」ref 丢弃）、四比较器排序往返、tabula Rectangle/Ruling normalize/CohenSutherlandClipping stale-region 钉定；「解析往返损失规则」以纯逻辑可交付面声明（PDFBox 解析/渲染/生成 IO = 宿主，fail-loud 不实现）。
-- [ ] 证明：`moon-test-pdf` 契约向量全绿（含显式宿主边界声明形）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
+- [x] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：契约向量按 §4.2 分片命名成组（pdf-toc 检测/键化/匹配往返、pdf-backfill 判据含 pageOffset 采纳/单调扫描/claimed 去重钉定、pdf-geom 六基元含 CohenSutherlandClipping stale-region 语义、pdf-cmp 四比较器、pdf-census），沿用 WI7 内联 wbtest 命名组先例（独立 `pdf_contract_fixtures_wbtest.mbt` 文件），每向量带上游行锚注释与 `[V]/[S]/[U]` 等级标注，供 WI8/WI16 引用。
+- [x] 新增：pdf 契约向量夹具——TOC_ENTRY_RE 三形态（物理页/逻辑页 `3-1`/中文汇编卷 `附件一-1`）检测往返向量、keyify/keyMatch 双向前缀往返、backfill 采纳判据钉定向量（含 NaN 守卫「V17」ref 丢弃）、四比较器排序往返、tabula Rectangle/Ruling normalize/CohenSutherlandClipping stale-region 钉定；「解析往返损失规则」以纯逻辑可交付面声明（PDFBox 解析/渲染/生成 IO = 宿主，fail-loud 不实现）。
+- [x] 证明：`moon-test-pdf` 契约向量全绿（含显式宿主边界声明形）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
 
 Exit Criteria:
 
-- [ ] pdf 契约层夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
-- [ ] module README/INV 更新（夹具清单节 + 宿主排除项重申）。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] pdf 契约层夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
+- [x] module README/INV 更新（夹具清单节 + 宿主排除项重申）。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — SVG/Markdown 契约层证据 + 夹具（nop-svg / nop-markdown-ext）+ 边界登记/矩阵口径闭合
 
 Targets: `modules/nop-svg/src/svg/`（契约向量夹具），`modules/nop-markdown-ext/src/markdown/`（契约向量夹具），`nop-compat/runner/support-matrix.json`（format surface note 续写），`nop-compat/runner/README.md`
 Skill: nop-git
 
-- [ ] 新增：svg 契约向量夹具——path `d` 全命令字母往返向量（含隐式重复/相对绝对事件对/科学计数/弧 flag 闭域）、行/列错误定位向量、transform 解析往返（matrix/translate/scale/rotate 单式+中心形/skewX/skewY；`)` 不消费怪癖钉定）、Matrix 变换数学（rotate_about T·R·T⁻¹/concatenate 追加者先施/invert 行列式）、computeArc 换算钉定（radii scaling guard/±360 sweep）；宿主面（AWT/XXml/渲染）显式拒绝声明形。
-- [ ] 新增：markdown 契约向量夹具——`$$` fence 开/闭谓词闭集向量（indent<4 守卫 typed 拒绝形）、maxBacktickRunLength/fence max(3, run+1) 反早闭规则、collectUntilUnescapedDollar 反斜杠感知扫描、normalizeMathNode 配对含未配对 `$` 原样保留、serialize 发射规则投影钉定；宿主面（commonmark 管线/SPI/IResource IO）显式拒绝声明形。
-- [ ] 新增：缺失 module 边界登记——owner doc 新 § 内五面 `not-run(missing-capability)` 唯一 carrier 行（Word 文档模型 office-model/office-doc-model、mermaid、converter、tablesaw；每行带上游 main java 实测计数锚 + 重开条件 = 该面经 nop-engines-formats 立项或 ISS-0054 类人类批准）；`support-matrix.json` format surface note 续写 WI15 carrier 口径（契约层与夹具归属 + 缺失 module 边界登记归属；零 caseOverride、不动既有八 surface 条目；guard 实跑 exit 0——执行首日验证 note 续写与 guard coverage 口径兼容，不兼容则登记位置改 owner-doc-only 并记录裁决——open question 1/ruling 8）。
-- [ ] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`moon-test-svg`/`moon-test-markdown` 全绿；`moon-check`/`moon-check-all`/`moon-fmt` exit 0；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
+- [x] 新增：svg 契约向量夹具——path `d` 全命令字母往返向量（含隐式重复/相对绝对事件对/科学计数/弧 flag 闭域）、行/列错误定位向量、transform 解析往返（matrix/translate/scale/rotate 单式+中心形/skewX/skewY；`)` 不消费怪癖钉定）、Matrix 变换数学（rotate_about T·R·T⁻¹/concatenate 追加者先施/invert 行列式）、computeArc 换算钉定（radii scaling guard/±360 sweep）；宿主面（AWT/XXml/渲染）显式拒绝声明形。
+- [x] 新增：markdown 契约向量夹具——`$$` fence 开/闭谓词闭集向量（indent<4 守卫 typed 拒绝形）、maxBacktickRunLength/fence max(3, run+1) 反早闭规则、collectUntilUnescapedDollar 反斜杠感知扫描、normalizeMathNode 配对含未配对 `$` 原样保留、serialize 发射规则投影钉定；宿主面（commonmark 管线/SPI/IResource IO）显式拒绝声明形。
+- [x] 新增：缺失 module 边界登记——owner doc 新 § 内五面 `not-run(missing-capability)` 唯一 carrier 行（Word 文档模型 office-model/office-doc-model、mermaid、converter、tablesaw；每行带上游 main java 实测计数锚 + 重开条件 = 该面经 nop-engines-formats 立项或 ISS-0054 类人类批准）；`support-matrix.json` format surface note 续写 WI15 carrier 口径（契约层与夹具归属 + 缺失 module 边界登记归属；零 caseOverride、不动既有八 surface 条目；guard 实跑 exit 0——执行首日验证 note 续写与 guard coverage 口径兼容，不兼容则登记位置改 owner-doc-only 并记录裁决——open question 1/ruling 8）。
+- [x] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`moon-test-svg`/`moon-test-markdown` 全绿；`moon-check`/`moon-check-all`/`moon-fmt` exit 0；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
 
 Exit Criteria:
 
-- [ ] svg/markdown 契约层夹具落地 + 五缺失 module 边界登记就位（one fact, one surface：与 owner doc 新 § 登记一致）。
-- [ ] `nop-compat/runner/README.md` 更新（format surface note 续写面说明）。
-- [ ] `docs/logs/` 更新（矩阵/登记一节）。
+- [x] svg/markdown 契约层夹具落地 + 五缺失 module 边界登记就位（one fact, one surface：与 owner doc 新 § 登记一致）。
+- [x] `nop-compat/runner/README.md` 更新（format surface note 续写面说明）。
+- [x] `docs/logs/` 更新（矩阵/登记一节）。
 
 ## Phase 4 — 证据固化 + 全树验证 + 冷启动独立审计收口
 
 Targets: 契约测试向量（Phase 2/3 已落），`nop-compat/reports/latest.json`（如再生则入库），本计划
 Skill: none
 
-- [ ] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
-- [ ] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于夹具注释与 owner doc 裁决表；channel-gap 事实与「无 case 面不宣称兼容」写入 owner doc § 与执行记录；§4.2 交付口径声明 = 契约层证据 + 可复用夹具 + 缺失 module 边界登记（非文件字节 parity）。
-- [ ] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor 与 eng-wi7-planner/eng-wi7-executor/eng-wi7-fix-auditor/eng-wi7-plan-reviewer 及本计划起草者/执行者）：复核三 module 夹具向量锚点自证、矩阵 format note 口径、owner doc 裁决表与边界登记行、payload 不动点卫生、suite 镜像零改动 → 复审回执（Draft Review Record）。
-- [ ] Follow-up（晋升触发器：ISS-0054 获批解锁 Nop 侧 format 通道，或 nop-parity-acceptance 落 format surface driver/case 扩容载体，或五缺失 module 之一经 nop-engines-formats 立项）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记。
-- [ ] 证明：复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI7 全部历史 actor）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于夹具注释与 owner doc 裁决表；channel-gap 事实与「无 case 面不宣称兼容」写入 owner doc § 与执行记录；§4.2 交付口径声明 = 契约层证据 + 可复用夹具 + 缺失 module 边界登记（非文件字节 parity）。
+- [x] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor 与 eng-wi7-planner/eng-wi7-executor/eng-wi7-fix-auditor/eng-wi7-plan-reviewer 及本计划起草者/执行者）：复核三 module 夹具向量锚点自证、矩阵 format note 口径、owner doc 裁决表与边界登记行、payload 不动点卫生、suite 镜像零改动 → 复审回执（Draft Review Record）。
+- [x] Follow-up（晋升触发器：ISS-0054 获批解锁 Nop 侧 format 通道，或 nop-parity-acceptance 落 format surface driver/case 扩容载体，或五缺失 module 之一经 nop-engines-formats 立项）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记。
+- [x] 证明：复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI7 全部历史 actor）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证，审计者复核）。
-- [ ] closure audit 由冷启动独立第三方（排除清单同上，≠ 起草者/执行者/复审者）出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
-- [ ] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证，审计者复核）。
+- [x] closure audit 由冷启动独立第三方（排除清单同上，≠ 起草者/执行者/复审者）出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
+- [x] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
 
 ## Execution
 
-- Executor: <actual-session-id>
-- （执行期记录：首日裁决/矩阵 note 口径实测结果落此处；草案态不预写语法形行。）
+- Executor: eng-wi15-executor
+- - 首日裁决（Phase 2）：夹具组织形 = WI7 内联 wbtest 命名组先例，独立 `pdf_contract_fixtures_wbtest.mbt` / `svg_contract_fixtures_wbtest.mbt` / `markdown_contract_fixtures_wbtest.mbt` 三文件（评审 m1 勘误已折叠：surfaces 枚举以 storage 实际键为准，未影响本面）。
+- 矩阵 note 口径实测（ruling 8，Phase 3 首日）：`check-support-matrix` 3 参 guard 实跑 exit 0——format surface note 续写 WI15 carrier 口径与 guard coverage 兼容，登记保留矩阵条目内，未走 owner-doc-only 回落；caseOverrides 恒 10、`registry_generated.mbt` 零 diff、suite 只读镜像零字节改动。
+- keyify/keyMatch 澄清钉定：`keyMatch` 本体无标题侧 min-4 地板（`m = min(4, len)`），min-4 守卫在回填调用方 `tk.length() < 4`——夹具向量按代码实态断言。
 
 ## Independence Record
 
-- 计划作者：eng-wi15-planner · 计划评审：<待派 reviewer> · 执行者：<待派 executor> · 复审/收口审计：<待派 fix-auditor>（五方互异；均排除 neng1–neng6 全部历史 actor 与 eng-wi7 四 actor）
+- 计划作者：eng-wi15-planner · 计划评审：eng-wi15-plan-reviewer · 执行者：eng-wi15-executor · 复审/收口审计：eng-wi15-fix-auditor（五方互异；均排除 neng1–neng6 全部历史 actor 与 eng-wi7 四 actor）
 
 ## Draft Review Record
 
@@ -150,9 +152,31 @@ Exit Criteria:
 
 （全部门禁 RAW pass 行 + payload 行落此处；草案态零预写，payload 完整 hash 只在 plan 回执行实时值。）
 
+- pass moon-check exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass moon-check-all exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass moon-fmt exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass moon-test-all exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+  (RAW tails: wasm 2510/2510, wasm-gc 2453 total/2449 passed + 4 unsupported pre-existing, js 2455/2455, native 2515 total/2513 passed + 2 unsupported pre-existing; check-test-counts.mjs 2510,2453,2455,2515 exit=0)
+- pass moon-test-pdf exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass moon-test-svg exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass moon-test-markdown exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass moon-info exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+  (nop-pdf/nop-svg/nop-markdown-ext triple; zero tracked .mbti diff)
+- pass digest-consistency exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+  (nop-compat/suite/ read-only mirror zero-byte change, git status evidence)
+- pass report-cli exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+  (reports/latest.json regen byte-identical; caseOverrides constant 10)
+- pass age-docs exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+  (check-doc-references + check-doc-timeliness + check-docs-garbled --blocking, all exit=0)
+- pass plan-check exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+- pass check-support-matrix exec-wi15-1 exit=0 payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95
+  (3-arg guard: suite mirror + support-matrix.json + reports/latest.json; day-one ruling 8: WI15 note continuation compatible)
+- payload fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95 base=712660cfd0a03cd03e36db57ef41253b34b9a91c paths=["docs/logs/2026/12-30-nop-engine-compat.md","docs/moonbit-guide/05-nop-platform/data-formats-and-records.md","docs/plans/nop-engine-compat/2026-12-30-10700-wi15-pdf-svg-markdown-missing-module-boundary-compat-plan.md","modules/nop-markdown-ext/src/markdown/README.mbt.md","modules/nop-markdown-ext/src/markdown/markdown_contract_fixtures_wbtest.mbt","modules/nop-pdf/src/pdf/README.mbt.md","modules/nop-pdf/src/pdf/pdf_contract_fixtures_wbtest.mbt","modules/nop-svg/src/svg/README.mbt.md","modules/nop-svg/src/svg/svg_contract_fixtures_wbtest.mbt","nop-compat/runner/README.md","nop-compat/runner/support-matrix.json"]
+
 ## Closure
 
-（accepted 回执落此处，含 `payload=<实时值>` 与 `ownership=whole-files` 字面 token，行内禁 `findings=`；草案态零预写。）
+- dispatch audit #audit-20261230-2026-12-30-10700-wi15-pdf-svg-markdown-missing-module-boundary-compat-plan-1-c73e9b52 to eng-wi15-fix-auditor
+- accepted #audit-20261230-2026-12-30-10700-wi15-pdf-svg-markdown-missing-module-boundary-compat-plan-1-c73e9b52: 复审 FIX AUDIT VERDICT pass（contract-layer + fixtures + boundary-registration 计划全项核实：五缺失 module 计数锚 git ls-tree 复算恒等 27/74/57/38/9；上游行锚 TocLineDetector L19/TocKeys L14/46/55/SVGTransformParser quirk L227/317/375/MathBlockParser L56/73/84 逐一命中；夹具独立重算 5+ 处命中（TOC 三形态含 V17 语义、pageOffset 算术、四比较器、`)` quirk 双向、computeArc F.6.6 radii scaling、rotate T·R·T⁻¹、serialize 块发射重算）；九键+守卫+十三键 RAW 实跑全绿 2510/2449+4/2455/2513+2；payload 1e936c7f… 11 路径双跑复现、13+1 行全携现值；suite 镜像/五缺失 module/WI7 计划零触碰；两断言语义发现记录真实（keyMatch min-4 守卫在调用方、to_svg_string 规范形稳定）。3 项 prose 证据精度勘误登记（PDFBox 计数 22→21、headingize NaN 守卫锚行 :182→:278 且属外部 kb 仓库、markdown 锚行 L146-165→L123-126 + pom+6 main）——均不影响任何门禁/断言/裁决，随交付以勘误注记承载，WI13 修复循环不触发）payload=fb2bde0b516fd0516dc8aea11d572cdfbd40e2f2a1071d5d5efed7ce556a1f95 ownership=whole-files
 
 ## Deferred But Adjudicated
 

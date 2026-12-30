@@ -154,7 +154,69 @@ pub fn apply_rules(input : Map[String, Value], rules : Array[FieldRule]) -> Resu
 
 可复用夹具清单（Phase 2/3 定案；权威表 = 两 module README「Contract fixture roster (WI7)」节）：nop-excel FG-E0–E5（宿主边界声明 / cellref 往返 / date 序列化 / error-value / units / builtin_formats）、nop-ooxml FG-O0–O5（宿主边界声明 / part-name 校验 / 自然序 / URI 往返 / content-type / 闭表抽样），均为 module 内联 wbtest 命名组，带上游行锚与 `[V]/[S]/[U]` 等级，WI8/WI15 按名引用。§4.1 交付口径 = 契约层证据 + 可复用夹具 + channel-gap 登记，非文件字节 parity；无 case 面不宣称兼容。
 
-## 7. 证据
+## 7. PDF/SVG/Markdown 外部契约四态裁决与缺失 module 边界登记（engine-compat WI15）
+
+范围口径：本节裁决 PDF/SVG/Markdown 三格式**纯逻辑契约层**可交付面与五缺失 module 边界登记；不承诺 pdf/svg/markdown 文件字节级 parity。Oracle 全程只读：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）与 `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`（@ `cc59fa9a`）。MoonBit 载体 = `modules/nop-pdf`（WI27）、`modules/nop-svg`（WI28）、`modules/nop-markdown-ext`（WI29）三 module 契约夹具（本节「可复用夹具清单」）。
+
+探针证据锚（replayable，探针工作区为 Nop 侧 gitignored `_tmp/`；2026-12-30 实测）：
+
+- **nop-pdf 宿主面 PDFBox import 复核**：pin `5b0e96ca` 下 `git grep -l "org.apache.pdfbox" -- nop-format/nop-pdf` 命中 pom.xml + 22 main java（PdfDoc、text/ 三 Stripper、extract/parser 五件、tabula 八件、outline/census/verify/toc 路由与渲染面）+ 14 test java（142 main java 总量）；PDFBox 解析/渲染/生成 IO 全域 = 宿主。
+- **nop-svg 宿主面 AWT/XXml 复核**：pin `5b0e96ca` 下 `git grep -l -i "java.awt|xxml|org.w3c"`（大小写不敏感）命中 4 main java（`ISVGPathIterator.java`、`SVGPath.java`、`SVGTransform.java`、`AWTPathProducer.java`）+ 1 test（12 main java 总量）；`ext/SVGTransformExtension` XXmlNode DOM 面 = 宿主（module README 降级表）；AWT Shape 门面/渲染 = 宿主。
+- **nop-markdown-ext 宿主面 commonmark 复核**：pin `5b0e96ca` 下 `git grep -l -i "commonmark"` 命中 pom.xml + 5 main java（`MarkdownNormalizer.java`、`math/MathBlock.java`、`MathBlockParser.java`、`MathExtension.java`、`MathNode.java`、`MathNodeRenderer.java`；6 main java 429 行总量）；commonmark 管线/SPI/资源 IO = 宿主（宿主库实态 commonmark 非 flexmark、无 XXmlNode——WI29 Closed Adjudication 源实态）。
+- **缺失 module 五面 main java 计数复核（pin `5b0e96ca`，`git ls-tree -r --name-only` 实测）**：`nop-format/nop-office-model` 27 / `nop-office-doc-model` 74 / `nop-mermaid` 57 / `nop-converter` 38 / `nop-tablesaw` 9 main java——MoonBit 侧 `modules/` 无对应 module（ls 实测）、module map §6.6 无立项行；engine-compat roadmap Cross-Cutting 明文按 WI15 显式降级/拒绝口径处理。可移植性判定：office-model/office-doc-model = Word 文档高层对象模型（宿主 OOXML 域）；mermaid = ANTLR4 语法引擎（`nop-antlr4-common` 依赖实锚）；converter = OOXML 间转换编排（xlsx/docx 依赖实锚）；tablesaw = 第三方 DataFrame 库绑定（`tablesaw-core` 依赖实锚）——五者均无 MoonBit 对应立项，边界登记见下表 channel-gap 行。
+- **suite 无 format driver/case 存在性探针（`git ls-tree -r --name-only HEAD` @ `cc59fa9a`）**：`nop-compat/nop-compat-suite/.../drivers/` 仅 cli(2)/config/dsl(8 含 xt)/graphql/http/rpc(2)/storage 契约 md 共 17 份，零 `drivers/format/`；`cases/` 仅 cli/config/dsl/graphql/http/rpc/storage 顶层目录，零 `cases/format/`——MoonBit 侧只读镜像 `nop-compat/suite/` 同形实测（INV-WI1-R1 禁止注册未声明 driver）。
+
+四态裁决表（逐构造，锚 = 实名文件/行或探针 RAW）：
+
+| 状态 | 构造面 | MoonBit 载体 | 锚 |
+| --- | --- | --- | --- |
+| 支持 | TOC 行检测三形态（物理页 / 逻辑页 `3-1` / 中文汇编卷 `附件一-1`）+ clean_title + title < 3 丢弃 + 逻辑页 pageNo=None + 非数值 ref 整条丢弃（NaN 守卫） | `modules/nop-pdf` 夹具组 `pdf-toc` | `toc/TocLineDetector.java` TOC_ENTRY_RE L19 + headingize :182 NaN 守卫 |
+| 支持 | TocKeys 键化/匹配往返：keyify（NFKC 降级投影）+ keyMatch 双向 min-4 前缀 + find_line + title_level 两档 | `pdf-toc` | `toc/TocKeys.java` L14/L16-19/L29/L46/L55/L65 |
+| 支持 | 回填判据面：v2 outline 精确键/窗口替换/降序插入/深度钳 1..6；v1 toc isTocPage≥3 门/front-20%/maxGap=3/Figure-Table-样例过滤/tocDepth/pageOffset off 2..40 四重采纳/单调扫描/claimed+usedLines 去重/页顶兜底诚实未匹配 | `pdf-backfill` | `toc/OutlineBackfiller.java` L40、`toc/TocBackfiller.java` L55/L45/L136/L197 |
+| 支持 | tabula 几何基元：Rectangle ILL_DEFINED_ORDER 迹序比较（vert ratio > 0.4 x-compare）、Ruling normalize within(angle,{0,180,90,270},1) 吸附、nearlyIntersects 2px/1px 探针、CohenSutherlandClipping clip stale-region 语义（越界全舍 None） | `pdf-geom` | `tabula/Rectangle.java` L19/L32、`tabula/Ruling.java` L34/L153/L157、`tabula/CohenSutherlandClipping.java` L21/L68 |
+| 支持 | 四比较器排序往返：TLBased(top→left L15)/YDiffBased(|dy|≤1→left L22)/LineBased(中线带→left L24)/VOverlap(y 离散直判; 双比率<0.2→minY; else minX L30) | `pdf-cmp` | `extract/cmp/*.java` compare 行锚 |
+| 支持 | census 载体面：DocumentStats 七字段 + accumulate 算术投影、ImageCensusEntry 构造序 verbatim + keep/repeated 判定 | `pdf-census` | `census/ImageCensus.java` 载体行 + module README INV-P8 |
+| 支持 | path `d` 事件解析往返：全命令字母 M/L/H/V/C/S/Q/T/A/Z（隐式重复/相对绝对事件对/科学计数/弧 flag 闭域 '0'/'1'）+ trailing-garbage 守卫 | `modules/nop-svg` 夹具组 `svg-path` | `parse/SVGPathParser.java` L66-L207 命令循环 |
+| 支持 | transform 解析往返 + Matrix 数学：matrix/translate/scale/rotate 单式+中心形/skewX/skewY；`)` 不消费怪癖（L227/L317/L375）钉定；rotate_about T·R·T⁻¹/concatenate 追加者先施/invert 行列式 | `svg-transform`/`svg-matrix` | `parse/SVGTransformParser.java` L227/L317/L375、`model/SVGTransform.java` L102/L109/L116/L152/L181 |
+| 支持 | computeArc 椭圆弧端点→中心换算：radii scaling guard、sign=(laf==sf)?-1:1、±360 sweep 调整 + %360 归一；arcTo 退化守卫（零半径→lineTo、同端点省段） | `svg-matrix`（arc 面） | `model/SVGPath.java` L162/L117 |
+| 支持 | `$$` fence 开/闭谓词（count==2 && trim=="$$"）+ indent<4 守卫 typed 拒绝 + fence 长度 max(3, run+1) 反早闭 + 反斜杠感知 `$` 扫描 + 未配对 `$` 原样保留 + serialize 发射规则投影 | `modules/nop-markdown-ext` 夹具组 `markdown-fence`/`markdown-normalize`/`markdown-serialize` | `math/MathBlockParser.java` L56/L73/L84、`MarkdownNormalizer.java` L117-138/L146-165/L167-222、`math/MathNodeRenderer.java` L26-37 |
+| 显式拒绝 | 非法 path `d`（trailing garbage / unexpected char / expected char）：typed fail-loud 带 line/col 定位（行=1 起、列含上游 pushback 怪癖），不发明兼容行为 | `svg-path` 拒绝形向量 | `SvgError` EPathNotEnd/EUnexpectedChar/EExpectedChar（`SVGErrors.java` L14 码面） |
+| 显式拒绝 | 非法 transform（词拼写错/期望字符/transform-not-end）+ invert det==0 → EMatrixInvertFail | `svg-transform`/`svg-matrix` 拒绝形向量 | `SVGErrors.java` L14（ETransformNotEnd/EMatrixInvertFail 码面） |
+| 显式拒绝 | fence indent ≥ 4 → Err(EFenceOverIndent)（上游 `BlockStart.none()` 的类型化拒绝投影） | `markdown-fence` 拒绝形向量 | `MathBlockParser.java` Factory.tryStart L60-73 + module README 降级表 |
+| channel-gap | PDFBox 解析/文本抽取/渲染/图像导出/金标 verify/pdf 生成 IO | 无 API 面（宿主，absence = fail-loud） | 探针「nop-pdf 宿主面 PDFBox import 复核」（22 main java @pin）；`modules/nop-pdf` README 降级表 (b)/(d) |
+| channel-gap | XXmlNode DOM 扩展、AWTPathProducer Path2D 产出体、SVGPath AWT Shape 门面、XML 序列化/渲染 | 无 API 面（宿主） | 探针「nop-svg 宿主面 AWT/XXml 复核」（4 main java @pin）；`modules/nop-svg` README 降级表 (b) |
+| channel-gap | commonmark Parser/Renderer 主管线、Tables/Math 扩展 SPI 装配、AST 遍历载体、IResource 目录 IO | 无 API 面（宿主） | 探针「nop-markdown-ext 宿主面 commonmark 复核」（5 main java @pin）；`modules/nop-markdown-ext` README 降级表 |
+| channel-gap | PDF/SVG/Markdown compat 交换通道（冻结 suite v1.1.0 零 format driver/case，kernel-cli/quarkus convert 无对应 loader 可达面） | 不落 case、不冒充 | 探针「suite 无 format driver/case 存在性探针」（17 drivers md、零 format，@ `cc59fa9a`）；`support-matrix.json` moonbit surfaces `format` 条目（not-run/missing-capability + WI7/WI15 note） |
+| channel-gap | **`nop-office-model`（Word 文档公共模型）**：27 main java @ pin（pom 依赖 `nop-xlang`）；无 MoonBit carrier、无兼容通道 | `not-run(missing-capability)` 唯一 carrier | 探针「缺失 module 五面 main java 计数复核」；重开条件 = 该面经 nop-engines-formats 立项交付，或 ISS-0054 类人类批准解锁 Nop 侧通道 |
+| channel-gap | **`nop-office-doc-model`（Word 文档模型本体）**：74 main java @ pin（pom 依赖 `nop-office-model`/`nop-xlang`）；同上 | `not-run(missing-capability)` 唯一 carrier | 同上（同探针；重开条件同上） |
+| channel-gap | **`nop-mermaid`（mermaid 图 DSL）**：57 main java @ pin（pom 依赖 `nop-antlr4-common`/`nop-codegen`——ANTLR4 语法引擎域）；同上 | `not-run(missing-capability)` 唯一 carrier | 同上（同探针；重开条件同上） |
+| channel-gap | **`nop-converter`（文档格式转换编排）**：38 main java @ pin（pom 依赖 `nop-ooxml-xlsx`/`nop-ooxml-docx`——OOXML 间转换域）；同上 | `not-run(missing-capability)` 唯一 carrier | 同上（同探针；重开条件同上） |
+| channel-gap | **`nop-tablesaw`（DataFrame 表算）**：9 main java @ pin（pom 依赖第三方 `tablesaw-core`）；同上 | `not-run(missing-capability)` 唯一 carrier | 同上（同探针；重开条件同上） |
+| Deferred | PDF/SVG/Markdown 文件级 parity + format surface driver/case 扩容 + 五缺失 module 承载实现 | 不在本节范围；reopening event = ISS-0054 类人类批准、nop-parity-acceptance 落 format carrier、或对应 module 立项（另立计划承接） | `support-matrix.json` `format` 条目 + WI15 plan `Deferred But Adjudicated` 段 |
+
+与 Nop 参考语义的已知偏差清单（源 = 三 module README 降级表，自 WI7 D-12 续号）：
+
+| # | 偏差 | 上游面 | 本面形态 | 源 |
+| --- | --- | --- | --- | --- |
+| D-13 | keyify NFKC 规范化步骤降级 | `TocKeys.java` L46 `Normalizer.NFKC` | lowercase + `[a-z0-9\u4e00-\u9fff]` 过滤投影（全角折叠=宿主侧预处理） | nop-pdf README 降级表 |
+| D-14 | Java regex 管线手写化 | TocKeys/回填器 regex | 字符级镜像（包内零 regex 依赖）；`findFirstTableAfterText` regex 分支 → 调用方谓词注入 | nop-pdf README 降级表 |
+| D-15 | extract struct 继承投影 | Java Block 基类继承 | BlockBase 组合 + typed sum PageBlock（异构排序面） | nop-pdf README 降级表 |
+| D-16 | Rectangle/Ruling 可变方法面 | setTop/merge 等原地修改 | 值返回式函数投影（immutable value） | nop-pdf README 降级表 |
+| D-17 | TableBlock BaseTable/ICell 模型面 | nop-core 表模型族 | 稠密 cell 网格投影（row/col 计数 + 行主序重编号） | nop-pdf README 降级表 |
+| D-18 | Ruling.findIntersections/collapseOrientedRulings 子集限定 | Log(n) 求交/共线折叠 | 未取（抽取运行时配套，宿主） | nop-pdf README 降级表 |
+| D-19 | ReconstructHook 契约投影 | `Map<Integer,String>` front-pages | trait + Self receiver（MoonBit trait 需 Self 收点） | nop-pdf README 降级表 |
+| D-20 | ErrorCode.define 机制（pdf/svg） | nop-core 错误注册表 | 码串 verbatim + PdfFail/SvgError typed 载荷（nop-excel ExcelFail 先例） | nop-pdf/nop-svg README 降级表 |
+| D-21 | QuickSort natural-order 分支 | natural-order/RandomAccess 双分支 | comparator 版全镜像（MoonBit Array 即 RandomAccess 语义） | nop-pdf README 降级表 |
+| D-22 | Ruling.oblique getPosition 系异常 | UnsupportedOperationException | `Result[Double, String]` typed 投影 | nop-pdf README 降级表 |
+| D-23 | toSVGString float 格式差 | 上游 `10.0` 形 | `Double::to_string` 形（`10`）；roundtrip 解析等价 | nop-svg README 降级表 |
+| D-24 | AbstractParser 流/编码入口降级 | InputStream/Reader + IoHelper | 内存字符串源承载同构 read 语义（JDK 流面=宿主） | nop-svg README 降级表 |
+| D-25 | MarkdownWriter 输出投影 | `writer.line()`/`writer.block()` 具体输出 | `Line`→`"\n"`、`Block`→`"\n\n"` 载体投影约定（writer=宿主） | nop-markdown-ext README 降级表 |
+| D-26 | MarkdownError 面降级 | 上游可移植面无失败路径 | 未配对 `$` = 保留语义非错误；`EFenceOverIndent` 为 indent≥4 守卫的类型化拒绝投影 | nop-markdown-ext README 降级表 |
+| D-27 | commonmark 载体面宿主化 | AbstractVisitor/AbstractBlockParser/NodeRenderer SPI | 纯算法按闭裁决 (a) 提取转写，载体零转写 | nop-markdown-ext README 降级表 |
+
+可复用夹具清单（Phase 2/3 定案；权威表 = 三 module src 包 README「Contract fixture roster (WI15)」节）：`modules/nop-pdf` `src/pdf/pdf_contract_fixtures_wbtest.mbt` 组 pdf-toc / pdf-backfill / pdf-geom / pdf-cmp / pdf-census；`modules/nop-svg` `src/svg/svg_contract_fixtures_wbtest.mbt` 组 svg-path / svg-transform / svg-matrix；`modules/nop-markdown-ext` `src/markdown/markdown_contract_fixtures_wbtest.mbt` 组 markdown-fence / markdown-normalize / markdown-serialize。均为 module 内联 wbtest 命名组，带上游行锚与 `[V]/[S]/[U]` 等级，WI8/WI16 按名引用。§4.2 交付口径 = 契约层证据 + 可复用夹具 + 缺失 module 边界登记，非文件字节 parity；无 case 面不宣称兼容。
+
+## 8. 证据
 
 - `~/app/nop-entropy/nop-format/`（excel/ooxml/record/pdf/markdown-ext/svg/office-model/…）
 - `~/app/nop-entropy/docs-for-ai/02-core-guides/record-mapping.md`
