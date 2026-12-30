@@ -29,3 +29,4 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | 15 | [分歧表概括句须逐分支实证——「均为/无/全部」形断言先列全分支再落笔](15-divergence-table-claims-verify-per-branch.md) | 2026-12-29 |
 | 16 | [phase 数量不是工作分解——每个 phase 必须交付可独立核验的成果](16-phase-count-is-not-work-decomposition.md) | 2026-12-29 |
 | 17 | [计划台账整面是机器语法——节名/token/路径集/工作区态全按解析器口径写](17-ledger-machine-grammar-sections-and-paths.md) | 2026-12-30 |
+| 18 | [勘误必须回写权威面——只登记在回执里的勘误不是订正](18-errata-must-reach-authority-surfaces.md) | 2026-12-30 |

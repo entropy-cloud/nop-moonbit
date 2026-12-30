@@ -441,8 +441,9 @@ pub fn compare_part_names(str1 : String, str2 : String) -> Int32 {
 }
 
 ///|
-/// Digit-run numeric comparison (BigInteger.compareTo projection over
-/// Int64): leading zeros absorbed by sign trimming + length compare.
+/// Digit-run numeric comparison: leading-zero trimming + length compare +
+/// per-digit difference (BigInteger-exact for the non-negative digit runs
+/// reachable in this closed face).
 fn compare_numeric_runs(
   s1 : String,
   beg1 : Int32,

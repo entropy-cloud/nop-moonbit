@@ -18,6 +18,11 @@
 2. **converge-then-commit 环**：全部内容编辑（含叙事与勾选）先写完 → 再跑 snapshot 计算哈希 → 只把哈希写进豁免行 → `plan-status --check` + `commit-plan` 复算验证一致。哈希永远最后写；任何豁免面之外的回补编辑都要重跑整环。
 3. **复审快照同理**：reverifier 复算 snapshot 时按同一豁免口径对账；payload 失配先查「豁免面之外的编辑」，再查路径集差异，不要先怀疑哈希算法。
 
+## 替换轮卫生（2026-12-30 WI14 增补，WI9/WI16 malformed-token 残留族）
+
+4. **每轮替换后 64 字符逐条核验**：多轮文本替换写哈希 token 时，每完成一轮替换即对本轮产物逐条核验 `[0-9a-f]{64}`（`grep -cE '[0-9a-f]{64}'` + 非法残留 grep 双向），防 doubled suffix、中间收敛值残留、截断形混入。
+5. **snapshot 前被替换旧 hash inventory 扫描**：写 payload 前对全部交付路径做一次被替换旧 hash 的全文件 inventory 扫描（旧值 grep 应零命中），并核验 empty-hash wipe（空串替换吞掉合法 token）风险——旧 hash 残留即回执失真，必须在收敛前清零。
+
 ## 判定规则 / Decision Rule
 
 **回执哈希是终态描述不是过程记录：先收敛内容，后写哈希；重放（重算 snapshot）必须逐位一致。重放不一致时，第一步永远是 diff 出豁免面之外的变更。**

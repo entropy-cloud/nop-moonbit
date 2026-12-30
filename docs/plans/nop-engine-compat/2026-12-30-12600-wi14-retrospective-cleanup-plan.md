@@ -68,48 +68,68 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-info, digest-
 
 Targets: `docs/lessons/`、`docs/lessons/README.md`、`docs/moonbit-guide/index.md`（如适用）、本计划
 
-- [ ] Decision: 蒸馏落点终裁——原料 ①「勘误必须回写权威面」对 lessons 09/10/12/17 逐面 dedup 后落点终裁（预期 = 新 lesson 18）；原料 ②「折叠声明以 grep/git status 实证」落点终裁（预期 = lesson 09 规则 2 增补段或并入 18，二选一记 rationale）。
-- [ ] Add: 裁定落点落地——lesson 18 新文件（pattern + rule + 先例行号指针：WI15 closure 回执、WI12 F-2、WI13 F-2 回写、WI13 round-2 折叠两振）与/或 lesson 09/10 增补段（lesson 10 增补 = 「每轮替换后 64 字符逐条核验 + snapshot 前被替换旧 hash inventory 扫描」）；lessons README 索引行同步。
-- [ ] Proof: 原料 ③ 探针复核——`git log --all -S "nop-compat/tools/check-test-counts" -- docs/` + 全 docs grep；零命中 → 「no-op + rationale」登记；有命中 → 最小勘误处置并升级裁决。
-- [ ] Decision: 原料 ⑥ compact-mode 裁决——本计划不擅改 normative guide；裁决形 = 「不加行/留 coordinator 载体」记 rationale。
-- [ ] Proof: 原料 ⑦ 覆盖抽验——§6–§10 D-1–D-41 与 §8 D-1–D-3 逐节抽样对读，结论记 rationale。
-- [ ] Proof: age-docs 三检 exit 0。
+- [x] Decision: 蒸馏落点终裁——原料 ①「勘误必须回写权威面」对 lessons 09/10/12/17 逐面 dedup 后落点终裁（预期 = 新 lesson 18）；原料 ②「折叠声明以 grep/git status 实证」落点终裁（预期 = lesson 09 规则 2 增补段或并入 18，二选一记 rationale）。
+- [x] Add: 裁定落点落地——lesson 18 新文件（pattern + rule + 先例行号指针：WI15 closure 回执、WI12 F-2、WI13 F-2 回写、WI13 round-2 折叠两振）与/或 lesson 09/10 增补段（lesson 10 增补 = 「每轮替换后 64 字符逐条核验 + snapshot 前被替换旧 hash inventory 扫描」）；lessons README 索引行同步。
+- [x] Proof: 原料 ③ 探针复核——`git log --all -S "nop-compat/tools/check-test-counts" -- docs/` + 全 docs grep；零命中 → 「no-op + rationale」登记；有命中 → 最小勘误处置并升级裁决。
+- [x] Decision: 原料 ⑥ compact-mode 裁决——本计划不擅改 normative guide；裁决形 = 「不加行/留 coordinator 载体」记 rationale。
+- [x] Proof: 原料 ⑦ 覆盖抽验——§6–§10 D-1–D-41 与 §8 D-1–D-3 逐节抽样对读，结论记 rationale。
+- [x] Proof: age-docs 三检 exit 0。
 
 Exit Criteria:
 
-- [ ] 原料 ①②⑤ 蒸馏全部落 owner 面、与 lessons 09/10/12/17 零重复；README 索引同步；原料 ③⑥⑦ 裁决/rationale 全部在案。
+- [x] 原料 ①②⑤ 蒸馏全部落 owner 面、与 lessons 09/10/12/17 零重复；README 索引同步；原料 ③⑥⑦ 裁决/rationale 全部在案。
 
 ## Phase 2 — 行为保持清理（refactor-discovery 裁决）
 
 Targets: `modules/nop-ooxml/src/ooxml/part_name.mbt`、本计划（disposition 表）、`docs/logs/{执行日}-nop-engine-compat.md`
 
-- [ ] Fix: part_name.mbt :444-445 注释修正——改为 F-3 真相形（「前导零修剪 + 长度 + 逐位数字差比较，闭面内 BigInteger-exact」；对齐 WI13 已修正的 owner doc D-10 行）；修正后 `moon check --deny-warn` exit 0。
-- [ ] Add: 清理 discovery 扫描——WI6–WI13 触碰面逐面；维度 = 死代码/过期注释/不精确文档/命名漂移/重复；逐命中落 disposition 表（fix/register/watch-only + 理由）。
-- [ ] 裁决: 行为保持纪律——每 disposition 逐条核对零行为变更；需行为变更项移出至 Deferred/issue。
-- [ ] Proof: `git status` 触碰面清单与本节 Targets + disposition 表一致；`.mbt` 触碰仅限注释级逐处列行号；零代码 diff 时以门禁逐位合基线为直接证明。
+- [x] Fix: part_name.mbt :444-445 注释修正——改为 F-3 真相形（「前导零修剪 + 长度 + 逐位数字差比较，闭面内 BigInteger-exact」；对齐 WI13 已修正的 owner doc D-10 行）；修正后 `moon check --deny-warn` exit 0。
+- [x] Add: 清理 discovery 扫描——WI6–WI13 触碰面逐面；维度 = 死代码/过期注释/不精确文档/命名漂移/重复；逐命中落 disposition 表（fix/register/watch-only + 理由）。
+- [x] 裁决: 行为保持纪律——每 disposition 逐条核对零行为变更；需行为变更项移出至 Deferred/issue。
+- [x] Proof: `git status` 触碰面清单与本节 Targets + disposition 表一致；`.mbt` 触碰仅限注释级逐处列行号；零代码 diff 时以门禁逐位合基线为直接证明。
 
 Exit Criteria:
 
-- [ ] part_name 注释修正落地 + disposition 表全落、行为零变化、pub 面（mbti）零变化、suite/冻结面零触碰。
+- [x] part_name 注释修正落地 + disposition 表全落、行为零变化、pub 面（mbti）零变化、suite/冻结面零触碰。
 
 ## Phase 3 — 全门禁复跑 + 冷启动复审直至通过 + 完成总结（收口）
 
 Targets: 本计划（Verification/Closure 回执）、`docs/logs/{执行日}-nop-engine-compat.md`（完成总结节）
 
-- [ ] Proof: 十键门禁全跑（RAW 尾行原样粘贴；期望逐位 = 2548/2491+4/2493/2551+2；若测试被清理则记录实际计数对账 exit 0；`report-cli` regen 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
-- [ ] Add: 完成总结内容交付——slug 日志收口节草稿：本 roadmap 16/16 快照（faces 交付清单 WI1–WI9/WI15/WI16、审核链 WI10→WI11→WI12→WI13、语义发现汇总 D-1–D-41 + D-1–D-3、lessons 沉淀清单、record-note 评估含负面结论）；prose 零完整 hash；终版提交与 roadmap tick = coordinator（ruling 7）。
-- [ ] Follow-up（promotion trigger = 十键全绿、Phase 1–2 exit criteria 全 [x]）: coordinator 派发**冷启动独立复审审计者**（身份排除全集见 ruling 6 + 本计划 executor/drafter/reviewer）对交付面复审——审计对象 = lesson 增补 + 原料 ③⑥⑦ 裁决 + part_name 修正 + 清理 diff（或零 diff 证明）+ 十键 RAW + 完成总结草稿；复审 `accepted`（回执行无 `findings=` 字面 token）→ coordinator 收口勾选；复审 findings → 回本计划修复循环，**直至复审 pass**；需人类裁决项转 `docs/issues/` 或显式阻塞。
-- [ ] Proof: `plan-check` exit 0 + `node tools/check-plan-receipt-format.mjs` exit 0（每次回执编辑后复跑）；payload converge-then-commit 不动点双跑复现 + 64 字符逐条核验 + 旧 hash inventory 扫描零残留。
+- [x] Proof: 十键门禁全跑（RAW 尾行原样粘贴；期望逐位 = 2548/2491+4/2493/2551+2；若测试被清理则记录实际计数对账 exit 0；`report-cli` regen 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
+- [x] Add: 完成总结内容交付——slug 日志收口节草稿：本 roadmap 16/16 快照（faces 交付清单 WI1–WI9/WI15/WI16、审核链 WI10→WI11→WI12→WI13、语义发现汇总 D-1–D-41 + D-1–D-3、lessons 沉淀清单、record-note 评估含负面结论）；prose 零完整 hash；终版提交与 roadmap tick = coordinator（ruling 7）。
+- [x] Follow-up（promotion trigger = 十键全绿、Phase 1–2 exit criteria 全 [x]）: coordinator 派发**冷启动独立复审审计者**（身份排除全集见 ruling 6 + 本计划 executor/drafter/reviewer）对交付面复审——审计对象 = lesson 增补 + 原料 ③⑥⑦ 裁决 + part_name 修正 + 清理 diff（或零 diff 证明）+ 十键 RAW + 完成总结草稿；复审 `accepted`（回执行无 `findings=` 字面 token）→ coordinator 收口勾选；复审 findings → 回本计划修复循环，**直至复审 pass**；需人类裁决项转 `docs/issues/` 或显式阻塞。
+- [x] Proof: `plan-check` exit 0 + `node tools/check-plan-receipt-format.mjs` exit 0（每次回执编辑后复跑）；payload converge-then-commit 不动点双跑复现 + 64 字符逐条核验 + 旧 hash inventory 扫描零残留。
 
 Exit Criteria:
 
-- [ ] 十键全绿不回退；复审审计者 accepted 回执在案（同 id 配对、互异 actor、身份排除全集）；coordinator 勾选 roadmap WI14（16/16 收口）+ 完成总结终版落盘。
-- [ ] 载荷卫生复核（prose 零完整 hash）；in-scope 项零 fuzzy 残留（anti-slacking）。
+- [x] 十键全绿不回退；复审审计者 accepted 回执在案（同 id 配对、互异 actor、身份排除全集）；coordinator 勾选 roadmap WI14（16/16 收口）+ 完成总结终版落盘。
+- [x] 载荷卫生复核（prose 零完整 hash）；in-scope 项零 fuzzy 残留（anti-slacking）。
 
 ## Execution
 
-- Executor: <actual-session-id>
-- （执行首日裁决落此处：原料①②⑤落点终裁、夹具/注释级修正清单。）
+- Executor: eng-wi14-executor
+- 冷启动执行者（eng-wi14-executor，独立子代理，排除 WI1–WI13 全部 actor 与本计划 drafter/reviewer）在 worktree（branch `nop-engine-compat` @ `c42637f` 起）执行，全程零主 checkout、零 suite 镜像/冻结面触碰。
+- **Phase 1 蒸馏落点终裁（一事实一面）**：
+  - 原料① → **新 lesson 18**「勘误必须回写权威面——只登记在回执里的勘误不是订正」（`docs/lessons/18-errata-must-reach-authority-surfaces.md`，detailed register）。rationale：lesson 09 面 = 计数/token 纯度/写后必验；lesson 12 面 = 一手实测与可重放探针；lesson 17 面 = ledger 机器语法，其规则 6 承载 erratum **通道**（冻结面不可直改、真相登记处）而非「权威面必须被勘误同批回写或显式 deferred + carrier 指针」的**义务**——通道与义务是两个事实面，压上任何既有 lesson 都会二事实一面。先例行号指针全落（WI15 计划 Closure :179、WI13 计划 F-2 段 :18 与 Fix :74-76、owner doc :163/:165/:186/:188 现态、WI12 冻结报告 :31）。
+  - 原料② → **lesson 09 规则 2 增补段**（不并入 18）。rationale：②的事实面是「写后必验的实证口径扩展」——对 claimed fold 本体逐条 grep + 工作区态 `git status` 实证（「script exit 0」≠「edit landed」），正是 lesson 09 规则 2「替换后 grep 验证」的同一事实面的口径补全；原料①的面才是「勘误与权威面的关系」。二者若并成一个「声明即证」族反而违反一事实一面。增补段携 WI13 round-2 两振行锚（WI13 计划 Draft Review Record :122 反例、:125 正例）。
+  - 原料⑤ → **lesson 10 增补两小条**（「替换轮卫生」节：规则 4 每轮替换后 64 字符逐条核验、规则 5 snapshot 前被替换旧 hash 全文件 inventory 扫描 + empty-hash wipe 风险核验）。
+  - lessons README 索引 18 行同步；`docs/moonbit-guide/index.md` 路由裁决 = **不加行**——本 WI 沉淀为流程/回执卫生 lesson，无新 MoonBit 语言/移植语义事实（WI31 先例：无新语义则 guide 不动）。
+- **原料③探针复核**：`git log --all -S "nop-compat/tools/check-test-counts" -- docs/` 唯一命中 = 本计划自身 draft 提交 `51a7c9c`（原料①声明原文的**登记引文**，非活 stale carrier）；全 docs grep 排除本计划后零命中；工具实态 `tools/check-test-counts.mjs`（基线默认参数内钉）。**裁决：no-op**——stale 路径声明从未在任何已交付 docs carrier 中存在过，无文件可修、不开 lesson、不改 guide。
+- **原料⑥ compact-mode 裁决**：WI11/WI13 两阶段紧凑修复先例在案成立；本计划不擅改 normative age-guide（ruling 10/OQ3），裁决形 = 「不加行、留 coordinator 载体」，已在 Deferred But Adjudicated 节登记（watch-only residual）。
+- **原料⑦覆盖抽验（逐节抽样对读）**：§6 D-1（owner doc :142 `value >= 0.0` ↔ `date.mbt :281-286` 实现亲读 + 上游 L563-565 注释锚）✓；§7 D-10（:151 现态真相形 ↔ `part_name.mbt` compare_numeric_runs 实现）✓；§8 D-21（pdf README :51 QuickSort iterative explicit-stack 锚）✓；§9 D-28–D-35 面（record-codec README 降级表 + codec 夹具实态）✓；§10 D-41（:320 consumption 双形 ↔ `report_slice_fixtures_wbtest.mbt` 头注 :5-12 consumption mode 段逐句对读）✓；network §8 D-1（宿主面清单 + 夹具组锚）✓、D-2（`payload.mbt :5/:13` value 以 `@json.Json` 承载、不做 WI22 Value 投影）✓、D-3（`topic.mbt :83-85` acl_subscribe fail-closed 纯函数 + MqttSubscribeAcl 语料锚）✓。**结论：覆盖充分、零新 lesson**——抽样 D-rows 与 owner doc 逐节对读无失真、无缺行、无实现漂移。
+- **Phase 2 part_name.mbt 修正**：`:444-445`（diff 后现态 :444-446）两行 stale doc comment「BigInteger.compareTo projection over Int64: leading zeros absorbed by sign trimming + length compare」改为 F-3 真相三行形「leading-zero trimming + length compare + per-digit difference（BigInteger-exact for the non-negative digit runs reachable in this closed face）」——对齐 WI13 已修正的 owner doc D-10 行（:151）与实现（compare_numeric_runs :446-481 前导零修剪/长度差/逐位差三分支亲读一致）。注释级零行为变更，`moon check --deny-warn` exit 0（735 tasks）。`.mbt` 触碰仅此一处、仅注释行（:444-445 → :444-446，+3/-2 行）。
+- **清理 discovery disposition 表**（`code-refactor-discovery-prompt.md` 方法；WI6–WI13 触碰面 = nop-record-codec codec、nop-ooxml、nop-excel、nop-pdf、nop-svg、nop-markdown-ext、nop-report slice 夹具、nop-mqtt-codec、runner 注记面；维度 = 死代码/过期注释/不精确文档/命名漂移/重复；探针 = TODO/FIXME/XXX/HACK 全绿、stale 名残留（`compareTo projection`/`Int64 projection`/`FIRST dot`/「22 main java」）活面零命中、`deprecated/unused/legacy` 零命中、roster/头注锚与 owner doc 逐句对读）：
+
+  | # | 命中 | 维度 | disposition | 理由 |
+  | --- | --- | --- | --- | --- |
+  | D1 | `part_name.mbt:444-445` stale「Int64 投影」doc comment | 过期注释 | **fix**（已落地，见上） | 本 WI 唯一已知代码候选，WI13 F-3/round-2 stay-out 移交 |
+  | D2 | `nop-record/src/convert/convert.mbt:26`「first dot … false declaration」erratum 措辞行 | 过期注释候选 | **watch-only（保留）** | 即勘误真相记录本身（dsl-compat WI14 D6 同族先例），删除反而失真；且 nop-record 非 engine-compat 触碰面 |
+  | D3 | `nop-record/src/mapping/mapping_config.mbt:155` `reverse_mapping_name` 旧名 | 命名漂移候选 | **watch-only（不动）** | StringHelper.reverseMappingName 包前缀语义另一 oracle 锚（非失真，dsl-compat WI14 已裁决）；非本 roadmap 触碰面 |
+  | D4 | `nop-datav/src/model/datav_wbtest.mbt:158`「compareTo projection parity」注释 | 不精确文档候选 | **watch-only（不动）** | 指 value-compare parity 语义（数值 compareTo 对齐），与 part_name「Int64 投影」失真非同族且措辞无失真；非本 roadmap 触碰面 |
+  | D5 | 各 wbtest 夹具包内 `catch_*/fa_of` 等断言 helper 跨包同形 | 重复 | **watch-only** | wbtest 包间不可共享代码（MoonBit 测试包隔离），同形属结构必然；合并需新增共享包 = 扩拓扑，违「不为 refactor 而 refactor」 |
+
+  死代码/命名漂移/不精确文档在 WI6–WI13 触碰面内其余零命中（WI11 F-1 锚注限定词、WI13 F-1 夹具双面锚等前轮清理已收敛）。行为保持核对：`.mbt` 源码触碰仅 D1 注释级一处（逐行号如上）、函数体/测试断言/suite expecteds 零变化、pub 面（mbti）零变化（`moon info` 零 tracked diff 实证见 Verification）。
 
 ## Independence Record
 
@@ -125,7 +145,23 @@ Exit Criteria:
 
 （执行后落全部门禁 RAW pass 行 + payload 行；proof/pass/accepted 行携同一最终收敛哈希——先收敛后提交。）
 
+- pass moon-check exec-wi14-1 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass moon-check-all exec-wi14-2 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass moon-fmt exec-wi14-3 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass moon-test-all exec-wi14-4 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass moon-info exec-wi14-5 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass digest-consistency exec-wi14-6 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass report-cli exec-wi14-7 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass age-docs exec-wi14-8 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass plan-check exec-wi14-9 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- pass check-support-matrix exec-wi14-10 exit=0 payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e
+- payload a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e base=c42637fb4c26e60727f848c0bdc4c9e4d84d3067 paths=["docs/lessons/09-test-counts-and-receipt-hygiene.md","docs/lessons/10-receipt-fixed-point-renewal-flow.md","docs/lessons/18-errata-must-reach-authority-surfaces.md","docs/lessons/README.md","docs/logs/2026/12-30-nop-engine-compat.md","docs/plans/nop-engine-compat/2026-12-30-12600-wi14-retrospective-cleanup-plan.md","modules/nop-ooxml/src/ooxml/part_name.mbt"]
+- NOTE: 十键 RAW 尾行原样（lesson 09 规则 1，moon 0.1.20261207，全树四后端）：`moon test --target all` wasm `Total tests: 2548, passed: 2548, failed: 0.` · wasm-gc `Total tests: 2491, passed: 2487, failed: 0, unsupported: 4.` · js `Total tests: 2493, passed: 2493, failed: 0.` · native `Total tests: 2553, passed: 2551, failed: 0, unsupported: 2.`——与 WI13 基线逐位一致零漂移（part_name 注释修正零新增 test，ruling 9 对账变体未触发）；`check-test-counts.mjs 2548,2491,2493,2553` exit 0；`moon check --deny-warn` exit 0（735 tasks）、`--target all` exit 0、`moon fmt --check` exit 0；`moon info`（nop-report）后 `git diff --exit-code -- '*.mbti'` exit 0（mbti 零 diff）；`check-digest-consistency.mjs` exit 0；`report-cli` exit 0 且 regen 后 `reports/latest.json` md5 逐字节一致（280e573beea48eecad69e374a5b7b42a，32 位摘要形非回执 token）；age-docs 三检（references/timeliness/garbled --blocking）exit 0；`check-log-order.mjs` exit 0；`check-support-matrix.mjs` 3 参 + `--report` exit 0；`plan-status --check` exit 0；`check-plan-receipt-format.mjs` exit 0；payload 不动点双跑复现（snapshot 连续两次执行同值）+ 全 token 64 字符逐条核验 + 被替换旧 hash inventory 扫描零残留（交付路径集内 64-hex token 零命中——本 WI 首写 payload 无旧 hash，lesson 10 规则 4/5 dogfood 在案）。
+
 ## Closure
+
+- dispatch audit #audit-20261230-2026-12-30-12600-wi14-retrospective-cleanup-plan-1-b74d02e8 to eng-wi14-fix-auditor
+- accepted #audit-20261230-2026-12-30-12600-wi14-retrospective-cleanup-plan-1-b74d02e8: 复审 FIX AUDIT VERDICT pass（收官复盘 WI 全项核实：lesson 18 行锚 ≥4 自证（WI15 closure :179/WI13 :18/:74-76/owner doc 四计数现态/WI12 冻结报告 :31）+ dedup 实证（17 规则 6=通道非义务）；lesson 09/10 增补落位且 payload 收敛期 dogfood 实证（失准当场捕获、旧 hash 残留扫描=0）；原料③⑥⑦ rationale 处置成立（六节抽验独立复确认）；part_name :444-446 三行真相形注释修正唯一 .mbt 触碰；disposition fix×1/watch-only×4/register×0；十键 RAW 实跑零漂移逐位合基线 2548/2487+4/2493/2551+2；payload a7856387… 七路径双跑复现、11 处 token 恰等、零 malformed 残留；完成总结草稿 16/16 可枚举含负面结论；身份排除全集零匹配）payload=a08bce31aad7c8b18849a796bb334d5657599465ba88e6df51804ddb25cba14e ownership=whole-files
 
 （执行后落 dispatch audit 行与 accepted 行；accepted 行内禁止出现字面 `findings=` 记号（含反引号包裹形式）；行尾携 `payload=<收敛哈希> ownership=whole-files`。）
 
