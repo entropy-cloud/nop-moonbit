@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-engine-compat
 work-item: WI13
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-info, digest-consistency, report-cli, age-docs, plan-check, check-support-matrix]
@@ -14,7 +14,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-info, digest-
 ## Current Baseline
 
 - Engine-compat M2 全交付 + WI10 深审 + WI11 修复 + WI12 开放式审计 verdict `passes open-ended audit` @ main HEAD `fe90d8e`（本 worktree 分叉点）；四后端基线 RAW 2548/2491=2487+4/2493/2553=2551+2（WI12 Dimension 0 独立实跑逐位一致，md5 280e573beea48eecad69e374a5b7b42a 零漂移）。
-- **F-1 现态（P2）**：owner doc §9 四态表显式拒绝行（`docs/moonbit-guide/05-nop-platform/data-formats-and-records.md:256`）声明解码侧拒绝形「`LV len > max（ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG）`」。实现面 `modules/nop-record-codec/src/codec/scalar.mbt:197-204` TLVBytes decode 分支仅 `len == 0 → 空体` 与 `read_bytes(len)` 两形态——无 declared-length 概念参数，wire 声明 len 静默接受，缓冲不足 → `NoEnoughData`；唯一超长检查在 encode 侧体长 > 0xFFFF（`scalar.mbt:150-156`）。夹具组头注释（`codec_contract_fixtures_wbtest.mbt:278-281`）锚「`len>max → ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG L37-40 [S]`」，但其「超长拒绝」向量实为 encode 侧 0xFFFF 检查——与上游 L37-40 decode declared-length 构造不同面。WI12 探针实跑 RAW：wire len=0x00FF、体 3 字节 → `PROBE RESULT: NoEnoughData (no declared-length face: wire len silently accepted)`（Total 27/27）。
+- **F-1 现态（P2）**：owner doc §9 四态表显式拒绝行（`docs/moonbit-guide/05-nop-platform/data-formats-and-records.md:256`）声明解码侧拒绝形「`LV len > max（ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG）`」。实现面 `modules/nop-record-codec/src/codec/scalar.mbt:197-204` TLVBytes decode 分支仅 `len == 0 → 空体` 与 `read_bytes(len)` 两形态——无 declared-length 概念参数，wire 声明 len 静默接受，缓冲不足 → `NoEnoughData`；唯一超长检查在 encode 侧体长 > 0xFFFF（`scalar.mbt:146-153`）。夹具组头注释（`codec_contract_fixtures_wbtest.mbt:278-281`）锚「`len>max → ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG L37-40 [S]`」，但其「超长拒绝」向量实为 encode 侧 0xFFFF 检查——与上游 L37-40 decode declared-length 构造不同面。WI12 探针实跑 RAW：wire len=0x00FF、体 3 字节 → `PROBE RESULT: NoEnoughData (no declared-length face: wire len silently accepted)`（Total 27/27）。
 - **F-2 现态（P2）**：WI15 closure 勘误（PDFBox 22→21）只落计划回执 prose 与日志，normative 权威面残留 stale 计数——owner doc §7 探针段（`:163`「`pom.xml + 22 main java（… extract/parser 五件、tabula 八件 …）`」）+ §7 四态表 channel-gap 行（`:186`「`22 main java @pin`」）；同段 commonmark 行（`:165`）自相矛盾「`5 main java`…（六文件点名）`6 main java 429 行总量`」+ 四态表行（`:188`「`5 main java @pin`」）。本计划 executor @pin 独立复放：`git -C /Volumes/data2/app/nop-entropy-wt/nop-entropy-master grep -l "org.apache.pdfbox" 5b0e96ca -- nop-format/nop-pdf | grep "src/main" | wc -l` → **21**；markdown main = **6**（六文件点名自洽）。**边界裁决修正记录**：审计报告 F-2 stale 面清单含 `nop-compat/runner/support-matrix.json` format note「22 main java」——executor @ `fe90d8e` 逐字验证 `grep -c "22 main java" nop-compat/runner/support-matrix.json` = **0**，format note 实含计数仅 27/74/57/38/9/31/10（均准确）：矩阵面**无需编辑**（审计者该清单项 stale，非矩阵漂移；`check-support-matrix` 门禁照常复跑证明零触碰可过）。
 - **F-3 现态（P3）**：§6 偏差清单 D-10 行（`:151`）「`| D-10 | compare(BigInteger) | 任意精度数字段 | Int64 投影（超 Int64 数字段名落闭面之外） | nop-ooxml README 降级表 |`」。实现 `modules/nop-ooxml/src/ooxml/part_name.mbt:446-476` `compare_numeric_runs` = 前导零修剪 + 长度比较 + 逐位数字差——对 pchar 闭面内非负数字段 BigInteger-exact，**无 Int64 溢出上界**。方向 = 声明弱于实现；偏差清单须与代码一致。
 - **F-4 现态（P3）**：module map `nop-report` 行（`docs/architecture/nop-moonbit-module-map.md:195`）「`src/report 单包 33 测试`」——executor 实测 `grep -c "^test "`：`report_wbtest.mbt` 33 + `report_slice_fixtures_wbtest.mbt` 12 = **45**（WI8 slice 后模块总）；owner doc §9（`:243`）「`INV-C1~C6 + 19 测试实态`」——`codec_wbtest.mbt` 19 + `codec_contract_fixtures_wbtest.mbt` 7 = **26**。措辞使冷读者按「单包/实态总数」理解即落空；属快照口径歧义非事实错误。mqtt 29 = 10+19 抽验通过（不动）。
@@ -80,7 +80,8 @@ Targets: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`（§6 
 
 Exit Criteria:
 
-- [ ] §9 显式拒绝行读为「encode 侧 0xFFFF 超长 + decode 侧 wire len 接受/NoEnoughData 兜底」，与 `scalar.mbt:150-156/:197-204` 实现逐字对读一致。
+- [ ] 收口日志条目含 WI12 报告 F-2 勘误行（见 Phase 2 Fix）；
+- [ ] §9 显式拒绝行读为「encode 侧 0xFFFF 超长 + decode 侧 wire len 接受/NoEnoughData 兜底」，与 `scalar.mbt:146-153/:197-204` 实现逐字对读一致。
 - [ ] 夹具注释双面锚诚实；新增两段断言实跑通过且**未新增 test 计数**（`grep -c "^test "` 仍 7）。
 - [ ] §7 全部计数 21/四件/七件/6 与 @pin 复放一致、无 5/6 矛盾残留；勘误指针落位。
 - [ ] D-10 与 `compare_numeric_runs` 实现一致；F-4 两处计数现态权威 + 时点拆分注记。
@@ -91,6 +92,7 @@ Exit Criteria:
 Targets: 本计划（Verification/Closure 回执）、`docs/logs/2026/12-30-nop-engine-compat.md`（收口条目）
 
 - [ ] Proof: 十键门禁全跑（RAW 尾行原样粘贴；预期与基线 `fe90d8e` 逐位一致——2548/2491=2487+4/2493/2553=2551+2，零新增 test 零漂移；`check-test-counts.mjs <实际计数>` 对账 exit 0；`report-cli` regen 后 latest.json 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
+- [ ] Fix: 收口日志条目含 WI12 报告 F-2 勘误——其 stale 面清单误列 support-matrix.json「22 main java」（grep=0 实证），矩阵零编辑；冻结审计 → erratum 通道 = 收口日志/计划，报告本体不编辑；日志 :36 既有陈旧表述不回改（append-only），由本勘误行指认。
 - [ ] Proof: payload 卫生收敛——全部内容先写完 → 快照重算 hash → 把 hash 写入 proof/pass 行 → 再快照复核不动点（`commit-plan --snapshot` 双跑复现同值）；prose 中完整 hash 仅出现在 payload 行；64 字符长度逐条核验。
 - [ ] Proof: 记录注记评估——bug note 不 warranted（四 findings 均为文档真相/计数口径修正 + 断言追加，非行为缺陷）与 lesson 不 warranted 判定（「勘误回写权威面」模式已由 WI12 报告 residual watchfulness 建议 lesson 化——裁决：本计划仅消费不另立，lesson 立案留 coordinator 载体）入收口日志条目（含负面结论）。
 - [ ] Follow-up: coordinator 派发冷启动独立复审（收口审计）——executor 不自行勾选 roadmap；复审 accepted 后 coordinator 勾选 roadmap WI13 checkbox；复审 findings 回本计划修复循环直至 pass。
@@ -111,7 +113,17 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（待 coordinator 派发 plan review——本计划 status: draft，作者即停。）
+- dispatch review #review-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-1-2c1c093d to eng-wi13-plan-reviewer
+- 2026-12-30：iteration 1，共识 needs-changes #review-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-1-2c1c093d
+  （冷启动复核：findings 保真/code 主张（scalar.mbt decode :197-204 逐字）/保总数设计（断言入体内不改计数）/F-2 矩阵纠错（grep=0 实证背书）/F-3 方向/F-4 范围纪律/反懈怠全 pass。2 项折叠：A encode 锚行号 150-156→146-153（全处，含 exit criterion）；B Phase 2 增 WI12 报告 F-2 勘误落日志指令（冻结审计 erratum 通道）。note：part_name.mbt:444-445 陈旧 doc comment 同病但不在目标集——留给执行者裁量或 WI14。折叠后待 delta 复审翻 active。）
+- dispatch review #review-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-2-34eac011 to eng-wi13-plan-reviewer
+- 2026-12-30：iteration 2，共识 needs-changes #review-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-2-34eac011
+  （delta 复核：A 折叠实证（146-153 全处 normative 命中，150-156 仅存 verbatim 引文）；B 实际未折叠——Phase 2 原四 bullet 无勘误指令，Draft Review Record 记载与文件不符（评审抓出）；delta 编辑 staged 未提交（HEAD 仍 b1379d9）——先提交再激活。裁定：part_name.mbt:444-445 陈旧 doc comment stay-out（描述性注释、函数体已证正确、不在规范引用面）——记 WI14 follow-up 候选，禁止执行者顺手修以保证 proof 行涉及面恰等。流程注记：折叠声明以 grep 实证为准，不得以脚本执行成功为准——本轮后再犯即 lesson 化。）
+- dispatch review #review-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-3-078518cd to eng-wi13-plan-reviewer
+- 2026-12-30：iteration 3，共识 pass #review-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-3-078518cd
+  （delta 复核：B 折叠实证——Phase 2 Fix bullet 具体可证伪（grep=0/矩阵零编辑/erratum 通道=收口日志与计划/报告本体不编辑/:36 append-only 指认）全要素在案；A 完好（146-153 全处 normative）；两轮先期回执 + stay-out 裁定 verbatim 在案。Exit Criteria 经既有「收口日志条目落位」项覆盖勘误，评审接受。计划清准激活 → 提交 → 派发执行。worktree 编辑 staged 状态于激活提交时一并落盘。）
+
+（待 coordinator 派发 plan review——本计划 status: active，作者即停。）
 
 ## Verification
 
