@@ -31,7 +31,11 @@ audit-rounds: 0
 ### M3 — 审核与修复
 
 - [x] WI9 MQTT 等协议字节面外部兼容（`nop-mqtt-codec` MQTT v3.1.1 帧编解码/PUBLISH 负载校验/topic 合法性与匹配/订阅 ACL 投影的 `protocol` surface driver 契约消费；字节级 record→verify 对照、帧边界/错误帧拒绝语义与网络传输宿主边界声明；补齐 `nop-first-batch` 收口登记的「protocol 面无 compat WI 承载」缺口） (Owner: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`; Deliverable: protocol 协议字节兼容证据 + 宿主边界声明; deps: nop-first-batch WI8, nop-parity-acceptance WI6)
-- [ ] WI10 独立深度审核（业务引擎/数据引擎/交换格式/协议面/报表竖切片交付）：冷启动独立审计者复核 DSL 求值语义、宿主/可移植边界、字节与状态断言真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI15, WI16)
+- [x] WI10 独立深度审核（业务引擎/数据引擎/交换格式/协议面/报表竖切片交付）：冷启动独立审计者复核 DSL 求值语义、宿主/可移植边界、字节与状态断言真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record
+
+- dispatch audit #audit-20261230-wi10-deep-1-9d41e2c7 to eng-wi10-deep-auditor
+- 2026-12-30：深度审核共识 passes deep audit #audit-20261230-wi10-deep-1-9d41e2c7
+  （冷启动独立审计 eng-wi10-deep-auditor，身份排除全前序 actor；报告 docs/audits/2026/2026-12-30-2158-engine-compat-deep-audit.md。零 P0/P1；findings：F-1 P2 探针 RAW 锚未指明 checkout（→WI11 修复）、F-2 P3 format note 分隔符 cosmetic（→WI11）、F-3 P2 Nop 侧跨工作流污迹归属——**lead 裁决（2026-12-30）**：160 个 modified 文件全为 ai-dev/* trace/docs 族（plan 2721 trace replay、r21/r24 evidence），migration.xdef/nop-vfs-index.txt 经 git diff 实测**内容零变更**（仅 mtime 漂移）；engine-compat 探针产物全部 confined 于 gitignored _tmp/wi*-probe/——归属=既有跨工作流（非本 roadmap），无需 issue/回退，WI11 以勘误注记承载。审计者独立重算逐族字节/状态断言全中（MQTT framing/varint 四界、codec 截断/f64 偏移、SVG 矩阵/computeArc、PDF pageOffset、Excel serial 60 与 1904 窗口、markdown 谓词、report e2e 产物）；后端矩阵本机实跑与 WI9 回执逐位一致零漂移；suite 镜像 0 commit 纪律成立。）`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI15, WI16)
 - [ ] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏语义漂移、宿主冒充与弱证明；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
 - [ ] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
@@ -77,3 +81,7 @@ graph LR
 - **完成收口**：最后 WI 先沉淀经验再做行为保持清理；需行为变更的问题另立 WI/issue。
 
 ## Deep Audit Record
+
+- dispatch audit #audit-20261230-wi10-deep-1-9d41e2c7 to eng-wi10-deep-auditor
+- 2026-12-30：深度审核共识 passes deep audit #audit-20261230-wi10-deep-1-9d41e2c7
+  （冷启动独立审计 eng-wi10-deep-auditor，身份排除全前序 actor；报告 docs/audits/2026/2026-12-30-2158-engine-compat-deep-audit.md。零 P0/P1；findings：F-1 P2 探针 RAW 锚未指明 checkout（→WI11 修复）、F-2 P3 format note 分隔符 cosmetic（→WI11）、F-3 P2 Nop 侧跨工作流污迹归属——**lead 裁决（2026-12-30）**：160 个 modified 文件全为 ai-dev/* trace/docs 族（plan 2721 trace replay、r21/r24 evidence），migration.xdef/nop-vfs-index.txt 经 git diff 实测**内容零变更**（仅 mtime 漂移）；engine-compat 探针产物全部 confined 于 gitignored _tmp/wi*-probe/——归属=既有跨工作流（非本 roadmap），无需 issue/回退，WI11 以勘误注记承载。审计者独立重算逐族字节/状态断言全中（MQTT framing/varint 四界、codec 截断/f64 偏移、SVG 矩阵/computeArc、PDF pageOffset、Excel serial 60 与 1904 窗口、markdown 谓词、report e2e 产物）；后端矩阵本机实跑与 WI9 回执逐位一致零漂移；suite 镜像 0 commit 纪律成立。）
