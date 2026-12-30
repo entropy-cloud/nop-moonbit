@@ -19,7 +19,7 @@ fn attempt_convert(f : () -> Unit raise ConvertError) -> ConvertError? {
 }
 
 ///|
-test "fileType: first-dot multi-segment suffix rule (StringHelper.fileType projection)" {
+test "fileType: two-segment dot suffix rule (StringHelper.fileType projection)" {
   assert_eq(
     convert_file_type("demo.record-mappings.xml"),
     "record-mappings.xml",

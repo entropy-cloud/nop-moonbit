@@ -20,8 +20,12 @@ pub(all) suberror DictError {
 }
 
 ///|
-/// fileType projection (first-dot multi-segment suffix rule; same
-/// `StringHelper.fileType` semantics as the record family).
+/// fileType projection (two-segment dot suffix rule of the basename:
+/// segment after the second-to-last dot when an in-range earlier dot
+/// exists, else the segment after the last dot — same
+/// `StringHelper.fileType` semantics as the record family; WI13 erratum:
+/// the former "first-dot" wording was a false declaration, the body has
+/// always been the two-segment algorithm).
 pub fn dict_file_type(path : String) -> String {
   let mut pos = -1
   for i in 0..<path.length() {

@@ -1,5 +1,6 @@
-/// WI9 convert face — fileType registry (first-dot full multi-segment
-/// suffix rule) + the deterministic unsupported-transformation reject +
+/// WI9 convert face — fileType registry (two-segment dot suffix rule,
+/// see `convert_file_type` below; identical to the validate-face oracle
+/// semantics) + the deterministic unsupported-transformation reject +
 /// the three delivered conversion edges.
 ///
 /// Registry anchors [S]: `StringHelper.fileType` (second-segment rule:
@@ -15,9 +16,15 @@
 /// nop-datav/src/dict (first-day landing adjudication (a)-variant).
 
 ///|
-/// fileType = the remainder after the FIRST dot of the basename
-/// (multi-segment form kept verbatim). Java projection of
-/// `StringHelper.fileType`.
+/// fileType = the two-segment suffix of the basename: the remainder after
+/// the second-to-last dot (pos3 < pos2), falling back to the segment after
+/// the last dot when no earlier dot exists — so multi-segment suffixes are
+/// kept verbatim (`x.a.b.xml` -> `b.xml`, `a.orm.xml` -> `orm.xml`), and a
+/// dot only in a directory segment yields `""`. Java projection of
+/// `StringHelper.fileType` (same oracle semantics as the validate-face
+/// `model_file_type` in nop-xdefs — WI12 F-1 erratum: the former
+/// "first dot" wording here was a false declaration; the implementation
+/// body has always been the two-segment algorithm).
 pub fn convert_file_type(path : String) -> String {
   let mut pos = -1
   for i in 0..<path.length() {

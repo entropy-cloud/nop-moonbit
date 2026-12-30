@@ -5,7 +5,7 @@
 
 ## 模式
 
-`modules/nop-xdefs/src/check/validate_channel.mbt` 的 `model_file_type` 取全 path 最后一个 '.' 后的段，doc 注释却自称「上游 StringHelper.fileType 面」——doc-vs-code 误归属掩盖语义分歧：oracle `StringHelper.fileType`（nop-kernel/nop-commons，声明行 :2811）为 basename 内**最后两个 dot** 的两段算法（`a.orm.xml` → `orm.xml`）。多段模型名的 validate 拒绝面 `UnknownModelFileType(file, file_type)` 第二元因此与 oracle 分歧；另隐藏一目录段 dot 缺陷（`d.x/f` → `x/f`）。同仓 `nop-record/src/convert` 的 `convert_file_type` 为首 dot 语义（自称同源），≥3 dot 基名（`x.a.b.xml`）与 oracle 分歧——WI10 报告对其「正确两段 dot」标签经评审 round-1 证伪。
+`modules/nop-xdefs/src/check/validate_channel.mbt` 的 `model_file_type` 取全 path 最后一个 '.' 后的段，doc 注释却自称「上游 StringHelper.fileType 面」——doc-vs-code 误归属掩盖语义分歧：oracle `StringHelper.fileType`（nop-kernel/nop-commons，声明行 :2811）为 basename 内**最后两个 dot** 的两段算法（`a.orm.xml` → `orm.xml`）。多段模型名的 validate 拒绝面 `UnknownModelFileType(file, file_type)` 第二元因此与 oracle 分歧；另隐藏一目录段 dot 缺陷（`d.x/f` → `x/f`）。同仓 `nop-record/src/convert` 的 `convert_file_type` 与本 face **同 oracle 两段 dot 语义**（pos2/pos3 两点算法恒等，`x.a.b.xml` → `b.xml` 判别行实证；WI13 勘误——本 note 原句「为首 dot 语义、≥3 dot 基名与 oracle 分歧」为虚假声明，WI12 报告对 convert 面「两侧非空/首 dot」类表述同以本勘误为准，见 `docs/audits/2026/2026-12-30-1915-wi12-dsl-compat-open-audit.md` F-1 的 WI13 erratum 登记）。
 
 ## 未暴露的原因
 
@@ -13,7 +13,7 @@ WI3 起的全部冻结 case 与测试向量均为单后缀名（`.xwf`/`.xdef` �
 
 ## 修复
 
-`model_file_type` 本地重写为 oracle body 三点算法逐字镜像（`lastIndexOf('/')`/`lastIndexOf('.')`/`lastIndexOf('.', pos2-1)`），doc 注释如实化；13 条回归向量含 ≥3 dot 判别行（`x.a.b.xml` → `b.xml`）与 validate face 未注册多段名拒绝第二元断言（`check_wi3_test.mbt`）。convert 面零改动（WI9 冻结，ruling 3；Decision 与 residual risk 记 WI11 计划 `## Execution`）。
+`model_file_type` 本地重写为 oracle body 三点算法逐字镜像（`lastIndexOf('/')`/`lastIndexOf('.')`/`lastIndexOf('.', pos2-1)`），doc 注释如实化；12 条回归向量含 ≥3 dot 判别行（`x.a.b.xml` → `b.xml`）与 validate face 未注册多段名拒绝第二元断言（`check_wi3_test.mbt`；WI13 勘误——原句「13 条」为计数转写误差，实计 12 断言，ISS-0044 族）。convert 面零改动（WI9 冻结，ruling 3；Decision 与 residual risk 记 WI11 计划 `## Execution`；WI13 已证其 residual risk 前提虚假——convert 本即两段语义——WI11 计划 :125 residual risk 显式关闭）。
 
 ## 防线
 

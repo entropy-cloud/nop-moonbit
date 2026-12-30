@@ -137,7 +137,7 @@ pub fn record_model_from_xml(root : OElem) -> MNode raise ConvertError {
     match prop_of(raw, "name") {
       Some(nm) =>
         if str_contains(nm, "_to_") {
-          match reverse_mapping_name(nm) {
+          match xlib_reverse_mapping_name(nm) {
             Some(rn) =>
               if !contains_str(names, rn) {
                 mappings.push(gen_reverse_mapping(raw, rn))
@@ -315,10 +315,19 @@ fn contains_str(arr : Array[String], s : String) -> Bool {
 }
 
 ///|
-/// reverseMappingName (record-mapping-gen.xlib [S]; StringHelper
-/// .reverseMappingName face already delivered in nop-record/src/mapping).
-fn reverse_mapping_name(name : String) -> String? {
-  // split on the single separator `_to_` (both sides non-empty)
+/// xlib inline JS `reverseMappingName` (record-mapping-gen.xlib:31-39
+/// [S]): `split('_to_')` with `parts.length == 2` -> `parts[1] + '_to_' +
+/// parts[0]`, else null (empty name is the JS falsy guard). JS split
+/// counts empty sides, so degenerate inputs `_to_a` -> `a_to_`,
+/// `a_to_` -> `_to_a`, `_to_` -> `_to_` DO generate (WI13 ruling 14
+/// erratum: "both sides non-empty" was the WI12 report's imprecise
+/// wording). This is a DIFFERENT oracle anchor from the same-named
+/// `mapping/mapping_config.mbt` `reverse_mapping_name`, which mirrors
+/// `StringHelper.reverseMappingName` package-prefix semantics.
+fn xlib_reverse_mapping_name(name : String) -> String? {
+  if name.length() == 0 {
+    return None
+  }
   let sep = "_to_"
   let mut idx = -1
   let mut i = 0
@@ -329,8 +338,18 @@ fn reverse_mapping_name(name : String) -> String? {
     }
     i += 1
   }
-  if idx <= 0 || idx + sep.length() >= name.length() {
+  if idx < 0 {
     return None
+  }
+  // parts.length == 2 ⇔ exactly one separator occurrence: a second one
+  // after the first (e.g. a_to_b_to_c) must reject, byte-aligned with the
+  // xlib split semantics.
+  let mut j = idx + sep.length()
+  while j + sep.length() <= name.length() {
+    if name[j:j + sep.length()].to_owned() == sep {
+      return None
+    }
+    j += 1
   }
   Some(
     name[idx + sep.length():name.length()].to_owned() +
@@ -353,7 +372,7 @@ fn gen_reverse_field(f : MNode) -> MNode {
     ("displayName", raw_prop(f, "displayName")),
     (
       "mapping",
-      match reverse_mapping_name(raw_prop(f, "mapping")) {
+      match xlib_reverse_mapping_name(raw_prop(f, "mapping")) {
         Some(r) => r
         None => ""
       },
@@ -362,7 +381,7 @@ fn gen_reverse_field(f : MNode) -> MNode {
     ("md:format", raw_prop(f, "md:format")),
     (
       "itemMapping",
-      match reverse_mapping_name(raw_prop(f, "itemMapping")) {
+      match xlib_reverse_mapping_name(raw_prop(f, "itemMapping")) {
         Some(r) => r
         None => ""
       },

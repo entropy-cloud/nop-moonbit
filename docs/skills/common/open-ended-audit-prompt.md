@@ -12,7 +12,7 @@ Run an open-ended audit. Do not limit yourself to the standard checklist categor
 Look for hidden issues such as:
 - assumptions that were never written down
 - owner-doc gaps
-- fake closure or weak proof
+- fake closure or weak proof — a falsification/probe-type conclusion frozen into an audit report, plan, or bug note without a replayable probe artifact (run RAW output, pin-commit read-back command with line numbers, per-row boundary table) is weak proof: if the conclusion cannot be re-executed, its truth cannot be audited (see the project's evidence lesson family)
 - mismatched routing or unnecessary skill use
 - brittle code paths that passed narrow verification only by accident
 - recurring failure patterns that should have been promoted into reusable checks

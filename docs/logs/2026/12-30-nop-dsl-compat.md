@@ -1,5 +1,17 @@
 # Dev Log 2026-12-30（nop-dsl-compat worktree）
 
+### 2026-12-30 — WI13 Phase 1–3：F-1 虚假「首 dot」声明 LIVE 面修正 + F-2 真 split==2 守卫 + F-3 断言/勘误 + F-4 documented-acceptance + lesson 晋级
+
+- 冷启动执行者（dsl-wi13-executor，独立子代理，非 drafter/reviewer）在 worktree（branch `nop-dsl-compat` @ 609b3e3 基）执行，Phase 1 探针 RAW + Decision 落 WI13 计划 `## Execution`。
+- **F-1 真值探针（可重放）**：worktree 临时测试 `wi13_probe_wbtest.mbt`（实跑后删除）复现判别行 `x.a.b.xml`→`b.xml`、`a.orm.xml`→`orm.xml`、`d.x/f`→`""`、`.xdef`→`xdef` 全过（RAW `PROBE-OK … / Total tests: 53, passed: 53`）；`git log --follow convert.mbt` 仅 WI9 单 commit——零改动实证。虚假面逐面处置：fix-live = convert.mbt docstring（含文件头注）、convert_wbtest 测试名、check_wi3_test 注释、dict.mbt docstring（grep 新发现的同族假声明面——body 本即两点算法，仅声明修正，函数体零改动）、bug note；frozen-erratum = WI12 计划 Baseline、WI11 计划 :125（显式关闭，虚假前提不 reopen）；frozen = WI12 审计报告零触碰。
+- **F-2 Decision：真 split==2 语义**（字节对齐 oracle）。oracle xlib :31-39 直读勘误（评审 P2-1 证实）：JS split 空侧计入，`_to_a`→`a_to_`、`a_to_`→`_to_a`、`_to_`→`_to_` 退化反向名**生成**非跳过；`a_to_b_to_c`（length 3）→ null。`reverse_mapping_name` 改名 `xlib_reverse_mapping_name`（ruling 14）+ doc 区分两 oracle 锚（本函数 = xlib inline JS；`mapping_config.mbt` 同名 = StringHelper.reverseMappingName 包前缀语义）；守卫改「首切分 + 无第二分隔符」；判别向量单测级（含退化三行 + 多分隔符 None）+ 生成级（双分隔符名模型经 GenReverseMappings 循环无反向追加，计数断言 3）落新 `record_model_wbtest.mbt`。冻结 4 `cli:convert` case bytes-exact 断言原样绿（单分隔符面零漂移）。
+- **F-4 Decision：documented-acceptance**（不改类型化）。消费者面穷举（parse/error Display、exec 15 raise、exec_test/gen_test、xpath/xt 同型域、runner driver D-6b 键 + D-6d 负例门控）落计划；类型化需跨 6 包 30+ match 臂迁移而冻结 case 可观察值两分支零改变，无现交付收益；`msg.contains` 键漂移风险由 D-6d 负例 + 冻结断言门控，reopening event 与 Deferred 节同锚。
+- **F-3**：check_wi3_test 悬空注释处补面值对齐断言（`demo.record-mappings.xml`/`out.record-mappings.yaml`/`out.yaml`）+ `x.a.b.xml`→`b.xml` 判别行 + 两 face 同 oracle 语义真相注记。
+- **Phase 3 erratum 族**：bug note :8 假声明句更正两段真相（附 WI12 报告 erratum 指针）、:16「13 条」→ 实计 12；ISS-0044 追记 6（2026-12-30 WI13）追加——计数转写两实例（bug note 13-vs-12 + WI12 计划 Baseline 转写），结构实证 append-only（diff 0 删行）；WI12 报告/WI11 :125/WI12 Baseline 三处 erratum 登记落 WI13 计划 `## Execution` + 本条；冻结面 `git diff` 零改动实证（audits/ 与 WI9–WI12 计划体均不在 diff）。
+- **Lesson 晋级**：lesson 12 增补「证伪/探针型结论冻结前必须附可重放探针产物，否则 weak proof」（三振链 ISS-0013→ISS-0045→WI12 F-1）；`open-ended-audit-prompt.md` weak-proof 子条款落位；`plan-audit-prompt.md` 不动（plan 审查 oracle 直读证伪路径已实证有效，无新复发证据，一事实一面）。
+- 实跑（Phase 2 门禁）：`moon test -p nop-record` 54/54、`-p nop-xdefs` 84/84、runner 成员 187/187（冻结 4 cli:convert 形镜像 + xpl D-6b case 全绿）；`moon check --deny-warn` exit 0；`moon fmt`（`--check` exit 0）；冻结 expecteds 字节复验 = convert_wbtest bytes-exact 断言绿（54/54 内含）。
+- Owner-doc 判定：No owner-doc update required——§8.3 无行号引用、§8 convert 规则行不涉声明措辞；Phase 1–3 勾选框已勾，Phase 4 复审派发勾选框与 `## Closure` 未触碰（coordinator + 冷启动复审审计者所有）。
+
 ### 2026-12-30 — WI11 Phase 3：九键门禁收口 + 记录注记评估（bug note 落位；lesson 增补显式 negative）
 
 - 九键全绿（RAW 尾行原样粘贴）：`moon check --deny-warn` exit 0、`moon check --deny-warn --target all` exit 0（1483 tasks）、`moon fmt --check` exit 0、`moon test --target all` exit 0（wasm 2474/2474 · wasm-gc 2417/2413+4 unsupported · js 2419/2419 · native 2479/2477+2 unsupported——与 WI10 基线逐位一致，新增断言入既有测试块故测试块计数零漂移，ruling 8 未触发）；`check-test-counts.mjs 2474,2417,2419,2479` exit 0；`check-digest-consistency.mjs` exit 0；`report-cli` exit 0 且再生后 `git status nop-compat/reports/` 零改动（latest.json 字节恒等）；`check-support-matrix` exit 0（232 case coverage complete）；age-docs 三检（references/timeliness/garbled --blocking）exit 0；`check-log-order` exit 0；`plan-status --check` exit 0（receipt PASS）。

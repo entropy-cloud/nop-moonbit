@@ -597,16 +597,28 @@ test "xwf channel-gap 冻结：未注册模型文件类型 → unknown-model-fil
     "record-mappings.xml",
   )
   assert_eq(@check.model_file_type("/nop/_vfs/flow/a.orm.xml"), "orm.xml")
-  // ≥3 dot 判别向量（oracle=b.xml ≠ convert 首 dot 语义的 a.b.xml）
+  // ≥3 dot 判别向量（oracle=b.xml = convert 两段 dot 语义同值——WI12 F-1
+  // 勘误：convert 并非「首 dot 语义」，其 pos2/pos3 两点算法与本 face 同
+  // oracle StringHelper.fileType 语义，≥3 dot 基名恒同值）
   assert_eq(@check.model_file_type("x.a.b.xml"), "b.xml")
   // 单后缀不变 + 目录段 dot 边界
   assert_eq(@check.model_file_type("b.xdef"), "xdef")
   assert_eq(@check.model_file_type("code-semantics.xdef"), "xdef")
   assert_eq(@check.model_file_type("d.x/f"), "")
-  // 首 dot 边界（oracle pos2==0 分支）
+  // 两段语义边界（oracle pos2==0 分支）
   assert_eq(@check.model_file_type(".xdef"), "xdef")
   // 与 convert_file_type 语义巧合一致面（≤2 dot 基名；nop-record 无依赖
-  // 边不可跨模块直引，按面值断言 = convert 冻结行为值）
+  // 边不可跨模块直引，按面值断言 = convert 冻结行为值——两 face 同 oracle
+  // 两段 dot 语义，≤2 dot 基名恒同值）
+  assert_eq(
+    @check.model_file_type("demo.record-mappings.xml"),
+    "record-mappings.xml",
+  )
+  assert_eq(
+    @check.model_file_type("out.record-mappings.yaml"),
+    "record-mappings.yaml",
+  )
+  assert_eq(@check.model_file_type("out.yaml"), "yaml")
   // validate face 集成向量：未注册多段名 → 拒绝面 fileType = 两段后缀
   // （UnknownModelFileType(file, file_type) 的第二元 = validate_channel 内
   // model_file_type(file) 产物；ValidateFileResult 信封只投影 status，故第
