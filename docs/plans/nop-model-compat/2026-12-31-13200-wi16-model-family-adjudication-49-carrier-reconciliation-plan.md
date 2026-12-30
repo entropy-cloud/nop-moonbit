@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI16
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -126,7 +126,10 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写。）
+- dispatch review #review-20261231-2026-12-31-13200-wi16-model-family-adjudication-49-carrier-reconciliation-plan-1-4cda499e to mwi16-plan-reviewer
+  （independent cold-start review @ a494ae0，draft；re-derive 全检）
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-13200-wi16-model-family-adjudication-49-carrier-reconciliation-plan-1-4cda499e
+  （独立冷启动评审全检自 repo 证据重推（零依赖 planner/coordinator prose）：12 verify 键全实存 + check-inventory 承继排除 + canonical sections + receipt integrity PASS；§2.4/§5.2 fidelity 逐项核符（五族裁定非加载声明、49 行对账）；pin 8d1d72abfe 处置表实证（五族 6/105/2/24/1054=1187、amis-page 三字段已合 §5.2 目标形、「WI16 登记」行实数 10 逐行全等、0 WI6 残留、forward-booking 旗标两 wbtest 在案、勘误 36→6/1221→1187 与 §2.4 原文核符）；裁定 (1)–(10) 一致（OQ1 零数据面/OQ2 零测试块/OQ3 xjs 整族）；反 slack 与范围诚实通过；两项 deferred 在案。派发简报 15→10 系简报面勘误，计划文本无需修改。VERDICT pass，可翻 active 派发执行。）
 
 ## Verification
 
