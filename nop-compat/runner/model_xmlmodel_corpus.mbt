@@ -1,7 +1,7 @@
-/// inventory `xml-model` family 全量语料（582 items = src 291 +
-/// 构建副本 291（registered carrier，parity WI3 裁决口径：登记不加载）。
+/// inventory `xml-model` family 全量语料（581 items = src 291 +
+/// 构建副本 290（registered carrier，parity WI3 裁决口径：登记不加载）。
 /// GENERATED FILE — node nop-compat/tools/gen-model-xml-corpus.mjs
-/// pin 5b0e96ca2489a6df411fd9bd87d782e1d67149e2；逐 item 从 nopDir live 文件原样嵌入（零抽样），
+/// pin 8d1d72abfed097be5f79d31a076950ad9a54b8fc；逐 item 从 nopDir live 文件原样嵌入（零抽样），
 /// sha256 与 nop-compat/suite/inventories/nop-builtin-models.json 逐位合验
 /// （见 model_xml_corpus_wbtest.mbt 与 check-model-hashes.mjs live-disk 守卫）。
 /// MoonBit 测试面无文件系统：live-load 由生成器读取并 verbatim 嵌入
@@ -14035,7 +14035,7 @@ pub fn xmlmodel_corpus_items() -> Array[ModelXmlModelCorpusItem] {
 
 ///|
 /// inventory `xml-model` family 全量 item 数（total = src + build）。
-pub const EXPECTED_XMLMODEL_COUNT : Int32 = 582
+pub const EXPECTED_XMLMODEL_COUNT : Int32 = 581
 
 ///|
 /// src 侧 item 数（可检出、逐文件加载/校验断言面）。
@@ -14043,4 +14043,4 @@ pub const EXPECTED_XMLMODEL_SRC_COUNT : Int32 = 291
 
 ///|
 /// 构建副本数（registered carrier parity-wi4：只登记计数，不做加载断言）。
-pub const EXPECTED_XMLMODEL_BUILD_COUNT : Int32 = 291
+pub const EXPECTED_XMLMODEL_BUILD_COUNT : Int32 = 290

@@ -4,6 +4,8 @@
 /// 全部内联 fixture、零宿主读取（runner 测试铁律）。守卫面（计划 Closed
 /// Adjudication ②③⑤）：49 family 行闭包、逐族 total=src+build、全局
 /// 11008/5511/5497 求和闭包、处置类封闭词汇与归属非空、out-of-scope 唯一
+/// 现值（WI14 重钉 pin 8d1d72abfe：10925/5515/5410）求和闭包、处置类封闭
+/// 词汇与归属非空、out-of-scope 唯一
 /// carrier（恰 amis-page）、orm 语料地板 162、未知 family fail-closed
 /// （typed Err 负例）、排序/重复/schema 负例。
 
@@ -33,9 +35,9 @@ test "model-inventory: exactly 49 unique families, lexicographic, sums closed" {
   let inv = mi_record()
   assert_eq(inv.rows.length(), 49)
   assert_eq(inv.declared_families, 49)
-  assert_eq(inv.declared_items, 11008)
-  assert_eq(inv.declared_src, 5511)
-  assert_eq(inv.declared_build, 5497)
+  assert_eq(inv.declared_items, 10925)
+  assert_eq(inv.declared_src, 5515)
+  assert_eq(inv.declared_build, 5410)
   assert_eq(inv.declared_orm, 162)
   let mut sum_total = 0
   let mut sum_src = 0
@@ -53,9 +55,9 @@ test "model-inventory: exactly 49 unique families, lexicographic, sums closed" {
     sum_build += r.build
   }
   assert_eq(uniq, 49)
-  assert_eq(sum_total, 11008)
-  assert_eq(sum_src, 5511)
-  assert_eq(sum_build, 5497)
+  assert_eq(sum_total, 10925)
+  assert_eq(sum_src, 5515)
+  assert_eq(sum_build, 5410)
 }
 
 ///|
@@ -88,9 +90,9 @@ test "model-inventory: adjudication spot rows pinned (amis-page / orm / xdoc / m
     Ok(r) => r
     Err(_) => panic()
   }
-  assert_eq(mapper.total, 36)
+  assert_eq(mapper.total, 6)
   assert_eq(mapper.src, 3)
-  assert_eq(mapper.build, 33)
+  assert_eq(mapper.build, 3)
 }
 
 ///|
@@ -147,24 +149,24 @@ test "model-inventory: unknown family is fail-closed (typed Err, no silent omiss
 ///|
 test "model-inventory: tampered declared sums reject (closure enforced)" {
   let bad = model_inventory_text().replace(
-    old="\"items\":11008",
-    new="\"items\":11007",
+    old="\"items\":10925",
+    new="\"items\":10924",
   )
   match parse_model_inventory(bad) {
     Ok(_) => panic()
     Err(e) => assert_true(e.contains("rows sum to"))
   }
   let bad_src = model_inventory_text().replace(
-    old="\"src\":5511",
-    new="\"src\":5510",
+    old="\"src\":5515",
+    new="\"src\":5514",
   )
   match parse_model_inventory(bad_src) {
     Ok(_) => panic()
     Err(e) => assert_true(e.contains("src items"))
   }
   let bad_build = model_inventory_text().replace(
-    old="\"build\":5497",
-    new="\"build\":5496",
+    old="\"build\":5410",
+    new="\"build\":5409",
   )
   match parse_model_inventory(bad_build) {
     Ok(_) => panic()

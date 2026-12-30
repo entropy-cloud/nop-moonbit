@@ -1,7 +1,7 @@
-/// inventory `xdef` family 全量语料（358 items = src 183 +
-/// 构建副本 175（registered carrier，parity WI3 裁决口径：登记不加载）。
+/// inventory `xdef` family 全量语料（368 items = src 188 +
+/// 构建副本 180（registered carrier，parity WI3 裁决口径：登记不加载）。
 /// GENERATED FILE — node nop-compat/tools/gen-model-xml-corpus.mjs
-/// pin 5b0e96ca2489a6df411fd9bd87d782e1d67149e2；逐 item 从 nopDir live 文件原样嵌入（零抽样），
+/// pin 8d1d72abfed097be5f79d31a076950ad9a54b8fc；逐 item 从 nopDir live 文件原样嵌入（零抽样），
 /// sha256 与 nop-compat/suite/inventories/nop-builtin-models.json 逐位合验
 /// （见 model_xml_corpus_wbtest.mbt 与 check-model-hashes.mjs live-disk 守卫）。
 /// MoonBit 测试面无文件系统：live-load 由生成器读取并 verbatim 嵌入
@@ -747,7 +747,113 @@ let xdef_text_18 : String = "<code-semantics x:schema=\"/nop/schema/xdef.xdef\"\
 
 ///|
 ///文本常量 xdef_text_19
-let xdef_text_19 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+let xdef_text_19 : String = "<prompts x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+  "         xmlns:xdef=\"/nop/schema/xdef.xdef\" xdef:body-type=\"list\">\n" +
+  "\n" +
+  "    <propmpt>\n" +
+  "        <text>string</text>\n" +
+  "        <explanation>string</explanation>\n" +
+  "    </propmpt>\n" +
+  "\n" +
+  "</prompts>"
+
+///|
+///文本常量 xdef_text_20
+let xdef_text_20 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "\n" +
+  "<!--\n" +
+  " 定长记录文件的描述\n" +
+  "\n" +
+  " @binary 是否是二进制文件。如果否，则表示是文本文件\n" +
+  "-->\n" +
+  "<file x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"xdef\"\n" +
+  "      xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+  "    <header typeRef=\"record-type\"/>\n" +
+  "\n" +
+  "    <body typeRef=\"record-type\"/>\n" +
+  "\n" +
+  "    <pagination pageSize=\"!int\">\n" +
+  "        <pageHeader typeRef=\"record-type\"/>\n" +
+  "        <pageFooter typeRef=\"record-type\"/>\n" +
+  "\n" +
+  "        <aggregates xdef:body-type=\"list\" xdef:key-attr=\"name\">\n" +
+  "            <!-- 输出时自动计算一些汇总值 -->\n" +
+  "            <aggregate name=\"!prop-name\" aggFunc=\"var-name\" prop=\"string\">\n" +
+  "                <valueExpr>xpl-fn:(record,ctx)=>any</valueExpr>\n" +
+  "            </aggregate>\n" +
+  "        </aggregates>\n" +
+  "    </pagination>\n" +
+  "\n" +
+  "    <aggregates xdef:body-type=\"list\" xdef:key-attr=\"name\">\n" +
+  "        <!-- 输出时自动计算一些汇总值 -->\n" +
+  "        <aggregate name=\"!prop-name\" aggFunc=\"var-name\" prop=\"string\">\n" +
+  "            <valueExpr>xpl-fn:(record,ctx)=>any</valueExpr>\n" +
+  "        </aggregate>\n" +
+  "    </aggregates>\n" +
+  "\n" +
+  "    <trailer typeRef=\"record-type\"/>\n" +
+  "\n" +
+  "    <types xdef:body-type=\"list\" xdef:key-attr=\"name\">\n" +
+  "        <type baseType=\"class-name\" name=\"!string\" asMap=\"!boolean=false\">\n" +
+  "            <fields xdef:body-type=\"list\" xdef:key-attr=\"name\" xdef:name=\"RecordFields\">\n" +
+  "                <!--\n" +
+  "                定长记录的定义\n" +
+  "\n" +
+  "                @name 对应解析得到的属性名\n" +
+  "                @repeatKind 如果是列表结构或者Map结构，则这里用来确定如何判断所有条目已经解析完毕\n" +
+  "                @content 如果是输出固定内容，则这里可以是直接的字符串，或者0xFFEE这种hex编码\n" +
+  "                @defaultValue 当字段值为空时，会使用这里的缺省值输出\n" +
+  "                -->\n" +
+  "                <field name=\"!prop-name\" typeRef=\"string\"\n" +
+  "                       displayName=\"chinese\" type=\"generic-type\" prop=\"prop-name\"\n" +
+  "                       length=\"!int=0\"\n" +
+  "                       codec=\"string\" charset=\"string\"\n" +
+  "                       padding=\"encoded-bytes\" leftPad=\"!boolean=false\" trim=\"!boolean=false\"\n" +
+  "                       virtual=\"!boolean=false\" defaultValue=\"any\" content=\"encoded-bytes\"\n" +
+  "                       mandatory=\"!boolean=false\">\n" +
+  "\n" +
+  "                    <!--\n" +
+  "                    动态确定字段类型\n" +
+  "                    如果指定了switchOnField，则输出时根据从record[switchOnField]上获取到case类型，然后再映射到type类型，从根对象的types集合中再获取具体定义\n" +
+  "                    -->\n" +
+  "                    <switchOnField>prop-name</switchOnField>\n" +
+  "\n" +
+  "                    <!-- 根据record[switchOnField]获取到类型，key为*表示缺省映射 -->\n" +
+  "                    <switchTypeMap>string-map</switchTypeMap>\n" +
+  "                </field>\n" +
+  "            </fields>\n" +
+  "\n" +
+  "            <template>string</template>\n" +
+  "        </type>\n" +
+  "    </types>\n" +
+  "\n" +
+  "</file>"
+
+///|
+///文本常量 xdef_text_21
+let xdef_text_21 : String = "this is <not a well-formed xdef file"
+
+///|
+///文本常量 xdef_text_22
+let xdef_text_22 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<demo x:schema=\"/nop/schema/not-exists.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+  "</demo>\n" +
+  ""
+
+///|
+///文本常量 xdef_text_23
+let xdef_text_23 : String = "<meta x:extends=\"/nop/schema/xmeta.xdef\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+  "      xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+  "      xdef:check-ns=\"ui\"\n" +
+  ">\n" +
+  "    <forms xdef:body-type=\"list\" xdef:key-attr=\"id\">\n" +
+  "        <form id=\"!string\" xdef:ref=\"/nop/schema/xui/form.xdef\"/>\n" +
+  "    </forms>\n" +
+  "</meta>"
+
+///|
+///文本常量 xdef_text_24
+let xdef_text_24 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   "plugin 定义的结构层 schema（动态模型模式：不声明 xdef:bean-package/xdef:name，根模型即 DynamicObject，\n" +
@@ -771,8 +877,8 @@ let xdef_text_19 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_20
-let xdef_text_20 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_25
+let xdef_text_25 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<!--\n" +
   "  DevTools 视觉基线模型（plan 2598 WI2）。经 VFS 加载、由 ResourceComponentManager 统一缓存，\n" +
   "  自动获得 x:extends delta 定制与 XML/JSON 格式切换。\n" +
@@ -812,8 +918,8 @@ let xdef_text_20 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_21
-let xdef_text_21 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_26
+let xdef_text_26 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<example xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "         x:schema=\"/nop/schema/xdef.xdef\"\n" +
@@ -822,8 +928,8 @@ let xdef_text_21 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_22
-let xdef_text_22 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_27
+let xdef_text_27 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!-- [Example for Unit test]\n" +
   "> This is root node\n" +
@@ -870,8 +976,8 @@ let xdef_text_22 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_23
-let xdef_text_23 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_28
+let xdef_text_28 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<example xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "         x:schema=\"/nop/schema/xdef.xdef\"\n" +
@@ -889,8 +995,8 @@ let xdef_text_23 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_24
-let xdef_text_24 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_29
+let xdef_text_29 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<example xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "         x:schema=\"/nop/schema/xdef.xdef\" x:dump=\"true\"\n" +
@@ -914,8 +1020,8 @@ let xdef_text_24 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_25
-let xdef_text_25 : String = "<filter xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_30
+let xdef_text_30 : String = "<filter xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "        x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "        xdef:ref=\"FilterCondition\"\n" +
   ">\n" +
@@ -924,8 +1030,8 @@ let xdef_text_25 : String = "<filter xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xde
   ""
 
 ///|
-///文本常量 xdef_text_26
-let xdef_text_26 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_31
+let xdef_text_31 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<!--\n" +
   "Note: 由于 Nop 的元元模型 xdef.xdef 自身会存在一些非严格结构，因此，其在加载时禁用了校验（见 XDefinitionParser#doParseResource），\n" +
   "所以，在单元测试中不能直接对原始的 xdef.xdef 做功能测试（见 TestXLangDocumentationProvider），需要对其结构做一份复制，并去掉校验不通过的节点\n" +
@@ -1040,8 +1146,8 @@ let xdef_text_26 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_27
-let xdef_text_27 : String = "<api xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/nop/schema/xdef.xdef\" x:extends=\"super\">\n" +
+///文本常量 xdef_text_32
+let xdef_text_32 : String = "<api xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/nop/schema/xdef.xdef\" x:extends=\"super\">\n" +
   "\n" +
   "   <messages>\n" +
   "       <message packageName=\"string\" />\n" +
@@ -1049,8 +1155,8 @@ let xdef_text_27 : String = "<api xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/
   "</api>"
 
 ///|
-///文本常量 xdef_text_28
-let xdef_text_28 : String = "<meta x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_33
+let xdef_text_33 : String = "<meta x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "      xdef:bean-package=\"io.nop.xlang.xmeta.impl\" x:extends=\"/nop/schema/xmeta.xdef\" xdef:base=\"/nop/schema/xmeta.xdef\"\n" +
   "      xdef:name=\"ObjMetaImpl\">\n" +
   "    <grids xdef:key-attr=\"id\" xdef:body-type=\"list\">\n" +
@@ -1063,24 +1169,24 @@ let xdef_text_28 : String = "<meta x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef
   "</meta>"
 
 ///|
-///文本常量 xdef_text_29
-let xdef_text_29 : String = "<orm x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_34
+let xdef_text_34 : String = "<orm x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "     xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "     xdef:bean-package=\"\"\n" +
   "     x:extends=\"super\">\n" +
   "</orm>"
 
 ///|
-///文本常量 xdef_text_30
-let xdef_text_30 : String = "<orm x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_35
+let xdef_text_35 : String = "<orm x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "     xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "     xdef:bean-package=\"\"\n" +
   "     x:extends=\"super\">\n" +
   "</orm>"
 
 ///|
-///文本常量 xdef_text_31
-let xdef_text_31 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_36
+let xdef_text_36 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "用于描述用户对页面以及页面上的操作的权限范围。页面和按钮被统一抽象为Resource概念。用户具有角色，角色可以访问指定资源，\n" +
@@ -1099,8 +1205,8 @@ let xdef_text_31 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</auth>"
 
 ///|
-///文本常量 xdef_text_32
-let xdef_text_32 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_37
+let xdef_text_37 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "Agent Plan Metamodel Definition\n" +
@@ -1250,8 +1356,8 @@ let xdef_text_32 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_33
-let xdef_text_33 : String = "<!--\n" +
+///文本常量 xdef_text_38
+let xdef_text_38 : String = "<!--\n" +
   "@name agent的唯一名称\n" +
   "-->\n" +
   "<agent x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
@@ -1383,8 +1489,8 @@ let xdef_text_33 : String = "<!--\n" +
   "</agent>"
 
 ///|
-///文本常量 xdef_text_34
-let xdef_text_34 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_39
+let xdef_text_39 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "[Cost-aware 定价配置面（plan 2682 Phase 1，设计 D1/D3/D10，\n" +
@@ -1464,8 +1570,8 @@ let xdef_text_34 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_35
-let xdef_text_35 : String = "<options xdef:name=\"ChatOptionsModel\" xdef:bean-package=\"io.nop.ai.core.model\"\n" +
+///文本常量 xdef_text_40
+let xdef_text_40 : String = "<options xdef:name=\"ChatOptionsModel\" xdef:bean-package=\"io.nop.ai.core.model\"\n" +
   "         x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "         xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "         provider=\"string\" model=\"string\" seed=\"string\"\n" +
@@ -1475,8 +1581,8 @@ let xdef_text_35 : String = "<options xdef:name=\"ChatOptionsModel\" xdef:bean-p
   "/>"
 
 ///|
-///文本常量 xdef_text_36
-let xdef_text_36 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_41
+let xdef_text_41 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<!--\n" +
   "[跨 provider 有序故障转移声明（plan 2026-08-01-1905-3，设计 §13.4 裁定 A）]\n" +
   "\n" +
@@ -1506,8 +1612,8 @@ let xdef_text_36 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_37
-let xdef_text_37 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_42
+let xdef_text_42 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@rateLimit 为避免调用服务过于频繁，通过rateLimit指定每秒最多允许多少次请求。如果超过则会排队等待。\n" +
@@ -1682,8 +1788,8 @@ let xdef_text_37 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</llm>"
 
 ///|
-///文本常量 xdef_text_38
-let xdef_text_38 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_43
+let xdef_text_43 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "[模型类路由组声明（plan 2026-08-15-0849-2，设计 §3.3，Q8 裁定：新建配置面）]\n" +
@@ -1736,8 +1842,8 @@ let xdef_text_38 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_39
-let xdef_text_39 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_44
+let xdef_text_44 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "[Cost-aware 计价时段 slot（plan 2682 Phase 1，设计 D3）]\n" +
@@ -1762,8 +1868,8 @@ let xdef_text_39 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_40
-let xdef_text_40 : String = "<!--\n" +
+///文本常量 xdef_text_45
+let xdef_text_45 : String = "<!--\n" +
   "-->\n" +
   "<prompt xdef:name=\"PromptModel\" xdef:bean-package=\"io.nop.ai.core.model\"\n" +
   "        x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
@@ -1848,8 +1954,8 @@ let xdef_text_40 : String = "<!--\n" +
   "</prompt>"
 
 ///|
-///文本常量 xdef_text_41
-let xdef_text_41 : String = "<!--\n" +
+///文本常量 xdef_text_46
+let xdef_text_46 : String = "<!--\n" +
   "@name recipe的唯一名称（与 agent name 同为 valid identifier，作为 VFS 主键）\n" +
   "@version 可选版本标记（首版仅作记录，不参与合并语义）\n" +
   "@description 配方描述\n" +
@@ -1883,16 +1989,16 @@ let xdef_text_41 : String = "<!--\n" +
   ""
 
 ///|
-///文本常量 xdef_text_42
-let xdef_text_42 : String = "<available-skills x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_47
+let xdef_text_47 : String = "<available-skills x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                   xdef:bean-package=\"io.nop.ai.toolkit.model\">\n" +
   "    <skill name=\"!string\">!string</skill>\n" +
   "</available-skills>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_43
-let xdef_text_43 : String = "<call-tools-response x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_48
+let xdef_text_48 : String = "<call-tools-response x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                     xdef:body-type=\"list\" xdef:key-attr=\"id\" xdef:bean-body-prop=\"results\"\n" +
   "                     xdef:bean-package=\"io.nop.ai.toolkit.model\" xdef:name=\"AiToolCallsResponse\"\n" +
   "                      xdef:bean-body-type=\"List&lt;io.nop.ai.toolkit.model.AiToolCallResult>\">\n" +
@@ -1918,8 +2024,8 @@ let xdef_text_43 : String = "<call-tools-response x:schema=\"/nop/schema/xdef.xd
   "</call-tools-response>"
 
 ///|
-///文本常量 xdef_text_44
-let xdef_text_44 : String = "<call-tools x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_49
+let xdef_text_49 : String = "<call-tools x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "            parallel=\"boolean=true\" maxConcurrency=\"int\"\n" +
   "            xdef:name=\"AiToolCalls\" xdef:bean-package=\"io.nop.ai.toolkit.model\"\n" +
   "            xdef:body-type=\"list\" xdef:key-attr=\"id\">\n" +
@@ -1927,8 +2033,8 @@ let xdef_text_44 : String = "<call-tools x:schema=\"/nop/schema/xdef.xdef\" xmln
   "</call-tools>"
 
 ///|
-///文本常量 xdef_text_45
-let xdef_text_45 : String = "<xdef:unknown-tag x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_50
+let xdef_text_50 : String = "<xdef:unknown-tag x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                  xdef:name=\"AiToolCall\" xdef:bean-package=\"io.nop.ai.toolkit.model\"\n" +
   "                  xdef:bean-tag-prop=\"toolName\"\n" +
   "                  id=\"!int\" explanation=\"!string\" xdef:unknown-attr=\"string\" timeoutMs=\"int\">\n" +
@@ -1942,8 +2048,8 @@ let xdef_text_45 : String = "<xdef:unknown-tag x:schema=\"/nop/schema/xdef.xdef\
   "</xdef:unknown-tag>"
 
 ///|
-///文本常量 xdef_text_46
-let xdef_text_46 : String = "<tool x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_51
+let xdef_text_51 : String = "<tool x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xdef:name=\"AiToolModel\" xdef:bean-package=\"io.nop.ai.toolkit.model\"\n" +
   "      name=\"!string\" class=\"class-name\">\n" +
   "\n" +
@@ -2010,8 +2116,8 @@ let xdef_text_46 : String = "<tool x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"
   "</tool>"
 
 ///|
-///文本常量 xdef_text_47
-let xdef_text_47 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_52
+let xdef_text_52 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<api x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xdef:name=\"ApiModel\"\n" +
   "     xdef:bean-package=\"io.nop.rpc.model\" apiPackageName=\"package-name\">\n" +
@@ -2090,8 +2196,8 @@ let xdef_text_47 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</api>"
 
 ///|
-///文本常量 xdef_text_48
-let xdef_text_48 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_53
+let xdef_text_53 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "带ioc前缀的属性和子节点是相对于spring配置格式增加的扩展\n" +
@@ -2364,8 +2470,8 @@ let xdef_text_48 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</beans>"
 
 ///|
-///文本常量 xdef_text_49
-let xdef_text_49 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_54
+let xdef_text_54 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "与XState库的概念基本保持一致。为了简化设计，只支持单一状态表示，不支持并行状态和历史状态。这样状态信息可以作为一个字段存放到数据库中。\n" +
@@ -2518,8 +2624,8 @@ let xdef_text_49 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_50
-let xdef_text_50 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_55
+let xdef_text_55 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   "  每个业务模型(bizModel)必须关联一个对象模型(objMeta)。BizModel作为后端模型，只返回json, 不允许输出文本， 不包含具体界面实现\n" +
@@ -2638,8 +2744,8 @@ let xdef_text_50 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</biz>"
 
 ///|
-///文本常量 xdef_text_51
-let xdef_text_51 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_56
+let xdef_text_56 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<config xdef:bean-package=\"io.nop.config.model\" x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "        xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
@@ -2663,8 +2769,8 @@ let xdef_text_51 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</config>"
 
 ///|
-///文本常量 xdef_text_52
-let xdef_text_52 : String = "<convert x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_57
+let xdef_text_57 : String = "<convert x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "         xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "         xdef:name=\"ConvertConfig\" xdef:bean-package=\"io.nop.converter.config\">\n" +
   "\n" +
@@ -2681,8 +2787,8 @@ let xdef_text_52 : String = "<convert x:schema=\"/nop/schema/xdef.xdef\" xmlns:x
   "</convert>"
 
 ///|
-///文本常量 xdef_text_53
-let xdef_text_53 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_58
+let xdef_text_58 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<!--\n" +
   "    凭证类型元模型定义。用于校验和编辑器支持。\n" +
   "\n" +
@@ -2727,8 +2833,8 @@ let xdef_text_53 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_54
-let xdef_text_54 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_59
+let xdef_text_59 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "用于描述系统内置的数据权限规则\n" +
@@ -2777,8 +2883,8 @@ let xdef_text_54 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</data-auth>"
 
 ///|
-///文本常量 xdef_text_55
-let xdef_text_55 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_60
+let xdef_text_60 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "数据库迁移元模型定义（Database Migration Meta-Model Definition）\n" +
@@ -3463,30 +3569,6 @@ let xdef_text_55 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "            <implementation>xpl</implementation>\n" +
   "        </customChange>\n" +
   "\n" +
-  "        <!--\n" +
-  "        脚本变更（WI23）：一等可编程变更类型，XPL 动作（无 lang 选择器——body 即 xpl，\n" +
-  "        多语言由 xpl 内部 c:script 组合承载（子节点模板形态），2026-12-27 用户裁定）。\n" +
-  "        <body> 正向体（与 SqlChange/EqlChange 同约定）；<compensate> 可选配对反向体\n" +
-  "        （声明可逆：回滚=执行 compensate；缺省=参与不可逆判定）。\n" +
-  "        body/compensate 为 xpl 域（装载期编译，fail-early）；plan/preview 报告编译产物的\n" +
-  "        sourceLocation（指回 migration.xml 出处，WI23 P3 方案 C），不重复记录脚本全文。\n" +
-  "        作者契约三条（引擎不可验证，由评审/威胁模型承载）：\n" +
-  "        1. dryRun=\"execute\" 时脚本必须只读：isDryRun=true 注入的执行不得产生\n" +
-  "           不可撤回副作用（design 04 零写入不变量的唯一显式 carve-out）。\n" +
-  "        2. <compensate> 必须是 <body> 的语义反向操作；补偿正确性是作者契约。\n" +
-  "        3. <compensate> 只允许在一处定义：inline 或顶层 rollback 变更集反向 script，\n" +
-  "           双定义由 planner 类型化拒绝。\n" +
-  "        @dryRun dry-run 执行策略，缺省 skip：skip= dry-run 下不执行（plan 可报告）；\n" +
-  "          execute= dry-run 下执行并注入 isDryRun=true\n" +
-  "        -->\n" +
-  "        <script xdef:name=\"ScriptChange\"\n" +
-  "                     xdef:bean-extends-type=\"io.nop.db.migration.model.DbChangeModel\"\n" +
-  "                      id=\"!string\"\n" +
-  "                dryRun=\"enum:io.nop.db.migration.ScriptDryRun\">\n" +
-  "            <body>xpl</body>\n" +
-  "            <compensate>xpl</compensate>\n" +
-  "        </script>\n" +
-  "\n" +
   "        <!-- v1 别名：custom 等价于 customChange，只允许 legacy 兼容档 -->\n" +
   "        <custom xdef:ref=\"CustomChange\" xdef:deprecated=\"true\"/>\n" +
   "\n" +
@@ -3532,7 +3614,6 @@ let xdef_text_55 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "                <delete xdef:ref=\"DeleteDataChange\"/>\n" +
   "                <customChange xdef:ref=\"CustomChange\"/>\n" +
   "                <custom xdef:ref=\"CustomChange\" xdef:deprecated=\"true\"/>\n" +
-  "                <script xdef:ref=\"ScriptChange\"/>\n" +
   "                <eql xdef:ref=\"EqlChange\"/>\n" +
   "            </changes>\n" +
   "        </dbTypeFilter>\n" +
@@ -3575,7 +3656,6 @@ let xdef_text_55 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "            <sql xdef:ref=\"SqlChange\"/>\n" +
   "            <customChange xdef:ref=\"CustomChange\"/>\n" +
   "            <custom xdef:ref=\"CustomChange\" xdef:deprecated=\"true\"/>\n" +
-  "            <script xdef:ref=\"ScriptChange\"/>\n" +
   "            <dbTypeFilter xdef:ref=\"DbTypeFilterChange\"/>\n" +
   "            <eql xdef:ref=\"EqlChange\"/>\n" +
   "        </changes>\n" +
@@ -3605,8 +3685,8 @@ let xdef_text_55 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_56
-let xdef_text_56 : String = "<!--\n" +
+///文本常量 xdef_text_61
+let xdef_text_61 : String = "<!--\n" +
   "@tableNamePattern 查找数据库中所有表名满足模式要求的表，例如nop_%会匹配nop_auth_user等表。\n" +
   "@exportAllTables 如果设置为true，则导出所有满足tableNamePattern的表。否则以tables配置的表为准，只导出指定的表\n" +
   "@exportFormats 导出文件格式，可以是csv, csv.gz, sql和xlsx\n" +
@@ -3665,8 +3745,8 @@ let xdef_text_56 : String = "<!--\n" +
   ""
 
 ///|
-///文本常量 xdef_text_57
-let xdef_text_57 : String = "<!--\n" +
+///文本常量 xdef_text_62
+let xdef_text_62 : String = "<!--\n" +
   "@importAllTables 导入inputDir目录下的所有表\n" +
   "@checkKeyFields 导入时是否根据keyFields设置检查记录是否已存在。如果存在，则可以选择更新或者忽略\n" +
   "-->\n" +
@@ -3723,8 +3803,8 @@ let xdef_text_57 : String = "<!--\n" +
   "</import-db>"
 
 ///|
-///文本常量 xdef_text_58
-let xdef_text_58 : String = "<jdbc-connection x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_63
+let xdef_text_63 : String = "<jdbc-connection x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 username=\"string\" password=\"string\"\n" +
   "                 dialect=\"string\" catalog=\"string\"  maxConnections=\"int\"\n" +
   "                 xdef:name=\"JdbcConnectionConfig\" xdef:bean-package=\"io.nop.batch.exp.config\"\n" +
@@ -3734,8 +3814,8 @@ let xdef_text_58 : String = "<jdbc-connection x:schema=\"/nop/schema/xdef.xdef\"
   "</jdbc-connection>"
 
 ///|
-///文本常量 xdef_text_59
-let xdef_text_59 : String = "<!--\n" +
+///文本常量 xdef_text_64
+let xdef_text_64 : String = "<!--\n" +
   "@ignore 如果设置为true，则该字段不会参与导出导出处理\n" +
   "-->\n" +
   "<field x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
@@ -3747,8 +3827,8 @@ let xdef_text_59 : String = "<!--\n" +
   "</field>"
 
 ///|
-///文本常量 xdef_text_60
-let xdef_text_60 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_65
+let xdef_text_65 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@editorType [编辑器类型] 比如flow-builder对应于类似钉钉的审批流编辑\n" +
@@ -3825,8 +3905,8 @@ let xdef_text_60 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</designer>"
 
 ///|
-///文本常量 xdef_text_61
-let xdef_text_61 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_66
+let xdef_text_66 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   " 当public=false时，不会将errorCode和description直接返回给用户层，而是转换为returnAs对应的错误消息。缺省情况下returnAs为global.err_fail\n" +
@@ -3847,8 +3927,8 @@ let xdef_text_61 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</errors>"
 
 ///|
-///文本常量 xdef_text_62
-let xdef_text_62 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_67
+let xdef_text_67 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<anchor xdef:bean-class=\"io.nop.core.model.table.CellAnchor\"\n" +
   "        row1=\"!int=0\" col1=\"!int=0\" rowDelta=\"!int=1\" colDelta=\"!int=1\"\n" +
@@ -3857,8 +3937,8 @@ let xdef_text_62 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "/>"
 
 ///|
-///文本常量 xdef_text_63
-let xdef_text_63 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_68
+let xdef_text_68 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "Enhanced Chart Metamodel Definition\n" +
@@ -4469,8 +4549,8 @@ let xdef_text_63 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_64
-let xdef_text_64 : String = "<table x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_69
+let xdef_text_69 : String = "<table x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"ExcelTable\" xdef:bean-package=\"io.nop.excel.model\" xmlns:qr=\"qr\" xdef:check-ns=\"qr\"\n" +
   "       xdef:bean-extends-type=\"io.nop.core.model.table.impl.AbstractTable&lt;io.nop.excel.model.ExcelRow>\"\n" +
   ">\n" +
@@ -4595,15 +4675,15 @@ let xdef_text_64 : String = "<table x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   "</table>"
 
 ///|
-///文本常量 xdef_text_65
-let xdef_text_65 : String = "<font x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_70
+let xdef_text_70 : String = "<font x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "      xdef:ref=\"../office/font.xdef\"\n" +
   "      xdef:name=\"ExcelFont\" xdef:bean-package=\"io.nop.excel.model\"/>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_66
-let xdef_text_66 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_71
+let xdef_text_71 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   "导入不涉及到展现控制，仅仅需要考虑后台处理逻辑，因此比导出设计要简单的多。导入策略与导出策略可以共享objMeta上的信息。\n" +
@@ -4752,15 +4832,15 @@ let xdef_text_66 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</imp>"
 
 ///|
-///文本常量 xdef_text_67
-let xdef_text_67 : String = "<pageMargins x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_72
+let xdef_text_72 : String = "<pageMargins x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "             xdef:name=\"ExcelPageMargins\" xdef:bean-package=\"io.nop.excel.model\"\n" +
   "             top=\"double\" bottom=\"double\" left=\"double\" right=\"double\" header=\"double\" footer=\"double\"/>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_68
-let xdef_text_68 : String = "<!--\n" +
+///文本常量 xdef_text_73
+let xdef_text_73 : String = "<!--\n" +
   "            @scale 放大百分比\n" +
   "            @paperSize 为ooxml中定义的标准页面大小。如果设置了paperWidth和paperHeight时，以这两个值为准\n" +
   "            @paperWidth 单位为pt\n" +
@@ -4802,8 +4882,8 @@ let xdef_text_68 : String = "<!--\n" +
   "</pageSetup>"
 
 ///|
-///文本常量 xdef_text_69
-let xdef_text_69 : String = "<!--\n" +
+///文本常量 xdef_text_74
+let xdef_text_74 : String = "<!--\n" +
   "    Excel 工作表保护配置\n" +
   "    启用后，结合单元格的 locked 属性实现编辑控制\n" +
   "\n" +
@@ -4850,8 +4930,8 @@ let xdef_text_69 : String = "<!--\n" +
   "</sheetProtection>"
 
 ///|
-///文本常量 xdef_text_70
-let xdef_text_70 : String = "<!--\n" +
+///文本常量 xdef_text_75
+let xdef_text_75 : String = "<!--\n" +
   "@rotate 文本旋转角度（ECMA-376 textRotation 语义）：1-90 表示逆时针旋转 value 度（90=自下而上）；91-180 表示顺时针旋转 (value-90) 度（180=自上而下）；255 表示垂直文本（每个字母正常方向，文本行垂直排列）。渲染裁定见 ai-dev/design/nop-report/pdf-pagination.md D12。\n" +
   "       -->\n" +
   "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
@@ -4881,8 +4961,8 @@ let xdef_text_70 : String = "<!--\n" +
   ""
 
 ///|
-///文本常量 xdef_text_71
-let xdef_text_71 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_76
+let xdef_text_76 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "ooxml的文档参考 http://officeopenxml.com/SSstyles.php\n" +
@@ -5090,8 +5170,8 @@ let xdef_text_71 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</workbook>"
 
 ///|
-///文本常量 xdef_text_72
-let xdef_text_72 : String = "<gateway x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_77
+let xdef_text_77 : String = "<gateway x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "         xdef:bean-package=\"io.nop.gateway.model\" xdef:name=\"GatewayModel\">\n" +
   "\n" +
   "    <routes xdef:body-type=\"list\" xdef:key-attr=\"id\">\n" +
@@ -5213,8 +5293,8 @@ let xdef_text_72 : String = "<gateway x:schema=\"/nop/schema/xdef.xdef\" xmlns:x
   "</gateway>"
 
 ///|
-///文本常量 xdef_text_73
-let xdef_text_73 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_78
+let xdef_text_78 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<class x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"ClassMetaModel\" xdef:bean-package=\"io.nop.core.model.lang\"\n" +
@@ -5243,8 +5323,8 @@ let xdef_text_73 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</class>"
 
 ///|
-///文本常量 xdef_text_74
-let xdef_text_74 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_79
+let xdef_text_79 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<unit x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "      xdef:name=\"CompilationUnitModel\" xdef:bean-package=\"io.nop.core.model.lang\">\n" +
@@ -5263,8 +5343,8 @@ let xdef_text_74 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</unit>"
 
 ///|
-///文本常量 xdef_text_75
-let xdef_text_75 : String = "<method x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_80
+let xdef_text_80 : String = "<method x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "        xdef:name=\"MethodMetaModel\" xdef:bean-package=\"io.nop.core.model.lang\"\n" +
   "        id=\"!var-name=@attr:name\" name=\"!var-name\" displayName=\"string\"\n" +
   "        returnType=\"generic-type\">\n" +
@@ -5280,8 +5360,8 @@ let xdef_text_75 : String = "<method x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=
   "</method>"
 
 ///|
-///文本常量 xdef_text_76
-let xdef_text_76 : String = "<message x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_81
+let xdef_text_81 : String = "<message x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "\n" +
   "    <field name=\"!string\" displayName=\"string\"\n" +
   "           offset=\"int\" absOffset=\"int\" xdef:unique-attr=\"name\">\n" +
@@ -5291,16 +5371,16 @@ let xdef_text_76 : String = "<message x:schema=\"/nop/schema/xdef.xdef\" xmlns:x
   "</message>"
 
 ///|
-///文本常量 xdef_text_77
-let xdef_text_77 : String = "<borderStyle x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_82
+let xdef_text_82 : String = "<borderStyle x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "             xdef:name=\"OfficeBorderStyle\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "             type=\"enum:io.nop.office.model.constants.OfficeLineStyle\"\n" +
   "             weight=\"!int=0\" color=\"string\"/>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_78
-let xdef_text_78 : String = "<doc x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_83
+let xdef_text_83 : String = "<doc x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "     xdef:bean-package=\"io.nop.office.doc.model\" xdef:check-ns=\"qr\"\n" +
   "     xdef:name=\"OfficeDocModel\" width=\"!double\" height=\"!double\" background=\"string\">\n" +
   "\n" +
@@ -5512,8 +5592,8 @@ let xdef_text_78 : String = "<doc x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/
   ""
 
 ///|
-///文本常量 xdef_text_79
-let xdef_text_79 : String = "<font x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_84
+let xdef_text_84 : String = "<font x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "      xdef:name=\"OfficeFont\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "      fontSize=\"float\" charSet=\"int\"\n" +
   "      fontName=\"string\" fontFamily=\"string\" fontColor=\"string\"\n" +
@@ -5523,8 +5603,8 @@ let xdef_text_79 : String = "<font x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"
   ""
 
 ///|
-///文本常量 xdef_text_80
-let xdef_text_80 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_85
+let xdef_text_85 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"WordCellStyle\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "       id=\"string\" name=\"string\" type=\"string\" basedOn=\"string\" default=\"!boolean=false\" backgroundColor=\"string\"\n" +
   "       verticalAlign=\"enum:io.nop.office.model.constants.OfficeVerticalAlignment\">\n" +
@@ -5537,16 +5617,16 @@ let xdef_text_80 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   ""
 
 ///|
-///文本常量 xdef_text_81
-let xdef_text_81 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_86
+let xdef_text_86 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"WordListStyle\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "       id=\"string\" name=\"string\" type=\"string\" basedOn=\"string\" default=\"!boolean=false\"\n" +
   "       numFmt=\"string\" lvlText=\"string\" start=\"!int=1\" level=\"!int=0\" indent=\"double-pt\"/>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_82
-let xdef_text_82 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_87
+let xdef_text_87 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"WordParagraphStyle\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "       id=\"string\" name=\"string\" type=\"string\" basedOn=\"string\" default=\"!boolean=false\"\n" +
   "       titleLevel=\"int\"\n" +
@@ -5556,8 +5636,8 @@ let xdef_text_82 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   ""
 
 ///|
-///文本常量 xdef_text_83
-let xdef_text_83 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_88
+let xdef_text_88 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"WordRunStyle\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "       id=\"string\" name=\"string\" type=\"string\" basedOn=\"string\" default=\"!boolean=false\" highlightColor=\"string\">\n" +
   "    <font xdef:ref=\"font.xdef\"/>\n" +
@@ -5565,8 +5645,8 @@ let xdef_text_83 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   ""
 
 ///|
-///文本常量 xdef_text_84
-let xdef_text_84 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_89
+let xdef_text_89 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"WordTableStyle\" xdef:bean-package=\"io.nop.office.model\"\n" +
   "       id=\"string\" name=\"string\" type=\"string\" basedOn=\"string\" default=\"!boolean=false\" width=\"double-pt\"\n" +
   "       align=\"enum:io.nop.office.model.constants.OfficeHorizontalAlignment\">\n" +
@@ -5575,8 +5655,8 @@ let xdef_text_84 : String = "<style x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   ""
 
 ///|
-///文本常量 xdef_text_85
-let xdef_text_85 : String = "<table x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_90
+let xdef_text_90 : String = "<table x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"WordTable\" xdef:bean-package=\"io.nop.office.doc.model\"\n" +
   "       xdef:bean-extends-type=\"io.nop.core.model.table.impl.AbstractTable&lt;io.nop.office.doc.model.WordTableRow&gt;\"\n" +
   "       id=\"string\" styleId=\"string\">\n" +
@@ -5634,8 +5714,8 @@ let xdef_text_85 : String = "<table x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   ""
 
 ///|
-///文本常量 xdef_text_86
-let xdef_text_86 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_91
+let xdef_text_91 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@maxStringSize 字符串参数长度超过此长度值之后需要被当作clob看待，采用clob相关的方法去设置\n" +
@@ -5974,8 +6054,8 @@ let xdef_text_86 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_87
-let xdef_text_87 : String = "<dict name=\"string\" label=\"!string\" valueType=\"string\"\n" +
+///文本常量 xdef_text_92
+let xdef_text_92 : String = "<dict name=\"string\" label=\"!string\" valueType=\"string\"\n" +
   "      locale=\"string\" static=\"!boolean=false\" tagSet=\"csv-set\"\n" +
   "      deprecated=\"!boolean=false\" internal=\"!boolean=false\" normalized=\"!boolean=false\"\n" +
   "      xdef:bean-class=\"io.nop.api.core.beans.DictBean\"\n" +
@@ -5991,8 +6071,8 @@ let xdef_text_87 : String = "<dict name=\"string\" label=\"!string\" valueType=\
   ""
 
 ///|
-///文本常量 xdef_text_88
-let xdef_text_88 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_93
+let xdef_text_93 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   " @name [实体名] 实体的名称，一般情况下与类名相同\n" +
@@ -6223,8 +6303,8 @@ let xdef_text_88 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</entity>"
 
 ///|
-///文本常量 xdef_text_89
-let xdef_text_89 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_94
+let xdef_text_94 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "-->\n" +
@@ -6259,8 +6339,8 @@ let xdef_text_89 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</interceptor>"
 
 ///|
-///文本常量 xdef_text_90
-let xdef_text_90 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_95
+let xdef_text_95 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "-->\n" +
@@ -6303,8 +6383,8 @@ let xdef_text_90 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</orm>"
 
 ///|
-///文本常量 xdef_text_91
-let xdef_text_91 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_96
+let xdef_text_96 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<sql-lib xdef:default-extends=\"/nop/core/defaults/default.sql-lib.xml\"\n" +
   "         xdef:name=\"SqlLibModel\" xdef:bean-package=\"io.nop.orm.sql_lib\"\n" +
@@ -6412,8 +6492,8 @@ let xdef_text_91 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</sql-lib>"
 
 ///|
-///文本常量 xdef_text_92
-let xdef_text_92 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_97
+let xdef_text_97 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<view-entity x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "             name=\"!class-name\" className=\"class-name\" displayName=\"string\" tagSet=\"csv-set\"\n" +
@@ -6448,8 +6528,8 @@ let xdef_text_92 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_93
-let xdef_text_93 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_98
+let xdef_text_98 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<filter xdef:bean-class=\"io.nop.api.core.beans.TreeBean\" xdef:ref=\"FilterCondition\"\n" +
   "        x:schema=\"/nop/schema/xdef.xdef\"\n" +
@@ -6643,8 +6723,8 @@ let xdef_text_93 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</filter>"
 
 ///|
-///文本常量 xdef_text_94
-let xdef_text_94 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_99
+let xdef_text_99 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<group-by xdef:body-type=\"list\" xdef:key-attr=\"name\"\n" +
   "          x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
@@ -6653,8 +6733,8 @@ let xdef_text_94 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</group-by>"
 
 ///|
-///文本常量 xdef_text_95
-let xdef_text_95 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_100
+let xdef_text_100 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<order-by xdef:body-type=\"list\" xdef:key-attr=\"name\"\n" +
   "          x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
@@ -6664,8 +6744,8 @@ let xdef_text_95 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</order-by>"
 
 ///|
-///文本常量 xdef_text_96
-let xdef_text_96 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_101
+let xdef_text_101 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<query x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "       xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
@@ -6683,8 +6763,8 @@ let xdef_text_96 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</query>"
 
 ///|
-///文本常量 xdef_text_97
-let xdef_text_97 : String = "<codec x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_102
+let xdef_text_102 : String = "<codec x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "       xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "       xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xdef:name=\"PacketCodecModel\" xdef:bean-package=\"io.nop.record.model\"\n" +
@@ -6698,8 +6778,8 @@ let xdef_text_97 : String = "<codec x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "</codec>"
 
 ///|
-///文本常量 xdef_text_98
-let xdef_text_98 : String = "<definitions x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_103
+let xdef_text_103 : String = "<definitions x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "             xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "             xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "             xdef:name=\"RecordDefinitions\" xdef:bean-package=\"io.nop.record.model\"\n" +
@@ -6722,8 +6802,8 @@ let xdef_text_98 : String = "<definitions x:schema=\"/nop/schema/xdef.xdef\"\n" 
   "</definitions>"
 
 ///|
-///文本常量 xdef_text_99
-let xdef_text_99 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_104
+let xdef_text_104 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "定长记录的定义\n" +
@@ -6776,8 +6856,8 @@ let xdef_text_99 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</field>"
 
 ///|
-///文本常量 xdef_text_100
-let xdef_text_100 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_105
+let xdef_text_105 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   " 定长记录文件的描述\n" +
@@ -6856,8 +6936,8 @@ let xdef_text_100 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</file>"
 
 ///|
-///文本常量 xdef_text_101
-let xdef_text_101 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_106
+let xdef_text_106 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   " 数据对象属性映射规则\n" +
@@ -6960,8 +7040,8 @@ let xdef_text_101 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</mapping>"
 
 ///|
-///文本常量 xdef_text_102
-let xdef_text_102 : String = "<definitions x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_107
+let xdef_text_107 : String = "<definitions x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "             xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "             xmlns:xdef=\"/nop/schema/xdef.xdef\" default=\"var-name\"\n" +
   "             xdef:name=\"RecordMappingDefinitions\" xdef:bean-package=\"io.nop.record_mapping.model\">\n" +
@@ -6971,8 +7051,8 @@ let xdef_text_102 : String = "<definitions x:schema=\"/nop/schema/xdef.xdef\"\n"
   "</definitions>"
 
 ///|
-///文本常量 xdef_text_103
-let xdef_text_103 : String = "<!--\n" +
+///文本常量 xdef_text_108
+let xdef_text_108 : String = "<!--\n" +
   "@typeRef 引用types段中定义的类型\n" +
   "@tagsCodec 类似ISO8583协议，支持先输出一个bitmap标记哪些字段需要写出，然后根据tagIndex过滤只写出部分字段\n" +
   "@asMap 表示解析得到Map结构。要求fields中必须包含且只包含两个字段key和value，repeatKind不允许为空。\n" +
@@ -7021,8 +7101,8 @@ let xdef_text_103 : String = "<!--\n" +
   "</object>"
 
 ///|
-///文本常量 xdef_text_104
-let xdef_text_104 : String = "<param x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_109
+let xdef_text_109 : String = "<param x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "       xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "       xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       name=\"!string\" displayName=\"string\" type=\"!generic-type\" mandatory=\"!boolean=false\"\n" +
@@ -7033,8 +7113,8 @@ let xdef_text_104 : String = "<param x:schema=\"/nop/schema/xdef.xdef\"\n" +
   ""
 
 ///|
-///文本常量 xdef_text_105
-let xdef_text_105 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_110
+let xdef_text_110 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "定长记录的定义\n" +
@@ -7099,8 +7179,8 @@ let xdef_text_105 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</field>"
 
 ///|
-///文本常量 xdef_text_106
-let xdef_text_106 : String = "<!-- 动态生成消息对象，可用于动态测试 -->\n" +
+///文本常量 xdef_text_111
+let xdef_text_111 : String = "<!-- 动态生成消息对象，可用于动态测试 -->\n" +
   "<record x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "        xdef:name=\"RecordTemplateModel\" xdef:bean-package=\"io.nop.record.model\">\n" +
   "\n" +
@@ -7119,8 +7199,8 @@ let xdef_text_106 : String = "<!-- 动态生成消息对象，可用于动态测
   "</record>"
 
 ///|
-///文本常量 xdef_text_107
-let xdef_text_107 : String = "<model name=\"!xml-name\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_112
+let xdef_text_112 : String = "<model name=\"!xml-name\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "       xmlns:xdef=\"/nop/schema/xdef.xdef\" xdefPath=\"v-path\">\n" +
   "\n" +
   "    <!--\n" +
@@ -7153,8 +7233,8 @@ let xdef_text_107 : String = "<model name=\"!xml-name\" x:schema=\"/nop/schema/x
   "</model>"
 
 ///|
-///文本常量 xdef_text_108
-let xdef_text_108 : String = "<registry x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_113
+let xdef_text_113 : String = "<registry x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "\n" +
   "    <models xdef:body-type=\"list\" xdef:key-attr=\"name\">\n" +
   "        <model name=\"!xml-name\" xdef:ref=\"register-model.xdef\"/>\n" +
@@ -7164,8 +7244,8 @@ let xdef_text_108 : String = "<registry x:schema=\"/nop/schema/xdef.xdef\" xmlns
   ""
 
 ///|
-///文本常量 xdef_text_109
-let xdef_text_109 : String = "<rule displayName=\"string\" ruleName=\"string\" ruleVersion=\"long\" traceVars=\"csv-set\" x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_114
+let xdef_text_114 : String = "<rule displayName=\"string\" ruleName=\"string\" ruleVersion=\"long\" traceVars=\"csv-set\" x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "      xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xdef:name=\"RuleModel\" xdef:model-name-prop=\"ruleName\" xdef:model-version-prop=\"ruleVersion\"\n" +
   "      xmlns:xdef=\"/nop/schema/xdef.xdef\" xdef:bean-package=\"io.nop.rule.core.model\">\n" +
@@ -7233,8 +7313,8 @@ let xdef_text_109 : String = "<rule displayName=\"string\" ruleName=\"string\" r
   "</rule>"
 
 ///|
-///文本常量 xdef_text_110
-let xdef_text_110 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_115
+let xdef_text_115 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@skipWhenNoAuth 当没有访问权限时是否自动跳过此字段，不返回到前台\n" +
@@ -7245,8 +7325,8 @@ let xdef_text_110 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "      roles=\"csv-set\" permissions=\"multi-csv-set\" publicAccess=\"!boolean=false\" skipWhenNoAuth=\"boolean\"/>"
 
 ///|
-///文本常量 xdef_text_111
-let xdef_text_111 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_116
+let xdef_text_116 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@typeValue 作为union的选项时，用于区分具体的子类型\n" +
@@ -7433,8 +7513,8 @@ let xdef_text_111 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_112
-let xdef_text_112 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_117
+let xdef_text_117 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "schema节点的基类\n" +
@@ -7460,8 +7540,8 @@ let xdef_text_112 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</schema>"
 
 ///|
-///文本常量 xdef_text_113
-let xdef_text_113 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_118
+let xdef_text_118 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   " schema包含如下几种情况：1. 简单数据类型 2. Map（命名属性集合） 3. List（顺序结构，重复结构） 4. Union（switch选择结构）\n" +
@@ -7614,8 +7694,8 @@ let xdef_text_113 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_114
-let xdef_text_114 : String = "<var name=\"!var-name\" displayName=\"string\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_119
+let xdef_text_119 : String = "<var name=\"!var-name\" displayName=\"string\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "     xmlns:xdef=\"/nop/schema/xdef.xdef\" xdef:bean-package=\"io.nop.xlang.xmeta\" xdef:name=\"ObjVarDefineModel\"\n" +
   "     type=\"generic-type\">\n" +
   "    <description>string</description>\n" +
@@ -7624,8 +7704,8 @@ let xdef_text_114 : String = "<var name=\"!var-name\" displayName=\"string\" x:s
   "</var>"
 
 ///|
-///文本常量 xdef_text_115
-let xdef_text_115 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_120
+let xdef_text_120 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<site id=\"!string\" displayName=\"string\" configVersion=\"string\" supportDebug=\"!boolean=false\"\n" +
   "      xdef:name=\"SiteMapBean\" xdef:bean-package=\"io.nop.auth.api.messages\" x:schema=\"/nop/schema/xdef.xdef\"\n" +
@@ -7662,8 +7742,8 @@ let xdef_text_115 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_116
-let xdef_text_116 : String = "<!--\n" +
+///文本常量 xdef_text_121
+let xdef_text_121 : String = "<!--\n" +
   "1. 所有模式序列必须以.begin()开始；\n" +
   "2. 模式序列不能以.notFollowedBy()结束；\n" +
   "3. “not”类型的模式不能被optional所修饰；\n" +
@@ -7719,15 +7799,15 @@ let xdef_text_116 : String = "<!--\n" +
   "</pattern>"
 
 ///|
-///文本常量 xdef_text_117
-let xdef_text_117 : String = "<resource-spec x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_122
+let xdef_text_122 : String = "<resource-spec x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "               cpuCores=\"decimal\" taskHeapMemory=\"decimal\" taskOffHeapMemory=\"decimal\" managedMemory=\"decimal\">\n" +
   "    <extend-resource name=\"!string\" xdef:unique-attr=\"name\" value=\"decimal\"/>\n" +
   "</resource-spec>"
 
 ///|
-///文本常量 xdef_text_118
-let xdef_text_118 : String = "<!--\n" +
+///文本常量 xdef_text_123
+let xdef_text_123 : String = "<!--\n" +
   "nop-stream 声明式流处理模型定义。\n" +
   "\n" +
   "StreamModel 是 nop-stream 的 canonical 模型，可由三种入口合成：\n" +
@@ -8088,8 +8168,8 @@ let xdef_text_118 : String = "<!--\n" +
   ""
 
 ///|
-///文本常量 xdef_text_119
-let xdef_text_119 : String = "<table-validator x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_124
+let xdef_text_124 : String = "<table-validator x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "                 xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "                 xdef:name=\"TableValidatorModel\">\n" +
@@ -8144,8 +8224,8 @@ let xdef_text_119 : String = "<table-validator x:schema=\"/nop/schema/xdef.xdef\
   ""
 
 ///|
-///文本常量 xdef_text_120
-let xdef_text_120 : String = "<!--\n" +
+///文本常量 xdef_text_125
+let xdef_text_125 : String = "<!--\n" +
   "@concurrency 并行执行chunk循环的线程数。设置executor时chunk任务提交到该线程池执行；未设置executor时兜底提交到平台共享cached线程池执行（池宽上界由配置项nop.commons.concurrent.cached-pool.maxPoolSize控制，缺省200，达界提交报错nop.err.commons.concurrent.cached-pool-saturated），并非串行执行。concurrency与fetchThreadCount超过配置项nop.batch.max-concurrency-cap（缺省200）时任务装配期报错（nop.err.batch.concurrency-exceeds-cap）\n" +
   "@retryOneByOne 重试的时候是否逐个重试，还是一整批重试\n" +
   "@singleMode表示批量读取数据，然后逐条处理、消费，而不是批量消费。\n" +
@@ -8362,8 +8442,8 @@ let xdef_text_120 : String = "<!--\n" +
   "</batch>"
 
 ///|
-///文本常量 xdef_text_121
-let xdef_text_121 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_126
+let xdef_text_126 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   "支持异步执行的轻量化任务引擎。持久化状态为可选特性，如果在步骤上配置了saveState，则可以从任意步骤中断并恢复执行。\n" +
@@ -8674,8 +8754,8 @@ let xdef_text_121 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</task>"
 
 ///|
-///文本常量 xdef_text_122
-let xdef_text_122 : String = "<!--\n" +
+///文本常量 xdef_text_127
+let xdef_text_127 : String = "<!--\n" +
   "@severity 值越大严重性越高\n" +
   "@fatalSeverity 当exception的severity大于等于fatalSeverity的时候会立刻中断，抛出异常。否则会收集所有异常信息，最后统一抛出\n" +
   "@checkLibPath 在condition段以及check段中可以使用的判断标签\n" +
@@ -8706,8 +8786,8 @@ let xdef_text_122 : String = "<!--\n" +
   "</validator>"
 
 ///|
-///文本常量 xdef_text_123
-let xdef_text_123 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_128
+let xdef_text_128 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   "@selection 是否允许用户在actors范围内选择，是单选还是多选。缺省情况下所有配置的actor都会被自动选择\n" +
@@ -8755,8 +8835,8 @@ let xdef_text_123 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "</assignment>"
 
 ///|
-///文本常量 xdef_text_124
-let xdef_text_124 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_129
+let xdef_text_129 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "\n" +
   "<!--\n" +
   "  @allowStepLoop 是否允许步骤之间构成循环（除了backLink连接之外）。为了支持回退操作，需要所有步骤节点构成有向无环图。\n" +
@@ -9058,8 +9138,8 @@ let xdef_text_124 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_125
-let xdef_text_125 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_130
+let xdef_text_130 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "xdef自身的元模型定义。通过此文件实现对xdef的自举定义，即使用xdef来定义xdef本身。\n" +
@@ -9227,8 +9307,8 @@ let xdef_text_125 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</xdef-meta:unknown-tag>"
 
 ///|
-///文本常量 xdef_text_126
-let xdef_text_126 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_131
+let xdef_text_131 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "x名字空间下的所有属性和子节点都只在合并过程中存在。合并过程完成之后，x名字空间下的所有内容将被删除。因此，xtend合并过程\n" +
@@ -9312,13 +9392,13 @@ let xdef_text_126 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</xdef:unknown-tag>"
 
 ///|
-///文本常量 xdef_text_127
-let xdef_text_127 : String = "<xdef:unknown-tag xdef:default-override=\"merge\"\n" +
+///文本常量 xdef_text_132
+let xdef_text_132 : String = "<xdef:unknown-tag xdef:default-override=\"merge\"\n" +
   "                  x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">xjson</xdef:unknown-tag>"
 
 ///|
-///文本常量 xdef_text_128
-let xdef_text_128 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_133
+let xdef_text_133 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "  一个标签库可以看作一个服务实例。一个java服务接口可以自动转换为标签库，而标签库也可以自动生成java接口。\n" +
@@ -9432,8 +9512,8 @@ let xdef_text_128 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</lib>"
 
 ///|
-///文本常量 xdef_text_129
-let xdef_text_129 : String = "<!--\n" +
+///文本常量 xdef_text_134
+let xdef_text_134 : String = "<!--\n" +
   "在xmeta.xdef的基础上增加了一些扩展字段。明确校验这些扩展字段\n" +
   "-->\n" +
   "<meta xdef:base=\"xmeta.xdef\" x:extends=\"xmeta.xdef\" xdef:check-ns=\"gen,ui,orm,graphql\"\n" +
@@ -9448,8 +9528,8 @@ let xdef_text_129 : String = "<!--\n" +
   "</meta>"
 
 ///|
-///文本常量 xdef_text_130
-let xdef_text_130 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_135
+let xdef_text_135 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@biz:allowGetDeleted\n" +
@@ -9515,16 +9595,16 @@ let xdef_text_130 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xdef_text_131
-let xdef_text_131 : String = "<!-- 通用的xml格式 -->\n" +
+///文本常量 xdef_text_136
+let xdef_text_136 : String = "<!-- 通用的xml格式 -->\n" +
   "\n" +
   "<_ x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "   xdef:value=\"xml\" xdef:unknown-attr=\"string\">\n" +
   "</_>"
 
 ///|
-///文本常量 xdef_text_132
-let xdef_text_132 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_137
+let xdef_text_137 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<xdef:unknown-tag x:schema=\"/nop/schema/xdef.xdef\" xdef:ref=\"XplNode\"\n" +
   "                  xdef:unknown-attr=\"any\" xdef:check-ns=\"xpl\"\n" +
@@ -9628,8 +9708,8 @@ let xdef_text_132 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</xdef:unknown-tag>"
 
 ///|
-///文本常量 xdef_text_133
-let xdef_text_133 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_138
+let xdef_text_138 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "类似xslt的tree转换规则定义\n" +
@@ -9724,8 +9804,8 @@ let xdef_text_133 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</transform>"
 
 ///|
-///文本常量 xdef_text_134
-let xdef_text_134 : String = "<!--\n" +
+///文本常量 xdef_text_139
+let xdef_text_139 : String = "<!--\n" +
   "@className 外层 CSS 类名\n" +
   "@btnClassName 按钮 CSS 类名\n" +
   "@menuClassName 下拉菜单 CSS 类名\n" +
@@ -9755,8 +9835,8 @@ let xdef_text_134 : String = "<!--\n" +
   "</actionGroup>"
 
 ///|
-///文本常量 xdef_text_135
-let xdef_text_135 : String = "<!--\n" +
+///文本常量 xdef_text_140
+let xdef_text_140 : String = "<!--\n" +
   "@onClick 点击事件的响应函数，内容为js代码。上下文中存在props变量\n" +
   "@link actionType=link时起作用。用来指定跳转地址，跟 url 不同的是，这是单页跳转方式，不会渲染浏览器，请指定平台内页面地址。可用 \u{24}{xxx} 取值。\n" +
   "@url actionType=url时，url和blank参数起作用，用于浏览器整体跳转\n" +
@@ -9835,8 +9915,8 @@ let xdef_text_135 : String = "<!--\n" +
   "</action>"
 
 ///|
-///文本常量 xdef_text_136
-let xdef_text_136 : String = "<actions x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_141
+let xdef_text_141 : String = "<actions x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "         xmlns:xdef=\"/nop/schema/xdef.xdef\" xdef:bean-body-type=\"List&lt;io.nop.xui.model.IUiActionModel>\"\n" +
   "         xdef:body-type=\"list\" xdef:key-attr=\"id\">\n" +
   "    <action id=\"!string\" xdef:ref=\"action.xdef\"/>\n" +
@@ -9844,8 +9924,8 @@ let xdef_text_136 : String = "<actions x:schema=\"/nop/schema/xdef.xdef\" xmlns:
   "</actions>"
 
 ///|
-///文本常量 xdef_text_137
-let xdef_text_137 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_142
+let xdef_text_142 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "@convertKeyToPath 是否将a.b.c这种路径重新组装为对象。缺省为true\n" +
@@ -9896,8 +9976,8 @@ let xdef_text_137 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</api>"
 
 ///|
-///文本常量 xdef_text_138
-let xdef_text_138 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_143
+let xdef_text_143 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "单个字段对应的界面描述\n" +
@@ -9988,8 +10068,8 @@ let xdef_text_138 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</disp>"
 
 ///|
-///文本常量 xdef_text_139
-let xdef_text_139 : String = "<!--\n" +
+///文本常量 xdef_text_144
+let xdef_text_144 : String = "<!--\n" +
   "表单模型\n" +
   "@title 表单作为弹出页面使用时对应的对话框标题\n" +
   "@editMode [控件编辑模式] edit:编辑模式, add:新增模式, view:查看模式, query:查询条件。不同的模式下使用的控件可能不同\n" +
@@ -10091,8 +10171,8 @@ let xdef_text_139 : String = "<!--\n" +
   "</form>"
 
 ///|
-///文本常量 xdef_text_140
-let xdef_text_140 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_145
+let xdef_text_145 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<forms x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "       xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
@@ -10101,8 +10181,8 @@ let xdef_text_140 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</forms>"
 
 ///|
-///文本常量 xdef_text_141
-let xdef_text_141 : String = "<!--\n" +
+///文本常量 xdef_text_146
+let xdef_text_146 : String = "<!--\n" +
   "@affixHeader 固定表头\n" +
   "@checkOnItemClick 点击数据行是否可以勾选当前行\n" +
   "@selectable 是否支持选择\n" +
@@ -10178,15 +10258,15 @@ let xdef_text_141 : String = "<!--\n" +
   "</grid>"
 
 ///|
-///文本常量 xdef_text_142
-let xdef_text_142 : String = "<import x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_147
+let xdef_text_147 : String = "<import x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "        as=\"!var-name\" name=\"var-name\" from=\"!string\"\n" +
   "        xdef:bean-package=\"io.nop.xui.model\"\n" +
   "        xdef:name=\"UiImportModel\" xmlns:xdef=\"/nop/schema/xdef.xdef\"/>"
 
 ///|
-///文本常量 xdef_text_143
-let xdef_text_143 : String = "<component x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_148
+let xdef_text_148 : String = "<component x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "           name=\"!var-name\"\n" +
   "           xdef:bean-package=\"io.nop.xui.model\"\n" +
   "           xdef:name=\"UiSimpleComponentModel\" xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
@@ -10209,8 +10289,8 @@ let xdef_text_143 : String = "<component x:schema=\"/nop/schema/xdef.xdef\" xmln
   "</component>"
 
 ///|
-///文本常量 xdef_text_144
-let xdef_text_144 : String = "<!--\n" +
+///文本常量 xdef_text_149
+let xdef_text_149 : String = "<!--\n" +
   "{\n" +
   "  \"x:type\":\"computed\",\n" +
   "  get: \"\",\n" +
@@ -10272,14 +10352,14 @@ let xdef_text_144 : String = "<!--\n" +
   "</store>"
 
 ///|
-///文本常量 xdef_text_145
-let xdef_text_145 : String = "<style-component x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_150
+let xdef_text_150 : String = "<style-component x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "       name=\"!var-name\" component=\"string\" xdef:bean-package=\"io.nop.xui.model\"\n" +
   "       xdef:name=\"UiStyleComponentModel\">string</style-component>"
 
 ///|
-///文本常量 xdef_text_146
-let xdef_text_146 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_151
+let xdef_text_151 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<uc xdef:name=\"UiComponentModel\" xdef:bean-package=\"io.nop.xui.model\"\n" +
   "    x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
@@ -10317,8 +10397,8 @@ let xdef_text_146 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</uc>"
 
 ///|
-///文本常量 xdef_text_147
-let xdef_text_147 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_152
+let xdef_text_152 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "包含表单定义，表格定义，以及页面框架组织\n" +
@@ -10574,32 +10654,32 @@ let xdef_text_147 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</view>"
 
 ///|
-///文本常量 xdef_text_148
-let xdef_text_148 : String = "<simple name=\"!string\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_153
+let xdef_text_153 : String = "<simple name=\"!string\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <description>string</description>\n" +
   "</simple>"
 
 ///|
-///文本常量 xdef_text_149
-let xdef_text_149 : String = "<xdef:unknown-tag x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">xjson</xdef:unknown-tag>"
+///文本常量 xdef_text_154
+let xdef_text_154 : String = "<xdef:unknown-tag x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">xjson</xdef:unknown-tag>"
 
 ///|
-///文本常量 xdef_text_150
-let xdef_text_150 : String = "<loop1 x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_155
+let xdef_text_155 : String = "<loop1 x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <sub1 xdef:ref=\"loop2.xdef\" b=\"string\">\n" +
   "        <sub1_1/>\n" +
   "    </sub1>\n" +
   "</loop1>"
 
 ///|
-///文本常量 xdef_text_151
-let xdef_text_151 : String = "<loop2 x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_156
+let xdef_text_156 : String = "<loop2 x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <sub2 xdef:ref=\"loop1.xdef\"/>\n" +
   "</loop2>"
 
 ///|
-///文本常量 xdef_text_152
-let xdef_text_152 : String = "<model x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_157
+let xdef_text_157 : String = "<model x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "       xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "\n" +
   "    <filter>xpl-node</filter>\n" +
@@ -10607,30 +10687,30 @@ let xdef_text_152 : String = "<model x:schema=\"/nop/schema/xdef.xdef\" xmlns:xd
   "</model>"
 
 ///|
-///文本常量 xdef_text_153
-let xdef_text_153 : String = "<merge-missing x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_158
+let xdef_text_158 : String = "<merge-missing x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <broken xdef:ref=\"not-exist-ref-target.xdef\"/>\n" +
   "</merge-missing>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_154
-let xdef_text_154 : String = "<merge-multi x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_159
+let xdef_text_159 : String = "<merge-multi x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <first xdef:ref=\"merge-ref-target.xdef\"/>\n" +
   "    <second xdef:ref=\"merge-ref-target.xdef\"/>\n" +
   "</merge-multi>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_155
-let xdef_text_155 : String = "<merge-target x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xdef_text_160
+let xdef_text_160 : String = "<merge-target x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <name xdef:value=\"!string\"/>\n" +
   "</merge-target>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_156
-let xdef_text_156 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_161
+let xdef_text_161 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<TestElement x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "             xdef:bean-value-prop=\"value\"\n" +
   "             xdef:bean-body-prop=\"items\"\n" +
@@ -10641,16 +10721,16 @@ let xdef_text_156 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_157
-let xdef_text_157 : String = "<root x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
+///文本常量 xdef_text_162
+let xdef_text_162 : String = "<root x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "    <resources xdef:body-type=\"map\" xdef:key-attr=\"id\">\n" +
   "        <resource id=\"!string\" url=\"string\" />\n" +
   "    </resources>\n" +
   "</root>"
 
 ///|
-///文本常量 xdef_text_158
-let xdef_text_158 : String = "<rule x:schema=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_163
+let xdef_text_163 : String = "<rule x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "      xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "\n" +
   "      xmlns:xdef=\"/nop/schema/xdef.xdef\" >\n" +
@@ -10660,8 +10740,8 @@ let xdef_text_158 : String = "<rule x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "</rule>"
 
 ///|
-///文本常量 xdef_text_159
-let xdef_text_159 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_164
+let xdef_text_164 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10675,8 +10755,8 @@ let xdef_text_159 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_160
-let xdef_text_160 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_165
+let xdef_text_165 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10690,8 +10770,8 @@ let xdef_text_160 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_161
-let xdef_text_161 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_166
+let xdef_text_166 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10704,16 +10784,16 @@ let xdef_text_161 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_162
-let xdef_text_162 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_167
+let xdef_text_167 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-chain x:schema=\"/nop/schema/xdef.xdef\" x:extends=\"/test/test-constraints-parent.xdef\"\n" +
   "                  xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "</constraint-chain>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_163
-let xdef_text_163 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_168
+let xdef_text_168 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10726,8 +10806,8 @@ let xdef_text_163 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_164
-let xdef_text_164 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_169
+let xdef_text_169 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10740,8 +10820,8 @@ let xdef_text_164 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_165
-let xdef_text_165 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_170
+let xdef_text_170 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-chain x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                  xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10754,8 +10834,8 @@ let xdef_text_165 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_166
-let xdef_text_166 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_171
+let xdef_text_171 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<ref-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "          xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10770,8 +10850,8 @@ let xdef_text_166 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_167
-let xdef_text_167 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_172
+let xdef_text_172 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<sibling-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "              xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10788,8 +10868,8 @@ let xdef_text_167 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_168
-let xdef_text_168 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_173
+let xdef_text_173 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<constraint-test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "                 xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "\n" +
@@ -10814,15 +10894,15 @@ let xdef_text_168 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_169
-let xdef_text_169 : String = "<myNode x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_174
+let xdef_text_174 : String = "<myNode x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "        order-by=\"string=unknown-order\">\n" +
   "</myNode>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_170
-let xdef_text_170 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_175
+let xdef_text_175 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<filter xdef:ref=\"FilterCondition\"\n" +
   "        x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
@@ -10850,23 +10930,23 @@ let xdef_text_170 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</filter>"
 
 ///|
-///文本常量 xdef_text_171
-let xdef_text_171 : String = "<test-lossless name=\"string\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_176
+let xdef_text_176 : String = "<test-lossless name=\"string\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "               xdef:unknown-attr=\"string\">\n" +
   "</test-lossless>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_172
-let xdef_text_172 : String = "<button x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_177
+let xdef_text_177 : String = "<button x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "        xmlns:x=\"/nop/schema/xdsl.xdef\" xdef:unknown-attr=\"string\"\n" +
   "        xdef:bean-unknown-attrs-prop=\"attrs\">\n" +
   "\n" +
   "</button>"
 
 ///|
-///文本常量 xdef_text_173
-let xdef_text_173 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_178
+let xdef_text_178 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<!--\n" +
   "  一个标签库可以看作一个服务实例。一个java服务接口可以自动转换为标签库，而标签库也可以自动生成java接口。\n" +
@@ -10960,16 +11040,16 @@ let xdef_text_173 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</lib>"
 
 ///|
-///文本常量 xdef_text_174
-let xdef_text_174 : String = "<test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_179
+let xdef_text_179 : String = "<test x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "    xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   ">\n" +
   "    <source>xpl</source>\n" +
   "</test>"
 
 ///|
-///文本常量 xdef_text_175
-let xdef_text_175 : String = "<lib x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
+///文本常量 xdef_text_180
+let xdef_text_180 : String = "<lib x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "     xmlns:x=\"/nop/schema/xdsl.xdef\" fldB=\"string\">\n" +
   "\n" +
   "    <filter>xpl</filter>\n" +
@@ -10980,8 +11060,8 @@ let xdef_text_175 : String = "<lib x:schema=\"/nop/schema/xdef.xdef\" xmlns:xdef
   "</lib>"
 
 ///|
-///文本常量 xdef_text_176
-let xdef_text_176 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_181
+let xdef_text_181 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<dialect xdef:name=\"DialectModel\" xdef:bean-package=\"io.nop.dao.dialect.model\"\n" +
   "         x:schema=\"/nop/schema/xdef.xdef\"\n" +
@@ -11008,8 +11088,8 @@ let xdef_text_176 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</dialect>"
 
 ///|
-///文本常量 xdef_text_177
-let xdef_text_177 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_182
+let xdef_text_182 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<root x:schema=\"/nop/schema/xdef.xdef\"\n" +
   "      xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
@@ -11023,8 +11103,8 @@ let xdef_text_177 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_178
-let xdef_text_178 : String = "<meta x:extends=\"/nop/schema/xmeta.xdef\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xdef_text_183
+let xdef_text_183 : String = "<meta x:extends=\"/nop/schema/xmeta.xdef\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:xdef=\"/nop/schema/xdef.xdef\"\n" +
   "      xdef:check-ns=\"ui\"\n" +
   ">\n" +
@@ -11034,8 +11114,8 @@ let xdef_text_178 : String = "<meta x:extends=\"/nop/schema/xmeta.xdef\" x:schem
   "</meta>"
 
 ///|
-///文本常量 xdef_text_179
-let xdef_text_179 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xdef_text_184
+let xdef_text_184 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<mapper namespace=\"class-name\" x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "        xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
@@ -11107,8 +11187,8 @@ let xdef_text_179 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_180
-let xdef_text_180 : String = "<task x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" version=\"!int\"\n" +
+///文本常量 xdef_text_185
+let xdef_text_185 : String = "<task x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" version=\"!int\"\n" +
   "      xmlns:xdef=\"/nop/schema/xdef.xdef\">\n" +
   "    <steps xdef:body-type=\"list\" xdef:key-attr=\"name\">\n" +
   "        <xpl name=\"!var-name\">\n" +
@@ -11124,8 +11204,8 @@ let xdef_text_180 : String = "<task x:schema=\"/nop/schema/xdef.xdef\" xmlns:x=\
   "</task>"
 
 ///|
-///文本常量 xdef_text_181
-let xdef_text_181 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_186
+let xdef_text_186 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "<!--\n" +
   "  Rule DSL metamodel for lint rules.\n" +
   "  Design: ai-dev/design/nop-lint/10-xdef-metamodel.md section 2.\n" +
@@ -11308,8 +11388,8 @@ let xdef_text_181 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   ""
 
 ///|
-///文本常量 xdef_text_182
-let xdef_text_182 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xdef_text_187
+let xdef_text_187 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "<!--\n" +
   "  Ruleset DSL metamodel (roadmap item 27, design 10 §3 Phase 2 sketch landed).\n" +
   "  A ruleset bundles inline rules (each carrying the FULL lint-rule surface via\n" +
@@ -11467,1000 +11547,1030 @@ pub fn xdef_corpus_items() -> Array[ModelXdefCorpusItem] {
       text: xdef_text_18,
     },
     {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/coder-prompts/input/_vfs/nop/ai/schema/coder/prompts.xdef",
+      rel_path: "nop/ai/schema/coder/prompts.xdef",
+      sha256: "b9858cdd86165797b5edcf12ac11428ddcae5c9b74741ab267118ff18f195dc5",
+      text: xdef_text_19,
+    },
+    {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/coder-record-file/input/_vfs/nop/ai/schema/coder/record-file.xdef",
+      rel_path: "nop/ai/schema/coder/record-file.xdef",
+      sha256: "9cc3447b947c2423752cd64b134f8b24179f50a526e9e04faf62f83327a78170",
+      text: xdef_text_20,
+    },
+    {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/error-malformed-xml/input/_vfs/test/broken-format.xdef",
+      rel_path: "test/broken-format.xdef",
+      sha256: "526fa26ad52dc6f382d43923d66582422e6b64a610057019cd65960a6a795e75",
+      text: xdef_text_21,
+    },
+    {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/error-unknown-schema/input/_vfs/test/unknown-base.xdef",
+      rel_path: "test/unknown-base.xdef",
+      sha256: "53b9606d5eb6b3f214cd3e4c8659b1bbce6e96c05052f8a51cc327f42d42a260",
+      text: xdef_text_22,
+    },
+    {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xdef/extends-basic/input/_vfs/test/xmeta-ext.xdef",
+      rel_path: "test/xmeta-ext.xdef",
+      sha256: "8acbb808589007392c176a890af87c5429db0710e6062465db268b5cebdb3112",
+      text: xdef_text_23,
+    },
+    {
       path: "nop-core-framework/nop-plugin/nop-plugin-api/src/main/resources/_vfs/nop/schema/plugin/plugin.xdef",
       rel_path: "nop/schema/plugin/plugin.xdef",
       sha256: "36419bf28b5e4f3219b922c4b2560028aec10ec1f4a3905a3a7a51ccd78a16dc",
-      text: xdef_text_19,
+      text: xdef_text_24,
     },
     {
       path: "nop-dev-tools/nop-devtools-gateway/src/main/resources/_vfs/nop/schema/devtools/baseline.xdef",
       rel_path: "nop/schema/devtools/baseline.xdef",
       sha256: "0670bfdbc887c5080de7391f43dcac1cc83f087905327a16c4489d1311ad720a",
-      text: xdef_text_20,
+      text: xdef_text_25,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/_delta/test/doc/example.xdef",
       rel_path: "_delta/test/doc/example.xdef",
       sha256: "54fa12b82d8376787d5518cd077ba76cee7bfa535cf3c2ab83a2386c20a63ce2",
-      text: xdef_text_21,
+      text: xdef_text_26,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/doc/example.xdef",
       rel_path: "test/doc/example.xdef",
       sha256: "e35e4297ef68f0be725b8a40cb7193e68c9db3432280c24b8973b34617496218",
-      text: xdef_text_22,
+      text: xdef_text_27,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/lang/lang-error.xdef",
       rel_path: "test/lang/lang-error.xdef",
       sha256: "718d5024e50017a9c7e7abfe4ff49985f1144dfddf4d4d28ec2cef932e810d61",
-      text: xdef_text_23,
+      text: xdef_text_28,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/lang/lang.xdef",
       rel_path: "test/lang/lang.xdef",
       sha256: "daff61f4b038ae6164ff6c57c0a1c68d9a19452ba6a83dacb29e15de5d2a01b5",
-      text: xdef_text_24,
+      text: xdef_text_29,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/reference/test-filter.xdef",
       rel_path: "test/reference/test-filter.xdef",
       sha256: "5f59b0c0476a76aa98d249fe74b4293f7db4b7424d22203b83832ff6e1a21ebd",
-      text: xdef_text_25,
+      text: xdef_text_30,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/schema/nop-xdef.xdef",
       rel_path: "test/schema/nop-xdef.xdef",
       sha256: "3a121448808ff70a9b04b9388dc0ffeeec60c2f0a3a0cbc77602d24f50eccb35",
-      text: xdef_text_26,
+      text: xdef_text_31,
     },
     {
       path: "nop-format/nop-ooxml/nop-ooxml-xlsx/src/test/resources/_vfs/_delta/default/nop/schema/api.xdef",
       rel_path: "_delta/default/nop/schema/api.xdef",
       sha256: "0e44838f73b0fe00d4d1228a6e9c35636b09d65413e2a80748f61dc72818be89",
-      text: xdef_text_27,
+      text: xdef_text_32,
     },
     {
       path: "nop-frontend-support/nop-ui/src/test/resources/_vfs/test/test.xdef",
       rel_path: "test/test.xdef",
       sha256: "a0e95ce327fa2e473fb4c1cfcd4ae692259c5aef489520a29fbd7a7599881cd9",
-      text: xdef_text_28,
+      text: xdef_text_33,
     },
     {
       path: "nop-kernel/nop-kernel-cli/demo/_vfs/_delta/default/nop/schema/orm/entity.xdef",
       rel_path: "_delta/default/nop/schema/orm/entity.xdef",
       sha256: "dd386ad0ce0ef188d7fbed865b5a1747a774ede7ebf152021dea289c7b3a0386",
-      text: xdef_text_29,
+      text: xdef_text_34,
     },
     {
       path: "nop-kernel/nop-kernel-cli/demo/_vfs/_delta/default/nop/schema/orm/orm.xdef",
       rel_path: "_delta/default/nop/schema/orm/orm.xdef",
       sha256: "dd386ad0ce0ef188d7fbed865b5a1747a774ede7ebf152021dea289c7b3a0386",
-      text: xdef_text_30,
+      text: xdef_text_35,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/action-auth.xdef",
       rel_path: "nop/schema/action-auth.xdef",
       sha256: "925b7c6877a5e4e3e72fdf644ca9662348b96813739819822ac7e8404b9f85dc",
-      text: xdef_text_31,
+      text: xdef_text_36,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/agent-plan.xdef",
       rel_path: "nop/schema/ai/agent-plan.xdef",
       sha256: "c03afad26efec9b7fbe67aa6ef91d03ee71685a0a930c11d528c9931bbe1eda0",
-      text: xdef_text_32,
+      text: xdef_text_37,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/agent.xdef",
       rel_path: "nop/schema/ai/agent.xdef",
       sha256: "a38bb022117ed4db7603c607736254805b27217f401ec64f9ce6c59d515c0d38",
-      text: xdef_text_33,
+      text: xdef_text_38,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/ai-pricing.xdef",
       rel_path: "nop/schema/ai/ai-pricing.xdef",
       sha256: "5d6c095502d6da2fe170aec1a866d153a8b29a82d74834ec1891294b31af0995",
-      text: xdef_text_34,
+      text: xdef_text_39,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/chat-options.xdef",
       rel_path: "nop/schema/ai/chat-options.xdef",
       sha256: "91c819deef15ef9b57ea5eec6003951a4b809fb49732d2385aba0d16584ca9f1",
-      text: xdef_text_35,
+      text: xdef_text_40,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/llm-failover.xdef",
       rel_path: "nop/schema/ai/llm-failover.xdef",
       sha256: "bcf7726811c07089087dfe32ea81fdcdea68fd88e832cdaff95ff2ad95cb09ae",
-      text: xdef_text_36,
+      text: xdef_text_41,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/llm.xdef",
       rel_path: "nop/schema/ai/llm.xdef",
       sha256: "f047c8de9d1ee5539d885c293f9a2d8ec2e35d3accaae45e2f414d7ab47de877",
-      text: xdef_text_37,
+      text: xdef_text_42,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/model-class.xdef",
       rel_path: "nop/schema/ai/model-class.xdef",
       sha256: "012b2dfc49c3b96c80d09b2d31865f4d0f737c2aa8b387a5852ce5a8721e5155",
-      text: xdef_text_38,
+      text: xdef_text_43,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/pricing-slot.xdef",
       rel_path: "nop/schema/ai/pricing-slot.xdef",
       sha256: "d493864024cc7cf37e5fe71d810d62d09efa342136226c03b6dc7a5efe8182c8",
-      text: xdef_text_39,
+      text: xdef_text_44,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/prompt.xdef",
       rel_path: "nop/schema/ai/prompt.xdef",
       sha256: "410690c5f690064c154719b96ab1062d807d0626e22d680c81647826e435665b",
-      text: xdef_text_40,
+      text: xdef_text_45,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/recipe.xdef",
       rel_path: "nop/schema/ai/recipe.xdef",
       sha256: "02c211d6d3d5e7892960192053d908bc72c9c737f66409e4a55fcff7a2d895a8",
-      text: xdef_text_41,
+      text: xdef_text_46,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/tool/available-skills.xdef",
       rel_path: "nop/schema/ai/tool/available-skills.xdef",
       sha256: "dccbdcce418fa2e2c61e9da2c7f8f7598df689754a4806e53947376cfa05392c",
-      text: xdef_text_42,
+      text: xdef_text_47,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/tool/call-tools-response.xdef",
       rel_path: "nop/schema/ai/tool/call-tools-response.xdef",
       sha256: "2a5c505e16d5624dfa952016a7f00aee55e70afccee7c8430bb44a2de014a354",
-      text: xdef_text_43,
+      text: xdef_text_48,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/tool/call-tools.xdef",
       rel_path: "nop/schema/ai/tool/call-tools.xdef",
       sha256: "9ba48b92785619b1c46d53901a68269c8dad0958b11754158446b563f1ad43f6",
-      text: xdef_text_44,
+      text: xdef_text_49,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/tool/tool-call.xdef",
       rel_path: "nop/schema/ai/tool/tool-call.xdef",
       sha256: "f29449765f4ef50635610c1baaee7cd5d089f62ccf75fa024e1248bd37ae561c",
-      text: xdef_text_45,
+      text: xdef_text_50,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ai/tool/tool.xdef",
       rel_path: "nop/schema/ai/tool/tool.xdef",
       sha256: "a48c03703e63266825056d4a6a53e2773529296c055d30b37cc09e6de5855476",
-      text: xdef_text_46,
+      text: xdef_text_51,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/api.xdef",
       rel_path: "nop/schema/api.xdef",
       sha256: "1464ce6f8ee2150a2389538a6dc800f7f5025c1a60c696fa084f02d6e09ac450",
-      text: xdef_text_47,
+      text: xdef_text_52,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/beans.xdef",
       rel_path: "nop/schema/beans.xdef",
       sha256: "222152995a8180c2ec66b65c5b7b0c6ad7e32f137916359322593a0d794762c6",
-      text: xdef_text_48,
+      text: xdef_text_53,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/biz/state-machine.xdef",
       rel_path: "nop/schema/biz/state-machine.xdef",
       sha256: "187819633385c1fb77cd2c4ff9799b1dae734943cd8068ee4e90c35687f2b592",
-      text: xdef_text_49,
+      text: xdef_text_54,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/biz/xbiz.xdef",
       rel_path: "nop/schema/biz/xbiz.xdef",
       sha256: "48226a9fb12c0a770191341b845ebc37f21ea314742ba11379638a71f5cca9a6",
-      text: xdef_text_50,
+      text: xdef_text_55,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/conf.xdef",
       rel_path: "nop/schema/conf.xdef",
       sha256: "a8beed6a1c64d45a077db0ae64de580b82f151eeea6e101a436eab53e021c7fe",
-      text: xdef_text_51,
+      text: xdef_text_56,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/convert.xdef",
       rel_path: "nop/schema/convert.xdef",
       sha256: "91f4010da5c52f8e25aba3c8390e7722f6d10bc7c72057afba4b1f906b688cc3",
-      text: xdef_text_52,
+      text: xdef_text_57,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/credential/credential-type.xdef",
       rel_path: "nop/schema/credential/credential-type.xdef",
       sha256: "f53bdc5f35d29b88de568ca457593375a0146a27a855df199d0bd323c1a49cd4",
-      text: xdef_text_53,
+      text: xdef_text_58,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/data-auth.xdef",
       rel_path: "nop/schema/data-auth.xdef",
       sha256: "e21fe5f585e4751daa41530a9f24a69b473254c50a3d86b5140a6bbcec3afde3",
-      text: xdef_text_54,
+      text: xdef_text_59,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db-migration/migration.xdef",
       rel_path: "nop/schema/db-migration/migration.xdef",
-      sha256: "486c0c5233c859eb59cf78b46cd4bd0fcf42eac454e3c4e449cf20182d0c9851",
-      text: xdef_text_55,
+      sha256: "e5dd4f65b92260980075f3332e502df630db46cb70177c5a46bedf8123c7925f",
+      text: xdef_text_60,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db/export-db.xdef",
       rel_path: "nop/schema/db/export-db.xdef",
       sha256: "5f7eb05934c8ee7f959f40b039b7e4443ba3466d613eaf570af08dbdda94375c",
-      text: xdef_text_56,
+      text: xdef_text_61,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db/import-db.xdef",
       rel_path: "nop/schema/db/import-db.xdef",
       sha256: "057b3e38e28faf1a4cf56ff01607dfe4e6a2d50bd2ea3ca956da71749b99594b",
-      text: xdef_text_57,
+      text: xdef_text_62,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db/jdbc-connection.xdef",
       rel_path: "nop/schema/db/jdbc-connection.xdef",
       sha256: "dbdcdcfcef27a56fa6232c37cda6f38dbffe77a4fd1176e51c64fb4cdc71fa0f",
-      text: xdef_text_58,
+      text: xdef_text_63,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/db/table-field.xdef",
       rel_path: "nop/schema/db/table-field.xdef",
       sha256: "c80411aa30a0743f93ac25e708266023b57239f21244f5a1b9eb52c718ad5127",
-      text: xdef_text_59,
+      text: xdef_text_64,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/designer/graph-designer.xdef",
       rel_path: "nop/schema/designer/graph-designer.xdef",
       sha256: "3ecf070c98f92a36c40db63f7ec3cf452e9a6419b35f56c0e81a820bf926ed64",
-      text: xdef_text_60,
+      text: xdef_text_65,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/errors.xdef",
       rel_path: "nop/schema/errors.xdef",
       sha256: "f8557b056b90430f3cdc5246cb0104c4c63085750ef5a9bc6cd28c819c75f6cf",
-      text: xdef_text_61,
+      text: xdef_text_66,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/anchor.xdef",
       rel_path: "nop/schema/excel/anchor.xdef",
       sha256: "647a3d443cb3dc9903a817f0472a0b7a79269debc6844c0aa82f2420efcc2977",
-      text: xdef_text_62,
+      text: xdef_text_67,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/chart.xdef",
       rel_path: "nop/schema/excel/chart.xdef",
       sha256: "813be42a13652f55187d99918f17541f7fbc0c25c26b36ac8a1281e2c82d3dc9",
-      text: xdef_text_63,
+      text: xdef_text_68,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/excel-table.xdef",
       rel_path: "nop/schema/excel/excel-table.xdef",
       sha256: "fb1e1471dd5cd408aa1dd9a4968d65546230ff8e040c29bd76c3574944a78b91",
-      text: xdef_text_64,
+      text: xdef_text_69,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/font.xdef",
       rel_path: "nop/schema/excel/font.xdef",
       sha256: "8ff5070c75bb52b8f00e9495b7f12e76fb4fe8af46e5f58ce765d4ba68d79bd8",
-      text: xdef_text_65,
+      text: xdef_text_70,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/imp.xdef",
       rel_path: "nop/schema/excel/imp.xdef",
       sha256: "fc7ef83e9d91f9a8d2960b10f22dbe88c80bda2167d9f496e14756dce2862917",
-      text: xdef_text_66,
+      text: xdef_text_71,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/page-margins.xdef",
       rel_path: "nop/schema/excel/page-margins.xdef",
       sha256: "2da6ea4bb050eed57c81f38d173bd7ba4b22aafc73b051c5580453d573174912",
-      text: xdef_text_67,
+      text: xdef_text_72,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/page-setup.xdef",
       rel_path: "nop/schema/excel/page-setup.xdef",
       sha256: "0555a54aaa4e296bbd3a25942276f87e98ea58ccf37aeddfbe5501e4b2580e63",
-      text: xdef_text_68,
+      text: xdef_text_73,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/sheet-protection.xdef",
       rel_path: "nop/schema/excel/sheet-protection.xdef",
       sha256: "6a2f6b27df2c1468c1823e2898186e47d97f85a88b4ab26dfd03e454f10dd046",
-      text: xdef_text_69,
+      text: xdef_text_74,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/style.xdef",
       rel_path: "nop/schema/excel/style.xdef",
       sha256: "9cb1d20f77c36e2f3869b769505be9f2cdcc9e189baf8a83d3e73fea3aa7de1d",
-      text: xdef_text_70,
+      text: xdef_text_75,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/excel/workbook.xdef",
       rel_path: "nop/schema/excel/workbook.xdef",
       sha256: "dfd4aacdf856439d9c8a4cef8087e67880dc4900afc960dfaa8921b942728765",
-      text: xdef_text_71,
+      text: xdef_text_76,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/gateway.xdef",
       rel_path: "nop/schema/gateway.xdef",
       sha256: "e1de7dde4ca352e9f4c89890eab15b003702af2a012eb36579bf2affc3b6d996",
-      text: xdef_text_72,
+      text: xdef_text_77,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/lang/class.xdef",
       rel_path: "nop/schema/lang/class.xdef",
       sha256: "1d9848ef31ad1d2c2021ad93c0da91aeba27b972b7589ebb7da9b31670746af6",
-      text: xdef_text_73,
+      text: xdef_text_78,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/lang/compilation-unit.xdef",
       rel_path: "nop/schema/lang/compilation-unit.xdef",
       sha256: "110840aa4dfa02ac63e7c2ed156986e007efeec1c708c380d2e6c6a810c4aac8",
-      text: xdef_text_74,
+      text: xdef_text_79,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/lang/method.xdef",
       rel_path: "nop/schema/lang/method.xdef",
       sha256: "0bdbb25e104759f03f6c4715a8e140d0b3b7397669cf30f9be132421c8e4a5b9",
-      text: xdef_text_75,
+      text: xdef_text_80,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/message.xdef",
       rel_path: "nop/schema/message.xdef",
       sha256: "4f18d048e4ce595b3484adf7d89c3bf009396f12b25fe2a02f072fb880f5fd13",
-      text: xdef_text_76,
+      text: xdef_text_81,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/border-style.xdef",
       rel_path: "nop/schema/office/border-style.xdef",
       sha256: "64ac3bee167833e82bdcdca41db9a7be9bd53cc37dbfa1edf9153c7e51c1b110",
-      text: xdef_text_77,
+      text: xdef_text_82,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/doc.xdef",
       rel_path: "nop/schema/office/doc.xdef",
       sha256: "a0211adec85a1ad26cbc0eaa58c8f2c07ff8ce66b046ba52c0901c008efb0a74",
-      text: xdef_text_78,
+      text: xdef_text_83,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/font.xdef",
       rel_path: "nop/schema/office/font.xdef",
       sha256: "58ab07e004ebf2f4d85231e0381cd02f26bd5b8ec75dce987d5c9b01273b8090",
-      text: xdef_text_79,
+      text: xdef_text_84,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/word-cell-style.xdef",
       rel_path: "nop/schema/office/word-cell-style.xdef",
       sha256: "7ee2a72416681231650c3a27c2adb06fd775e61abd8f190d95c76c9ffdd4a3ef",
-      text: xdef_text_80,
+      text: xdef_text_85,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/word-list-style.xdef",
       rel_path: "nop/schema/office/word-list-style.xdef",
       sha256: "4a7c520cb5d44a21076f1501f5d2ffd12733606b9e515048c1ce3bfdaa5c91c5",
-      text: xdef_text_81,
+      text: xdef_text_86,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/word-paragraph-style.xdef",
       rel_path: "nop/schema/office/word-paragraph-style.xdef",
       sha256: "b6d855644dc5f5f22cb80ddbf2357dbcdebc7fb9b351fb27ba01bc2cbc223b5c",
-      text: xdef_text_82,
+      text: xdef_text_87,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/word-run-style.xdef",
       rel_path: "nop/schema/office/word-run-style.xdef",
       sha256: "d4e48997e378f99fd757b47b757d5e07e318196ccee29079edea5f5a2f1be6f7",
-      text: xdef_text_83,
+      text: xdef_text_88,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/word-table-style.xdef",
       rel_path: "nop/schema/office/word-table-style.xdef",
       sha256: "c5b98133c28222f6a9be4328a66a95af3613bda01a709d7aa0d290dd3f730d15",
-      text: xdef_text_84,
+      text: xdef_text_89,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/office/word-table.xdef",
       rel_path: "nop/schema/office/word-table.xdef",
       sha256: "cc6403fe2d324aa59337546d04c47efd81b15a690802a53ecd6d99006c44821e",
-      text: xdef_text_85,
+      text: xdef_text_90,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/dialect.xdef",
       rel_path: "nop/schema/orm/dialect.xdef",
       sha256: "4a6706883409a52ec7500ad99b812c2d1dcd9a81ff90ffa4c5cfefc5235676e2",
-      text: xdef_text_86,
+      text: xdef_text_91,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/dict.xdef",
       rel_path: "nop/schema/orm/dict.xdef",
       sha256: "33eecf52376ac695bf0922b4d76e069dcc02f0cb72ef8293f2655cd836b42e2e",
-      text: xdef_text_87,
+      text: xdef_text_92,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/entity.xdef",
       rel_path: "nop/schema/orm/entity.xdef",
       sha256: "ed660d370f9b7fdbd0ed30c95daf4ea402b18767df50c315df8af56f2e3fe1e0",
-      text: xdef_text_88,
+      text: xdef_text_93,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/orm-interceptor.xdef",
       rel_path: "nop/schema/orm/orm-interceptor.xdef",
       sha256: "bcd68478332f7e307321fb710412f9aebaeed4da9ba1b6c1f74339ad4bfecd46",
-      text: xdef_text_89,
+      text: xdef_text_94,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/orm.xdef",
       rel_path: "nop/schema/orm/orm.xdef",
       sha256: "68cb6677d0bf06f3610b4a5f564c4f727529423e294ae047af4284f252e1d114",
-      text: xdef_text_90,
+      text: xdef_text_95,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/sql-lib.xdef",
       rel_path: "nop/schema/orm/sql-lib.xdef",
       sha256: "3618485ccd6df6611a424c17f65ed5270c822936e9b1b90b3672f69e1ecc6861",
-      text: xdef_text_91,
+      text: xdef_text_96,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/orm/view-entity.xdef",
       rel_path: "nop/schema/orm/view-entity.xdef",
       sha256: "ff4d35975f6dcbb15ef7c4ad3d118fb40df4302c9e705175dac25489645caf0b",
-      text: xdef_text_92,
+      text: xdef_text_97,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/query/filter.xdef",
       rel_path: "nop/schema/query/filter.xdef",
       sha256: "a480fc1a429890e39fd1ecf1c3fcf7a328e26079d39cab24c4a2753061d8ab88",
-      text: xdef_text_93,
+      text: xdef_text_98,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/query/group-by.xdef",
       rel_path: "nop/schema/query/group-by.xdef",
       sha256: "22c7b46479ac9b2b7121e9bbb7a835449983556aababaffbc5390b68ce27dffd",
-      text: xdef_text_94,
+      text: xdef_text_99,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/query/order-by.xdef",
       rel_path: "nop/schema/query/order-by.xdef",
       sha256: "665fda643f997d78b35d34312307a72b11a8555b80d4c86a0cab00d8c43301e3",
-      text: xdef_text_95,
+      text: xdef_text_100,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/query/query.xdef",
       rel_path: "nop/schema/query/query.xdef",
       sha256: "30d17a35af46e92ef1f354f74d36652b84539a8a72d7dc9902e275be635951dc",
-      text: xdef_text_96,
+      text: xdef_text_101,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/packet-codec.xdef",
       rel_path: "nop/schema/record/packet-codec.xdef",
       sha256: "15240bc5890e74e8d3609f03ebb5b26832cae6b326be6811498cd04b5819bf25",
-      text: xdef_text_97,
+      text: xdef_text_102,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-definitions.xdef",
       rel_path: "nop/schema/record/record-definitions.xdef",
       sha256: "73486f764408938d8db28703400a552e8ac56b532a8da5be203898a7797b4e27",
-      text: xdef_text_98,
+      text: xdef_text_103,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-field.xdef",
       rel_path: "nop/schema/record/record-field.xdef",
       sha256: "9300b08e7a1503659d01a55de3e52fec942aedd6385bba3f4a5aa92511704fe6",
-      text: xdef_text_99,
+      text: xdef_text_104,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-file.xdef",
       rel_path: "nop/schema/record/record-file.xdef",
       sha256: "de5dadb2c650d9c252dcd7de44ff0cf22a78bdbc8f979d92797113d9fbbfcff4",
-      text: xdef_text_100,
+      text: xdef_text_105,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-mapping.xdef",
       rel_path: "nop/schema/record/record-mapping.xdef",
       sha256: "58e1b6f360766151f555b7f8e10cdf7e2f8f07b1a0ec81b9a5d69eb54d68148e",
-      text: xdef_text_101,
+      text: xdef_text_106,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-mappings.xdef",
       rel_path: "nop/schema/record/record-mappings.xdef",
       sha256: "fe654c375ea9947c675ab15eef713624daacbfd9572ffc855f9410191e273463",
-      text: xdef_text_102,
+      text: xdef_text_107,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-object.xdef",
       rel_path: "nop/schema/record/record-object.xdef",
       sha256: "0bb437543a0e0394d33ad6824b1ea72587683c5b5c9c2b5949aa8c0b97be2af6",
-      text: xdef_text_103,
+      text: xdef_text_108,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-param.xdef",
       rel_path: "nop/schema/record/record-param.xdef",
       sha256: "323bde864924da16a59a68a58202da9e111cada16ef713798dc817a6992fc81d",
-      text: xdef_text_104,
+      text: xdef_text_109,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-simple-field.xdef",
       rel_path: "nop/schema/record/record-simple-field.xdef",
       sha256: "287b913e029bc17686114a8f04a7943f20537d7c45a62ebe7676f8e171fa6e56",
-      text: xdef_text_105,
+      text: xdef_text_110,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/record/record-template.xdef",
       rel_path: "nop/schema/record/record-template.xdef",
       sha256: "1f802246f5b68e66fa23fb3fd5119f40575c0dda2c37104956348672a6c45c01",
-      text: xdef_text_106,
+      text: xdef_text_111,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/register-model.xdef",
       rel_path: "nop/schema/register-model.xdef",
       sha256: "2f6b35809902a8adaa297765cd5ef6f017901c713ab1383a27fd524c5cdd8acc",
-      text: xdef_text_107,
+      text: xdef_text_112,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/registry.xdef",
       rel_path: "nop/schema/registry.xdef",
       sha256: "463b2222178c6e58cc1fe94a954e40cb4309210b0c9bbb8c2f7ed844c21630ff",
-      text: xdef_text_108,
+      text: xdef_text_113,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/rule.xdef",
       rel_path: "nop/schema/rule.xdef",
       sha256: "160b8908b32a9414e7b2a15b0aa2817e722935f7c2190c11066630f91e9b429a",
-      text: xdef_text_109,
+      text: xdef_text_114,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/schema/auth.xdef",
       rel_path: "nop/schema/schema/auth.xdef",
       sha256: "1f31567dfe87b0c8ca11a52173c457b8b27424f92c272536b1bae7bd328655df",
-      text: xdef_text_110,
+      text: xdef_text_115,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/schema/obj-schema.xdef",
       rel_path: "nop/schema/schema/obj-schema.xdef",
       sha256: "9d4fb08133185dc3f6bf5c895b7e886e63a4893f69920c0be334118a4d944b5e",
-      text: xdef_text_111,
+      text: xdef_text_116,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/schema/schema-node.xdef",
       rel_path: "nop/schema/schema/schema-node.xdef",
       sha256: "2d2048ae613d9f013bffa667790f0b6a2aa644a7a6d242345e3fcec66c3f89e1",
-      text: xdef_text_112,
+      text: xdef_text_117,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/schema/schema.xdef",
       rel_path: "nop/schema/schema/schema.xdef",
       sha256: "b5fb4006985fa24cfa0f42cc0ecedcda1b70f37aa699a9cc473deb0b8d3e6b2e",
-      text: xdef_text_113,
+      text: xdef_text_118,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/schema/var-define.xdef",
       rel_path: "nop/schema/schema/var-define.xdef",
       sha256: "3d704f50f05fb3009d7238f4518dfe679873e61fa4a7f2f061da74c027a84a21",
-      text: xdef_text_114,
+      text: xdef_text_119,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/site.xdef",
       rel_path: "nop/schema/site.xdef",
       sha256: "182a9060761ee8ecdea0d8a49654a61d7f089f17ea1e762c6c6d05671d047d58",
-      text: xdef_text_115,
+      text: xdef_text_120,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/stream/pattern.xdef",
       rel_path: "nop/schema/stream/pattern.xdef",
       sha256: "67f94b2488e664f11ec633ef3460ca43ffc84dd63348b6e5f07da02e8159f4ba",
-      text: xdef_text_116,
+      text: xdef_text_121,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/stream/resource-spec.xdef",
       rel_path: "nop/schema/stream/resource-spec.xdef",
       sha256: "9e80626ff8a409481124cc986e103d94b1fb19baca3b8dca8b0062bfb71b8acf",
-      text: xdef_text_117,
+      text: xdef_text_122,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/stream/stream.xdef",
       rel_path: "nop/schema/stream/stream.xdef",
       sha256: "c089941d5048e1e2eec05f9578a67e97c3d4a2b370dfeaaf2ac930cfa5969fc2",
-      text: xdef_text_118,
+      text: xdef_text_123,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/table-validator.xdef",
       rel_path: "nop/schema/table-validator.xdef",
       sha256: "fe61e84bf34b87c9fd1a353a762f8018f691d8e19744bee4371c395cda7bca55",
-      text: xdef_text_119,
+      text: xdef_text_124,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/task/batch.xdef",
       rel_path: "nop/schema/task/batch.xdef",
       sha256: "7566852e323f289b6db6256e251d1b11a09e85017fa982365cc18845ead62cf5",
-      text: xdef_text_120,
+      text: xdef_text_125,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/task/task.xdef",
       rel_path: "nop/schema/task/task.xdef",
       sha256: "ef38eee25ccd870924e0ba8578b6c99c187ea07db39cbe1f888cd123091929d1",
-      text: xdef_text_121,
+      text: xdef_text_126,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/validator.xdef",
       rel_path: "nop/schema/validator.xdef",
       sha256: "16b491f0089254956bf464d3565fed866446126a0bbf20191db7100b03da951c",
-      text: xdef_text_122,
+      text: xdef_text_127,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/wf/assignment.xdef",
       rel_path: "nop/schema/wf/assignment.xdef",
       sha256: "4bba7b4caab4da1cfce5113a8b83bdab4d6a2240dfe0346829cda9f7be413189",
-      text: xdef_text_123,
+      text: xdef_text_128,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/wf/wf.xdef",
       rel_path: "nop/schema/wf/wf.xdef",
       sha256: "936a7651ce68e9c3889bf5b92e017ae0628b0c86e9220daeb666a8fc31dfc12c",
-      text: xdef_text_124,
+      text: xdef_text_129,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xdef.xdef",
       rel_path: "nop/schema/xdef.xdef",
       sha256: "37db6cf45ed26aa65c68f8d9cebfd6b4b9beff33d6c33bfdef27ea134c5551f5",
-      text: xdef_text_125,
+      text: xdef_text_130,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xdsl.xdef",
       rel_path: "nop/schema/xdsl.xdef",
       sha256: "98d33122b000872c44a6c11ab74c2fe35e18ef5be64f8d247165e03741c2ea76",
-      text: xdef_text_126,
+      text: xdef_text_131,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xjson.xdef",
       rel_path: "nop/schema/xjson.xdef",
       sha256: "8925ab7d06a0691979ab6e34bc9264d27145fb9a890b177ea89d9801ac233bd5",
-      text: xdef_text_127,
+      text: xdef_text_132,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xlib.xdef",
       rel_path: "nop/schema/xlib.xdef",
       sha256: "5fd42c2f139e87e1ce4bb842ed365d93d4e016e74a1899f13b002ea7c6761f8a",
-      text: xdef_text_128,
+      text: xdef_text_133,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xmeta-ext.xdef",
       rel_path: "nop/schema/xmeta-ext.xdef",
       sha256: "fe8d35dc62d8ee1e8693ae9a1aba949e941691b14d2e1bb4fd25eed21d106f55",
-      text: xdef_text_129,
+      text: xdef_text_134,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xmeta.xdef",
       rel_path: "nop/schema/xmeta.xdef",
       sha256: "4581721a6884581872b9d6a8ec222ba8e8f90e805cad895eb0946f15ca3e88b3",
-      text: xdef_text_130,
+      text: xdef_text_135,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xml.xdef",
       rel_path: "nop/schema/xml.xdef",
       sha256: "89596c37496b80eb6ef4cccfa0e54bba61edd45db1856d29e3ffbcc90f071f8f",
-      text: xdef_text_131,
+      text: xdef_text_136,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xpl.xdef",
       rel_path: "nop/schema/xpl.xdef",
       sha256: "26aa22493ff8dd90076f9d4e253885b7f58e253f43252ed6c5fc680a52a8c6af",
-      text: xdef_text_132,
+      text: xdef_text_137,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xt.xdef",
       rel_path: "nop/schema/xt.xdef",
       sha256: "45aee324dd1c4e78850973507be50bd66b8d8885c7ad8a9ffe6af5d857894e46",
-      text: xdef_text_133,
+      text: xdef_text_138,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/action-group.xdef",
       rel_path: "nop/schema/xui/action-group.xdef",
       sha256: "53429bb8e51512e06588e28e5de1f9957c5da81ec84279c0b20be2bf7558f0a4",
-      text: xdef_text_134,
+      text: xdef_text_139,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/action.xdef",
       rel_path: "nop/schema/xui/action.xdef",
       sha256: "0d0ca85ce1a0496b900533455be15a1109c351a34227fefed2df3b937479acd0",
-      text: xdef_text_135,
+      text: xdef_text_140,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/actions.xdef",
       rel_path: "nop/schema/xui/actions.xdef",
       sha256: "ba350e9e4562682450efc814d445fcf1eabceb92fa70d72c9bf9c8801ec62ccd",
-      text: xdef_text_136,
+      text: xdef_text_141,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/api.xdef",
       rel_path: "nop/schema/xui/api.xdef",
       sha256: "59956a730b02f597fb70e53b27f35129e6065167cffbec4437a4b2fdaef1f100",
-      text: xdef_text_137,
+      text: xdef_text_142,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/disp.xdef",
       rel_path: "nop/schema/xui/disp.xdef",
       sha256: "f25fd4b875dd17a6f4e7846068515cb8f8c66cf8f73b1756f54ef7c451c7baf0",
-      text: xdef_text_138,
+      text: xdef_text_143,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/form.xdef",
       rel_path: "nop/schema/xui/form.xdef",
       sha256: "16731efcd51b79d64dfa0cea59ed575b30b0f76440a9419617858e45108bb4ee",
-      text: xdef_text_139,
+      text: xdef_text_144,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/forms.xdef",
       rel_path: "nop/schema/xui/forms.xdef",
       sha256: "79d104b37da2f8c710f9cd33906f1f7da189371f3b7397ae0f456dfbc275ff0e",
-      text: xdef_text_140,
+      text: xdef_text_145,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/grid.xdef",
       rel_path: "nop/schema/xui/grid.xdef",
       sha256: "49bb015bb532b43b29e7688150fe8d20e20b3367c914dff830a421ae5c227f28",
-      text: xdef_text_141,
+      text: xdef_text_146,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/import.xdef",
       rel_path: "nop/schema/xui/import.xdef",
       sha256: "9717c68eb7512323ed943bbf70df1bd85763dd8cdebe93ec040b814ce2f90699",
-      text: xdef_text_142,
+      text: xdef_text_147,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/simple-component.xdef",
       rel_path: "nop/schema/xui/simple-component.xdef",
       sha256: "8c73522dbd88d400aa873dc1bd84b4778f5be737e2dd96beab323840b12a149e",
-      text: xdef_text_143,
+      text: xdef_text_148,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/store.xdef",
       rel_path: "nop/schema/xui/store.xdef",
       sha256: "6793f91a29a1f907e18e8352de830db5842cf1f208ceb25fc1c28dff812008ab",
-      text: xdef_text_144,
+      text: xdef_text_149,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/style-component.xdef",
       rel_path: "nop/schema/xui/style-component.xdef",
       sha256: "b80370f0330d4ae58c2798a313e794b4758be7335514a00390eab4adafbef117",
-      text: xdef_text_145,
+      text: xdef_text_150,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/xuc.xdef",
       rel_path: "nop/schema/xui/xuc.xdef",
       sha256: "f04e805e4564bdf852ad5b4d9e7bfea675ad5086bc8775633688e3676727c7cb",
-      text: xdef_text_146,
+      text: xdef_text_151,
     },
     {
       path: "nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/xui/xview.xdef",
       rel_path: "nop/schema/xui/xview.xdef",
       sha256: "af94a3e39cebfb39c1a5ac7865f777aba2396cb333a9c6c4b4db7dcceb82cfc0",
-      text: xdef_text_147,
+      text: xdef_text_152,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/simple/simple.xdef",
       rel_path: "simple/simple.xdef",
       sha256: "c3f8cbdf6a812c24688d24a2966feff964c37d239af4187e8109659814f377da",
-      text: xdef_text_148,
+      text: xdef_text_153,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/demo-xjson.xdef",
       rel_path: "test/demo-xjson.xdef",
       sha256: "1ab9f4f961fcf9662154854c7ac5d9e2c52c6d21fa0187da43f0d8f02198ee9d",
-      text: xdef_text_149,
+      text: xdef_text_154,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/loop1.xdef",
       rel_path: "test/loop1.xdef",
       sha256: "5755f62192d9b814d72c00f5cb68468edacef3a8c1b07cc8e4db705e2ed90669",
-      text: xdef_text_150,
+      text: xdef_text_155,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/loop2.xdef",
       rel_path: "test/loop2.xdef",
       sha256: "c2565dd2e894a597fa559f28c86136af53ac227f7b24325e2ee0e04a527dd059",
-      text: xdef_text_151,
+      text: xdef_text_156,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/macro/test-macro-gen.xdef",
       rel_path: "test/macro/test-macro-gen.xdef",
       sha256: "2cc6b9aeba4a598eeafa14e232f71e41b54aad64049cb9d53859bdb12a0a90bf",
-      text: xdef_text_152,
+      text: xdef_text_157,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/merge-missing-ref.xdef",
       rel_path: "test/merge-missing-ref.xdef",
       sha256: "9db9119e9b717a23b5203642e6def4aa2cf5ebd50daadd918c861c58bac00df1",
-      text: xdef_text_153,
+      text: xdef_text_158,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/merge-multi-ref.xdef",
       rel_path: "test/merge-multi-ref.xdef",
       sha256: "c43883cff64deaf4d0d30c6912260c899a8e0fe176cb17b75d4feed856e176ed",
-      text: xdef_text_154,
+      text: xdef_text_159,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/merge-ref-target.xdef",
       rel_path: "test/merge-ref-target.xdef",
       sha256: "0258e69a0a74d1f75358599e9ad310fd6635eb455c5bfe3f15f428f2511271c6",
-      text: xdef_text_155,
+      text: xdef_text_160,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-bean-value-prop.xdef",
       rel_path: "test/test-bean-value-prop.xdef",
       sha256: "5667bfc627697815d02c3d070836fb436c94ce832e4171df18e1f18c0ce4e0fd",
-      text: xdef_text_156,
+      text: xdef_text_161,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-body-type-map.xdef",
       rel_path: "test/test-body-type-map.xdef",
       sha256: "cd1f4909a2c9d609227f5b850337fc1616330a411d6b02e7e718828ea0ae0939",
-      text: xdef_text_157,
+      text: xdef_text_162,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-child-list.xdef",
       rel_path: "test/test-child-list.xdef",
       sha256: "15a89a762ff75b07e4fafca8cca3c070e744b2b2761aa69e86785330bbce957f",
-      text: xdef_text_158,
+      text: xdef_text_163,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-bad-condition.xdef",
       rel_path: "test/test-constraints-bad-condition.xdef",
       sha256: "1a55a0c245691eec8fabfac1e8f5be2e00d1e42ce7df9ec64eff35fda1d61e21",
-      text: xdef_text_159,
+      text: xdef_text_164,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-bad-id.xdef",
       rel_path: "test/test-constraints-bad-id.xdef",
       sha256: "76ac78670a30717c40329a5a80f4a740bb0f007b7af7cdbb59110dbc960f2d74",
-      text: xdef_text_160,
+      text: xdef_text_165,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-bad-select.xdef",
       rel_path: "test/test-constraints-bad-select.xdef",
       sha256: "2afd52f5bd5330fb9e9d6d08407fb10fb0f11aa9c54ebf033537031c3a2d8fe4",
-      text: xdef_text_161,
+      text: xdef_text_166,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-child.xdef",
       rel_path: "test/test-constraints-child.xdef",
       sha256: "a9dc041896b371756ae7c46a484ab4542090f958c2cf794822b2fe502a62e230",
-      text: xdef_text_162,
+      text: xdef_text_167,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-def-type.xdef",
       rel_path: "test/test-constraints-def-type.xdef",
       sha256: "ece45c915834d477ed56b0b656046694f9698bedeccd8d3615024531d27f54af",
-      text: xdef_text_163,
+      text: xdef_text_168,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-global-scope.xdef",
       rel_path: "test/test-constraints-global-scope.xdef",
       sha256: "771245f5cfdb4a4744431c1308f194d07bb212d863418d89a82a3a9d80315639",
-      text: xdef_text_164,
+      text: xdef_text_169,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-parent.xdef",
       rel_path: "test/test-constraints-parent.xdef",
       sha256: "51ef3b805ee5ed85bb9371153d7544f01645b928688142a15ce8b650d8c09656",
-      text: xdef_text_165,
+      text: xdef_text_170,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-ref.xdef",
       rel_path: "test/test-constraints-ref.xdef",
       sha256: "bce200f3dfe773182166e0c8f70ae47e2859d6709669d13364ed7ae6fdb975e5",
-      text: xdef_text_166,
+      text: xdef_text_171,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints-siblings.xdef",
       rel_path: "test/test-constraints-siblings.xdef",
       sha256: "eec9c153f40b3ec99a82702f4fa10ceebcb2be0b65d2ca73a0d2b27dc988b022",
-      text: xdef_text_167,
+      text: xdef_text_172,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-constraints.xdef",
       rel_path: "test/test-constraints.xdef",
       sha256: "e2bab588384472c806dcc373a97ee58bac8cd87063e13a2b701b23e33db9b933",
-      text: xdef_text_168,
+      text: xdef_text_173,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-default-attr-prop-name.xdef",
       rel_path: "test/test-default-attr-prop-name.xdef",
       sha256: "5ba9a11da6970c0424604d5023ceec1a8eff441d49e070452819c647108c8833",
-      text: xdef_text_169,
+      text: xdef_text_174,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-filter.xdef",
       rel_path: "test/test-filter.xdef",
       sha256: "cb87662cfac1f9d8a99d28b268ce039d84d20607174d3996d063887aa3ca0478",
-      text: xdef_text_170,
+      text: xdef_text_175,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-lossless.xdef",
       rel_path: "test/test-lossless.xdef",
       sha256: "a63aca2bab5da4788d4491d909d9c90f47e425a02e551ec2a41e7c42afdf5656",
-      text: xdef_text_171,
+      text: xdef_text_176,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test-unknown-attr.xdef",
       rel_path: "test/test-unknown-attr.xdef",
       sha256: "65a696633c4c9a228d20669a38d19d4ceeea81d4adc94d78fbf3b8d65a3490d0",
-      text: xdef_text_172,
+      text: xdef_text_177,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test.xdef",
       rel_path: "test/test.xdef",
       sha256: "53db633a982da9604ed6b38827e4c831b4685ca20be344f1936a585395b7b949",
-      text: xdef_text_173,
+      text: xdef_text_178,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test2.xdef",
       rel_path: "test/test2.xdef",
       sha256: "670ab426565102b33315cd514ad16740811b61df8a60f90e8699054f1cca4aa3",
-      text: xdef_text_174,
+      text: xdef_text_179,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test_ext.xdef",
       rel_path: "test/test_ext.xdef",
       sha256: "10185bfd67014a951568d47d8bfe6b4e61f394db5e069e27af8f853b304459da",
-      text: xdef_text_175,
+      text: xdef_text_180,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/test_merge.xdef",
       rel_path: "test/test_merge.xdef",
       sha256: "6043f739c40665390b7092c1b202b799e31bd00bdd7becf34f3564a5fc809ecd",
-      text: xdef_text_176,
+      text: xdef_text_181,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/wi3-clean.xdef",
       rel_path: "test/wi3-clean.xdef",
       sha256: "2057c47a32de588d0a6111dc9ff7128962082fc5883b11cf532abc9df4449456",
-      text: xdef_text_177,
+      text: xdef_text_182,
     },
     {
       path: "nop-kernel/nop-xlang/src/test/resources/_vfs/test/xmeta-ext.xdef",
       rel_path: "test/xmeta-ext.xdef",
       sha256: "8acbb808589007392c176a890af87c5429db0710e6062465db268b5cebdb3112",
-      text: xdef_text_178,
+      text: xdef_text_183,
     },
     {
       path: "nop-spring/nop-spring-delta/src/main/resources/_vfs/nop/spring/schema/mapper.xdef",
       rel_path: "nop/spring/schema/mapper.xdef",
       sha256: "9eeb30e7d4854136c5ce362420c270fd1fc1e97da60e4da467d6361e1d37e684",
-      text: xdef_text_179,
+      text: xdef_text_184,
     },
     {
       path: "nop-task/nop-task-ext/src/test/resources/_vfs/nop/demo/task/task.xdef",
       rel_path: "nop/demo/task/task.xdef",
       sha256: "60249a29ab69c764f697402aad051cda598b26ef08de7fb506e18b04b4001aae",
-      text: xdef_text_180,
+      text: xdef_text_185,
     },
     {
       path: "nop-tools/nop-lint/nop-lint-core/src/main/resources/_vfs/nop/lint/schema/lint-rule.xdef",
       rel_path: "nop/lint/schema/lint-rule.xdef",
       sha256: "e3a93b1a562cf214437b0029bdb6c036f1e4eb4c6be57dc93fca88dd6a50fbde",
-      text: xdef_text_181,
+      text: xdef_text_186,
     },
     {
       path: "nop-tools/nop-lint/nop-lint-core/src/main/resources/_vfs/nop/lint/schema/lint-ruleset.xdef",
       rel_path: "nop/lint/schema/lint-ruleset.xdef",
       sha256: "42247a5e8a049e434381b977d9071250646aa6460e12b96d92dcefbff8f8a002",
-      text: xdef_text_182,
+      text: xdef_text_187,
     },
   ]
 }
 
 ///|
 /// inventory `xdef` family 全量 item 数（total = src + build）。
-pub const EXPECTED_XDEF_COUNT : Int32 = 358
+pub const EXPECTED_XDEF_COUNT : Int32 = 368
 
 ///|
 /// src 侧 item 数（可检出、逐文件加载/校验断言面）。
-pub const EXPECTED_XDEF_SRC_COUNT : Int32 = 183
+pub const EXPECTED_XDEF_SRC_COUNT : Int32 = 188
 
 ///|
 /// 构建副本数（registered carrier parity-wi4：只登记计数，不做加载断言）。
-pub const EXPECTED_XDEF_BUILD_COUNT : Int32 = 175
+pub const EXPECTED_XDEF_BUILD_COUNT : Int32 = 180

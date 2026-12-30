@@ -53,6 +53,47 @@ const FAMILIES = [
     struct: 'ModelXmetaCorpusItem',
     fn: 'xmeta_corpus_items',
   },
+  // WI14 six-family extension (plan
+  // docs/plans/nop-model-compat/2026-12-31-11800-wi14-model-resource-config-families-plan.md):
+  // resource/config model families, same verbatim embed + sha256 carrier
+  // shape. Load faces differ per family (see model_config_corpus.mbt /
+  // model_xml_corpus.mbt wrappers); this generator stays family-agnostic.
+  {
+    family: 'dict',
+    prefix: 'dict',
+    struct: 'DictCorpusItem',
+    fn: 'dict_corpus_items',
+  },
+  {
+    family: 'i18n',
+    prefix: 'i18n',
+    struct: 'I18nCorpusItem',
+    fn: 'i18n_corpus_items',
+  },
+  {
+    family: 'beans',
+    prefix: 'beans',
+    struct: 'BeansCorpusItem',
+    fn: 'beans_corpus_items',
+  },
+  {
+    family: 'json-config',
+    prefix: 'jsonconfig',
+    struct: 'JsonConfigCorpusItem',
+    fn: 'jsonconfig_corpus_items',
+  },
+  {
+    family: 'yaml-config',
+    prefix: 'yamlconfig',
+    struct: 'YamlConfigCorpusItem',
+    fn: 'yamlconfig_corpus_items',
+  },
+  {
+    family: 'yml-config',
+    prefix: 'ymlconfig',
+    struct: 'YmlConfigCorpusItem',
+    fn: 'ymlconfig_corpus_items',
+  },
 ];
 
 function escLine(line) {

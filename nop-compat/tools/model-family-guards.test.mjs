@@ -35,13 +35,14 @@ async function runMain(fn, argv) {
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
-// Build a fixture: 3 families, 4 items (3 src + 1 build copy), all present.
+// Build a fixture: 4 families, 5 items (4 src + 1 build copy), all present.
 async function makeFixture({ corruptSrc = false, dropFile = false } = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), 'model-family-guards-'));
   const nopDir = path.join(dir, 'nop');
   const fileBody = 'hello-model\n';
   const items = [
     ['nop-a/src/main/resources/_vfs/nop/model/a.orm.xml', 'orm', fileBody],
+    ['nop-d/src/main/resources/_vfs/dict/core/d.dict.yaml', 'dict', fileBody],
     ['nop-a/src/main/resources/_vfs/nop/model/b.orm.xml', 'orm', fileBody],
     ['nop-b/src/main/resources/_vfs/nop/view/v.xml', 'view', fileBody],
     // pin-era build copy (target segment) — registered carrier, never hashed
@@ -56,6 +57,7 @@ async function makeFixture({ corruptSrc = false, dropFile = false } = {}) {
     families: [
       { family: 'amis-page', count: 1 },
       { family: 'orm', count: 3 },
+      { family: 'dict', count: 1 },
       { family: 'view', count: 1 },
     ],
     dialectRegistry: [],
@@ -81,7 +83,7 @@ async function makeFixture({ corruptSrc = false, dropFile = false } = {}) {
     pinnedCommit: inventory.pinnedCommit,
     inventoryPath: 'inv.json',
     nopDir: 'nop',
-    declared: { families: 3, items: 5, src: 3, build: 2, orm: 3 },
+    declared: { families: 4, items: 6, src: 4, build: 2, orm: 3 },
     rows: [
       {
         family: 'amis-page',
@@ -99,6 +101,15 @@ async function makeFixture({ corruptSrc = false, dropFile = false } = {}) {
         build: 1,
         classes: ['full-load', 'generate'],
         owner: 'WI2',
+        carrier: '',
+      },
+      {
+        family: 'dict',
+        total: 1,
+        src: 1,
+        build: 0,
+        classes: ['full-load'],
+        owner: 'nop-model-compat WI14',
         carrier: '',
       },
       {
@@ -140,7 +151,7 @@ test('extractEmbeddedJson round-trips the data-face block', async () => {
   try {
     const parsed = JSON.parse(extractEmbeddedJson(await (await import('fs/promises')).readFile(f.dataPath, 'utf8')));
     assert.equal(parsed.schema, 'nop-compat-model-inventory/1');
-    assert.equal(parsed.rows.length, 3);
+    assert.equal(parsed.rows.length, 4);
   } finally {
     await close(f);
   }

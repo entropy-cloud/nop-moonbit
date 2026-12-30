@@ -1,7 +1,7 @@
-/// inventory `xmeta` family 全量语料（1028 items = src 515 +
-/// 构建副本 513（registered carrier，parity WI3 裁决口径：登记不加载）。
+/// inventory `xmeta` family 全量语料（1033 items = src 518 +
+/// 构建副本 515（registered carrier，parity WI3 裁决口径：登记不加载）。
 /// GENERATED FILE — node nop-compat/tools/gen-model-xml-corpus.mjs
-/// pin 5b0e96ca2489a6df411fd9bd87d782e1d67149e2；逐 item 从 nopDir live 文件原样嵌入（零抽样），
+/// pin 8d1d72abfed097be5f79d31a076950ad9a54b8fc；逐 item 从 nopDir live 文件原样嵌入（零抽样），
 /// sha256 与 nop-compat/suite/inventories/nop-builtin-models.json 逐位合验
 /// （见 model_xml_corpus_wbtest.mbt 与 check-model-hashes.mjs live-disk 守卫）。
 /// MoonBit 测试面无文件系统：live-load 由生成器读取并 verbatim 嵌入
@@ -8476,6 +8476,202 @@ let xmeta_text_160 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_161
 let xmeta_text_161 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
+  "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"paperclip\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
+  "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"文件记录\" i18n-en:displayName=\"File Record\" tagSet=\"gid\"\n" +
+  "      xmlns:ui=\"ui\" xmlns:orm=\"orm\">\n" +
+  "\n" +
+  "    <entityName>io.nop.file.dao.entity.NopFileRecord</entityName>\n" +
+  "\n" +
+  "    <primaryKey>fileId</primaryKey>\n" +
+  "\n" +
+  "    <x:gen-extends>\n" +
+  "        <meta-gen:DefaultMetaGenExtends xpl:lib=\"/nop/core/xlib/meta-gen.xlib\"/>\n" +
+  "    </x:gen-extends>\n" +
+  "\n" +
+  "    <x:post-extends>\n" +
+  "        <meta-gen:DefaultMetaPostExtends xpl:lib=\"/nop/core/xlib/meta-gen.xlib\"/>\n" +
+  "    </x:post-extends>\n" +
+  "\n" +
+  "    <keys/>\n" +
+  "\n" +
+  "    <props>\n" +
+  "        <prop name=\"fileId\" displayName=\"文件ID\" propId=\"1\" i18n-en:displayName=\"File ID\" tagSet=\"var\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"false\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileName\" displayName=\"文件名\" propId=\"2\" i18n-en:displayName=\"File Name\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"300\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"filePath\" displayName=\"文件路径\" propId=\"3\" i18n-en:displayName=\"File Path\" tagSet=\"var\"\n" +
+  "              mandatory=\"true\" queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"false\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"2000\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileExt\" displayName=\"扩展名\" propId=\"4\" i18n-en:displayName=\"File Ext\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"mimeType\" displayName=\"内容类型\" propId=\"5\" i18n-en:displayName=\"Mime Type\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"100\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileLength\" displayName=\"文件长度\" propId=\"6\" i18n-en:displayName=\"File Length\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.Long\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileLastModified\" displayName=\"文件修改时间\" propId=\"7\" i18n-en:displayName=\"Last Modified\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.sql.Timestamp\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"bizObjName\" displayName=\"对象名\" propId=\"8\" i18n-en:displayName=\"BizObjName\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"bizObjId\" displayName=\"对象ID\" propId=\"9\" i18n-en:displayName=\"BizObjId\" tagSet=\"var\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fieldName\" displayName=\"字段名\" propId=\"10\" i18n-en:displayName=\"Field Name\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"100\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileHash\" displayName=\"文件摘要\" propId=\"11\" i18n-en:displayName=\"File Hash\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"originFileId\" displayName=\"原始文件ID\" propId=\"12\" i18n-en:displayName=\"Original File ID\" tagSet=\"var\"\n" +
+  "              mandatory=\"true\" queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"isPublic\" displayName=\"是否允许公开访问\" propId=\"13\" i18n-en:displayName=\"Is Public\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"false\">\n" +
+  "            <schema type=\"java.lang.Boolean\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"delFlag\" displayName=\"删除标识\" propId=\"14\" i18n-en:displayName=\"Deleted\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"false\" updatable=\"true\" internal=\"true\" ui:show=\"X\">\n" +
+  "            <schema stdDomain=\"boolFlag\" domain=\"delFlag\" type=\"java.lang.Byte\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"createdBy\" displayName=\"创建人\" propId=\"15\" i18n-en:displayName=\"Created By\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"false\" updatable=\"false\">\n" +
+  "            <schema domain=\"createdBy\" type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"createTime\" displayName=\"创建时间\" propId=\"16\" i18n-en:displayName=\"Create Time\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"false\" updatable=\"false\">\n" +
+  "            <schema domain=\"createTime\" type=\"java.sql.Timestamp\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"remark\" displayName=\"备注\" propId=\"17\" i18n-en:displayName=\"Remark\" queryable=\"true\" sortable=\"true\"\n" +
+  "              insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "    </props>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_162
+let xmeta_text_162 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopFileRecord.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_163
+let xmeta_text_163 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
+  "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"paperclip\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
+  "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"文件记录\" i18n-en:displayName=\"File Record\" tagSet=\"gid\"\n" +
+  "      xmlns:ui=\"ui\" xmlns:orm=\"orm\">\n" +
+  "\n" +
+  "    <entityName>io.nop.file.dao.entity.NopFileRecord</entityName>\n" +
+  "\n" +
+  "    <primaryKey>fileId</primaryKey>\n" +
+  "\n" +
+  "    <x:gen-extends>\n" +
+  "        <meta-gen:DefaultMetaGenExtends xpl:lib=\"/nop/core/xlib/meta-gen.xlib\"/>\n" +
+  "    </x:gen-extends>\n" +
+  "\n" +
+  "    <x:post-extends>\n" +
+  "        <meta-gen:DefaultMetaPostExtends xpl:lib=\"/nop/core/xlib/meta-gen.xlib\"/>\n" +
+  "    </x:post-extends>\n" +
+  "\n" +
+  "    <keys/>\n" +
+  "\n" +
+  "    <props>\n" +
+  "        <prop name=\"fileId\" displayName=\"文件ID\" propId=\"1\" i18n-en:displayName=\"File ID\" tagSet=\"var\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"false\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileName\" displayName=\"文件名\" propId=\"2\" i18n-en:displayName=\"File Name\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"300\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"filePath\" displayName=\"文件路径\" propId=\"3\" i18n-en:displayName=\"File Path\" tagSet=\"var\"\n" +
+  "              mandatory=\"true\" queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"false\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"2000\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileExt\" displayName=\"扩展名\" propId=\"4\" i18n-en:displayName=\"File Ext\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"mimeType\" displayName=\"内容类型\" propId=\"5\" i18n-en:displayName=\"Mime Type\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"100\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileLength\" displayName=\"文件长度\" propId=\"6\" i18n-en:displayName=\"File Length\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.Long\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileLastModified\" displayName=\"文件修改时间\" propId=\"7\" i18n-en:displayName=\"Last Modified\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.sql.Timestamp\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"bizObjName\" displayName=\"对象名\" propId=\"8\" i18n-en:displayName=\"BizObjName\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"bizObjId\" displayName=\"对象ID\" propId=\"9\" i18n-en:displayName=\"BizObjId\" tagSet=\"var\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fieldName\" displayName=\"字段名\" propId=\"10\" i18n-en:displayName=\"Field Name\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"100\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"fileHash\" displayName=\"文件摘要\" propId=\"11\" i18n-en:displayName=\"File Hash\" queryable=\"true\"\n" +
+  "              sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"originFileId\" displayName=\"原始文件ID\" propId=\"12\" i18n-en:displayName=\"Original File ID\" tagSet=\"var\"\n" +
+  "              mandatory=\"true\" queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"isPublic\" displayName=\"是否允许公开访问\" propId=\"13\" i18n-en:displayName=\"Is Public\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"false\">\n" +
+  "            <schema type=\"java.lang.Boolean\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"delFlag\" displayName=\"删除标识\" propId=\"14\" i18n-en:displayName=\"Deleted\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"false\" updatable=\"true\" internal=\"true\" ui:show=\"X\">\n" +
+  "            <schema stdDomain=\"boolFlag\" domain=\"delFlag\" type=\"java.lang.Byte\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"createdBy\" displayName=\"创建人\" propId=\"15\" i18n-en:displayName=\"Created By\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"false\" updatable=\"false\">\n" +
+  "            <schema domain=\"createdBy\" type=\"java.lang.String\" precision=\"50\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"createTime\" displayName=\"创建时间\" propId=\"16\" i18n-en:displayName=\"Create Time\" mandatory=\"true\"\n" +
+  "              queryable=\"true\" sortable=\"true\" insertable=\"false\" updatable=\"false\">\n" +
+  "            <schema domain=\"createTime\" type=\"java.sql.Timestamp\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"remark\" displayName=\"备注\" propId=\"17\" i18n-en:displayName=\"Remark\" queryable=\"true\" sortable=\"true\"\n" +
+  "              insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema type=\"java.lang.String\" precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "    </props>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_164
+let xmeta_text_164 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopCredential.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -8492,8 +8688,8 @@ let xmeta_text_161 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_162
-let xmeta_text_162 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_165
+let xmeta_text_165 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"key\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"加密凭证\" i18n-en:displayName=\"Credential\" tagSet=\"audit\"\n" +
@@ -8604,16 +8800,16 @@ let xmeta_text_162 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_163
-let xmeta_text_163 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_166
+let xmeta_text_166 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopCredentialAuth.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_164
-let xmeta_text_164 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_167
+let xmeta_text_167 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"shield-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"凭证取用授权\" i18n-en:displayName=\"Credential Use Authorization\"\n" +
@@ -8666,16 +8862,16 @@ let xmeta_text_164 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_165
-let xmeta_text_165 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_168
+let xmeta_text_168 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopCredentialOauthState.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_166
-let xmeta_text_166 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_169
+let xmeta_text_169 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"history\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"OAuth授权State绑定\" i18n-en:displayName=\"OAuth State\"\n" +
@@ -8730,16 +8926,16 @@ let xmeta_text_166 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_167
-let xmeta_text_167 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_170
+let xmeta_text_170 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopCredentialUsage.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_168
-let xmeta_text_168 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_171
+let xmeta_text_171 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"link\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"凭证使用记录\" i18n-en:displayName=\"Credential Usage\"\n" +
@@ -8788,16 +8984,16 @@ let xmeta_text_168 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_169
-let xmeta_text_169 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_172
+let xmeta_text_172 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavAlertRule.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_170
-let xmeta_text_170 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_173
+let xmeta_text_173 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"bell\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"告警规则\" i18n-en:displayName=\"Alert Rule\" xmlns:ui=\"ui\"\n" +
@@ -8938,16 +9134,16 @@ let xmeta_text_170 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_171
-let xmeta_text_171 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_174
+let xmeta_text_174 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavAlertState.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_172
-let xmeta_text_172 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_175
+let xmeta_text_175 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"activity\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"告警状态\" i18n-en:displayName=\"Alert State\" xmlns:ui=\"ui\"\n" +
@@ -9048,16 +9244,16 @@ let xmeta_text_172 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_173
-let xmeta_text_173 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_176
+let xmeta_text_176 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavChatMessage.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_174
-let xmeta_text_174 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_177
+let xmeta_text_177 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"message-square\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"ChatBI会话消息\" i18n-en:displayName=\"ChatBI Session Message\"\n" +
@@ -9145,16 +9341,16 @@ let xmeta_text_174 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_175
-let xmeta_text_175 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_178
+let xmeta_text_178 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavChatSession.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_176
-let xmeta_text_176 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_179
+let xmeta_text_179 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"message-circle\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"ChatBI会话\" i18n-en:displayName=\"ChatBI Session\"\n" +
@@ -9225,16 +9421,16 @@ let xmeta_text_176 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_177
-let xmeta_text_177 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_180
+let xmeta_text_180 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavDashboard.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_178
-let xmeta_text_178 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_181
+let xmeta_text_181 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"layout-dashboard\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"看板\" i18n-en:displayName=\"Dashboard\"\n" +
@@ -9343,8 +9539,8 @@ let xmeta_text_178 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_179
-let xmeta_text_179 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_182
+let xmeta_text_182 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavDashboardShare.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -9357,8 +9553,8 @@ let xmeta_text_179 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_180
-let xmeta_text_180 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_183
+let xmeta_text_183 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"share-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"看板分享\" i18n-en:displayName=\"Dashboard Share\" xmlns:ui=\"ui\"\n" +
@@ -9454,16 +9650,16 @@ let xmeta_text_180 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_181
-let xmeta_text_181 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_184
+let xmeta_text_184 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavDashboardSnapshot.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_182
-let xmeta_text_182 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_185
+let xmeta_text_185 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-commit-horizontal\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"发布快照\"\n" +
@@ -9556,16 +9752,16 @@ let xmeta_text_182 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_183
-let xmeta_text_183 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_186
+let xmeta_text_186 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavDashboardTab.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_184
-let xmeta_text_184 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_187
+let xmeta_text_187 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"tabs\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"页签\" i18n-en:displayName=\"Dashboard Tab\" xmlns:ui=\"ui\"\n" +
@@ -9657,16 +9853,16 @@ let xmeta_text_184 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_185
-let xmeta_text_185 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_188
+let xmeta_text_188 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavDatasetRef.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_186
-let xmeta_text_186 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_189
+let xmeta_text_189 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"database\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据集引用\" i18n-en:displayName=\"Dataset Ref\" xmlns:ui=\"ui\"\n" +
@@ -9752,16 +9948,16 @@ let xmeta_text_186 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_187
-let xmeta_text_187 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_190
+let xmeta_text_190 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavExportTask.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_188
-let xmeta_text_188 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_191
+let xmeta_text_191 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"download\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"导出任务\" i18n-en:displayName=\"Export Task\" xmlns:ui=\"ui\"\n" +
@@ -9854,16 +10050,16 @@ let xmeta_text_188 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_189
-let xmeta_text_189 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_192
+let xmeta_text_192 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavFilterState.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_190
-let xmeta_text_190 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_193
+let xmeta_text_193 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"filter\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"筛选状态\" i18n-en:displayName=\"Filter State\" xmlns:ui=\"ui\"\n" +
@@ -9947,16 +10143,16 @@ let xmeta_text_190 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_191
-let xmeta_text_191 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_194
+let xmeta_text_194 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavPanel.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_192
-let xmeta_text_192 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_195
+let xmeta_text_195 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"panels-top-left\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"面板\" i18n-en:displayName=\"Panel\" xmlns:ui=\"ui\"\n" +
@@ -10060,16 +10256,16 @@ let xmeta_text_192 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_193
-let xmeta_text_193 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_196
+let xmeta_text_196 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavReportDelivery.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_194
-let xmeta_text_194 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_197
+let xmeta_text_197 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"send\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"报告交付历史\" i18n-en:displayName=\"Report Delivery\" xmlns:ui=\"ui\"\n" +
@@ -10173,16 +10369,16 @@ let xmeta_text_194 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_195
-let xmeta_text_195 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_198
+let xmeta_text_198 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavReportTask.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_196
-let xmeta_text_196 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_199
+let xmeta_text_199 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"calendar-clock\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"定时报告任务\" i18n-en:displayName=\"Report Task\" xmlns:ui=\"ui\"\n" +
@@ -10318,16 +10514,16 @@ let xmeta_text_196 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_197
-let xmeta_text_197 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_200
+let xmeta_text_200 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavScreen.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_198
-let xmeta_text_198 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_201
+let xmeta_text_201 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"monitor\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"大屏\" i18n-en:displayName=\"Screen\" xmlns:ui=\"ui\"\n" +
@@ -10441,16 +10637,16 @@ let xmeta_text_198 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_199
-let xmeta_text_199 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_202
+let xmeta_text_202 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavScreenSnapshot.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_200
-let xmeta_text_200 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_203
+let xmeta_text_203 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-commit-horizontal\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"大屏快照\"\n" +
@@ -10543,16 +10739,16 @@ let xmeta_text_200 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_201
-let xmeta_text_201 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_204
+let xmeta_text_204 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDatavScreenWidget.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_202
-let xmeta_text_202 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_205
+let xmeta_text_205 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"square\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"大屏组件\" i18n-en:displayName=\"Screen Widget\" xmlns:ui=\"ui\"\n" +
@@ -10668,16 +10864,16 @@ let xmeta_text_202 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_203
-let xmeta_text_203 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_206
+let xmeta_text_206 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_Cargo.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_204
-let xmeta_text_204 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_207
+let xmeta_text_207 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"package\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"货物\" i18n-en:displayName=\"Cargo\" xmlns:ui=\"ui\"\n" +
@@ -10818,16 +11014,16 @@ let xmeta_text_204 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_205
-let xmeta_text_205 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_208
+let xmeta_text_208 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_CarrierMovement.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_206
-let xmeta_text_206 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_209
+let xmeta_text_209 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"ship-wheel\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"运输动作\" i18n-en:displayName=\"Carrier Movement\" xmlns:ui=\"ui\"\n" +
@@ -10893,16 +11089,16 @@ let xmeta_text_206 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_207
-let xmeta_text_207 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_210
+let xmeta_text_210 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_HandlingEvent.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_208
-let xmeta_text_208 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_211
+let xmeta_text_211 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"calendar-clock\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"业务时间\" i18n-en:displayName=\"Handling Event\" xmlns:ui=\"ui\"\n" +
@@ -10970,16 +11166,16 @@ let xmeta_text_208 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_209
-let xmeta_text_209 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_212
+let xmeta_text_212 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_Leg.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_210
-let xmeta_text_210 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_213
+let xmeta_text_213 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"route\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"航段\" i18n-en:displayName=\"Leg\" xmlns:ui=\"ui\" xmlns:orm=\"orm\">\n" +
@@ -11051,16 +11247,16 @@ let xmeta_text_210 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_211
-let xmeta_text_211 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_214
+let xmeta_text_214 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_Location.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_212
-let xmeta_text_212 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_215
+let xmeta_text_215 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"map-pinned\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"位置\" i18n-en:displayName=\"Location\" xmlns:ui=\"ui\"\n" +
@@ -11099,16 +11295,16 @@ let xmeta_text_212 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_213
-let xmeta_text_213 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_216
+let xmeta_text_216 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_Voyage.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_214
-let xmeta_text_214 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_217
+let xmeta_text_217 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"ship\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"航程\" i18n-en:displayName=\"Voyage\" xmlns:ui=\"ui\"\n" +
@@ -11143,8 +11339,8 @@ let xmeta_text_214 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_215
-let xmeta_text_215 : String = "<meta x:extends=\"super\" x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xmeta_text_218
+let xmeta_text_218 : String = "<meta x:extends=\"super\" x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
   "        <prop name=\"extFldA\" displayName=\"扩展字段A\"\n" +
   "              queryable=\"true\" sortable=\"true\" insertable=\"true\" updatable=\"true\">\n" +
@@ -11159,8 +11355,8 @@ let xmeta_text_215 : String = "<meta x:extends=\"super\" x:schema=\"/nop/schema/
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_216
-let xmeta_text_216 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xmeta_text_219
+let xmeta_text_219 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
   "        <prop name=\"propA\" displayName=\"属性A\">\n" +
   "            <schema stdDomain=\"int\"/>\n" +
@@ -11184,8 +11380,8 @@ let xmeta_text_216 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_217
-let xmeta_text_217 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xmeta_text_220
+let xmeta_text_220 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:xpl=\"xpl\" xmlns:meta-gen=\"meta-gen\" xmlns:c=\"c\">\n" +
   "\n" +
   "    <x:post-extends>\n" +
@@ -11216,8 +11412,8 @@ let xmeta_text_217 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_218
-let xmeta_text_218 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+///文本常量 xmeta_text_221
+let xmeta_text_221 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
   "        <prop name=\"sid\" displayName=\"SID\" queryable=\"true\">\n" +
   "            <schema type=\"String\"/>\n" +
@@ -11245,16 +11441,16 @@ let xmeta_text_218 : String = "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_219
-let xmeta_text_219 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+///文本常量 xmeta_text_222
+let xmeta_text_222 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
   "<xmeta>\n" +
   "    <prop name=\"broken\">\n" +
   "</xmeta>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_220
-let xmeta_text_220 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_223
+let xmeta_text_223 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:biz=\"biz\" xmlns:graphql=\"graphql\"\n" +
   "      displayName=\"E2E Rec Child\">\n" +
@@ -11291,8 +11487,8 @@ let xmeta_text_220 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_221
-let xmeta_text_221 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_224
+let xmeta_text_224 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:biz=\"biz\" xmlns:graphql=\"graphql\"\n" +
   "      displayName=\"E2E Rec Master\">\n" +
@@ -11324,29 +11520,29 @@ let xmeta_text_221 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_222
-let xmeta_text_222 : String = "<meta xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/nop/schema/xmeta.xdef\"\n" +
+///文本常量 xmeta_text_225
+let xmeta_text_225 : String = "<meta xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/nop/schema/xmeta.xdef\"\n" +
   "/>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_223
-let xmeta_text_223 : String = "<meta xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
+///文本常量 xmeta_text_226
+let xmeta_text_226 : String = "<meta xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      x:schema=\"/nop/schema/xmeta.xdef\"\n" +
   "      ref=\"/test/reference/test-filter.xdef#FilterCondition\"\n" +
   "/>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_224
-let xmeta_text_224 : String = "<meta xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/nop/schema/xmeta.xdef\"\n" +
+///文本常量 xmeta_text_227
+let xmeta_text_227 : String = "<meta xmlns:x=\"/nop/schema/xdsl.xdef\" x:schema=\"/nop/schema/xmeta.xdef\"\n" +
   "      x:extends=\"a.xmeta,b.xmeta\"\n" +
   "/>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_225
-let xmeta_text_225 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_228
+let xmeta_text_228 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynApp.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -11355,8 +11551,8 @@ let xmeta_text_225 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_226
-let xmeta_text_226 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_229
+let xmeta_text_229 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"app-window\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"应用定义\" i18n-en:displayName=\"App Definition\" xmlns:ui=\"ui\"\n" +
@@ -11477,16 +11673,16 @@ let xmeta_text_226 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_227
-let xmeta_text_227 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_230
+let xmeta_text_230 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynAppModule.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_228
-let xmeta_text_228 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_231
+let xmeta_text_231 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"network\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"应用模块映射\" i18n-en:displayName=\"App Module Mapping\"\n" +
@@ -11559,16 +11755,16 @@ let xmeta_text_228 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_229
-let xmeta_text_229 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_232
+let xmeta_text_232 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynDomain.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_230
-let xmeta_text_230 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_233
+let xmeta_text_233 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"type\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据域\" i18n-en:displayName=\"Domain\" tagSet=\"dict\"\n" +
@@ -11661,16 +11857,16 @@ let xmeta_text_230 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_231
-let xmeta_text_231 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_234
+let xmeta_text_234 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynEntity.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_232
-let xmeta_text_232 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_235
+let xmeta_text_235 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"blocks\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"动态实体\" i18n-en:displayName=\"Dynamic Entity\"\n" +
@@ -11858,8 +12054,8 @@ let xmeta_text_232 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_233
-let xmeta_text_233 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_236
+let xmeta_text_236 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynEntityMeta.xmeta\"\n" +
   "      xmlns:ui=\"ui\">\n" +
   "\n" +
@@ -11877,8 +12073,8 @@ let xmeta_text_233 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_234
-let xmeta_text_234 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_237
+let xmeta_text_237 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"database\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体元数据\" i18n-en:displayName=\"Entity Meta\" xmlns:ui=\"ui\"\n" +
@@ -12017,16 +12213,16 @@ let xmeta_text_234 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_235
-let xmeta_text_235 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_238
+let xmeta_text_238 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynEntityRelation.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_236
-let xmeta_text_236 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_239
+let xmeta_text_239 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"link-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体关联\" i18n-en:displayName=\"Entity Relation\" xmlns:ui=\"ui\"\n" +
@@ -12099,16 +12295,16 @@ let xmeta_text_236 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_237
-let xmeta_text_237 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_240
+let xmeta_text_240 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynEntityRelationMeta.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_238
-let xmeta_text_238 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_241
+let xmeta_text_241 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"link-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体关联属性定义\" i18n-en:displayName=\"Entity Relation Meta\"\n" +
@@ -12243,16 +12439,16 @@ let xmeta_text_238 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_239
-let xmeta_text_239 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_242
+let xmeta_text_242 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynFile.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_240
-let xmeta_text_240 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_243
+let xmeta_text_243 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-code\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"模块文件\" i18n-en:displayName=\"Module File\" xmlns:ui=\"ui\"\n" +
@@ -12343,8 +12539,8 @@ let xmeta_text_240 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_241
-let xmeta_text_241 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_244
+let xmeta_text_244 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynFunctionMeta.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -12359,8 +12555,8 @@ let xmeta_text_241 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_242
-let xmeta_text_242 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_245
+let xmeta_text_245 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"square-function\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体函数定义\" i18n-en:displayName=\"Function Meta\" xmlns:ui=\"ui\"\n" +
@@ -12475,8 +12671,8 @@ let xmeta_text_242 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_243
-let xmeta_text_243 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_246
+let xmeta_text_246 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynModule.xmeta\"\n" +
   "      xmlns:ui=\"ui\">\n" +
   "\n" +
@@ -12497,8 +12693,8 @@ let xmeta_text_243 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_244
-let xmeta_text_244 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_247
+let xmeta_text_247 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"boxes\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"模块定义\" i18n-en:displayName=\"Module Definition\" xmlns:ui=\"ui\"\n" +
@@ -12677,16 +12873,16 @@ let xmeta_text_244 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_245
-let xmeta_text_245 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_248
+let xmeta_text_248 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynModuleDep.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_246
-let xmeta_text_246 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_249
+let xmeta_text_249 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"link-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"模块依赖\" i18n-en:displayName=\"Module Dependency\"\n" +
@@ -12761,16 +12957,16 @@ let xmeta_text_246 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_247
-let xmeta_text_247 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_250
+let xmeta_text_250 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynPage.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_248
-let xmeta_text_248 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_251
+let xmeta_text_251 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"layout-template\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"页面定义\" i18n-en:displayName=\"Page Definition\" xmlns:ui=\"ui\"\n" +
@@ -12865,16 +13061,16 @@ let xmeta_text_248 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_249
-let xmeta_text_249 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_252
+let xmeta_text_252 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynPatchFile.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_250
-let xmeta_text_250 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_253
+let xmeta_text_253 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-diff\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"补丁文件\" i18n-en:displayName=\"Patch File\" xmlns:ui=\"ui\"\n" +
@@ -12978,16 +13174,16 @@ let xmeta_text_250 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_251
-let xmeta_text_251 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_254
+let xmeta_text_254 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynPropMeta.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_252
-let xmeta_text_252 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_255
+let xmeta_text_255 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"list-tree\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"属性元数据\" i18n-en:displayName=\"Property Meta\" xmlns:ui=\"ui\"\n" +
@@ -13142,16 +13338,16 @@ let xmeta_text_252 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_253
-let xmeta_text_253 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_256
+let xmeta_text_256 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopDynSql.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_254
-let xmeta_text_254 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_257
+let xmeta_text_257 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"database\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"SQL定义\" i18n-en:displayName=\"Module SQL\" xmlns:ui=\"ui\"\n" +
@@ -13301,16 +13497,16 @@ let xmeta_text_254 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_255
-let xmeta_text_255 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_258
+let xmeta_text_258 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopFileRecord.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_256
-let xmeta_text_256 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_259
+let xmeta_text_259 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"paperclip\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"文件记录\" i18n-en:displayName=\"File Record\" tagSet=\"gid\"\n" +
@@ -13403,8 +13599,8 @@ let xmeta_text_256 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_257
-let xmeta_text_257 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
+///文本常量 xmeta_text_260
+let xmeta_text_260 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
   "    <props>\n" +
   "        <prop name=\"codeKey\" displayName=\"验证码Key\" published=\"false\" internal=\"true\">\n" +
   "            <schema type=\"java.lang.String\"/>\n" +
@@ -13419,8 +13615,8 @@ let xmeta_text_257 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_258
-let xmeta_text_258 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
+///文本常量 xmeta_text_261
+let xmeta_text_261 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
   "    <props>\n" +
   "        <prop name=\"id\" displayName=\"ID\">\n" +
   "            <schema type=\"java.lang.String\"/>\n" +
@@ -13435,16 +13631,16 @@ let xmeta_text_258 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_259
-let xmeta_text_259 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
+///文本常量 xmeta_text_262
+let xmeta_text_262 : String = "<meta x:schema=\"/test/test.xdef\">\n" +
   "    <forms>\n" +
   "        <form id=\"a\" />\n" +
   "    </forms>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_260
-let xmeta_text_260 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_263
+let xmeta_text_263 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13455,8 +13651,8 @@ let xmeta_text_260 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_261
-let xmeta_text_261 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_264
+let xmeta_text_264 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13470,8 +13666,8 @@ let xmeta_text_261 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_262
-let xmeta_text_262 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_265
+let xmeta_text_265 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13488,8 +13684,8 @@ let xmeta_text_262 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_263
-let xmeta_text_263 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_266
+let xmeta_text_266 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13508,8 +13704,8 @@ let xmeta_text_263 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_264
-let xmeta_text_264 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_267
+let xmeta_text_267 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13520,8 +13716,8 @@ let xmeta_text_264 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_265
-let xmeta_text_265 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_268
+let xmeta_text_268 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13539,8 +13735,8 @@ let xmeta_text_265 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_266
-let xmeta_text_266 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_269
+let xmeta_text_269 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13561,8 +13757,8 @@ let xmeta_text_266 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_267
-let xmeta_text_267 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_270
+let xmeta_text_270 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "    <props>\n" +
@@ -13580,59 +13776,6 @@ let xmeta_text_267 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "        <prop name=\"active\" displayName=\"Active\" type=\"Integer\">\n" +
   "            <schema domain=\"boolFlag\"/>\n" +
   "        </prop>\n" +
-  "    </props>\n" +
-  "</meta>\n" +
-  ""
-
-///|
-///文本常量 xmeta_text_268
-let xmeta_text_268 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
-  "    <props>\n" +
-  "        <prop name=\"id\" displayName=\"Id\" type=\"Long\"/>\n" +
-  "        <prop name=\"name\" displayName=\"Name\" type=\"String\"/>\n" +
-  "        <prop name=\"status\" displayName=\"Status\" type=\"Integer\">\n" +
-  "            <schema dict=\"active-status\"/>\n" +
-  "        </prop>\n" +
-  "        <prop name=\"remark\" displayName=\"Remark\" type=\"String\">\n" +
-  "            <schema precision=\"200\"/>\n" +
-  "        </prop>\n" +
-  "    </props>\n" +
-  "</meta>\n" +
-  ""
-
-///|
-///文本常量 xmeta_text_269
-let xmeta_text_269 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
-  "    <props>\n" +
-  "        <prop name=\"id\" displayName=\"Id\" type=\"Long\"/>\n" +
-  "        <prop name=\"name\" displayName=\"Name\" type=\"String\"/>\n" +
-  "        <prop name=\"status\" displayName=\"Status\" type=\"Integer\">\n" +
-  "            <schema dict=\"active-status\"/>\n" +
-  "        </prop>\n" +
-  "        <prop name=\"remark\" displayName=\"Remark\" type=\"String\">\n" +
-  "            <schema precision=\"200\"/>\n" +
-  "        </prop>\n" +
-  "    </props>\n" +
-  "</meta>\n" +
-  ""
-
-///|
-///文本常量 xmeta_text_270
-let xmeta_text_270 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
-  "    <tree parentProp=\"parentId\" childrenProp=\"children\" rootParentValue=\"0\"/>\n" +
-  "    <props>\n" +
-  "        <prop name=\"id\" displayName=\"ID\" type=\"String\" mandatory=\"true\"/>\n" +
-  "        <prop name=\"name\" displayName=\"Name\" type=\"String\" mandatory=\"true\"/>\n" +
-  "        <prop name=\"parentId\" displayName=\"Parent\" type=\"String\" insertable=\"true\" updatable=\"true\">\n" +
-  "            <schema domain=\"tree-parent\"/>\n" +
-  "        </prop>\n" +
-  "        <prop name=\"order\" displayName=\"Order\" type=\"Integer\"/>\n" +
   "    </props>\n" +
   "</meta>\n" +
   ""
@@ -13658,6 +13801,59 @@ let xmeta_text_271 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_272
 let xmeta_text_272 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+  "    <props>\n" +
+  "        <prop name=\"id\" displayName=\"Id\" type=\"Long\"/>\n" +
+  "        <prop name=\"name\" displayName=\"Name\" type=\"String\"/>\n" +
+  "        <prop name=\"status\" displayName=\"Status\" type=\"Integer\">\n" +
+  "            <schema dict=\"active-status\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"remark\" displayName=\"Remark\" type=\"String\">\n" +
+  "            <schema precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "    </props>\n" +
+  "</meta>\n" +
+  ""
+
+///|
+///文本常量 xmeta_text_273
+let xmeta_text_273 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+  "    <tree parentProp=\"parentId\" childrenProp=\"children\" rootParentValue=\"0\"/>\n" +
+  "    <props>\n" +
+  "        <prop name=\"id\" displayName=\"ID\" type=\"String\" mandatory=\"true\"/>\n" +
+  "        <prop name=\"name\" displayName=\"Name\" type=\"String\" mandatory=\"true\"/>\n" +
+  "        <prop name=\"parentId\" displayName=\"Parent\" type=\"String\" insertable=\"true\" updatable=\"true\">\n" +
+  "            <schema domain=\"tree-parent\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"order\" displayName=\"Order\" type=\"Integer\"/>\n" +
+  "    </props>\n" +
+  "</meta>\n" +
+  ""
+
+///|
+///文本常量 xmeta_text_274
+let xmeta_text_274 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
+  "    <props>\n" +
+  "        <prop name=\"id\" displayName=\"Id\" type=\"Long\"/>\n" +
+  "        <prop name=\"name\" displayName=\"Name\" type=\"String\"/>\n" +
+  "        <prop name=\"status\" displayName=\"Status\" type=\"Integer\">\n" +
+  "            <schema dict=\"active-status\"/>\n" +
+  "        </prop>\n" +
+  "        <prop name=\"remark\" displayName=\"Remark\" type=\"String\">\n" +
+  "            <schema precision=\"200\"/>\n" +
+  "        </prop>\n" +
+  "    </props>\n" +
+  "</meta>\n" +
+  ""
+
+///|
+///文本常量 xmeta_text_275
+let xmeta_text_275 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopJobFire.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -13681,8 +13877,8 @@ let xmeta_text_272 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_273
-let xmeta_text_273 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_276
+let xmeta_text_276 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"flame\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"触发批次\" i18n-en:displayName=\"Job Fire\" xmlns:ui=\"ui\"\n" +
@@ -13837,8 +14033,8 @@ let xmeta_text_273 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_274
-let xmeta_text_274 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_277
+let xmeta_text_277 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopJobSchedule.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -13857,8 +14053,8 @@ let xmeta_text_274 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_275
-let xmeta_text_275 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_278
+let xmeta_text_278 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"calendar-clock\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"调度定义\" i18n-en:displayName=\"Job Schedule\" xmlns:ui=\"ui\"\n" +
@@ -14082,8 +14278,8 @@ let xmeta_text_275 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_276
-let xmeta_text_276 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_279
+let xmeta_text_279 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopJobTask.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -14106,8 +14302,8 @@ let xmeta_text_276 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_277
-let xmeta_text_277 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_280
+let xmeta_text_280 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"circle-play\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"执行任务\" i18n-en:displayName=\"Job Task\" tagSet=\"mapper\"\n" +
@@ -14252,16 +14448,16 @@ let xmeta_text_277 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_278
-let xmeta_text_278 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_281
+let xmeta_text_281 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopJobTaskLog.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_279
-let xmeta_text_279 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_282
+let xmeta_text_282 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-lines\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"执行日志\" i18n-en:displayName=\"Job Task Log\" xmlns:ui=\"ui\"\n" +
@@ -14355,8 +14551,8 @@ let xmeta_text_279 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_280
-let xmeta_text_280 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_283
+let xmeta_text_283 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaBusinessDomain.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -14364,8 +14560,8 @@ let xmeta_text_280 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_281
-let xmeta_text_281 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_284
+let xmeta_text_284 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"building\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"业务组织域\" i18n-en:displayName=\"Meta Business Domain\"\n" +
@@ -14491,8 +14687,8 @@ let xmeta_text_281 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_282
-let xmeta_text_282 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_285
+let xmeta_text_285 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaCatalog.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -14500,8 +14696,8 @@ let xmeta_text_282 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_283
-let xmeta_text_283 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_286
+let xmeta_text_286 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"bar-chart-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"运行时统计快照\" i18n-en:displayName=\"Meta Catalog\" xmlns:ui=\"ui\"\n" +
@@ -14600,8 +14796,8 @@ let xmeta_text_283 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_284
-let xmeta_text_284 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_287
+let xmeta_text_287 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaClassification.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -14609,8 +14805,8 @@ let xmeta_text_284 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_285
-let xmeta_text_285 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_288
+let xmeta_text_288 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"layers\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"分类体系\" i18n-en:displayName=\"Meta Classification\"\n" +
@@ -14715,8 +14911,8 @@ let xmeta_text_285 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_286
-let xmeta_text_286 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_289
+let xmeta_text_289 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:wf=\"wf\"\n" +
   "      x:extends=\"_NopMetaDataContract.xmeta\" wf:wfName=\"metaDataContractApproval\">\n" +
   "\n" +
@@ -14736,8 +14932,8 @@ let xmeta_text_286 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_287
-let xmeta_text_287 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_290
+let xmeta_text_290 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-check-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据契约\" i18n-en:displayName=\"Meta Data Contract\"\n" +
@@ -14889,8 +15085,8 @@ let xmeta_text_287 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_288
-let xmeta_text_288 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_291
+let xmeta_text_291 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaDataProduct.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -14898,8 +15094,8 @@ let xmeta_text_288 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_289
-let xmeta_text_289 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_292
+let xmeta_text_292 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"box\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据产品\" i18n-en:displayName=\"Meta Data Product\" xmlns:ui=\"ui\"\n" +
@@ -15055,8 +15251,8 @@ let xmeta_text_289 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_290
-let xmeta_text_290 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_293
+let xmeta_text_293 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:ext=\"ext\" x:extends=\"_NopMetaDataSource.xmeta\">\n" +
   "\n" +
@@ -15084,8 +15280,8 @@ let xmeta_text_290 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_291
-let xmeta_text_291 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_294
+let xmeta_text_294 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"plug\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据源\" i18n-en:displayName=\"Meta Datasource\" xmlns:ui=\"ui\"\n" +
@@ -15172,8 +15368,8 @@ let xmeta_text_291 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_292
-let xmeta_text_292 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_295
+let xmeta_text_295 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaDict.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -15181,8 +15377,8 @@ let xmeta_text_292 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_293
-let xmeta_text_293 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_296
+let xmeta_text_296 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"book-open\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"元数据字典\" i18n-en:displayName=\"Meta Dict\" xmlns:ui=\"ui\"\n" +
@@ -15293,8 +15489,8 @@ let xmeta_text_293 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_294
-let xmeta_text_294 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_297
+let xmeta_text_297 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaDictItem.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -15302,8 +15498,8 @@ let xmeta_text_294 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_295
-let xmeta_text_295 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_298
+let xmeta_text_298 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"list\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"字典项\" i18n-en:displayName=\"Meta Dict Item\" xmlns:ui=\"ui\"\n" +
@@ -15405,8 +15601,8 @@ let xmeta_text_295 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_296
-let xmeta_text_296 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_299
+let xmeta_text_299 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaDomain.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -15414,8 +15610,8 @@ let xmeta_text_296 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_297
-let xmeta_text_297 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_300
+let xmeta_text_300 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"ruler\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"域定义\" i18n-en:displayName=\"Meta Domain\" xmlns:ui=\"ui\"\n" +
@@ -15545,8 +15741,8 @@ let xmeta_text_297 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_298
-let xmeta_text_298 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_301
+let xmeta_text_301 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntity.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -15554,8 +15750,8 @@ let xmeta_text_298 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_299
-let xmeta_text_299 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_302
+let xmeta_text_302 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"table\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"元数据实体\" i18n-en:displayName=\"Meta Entity\" xmlns:ui=\"ui\"\n" +
@@ -15884,16 +16080,16 @@ let xmeta_text_299 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_300
-let xmeta_text_300 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_303
+let xmeta_text_303 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityDimension.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_301
-let xmeta_text_301 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_304
+let xmeta_text_304 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"milestone\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体维度\" i18n-en:displayName=\"Meta Entity Dimension\"\n" +
@@ -16008,8 +16204,8 @@ let xmeta_text_301 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_302
-let xmeta_text_302 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_305
+let xmeta_text_305 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityField.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -16017,8 +16213,8 @@ let xmeta_text_302 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_303
-let xmeta_text_303 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_306
+let xmeta_text_306 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"columns-3\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体字段\" i18n-en:displayName=\"Meta Entity Field\" xmlns:ui=\"ui\"\n" +
@@ -16201,16 +16397,16 @@ let xmeta_text_303 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_304
-let xmeta_text_304 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_307
+let xmeta_text_307 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityFilter.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_305
-let xmeta_text_305 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_308
+let xmeta_text_308 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"filter\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体过滤器\" i18n-en:displayName=\"Meta Entity Filter\"\n" +
@@ -16314,8 +16510,8 @@ let xmeta_text_305 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_306
-let xmeta_text_306 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_309
+let xmeta_text_309 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityIndex.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -16323,8 +16519,8 @@ let xmeta_text_306 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_307
-let xmeta_text_307 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_310
+let xmeta_text_310 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"list-ordered\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体索引\" i18n-en:displayName=\"Meta Entity Index\" xmlns:ui=\"ui\"\n" +
@@ -16424,16 +16620,16 @@ let xmeta_text_307 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_308
-let xmeta_text_308 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_311
+let xmeta_text_311 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityJoin.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_309
-let xmeta_text_309 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_312
+let xmeta_text_312 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"merge\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体关联\" i18n-en:displayName=\"Meta Entity Join\" xmlns:ui=\"ui\"\n" +
@@ -16546,16 +16742,16 @@ let xmeta_text_309 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_310
-let xmeta_text_310 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_313
+let xmeta_text_313 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityMeasure.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_311
-let xmeta_text_311 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_314
+let xmeta_text_314 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"calculator\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体指标\" i18n-en:displayName=\"Meta Entity Measure\"\n" +
@@ -16674,8 +16870,8 @@ let xmeta_text_311 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_312
-let xmeta_text_312 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_315
+let xmeta_text_315 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityMethod.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -16684,8 +16880,8 @@ let xmeta_text_312 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_313
-let xmeta_text_313 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_316
+let xmeta_text_316 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"function-square\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体方法\" i18n-en:displayName=\"Meta Entity Method\"\n" +
@@ -16805,8 +17001,8 @@ let xmeta_text_313 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_314
-let xmeta_text_314 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_317
+let xmeta_text_317 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityRelation.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -16814,8 +17010,8 @@ let xmeta_text_314 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_315
-let xmeta_text_315 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_318
+let xmeta_text_318 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-branch\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体关系\" i18n-en:displayName=\"Meta Entity Relation\"\n" +
@@ -16937,8 +17133,8 @@ let xmeta_text_315 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_316
-let xmeta_text_316 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_319
+let xmeta_text_319 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaEntityUniqueKey.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -16946,8 +17142,8 @@ let xmeta_text_316 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_317
-let xmeta_text_317 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_320
+let xmeta_text_320 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"key-round\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"实体唯一键\" i18n-en:displayName=\"Meta Entity Unique Key\"\n" +
@@ -17042,8 +17238,8 @@ let xmeta_text_317 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_318
-let xmeta_text_318 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_321
+let xmeta_text_321 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaGlossary.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17051,8 +17247,8 @@ let xmeta_text_318 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_319
-let xmeta_text_319 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_322
+let xmeta_text_322 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"book-text\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"词汇表\" i18n-en:displayName=\"Meta Glossary\" xmlns:ui=\"ui\"\n" +
@@ -17160,8 +17356,8 @@ let xmeta_text_319 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_320
-let xmeta_text_320 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_323
+let xmeta_text_323 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaGlossaryTerm.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17169,8 +17365,8 @@ let xmeta_text_320 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_321
-let xmeta_text_321 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_324
+let xmeta_text_324 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"bookmark\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"词汇表术语\" i18n-en:displayName=\"Meta Glossary Term\"\n" +
@@ -17341,8 +17537,8 @@ let xmeta_text_321 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_322
-let xmeta_text_322 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_325
+let xmeta_text_325 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaLineageEdge.xmeta\">\n" +
   "\n" +
   "    <!--\n" +
@@ -17355,8 +17551,8 @@ let xmeta_text_322 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_323
-let xmeta_text_323 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_326
+let xmeta_text_326 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"waypoints\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"血缘边\" i18n-en:displayName=\"Meta Lineage Edge\" xmlns:ui=\"ui\"\n" +
@@ -17486,8 +17682,8 @@ let xmeta_text_323 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_324
-let xmeta_text_324 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_327
+let xmeta_text_327 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaManifest.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17495,8 +17691,8 @@ let xmeta_text_324 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_325
-let xmeta_text_325 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_328
+let xmeta_text_328 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"camera\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"元数据快照\" i18n-en:displayName=\"Meta Manifest\" xmlns:ui=\"ui\"\n" +
@@ -17585,8 +17781,8 @@ let xmeta_text_325 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_326
-let xmeta_text_326 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_329
+let xmeta_text_329 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaMethodArg.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17595,8 +17791,8 @@ let xmeta_text_326 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_327
-let xmeta_text_327 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_330
+let xmeta_text_330 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"braces\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"方法参数\" i18n-en:displayName=\"Meta Method Arg\" xmlns:ui=\"ui\"\n" +
@@ -17678,8 +17874,8 @@ let xmeta_text_327 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_328
-let xmeta_text_328 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_331
+let xmeta_text_331 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaModelChangedEvent.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17687,8 +17883,8 @@ let xmeta_text_328 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_329
-let xmeta_text_329 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_332
+let xmeta_text_332 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"history\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"元数据变更事件\" i18n-en:displayName=\"Meta Model Changed Event\"\n" +
@@ -17798,8 +17994,8 @@ let xmeta_text_329 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_330
-let xmeta_text_330 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_333
+let xmeta_text_333 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaModule.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17807,8 +18003,8 @@ let xmeta_text_330 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_331
-let xmeta_text_331 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_334
+let xmeta_text_334 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"boxes\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"元数据模块\" i18n-en:displayName=\"Meta Module\" xmlns:ui=\"ui\"\n" +
@@ -17986,8 +18182,8 @@ let xmeta_text_331 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_332
-let xmeta_text_332 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_335
+let xmeta_text_335 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaOrmModel.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -17995,8 +18191,8 @@ let xmeta_text_332 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_333
-let xmeta_text_333 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_336
+let xmeta_text_336 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-code\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"ORM模型\" i18n-en:displayName=\"Meta ORM Model\" xmlns:ui=\"ui\"\n" +
@@ -18102,8 +18298,8 @@ let xmeta_text_333 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_334
-let xmeta_text_334 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_337
+let xmeta_text_337 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaPipeline.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18111,8 +18307,8 @@ let xmeta_text_334 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_335
-let xmeta_text_335 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_338
+let xmeta_text_338 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-commit-horizontal\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据管道\"\n" +
@@ -18218,8 +18414,8 @@ let xmeta_text_335 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_336
-let xmeta_text_336 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_339
+let xmeta_text_339 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaProfilingResult.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18227,8 +18423,8 @@ let xmeta_text_336 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_337
-let xmeta_text_337 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_340
+let xmeta_text_340 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"chart-no-axes-combined\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据剖析结果\"\n" +
@@ -18329,8 +18525,8 @@ let xmeta_text_337 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_338
-let xmeta_text_338 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_341
+let xmeta_text_341 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaProfilingRule.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18338,8 +18534,8 @@ let xmeta_text_338 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_339
-let xmeta_text_339 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_342
+let xmeta_text_342 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"microscope\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据剖析规则\" i18n-en:displayName=\"Meta Profiling Rule\"\n" +
@@ -18453,8 +18649,8 @@ let xmeta_text_339 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_340
-let xmeta_text_340 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_343
+let xmeta_text_343 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaQualityCheckpoint.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18462,8 +18658,8 @@ let xmeta_text_340 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_341
-let xmeta_text_341 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_344
+let xmeta_text_344 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"clipboard-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"质量检查点\" i18n-en:displayName=\"Meta Quality Checkpoint\"\n" +
@@ -18581,8 +18777,8 @@ let xmeta_text_341 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_342
-let xmeta_text_342 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_345
+let xmeta_text_345 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaQualityResult.xmeta\">\n" +
   "\n" +
   "    <!-- P2-33（plan 2026-08-16-0920-2）：状态机字段收紧 GraphQL __update 输入面。\n" +
@@ -18599,8 +18795,8 @@ let xmeta_text_342 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_343
-let xmeta_text_343 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_346
+let xmeta_text_346 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"chart-no-axes-column\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"质量结果\"\n" +
@@ -18719,8 +18915,8 @@ let xmeta_text_343 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_344
-let xmeta_text_344 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_347
+let xmeta_text_347 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaQualityRule.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18728,8 +18924,8 @@ let xmeta_text_344 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_345
-let xmeta_text_345 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_348
+let xmeta_text_348 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"shield-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"质量规则\" i18n-en:displayName=\"Meta Quality Rule\" xmlns:ui=\"ui\"\n" +
@@ -18841,8 +19037,8 @@ let xmeta_text_345 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_346
-let xmeta_text_346 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_349
+let xmeta_text_349 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaQualityScore.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18850,8 +19046,8 @@ let xmeta_text_346 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_347
-let xmeta_text_347 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_350
+let xmeta_text_350 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"gauge\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"质量评分\" i18n-en:displayName=\"Meta Quality Score\"\n" +
@@ -18959,8 +19155,8 @@ let xmeta_text_347 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_348
-let xmeta_text_348 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_351
+let xmeta_text_351 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaReconciliationConfig.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -18968,8 +19164,8 @@ let xmeta_text_348 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_349
-let xmeta_text_349 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_352
+let xmeta_text_352 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-compare\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"对账配置\" i18n-en:displayName=\"Meta Reconciliation Config\"\n" +
@@ -19101,8 +19297,8 @@ let xmeta_text_349 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_350
-let xmeta_text_350 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_353
+let xmeta_text_353 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaReconciliationEntity.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -19110,8 +19306,8 @@ let xmeta_text_350 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_351
-let xmeta_text_351 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_354
+let xmeta_text_354 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"list-checks\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"对账实体\" i18n-en:displayName=\"Meta Reconciliation Entity\"\n" +
@@ -19202,8 +19398,8 @@ let xmeta_text_351 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_352
-let xmeta_text_352 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_355
+let xmeta_text_355 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaReconciliationResult.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -19211,8 +19407,8 @@ let xmeta_text_352 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_353
-let xmeta_text_353 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_356
+let xmeta_text_356 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"clipboard-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"对账结果\" i18n-en:displayName=\"Meta Reconciliation Result\"\n" +
@@ -19321,8 +19517,8 @@ let xmeta_text_353 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_354
-let xmeta_text_354 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_357
+let xmeta_text_357 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaSemanticType.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -19330,8 +19526,8 @@ let xmeta_text_354 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_355
-let xmeta_text_355 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_358
+let xmeta_text_358 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"tag\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"语义类型\" i18n-en:displayName=\"Meta Semantic Type\"\n" +
@@ -19416,8 +19612,8 @@ let xmeta_text_355 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_356
-let xmeta_text_356 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_359
+let xmeta_text_359 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopMetaTag.xmeta\">\n" +
   "\n" +
   "    <!-- No field-level overrides needed; all props inherit from base xmeta. -->\n" +
@@ -19425,8 +19621,8 @@ let xmeta_text_356 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_357
-let xmeta_text_357 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_360
+let xmeta_text_360 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"tag\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"分类标签\" i18n-en:displayName=\"Meta Tag\" xmlns:ui=\"ui\"\n" +
@@ -19557,8 +19753,8 @@ let xmeta_text_357 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_358
-let xmeta_text_358 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_361
+let xmeta_text_361 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:wf=\"wf\" x:extends=\"_NopMetaTagLabel.xmeta\"\n" +
   "      wf:wfName=\"tagLabelConfirmApproval\">\n" +
   "\n" +
@@ -19577,8 +19773,8 @@ let xmeta_text_358 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_359
-let xmeta_text_359 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_362
+let xmeta_text_362 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"tags\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"语义标注\" i18n-en:displayName=\"Meta Tag Label\"\n" +
@@ -19720,8 +19916,8 @@ let xmeta_text_359 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_360
-let xmeta_text_360 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_363
+let xmeta_text_363 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\"\n" +
   "      displayName=\"元数据搜索\" i18n-en:displayName=\"Metadata Search\">\n" +
   "\n" +
@@ -19740,13 +19936,13 @@ let xmeta_text_360 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_361
-let xmeta_text_361 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_364
+let xmeta_text_364 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDataset.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_362
-let xmeta_text_362 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_365
+let xmeta_text_365 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"database\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据集定义\" i18n-en:displayName=\"Dataset\" xmlns:ui=\"ui\"\n" +
@@ -19855,13 +20051,13 @@ let xmeta_text_362 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_363
-let xmeta_text_363 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_366
+let xmeta_text_366 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDatasetAuth.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_364
-let xmeta_text_364 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_367
+let xmeta_text_367 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" xmlns:c=\"c\" xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\"\n" +
   "      displayName=\"数据集权限\" i18n-en:displayName=\"Dataset Auth\" xmlns:ui=\"ui\" xmlns:orm=\"orm\">\n" +
@@ -19923,16 +20119,16 @@ let xmeta_text_364 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_365
-let xmeta_text_365 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_368
+let xmeta_text_368 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDatasetRef.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_366
-let xmeta_text_366 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_369
+let xmeta_text_369 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"link-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"报表引用数据源\" i18n-en:displayName=\"Dataset Ref\" xmlns:ui=\"ui\"\n" +
@@ -19999,16 +20195,16 @@ let xmeta_text_366 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_367
-let xmeta_text_367 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_370
+let xmeta_text_370 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDatasource.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_368
-let xmeta_text_368 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_371
+let xmeta_text_371 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"plug\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据源定义\" i18n-en:displayName=\"Report DataSource\"\n" +
@@ -20086,16 +20282,16 @@ let xmeta_text_368 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_369
-let xmeta_text_369 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_372
+let xmeta_text_372 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDatasourceAuth.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_370
-let xmeta_text_370 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_373
+let xmeta_text_373 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"shield-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"数据源访问权限\" i18n-en:displayName=\"Datasource Auth\"\n" +
@@ -20164,13 +20360,13 @@ let xmeta_text_370 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_371
-let xmeta_text_371 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_374
+let xmeta_text_374 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDefinition.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_372
-let xmeta_text_372 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_375
+let xmeta_text_375 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"chart-column\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"报表定义\" i18n-en:displayName=\"Report Definition\" xmlns:ui=\"ui\"\n" +
@@ -20261,16 +20457,16 @@ let xmeta_text_372 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_373
-let xmeta_text_373 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_376
+let xmeta_text_376 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportDefinitionAuth.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_374
-let xmeta_text_374 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_377
+let xmeta_text_377 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"shield-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"Report访问权限\" i18n-en:displayName=\"Report Auth\" xmlns:ui=\"ui\"\n" +
@@ -20343,13 +20539,13 @@ let xmeta_text_374 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_375
-let xmeta_text_375 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_378
+let xmeta_text_378 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportResultFile.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_376
-let xmeta_text_376 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_379
+let xmeta_text_379 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"报表结果文件\" i18n-en:displayName=\"Report Result File\"\n" +
@@ -20449,16 +20645,16 @@ let xmeta_text_376 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_377
-let xmeta_text_377 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_380
+let xmeta_text_380 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopReportSubDataset.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_378
-let xmeta_text_378 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_381
+let xmeta_text_381 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"database\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"子数据源\" i18n-en:displayName=\"Sub Dataset\" xmlns:ui=\"ui\"\n" +
@@ -20547,16 +20743,16 @@ let xmeta_text_378 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_379
-let xmeta_text_379 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_382
+let xmeta_text_382 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRetryAttempt.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_380
-let xmeta_text_380 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_383
+let xmeta_text_383 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"rotate-cw\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"重试尝试\" i18n-en:displayName=\"Retry Attempt\" xmlns:ui=\"ui\"\n" +
@@ -20663,16 +20859,16 @@ let xmeta_text_380 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_381
-let xmeta_text_381 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_384
+let xmeta_text_384 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRetryDeadLetter.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_382
-let xmeta_text_382 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_385
+let xmeta_text_385 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"octagon-alert\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"重试死信\" i18n-en:displayName=\"Retry Dead Letter\" xmlns:ui=\"ui\"\n" +
@@ -20782,16 +20978,16 @@ let xmeta_text_382 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_383
-let xmeta_text_383 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_386
+let xmeta_text_386 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRetryPolicy.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_384
-let xmeta_text_384 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_387
+let xmeta_text_387 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"refresh-ccw\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"重试策略\" i18n-en:displayName=\"Retry Policy\" xmlns:ui=\"ui\"\n" +
@@ -20920,16 +21116,16 @@ let xmeta_text_384 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_385
-let xmeta_text_385 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_388
+let xmeta_text_388 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRetryRecord.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_386
-let xmeta_text_386 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_389
+let xmeta_text_389 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"clock-3\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"重试记录\" i18n-en:displayName=\"Retry Record\" xmlns:ui=\"ui\"\n" +
@@ -21040,8 +21236,8 @@ let xmeta_text_386 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_387
-let xmeta_text_387 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_390
+let xmeta_text_390 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRuleDefinition.xmeta\"\n" +
   "      xmlns:ui=\"ui\" tagSet=\"no-api\">\n" +
   "\n" +
@@ -21080,8 +21276,8 @@ let xmeta_text_387 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_388
-let xmeta_text_388 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_391
+let xmeta_text_391 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"scale\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"规则模型定义\" i18n-en:displayName=\"Rule Definition\" xmlns:ui=\"ui\"\n" +
@@ -21188,8 +21384,8 @@ let xmeta_text_388 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_389
-let xmeta_text_389 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_392
+let xmeta_text_392 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "\n" +
   "    <props>\n" +
@@ -21228,16 +21424,16 @@ let xmeta_text_389 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_390
-let xmeta_text_390 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_393
+let xmeta_text_393 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRuleLog.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_391
-let xmeta_text_391 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_394
+let xmeta_text_394 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"logs\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"规则执行日志\" i18n-en:displayName=\"Rule Log\" tagSet=\"log\"\n" +
@@ -21295,8 +21491,8 @@ let xmeta_text_391 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_392
-let xmeta_text_392 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_395
+let xmeta_text_395 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      x:extends=\"_NopRuleNode.xmeta\" xmlns:ui=\"ui\">\n" +
   "\n" +
@@ -21335,8 +21531,8 @@ let xmeta_text_392 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_393
-let xmeta_text_393 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_396
+let xmeta_text_396 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-branch\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"规则节点\" i18n-en:displayName=\"Rule Node\" xmlns:ui=\"ui\"\n" +
@@ -21459,8 +21655,8 @@ let xmeta_text_393 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_394
-let xmeta_text_394 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_397
+let xmeta_text_397 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "\n" +
   "    <props>\n" +
@@ -21491,8 +21687,8 @@ let xmeta_text_394 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_395
-let xmeta_text_395 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_398
+let xmeta_text_398 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\">\n" +
   "\n" +
   "    <props>\n" +
@@ -21507,16 +21703,16 @@ let xmeta_text_395 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_396
-let xmeta_text_396 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_399
+let xmeta_text_399 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopRuleRole.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_397
-let xmeta_text_397 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_400
+let xmeta_text_400 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"users\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"规则角色\" i18n-en:displayName=\"Rule Role\" xmlns:ui=\"ui\"\n" +
@@ -21591,33 +21787,9 @@ let xmeta_text_397 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_398
-let xmeta_text_398 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleKeyBean.xmeta\">\n" +
-  "\n" +
-  "    <props/>\n" +
-  "</meta>"
-
-///|
-///文本常量 xmeta_text_399
-let xmeta_text_399 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleLogMessageBean.xmeta\">\n" +
-  "\n" +
-  "    <props/>\n" +
-  "</meta>"
-
-///|
-///文本常量 xmeta_text_400
-let xmeta_text_400 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleMetaBean.xmeta\">\n" +
-  "\n" +
-  "    <props/>\n" +
-  "</meta>"
-
-///|
 ///文本常量 xmeta_text_401
 let xmeta_text_401 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleRequestBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleKeyBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -21625,7 +21797,7 @@ let xmeta_text_401 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_402
 let xmeta_text_402 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleResultBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleLogMessageBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -21633,6 +21805,30 @@ let xmeta_text_402 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_403
 let xmeta_text_403 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleMetaBean.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_404
+let xmeta_text_404 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleRequestBean.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_405
+let xmeta_text_405 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_RuleResultBean.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_406
+let xmeta_text_406 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"规则唯一标识\"\n" +
   "      i18n-en:displayName=\"Rule Key\" ext:model=\"api\">\n" +
   "\n" +
@@ -21647,8 +21843,8 @@ let xmeta_text_403 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_404
-let xmeta_text_404 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_407
+let xmeta_text_407 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"日志消息\"\n" +
   "      i18n-en:displayName=\"Rule Log Message\" ext:model=\"api\">\n" +
   "\n" +
@@ -21672,8 +21868,8 @@ let xmeta_text_404 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_405
-let xmeta_text_405 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_408
+let xmeta_text_408 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"规则元数据\"\n" +
   "      i18n-en:displayName=\"Rule Meta\" ext:model=\"api\">\n" +
   "\n" +
@@ -21700,8 +21896,8 @@ let xmeta_text_405 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_406
-let xmeta_text_406 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_409
+let xmeta_text_409 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"规则执行请求\"\n" +
   "      i18n-en:displayName=\"Rule Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -21719,8 +21915,8 @@ let xmeta_text_406 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_407
-let xmeta_text_407 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_410
+let xmeta_text_410 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"规则执行结果\"\n" +
   "      i18n-en:displayName=\"Rule Response\" ext:model=\"api\">\n" +
   "\n" +
@@ -21744,12 +21940,12 @@ let xmeta_text_407 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_408
-let xmeta_text_408 : String = "<meta displayName=\"\u{24}{entityModel.displayName}\"/>"
+///文本常量 xmeta_text_411
+let xmeta_text_411 : String = "<meta displayName=\"\u{24}{entityModel.displayName}\"/>"
 
 ///|
-///文本常量 xmeta_text_409
-let xmeta_text_409 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_412
+let xmeta_text_412 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      x:extends=\"_NopAuthUser.xmeta\" name=\"NopAuthUser\" displayName=\"用户3\">\n" +
@@ -21765,8 +21961,8 @@ let xmeta_text_409 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_410
-let xmeta_text_410 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_413
+let xmeta_text_413 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      x:extends=\"_NopAuthUser2.xmeta\" name=\"NopAuthUser2\" displayName=\"用户34CD\">\n" +
@@ -21782,8 +21978,8 @@ let xmeta_text_410 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_411
-let xmeta_text_411 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_414
+let xmeta_text_414 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" xmlns:biz-gen=\"biz-gen\" ext:model=\"orm\" xmlns:c=\"c\" xmlns:graphql=\"graphql\" displayName=\"用户\"\n" +
   "      i18n-en:displayName=\"User\" tagSet=\"mapper,test24\">\n" +
@@ -21986,8 +22182,8 @@ let xmeta_text_411 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_412
-let xmeta_text_412 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_415
+let xmeta_text_415 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" xmlns:biz-gen=\"biz-gen\" ext:model=\"orm\" xmlns:c=\"c\" xmlns:graphql=\"graphql\" displayName=\"用户\"\n" +
   "      i18n-en:displayName=\"User\" tagSet=\"mapper,test24\">\n" +
@@ -22190,8 +22386,8 @@ let xmeta_text_412 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_413
-let xmeta_text_413 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_416
+let xmeta_text_416 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      displayName=\"No Service Object\" tagSet=\"no-service\">\n" +
   "    <props>\n" +
@@ -22203,8 +22399,8 @@ let xmeta_text_413 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_414
-let xmeta_text_414 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_417
+let xmeta_text_417 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      displayName=\"Test SelfRef Input Meta\">\n" +
   "\n" +
@@ -22259,8 +22455,8 @@ let xmeta_text_414 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_415
-let xmeta_text_415 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_418
+let xmeta_text_418 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\"\n" +
   "      xmlns:biz=\"biz\" xmlns:graphql=\"graphql\"\n" +
   "      displayName=\"Test Index\">\n" +
@@ -22307,16 +22503,16 @@ let xmeta_text_415 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_416
-let xmeta_text_416 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_419
+let xmeta_text_419 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysBroadcastEvent.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_417
-let xmeta_text_417 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_420
+let xmeta_text_420 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"radio\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"广播事件流\" i18n-en:displayName=\"Broadcast Event Stream\"\n" +
@@ -22402,16 +22598,16 @@ let xmeta_text_417 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_418
-let xmeta_text_418 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_421
+let xmeta_text_421 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysChangeLog.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_419
-let xmeta_text_419 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_422
+let xmeta_text_422 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"history\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"变更跟踪日志\" i18n-en:displayName=\"Change Log\" tagSet=\"log\"\n" +
@@ -22484,16 +22680,16 @@ let xmeta_text_419 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_420
-let xmeta_text_420 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_423
+let xmeta_text_423 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysCheckerRecord.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_421
-let xmeta_text_421 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_424
+let xmeta_text_424 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"MakerChecker审批记录\"\n" +
@@ -22610,16 +22806,16 @@ let xmeta_text_421 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_422
-let xmeta_text_422 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_425
+let xmeta_text_425 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysClusterLeader.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_423
-let xmeta_text_423 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_426
+let xmeta_text_426 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"network\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"集群选举\" i18n-en:displayName=\"Cluster Leader\" xmlns:ui=\"ui\"\n" +
@@ -22680,13 +22876,13 @@ let xmeta_text_423 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_424
-let xmeta_text_424 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_427
+let xmeta_text_427 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysCodeRule.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_425
-let xmeta_text_425 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_428
+let xmeta_text_428 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"binary\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"编码规则\" i18n-en:displayName=\"Code Rule\" xmlns:ui=\"ui\"\n" +
@@ -22761,16 +22957,16 @@ let xmeta_text_425 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_426
-let xmeta_text_426 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_429
+let xmeta_text_429 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysCompactExtField.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_427
-let xmeta_text_427 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_430
+let xmeta_text_430 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"settings\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"紧凑扩展字段配置\" i18n-en:displayName=\"Compact Ext Field\"\n" +
@@ -22851,13 +23047,13 @@ let xmeta_text_427 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_428
-let xmeta_text_428 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_431
+let xmeta_text_431 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysDict.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_429
-let xmeta_text_429 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_432
+let xmeta_text_432 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"book-open-text\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"字典表\" i18n-en:displayName=\"Dictionary\" xmlns:ui=\"ui\"\n" +
@@ -22931,13 +23127,13 @@ let xmeta_text_429 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_430
-let xmeta_text_430 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_433
+let xmeta_text_433 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysDictOption.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_431
-let xmeta_text_431 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_434
+let xmeta_text_434 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"list\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"字典明细\" i18n-en:displayName=\"Dictionay Item\" xmlns:ui=\"ui\"\n" +
@@ -23034,16 +23230,16 @@ let xmeta_text_431 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_432
-let xmeta_text_432 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_435
+let xmeta_text_435 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysEvent.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_433
-let xmeta_text_433 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_436
+let xmeta_text_436 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"workflow\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"普通事件队列\" i18n-en:displayName=\"System Event\" xmlns:ui=\"ui\"\n" +
@@ -23157,16 +23353,16 @@ let xmeta_text_433 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_434
-let xmeta_text_434 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_437
+let xmeta_text_437 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysExtField.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_435
-let xmeta_text_435 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_438
+let xmeta_text_438 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"puzzle\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"扩展字段\" i18n-en:displayName=\"Extension Field\"\n" +
@@ -23251,13 +23447,13 @@ let xmeta_text_435 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_436
-let xmeta_text_436 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_439
+let xmeta_text_439 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysI18n.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_437
-let xmeta_text_437 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_440
+let xmeta_text_440 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"languages\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"多语言消息\" i18n-en:displayName=\"I18n Message\" xmlns:ui=\"ui\"\n" +
@@ -23318,16 +23514,16 @@ let xmeta_text_437 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_438
-let xmeta_text_438 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_441
+let xmeta_text_441 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysLock.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_439
-let xmeta_text_439 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_442
+let xmeta_text_442 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"lock\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"资源锁\" i18n-en:displayName=\"Lock\" xmlns:ui=\"ui\"\n" +
@@ -23404,13 +23600,13 @@ let xmeta_text_439 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_440
-let xmeta_text_440 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_443
+let xmeta_text_443 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysNoticeTemplate.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_441
-let xmeta_text_441 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_444
+let xmeta_text_444 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"mail\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"通知模板\" i18n-en:displayName=\"Notice Template\"\n" +
@@ -23486,16 +23682,16 @@ let xmeta_text_441 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_442
-let xmeta_text_442 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_445
+let xmeta_text_445 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysObjTag.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_443
-let xmeta_text_443 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_446
+let xmeta_text_446 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"tags\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"对象标签\" i18n-en:displayName=\"Obj Tag\" xmlns:ui=\"ui\"\n" +
@@ -23557,13 +23753,13 @@ let xmeta_text_443 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_444
-let xmeta_text_444 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_447
+let xmeta_text_447 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysSequence.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_445
-let xmeta_text_445 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_448
+let xmeta_text_448 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"hash\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"序列号\" i18n-en:displayName=\"Sequence\" xmlns:ui=\"ui\"\n" +
@@ -23650,16 +23846,16 @@ let xmeta_text_445 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_446
-let xmeta_text_446 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_449
+let xmeta_text_449 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysServiceInstance.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_447
-let xmeta_text_447 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_450
+let xmeta_text_450 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"server\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"服务实例\" i18n-en:displayName=\"Instance ID\" xmlns:ui=\"ui\"\n" +
@@ -23744,16 +23940,16 @@ let xmeta_text_447 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_448
-let xmeta_text_448 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_451
+let xmeta_text_451 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysTag.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_449
-let xmeta_text_449 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_452
+let xmeta_text_452 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"tag\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"标签\" i18n-en:displayName=\"Tag\" xmlns:ui=\"ui\" xmlns:orm=\"orm\">\n" +
@@ -23809,8 +24005,8 @@ let xmeta_text_449 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_450
-let xmeta_text_450 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_453
+let xmeta_text_453 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysUserVariable.xmeta\">\n" +
   "\n" +
   "    <props>\n" +
@@ -23842,8 +24038,8 @@ let xmeta_text_450 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_451
-let xmeta_text_451 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_454
+let xmeta_text_454 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"user-round\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"用户变量\" i18n-en:displayName=\"User Variable\" xmlns:ui=\"ui\"\n" +
@@ -23914,13 +24110,13 @@ let xmeta_text_451 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_452
-let xmeta_text_452 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_455
+let xmeta_text_455 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopSysVariable.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_453
-let xmeta_text_453 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_456
+let xmeta_text_456 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"sliders-horizontal\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"系统变量\"\n" +
@@ -23985,8 +24181,8 @@ let xmeta_text_453 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_454
-let xmeta_text_454 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_457
+let xmeta_text_457 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"super\" xmlns:biz=\"biz\">\n" +
   "    <props>\n" +
   "        <prop name=\"extFldC\" insertable=\"true\" updatable=\"true\"/>\n" +
@@ -23994,8 +24190,8 @@ let xmeta_text_454 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_455
-let xmeta_text_455 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_458
+let xmeta_text_458 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"super\" xmlns:biz=\"biz\">\n" +
   "    <props>\n" +
   "        <prop name=\"displayName\">\n" +
@@ -24009,8 +24205,8 @@ let xmeta_text_455 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_456
-let xmeta_text_456 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_459
+let xmeta_text_459 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"super\" xmlns:biz=\"biz\">\n" +
   "    <props>\n" +
   "        <prop name=\"extCode\" published=\"true\" biz:codeRule=\"test\" />\n" +
@@ -24019,8 +24215,8 @@ let xmeta_text_456 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_457
-let xmeta_text_457 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_460
+let xmeta_text_460 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopTaskDefinition.xmeta\">\n" +
   "\n" +
   "    <!-- plan 364 [维度04-01]：乐观锁列由 ORM 自动管理，客户端不可显式指定期望值\n" +
@@ -24032,8 +24228,8 @@ let xmeta_text_457 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_458
-let xmeta_text_458 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_461
+let xmeta_text_461 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"workflow\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"逻辑流模型定义\" i18n-en:displayName=\"TaskFlow Definition\"\n" +
@@ -24121,8 +24317,8 @@ let xmeta_text_458 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_459
-let xmeta_text_459 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_462
+let xmeta_text_462 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopTaskDefinitionAuth.xmeta\">\n" +
   "\n" +
   "    <!-- plan 364 [维度04-01]：乐观锁列由 ORM 自动管理，客户端不可显式指定期望值\n" +
@@ -24134,8 +24330,8 @@ let xmeta_text_459 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_460
-let xmeta_text_460 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_463
+let xmeta_text_463 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"shield-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"逻辑流定义权限\" i18n-en:displayName=\"TaskFlow Definition Auth\"\n" +
@@ -24230,8 +24426,8 @@ let xmeta_text_460 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_461
-let xmeta_text_461 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_464
+let xmeta_text_464 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopTaskInstance.xmeta\">\n" +
   "\n" +
   "    <!-- plan 364 [维度04-01]：引擎独占列对 CRUD 收敛为引擎独占写。\n" +
@@ -24269,8 +24465,8 @@ let xmeta_text_461 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_462
-let xmeta_text_462 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_465
+let xmeta_text_465 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"circle-play\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"逻辑流实例\" i18n-en:displayName=\"TaskFlow Instance\"\n" +
@@ -24460,8 +24656,8 @@ let xmeta_text_462 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_463
-let xmeta_text_463 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_466
+let xmeta_text_466 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopTaskStepInstance.xmeta\">\n" +
   "\n" +
   "    <!-- plan 364 [维度04-01]：引擎独占列对 CRUD 收敛为引擎独占写（机制见\n" +
@@ -24500,8 +24696,8 @@ let xmeta_text_463 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   ""
 
 ///|
-///文本常量 xmeta_text_464
-let xmeta_text_464 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_467
+let xmeta_text_467 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"route\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"逻辑流步骤实例\" i18n-en:displayName=\"TaskFlow Step Instance\"\n" +
@@ -24684,16 +24880,16 @@ let xmeta_text_464 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_465
-let xmeta_text_465 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_468
+let xmeta_text_468 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopTccBranchRecord.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_466
-let xmeta_text_466 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_469
+let xmeta_text_469 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"git-branch\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"TCC事务分支记录\" i18n-en:displayName=\"TCC Branch Record\"\n" +
@@ -24836,16 +25032,16 @@ let xmeta_text_466 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_467
-let xmeta_text_467 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_470
+let xmeta_text_470 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopTccRecord.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_468
-let xmeta_text_468 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_471
+let xmeta_text_471 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"scale\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"TCC事务记录\" i18n-en:displayName=\"TCC Transaction\"\n" +
@@ -24941,13 +25137,13 @@ let xmeta_text_468 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_469
-let xmeta_text_469 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_472
+let xmeta_text_472 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfAction.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_470
-let xmeta_text_470 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_473
+let xmeta_text_473 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"mouse-pointer-click\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流动作\"\n" +
@@ -25051,8 +25247,8 @@ let xmeta_text_470 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_471
-let xmeta_text_471 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_474
+let xmeta_text_474 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:wf=\"wf\"\n" +
   "      x:extends=\"_NopWfApprovableForm.xmeta\" wf:wfName=\"test/approval-form\">\n" +
   "\n" +
@@ -25060,8 +25256,8 @@ let xmeta_text_471 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_472
-let xmeta_text_472 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_475
+let xmeta_text_475 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"file-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"可审批表单(工作流模式)\"\n" +
@@ -25131,16 +25327,16 @@ let xmeta_text_472 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_473
-let xmeta_text_473 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_476
+let xmeta_text_476 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfApprovableItem.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_474
-let xmeta_text_474 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_477
+let xmeta_text_477 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"check-square\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"可审批项(直接模式)\" i18n-en:displayName=\"Approvable Item (Direct)\"\n" +
@@ -25210,8 +25406,8 @@ let xmeta_text_474 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_475
-let xmeta_text_475 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_478
+let xmeta_text_478 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfDefinition.xmeta\" xmlns:ui=\"ui\">\n" +
   "\n" +
   "    <props>\n" +
@@ -25232,8 +25428,8 @@ let xmeta_text_475 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_476
-let xmeta_text_476 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_479
+let xmeta_text_479 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"waypoints\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流模型定义\" i18n-en:displayName=\"Workflow Definition\"\n" +
@@ -25345,16 +25541,16 @@ let xmeta_text_476 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_477
-let xmeta_text_477 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_480
+let xmeta_text_480 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfDefinitionAuth.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_478
-let xmeta_text_478 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_481
+let xmeta_text_481 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"shield-check\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流定义权限\" i18n-en:displayName=\"Workflow Definition Auth\"\n" +
@@ -25449,13 +25645,13 @@ let xmeta_text_478 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_479
-let xmeta_text_479 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_482
+let xmeta_text_482 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfInstance.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_480
-let xmeta_text_480 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_483
+let xmeta_text_483 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"circle-play\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流实例\" i18n-en:displayName=\"Workflow Instance\"\n" +
@@ -25677,13 +25873,13 @@ let xmeta_text_480 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_481
-let xmeta_text_481 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_484
+let xmeta_text_484 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfLog.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_482
-let xmeta_text_482 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_485
+let xmeta_text_485 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"logs\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流日志\" i18n-en:displayName=\"Workflow Log\" tagSet=\"log\"\n" +
@@ -25763,13 +25959,13 @@ let xmeta_text_482 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_483
-let xmeta_text_483 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_486
+let xmeta_text_486 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfOutput.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_484
-let xmeta_text_484 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_487
+let xmeta_text_487 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"arrow-up-from-line\" ext:web-renderer=\"\" xmlns:c=\"c\"\n" +
   "      xmlns:graphql=\"graphql\" xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流输出变量\"\n" +
@@ -25856,16 +26052,16 @@ let xmeta_text_484 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_485
-let xmeta_text_485 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_488
+let xmeta_text_488 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfStatusHistory.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_486
-let xmeta_text_486 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_489
+let xmeta_text_489 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"history\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流状态变迁历史\" i18n-en:displayName=\"Workflow Status History\"\n" +
@@ -25948,13 +26144,13 @@ let xmeta_text_486 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_487
-let xmeta_text_487 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_490
+let xmeta_text_490 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfStepInstance.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_488
-let xmeta_text_488 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_491
+let xmeta_text_491 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"route\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流步骤实例\" i18n-en:displayName=\"Workflow Step Instance\"\n" +
@@ -26233,13 +26429,13 @@ let xmeta_text_488 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_489
-let xmeta_text_489 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_492
+let xmeta_text_492 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfStepInstanceLink.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_490
-let xmeta_text_490 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_493
+let xmeta_text_493 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"link-2\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流步骤关联\" i18n-en:displayName=\"Workflow Step Instance Link\"\n" +
@@ -26309,13 +26505,13 @@ let xmeta_text_490 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_491
-let xmeta_text_491 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_494
+let xmeta_text_494 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfVar.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_492
-let xmeta_text_492 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_495
+let xmeta_text_495 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"variable\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"工作流状态变量\" i18n-en:displayName=\"Workflow Variables\"\n" +
@@ -26402,13 +26598,13 @@ let xmeta_text_492 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_493
-let xmeta_text_493 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_496
+let xmeta_text_496 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_NopWfWork.xmeta\"/>"
 
 ///|
-///文本常量 xmeta_text_494
-let xmeta_text_494 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_497
+let xmeta_text_497 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" xmlns:ext=\"ext\"\n" +
   "      xmlns:xpl=\"xpl\" ext:model=\"orm\" ext:icon=\"briefcase\" ext:web-renderer=\"\" xmlns:c=\"c\" xmlns:graphql=\"graphql\"\n" +
   "      xmlns:meta-gen=\"meta-gen\" xmlns:biz=\"biz\" displayName=\"代办工作\" i18n-en:displayName=\"Work List\" xmlns:ui=\"ui\"\n" +
@@ -26525,33 +26721,9 @@ let xmeta_text_494 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_495
-let xmeta_text_495 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfActionRequestBean.xmeta\">\n" +
-  "\n" +
-  "    <props/>\n" +
-  "</meta>"
-
-///|
-///文本常量 xmeta_text_496
-let xmeta_text_496 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfChangeActorRequestBean.xmeta\">\n" +
-  "\n" +
-  "    <props/>\n" +
-  "</meta>"
-
-///|
-///文本常量 xmeta_text_497
-let xmeta_text_497 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfCommandRequestBean.xmeta\">\n" +
-  "\n" +
-  "    <props/>\n" +
-  "</meta>"
-
-///|
 ///文本常量 xmeta_text_498
 let xmeta_text_498 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfSignalRequestBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfActionRequestBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26559,7 +26731,7 @@ let xmeta_text_498 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_499
 let xmeta_text_499 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfStartRequestBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfChangeActorRequestBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26567,7 +26739,7 @@ let xmeta_text_499 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_500
 let xmeta_text_500 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfStartResponseBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfCommandRequestBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26575,7 +26747,7 @@ let xmeta_text_500 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_501
 let xmeta_text_501 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfSubFlowEndRequestBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfSignalRequestBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26583,7 +26755,7 @@ let xmeta_text_501 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_502
 let xmeta_text_502 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfTransferActorsRequestBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfStartRequestBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26591,7 +26763,7 @@ let xmeta_text_502 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_503
 let xmeta_text_503 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfTransferFailedItemBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfStartResponseBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26599,7 +26771,7 @@ let xmeta_text_503 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_504
 let xmeta_text_504 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
-  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfTransferResultBean.xmeta\">\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfSubFlowEndRequestBean.xmeta\">\n" +
   "\n" +
   "    <props/>\n" +
   "</meta>"
@@ -26607,6 +26779,30 @@ let xmeta_text_504 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
 ///|
 ///文本常量 xmeta_text_505
 let xmeta_text_505 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfTransferActorsRequestBean.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_506
+let xmeta_text_506 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfTransferFailedItemBean.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_507
+let xmeta_text_507 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+  "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" x:extends=\"_WfTransferResultBean.xmeta\">\n" +
+  "\n" +
+  "    <props/>\n" +
+  "</meta>"
+
+///|
+///文本常量 xmeta_text_508
+let xmeta_text_508 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"执行动作请求消息\"\n" +
   "      i18n-en:displayName=\"Workflow Action Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26633,8 +26829,8 @@ let xmeta_text_505 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_506
-let xmeta_text_506 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_509
+let xmeta_text_509 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"执行动作请求消息\"\n" +
   "      i18n-en:displayName=\"Change Actor Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26670,8 +26866,8 @@ let xmeta_text_506 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_507
-let xmeta_text_507 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_510
+let xmeta_text_510 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"执行命令请求消息\"\n" +
   "      i18n-en:displayName=\"Workflow Command Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26692,8 +26888,8 @@ let xmeta_text_507 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_508
-let xmeta_text_508 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_511
+let xmeta_text_511 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"流程信号请求消息\"\n" +
   "      i18n-en:displayName=\"Workflow Signal Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26717,8 +26913,8 @@ let xmeta_text_508 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_509
-let xmeta_text_509 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_512
+let xmeta_text_512 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"启动工作流请求消息\"\n" +
   "      i18n-en:displayName=\"Workflow Start Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26748,8 +26944,8 @@ let xmeta_text_509 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_510
-let xmeta_text_510 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_513
+let xmeta_text_513 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"启动工作流响应消息\"\n" +
   "      i18n-en:displayName=\"Workflow Start Response\" ext:model=\"api\">\n" +
   "\n" +
@@ -26779,8 +26975,8 @@ let xmeta_text_510 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_511
-let xmeta_text_511 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_514
+let xmeta_text_514 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\"\n" +
   "      displayName=\"通知子工作流完成请求消息\" i18n-en:displayName=\"Notify SubFlow End Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26816,8 +27012,8 @@ let xmeta_text_511 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_512
-let xmeta_text_512 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_515
+let xmeta_text_515 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"批量转办请求消息\"\n" +
   "      i18n-en:displayName=\"Transfer Actors Request\" ext:model=\"api\">\n" +
   "\n" +
@@ -26835,8 +27031,8 @@ let xmeta_text_512 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_513
-let xmeta_text_513 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_516
+let xmeta_text_516 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"批量转办失败项\"\n" +
   "      i18n-en:displayName=\"Transfer Actors Failed Item\" ext:model=\"api\">\n" +
   "\n" +
@@ -26860,8 +27056,8 @@ let xmeta_text_513 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "</meta>"
 
 ///|
-///文本常量 xmeta_text_514
-let xmeta_text_514 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
+///文本常量 xmeta_text_517
+let xmeta_text_517 : String = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n" +
   "<meta x:schema=\"/nop/schema/xmeta.xdef\" xmlns:x=\"/nop/schema/xdsl.xdef\" xmlns:i18n-en=\"i18n-en\" displayName=\"批量转办结果消息\"\n" +
   "      i18n-en:displayName=\"Transfer Actors Result\" ext:model=\"api\">\n" +
   "\n" +
@@ -27846,2140 +28042,2158 @@ pub fn xmeta_corpus_items() -> Array[ModelXmetaCorpusItem] {
       text: xmeta_text_160,
     },
     {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xmeta/file-record-delta/input/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      rel_path: "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      sha256: "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e",
+      text: xmeta_text_161,
+    },
+    {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xmeta/file-record-extends/input/_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      rel_path: "nop/file/model/NopFileRecord/NopFileRecord.xmeta",
+      sha256: "848427828191fa899b7a4f3526a5e5e71b11a031e8ce4c794b84b2de2ac91c17",
+      text: xmeta_text_162,
+    },
+    {
+      path: "nop-compat/nop-compat-suite/src/main/resources/nop/compat/suite/cases/dsl/xmeta/file-record-extends/input/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      rel_path: "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
+      sha256: "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e",
+      text: xmeta_text_163,
+    },
+    {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredential/NopCredential.xmeta",
       rel_path: "nop/credential/model/NopCredential/NopCredential.xmeta",
       sha256: "df3eae102eec491c8c4d5b31493b8f2d06adc08f42b115953c25d6f948d6c9a0",
-      text: xmeta_text_161,
+      text: xmeta_text_164,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredential/_NopCredential.xmeta",
       rel_path: "nop/credential/model/NopCredential/_NopCredential.xmeta",
       sha256: "70f8c994e68b81ee9a1c4eeaf51e76c13b86d4974e516a95b3dc5c029a37a07d",
-      text: xmeta_text_162,
+      text: xmeta_text_165,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredentialAuth/NopCredentialAuth.xmeta",
       rel_path: "nop/credential/model/NopCredentialAuth/NopCredentialAuth.xmeta",
       sha256: "f3359e20df6f700e219aa95b104da8ec9c6c00e7618ad13995bf8220eaab7ad7",
-      text: xmeta_text_163,
+      text: xmeta_text_166,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredentialAuth/_NopCredentialAuth.xmeta",
       rel_path: "nop/credential/model/NopCredentialAuth/_NopCredentialAuth.xmeta",
       sha256: "39011eb9178b30194ce29df801203202938d1b80bcc2aee67449dcc0033ab172",
-      text: xmeta_text_164,
+      text: xmeta_text_167,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredentialOauthState/NopCredentialOauthState.xmeta",
       rel_path: "nop/credential/model/NopCredentialOauthState/NopCredentialOauthState.xmeta",
       sha256: "c2207845f297078c5a4629d6b73483f55ef7f79e4824a9233a59e2ef7d124968",
-      text: xmeta_text_165,
+      text: xmeta_text_168,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredentialOauthState/_NopCredentialOauthState.xmeta",
       rel_path: "nop/credential/model/NopCredentialOauthState/_NopCredentialOauthState.xmeta",
       sha256: "5fce6c774d6b4f6cb8e234939c1103294e414f692ac8a9ced05b06f071c24855",
-      text: xmeta_text_166,
+      text: xmeta_text_169,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredentialUsage/NopCredentialUsage.xmeta",
       rel_path: "nop/credential/model/NopCredentialUsage/NopCredentialUsage.xmeta",
       sha256: "559083137e4a08a0871fe81a67c79c87b86c3d4bf0dd4680cb5f908d59173c8e",
-      text: xmeta_text_167,
+      text: xmeta_text_170,
     },
     {
       path: "nop-credential/nop-credential-meta/src/main/resources/_vfs/nop/credential/model/NopCredentialUsage/_NopCredentialUsage.xmeta",
       rel_path: "nop/credential/model/NopCredentialUsage/_NopCredentialUsage.xmeta",
       sha256: "f6801da0a1043200003a8cf0b996d58e5876b501fa27474153e56710e42090b7",
-      text: xmeta_text_168,
+      text: xmeta_text_171,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavAlertRule/NopDatavAlertRule.xmeta",
       rel_path: "nop/datav/model/NopDatavAlertRule/NopDatavAlertRule.xmeta",
       sha256: "5d231cdfc9716aa60044dbb98f0cc1d7d16487e1ad4480545d0d37dea4c98b04",
-      text: xmeta_text_169,
+      text: xmeta_text_172,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavAlertRule/_NopDatavAlertRule.xmeta",
       rel_path: "nop/datav/model/NopDatavAlertRule/_NopDatavAlertRule.xmeta",
       sha256: "dcd04478ffc47277b7c58a90a7e6a20adcae6755776ff3b7d1a23d9748c16286",
-      text: xmeta_text_170,
+      text: xmeta_text_173,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavAlertState/NopDatavAlertState.xmeta",
       rel_path: "nop/datav/model/NopDatavAlertState/NopDatavAlertState.xmeta",
       sha256: "4f874f22d82520390be0662544afbee49fc5acba1b38c27bf7596a8eb01314fd",
-      text: xmeta_text_171,
+      text: xmeta_text_174,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavAlertState/_NopDatavAlertState.xmeta",
       rel_path: "nop/datav/model/NopDatavAlertState/_NopDatavAlertState.xmeta",
       sha256: "b0f0315c6326beaeca189b19fe010a893e665596c909c1d74e6f8d423ae347ed",
-      text: xmeta_text_172,
+      text: xmeta_text_175,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavChatMessage/NopDatavChatMessage.xmeta",
       rel_path: "nop/datav/model/NopDatavChatMessage/NopDatavChatMessage.xmeta",
       sha256: "9e71ee3be833893da189ffc2121e83dad0ad70a5555b759169eb0da0cc3d82f5",
-      text: xmeta_text_173,
+      text: xmeta_text_176,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavChatMessage/_NopDatavChatMessage.xmeta",
       rel_path: "nop/datav/model/NopDatavChatMessage/_NopDatavChatMessage.xmeta",
       sha256: "c1b02a5c1fec9acf39d701f2ac12898067c553aa69e331fdddd52fe31a6f00fd",
-      text: xmeta_text_174,
+      text: xmeta_text_177,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavChatSession/NopDatavChatSession.xmeta",
       rel_path: "nop/datav/model/NopDatavChatSession/NopDatavChatSession.xmeta",
       sha256: "7ce100968e287a7af4cb9bfc307694672e599909fe694088496c7d090fbf8653",
-      text: xmeta_text_175,
+      text: xmeta_text_178,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavChatSession/_NopDatavChatSession.xmeta",
       rel_path: "nop/datav/model/NopDatavChatSession/_NopDatavChatSession.xmeta",
       sha256: "18037f7034d2402f391a2251c28e00349147775692812e59513a303939ebe51e",
-      text: xmeta_text_176,
+      text: xmeta_text_179,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboard/NopDatavDashboard.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboard/NopDatavDashboard.xmeta",
       sha256: "aea40482d3da66d3de52a27035bd7592ee96beb7b1b1532a89b0c45bbd7bb69c",
-      text: xmeta_text_177,
+      text: xmeta_text_180,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboard/_NopDatavDashboard.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboard/_NopDatavDashboard.xmeta",
       sha256: "280a35dc8b2992cd16a165379b611dbaa83de8ff017f1e298605495a1a97ccdc",
-      text: xmeta_text_178,
+      text: xmeta_text_181,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboardShare/NopDatavDashboardShare.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboardShare/NopDatavDashboardShare.xmeta",
       sha256: "b77aa4816594ff6a2422dd6f2f04cce0ceeba0fa0143aa6e4839d8cfce58fab6",
-      text: xmeta_text_179,
+      text: xmeta_text_182,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboardShare/_NopDatavDashboardShare.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboardShare/_NopDatavDashboardShare.xmeta",
       sha256: "d96d662845ea7e020284331b58de4a56962355d5caa2874a97dc45c9d573af64",
-      text: xmeta_text_180,
+      text: xmeta_text_183,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboardSnapshot/NopDatavDashboardSnapshot.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboardSnapshot/NopDatavDashboardSnapshot.xmeta",
       sha256: "88005786aa88451792c949efb817ede818959d687e930f11909fe7a9c9334b1a",
-      text: xmeta_text_181,
+      text: xmeta_text_184,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboardSnapshot/_NopDatavDashboardSnapshot.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboardSnapshot/_NopDatavDashboardSnapshot.xmeta",
       sha256: "a51beb605fb6c5f6125be07adb1ad987d4bececc604754d3711579f1eac75300",
-      text: xmeta_text_182,
+      text: xmeta_text_185,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboardTab/NopDatavDashboardTab.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboardTab/NopDatavDashboardTab.xmeta",
       sha256: "33b8fa094f59ca005fc1f1a418047b1ff30833db893f0c64ddfd80381c78d23e",
-      text: xmeta_text_183,
+      text: xmeta_text_186,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDashboardTab/_NopDatavDashboardTab.xmeta",
       rel_path: "nop/datav/model/NopDatavDashboardTab/_NopDatavDashboardTab.xmeta",
       sha256: "e7936027b96257facc1bef14f9d0cd4b49522e87860b4c1c56222ac37510b6bb",
-      text: xmeta_text_184,
+      text: xmeta_text_187,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDatasetRef/NopDatavDatasetRef.xmeta",
       rel_path: "nop/datav/model/NopDatavDatasetRef/NopDatavDatasetRef.xmeta",
       sha256: "b88dbe0c94a504fc040fbe330fdeb31dc537d7c4401eb9b208e401c3a791ac88",
-      text: xmeta_text_185,
+      text: xmeta_text_188,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavDatasetRef/_NopDatavDatasetRef.xmeta",
       rel_path: "nop/datav/model/NopDatavDatasetRef/_NopDatavDatasetRef.xmeta",
       sha256: "36c17a3fcffa8abb839bca30bb89abd45a6f8a5f877af0aaac6be9f32d26ecf6",
-      text: xmeta_text_186,
+      text: xmeta_text_189,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavExportTask/NopDatavExportTask.xmeta",
       rel_path: "nop/datav/model/NopDatavExportTask/NopDatavExportTask.xmeta",
       sha256: "0be47fc0d79d11cc72627a4a64950f2d4ca049f94eb914818f94a84d82fb27b6",
-      text: xmeta_text_187,
+      text: xmeta_text_190,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavExportTask/_NopDatavExportTask.xmeta",
       rel_path: "nop/datav/model/NopDatavExportTask/_NopDatavExportTask.xmeta",
       sha256: "5f689ec51ddc1273d09268529412e406884b670b5113c58fcab248f5e7f60be6",
-      text: xmeta_text_188,
+      text: xmeta_text_191,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavFilterState/NopDatavFilterState.xmeta",
       rel_path: "nop/datav/model/NopDatavFilterState/NopDatavFilterState.xmeta",
       sha256: "968645445cadbf76a259720e2ac90a380a8f5a9647e352e906eb781768317c01",
-      text: xmeta_text_189,
+      text: xmeta_text_192,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavFilterState/_NopDatavFilterState.xmeta",
       rel_path: "nop/datav/model/NopDatavFilterState/_NopDatavFilterState.xmeta",
       sha256: "f7f02bf09b51c1bccf71b4280c28042d016900b8f9c65c9cc38f9ddf6c78efa0",
-      text: xmeta_text_190,
+      text: xmeta_text_193,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavPanel/NopDatavPanel.xmeta",
       rel_path: "nop/datav/model/NopDatavPanel/NopDatavPanel.xmeta",
       sha256: "12484e7e41f6e53b2b0d254d56559da5b238759d4463034e0c9db450c3e481d5",
-      text: xmeta_text_191,
+      text: xmeta_text_194,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavPanel/_NopDatavPanel.xmeta",
       rel_path: "nop/datav/model/NopDatavPanel/_NopDatavPanel.xmeta",
       sha256: "2b28fdc741057f5fdb642a50db2a0376f313e19171c94e06827656b90ba488b0",
-      text: xmeta_text_192,
+      text: xmeta_text_195,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavReportDelivery/NopDatavReportDelivery.xmeta",
       rel_path: "nop/datav/model/NopDatavReportDelivery/NopDatavReportDelivery.xmeta",
       sha256: "912df5de1bb8c058e66a949b50417f319ebf8162332483c8d149d3c1ea4973f2",
-      text: xmeta_text_193,
+      text: xmeta_text_196,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavReportDelivery/_NopDatavReportDelivery.xmeta",
       rel_path: "nop/datav/model/NopDatavReportDelivery/_NopDatavReportDelivery.xmeta",
       sha256: "a16befd4025eb9f8e8b763aba048fb188ef8122067b8cf9a908e0c14e42083af",
-      text: xmeta_text_194,
+      text: xmeta_text_197,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavReportTask/NopDatavReportTask.xmeta",
       rel_path: "nop/datav/model/NopDatavReportTask/NopDatavReportTask.xmeta",
       sha256: "a895876a78da3b6f386c6538aa8b704544cbc55c422675c5d252e0f81bb86a51",
-      text: xmeta_text_195,
+      text: xmeta_text_198,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavReportTask/_NopDatavReportTask.xmeta",
       rel_path: "nop/datav/model/NopDatavReportTask/_NopDatavReportTask.xmeta",
       sha256: "5fa92ce829411eb4ba8f8a9c47dd8f09ab6eed03146370a0e172649ca93ff0f9",
-      text: xmeta_text_196,
+      text: xmeta_text_199,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavScreen/NopDatavScreen.xmeta",
       rel_path: "nop/datav/model/NopDatavScreen/NopDatavScreen.xmeta",
       sha256: "6aa73ba12bd9c0912740ea5d12da2df8ed66c66b36971f5ac2ddfb96ec1bb4af",
-      text: xmeta_text_197,
+      text: xmeta_text_200,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavScreen/_NopDatavScreen.xmeta",
       rel_path: "nop/datav/model/NopDatavScreen/_NopDatavScreen.xmeta",
       sha256: "6bdd551c0cdc4654dcfcbde333fb972b25dc3349beb5dae47c8194b242b794e9",
-      text: xmeta_text_198,
+      text: xmeta_text_201,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavScreenSnapshot/NopDatavScreenSnapshot.xmeta",
       rel_path: "nop/datav/model/NopDatavScreenSnapshot/NopDatavScreenSnapshot.xmeta",
       sha256: "738de8a97332b9407c1b1f90f6f23f3dd9fc004aba84fddfead523ca2ce9a858",
-      text: xmeta_text_199,
+      text: xmeta_text_202,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavScreenSnapshot/_NopDatavScreenSnapshot.xmeta",
       rel_path: "nop/datav/model/NopDatavScreenSnapshot/_NopDatavScreenSnapshot.xmeta",
       sha256: "93e4ad867c918540bf0b82958121c7d62da9c402de30133625916f1bf3c2a2ff",
-      text: xmeta_text_200,
+      text: xmeta_text_203,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavScreenWidget/NopDatavScreenWidget.xmeta",
       rel_path: "nop/datav/model/NopDatavScreenWidget/NopDatavScreenWidget.xmeta",
       sha256: "204d27ff033a97daf4423e8c286eca53a25e550fbb8198e05496ec5994c646bc",
-      text: xmeta_text_201,
+      text: xmeta_text_204,
     },
     {
       path: "nop-datav/nop-datav-meta/src/main/resources/_vfs/nop/datav/model/NopDatavScreenWidget/_NopDatavScreenWidget.xmeta",
       rel_path: "nop/datav/model/NopDatavScreenWidget/_NopDatavScreenWidget.xmeta",
       sha256: "5c2808d2e2d05cb98cc7b38b6640d40be9884915b23a4d96238a2ce9c3d47424",
-      text: xmeta_text_202,
+      text: xmeta_text_205,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Cargo/Cargo.xmeta",
       rel_path: "demo/ddd/model/Cargo/Cargo.xmeta",
       sha256: "9053f921718f305bef5b68fdc7b0a93dc20796c7c5fb11f0548392fda90dcf62",
-      text: xmeta_text_203,
+      text: xmeta_text_206,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Cargo/_Cargo.xmeta",
       rel_path: "demo/ddd/model/Cargo/_Cargo.xmeta",
       sha256: "eb172e01d1f16d8c02def1ca717e122feb43661e79ad6c577c4f478021aff48f",
-      text: xmeta_text_204,
+      text: xmeta_text_207,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/CarrierMovement/CarrierMovement.xmeta",
       rel_path: "demo/ddd/model/CarrierMovement/CarrierMovement.xmeta",
       sha256: "d08eaa9b656f4737c2095a690240e4c8e968254582f367003746dc507110ebbe",
-      text: xmeta_text_205,
+      text: xmeta_text_208,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/CarrierMovement/_CarrierMovement.xmeta",
       rel_path: "demo/ddd/model/CarrierMovement/_CarrierMovement.xmeta",
       sha256: "0503d1800fe0d2ac7166b61073b2c1949c0540da280bd7fb19df812a2bdcc295",
-      text: xmeta_text_206,
+      text: xmeta_text_209,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/HandlingEvent/HandlingEvent.xmeta",
       rel_path: "demo/ddd/model/HandlingEvent/HandlingEvent.xmeta",
       sha256: "bb72b49ded5c9254c3814b49baff9cd7a9880cf1117001cfaef2f08bdb9e1255",
-      text: xmeta_text_207,
+      text: xmeta_text_210,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/HandlingEvent/_HandlingEvent.xmeta",
       rel_path: "demo/ddd/model/HandlingEvent/_HandlingEvent.xmeta",
       sha256: "ff5d382d1f5193a23fad752d191c4fd63ca63fc425151bcfb272965181dd0ec9",
-      text: xmeta_text_208,
+      text: xmeta_text_211,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Leg/Leg.xmeta",
       rel_path: "demo/ddd/model/Leg/Leg.xmeta",
       sha256: "3a313be12f8a82adcc2a99bf7cc64b722ab6a56e4a1a3a6e79926c63ccd9c03b",
-      text: xmeta_text_209,
+      text: xmeta_text_212,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Leg/_Leg.xmeta",
       rel_path: "demo/ddd/model/Leg/_Leg.xmeta",
       sha256: "21ba39043c8e29cae7544a820d58909ed5502953f5039c9411c5c029fd5020d0",
-      text: xmeta_text_210,
+      text: xmeta_text_213,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Location/Location.xmeta",
       rel_path: "demo/ddd/model/Location/Location.xmeta",
       sha256: "abf398001a86976a720d4582966d3bd7f02803e17be4d0cea036b58d35454080",
-      text: xmeta_text_211,
+      text: xmeta_text_214,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Location/_Location.xmeta",
       rel_path: "demo/ddd/model/Location/_Location.xmeta",
       sha256: "d6f52801654eaeb550fb96fc2e617229fea8dc6056b32f19b4c7c46ff83d0a44",
-      text: xmeta_text_212,
+      text: xmeta_text_215,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Voyage/Voyage.xmeta",
       rel_path: "demo/ddd/model/Voyage/Voyage.xmeta",
       sha256: "204b19f06da1524393d013730cd7a3d9781ae09b050dd2ca425674abd78e2f13",
-      text: xmeta_text_213,
+      text: xmeta_text_216,
     },
     {
       path: "nop-demo/nop-ddd-demo/demo-ddd-meta/src/main/resources/_vfs/demo/ddd/model/Voyage/_Voyage.xmeta",
       rel_path: "demo/ddd/model/Voyage/_Voyage.xmeta",
       sha256: "4d36ff7f3da8703b070a6be311040dfafb49c11050978417546907c7a78dc2d0",
-      text: xmeta_text_214,
+      text: xmeta_text_217,
     },
     {
       path: "nop-demo/nop-quarkus-demo/src/main/resources/_vfs/_delta/default/nop/sys/model/NopSysNoticeTemplate/NopSysNoticeTemplate.xmeta",
       rel_path: "_delta/default/nop/sys/model/NopSysNoticeTemplate/NopSysNoticeTemplate.xmeta",
       sha256: "6614cdfbd859ca052de08b49a2568cfbdf81143d60ccd351ab984313202ecea0",
-      text: xmeta_text_215,
+      text: xmeta_text_218,
     },
     {
       path: "nop-demo/nop-quarkus-demo/src/main/resources/_vfs/nop/demo/pages/Demo/DemoValidator.xmeta",
       rel_path: "nop/demo/pages/Demo/DemoValidator.xmeta",
       sha256: "650393d22d95ad7ef0c9c6aa5918acec6761c750f6fd670a23b7210d3de3e2bb",
-      text: xmeta_text_216,
+      text: xmeta_text_219,
     },
     {
       path: "nop-demo/nop-spring-simple-demo/src/main/resources/_vfs/nop/demo/model/CustomObj/CustomObj.xmeta",
       rel_path: "nop/demo/model/CustomObj/CustomObj.xmeta",
       sha256: "fe4f20e12d0da381f7b9aea6560deaa89d799569c390fd399faed1ade23d2fc0",
-      text: xmeta_text_217,
+      text: xmeta_text_220,
     },
     {
       path: "nop-demo/nop-spring-simple-demo/src/main/resources/_vfs/nop/demo/model/DemoEntity/DemoEntity.xmeta",
       rel_path: "nop/demo/model/DemoEntity/DemoEntity.xmeta",
       sha256: "07e28a1bb0e133e8ebfa6e284fd8a571e297b0574ba02697fbb275c24eff217a",
-      text: xmeta_text_218,
+      text: xmeta_text_221,
     },
     {
       path: "nop-dev-tools/nop-actuator/src/test/resources/_vfs/nop/actuator/test/bad-model.xmeta",
       rel_path: "nop/actuator/test/bad-model.xmeta",
       sha256: "614fe8b38ce26751f30bc3797fc46510215be842ca9b5d17f78d270f46caccdb",
-      text: xmeta_text_219,
+      text: xmeta_text_222,
     },
     {
       path: "nop-dev-tools/nop-devtools-recorder/src/test/resources/_vfs/nop/e2e/model/RecChild/RecChild.xmeta",
       rel_path: "nop/e2e/model/RecChild/RecChild.xmeta",
       sha256: "584b2fcb34d8e1fc0ddb91fd77779190875cb64efb504f31aeebfa167c05ad82",
-      text: xmeta_text_220,
+      text: xmeta_text_223,
     },
     {
       path: "nop-dev-tools/nop-devtools-recorder/src/test/resources/_vfs/nop/e2e/model/RecMaster/RecMaster.xmeta",
       rel_path: "nop/e2e/model/RecMaster/RecMaster.xmeta",
       sha256: "c962a3d23215cd326484899f3b2a7bc7625a45d3ea4d0e5430f72d1d28896126",
-      text: xmeta_text_221,
+      text: xmeta_text_224,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/reference/a.xmeta",
       rel_path: "test/reference/a.xmeta",
       sha256: "ebc12f657d251c1933ec23ec7afca6f64eefb2ab94a4f564bfb2034490653b1a",
-      text: xmeta_text_222,
+      text: xmeta_text_225,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/reference/b.xmeta",
       rel_path: "test/reference/b.xmeta",
       sha256: "8729f53f3f10c4bbc3c9d5e5f7363267cc57fad43968175215d7f3ce0ead9f33",
-      text: xmeta_text_223,
+      text: xmeta_text_226,
     },
     {
       path: "nop-dev-tools/nop-idea-plugin/src/test/resources/_vfs/test/reference/c.xmeta",
       rel_path: "test/reference/c.xmeta",
       sha256: "70aa579e77d1305d5f0a861d6fc80078af55c7dd74fe16a93f1e671e89b5e527",
-      text: xmeta_text_224,
+      text: xmeta_text_227,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynApp/NopDynApp.xmeta",
       rel_path: "nop/dyn/model/NopDynApp/NopDynApp.xmeta",
       sha256: "b76ea8e921c7834f80a9bd6a54bf751fca15a358dad4712cd638bd74000189ee",
-      text: xmeta_text_225,
+      text: xmeta_text_228,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynApp/_NopDynApp.xmeta",
       rel_path: "nop/dyn/model/NopDynApp/_NopDynApp.xmeta",
       sha256: "13f47d9fa8c8e572d64405e4a4599ae41b85d1e7febcde5200377affa59f39e1",
-      text: xmeta_text_226,
+      text: xmeta_text_229,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynAppModule/NopDynAppModule.xmeta",
       rel_path: "nop/dyn/model/NopDynAppModule/NopDynAppModule.xmeta",
       sha256: "e26fa7cad8dd7ffa5dce87076af0797ca1955c5d87a713948c6179671845bffb",
-      text: xmeta_text_227,
+      text: xmeta_text_230,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynAppModule/_NopDynAppModule.xmeta",
       rel_path: "nop/dyn/model/NopDynAppModule/_NopDynAppModule.xmeta",
       sha256: "3401680ae6dcb0b77c73689ec9d874b41047e9a9800215805bc50854e4801f34",
-      text: xmeta_text_228,
+      text: xmeta_text_231,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynDomain/NopDynDomain.xmeta",
       rel_path: "nop/dyn/model/NopDynDomain/NopDynDomain.xmeta",
       sha256: "f277a1af02d34110f7daf0f0bf40f9f2d9f3b84e4f509910771e46f4f9647a8e",
-      text: xmeta_text_229,
+      text: xmeta_text_232,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynDomain/_NopDynDomain.xmeta",
       rel_path: "nop/dyn/model/NopDynDomain/_NopDynDomain.xmeta",
       sha256: "85b223e2b57d8c0876497d013bef07a0ad1134720bfaacd60d74471e2808efd9",
-      text: xmeta_text_230,
+      text: xmeta_text_233,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntity/NopDynEntity.xmeta",
       rel_path: "nop/dyn/model/NopDynEntity/NopDynEntity.xmeta",
       sha256: "b10666ab85b8dbfb1cb693aab09618ba26da0b1870e9b40d56249d5451b68bfb",
-      text: xmeta_text_231,
+      text: xmeta_text_234,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntity/_NopDynEntity.xmeta",
       rel_path: "nop/dyn/model/NopDynEntity/_NopDynEntity.xmeta",
       sha256: "b6e478a2c7d4c922cd85f949b0afd7bccacb15dc3a7d83c75a4a97e3a33421bb",
-      text: xmeta_text_232,
+      text: xmeta_text_235,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntityMeta/NopDynEntityMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynEntityMeta/NopDynEntityMeta.xmeta",
       sha256: "1c5af55e1d5a8ca975cdbfc0a4f7bd838ec3de871e01bdbfc64386a750449a5d",
-      text: xmeta_text_233,
+      text: xmeta_text_236,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntityMeta/_NopDynEntityMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynEntityMeta/_NopDynEntityMeta.xmeta",
       sha256: "e15cf84b9165721c089c349473750b30a88d74212aa6ee17f005524eaac01cf4",
-      text: xmeta_text_234,
+      text: xmeta_text_237,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntityRelation/NopDynEntityRelation.xmeta",
       rel_path: "nop/dyn/model/NopDynEntityRelation/NopDynEntityRelation.xmeta",
       sha256: "214ed9513c27f6bc50f999cbf5c7e4ad508aceaddb779caef5540c7e36f84c4c",
-      text: xmeta_text_235,
+      text: xmeta_text_238,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntityRelation/_NopDynEntityRelation.xmeta",
       rel_path: "nop/dyn/model/NopDynEntityRelation/_NopDynEntityRelation.xmeta",
       sha256: "32750cc368d3ecb447c6d52780fb6fcf1995163104f83bba94a58aae64053fd0",
-      text: xmeta_text_236,
+      text: xmeta_text_239,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntityRelationMeta/NopDynEntityRelationMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynEntityRelationMeta/NopDynEntityRelationMeta.xmeta",
       sha256: "02238562062874defa74c8decd76379923f93d59d08b4b604ffa47b27f7502aa",
-      text: xmeta_text_237,
+      text: xmeta_text_240,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynEntityRelationMeta/_NopDynEntityRelationMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynEntityRelationMeta/_NopDynEntityRelationMeta.xmeta",
       sha256: "9aaddbf90841334d09bd079901eb30232a4aeccd496ba6e4fc925eee5d3d98e3",
-      text: xmeta_text_238,
+      text: xmeta_text_241,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynFile/NopDynFile.xmeta",
       rel_path: "nop/dyn/model/NopDynFile/NopDynFile.xmeta",
       sha256: "e9554d8f5bf101249d4930c762e91f6d5218db187e7445020d8b3f60d665265a",
-      text: xmeta_text_239,
+      text: xmeta_text_242,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynFile/_NopDynFile.xmeta",
       rel_path: "nop/dyn/model/NopDynFile/_NopDynFile.xmeta",
       sha256: "627cad1fb4a4797ecd335bf48e8a84b214ddf19e57f423202d8c3721a478bba4",
-      text: xmeta_text_240,
+      text: xmeta_text_243,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynFunctionMeta/NopDynFunctionMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynFunctionMeta/NopDynFunctionMeta.xmeta",
       sha256: "67a040af1d368808b6392457a74396ea49565a73eb0507794d9f0456eee0a7f8",
-      text: xmeta_text_241,
+      text: xmeta_text_244,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynFunctionMeta/_NopDynFunctionMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynFunctionMeta/_NopDynFunctionMeta.xmeta",
       sha256: "44b117e891d4eab7ff2e50e22a24772916cac58ad2b7f6d0c99dcfc048d8729f",
-      text: xmeta_text_242,
+      text: xmeta_text_245,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynModule/NopDynModule.xmeta",
       rel_path: "nop/dyn/model/NopDynModule/NopDynModule.xmeta",
       sha256: "c01a1747a521cb48009c2d3a8b2e99cddc8ffdd2fab499fe6894917b5ca44525",
-      text: xmeta_text_243,
+      text: xmeta_text_246,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynModule/_NopDynModule.xmeta",
       rel_path: "nop/dyn/model/NopDynModule/_NopDynModule.xmeta",
       sha256: "abef8fd066f4e2312ff8a8d6b759fa9e98b7e774865812d825bea7c3816701d3",
-      text: xmeta_text_244,
+      text: xmeta_text_247,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynModuleDep/NopDynModuleDep.xmeta",
       rel_path: "nop/dyn/model/NopDynModuleDep/NopDynModuleDep.xmeta",
       sha256: "809fe58343c4b983dd911b53d6797252136d542700a8d02820b5b66562de6335",
-      text: xmeta_text_245,
+      text: xmeta_text_248,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynModuleDep/_NopDynModuleDep.xmeta",
       rel_path: "nop/dyn/model/NopDynModuleDep/_NopDynModuleDep.xmeta",
       sha256: "252cb8ba8d25946c31b0449d1a7a08ee9f73b3e418741bee5fb5c512b7efcb00",
-      text: xmeta_text_246,
+      text: xmeta_text_249,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynPage/NopDynPage.xmeta",
       rel_path: "nop/dyn/model/NopDynPage/NopDynPage.xmeta",
       sha256: "d3fe12392ac36cb16775484f6d4f81012070174209af1323bbc1c37b774ee312",
-      text: xmeta_text_247,
+      text: xmeta_text_250,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynPage/_NopDynPage.xmeta",
       rel_path: "nop/dyn/model/NopDynPage/_NopDynPage.xmeta",
       sha256: "70cce6d05381826a3d07e45457b1bb5af928a60c31c7899d9b8d3039758a4d9f",
-      text: xmeta_text_248,
+      text: xmeta_text_251,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynPatchFile/NopDynPatchFile.xmeta",
       rel_path: "nop/dyn/model/NopDynPatchFile/NopDynPatchFile.xmeta",
       sha256: "abf628ddc8e3d87fd13c157edba74d9f635f202d571aeb13596f0d56d854c016",
-      text: xmeta_text_249,
+      text: xmeta_text_252,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynPatchFile/_NopDynPatchFile.xmeta",
       rel_path: "nop/dyn/model/NopDynPatchFile/_NopDynPatchFile.xmeta",
       sha256: "365ccca5a491eb6275112cab81fb1ed1c833238a977bf9f4584cf7d2936cafc4",
-      text: xmeta_text_250,
+      text: xmeta_text_253,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynPropMeta/NopDynPropMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynPropMeta/NopDynPropMeta.xmeta",
       sha256: "a3c9befbf6b521213e993fa3b63399fb1a49d783fbac58e070d95bb3d889050b",
-      text: xmeta_text_251,
+      text: xmeta_text_254,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynPropMeta/_NopDynPropMeta.xmeta",
       rel_path: "nop/dyn/model/NopDynPropMeta/_NopDynPropMeta.xmeta",
       sha256: "72a834b37b76d89c0d409fee2faa6cd4f04d593cbc8a92dc0e5cbc6516b13e89",
-      text: xmeta_text_252,
+      text: xmeta_text_255,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynSql/NopDynSql.xmeta",
       rel_path: "nop/dyn/model/NopDynSql/NopDynSql.xmeta",
       sha256: "cbf68af4985527ecd1d8430a1cb9da5ff3fce6e171e4f0b3a3d4adf6f9a7c174",
-      text: xmeta_text_253,
+      text: xmeta_text_256,
     },
     {
       path: "nop-dyn/nop-dyn-meta/src/main/resources/_vfs/nop/dyn/model/NopDynSql/_NopDynSql.xmeta",
       rel_path: "nop/dyn/model/NopDynSql/_NopDynSql.xmeta",
       sha256: "9c3ee6f212b3b3885600b8364bb745af5d7eb97dd2d1120d64c6740f9cd9a00d",
-      text: xmeta_text_254,
+      text: xmeta_text_257,
     },
     {
       path: "nop-file/nop-file-meta/src/main/resources/_vfs/nop/file/model/NopFileRecord/NopFileRecord.xmeta",
       rel_path: "nop/file/model/NopFileRecord/NopFileRecord.xmeta",
       sha256: "848427828191fa899b7a4f3526a5e5e71b11a031e8ce4c794b84b2de2ac91c17",
-      text: xmeta_text_255,
+      text: xmeta_text_258,
     },
     {
       path: "nop-file/nop-file-meta/src/main/resources/_vfs/nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
       rel_path: "nop/file/model/NopFileRecord/_NopFileRecord.xmeta",
       sha256: "e72cac16223931fbac6ceee629d40c7796e7d7ec4d09a5012ad20fd51864326e",
-      text: xmeta_text_256,
+      text: xmeta_text_259,
     },
     {
       path: "nop-frontend-support/nop-ui/src/test/resources/_vfs/test/notpub-pk.xmeta",
       rel_path: "test/notpub-pk.xmeta",
       sha256: "ad65ff573c150487bc8371b0d059b42204327516cb0fdf729990b4b605787f9d",
-      text: xmeta_text_257,
+      text: xmeta_text_260,
     },
     {
       path: "nop-frontend-support/nop-ui/src/test/resources/_vfs/test/pub-pk.xmeta",
       rel_path: "test/pub-pk.xmeta",
       sha256: "261077ea8904a65b6649f728948044c3341764ab3eeb9180f08076e8fdb0e78d",
-      text: xmeta_text_258,
+      text: xmeta_text_261,
     },
     {
       path: "nop-frontend-support/nop-ui/src/test/resources/_vfs/test/test.xmeta",
       rel_path: "test/test.xmeta",
       sha256: "9fb59a7c6a5ab6668e936189a5991d1da5f43eb6ac4e4b02b7d5831019acaeef",
-      text: xmeta_text_259,
+      text: xmeta_text_262,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-actions.xmeta",
       rel_path: "nop/test/pages/test-actions.xmeta",
       sha256: "43dc8e21098904a5089fb6ca3a7077ab6f1fae8b0b84997e78b480ecb6310a9b",
-      text: xmeta_text_260,
+      text: xmeta_text_263,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-cell-override.xmeta",
       rel_path: "nop/test/pages/test-flux-cell-override.xmeta",
       sha256: "c6ca0e050a886442e18b649bdded7a19f06ffc942f4b42a7cbdc8f067a1eb1b4",
-      text: xmeta_text_261,
+      text: xmeta_text_264,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-complex.xmeta",
       rel_path: "nop/test/pages/test-flux-complex.xmeta",
       sha256: "6d1aa5ca140b493528380724f9a1629623a797f5f3369c44e71f2f686476eaf4",
-      text: xmeta_text_262,
+      text: xmeta_text_265,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-crud.xmeta",
       rel_path: "nop/test/pages/test-flux-crud.xmeta",
       sha256: "a5a071bb2a13083f941fd47f8089922bfc0ffca9ede480827f073bd293362c97",
-      text: xmeta_text_263,
+      text: xmeta_text_266,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-embed.xmeta",
       rel_path: "nop/test/pages/test-flux-embed.xmeta",
       sha256: "ae6bafff38efa74cbac1abb5f823a832eb070d72aeaa2ea527d3037c1c6a53fc",
-      text: xmeta_text_264,
+      text: xmeta_text_267,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-form-cell-attrs.xmeta",
       rel_path: "nop/test/pages/test-flux-form-cell-attrs.xmeta",
       sha256: "50de57cc9aa16dac13cf439b119e8300c778491dd186b5625a7dc178608a42af",
-      text: xmeta_text_265,
+      text: xmeta_text_268,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-form-mandatory.xmeta",
       rel_path: "nop/test/pages/test-flux-form-mandatory.xmeta",
       sha256: "a2ca6a9c9a08dc4267eb3e52b2e2dc744a6fe78366d86a5f2f61dd8fefa86423",
-      text: xmeta_text_266,
+      text: xmeta_text_269,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-form.xmeta",
       rel_path: "nop/test/pages/test-flux-form.xmeta",
       sha256: "50b2a877694488b56deaf3d0c67a7ca8de53ad01ca9eedbd09b6e419d89ccd19",
-      text: xmeta_text_267,
+      text: xmeta_text_270,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-group.xmeta",
       rel_path: "nop/test/pages/test-flux-group.xmeta",
       sha256: "6d1aa5ca140b493528380724f9a1629623a797f5f3369c44e71f2f686476eaf4",
-      text: xmeta_text_268,
+      text: xmeta_text_271,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-tabs.xmeta",
       rel_path: "nop/test/pages/test-flux-tabs.xmeta",
       sha256: "6d1aa5ca140b493528380724f9a1629623a797f5f3369c44e71f2f686476eaf4",
-      text: xmeta_text_269,
+      text: xmeta_text_272,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-tree.xmeta",
       rel_path: "nop/test/pages/test-flux-tree.xmeta",
       sha256: "b9f95b1e6f7c6da48f0973f26df4ffab5fdead71a27f350c675d92f06c4b8fbf",
-      text: xmeta_text_270,
+      text: xmeta_text_273,
     },
     {
       path: "nop-frontend-support/nop-web/src/test/resources/_vfs/nop/test/pages/test-flux-wizard.xmeta",
       rel_path: "nop/test/pages/test-flux-wizard.xmeta",
       sha256: "6d1aa5ca140b493528380724f9a1629623a797f5f3369c44e71f2f686476eaf4",
-      text: xmeta_text_271,
+      text: xmeta_text_274,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobFire/NopJobFire.xmeta",
       rel_path: "nop/job/model/NopJobFire/NopJobFire.xmeta",
       sha256: "958dd908319d3ff3b428ac573bf47ec199b7a7375ee17b29fd25c673e14741cb",
-      text: xmeta_text_272,
+      text: xmeta_text_275,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobFire/_NopJobFire.xmeta",
       rel_path: "nop/job/model/NopJobFire/_NopJobFire.xmeta",
       sha256: "cb4bf851542d304a8b27a5171d7d3e9b32e5b6c516b8f6bffde0ddb861bfdf29",
-      text: xmeta_text_273,
+      text: xmeta_text_276,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobSchedule/NopJobSchedule.xmeta",
       rel_path: "nop/job/model/NopJobSchedule/NopJobSchedule.xmeta",
       sha256: "4e53ebb2656904037c010650f6c4116733e85d3cd1b59c1a487053e0c3aa71d7",
-      text: xmeta_text_274,
+      text: xmeta_text_277,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobSchedule/_NopJobSchedule.xmeta",
       rel_path: "nop/job/model/NopJobSchedule/_NopJobSchedule.xmeta",
       sha256: "c219fbce1a37b699c9f5f2d0065fe97ee35a32481340cd9d1ce95c1f3f9cf954",
-      text: xmeta_text_275,
+      text: xmeta_text_278,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobTask/NopJobTask.xmeta",
       rel_path: "nop/job/model/NopJobTask/NopJobTask.xmeta",
       sha256: "6710980c2858db0ec4b70b741fa22c81d366b157d82ec75620e8daf3cce141e4",
-      text: xmeta_text_276,
+      text: xmeta_text_279,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobTask/_NopJobTask.xmeta",
       rel_path: "nop/job/model/NopJobTask/_NopJobTask.xmeta",
       sha256: "ecc8c09f00944a76980a148bd8f5ef942790b42b7f4cae3238226f7dbebb0d11",
-      text: xmeta_text_277,
+      text: xmeta_text_280,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobTaskLog/NopJobTaskLog.xmeta",
       rel_path: "nop/job/model/NopJobTaskLog/NopJobTaskLog.xmeta",
       sha256: "e5cc43c53e16d61f01fb57c2748d632316777b472b156169b8f08476377ce2b8",
-      text: xmeta_text_278,
+      text: xmeta_text_281,
     },
     {
       path: "nop-job/nop-job-meta/src/main/resources/_vfs/nop/job/model/NopJobTaskLog/_NopJobTaskLog.xmeta",
       rel_path: "nop/job/model/NopJobTaskLog/_NopJobTaskLog.xmeta",
       sha256: "010e7ec730225e61637c90fe60b78b5ebe53c80ec19a626034d0b9b2cde448e9",
-      text: xmeta_text_279,
+      text: xmeta_text_282,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaBusinessDomain/NopMetaBusinessDomain.xmeta",
       rel_path: "nop/metadata/model/NopMetaBusinessDomain/NopMetaBusinessDomain.xmeta",
       sha256: "c35a8bc8d4a897568be2a5cb46e32f94082ba5a87bcaaccfa28c0727970c10df",
-      text: xmeta_text_280,
+      text: xmeta_text_283,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaBusinessDomain/_NopMetaBusinessDomain.xmeta",
       rel_path: "nop/metadata/model/NopMetaBusinessDomain/_NopMetaBusinessDomain.xmeta",
       sha256: "0e3201ac71df5baa6e0192e995bf66e6baa1c0a0919da81623c04ea19e91826b",
-      text: xmeta_text_281,
+      text: xmeta_text_284,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaCatalog/NopMetaCatalog.xmeta",
       rel_path: "nop/metadata/model/NopMetaCatalog/NopMetaCatalog.xmeta",
       sha256: "77937d45920b5f8eaa73d2303d5853b3c29b2d325be95736074f7c0dc827244b",
-      text: xmeta_text_282,
+      text: xmeta_text_285,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaCatalog/_NopMetaCatalog.xmeta",
       rel_path: "nop/metadata/model/NopMetaCatalog/_NopMetaCatalog.xmeta",
       sha256: "e8d5c64e1b0d2eb3883a4f2a6ed1c2ba5bc172e2a303bfa92d4acdc4b68947b3",
-      text: xmeta_text_283,
+      text: xmeta_text_286,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaClassification/NopMetaClassification.xmeta",
       rel_path: "nop/metadata/model/NopMetaClassification/NopMetaClassification.xmeta",
       sha256: "8ba240257835c84a748d15f57c6bce29522fec3069b9df94153702751de37787",
-      text: xmeta_text_284,
+      text: xmeta_text_287,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaClassification/_NopMetaClassification.xmeta",
       rel_path: "nop/metadata/model/NopMetaClassification/_NopMetaClassification.xmeta",
       sha256: "7c035f856dfa513a4587f4f30744f4c6cc0147aed9fc5be4e5d682172ca2426c",
-      text: xmeta_text_285,
+      text: xmeta_text_288,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDataContract/NopMetaDataContract.xmeta",
       rel_path: "nop/metadata/model/NopMetaDataContract/NopMetaDataContract.xmeta",
       sha256: "ea944168191fe45d19692bdd70849070cdd7d2b0387fd33e51944ad9d3e34cbd",
-      text: xmeta_text_286,
+      text: xmeta_text_289,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDataContract/_NopMetaDataContract.xmeta",
       rel_path: "nop/metadata/model/NopMetaDataContract/_NopMetaDataContract.xmeta",
       sha256: "979b414c4def3d2c446fc0535d0099414776d2f32d4b7cbe9a1df3c0644ff43f",
-      text: xmeta_text_287,
+      text: xmeta_text_290,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDataProduct/NopMetaDataProduct.xmeta",
       rel_path: "nop/metadata/model/NopMetaDataProduct/NopMetaDataProduct.xmeta",
       sha256: "e82d973cbde42cc0af67cc9cb08bca51d1814ce4d8ed5ca89aaf70dc744ccfc8",
-      text: xmeta_text_288,
+      text: xmeta_text_291,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDataProduct/_NopMetaDataProduct.xmeta",
       rel_path: "nop/metadata/model/NopMetaDataProduct/_NopMetaDataProduct.xmeta",
       sha256: "03e3884013c8c59c02c64c3aca74b6de23e9a3c31c5da98c0f27adcd184f6b4d",
-      text: xmeta_text_289,
+      text: xmeta_text_292,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDataSource/NopMetaDataSource.xmeta",
       rel_path: "nop/metadata/model/NopMetaDataSource/NopMetaDataSource.xmeta",
       sha256: "c0c5ca7e00123606fb67c048d7d92cbeb9075824397cc8372ad363a36a738e06",
-      text: xmeta_text_290,
+      text: xmeta_text_293,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDataSource/_NopMetaDataSource.xmeta",
       rel_path: "nop/metadata/model/NopMetaDataSource/_NopMetaDataSource.xmeta",
       sha256: "6f90fcd16122aeb974fa85a12cbf689fe0c42f32ca64e8c6e8acb815278b2558",
-      text: xmeta_text_291,
+      text: xmeta_text_294,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDict/NopMetaDict.xmeta",
       rel_path: "nop/metadata/model/NopMetaDict/NopMetaDict.xmeta",
       sha256: "a95d83a463bc4c4ed1b60b0dea9251ee338bc2a082df52223edfd8f3b9c1e041",
-      text: xmeta_text_292,
+      text: xmeta_text_295,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDict/_NopMetaDict.xmeta",
       rel_path: "nop/metadata/model/NopMetaDict/_NopMetaDict.xmeta",
       sha256: "f4a15ade9bcee279a25b830b44d1096de8c61f97ca06c1eed230e779895998ff",
-      text: xmeta_text_293,
+      text: xmeta_text_296,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDictItem/NopMetaDictItem.xmeta",
       rel_path: "nop/metadata/model/NopMetaDictItem/NopMetaDictItem.xmeta",
       sha256: "f50d8dc75fc79a7e96a824b33b9d48a0d55a710b1287dfec6d8cc79117750b9c",
-      text: xmeta_text_294,
+      text: xmeta_text_297,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDictItem/_NopMetaDictItem.xmeta",
       rel_path: "nop/metadata/model/NopMetaDictItem/_NopMetaDictItem.xmeta",
       sha256: "404d86b061dfe7b87602281fe75f9dc11ed0fbe2c917e1e0c3e7ebabe4f642d8",
-      text: xmeta_text_295,
+      text: xmeta_text_298,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDomain/NopMetaDomain.xmeta",
       rel_path: "nop/metadata/model/NopMetaDomain/NopMetaDomain.xmeta",
       sha256: "a32709e0a3db5ddbe0a9a9cc8e55a70c98f7cad3c128a25da2c5fb23c885cf6b",
-      text: xmeta_text_296,
+      text: xmeta_text_299,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaDomain/_NopMetaDomain.xmeta",
       rel_path: "nop/metadata/model/NopMetaDomain/_NopMetaDomain.xmeta",
       sha256: "0a602401fd718cf93727b462d727a0c07893c18a015afb6359ba00b841610e6c",
-      text: xmeta_text_297,
+      text: xmeta_text_300,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntity/NopMetaEntity.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntity/NopMetaEntity.xmeta",
       sha256: "217c1aeb47c9f6ff914eb919ed5369afd3c6976f28ad067d1b2cd4cd80077360",
-      text: xmeta_text_298,
+      text: xmeta_text_301,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntity/_NopMetaEntity.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntity/_NopMetaEntity.xmeta",
       sha256: "ad2a7e39ca99ba92f19ae6d1814c5a6176393b2c9f5f445ad908224c4d050f90",
-      text: xmeta_text_299,
+      text: xmeta_text_302,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityDimension/NopMetaEntityDimension.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityDimension/NopMetaEntityDimension.xmeta",
       sha256: "148af12c0303892ae349f822d2188b5577d71c78c7a760d14c47c98b77bf09a3",
-      text: xmeta_text_300,
+      text: xmeta_text_303,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityDimension/_NopMetaEntityDimension.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityDimension/_NopMetaEntityDimension.xmeta",
       sha256: "7110c92de08b5c2e360d097a662e13976d873541e3063b058541c69615cc823c",
-      text: xmeta_text_301,
+      text: xmeta_text_304,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityField/NopMetaEntityField.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityField/NopMetaEntityField.xmeta",
       sha256: "66b305fd0f49c90635f2d74da8c5e431516d9ec23ebd8e1bf81dea3710e0b626",
-      text: xmeta_text_302,
+      text: xmeta_text_305,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityField/_NopMetaEntityField.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityField/_NopMetaEntityField.xmeta",
       sha256: "bcfdebca61a2f6b2cfdfc64a8bdaea67b929e1d7dd776e63e8437896a7029001",
-      text: xmeta_text_303,
+      text: xmeta_text_306,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityFilter/NopMetaEntityFilter.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityFilter/NopMetaEntityFilter.xmeta",
       sha256: "d667334b9957c1c8b86fed66291230193a3960d508903a33e333a85e1b5fa936",
-      text: xmeta_text_304,
+      text: xmeta_text_307,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityFilter/_NopMetaEntityFilter.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityFilter/_NopMetaEntityFilter.xmeta",
       sha256: "8bf378bc76b0b9d6572c0adbca6aa4aa8afef46165fa55cb567f956a330f1818",
-      text: xmeta_text_305,
+      text: xmeta_text_308,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityIndex/NopMetaEntityIndex.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityIndex/NopMetaEntityIndex.xmeta",
       sha256: "5357c41af3bc309fc97393efb1bf9e92b13b0c6c6fce29fdabfd659fa5795ab7",
-      text: xmeta_text_306,
+      text: xmeta_text_309,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityIndex/_NopMetaEntityIndex.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityIndex/_NopMetaEntityIndex.xmeta",
       sha256: "8b15633dc3458d03fea0cdf89d82d7dde00912cc458f50e252e6baf01c73f497",
-      text: xmeta_text_307,
+      text: xmeta_text_310,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityJoin/NopMetaEntityJoin.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityJoin/NopMetaEntityJoin.xmeta",
       sha256: "57107f2727733087c15dc19d894584d86b07dc0d6aaa9c062c9d6d0392d3d01d",
-      text: xmeta_text_308,
+      text: xmeta_text_311,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityJoin/_NopMetaEntityJoin.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityJoin/_NopMetaEntityJoin.xmeta",
       sha256: "e8384dc159379b3b6e0b5d80ed36e14980d440f51fb55b1a93ec390e9592064a",
-      text: xmeta_text_309,
+      text: xmeta_text_312,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityMeasure/NopMetaEntityMeasure.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityMeasure/NopMetaEntityMeasure.xmeta",
       sha256: "f10eab4a790353255cb941c915f4688c2cc30953cfe1cf5daa69b3990065c189",
-      text: xmeta_text_310,
+      text: xmeta_text_313,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityMeasure/_NopMetaEntityMeasure.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityMeasure/_NopMetaEntityMeasure.xmeta",
       sha256: "5e862991fbbfe39f3ee67faf8123eed075ebdef423a68870bb4e4bbf188a42bc",
-      text: xmeta_text_311,
+      text: xmeta_text_314,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityMethod/NopMetaEntityMethod.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityMethod/NopMetaEntityMethod.xmeta",
       sha256: "7a399deecf40ce1e4dc55a45c63826bdcbfdb922531e67632285041f6f874f9a",
-      text: xmeta_text_312,
+      text: xmeta_text_315,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityMethod/_NopMetaEntityMethod.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityMethod/_NopMetaEntityMethod.xmeta",
       sha256: "c1c5a538673b66fe72309793a5a501783881d9aebf8cc7dedf45042eef14ec33",
-      text: xmeta_text_313,
+      text: xmeta_text_316,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityRelation/NopMetaEntityRelation.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityRelation/NopMetaEntityRelation.xmeta",
       sha256: "84b4023f4a838a10885a91be9f962529fca254bc3cee87c97a65dd71901dbf3c",
-      text: xmeta_text_314,
+      text: xmeta_text_317,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityRelation/_NopMetaEntityRelation.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityRelation/_NopMetaEntityRelation.xmeta",
       sha256: "65d42a35f6bca905c531c9c6f321d276b12560ffa35ee26b17a5ad7d295de4d3",
-      text: xmeta_text_315,
+      text: xmeta_text_318,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityUniqueKey/NopMetaEntityUniqueKey.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityUniqueKey/NopMetaEntityUniqueKey.xmeta",
       sha256: "032ab412c73479d51ffb530d1f048dbbd56acb684683eb8a6d8b057032a90621",
-      text: xmeta_text_316,
+      text: xmeta_text_319,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaEntityUniqueKey/_NopMetaEntityUniqueKey.xmeta",
       rel_path: "nop/metadata/model/NopMetaEntityUniqueKey/_NopMetaEntityUniqueKey.xmeta",
       sha256: "6bdb900e234ba3b3b2fa1004c1300dc7059c10ddc69abb3ef932afd37dd1ee7d",
-      text: xmeta_text_317,
+      text: xmeta_text_320,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaGlossary/NopMetaGlossary.xmeta",
       rel_path: "nop/metadata/model/NopMetaGlossary/NopMetaGlossary.xmeta",
       sha256: "5a8e5960c9ce172d6b34871d5add5d9c737414d48c3602369e18bc248d18dd72",
-      text: xmeta_text_318,
+      text: xmeta_text_321,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaGlossary/_NopMetaGlossary.xmeta",
       rel_path: "nop/metadata/model/NopMetaGlossary/_NopMetaGlossary.xmeta",
       sha256: "fde9215974451efc3c9bac7bfcadf56fd7d22c1b2fa6f9e95bdb607f780bf6fc",
-      text: xmeta_text_319,
+      text: xmeta_text_322,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaGlossaryTerm/NopMetaGlossaryTerm.xmeta",
       rel_path: "nop/metadata/model/NopMetaGlossaryTerm/NopMetaGlossaryTerm.xmeta",
       sha256: "167bbd2386f973a43f54f464e9ab0d2fdfd6f7ad7d8cf7644a6795bba3a0695f",
-      text: xmeta_text_320,
+      text: xmeta_text_323,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaGlossaryTerm/_NopMetaGlossaryTerm.xmeta",
       rel_path: "nop/metadata/model/NopMetaGlossaryTerm/_NopMetaGlossaryTerm.xmeta",
       sha256: "1aab31524a439dab65112dd242677cf55da68fdbbcd0a424f2f0eda58c8c2c51",
-      text: xmeta_text_321,
+      text: xmeta_text_324,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaLineageEdge/NopMetaLineageEdge.xmeta",
       rel_path: "nop/metadata/model/NopMetaLineageEdge/NopMetaLineageEdge.xmeta",
       sha256: "49a8130db131be14009c9c8a31718dded6d6a9fc84c050863d0553d0766fe58e",
-      text: xmeta_text_322,
+      text: xmeta_text_325,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaLineageEdge/_NopMetaLineageEdge.xmeta",
       rel_path: "nop/metadata/model/NopMetaLineageEdge/_NopMetaLineageEdge.xmeta",
       sha256: "7dcd8a283070dbf276b94750295edf4ceb26279cf1c677b3980d0a141bc3d3bf",
-      text: xmeta_text_323,
+      text: xmeta_text_326,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaManifest/NopMetaManifest.xmeta",
       rel_path: "nop/metadata/model/NopMetaManifest/NopMetaManifest.xmeta",
       sha256: "c1613f948efabd799ff637595afd598114b1ccb445e4c2436b8017eba4a4ac47",
-      text: xmeta_text_324,
+      text: xmeta_text_327,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaManifest/_NopMetaManifest.xmeta",
       rel_path: "nop/metadata/model/NopMetaManifest/_NopMetaManifest.xmeta",
       sha256: "706bacb5f9d983c94f8a85e2f4aeabd183e2013c50418e84c4c9e2772b97e0ca",
-      text: xmeta_text_325,
+      text: xmeta_text_328,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaMethodArg/NopMetaMethodArg.xmeta",
       rel_path: "nop/metadata/model/NopMetaMethodArg/NopMetaMethodArg.xmeta",
       sha256: "10516a6ded0e907b3994ce300ffdfc9699305c16522e8a5a4506506fb18a0c21",
-      text: xmeta_text_326,
+      text: xmeta_text_329,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaMethodArg/_NopMetaMethodArg.xmeta",
       rel_path: "nop/metadata/model/NopMetaMethodArg/_NopMetaMethodArg.xmeta",
       sha256: "8797e1611b326934e1f9a383b2d1e42459352208262cf95a752fdee72cf6bb9d",
-      text: xmeta_text_327,
+      text: xmeta_text_330,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaModelChangedEvent/NopMetaModelChangedEvent.xmeta",
       rel_path: "nop/metadata/model/NopMetaModelChangedEvent/NopMetaModelChangedEvent.xmeta",
       sha256: "cb1309b6c4f9d2a775aa814a3f5cf2006b22270dd51da6dc361fdf2d3112015a",
-      text: xmeta_text_328,
+      text: xmeta_text_331,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaModelChangedEvent/_NopMetaModelChangedEvent.xmeta",
       rel_path: "nop/metadata/model/NopMetaModelChangedEvent/_NopMetaModelChangedEvent.xmeta",
       sha256: "156151c1b17692fb9bf98ce2f8b9837913b4bb09fd2603440505fbbc0fa8e2b3",
-      text: xmeta_text_329,
+      text: xmeta_text_332,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaModule/NopMetaModule.xmeta",
       rel_path: "nop/metadata/model/NopMetaModule/NopMetaModule.xmeta",
       sha256: "c88f8344f5f3ac73f68ccecfd339aa4afa0ab9839221152be74b7a341c55fcb1",
-      text: xmeta_text_330,
+      text: xmeta_text_333,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaModule/_NopMetaModule.xmeta",
       rel_path: "nop/metadata/model/NopMetaModule/_NopMetaModule.xmeta",
       sha256: "d55a8d887524a6343bddab46a581aae3caa1877105930c6b1244acca091b4821",
-      text: xmeta_text_331,
+      text: xmeta_text_334,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaOrmModel/NopMetaOrmModel.xmeta",
       rel_path: "nop/metadata/model/NopMetaOrmModel/NopMetaOrmModel.xmeta",
       sha256: "0699fd9f8700355aa3f215a2267c39017f4542fdb53b95aed00fa5060009e25f",
-      text: xmeta_text_332,
+      text: xmeta_text_335,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaOrmModel/_NopMetaOrmModel.xmeta",
       rel_path: "nop/metadata/model/NopMetaOrmModel/_NopMetaOrmModel.xmeta",
       sha256: "fb5c28caf84f7cba9bc648084112a5e73199ed1fc2b876a20c7ee1503221dc3d",
-      text: xmeta_text_333,
+      text: xmeta_text_336,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaPipeline/NopMetaPipeline.xmeta",
       rel_path: "nop/metadata/model/NopMetaPipeline/NopMetaPipeline.xmeta",
       sha256: "f92c8cc31aa7ccb7a9f619da311c7b4d5172c28cb96ea033334b512f2e5ad011",
-      text: xmeta_text_334,
+      text: xmeta_text_337,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaPipeline/_NopMetaPipeline.xmeta",
       rel_path: "nop/metadata/model/NopMetaPipeline/_NopMetaPipeline.xmeta",
       sha256: "61f0e86690162dfbb4db003469081ba65f7be97a4c59bb56a028a2f2ca9fcad5",
-      text: xmeta_text_335,
+      text: xmeta_text_338,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaProfilingResult/NopMetaProfilingResult.xmeta",
       rel_path: "nop/metadata/model/NopMetaProfilingResult/NopMetaProfilingResult.xmeta",
       sha256: "f8bb1b0c25b1bbe22abec5d96c5b224c25d31c0430108a8fc2e5754889b2a13d",
-      text: xmeta_text_336,
+      text: xmeta_text_339,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaProfilingResult/_NopMetaProfilingResult.xmeta",
       rel_path: "nop/metadata/model/NopMetaProfilingResult/_NopMetaProfilingResult.xmeta",
       sha256: "d446597c8fda3ff9540f95393b4fa0143dabb9a16d6996f1fca2e2adc34789bb",
-      text: xmeta_text_337,
+      text: xmeta_text_340,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaProfilingRule/NopMetaProfilingRule.xmeta",
       rel_path: "nop/metadata/model/NopMetaProfilingRule/NopMetaProfilingRule.xmeta",
       sha256: "cc0678d1bb24e73e9a70c0509e1f3c999365384da236accbbf7ce304ce2a8b9e",
-      text: xmeta_text_338,
+      text: xmeta_text_341,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaProfilingRule/_NopMetaProfilingRule.xmeta",
       rel_path: "nop/metadata/model/NopMetaProfilingRule/_NopMetaProfilingRule.xmeta",
       sha256: "dde35f87e492726b27ce933bbcf59d3a2f733c83f52b21b04e3d50798966536f",
-      text: xmeta_text_339,
+      text: xmeta_text_342,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityCheckpoint/NopMetaQualityCheckpoint.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityCheckpoint/NopMetaQualityCheckpoint.xmeta",
       sha256: "b596e926d369299e619354bcdaaba79143337712841f90ca393bfcb546639f27",
-      text: xmeta_text_340,
+      text: xmeta_text_343,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityCheckpoint/_NopMetaQualityCheckpoint.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityCheckpoint/_NopMetaQualityCheckpoint.xmeta",
       sha256: "393861ea636018defd0c3f8fd9fbb93ae8a03ad2f3e857281196dda2515a89cc",
-      text: xmeta_text_341,
+      text: xmeta_text_344,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityResult/NopMetaQualityResult.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityResult/NopMetaQualityResult.xmeta",
       sha256: "1294b5493892287c02574b3a227bd7c3d3de66023a0512743ede8f9ea6989c55",
-      text: xmeta_text_342,
+      text: xmeta_text_345,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityResult/_NopMetaQualityResult.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityResult/_NopMetaQualityResult.xmeta",
       sha256: "30cc4b6ca09116f31a71b828524091329f20a21b754896f58b0c993cc8c1240b",
-      text: xmeta_text_343,
+      text: xmeta_text_346,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityRule/NopMetaQualityRule.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityRule/NopMetaQualityRule.xmeta",
       sha256: "5f10b5e80dd7fbe6d2133776ea7785eb2683ceaa239996067da794d6a15d3acb",
-      text: xmeta_text_344,
+      text: xmeta_text_347,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityRule/_NopMetaQualityRule.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityRule/_NopMetaQualityRule.xmeta",
       sha256: "ffe2289f645c9008c5f9cdf38edcffacd77f34e18c952a1ec7f978089e76f341",
-      text: xmeta_text_345,
+      text: xmeta_text_348,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityScore/NopMetaQualityScore.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityScore/NopMetaQualityScore.xmeta",
       sha256: "3bff5840252c19b10ddcb8278e3c7a9c8e95be585730a8bf65cf186e2f07d643",
-      text: xmeta_text_346,
+      text: xmeta_text_349,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaQualityScore/_NopMetaQualityScore.xmeta",
       rel_path: "nop/metadata/model/NopMetaQualityScore/_NopMetaQualityScore.xmeta",
       sha256: "24c0370c0d0b2fa9442f7ceddeb4348672f6109168853867d5f1f7eca265cad5",
-      text: xmeta_text_347,
+      text: xmeta_text_350,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaReconciliationConfig/NopMetaReconciliationConfig.xmeta",
       rel_path: "nop/metadata/model/NopMetaReconciliationConfig/NopMetaReconciliationConfig.xmeta",
       sha256: "3078314f5b89fafc539571587010c0b5ca5e3a1f1e4a1cf773fc221141f3ab62",
-      text: xmeta_text_348,
+      text: xmeta_text_351,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaReconciliationConfig/_NopMetaReconciliationConfig.xmeta",
       rel_path: "nop/metadata/model/NopMetaReconciliationConfig/_NopMetaReconciliationConfig.xmeta",
       sha256: "256999f000fc48a4c5dc392f90d1f1a03bbb07fc4a596834555419b00fcf94b7",
-      text: xmeta_text_349,
+      text: xmeta_text_352,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaReconciliationEntity/NopMetaReconciliationEntity.xmeta",
       rel_path: "nop/metadata/model/NopMetaReconciliationEntity/NopMetaReconciliationEntity.xmeta",
       sha256: "b7628ce98548129e47d67ac770797ead3200d4ced056d28dc04ffde6ddbd5184",
-      text: xmeta_text_350,
+      text: xmeta_text_353,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaReconciliationEntity/_NopMetaReconciliationEntity.xmeta",
       rel_path: "nop/metadata/model/NopMetaReconciliationEntity/_NopMetaReconciliationEntity.xmeta",
       sha256: "7c005012dd582217dd49c1e644935fdde3ac86620dcbfb3796765087bd08e89b",
-      text: xmeta_text_351,
+      text: xmeta_text_354,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaReconciliationResult/NopMetaReconciliationResult.xmeta",
       rel_path: "nop/metadata/model/NopMetaReconciliationResult/NopMetaReconciliationResult.xmeta",
       sha256: "31e86aad7fb59f85a3524a60c677d4e26ff19b8cc46750a14db845293a2e2c65",
-      text: xmeta_text_352,
+      text: xmeta_text_355,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaReconciliationResult/_NopMetaReconciliationResult.xmeta",
       rel_path: "nop/metadata/model/NopMetaReconciliationResult/_NopMetaReconciliationResult.xmeta",
       sha256: "13c1cc46270fafc3d6ffacb6408742e32f1b39d66a137b6dbf0df47bf2bdb9e3",
-      text: xmeta_text_353,
+      text: xmeta_text_356,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaSemanticType/NopMetaSemanticType.xmeta",
       rel_path: "nop/metadata/model/NopMetaSemanticType/NopMetaSemanticType.xmeta",
       sha256: "38daba7b91e323edacdd224c94c195a4372bf01a8efa7e8c0173566b9d40ed93",
-      text: xmeta_text_354,
+      text: xmeta_text_357,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaSemanticType/_NopMetaSemanticType.xmeta",
       rel_path: "nop/metadata/model/NopMetaSemanticType/_NopMetaSemanticType.xmeta",
       sha256: "08970da8e01e9dbc0c75e30b12bc65dea9c86d35f36f20e2751ffea17e30d442",
-      text: xmeta_text_355,
+      text: xmeta_text_358,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaTag/NopMetaTag.xmeta",
       rel_path: "nop/metadata/model/NopMetaTag/NopMetaTag.xmeta",
       sha256: "8f382a81441d9a06a7dae934008f51fb2c6786623fe0a938447cff7c302ac010",
-      text: xmeta_text_356,
+      text: xmeta_text_359,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaTag/_NopMetaTag.xmeta",
       rel_path: "nop/metadata/model/NopMetaTag/_NopMetaTag.xmeta",
       sha256: "97ec2aa37c6594cf056886cf7ccf7db0873cab524d6be29db8509dd1a17feae7",
-      text: xmeta_text_357,
+      text: xmeta_text_360,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaTagLabel/NopMetaTagLabel.xmeta",
       rel_path: "nop/metadata/model/NopMetaTagLabel/NopMetaTagLabel.xmeta",
       sha256: "3eeef3e63daf75c2a4453a890d04717da2faa9b6b7386ee911fdf408f8b92984",
-      text: xmeta_text_358,
+      text: xmeta_text_361,
     },
     {
       path: "nop-metadata/nop-metadata-meta/src/main/resources/_vfs/nop/metadata/model/NopMetaTagLabel/_NopMetaTagLabel.xmeta",
       rel_path: "nop/metadata/model/NopMetaTagLabel/_NopMetaTagLabel.xmeta",
       sha256: "479b823712fdc7625e788f7869b7cf37ac2f0c224aa9dff45347c42661b4b562",
-      text: xmeta_text_359,
+      text: xmeta_text_362,
     },
     {
       path: "nop-metadata/nop-metadata-service/src/main/resources/_vfs/nop/metadata/model/NopMetaSearch/NopMetaSearch.xmeta",
       rel_path: "nop/metadata/model/NopMetaSearch/NopMetaSearch.xmeta",
       sha256: "2a47a851037c525af3fff8f06a568aae289f7894d50e96a78041039867651dbc",
-      text: xmeta_text_360,
+      text: xmeta_text_363,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDataset/NopReportDataset.xmeta",
       rel_path: "nop/report/model/NopReportDataset/NopReportDataset.xmeta",
       sha256: "17d47debf246a59189aaa24a506a5789e1237c26f3c2232b751e29b46e36d1d3",
-      text: xmeta_text_361,
+      text: xmeta_text_364,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDataset/_NopReportDataset.xmeta",
       rel_path: "nop/report/model/NopReportDataset/_NopReportDataset.xmeta",
       sha256: "2e443286836b3b733f5f1e3773545b2094a1148bafeee2822fbeda4446ba00b6",
-      text: xmeta_text_362,
+      text: xmeta_text_365,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasetAuth/NopReportDatasetAuth.xmeta",
       rel_path: "nop/report/model/NopReportDatasetAuth/NopReportDatasetAuth.xmeta",
       sha256: "a9be1d233e47b1c07702961fb4265c2b347b33909eb987679ef15373c634a699",
-      text: xmeta_text_363,
+      text: xmeta_text_366,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasetAuth/_NopReportDatasetAuth.xmeta",
       rel_path: "nop/report/model/NopReportDatasetAuth/_NopReportDatasetAuth.xmeta",
       sha256: "51d7c39603a52243678dd46dac46815e97801193a1f800b2e824192e30f6c0f2",
-      text: xmeta_text_364,
+      text: xmeta_text_367,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasetRef/NopReportDatasetRef.xmeta",
       rel_path: "nop/report/model/NopReportDatasetRef/NopReportDatasetRef.xmeta",
       sha256: "36c1fcc5f6748ea1c89fc66719bba00a95944651ef96ea8d283427774cea7907",
-      text: xmeta_text_365,
+      text: xmeta_text_368,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasetRef/_NopReportDatasetRef.xmeta",
       rel_path: "nop/report/model/NopReportDatasetRef/_NopReportDatasetRef.xmeta",
       sha256: "60519d83fcf6638292bdd14ef35b0bea5e879aac08f3379f59f0be4f55e3cea9",
-      text: xmeta_text_366,
+      text: xmeta_text_369,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasource/NopReportDatasource.xmeta",
       rel_path: "nop/report/model/NopReportDatasource/NopReportDatasource.xmeta",
       sha256: "26949e97267218e8a56f4df80fac76fe8f6bcfa761c90ba88f1ff22d14d7681a",
-      text: xmeta_text_367,
+      text: xmeta_text_370,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasource/_NopReportDatasource.xmeta",
       rel_path: "nop/report/model/NopReportDatasource/_NopReportDatasource.xmeta",
       sha256: "21fa5071d3013d5b68a280cecba5cf284024d66238f1f7217eccf93198e23aac",
-      text: xmeta_text_368,
+      text: xmeta_text_371,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasourceAuth/NopReportDatasourceAuth.xmeta",
       rel_path: "nop/report/model/NopReportDatasourceAuth/NopReportDatasourceAuth.xmeta",
       sha256: "776c2b734c97e80fceb9bee23141f8ffaf3c15cbb9f68d56372fd9f98bb0e92c",
-      text: xmeta_text_369,
+      text: xmeta_text_372,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDatasourceAuth/_NopReportDatasourceAuth.xmeta",
       rel_path: "nop/report/model/NopReportDatasourceAuth/_NopReportDatasourceAuth.xmeta",
       sha256: "f720478de934333f82c76f00134c613551627cb8b8fbae8ebad189aaa4eaf8aa",
-      text: xmeta_text_370,
+      text: xmeta_text_373,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDefinition/NopReportDefinition.xmeta",
       rel_path: "nop/report/model/NopReportDefinition/NopReportDefinition.xmeta",
       sha256: "3e1c297f69812eb96a8da0eeb9ae5a320683083427e5b0b1298fb53c1957da1b",
-      text: xmeta_text_371,
+      text: xmeta_text_374,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDefinition/_NopReportDefinition.xmeta",
       rel_path: "nop/report/model/NopReportDefinition/_NopReportDefinition.xmeta",
       sha256: "d52639f914cf0da4225c5f1fe988db62d4320f83fdbc486c57ee4eb386ce3dbb",
-      text: xmeta_text_372,
+      text: xmeta_text_375,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDefinitionAuth/NopReportDefinitionAuth.xmeta",
       rel_path: "nop/report/model/NopReportDefinitionAuth/NopReportDefinitionAuth.xmeta",
       sha256: "9e74053b3d26a6fc19bc3879ef7b0c46fcef72b3f9e8db5e268ac49dfd72cf9f",
-      text: xmeta_text_373,
+      text: xmeta_text_376,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportDefinitionAuth/_NopReportDefinitionAuth.xmeta",
       rel_path: "nop/report/model/NopReportDefinitionAuth/_NopReportDefinitionAuth.xmeta",
       sha256: "54a61b56d3db2eaca9760763155384383316f983414b9070544c70e8e7c420f5",
-      text: xmeta_text_374,
+      text: xmeta_text_377,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportResultFile/NopReportResultFile.xmeta",
       rel_path: "nop/report/model/NopReportResultFile/NopReportResultFile.xmeta",
       sha256: "92e1a1d289c9fa440c4d908ddf07f23f19f34dcf056a2653ad5966eb7896aae7",
-      text: xmeta_text_375,
+      text: xmeta_text_378,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportResultFile/_NopReportResultFile.xmeta",
       rel_path: "nop/report/model/NopReportResultFile/_NopReportResultFile.xmeta",
       sha256: "f12b5e784c858c194e890292b8198ff45757e361fea164b51b041d9400750530",
-      text: xmeta_text_376,
+      text: xmeta_text_379,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportSubDataset/NopReportSubDataset.xmeta",
       rel_path: "nop/report/model/NopReportSubDataset/NopReportSubDataset.xmeta",
       sha256: "4094cc7d5a414337f3a3ebfa9878d5c6d0c5733b456cd6caa2ef949657e8f7e3",
-      text: xmeta_text_377,
+      text: xmeta_text_380,
     },
     {
       path: "nop-report/nop-report-meta/src/main/resources/_vfs/nop/report/model/NopReportSubDataset/_NopReportSubDataset.xmeta",
       rel_path: "nop/report/model/NopReportSubDataset/_NopReportSubDataset.xmeta",
       sha256: "f1c5193080138df096d9ce57b3306f8825868fbb10778f95c30da4a77fc802f2",
-      text: xmeta_text_378,
+      text: xmeta_text_381,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryAttempt/NopRetryAttempt.xmeta",
       rel_path: "nop/retry/model/NopRetryAttempt/NopRetryAttempt.xmeta",
       sha256: "c9a209d7619038a964fbe2b28c6dfce92cb81804baa9827ac24d595ff062bdeb",
-      text: xmeta_text_379,
+      text: xmeta_text_382,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryAttempt/_NopRetryAttempt.xmeta",
       rel_path: "nop/retry/model/NopRetryAttempt/_NopRetryAttempt.xmeta",
       sha256: "836b17c8ee586b9cc56d704a943632679285ac670de6898bda95c1b9c42ae183",
-      text: xmeta_text_380,
+      text: xmeta_text_383,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryDeadLetter/NopRetryDeadLetter.xmeta",
       rel_path: "nop/retry/model/NopRetryDeadLetter/NopRetryDeadLetter.xmeta",
       sha256: "8267f9d5fb98e1ccab91f7b43f5af5879958e4e331b3d7be8950bdd14be59e97",
-      text: xmeta_text_381,
+      text: xmeta_text_384,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryDeadLetter/_NopRetryDeadLetter.xmeta",
       rel_path: "nop/retry/model/NopRetryDeadLetter/_NopRetryDeadLetter.xmeta",
       sha256: "2959a4bb095c2047d7418efb3230dcd99f61172210b166ff55b5c0206a688654",
-      text: xmeta_text_382,
+      text: xmeta_text_385,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryPolicy/NopRetryPolicy.xmeta",
       rel_path: "nop/retry/model/NopRetryPolicy/NopRetryPolicy.xmeta",
       sha256: "de2a6145b71cd8f8a841fbb79e7334834a4e867ff0df7691c18c236a78cabfa3",
-      text: xmeta_text_383,
+      text: xmeta_text_386,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryPolicy/_NopRetryPolicy.xmeta",
       rel_path: "nop/retry/model/NopRetryPolicy/_NopRetryPolicy.xmeta",
       sha256: "c96292c8f32bed1280e85300bf0441aabd13452ab11707d8c02366ac4d2f255e",
-      text: xmeta_text_384,
+      text: xmeta_text_387,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryRecord/NopRetryRecord.xmeta",
       rel_path: "nop/retry/model/NopRetryRecord/NopRetryRecord.xmeta",
       sha256: "e459c1eda03b69f56a14632e41e9f7066093847a06fa47e3cf66cd0864d5add3",
-      text: xmeta_text_385,
+      text: xmeta_text_388,
     },
     {
       path: "nop-retry/nop-retry-meta/src/main/resources/_vfs/nop/retry/model/NopRetryRecord/_NopRetryRecord.xmeta",
       rel_path: "nop/retry/model/NopRetryRecord/_NopRetryRecord.xmeta",
       sha256: "b23fdcb95eb59a9f25bb41df1f83f1a495538deef56f2b7236f7a1384500af6f",
-      text: xmeta_text_386,
+      text: xmeta_text_389,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleDefinition/NopRuleDefinition.xmeta",
       rel_path: "nop/rule/model/NopRuleDefinition/NopRuleDefinition.xmeta",
       sha256: "eea5a439ed73f1962ee1876ea8881dc25dcbafc63a98d09047e34026c07b0084",
-      text: xmeta_text_387,
+      text: xmeta_text_390,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleDefinition/_NopRuleDefinition.xmeta",
       rel_path: "nop/rule/model/NopRuleDefinition/_NopRuleDefinition.xmeta",
       sha256: "bebdafd7037cc2604f8c215ecdf1ddfca227502f2d521f5525edd1b9f23bf937",
-      text: xmeta_text_388,
+      text: xmeta_text_391,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleInput/NopRuleInput.xmeta",
       rel_path: "nop/rule/model/NopRuleInput/NopRuleInput.xmeta",
       sha256: "3ee3acd843d06ec403c7c2f187e2232a927f5e050d8f2f30dd44099336edce63",
-      text: xmeta_text_389,
+      text: xmeta_text_392,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleLog/NopRuleLog.xmeta",
       rel_path: "nop/rule/model/NopRuleLog/NopRuleLog.xmeta",
       sha256: "24d9600ea5dad59fe88d16de6dee6d2dc57ca8a44063275ed2f9138cb90d4c6f",
-      text: xmeta_text_390,
+      text: xmeta_text_393,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleLog/_NopRuleLog.xmeta",
       rel_path: "nop/rule/model/NopRuleLog/_NopRuleLog.xmeta",
       sha256: "cc1e136c8e6c4a535d4073692dc9bf28f91e78defad2ec68109f64cb9746b002",
-      text: xmeta_text_391,
+      text: xmeta_text_394,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleNode/NopRuleNode.xmeta",
       rel_path: "nop/rule/model/NopRuleNode/NopRuleNode.xmeta",
       sha256: "691b4e6eec8284b6c056008a8f5ccfab0ce7f72b7009c2f500784d8fb0338172",
-      text: xmeta_text_392,
+      text: xmeta_text_395,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleNode/_NopRuleNode.xmeta",
       rel_path: "nop/rule/model/NopRuleNode/_NopRuleNode.xmeta",
       sha256: "d022fcdff5b06dacb542423db6b56c6011e715230fa6bc7895c2537a96e60747",
-      text: xmeta_text_393,
+      text: xmeta_text_396,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleOutput/NopRuleOutput.xmeta",
       rel_path: "nop/rule/model/NopRuleOutput/NopRuleOutput.xmeta",
       sha256: "46f3f2afd4e06a0b4ba6ff7817ba91301a5d1c27d76ea4ecfcf5edea3edc9ebd",
-      text: xmeta_text_394,
+      text: xmeta_text_397,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleOutputValue/NopRuleOutputValue.xmeta",
       rel_path: "nop/rule/model/NopRuleOutputValue/NopRuleOutputValue.xmeta",
       sha256: "ccda3d7bf841f50bd73fdc320743824769a3f16f6c3926a58bfadabfd0f4ba0c",
-      text: xmeta_text_395,
+      text: xmeta_text_398,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleRole/NopRuleRole.xmeta",
       rel_path: "nop/rule/model/NopRuleRole/NopRuleRole.xmeta",
       sha256: "b79208038922e450144e763042a634d49ca68453375a2dcae1dfd7279c3dd6cf",
-      text: xmeta_text_396,
+      text: xmeta_text_399,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/NopRuleRole/_NopRuleRole.xmeta",
       rel_path: "nop/rule/model/NopRuleRole/_NopRuleRole.xmeta",
       sha256: "86e04816b5584f6fbc286aff3b6ce80b7f0f3468837f669141b1eaf0cb44a332",
-      text: xmeta_text_397,
+      text: xmeta_text_400,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/RuleKeyBean.xmeta",
       rel_path: "nop/rule/model/RuleService/RuleKeyBean.xmeta",
       sha256: "1ddea3d61ea87db0865bf16e7bbd908e7086c0c3c5b9d25d5a3de57a2cd03cbc",
-      text: xmeta_text_398,
+      text: xmeta_text_401,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/RuleLogMessageBean.xmeta",
       rel_path: "nop/rule/model/RuleService/RuleLogMessageBean.xmeta",
       sha256: "69484ced81ec1e3ee3fbc7b0cea5d8e2bd1dcbb189c400838b0f954ea0f63e47",
-      text: xmeta_text_399,
+      text: xmeta_text_402,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/RuleMetaBean.xmeta",
       rel_path: "nop/rule/model/RuleService/RuleMetaBean.xmeta",
       sha256: "addf185ce5255c5138aba73360146890d9f294c8a76521b959e1a0b0763a36bf",
-      text: xmeta_text_400,
+      text: xmeta_text_403,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/RuleRequestBean.xmeta",
       rel_path: "nop/rule/model/RuleService/RuleRequestBean.xmeta",
       sha256: "3c248590616918ae05e0ed7768fe415ad9a8ed2929cccac1047d3d32a2681036",
-      text: xmeta_text_401,
+      text: xmeta_text_404,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/RuleResultBean.xmeta",
       rel_path: "nop/rule/model/RuleService/RuleResultBean.xmeta",
       sha256: "083b03300d5babf7037cef263245fb28a54c0e42b75d2a593b2b8d8cedd0bebf",
-      text: xmeta_text_402,
+      text: xmeta_text_405,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/_RuleKeyBean.xmeta",
       rel_path: "nop/rule/model/RuleService/_RuleKeyBean.xmeta",
       sha256: "b984712d582042ac414d60138dc5c3ec386b8ce4ba65c47b1891938ec387e39c",
-      text: xmeta_text_403,
+      text: xmeta_text_406,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/_RuleLogMessageBean.xmeta",
       rel_path: "nop/rule/model/RuleService/_RuleLogMessageBean.xmeta",
       sha256: "b37781e031c0036d8b0587ca852480e8702be804e9e3cddc1fa8b74abd1b19c2",
-      text: xmeta_text_404,
+      text: xmeta_text_407,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/_RuleMetaBean.xmeta",
       rel_path: "nop/rule/model/RuleService/_RuleMetaBean.xmeta",
       sha256: "3d1260b8bc56916b422e0389c74f965c20878b59dbc9bf32f0f8c86dde274d0d",
-      text: xmeta_text_405,
+      text: xmeta_text_408,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/_RuleRequestBean.xmeta",
       rel_path: "nop/rule/model/RuleService/_RuleRequestBean.xmeta",
       sha256: "ff1eb942b5654142de8f7445d9f31bd674b4e99e04f7f1178311f038a2d44086",
-      text: xmeta_text_406,
+      text: xmeta_text_409,
     },
     {
       path: "nop-rule/nop-rule-meta/src/main/resources/_vfs/nop/rule/model/RuleService/_RuleResultBean.xmeta",
       rel_path: "nop/rule/model/RuleService/_RuleResultBean.xmeta",
       sha256: "4d50cf47a18c2c3fe1b2c3f45665396d6ffc275ec9f8a9c3c940294fa508fc07",
-      text: xmeta_text_407,
+      text: xmeta_text_410,
     },
     {
       path: "nop-runner/nop-cli-core/src/test/resources/_vfs/demo/templates/orm/meta/{!entityModel.tagSet.@no-web}{!!entityModel.tagSet.@delta}/{entityModel.shortName}.xmeta",
       rel_path: "demo/templates/orm/meta/{!entityModel.tagSet.@no-web}{!!entityModel.tagSet.@delta}/{entityModel.shortName}.xmeta",
       sha256: "cf1b2f5936807c33ee30ab1f490338863e3171d32353df5ee0b2a99e79089d93",
-      text: xmeta_text_408,
+      text: xmeta_text_411,
     },
     {
       path: "nop-runner/nop-cli-core/src/test/resources/_vfs/meta/test/NopAuthUser.xmeta",
       rel_path: "meta/test/NopAuthUser.xmeta",
       sha256: "43b097cb8122f48f3a10dd490684f05ab4af7c08913ac88db8859040c3db23f8",
-      text: xmeta_text_409,
+      text: xmeta_text_412,
     },
     {
       path: "nop-runner/nop-cli-core/src/test/resources/_vfs/meta/test/NopAuthUser2.xmeta",
       rel_path: "meta/test/NopAuthUser2.xmeta",
       sha256: "f17b8e4f85b149b2615a2bdbc8286f7063984fe3a9e9b65abb3798316df2d5e2",
-      text: xmeta_text_410,
+      text: xmeta_text_413,
     },
     {
       path: "nop-runner/nop-cli-core/src/test/resources/_vfs/meta/test/_NopAuthUser.xmeta",
       rel_path: "meta/test/_NopAuthUser.xmeta",
       sha256: "80cdbdd417601c6f51a2b445402badb988106489d085a8936373613bbfbeaf37",
-      text: xmeta_text_411,
+      text: xmeta_text_414,
     },
     {
       path: "nop-runner/nop-cli-core/src/test/resources/_vfs/meta/test/_NopAuthUser2.xmeta",
       rel_path: "meta/test/_NopAuthUser2.xmeta",
       sha256: "80cdbdd417601c6f51a2b445402badb988106489d085a8936373613bbfbeaf37",
-      text: xmeta_text_412,
+      text: xmeta_text_415,
     },
     {
       path: "nop-service-framework/nop-biz/src/test/resources/_vfs/biz/NoServiceObject/NoServiceObject.xmeta",
       rel_path: "biz/NoServiceObject/NoServiceObject.xmeta",
       sha256: "9edde7022afa7ed595251b3a835bfab699fa0ce4559398875b26f2e98e8af831",
-      text: xmeta_text_413,
+      text: xmeta_text_416,
     },
     {
       path: "nop-service-framework/nop-biz/src/test/resources/_vfs/nop/test/fixture/TestSelfRef.xmeta",
       rel_path: "nop/test/fixture/TestSelfRef.xmeta",
       sha256: "45bf09c9c0c7dc7d0946f54536fd846a11000307eb7a2f06cd6960ececfa9c8a",
-      text: xmeta_text_414,
+      text: xmeta_text_417,
     },
     {
       path: "nop-service-framework/nop-biz/src/test/resources/_vfs/nop/test/model/TestIndex/TestIndex.xmeta",
       rel_path: "nop/test/model/TestIndex/TestIndex.xmeta",
       sha256: "3c0459d1322194828ef108a9dd937a99e8d240413e7caca25df7e77620f6163c",
-      text: xmeta_text_415,
+      text: xmeta_text_418,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysBroadcastEvent/NopSysBroadcastEvent.xmeta",
       rel_path: "nop/sys/model/NopSysBroadcastEvent/NopSysBroadcastEvent.xmeta",
       sha256: "bbd0cf41ff0cbfc5819f9082001006d39a2de87778e3802ed6847554be9b501a",
-      text: xmeta_text_416,
+      text: xmeta_text_419,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysBroadcastEvent/_NopSysBroadcastEvent.xmeta",
       rel_path: "nop/sys/model/NopSysBroadcastEvent/_NopSysBroadcastEvent.xmeta",
       sha256: "575a788a78c6a71f2afcae5bb31b25f40a455dbfe870466d2667ec6cfe9f5030",
-      text: xmeta_text_417,
+      text: xmeta_text_420,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysChangeLog/NopSysChangeLog.xmeta",
       rel_path: "nop/sys/model/NopSysChangeLog/NopSysChangeLog.xmeta",
       sha256: "911bde62d5b92bfbf317b90e4d7d2dc110426c1b6c9cf13ff2d903f71370178c",
-      text: xmeta_text_418,
+      text: xmeta_text_421,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysChangeLog/_NopSysChangeLog.xmeta",
       rel_path: "nop/sys/model/NopSysChangeLog/_NopSysChangeLog.xmeta",
       sha256: "17544ec2ec4fe40c3a7c58f79e7ad55d3bace668650653960c115d7591507800",
-      text: xmeta_text_419,
+      text: xmeta_text_422,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysCheckerRecord/NopSysCheckerRecord.xmeta",
       rel_path: "nop/sys/model/NopSysCheckerRecord/NopSysCheckerRecord.xmeta",
       sha256: "9f968de8d495cf812a4b17eca1712960b260a62a4810f5e2b27105d3e7fddba3",
-      text: xmeta_text_420,
+      text: xmeta_text_423,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysCheckerRecord/_NopSysCheckerRecord.xmeta",
       rel_path: "nop/sys/model/NopSysCheckerRecord/_NopSysCheckerRecord.xmeta",
       sha256: "6bf250c10e9bc380db8c234800d768d064ed9216db009f7c036f69910e3745e5",
-      text: xmeta_text_421,
+      text: xmeta_text_424,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysClusterLeader/NopSysClusterLeader.xmeta",
       rel_path: "nop/sys/model/NopSysClusterLeader/NopSysClusterLeader.xmeta",
       sha256: "d0b05d5695347194c867c36377cc9531adbb2485574a6c866c5c894f2004f49d",
-      text: xmeta_text_422,
+      text: xmeta_text_425,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysClusterLeader/_NopSysClusterLeader.xmeta",
       rel_path: "nop/sys/model/NopSysClusterLeader/_NopSysClusterLeader.xmeta",
       sha256: "de8d30111d9f1ab86e624777eca3cdc5c3a980b633db109b5c85e9949ac1cd6a",
-      text: xmeta_text_423,
+      text: xmeta_text_426,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysCodeRule/NopSysCodeRule.xmeta",
       rel_path: "nop/sys/model/NopSysCodeRule/NopSysCodeRule.xmeta",
       sha256: "7fa1a70ea4a34378fe599f9d1495222f0f9e773108439f1710468a3624385ed3",
-      text: xmeta_text_424,
+      text: xmeta_text_427,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysCodeRule/_NopSysCodeRule.xmeta",
       rel_path: "nop/sys/model/NopSysCodeRule/_NopSysCodeRule.xmeta",
       sha256: "5400dbf501335c44894aed49e9966230338753d877ccd0c8a917e3bb9dc3b93c",
-      text: xmeta_text_425,
+      text: xmeta_text_428,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysCompactExtField/NopSysCompactExtField.xmeta",
       rel_path: "nop/sys/model/NopSysCompactExtField/NopSysCompactExtField.xmeta",
       sha256: "f166fcda160a45448ca96938f1a7af0d7eb37aa02d28402d36deacb0b9db4e1d",
-      text: xmeta_text_426,
+      text: xmeta_text_429,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysCompactExtField/_NopSysCompactExtField.xmeta",
       rel_path: "nop/sys/model/NopSysCompactExtField/_NopSysCompactExtField.xmeta",
       sha256: "799bacf7e9ccd4dc66ab8d4a75d67128adaa540dee4b46142107cf49cd651320",
-      text: xmeta_text_427,
+      text: xmeta_text_430,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysDict/NopSysDict.xmeta",
       rel_path: "nop/sys/model/NopSysDict/NopSysDict.xmeta",
       sha256: "873049f09683b3b1d83437ba16a5fa7a65a289b91f0f94bedbabd0f9df3c00cc",
-      text: xmeta_text_428,
+      text: xmeta_text_431,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysDict/_NopSysDict.xmeta",
       rel_path: "nop/sys/model/NopSysDict/_NopSysDict.xmeta",
       sha256: "3a6096b8e7cd9f876f5037dd287cb51b7f1320a40bca7048516fc71c2fde6f25",
-      text: xmeta_text_429,
+      text: xmeta_text_432,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysDictOption/NopSysDictOption.xmeta",
       rel_path: "nop/sys/model/NopSysDictOption/NopSysDictOption.xmeta",
       sha256: "f7ee846e43ed8c6695287b2a2de6b99f526beacdd1b04b913aab0094701a5475",
-      text: xmeta_text_430,
+      text: xmeta_text_433,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysDictOption/_NopSysDictOption.xmeta",
       rel_path: "nop/sys/model/NopSysDictOption/_NopSysDictOption.xmeta",
       sha256: "d112b1064bc06feaa92a67bff4e2438a5e86853399cce1bf3b71fb998f4fd5cf",
-      text: xmeta_text_431,
+      text: xmeta_text_434,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysEvent/NopSysEvent.xmeta",
       rel_path: "nop/sys/model/NopSysEvent/NopSysEvent.xmeta",
       sha256: "e62f52600caf7a9ad872f540626f0ae2c0ab40ff7ad71d4309cfa7a0cd823e3d",
-      text: xmeta_text_432,
+      text: xmeta_text_435,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysEvent/_NopSysEvent.xmeta",
       rel_path: "nop/sys/model/NopSysEvent/_NopSysEvent.xmeta",
       sha256: "c8066192482dd15dc637d4d5e795c4162afaeba30a6cd954466e3388aa57ea95",
-      text: xmeta_text_433,
+      text: xmeta_text_436,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysExtField/NopSysExtField.xmeta",
       rel_path: "nop/sys/model/NopSysExtField/NopSysExtField.xmeta",
       sha256: "2263f2517db86365a73da8fecdc6b25fe537606025cbf6c883a10d07f234c43d",
-      text: xmeta_text_434,
+      text: xmeta_text_437,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysExtField/_NopSysExtField.xmeta",
       rel_path: "nop/sys/model/NopSysExtField/_NopSysExtField.xmeta",
       sha256: "62eecaca3274fffb847a91cf03c82e6f57b1294f0ea0515a781451de26316a6e",
-      text: xmeta_text_435,
+      text: xmeta_text_438,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysI18n/NopSysI18n.xmeta",
       rel_path: "nop/sys/model/NopSysI18n/NopSysI18n.xmeta",
       sha256: "2bdccbfb9640da277a13fcf9b3125495039830a91b64e62c60ec101f7ec2846a",
-      text: xmeta_text_436,
+      text: xmeta_text_439,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysI18n/_NopSysI18n.xmeta",
       rel_path: "nop/sys/model/NopSysI18n/_NopSysI18n.xmeta",
       sha256: "8f169247e84b2fd2c4b678c9d8070618f0051a9fe60929b5db9ee95960b50ecd",
-      text: xmeta_text_437,
+      text: xmeta_text_440,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysLock/NopSysLock.xmeta",
       rel_path: "nop/sys/model/NopSysLock/NopSysLock.xmeta",
       sha256: "e2a9b6e89a9282b8a9fdc6e7e78536d82ec9d780172083c4e3ffa600166f253d",
-      text: xmeta_text_438,
+      text: xmeta_text_441,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysLock/_NopSysLock.xmeta",
       rel_path: "nop/sys/model/NopSysLock/_NopSysLock.xmeta",
       sha256: "f8719e186aaae3b0a510f0fbba644224d1f7f8408748b698ce8916291ad3a65a",
-      text: xmeta_text_439,
+      text: xmeta_text_442,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysNoticeTemplate/NopSysNoticeTemplate.xmeta",
       rel_path: "nop/sys/model/NopSysNoticeTemplate/NopSysNoticeTemplate.xmeta",
       sha256: "83503d0d79337a4058d57c22c733690f66225295e4260d071bdf6c59aef3f6dd",
-      text: xmeta_text_440,
+      text: xmeta_text_443,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysNoticeTemplate/_NopSysNoticeTemplate.xmeta",
       rel_path: "nop/sys/model/NopSysNoticeTemplate/_NopSysNoticeTemplate.xmeta",
       sha256: "e15c4c6250b0989cf94240f7a4bd081ff393f2c78bee381b0f04a8feb6075902",
-      text: xmeta_text_441,
+      text: xmeta_text_444,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysObjTag/NopSysObjTag.xmeta",
       rel_path: "nop/sys/model/NopSysObjTag/NopSysObjTag.xmeta",
       sha256: "a6c9d0ebedb94c4d1accb204f9115e345513d30ae3b3b41058f53ff7d882ff7e",
-      text: xmeta_text_442,
+      text: xmeta_text_445,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysObjTag/_NopSysObjTag.xmeta",
       rel_path: "nop/sys/model/NopSysObjTag/_NopSysObjTag.xmeta",
       sha256: "959ad243b9564e500215f7105bcf3f90b58f8d6b0bc1844b14116030e37377c2",
-      text: xmeta_text_443,
+      text: xmeta_text_446,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysSequence/NopSysSequence.xmeta",
       rel_path: "nop/sys/model/NopSysSequence/NopSysSequence.xmeta",
       sha256: "919abf1ec6ec0a18cba981b601c38a4a34d178de844ff219d506db449df61098",
-      text: xmeta_text_444,
+      text: xmeta_text_447,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysSequence/_NopSysSequence.xmeta",
       rel_path: "nop/sys/model/NopSysSequence/_NopSysSequence.xmeta",
       sha256: "71dfcd890a6bc5197754fcb91ce6c2949602b23c365392aee513cb90746f2c93",
-      text: xmeta_text_445,
+      text: xmeta_text_448,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysServiceInstance/NopSysServiceInstance.xmeta",
       rel_path: "nop/sys/model/NopSysServiceInstance/NopSysServiceInstance.xmeta",
       sha256: "8f602c73f3dd94206dc06d97081b5e06b8353a501dfb87a48219596ad635f3d1",
-      text: xmeta_text_446,
+      text: xmeta_text_449,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysServiceInstance/_NopSysServiceInstance.xmeta",
       rel_path: "nop/sys/model/NopSysServiceInstance/_NopSysServiceInstance.xmeta",
       sha256: "d52e91b7f685d93c940a25dbfc6b875b952e0240752d46f5959dab74192e8a93",
-      text: xmeta_text_447,
+      text: xmeta_text_450,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysTag/NopSysTag.xmeta",
       rel_path: "nop/sys/model/NopSysTag/NopSysTag.xmeta",
       sha256: "289dd09955d8cf3975e37a9b063ad7cb858b57f94ae446d9459819039a0647d9",
-      text: xmeta_text_448,
+      text: xmeta_text_451,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysTag/_NopSysTag.xmeta",
       rel_path: "nop/sys/model/NopSysTag/_NopSysTag.xmeta",
       sha256: "058fb5285558159e54bd3dfb68b0dd9dba23e865b7a6ff8b420d076ced0722d4",
-      text: xmeta_text_449,
+      text: xmeta_text_452,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysUserVariable/NopSysUserVariable.xmeta",
       rel_path: "nop/sys/model/NopSysUserVariable/NopSysUserVariable.xmeta",
       sha256: "dc32b7b72c30240e7bae18e0109cf6e536115615019a0b90a5dfab5219fac068",
-      text: xmeta_text_450,
+      text: xmeta_text_453,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysUserVariable/_NopSysUserVariable.xmeta",
       rel_path: "nop/sys/model/NopSysUserVariable/_NopSysUserVariable.xmeta",
       sha256: "6effdaaea70bb33d5a329136fb63313ce1d2bd2b39ac44f01fcad4e8a04e1df9",
-      text: xmeta_text_451,
+      text: xmeta_text_454,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysVariable/NopSysVariable.xmeta",
       rel_path: "nop/sys/model/NopSysVariable/NopSysVariable.xmeta",
       sha256: "1f07964755ec35cef0bf13400a1eef20c4c9a9c2b9ed2c0024b6e577e3b9dbf0",
-      text: xmeta_text_452,
+      text: xmeta_text_455,
     },
     {
       path: "nop-sys/nop-sys-meta/src/main/resources/_vfs/nop/sys/model/NopSysVariable/_NopSysVariable.xmeta",
       rel_path: "nop/sys/model/NopSysVariable/_NopSysVariable.xmeta",
       sha256: "4b9f4c14b6a95f7819bae3311700166c8e445cfdc441e0983a91c8ddc2930625",
-      text: xmeta_text_453,
+      text: xmeta_text_456,
     },
     {
       path: "nop-sys/nop-sys-service/src/test/resources/_vfs/_delta/default/nop/sys/model/NopSysCodeRule/NopSysCodeRule.xmeta",
       rel_path: "_delta/default/nop/sys/model/NopSysCodeRule/NopSysCodeRule.xmeta",
       sha256: "8f7e41f60ec0114efbe36baa987610a2f8c14b22ab1f670c9549ea4cfb2c5b52",
-      text: xmeta_text_454,
+      text: xmeta_text_457,
     },
     {
       path: "nop-sys/nop-sys-service/src/test/resources/_vfs/_delta/default/nop/sys/model/NopSysDict/NopSysDict.xmeta",
       rel_path: "_delta/default/nop/sys/model/NopSysDict/NopSysDict.xmeta",
       sha256: "df652b903f03eed5e119b0378bd21f218821e3e954fd93d136ce2ef2abd0ccef",
-      text: xmeta_text_455,
+      text: xmeta_text_458,
     },
     {
       path: "nop-sys/nop-sys-service/src/test/resources/_vfs/_delta/default/nop/sys/model/NopSysNoticeTemplate/NopSysNoticeTemplate.xmeta",
       rel_path: "_delta/default/nop/sys/model/NopSysNoticeTemplate/NopSysNoticeTemplate.xmeta",
       sha256: "b222a138a87b4c2d00c7caabd658d9d5da30e3a91d9f3dfe3bf3cbf3c1abc21f",
-      text: xmeta_text_456,
+      text: xmeta_text_459,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskDefinition/NopTaskDefinition.xmeta",
       rel_path: "nop/task/model/NopTaskDefinition/NopTaskDefinition.xmeta",
       sha256: "a97087f259ff5ee20ff5811a7533c4e0bda9e559f59d5e6a65cf063495a17474",
-      text: xmeta_text_457,
+      text: xmeta_text_460,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskDefinition/_NopTaskDefinition.xmeta",
       rel_path: "nop/task/model/NopTaskDefinition/_NopTaskDefinition.xmeta",
       sha256: "b14ae8f2c190c8d05180affb9622fb4287f0eb5019e96786a7eb4719e374dce7",
-      text: xmeta_text_458,
+      text: xmeta_text_461,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskDefinitionAuth/NopTaskDefinitionAuth.xmeta",
       rel_path: "nop/task/model/NopTaskDefinitionAuth/NopTaskDefinitionAuth.xmeta",
       sha256: "87395331f4bc7ed643bad49718d422e4aca65739e2384b5d691b0a38c74427f1",
-      text: xmeta_text_459,
+      text: xmeta_text_462,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskDefinitionAuth/_NopTaskDefinitionAuth.xmeta",
       rel_path: "nop/task/model/NopTaskDefinitionAuth/_NopTaskDefinitionAuth.xmeta",
       sha256: "d48a0750128ad0f5e55adb21a98bb97ef9061c80372b31c0944b822a0132b49f",
-      text: xmeta_text_460,
+      text: xmeta_text_463,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskInstance/NopTaskInstance.xmeta",
       rel_path: "nop/task/model/NopTaskInstance/NopTaskInstance.xmeta",
       sha256: "363365153737c745e8a6cad4ad38fd0731a4b35a50e3d311f5acde0f17d718f5",
-      text: xmeta_text_461,
+      text: xmeta_text_464,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskInstance/_NopTaskInstance.xmeta",
       rel_path: "nop/task/model/NopTaskInstance/_NopTaskInstance.xmeta",
       sha256: "bfbfa1bd8fe514ffbf17f73b9bdbb0b1b9fb28bce8ac47249b61e72d8a069836",
-      text: xmeta_text_462,
+      text: xmeta_text_465,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskStepInstance/NopTaskStepInstance.xmeta",
       rel_path: "nop/task/model/NopTaskStepInstance/NopTaskStepInstance.xmeta",
       sha256: "65dfba38e60d32cfb876832cfeb21cbfa12b75d5e0621b1677920eb9b3426370",
-      text: xmeta_text_463,
+      text: xmeta_text_466,
     },
     {
       path: "nop-task/nop-task-meta/src/main/resources/_vfs/nop/task/model/NopTaskStepInstance/_NopTaskStepInstance.xmeta",
       rel_path: "nop/task/model/NopTaskStepInstance/_NopTaskStepInstance.xmeta",
       sha256: "949db361decb083f593b0c249ebab092e8ae51f170543c144ee2fe5a5c8e4027",
-      text: xmeta_text_464,
+      text: xmeta_text_467,
     },
     {
       path: "nop-tcc/nop-tcc-meta/src/main/resources/_vfs/nop/tcc/model/NopTccBranchRecord/NopTccBranchRecord.xmeta",
       rel_path: "nop/tcc/model/NopTccBranchRecord/NopTccBranchRecord.xmeta",
       sha256: "98262977fb2407db2baa986d59d82413877143a3b3c0c4d5dca57e411959e679",
-      text: xmeta_text_465,
+      text: xmeta_text_468,
     },
     {
       path: "nop-tcc/nop-tcc-meta/src/main/resources/_vfs/nop/tcc/model/NopTccBranchRecord/_NopTccBranchRecord.xmeta",
       rel_path: "nop/tcc/model/NopTccBranchRecord/_NopTccBranchRecord.xmeta",
       sha256: "a93b144a4b0b21c6676d5f342b5fd2d45139607b0cd38c391c464cf624f59c5c",
-      text: xmeta_text_466,
+      text: xmeta_text_469,
     },
     {
       path: "nop-tcc/nop-tcc-meta/src/main/resources/_vfs/nop/tcc/model/NopTccRecord/NopTccRecord.xmeta",
       rel_path: "nop/tcc/model/NopTccRecord/NopTccRecord.xmeta",
       sha256: "97b2d461d1ff57955d20941d36bcfdac26f947e4c9355a62dec973aabbea4549",
-      text: xmeta_text_467,
+      text: xmeta_text_470,
     },
     {
       path: "nop-tcc/nop-tcc-meta/src/main/resources/_vfs/nop/tcc/model/NopTccRecord/_NopTccRecord.xmeta",
       rel_path: "nop/tcc/model/NopTccRecord/_NopTccRecord.xmeta",
       sha256: "d8af488d2740ae4894b405573242c9c4c3bff04fd57222f3e710324458dfd8ba",
-      text: xmeta_text_468,
+      text: xmeta_text_471,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfAction/NopWfAction.xmeta",
       rel_path: "nop/wf/model/NopWfAction/NopWfAction.xmeta",
       sha256: "725edfc1922047cc618250390b452bc4984a9abf405c99bc542e1d336bc671d4",
-      text: xmeta_text_469,
+      text: xmeta_text_472,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfAction/_NopWfAction.xmeta",
       rel_path: "nop/wf/model/NopWfAction/_NopWfAction.xmeta",
       sha256: "01e71cfe8d82fbf167406f8e965f676befc51923fafc861b8a4c9ca35a11656f",
-      text: xmeta_text_470,
+      text: xmeta_text_473,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfApprovableForm/NopWfApprovableForm.xmeta",
       rel_path: "nop/wf/model/NopWfApprovableForm/NopWfApprovableForm.xmeta",
       sha256: "d570ae20cfd828f1c25bca5da8a9c41ee376921a820a3561ea9c9adbf66e3686",
-      text: xmeta_text_471,
+      text: xmeta_text_474,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfApprovableForm/_NopWfApprovableForm.xmeta",
       rel_path: "nop/wf/model/NopWfApprovableForm/_NopWfApprovableForm.xmeta",
       sha256: "e098221cd6033a7a4ec6e25a83b2f1869d7fe0924254fc4876d8a4e67354ad07",
-      text: xmeta_text_472,
+      text: xmeta_text_475,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfApprovableItem/NopWfApprovableItem.xmeta",
       rel_path: "nop/wf/model/NopWfApprovableItem/NopWfApprovableItem.xmeta",
       sha256: "ccf0526239ecb4dafbc4a7d3e74866366d02c49ed7c7edce8dfa17bc877270b4",
-      text: xmeta_text_473,
+      text: xmeta_text_476,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfApprovableItem/_NopWfApprovableItem.xmeta",
       rel_path: "nop/wf/model/NopWfApprovableItem/_NopWfApprovableItem.xmeta",
       sha256: "89f6718c4d98c836872b6078249d153873039a6a9d3a85e7913d2e0e66915d38",
-      text: xmeta_text_474,
+      text: xmeta_text_477,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfDefinition/NopWfDefinition.xmeta",
       rel_path: "nop/wf/model/NopWfDefinition/NopWfDefinition.xmeta",
       sha256: "c35a3be8278d551a45d2af3d8824246dc45af5fc21d8f55a898b043e8329f8ae",
-      text: xmeta_text_475,
+      text: xmeta_text_478,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfDefinition/_NopWfDefinition.xmeta",
       rel_path: "nop/wf/model/NopWfDefinition/_NopWfDefinition.xmeta",
       sha256: "79e34d37f2b5b63226e270acfa1fb516e20db03d4c01588c42b3ab4b1e950787",
-      text: xmeta_text_476,
+      text: xmeta_text_479,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfDefinitionAuth/NopWfDefinitionAuth.xmeta",
       rel_path: "nop/wf/model/NopWfDefinitionAuth/NopWfDefinitionAuth.xmeta",
       sha256: "525af1cbce4be0aa9d46b99de0c891984901ad17273073e7904f319e3dc4315e",
-      text: xmeta_text_477,
+      text: xmeta_text_480,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfDefinitionAuth/_NopWfDefinitionAuth.xmeta",
       rel_path: "nop/wf/model/NopWfDefinitionAuth/_NopWfDefinitionAuth.xmeta",
       sha256: "e678485e2de3ed364bc4b12337ef56bd5bdecae72998a248622799784689a390",
-      text: xmeta_text_478,
+      text: xmeta_text_481,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfInstance/NopWfInstance.xmeta",
       rel_path: "nop/wf/model/NopWfInstance/NopWfInstance.xmeta",
       sha256: "377ab057f306fa59fb88bf7e758aecbbc64edd0114d1371143d6af6413af0119",
-      text: xmeta_text_479,
+      text: xmeta_text_482,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfInstance/_NopWfInstance.xmeta",
       rel_path: "nop/wf/model/NopWfInstance/_NopWfInstance.xmeta",
       sha256: "aa5ee6532abfe3ffb01861400e3ac2573e18a9183e63760771e19858d228c551",
-      text: xmeta_text_480,
+      text: xmeta_text_483,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfLog/NopWfLog.xmeta",
       rel_path: "nop/wf/model/NopWfLog/NopWfLog.xmeta",
       sha256: "918af602ed55d2b19856170c15464342637a01a3e05b5ed2d4a7fb1f9eba6dfb",
-      text: xmeta_text_481,
+      text: xmeta_text_484,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfLog/_NopWfLog.xmeta",
       rel_path: "nop/wf/model/NopWfLog/_NopWfLog.xmeta",
       sha256: "c546dd79fd036bedd47059dc2d19b8f75ad571b7f1aa0de6c01e030802b4c3cc",
-      text: xmeta_text_482,
+      text: xmeta_text_485,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfOutput/NopWfOutput.xmeta",
       rel_path: "nop/wf/model/NopWfOutput/NopWfOutput.xmeta",
       sha256: "f3f2c8da9cb1f6bf4b62ed3618fec713a348d54492c3f9d78f4be29428d891bb",
-      text: xmeta_text_483,
+      text: xmeta_text_486,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfOutput/_NopWfOutput.xmeta",
       rel_path: "nop/wf/model/NopWfOutput/_NopWfOutput.xmeta",
       sha256: "9d8a078cee6a3ee4b92ca1d71ef6240f972d8cadc09d69c8091e253bbb36ba56",
-      text: xmeta_text_484,
+      text: xmeta_text_487,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfStatusHistory/NopWfStatusHistory.xmeta",
       rel_path: "nop/wf/model/NopWfStatusHistory/NopWfStatusHistory.xmeta",
       sha256: "62a3a35b82b5feb5895097e11b45688be1ce42f9d909d8096fa24252b1516f10",
-      text: xmeta_text_485,
+      text: xmeta_text_488,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfStatusHistory/_NopWfStatusHistory.xmeta",
       rel_path: "nop/wf/model/NopWfStatusHistory/_NopWfStatusHistory.xmeta",
       sha256: "1875c7b191894ef157d7307f0cff574744b5edd430aa37df470a19ca6d162e03",
-      text: xmeta_text_486,
+      text: xmeta_text_489,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfStepInstance/NopWfStepInstance.xmeta",
       rel_path: "nop/wf/model/NopWfStepInstance/NopWfStepInstance.xmeta",
       sha256: "217d2d3a2851d324b0e24b01b5e870e7a321a3f7c30d40011b662870b60d650a",
-      text: xmeta_text_487,
+      text: xmeta_text_490,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfStepInstance/_NopWfStepInstance.xmeta",
       rel_path: "nop/wf/model/NopWfStepInstance/_NopWfStepInstance.xmeta",
       sha256: "d72eecbca1590c0eef2fd5f6c0ec9758a5e02213122569bd36051c579cb267d0",
-      text: xmeta_text_488,
+      text: xmeta_text_491,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfStepInstanceLink/NopWfStepInstanceLink.xmeta",
       rel_path: "nop/wf/model/NopWfStepInstanceLink/NopWfStepInstanceLink.xmeta",
       sha256: "2d6017797b6acd785a9704fa91dc58bc6a9437215a89dc3842c2b242ff3528c7",
-      text: xmeta_text_489,
+      text: xmeta_text_492,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfStepInstanceLink/_NopWfStepInstanceLink.xmeta",
       rel_path: "nop/wf/model/NopWfStepInstanceLink/_NopWfStepInstanceLink.xmeta",
       sha256: "da99dc724f0e403390ab7a6594ced8743a7db28cc1cbc9d9661a2a6f803241e4",
-      text: xmeta_text_490,
+      text: xmeta_text_493,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfVar/NopWfVar.xmeta",
       rel_path: "nop/wf/model/NopWfVar/NopWfVar.xmeta",
       sha256: "f5856a5074075678c5d186d12c122af62886ae9d8f3d01ac61b948dd85851b90",
-      text: xmeta_text_491,
+      text: xmeta_text_494,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfVar/_NopWfVar.xmeta",
       rel_path: "nop/wf/model/NopWfVar/_NopWfVar.xmeta",
       sha256: "41bd21e9e7df5856b496ade678e48c7940cd70227c62d4684ff5e675277cf10a",
-      text: xmeta_text_492,
+      text: xmeta_text_495,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfWork/NopWfWork.xmeta",
       rel_path: "nop/wf/model/NopWfWork/NopWfWork.xmeta",
       sha256: "d5c5f05035726bf51f6b1b03c2cd5f0453997ca47b54d8d7bbd7b8a3e8ad0226",
-      text: xmeta_text_493,
+      text: xmeta_text_496,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/NopWfWork/_NopWfWork.xmeta",
       rel_path: "nop/wf/model/NopWfWork/_NopWfWork.xmeta",
       sha256: "3cfcdad0c0835772b821a6bb3c372f879e609c3b890500e3b930573d3725b407",
-      text: xmeta_text_494,
+      text: xmeta_text_497,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfActionRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfActionRequestBean.xmeta",
       sha256: "cd0bbb32a38a57a61e020e3edc4b43dc4524c7f5192d70c4ea16119900924472",
-      text: xmeta_text_495,
+      text: xmeta_text_498,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfChangeActorRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfChangeActorRequestBean.xmeta",
       sha256: "0dd1e2880a577fc66969051f4fb7009f1a6dc5a179b54c96c0117723a5087a88",
-      text: xmeta_text_496,
+      text: xmeta_text_499,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfCommandRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfCommandRequestBean.xmeta",
       sha256: "1dfa38683615c117a96624f93d4e31aebb112edcde3f444f858826e78e4f62be",
-      text: xmeta_text_497,
+      text: xmeta_text_500,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfSignalRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfSignalRequestBean.xmeta",
       sha256: "7397e79a9ca65b4536f6dda0952bf3d3028d37a6325af1ed36f3436f25178abe",
-      text: xmeta_text_498,
+      text: xmeta_text_501,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfStartRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfStartRequestBean.xmeta",
       sha256: "1ebd95ba45317652f3bd6e8e0d8ed277a38ac9fad4394aee9dfd20117438aadb",
-      text: xmeta_text_499,
+      text: xmeta_text_502,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfStartResponseBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfStartResponseBean.xmeta",
       sha256: "0bf0b1a36fdf3a391a578656996fb63dc908777d1f33100df15e42f9a1959562",
-      text: xmeta_text_500,
+      text: xmeta_text_503,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfSubFlowEndRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfSubFlowEndRequestBean.xmeta",
       sha256: "2b21555848562ff85c700e2db0d012cc4785d6834b0f7cac59161aa909401400",
-      text: xmeta_text_501,
+      text: xmeta_text_504,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfTransferActorsRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfTransferActorsRequestBean.xmeta",
       sha256: "63504f8d018df75471bfe1df0b1f0353a88d5e9e1409d7e4a99c45c4ffdd4c0b",
-      text: xmeta_text_502,
+      text: xmeta_text_505,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfTransferFailedItemBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfTransferFailedItemBean.xmeta",
       sha256: "29979dd732039c421ff488cbbd652ab71567f5b952e075bdcc37480aee83773f",
-      text: xmeta_text_503,
+      text: xmeta_text_506,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/WfTransferResultBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/WfTransferResultBean.xmeta",
       sha256: "a3cc42fa8ac40447f11fd5ca7ad4c52fd8ff05fe9cacc7e958df214d2363ea2f",
-      text: xmeta_text_504,
+      text: xmeta_text_507,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfActionRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfActionRequestBean.xmeta",
       sha256: "a0fd5f7bc001878b3c6157005a5a1388706efdd1f58b3ce096c56233032184ee",
-      text: xmeta_text_505,
+      text: xmeta_text_508,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfChangeActorRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfChangeActorRequestBean.xmeta",
       sha256: "eeb35abd62e7aab0230a48c324b6212c87beb7834278949cb0e0452ae29c9a5f",
-      text: xmeta_text_506,
+      text: xmeta_text_509,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfCommandRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfCommandRequestBean.xmeta",
       sha256: "14baf20b1574a141c0ff763ddffabe0aaef3cb51a63a247c4ab4229a17e174a1",
-      text: xmeta_text_507,
+      text: xmeta_text_510,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfSignalRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfSignalRequestBean.xmeta",
       sha256: "26ec87430fa5e075b5742e0d15a99eb5370c184829794289e00b5bd9a72f45f0",
-      text: xmeta_text_508,
+      text: xmeta_text_511,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfStartRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfStartRequestBean.xmeta",
       sha256: "a3cb692114a0719e173e25697362015c2cf98af2125325ba8b2b01d9701b24bb",
-      text: xmeta_text_509,
+      text: xmeta_text_512,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfStartResponseBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfStartResponseBean.xmeta",
       sha256: "d1af7ecd7ebb65ba76cbfa34f0da76363fb32e9c203f4cb865642e525e451833",
-      text: xmeta_text_510,
+      text: xmeta_text_513,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfSubFlowEndRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfSubFlowEndRequestBean.xmeta",
       sha256: "a3a1b175324005b7c7c5fd6b8c425277ee951c3255b07f146a5ed4aa9ef179f7",
-      text: xmeta_text_511,
+      text: xmeta_text_514,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfTransferActorsRequestBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfTransferActorsRequestBean.xmeta",
       sha256: "86793cb5e23d438a994e03e6cfcd5108213384dd1d366222707a9b3af795effd",
-      text: xmeta_text_512,
+      text: xmeta_text_515,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfTransferFailedItemBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfTransferFailedItemBean.xmeta",
       sha256: "5779f57717ba9756bcc00b9a204c9fd795eda2499d1acf799a3ea9cfc5eec4ff",
-      text: xmeta_text_513,
+      text: xmeta_text_516,
     },
     {
       path: "nop-wf/nop-wf-meta/src/main/resources/_vfs/nop/wf/model/WorkflowService/_WfTransferResultBean.xmeta",
       rel_path: "nop/wf/model/WorkflowService/_WfTransferResultBean.xmeta",
       sha256: "970a8d10aea55cb7b0b6a503a215dd120fec7c52d2c6800d3f141c0c5d6834f2",
-      text: xmeta_text_514,
+      text: xmeta_text_517,
     },
   ]
 }
 
 ///|
 /// inventory `xmeta` family 全量 item 数（total = src + build）。
-pub const EXPECTED_XMETA_COUNT : Int32 = 1028
+pub const EXPECTED_XMETA_COUNT : Int32 = 1033
 
 ///|
 /// src 侧 item 数（可检出、逐文件加载/校验断言面）。
-pub const EXPECTED_XMETA_SRC_COUNT : Int32 = 515
+pub const EXPECTED_XMETA_SRC_COUNT : Int32 = 518
 
 ///|
 /// 构建副本数（registered carrier parity-wi4：只登记计数，不做加载断言）。
-pub const EXPECTED_XMETA_BUILD_COUNT : Int32 = 513
+pub const EXPECTED_XMETA_BUILD_COUNT : Int32 = 515
