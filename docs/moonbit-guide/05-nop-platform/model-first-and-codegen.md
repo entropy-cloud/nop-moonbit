@@ -187,7 +187,7 @@ MoonBit 侧承载（`modules/nop-codegen`）：
 | gen 对未注册模型类型：WARN `nop.cli.unregistered-code-gen-model-type` + 模板执行确定性 fail `nop.err.xlang.exec.scope-var-is-undefined`（varName=codeGenModel） | 显式拒绝（逐码） | kernel-cli 实锚逐码对账 |
 | kernel-cli orm/xbiz `[OK]` validate/gen 通道 | channel-gap | ISS-0054 第 2 批准点未批（pom 模型类型注册 = Nop 参考实现代码变更）；唯一 carrier 登记 = 本节 Deferred 行 + runner README note；重开条件 = ISS-0054 第 2 项获批 |
 | orm diff kernel-cli 外部通道 | channel-gap | kernel-cli 子命令族仅 gen/convert/validate 三条——零 diff 子命令（`--help` 实锚）；上游 diff 承载于 Java 内部工具通道；MoonBit 侧契约 face 复用 `nop-orm-model` ddl/diff 面（派生锚 `[S]`）；重开条件 = 上游出现 diff 外部通道或 nop-db-schema-compat 载体需要 |
-| 模型通道 suite case（`cli:validate`/`dsl:orm`/`dsl:api-model`/`dsl:xbiz`） | Deferred | 冻结 suite v1.1.0 cli surface 仅 2 drivers/177 cases、零模型 validate/gen case；扩容 = parity WI4/WI6 carrier，登记归 model-compat WI13 缺口单（勾选权威只在 roadmap，本行与 runner note 为登记锚） |
+| 模型通道 suite case（`cli:validate`/`dsl:orm`/`dsl:api-model`/`dsl:xbiz`） | Deferred | 冻结 suite v1.1.0 cli surface 仅 2 drivers/177 cases、零模型 validate/gen case；扩容 = parity WI4/WI6 carrier，登记归 model-compat WI13 缺口单 `docs/requirements/nop-model-dsl-surface-gap-requirements.md`（勾选权威只在 roadmap，本行与 runner note 为登记锚） |
 | api·xbiz 运行时执行求值通道 | Deferred | 运行时语义归 nop-api-compat / nop-service-runtime-compat 载体，本通道只对齐模型侧加载/校验/投影 |
 
 偏差清单（doc-scoped，自 D-1 起号；权威源 = 本节首段）：

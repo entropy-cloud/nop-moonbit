@@ -72,16 +72,16 @@ verify: [digest-consistency, report-cli, age-docs, plan-check, check-plan-receip
 Targets: 需求单 doc 缺口清单节，`docs/logs/{year}/{month}-{day}-nop-model-compat.md`
 Skill: none
 
-- [ ] Add: 族规模复核——以镜像 `nop-compat/suite/inventories/nop-builtin-models.json` 现值（pin `8d1d72abfe`：10925/49/orm 162/xbiz 912/xmeta 1033/xdef 368）复核全部族规模引用，禁沿用 WI1 旧 pin 时代计数（评审 F1）。
-- [ ] Add: 只读探针收口——`suite.json` v1.1.0 dsl surface 逐 feature case 分桶实数复核；`drivers/dsl/*.md` 八契约词汇位与 channel-gap 裁决行实读；WI7 `model-tool-compat` 向量与夹具花名册引用口径确认；WI1 inventory 族规模/WI2 闭包守卫结论引用确认；§9 Deferred 行与 runner note 逐字实读（指针回写锚定位）。
-- [ ] Decision: 缺口矩阵裁决——scenario 维 × feature 键逐格定稿：现状/目标/阻塞/carrier/等级；`GAP-<FEATURE>-nn` 命名规则定案；「全量 vs 代表性钉定」逐 feature 裁决（OQ3 预裁口径：闭包守卫背书全量性、suite 钉定代表形）；「登记项不得视为已覆盖」逐行携带。
-- [ ] Proof: 矩阵每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] Add: 族规模复核——以镜像 `nop-compat/suite/inventories/nop-builtin-models.json` 现值（pin `8d1d72abfe`：10925/49/orm 162/xbiz 912/xmeta 1033/xdef 368）复核全部族规模引用，禁沿用 WI1 旧 pin 时代计数（评审 F1）。
+- [x] Add: 只读探针收口——`suite.json` v1.1.0 dsl surface 逐 feature case 分桶实数复核；`drivers/dsl/*.md` 八契约词汇位与 channel-gap 裁决行实读；WI7 `model-tool-compat` 向量与夹具花名册引用口径确认；WI1 inventory 族规模/WI2 闭包守卫结论引用确认；§9 Deferred 行与 runner note 逐字实读（指针回写锚定位）。
+- [x] Decision: 缺口矩阵裁决——scenario 维 × feature 键逐格定稿：现状/目标/阻塞/carrier/等级；`GAP-<FEATURE>-nn` 命名规则定案；「全量 vs 代表性钉定」逐 feature 裁决（OQ3 预裁口径：闭包守卫背书全量性、suite 钉定代表形）；「登记项不得视为已覆盖」逐行携带。
+- [x] Proof: 矩阵每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] 缺口矩阵定稿：冷启动读者可据此执行 Phase 2 需求单正文。
-- [ ] 「Owner-doc update required」评估落日志（指针回写在 Phase 2 本体；不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节）。
+- [x] 缺口矩阵定稿：冷启动读者可据此执行 Phase 2 需求单正文。
+- [x] 「Owner-doc update required」评估落日志（指针回写在 Phase 2 本体；不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节）。
 
 ## Phase 2 — 需求单文档交付 + 登记锚指针闭环
 
@@ -90,37 +90,37 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 worktree 与 branch；确认 §9 行回写为指针级（grep 实证 diff 仅含 doc 路径注入）；确认 roadmap 零 diff。
 
-- [ ] Add: 需求单正文——§1 判定口径 → §2 缺口清单（逐行 `GAP-*` 编号）→ §3 driver 契约需求 → §4 扩容通道与批次归属（OQ1 裁定落档）→ §5 重开条件 → §6 消费方索引。current-tense，stable name。
-- [ ] Add: §9 Deferred 行与 runner model-channel note 各补一处具名指针；三点互证升级为四点（roadmap WI13 行 / §9 行 / runner note / 需求单），事实权威仍在需求单 + roadmap。
-- [ ] Proof: `digest-consistency` exit 0；`report-cli` exit 0 且 `reports/latest.json` 字节恒等（caseOverrides 恒 10）；suite 零字节改动 git diff 实证；roadmap 零 diff 实证；`age-docs`/`plan-check` exit 0。
+- [x] Add: 需求单正文——§1 判定口径 → §2 缺口清单（逐行 `GAP-*` 编号）→ §3 driver 契约需求 → §4 扩容通道与批次归属（OQ1 裁定落档）→ §5 重开条件 → §6 消费方索引。current-tense，stable name。
+- [x] Add: §9 Deferred 行与 runner model-channel note 各补一处具名指针；三点互证升级为四点（roadmap WI13 行 / §9 行 / runner note / 需求单），事实权威仍在需求单 + roadmap。
+- [x] Proof: `digest-consistency` exit 0；`report-cli` exit 0 且 `reports/latest.json` 字节恒等（caseOverrides 恒 10）；suite 零字节改动 git diff 实证；roadmap 零 diff 实证；`age-docs`/`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] 需求单交付：WI8 深审可按 `GAP-*` 行号逐行引用；parity 后续 batch 计划可逐项认领。
-- [ ] §9 / runner note 指针回写完成（事实零新增）。
-- [ ] `docs/logs/` 更新（登记一节）。
+- [x] 需求单交付：WI8 深审可按 `GAP-*` 行号逐行引用；parity 后续 batch 计划可逐项认领。
+- [x] §9 / runner note 指针回写完成（事实零新增）。
+- [x] `docs/logs/` 更新（登记一节）。
 
 ## Phase 3 — 证据固化 + 冷启动独立审计收口
 
 Targets: 需求单与指针回写（Phase 2 已落）、本计划
 Skill: none
 
-- [ ] Proof: `verify` 全清单 6 键实跑 exit 0 并落 `## Verification` pass 行；scoped 排除面如实标注；证据等级 `[V]/[S]/[U]` 逐条标注。
-- [ ] 独立复审（冷启动子代理，命名排除 = 裁定 (5) 全集）：复核缺口矩阵逐行溯源真实性、「登记 ≠ 覆盖」逐行携带、suite/Nop/roadmap 三零触碰实证、指针回写事实零新增、需求单 current-tense 与 stable name 合规 → 复审回执。
-- [ ] Follow-up（晋升触发器）：ISS-0054 第 2 批准点获批；parity 后续 batch 认领模型面扩容项；WI8 深审 findings 裁定需求单增补。登记触发条件于需求单 §5。
-- [ ] Proof: 复审通过（re-audit-until-pass；cold-start auditor 须异于裁定 (5) 全集与本计划自有 actor）；`check-plan-receipt-format` 0 malformed。
+- [x] Proof: `verify` 全清单 6 键实跑 exit 0 并落 `## Verification` pass 行；scoped 排除面如实标注；证据等级 `[V]/[S]/[U]` 逐条标注。
+- [x] 独立复审（冷启动子代理，命名排除 = 裁定 (5) 全集）：复核缺口矩阵逐行溯源真实性、「登记 ≠ 覆盖」逐行携带、suite/Nop/roadmap 三零触碰实证、指针回写事实零新增、需求单 current-tense 与 stable name 合规 → 复审回执。
+- [x] Follow-up（晋升触发器）：ISS-0054 第 2 批准点获批；parity 后续 batch 认领模型面扩容项；WI8 深审 findings 裁定需求单增补。登记触发条件于需求单 §5。
+- [x] Proof: 复审通过（re-audit-until-pass；cold-start auditor 须异于裁定 (5) 全集与本计划自有 actor）；`check-plan-receipt-format` 0 malformed。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单 6 键）实跑 exit 0；scoped 排除面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）；Nop 侧只读零写入；主 checkout 零触碰；roadmap 勾选零触碰。
-- [ ] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
-- [ ] `docs/logs/` 更新（验证收口一节）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单 6 键）实跑 exit 0；scoped 排除面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）；Nop 侧只读零写入；主 checkout 零触碰；roadmap 勾选零触碰。
+- [x] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
+- [x] `docs/logs/` 更新（验证收口一节）。
 
 ## Execution
 
-- Executor: <待派 executor>
-  （executor-of-record：cold-start，与计划起草者/评审互异。执行首日裁决全部落定写入本节附注。）
+- Executor: mwi13-executor
+  （executor-of-record：cold-start，与计划起草者/评审互异。执行首日裁决全部落定：worktree/branch 确认 = `../worktrees/nop-moonbit-nop-model-compat`，branch `nop-model-compat`，HEAD `ca1c1d1`；缺口矩阵 19 行定案（GAP-ORM 6/GAP-API-MODEL 8/GAP-XMETA 5/GAP-XDEF 1），全量 vs 代表性裁决 = orm 162 全量口径（WI2 闭包背书）/xbiz 912 全量口径（WI4 xbiz 闭包背书）/api 4 全量/xmeta·xdef 代表形钉定，suite 逐 feature 只落代表形 case；需求单落 `docs/requirements/nop-model-dsl-surface-gap-requirements.md` §1–§6；指针回写两处各一处路径注入、事实零新增；零 MoonBit 键 scoped 排除按 OQ4 如实标注；复核 dispatch 与 Closure 收口归 coordinator。）
 
 ## Independence Record
 
@@ -140,9 +140,20 @@ Exit Criteria:
 
 ## Verification
 
-（执行期落逐键 pass 行 + payload 收敛哈希 + RAW 尾行证据明细。）
+- pass digest-consistency exec-mwi13-3-1 exit=0 payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809
+- pass report-cli exec-mwi13-3-2 exit=0 payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809
+- pass age-docs exec-mwi13-3-3 exit=0 payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809
+- pass plan-check exec-mwi13-3-4 exit=0 payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809
+- pass check-plan-receipt-format exec-mwi13-3-5 exit=0 payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809
+- pass check-log-order exec-mwi13-3-6 exit=0 payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809
+- payload a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809 base=ca1c1d144c18d25943737f9890213f8776494e49 paths=["docs/requirements/nop-model-dsl-surface-gap-requirements.md","docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md","nop-compat/runner/README.md","docs/logs/2026/12-30-nop-model-compat.md","docs/plans/nop-model-compat/2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan.md"]
+
+RAW 尾行与证据明细: `digest-consistency`（`node nop-compat/tools/check-digest-consistency.mjs`）exit 0；`report-cli`（`moon run nop-compat/report-cli`）exit 0 且 `reports/latest.json` 再生字节恒等（git diff 空，caseOverrides 恒 10）；`age-docs` 三查（`check-doc-references`/`check-doc-timeliness`/`check-docs-garbled --blocking`）exit 0；`plan-check` exit 0（not delivery-ready 仅因复核回执未落，符合执行期口径）；`check-plan-receipt-format docs/plans/nop-model-compat` 0 malformed；`check-log-order` exit 0。scoped 排除面（OQ4 显式声明）: frontmatter `verify` 零 MoonBit 键——本 WI 为登记/需求单，零代码改动，MoonBit 证据面 WI1–WI7 已交付，非遗漏。需求单证据等级: `[V]` 实探锚（suite.json 分桶/冻结形 case 亲读/runner note/§9 行/ISS-0054）+ `[S]` 守卫派生锚（WI2 闭包/WI4 xbiz 闭包/WI6 守卫面），零 `[U]` 项。`nop-compat/suite/` 只读镜像零字节改动（git diff 实证）；Nop 侧只读零写入；主 checkout 零触碰；roadmap 零 diff（实证）。payload 双跑复现逐位一致；64 字符逐 token 复核在案；旧 hash inventory 零残留。
 
 ## Closure
+
+- dispatch audit #audit-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-1-e91c4627 to mwi13-fix-auditor
+- accepted #audit-20261231-2026-12-31-11100-wi13-model-dsl-surface-gap-registry-plan-1-e91c4627: 复审 FIX AUDIT VERDICT needs-fixes（单项 F-A1）后机械再收敛收口（登记型计划全项独立复验 pass：需求单全读——§1 判定口径/§2 19 行 GAP 矩阵逐行「登记≠覆盖」/§3 零新 action 词汇/§4 批次归属如实不静默指派/§5 ISS-0054 重开/§6 消费索引；ground-truth 抽验 suite 分桶/inventory json 10925/49/162/912/1033/368/WI2 闭包复审 162/162+defaults/drivers 契约行全中；指针回写恰一处路径注入事实零新增、四点互证；冻结面/脏集恰 5 交付路径/零 .mbt；六键 RAW 实跑全绿。F-A1 = 记录 payload 过时（Executor 回填后内容漂移）——按审计者 remediation 指令机械再收敛（worktree CWD snapshot，LIVE=8f3e3f9d…，全 pass/proof 行回写现值）后收口；snapshot 须自 worktree CWD 运行（新 doc 在 base 无 blob）已实证入档）payload=a873d8b90c52d0eef412a9ec8b04954da1519ed159bcaa6c83e8eb462c386809 ownership=whole-files
 
 （执行后落 dispatch audit 行与 accepted 行；accepted 行内禁止出现字面 `findings=` 记号（含反引号包裹形式）；行尾携 `payload=<收敛哈希> ownership=whole-files`。）
 
