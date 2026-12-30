@@ -101,6 +101,28 @@ parse-and-carry）+ `dict_decl_face`（schema.xdef:30 `dict="string"` 声明面�
 `carry_graphql_props`/`carry_dict_ref` 实例携带；投影-only，实体映射/
 GraphQL schema 生成 = 后续 WI 零触碰）。
 
+WI7 增量一面（`check` 包白盒命名组 `model-tool-compat`——
+`model_tool_compat_wbtest.mbt`，additive 零新 pub 面；owner doc
+`docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md` §9 四态裁决表 +
+偏差 D-1/D-2 doc-scoped）：模型工具外部通道契约向量四族——`compat-validate`
+(语料钉定实名样本逐文件 validate 信封形：orm/xlib/mixed 多文件)、
+`compat-reject`（`unknown-model-file-type` orm.xml/xbiz 逐码 + malformed 同码
+类型分派先于解析 + registered-type 格式错无码 + 混合逐文件形）、
+`compat-diff`（orm diff 契约 face 经 wbtest-scoped import 复用
+`nop-orm-model/ddl` diff_models/apply_diff——closed 八操作形 + rename 响亮
+EUnsupportedOp + 档序/方言文本形，`[S]` 派生锚如实声明：kernel-cli 零 diff
+子命令，上游 diff = Java 内部工具通道，D-2）、`compat-gen-face`（gen
+`-t/-i/-o/-P/-F` 参数词汇 + usage 形 + 未注册模型确定性 fail 逐码
+`nop.cli.unregistered-code-gen-model-type`/`nop.err.xlang.exec.scope-var-is-undefined`
+（varName=codeGenModel）冻结常量）。语料钉定：inventory
+`nop-builtin-models.json` pin `8d1d72ab` 四实名样本 verbatim 嵌入 + sha
+对账（orm `nop/wf/orm/app.orm.xml`、xdef `nop/ai/schema/coder/resource.xdef`、
+xmeta `NopDatavChatSession.xmeta`、xlib `dingflow-tran.xlib`）；kernel-cli
+oracle 锚 = jar 实跑（命令 + exit code + errorCode params，计划 Execution 与
+`docs/logs/2026/12-30-nop-model-compat.md` 在案）。**ISS-0054 channel-gap
+重申**：kernel-cli orm/xbiz `[OK]` validate/gen 通道 = 第 2 批准点未批，冻结
+不宣称；偏差编号沿 owner doc §9 D-1/D-2（doc-scoped，不与其他文档 D 序号连续）。
+
 依赖方向：`parse` → `model`；`check` → `model` + `parse` +
 `nop-serialization`（XNode）+ `nop-validate`（collect-all 面）；`delta` →
 `model` + `parse` + `nop-serialization`（XNode）+ `nop-core`（Value，JSON 面）
@@ -150,6 +172,7 @@ nop-core（Value 面承载类型声明默认值）+ nop-serialization + nop-vali
 | xdsl 框架面剥离 | loader 级消费 `x:schema`/`x:extends` 等键；xmlns 非 XNode 模型属性；meta-gen 元素经 gen-extends cp 求值（xpl）消费 | `xmeta` 通道 `strip_xdsl_face`：`x:*`/`xmlns*` 属性剥除 + `x:gen-extends`/`x:post-extends`/`meta-gen:*` 载体元素剔除（cp 求值 = 宿主排除，WI4 降级表行） | ⚠️ 模型边界投影（宿主 xpl 求值降级） |
 | graphql:* 元数据声明族 | `obj-schema.xdef` L61-71/L97-100（`graphql:dictName`/`graphql:dictValueProp`/`graphql:mapper`/`graphql:type` 等） | `xmeta` `graphql_decl_face`（parse-and-carry）+ `carry_graphql_props` 实例携带；实体映射/GraphQL schema 生成 = 后续 WI | ✅ 声明投影落地 / ⬇ 执行投影 Deferred |
 | 字典引用声明 | `schema.xdef:30` `dict="string"` | `xmeta` `dict_decl_face` + `carry_dict_ref`（子 `<schema dict>` 引用）；字典值校验 = WI3 `DictIndex` 注入面 | ✅ 声明投影落地 |
+| 模型工具外部通道（validate/gen/diff） | `KernelCliValidateCommand`/`KernelCliGenCommand`/`--help` 子命令族（gen/convert/validate，零 diff 子命令） | `check` wbtest 命名组 `model-tool-compat` 四族契约向量（validate 信封形 / reject 逐码 / diff = `nop-orm-model/ddl` 派生 face `[S]` 锚 D-2 / gen-face 参数词汇 + fail 形冻结常量）；orm/xbiz `[OK]` 通道 = ISS-0054 未批 channel-gap | ✅ WI7 契约向量落地（`[V]/[S]` 等级在案） |
 
 ## 教义核查清单（复审用）
 

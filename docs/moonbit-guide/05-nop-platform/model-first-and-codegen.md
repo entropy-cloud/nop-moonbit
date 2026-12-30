@@ -167,3 +167,36 @@ MoonBit 侧承载（`modules/nop-codegen`）：
 - `~/app/nop-entropy/docs-for-ai/02-core-guides/xdef-and-xdsl.md`
 - `~/app/nop-entropy/nop-kernel/nop-codegen/`、`~/app/nop-entropy/nop-kernel/nop-xdefs/`
 - Delta 算法：`../01-parsing/delta-merge.md`
+
+## 9. 模型工具外部通道兼容裁决（validate / gen / diff）
+
+本节是模型工具外部通道兼容面的权威裁决表：kernel-cli 子命令族 `gen`/`convert`/`validate` 的模型侧外部契约（参数、退出码、逐文件诊断形、错误码）在 MoonBit 侧的支持状态。通用 CLI 信封/退出码/record-mappings 往返语义由 `nop-dsl-compat` WI9 已交付（`nop-compat/runner/driver_convert.mbt` 面），本节不重复登记。本节偏差编号自 D-1 起号且 **doc-scoped**（权威源为本节首段；与其它文档的 D 序号不连续，引用须带本 doc 限定）。
+
+探针证据：kernel-cli jar 实跑锚（命令 + exit code + errorCode params）逐条记录于计划 `docs/plans/nop-model-compat/2026-12-31-10400-wi7-model-tool-channel-compat-plan.md` 与 `docs/logs/2026/12-30-nop-model-compat.md`（复现工作区为 gitignored `_tmp` 探针目录，不入库）；MoonBit 侧契约向量钉于 `modules/nop-xdefs/src/check/model_tool_compat_wbtest.mbt` 命名组 `model-tool-compat`（向量清单见本节末）。
+
+| 外部面 | 状态 | 锚 |
+| --- | --- | --- |
+| validate 位置参数多文件形（`validate <inputFiles>...`，非 `-f`）+ `--help` 面 | 支持 | kernel-cli `validate --help` exit 0 实锚；MoonBit `validate_channel` 逐文件信封 |
+| validate 逐文件 `[OK]/[FAIL]` status + `Validation completed: …` summary 两形态 + exit 0/1 | 支持 | kernel-cli mixed 实锚（`[OK]`+`[FAIL]`×2 + `2 of 3 file(s) failed.`）；`validate_summary_all/failed` 逐字面 |
+| fileType 两段后缀解析（`a.orm.xml` → `orm.xml`） | 支持 | oracle `StringHelper.fileType` 三点算法；`model_file_type` 逐向量 |
+| 未注册模型文件类型拒绝（`orm.xml`/`xbiz`）：exit 1 + `nop.err.core.component.unknown-model-file-type`（params: resourcePath/fileType） | 显式拒绝（逐码） | kernel-cli 实锚逐码对账；类型分派先于解析（malformed 同码） |
+| registered-type（xdef/xmeta/xlib）validate 进入装载链；xlib `[OK]` + exit 0 | 支持 | kernel-cli `validate in/wf-ai.xlib` exit 0 实锚；xdef/xmeta 装载链确定性 fail 形逐码（node-duplicate-child / parse-missing-resource）同为显式拒绝 |
+| 格式错 XML / 未知缺失 base 拒绝形（`[FAIL]`，无钉定错误码——上游走日志框架） | 显式拒绝（无码） | 上游 `KernelCliValidateCommand` catch 臂统一打印；契约词 `[ERROR]` 预留 |
+| 多文件混合 OK+FAIL 逐文件形态 + exit 1 失败计数 summary | 支持 | kernel-cli mixed 实锚；MoonBit 混合信封向量 |
+| gen 参数词汇 `-t/-i/-o/-P/-F`（`gen [-FhV] [-i=<input>] [-o=<outputDir>] [-P=KEY=VALUE]... -t=<templates>... <file>`） | 支持 | kernel-cli `gen --help` exit 0 实锚 |
+| gen 对未注册模型类型：WARN `nop.cli.unregistered-code-gen-model-type` + 模板执行确定性 fail `nop.err.xlang.exec.scope-var-is-undefined`（varName=codeGenModel） | 显式拒绝（逐码） | kernel-cli 实锚逐码对账 |
+| kernel-cli orm/xbiz `[OK]` validate/gen 通道 | channel-gap | ISS-0054 第 2 批准点未批（pom 模型类型注册 = Nop 参考实现代码变更）；唯一 carrier 登记 = 本节 Deferred 行 + runner README note；重开条件 = ISS-0054 第 2 项获批 |
+| orm diff kernel-cli 外部通道 | channel-gap | kernel-cli 子命令族仅 gen/convert/validate 三条——零 diff 子命令（`--help` 实锚）；上游 diff 承载于 Java 内部工具通道；MoonBit 侧契约 face 复用 `nop-orm-model` ddl/diff 面（派生锚 `[S]`）；重开条件 = 上游出现 diff 外部通道或 nop-db-schema-compat 载体需要 |
+| 模型通道 suite case（`cli:validate`/`dsl:orm`/`dsl:api-model`/`dsl:xbiz`） | Deferred | 冻结 suite v1.1.0 cli surface 仅 2 drivers/177 cases、零模型 validate/gen case；扩容 = parity WI4/WI6 carrier，登记归 model-compat WI13 缺口单（勾选权威只在 roadmap，本行与 runner note 为登记锚） |
+| api·xbiz 运行时执行求值通道 | Deferred | 运行时语义归 nop-api-compat / nop-service-runtime-compat 载体，本通道只对齐模型侧加载/校验/投影 |
+
+偏差清单（doc-scoped，自 D-1 起号；权威源 = 本节首段）：
+
+| 编号 | 偏差 | 理由 |
+| --- | --- | --- |
+| D-1 | MoonBit 侧 registered-type validate 装载链失败形以上游确定性错误码逐码对账（xdef 自举 `node-duplicate-child`、xmeta delta 伴生 `parse-missing-resource`），不复现上游异常栈结构（`NopException[…,params=…]` 文本形态） | 外部可观察契约 = 错误码 + params 语义 + 逐文件 `[FAIL]` 形；异常栈文本渲染 = 宿主日志框架面 |
+| D-2 | orm diff 契约 face 交付为 `nop-orm-model` ddl/diff 派生面向量（`[S]` 派生锚如实声明），不承诺 kernel-cli 对账 | kernel-cli 零 diff 子命令（实锚）；上游 diff 无外部 CLI 通道可对账 |
+
+契约向量清单（落 `modules/nop-xdefs/src/check/model_tool_compat_wbtest.mbt` 命名组 `model-tool-compat`；等级 `[V]`=kernel-cli 实跑锚 / `[S]`=官方源码/文档派生 / `[U]`=未对账）：compat-validate（内置语料钉定样本逐文件 validate 信封形）、compat-reject（`unknown-model-file-type` orm.xml/xbiz 逐码 + malformed + 混合多文件）、compat-diff（orm diff 契约 face，`[S]` 锚）、compat-gen-face（gen 参数词汇 + 未注册模型确定性 fail 逐码）。
+
+夹具花名册（WI2 闭包语料钉定，inventory pin `8d1d72ab` sha256 逐字节对账一致，verbatim 嵌入 `model-tool-compat` 向量）：orm `nop/wf/orm/app.orm.xml`（sha `ffa4139c…ef14fead`）、xdef `nop/ai/schema/coder/resource.xdef`（sha `3ee9ea48…b559555e`）、xmeta `nop/datav/model/NopDatavChatSession/NopDatavChatSession.xmeta`（sha `7ce10096…0fbf8653`）、xlib `nop/wf/xlib/dingflow-tran.xlib`（sha `05f20f49…5e3a32`）。§6b（codegen 契约面）与 §8（证据）不重复登记本节事实。

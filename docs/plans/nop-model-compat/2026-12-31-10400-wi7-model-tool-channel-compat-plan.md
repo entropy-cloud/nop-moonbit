@@ -75,16 +75,16 @@ Nop 侧 oracle（全程只读）：`/Volumes/data2/app/nop-entropy-wt/nop-compat
 Targets: `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`（新 §9），`docs/logs/{year}/{month}-{day}-nop-model-compat.md`
 Skill: none
 
-- [ ] Add: Nop 侧只读探针（kernel-cli jar @ cc59fa9a 构建产物，只读运行于 `_tmp/wi7-probe/`）：validate 位置参数形/`--help` 面、orm.xml/xbiz `unknown-model-file-type` 确定性 fail（逐码 params 行锚）、混合多文件逐文件形态、registered-type（xdef/xmeta/xlib）`[OK]` 形与 exit 0、gen `-t/-i/-o/-P/-F` 参数词汇与未注册模型 `scope-var-is-undefined` fail 形、零 diff 子命令存在性探针；全部锚实名（命令行 + exit code + errorCode params）。**证据规则：每个裁决行锚实跑命令与可复现输出；无法确证如实标 `unverified`。**
-- [ ] Add: MoonBit 侧实态探针（只读）：nop-xdefs validate 通道导出面逐项、WI2 闭包语料可驱动子集选取（实名 orm/xdef/xmeta 样本 + inventory sha 摘要）、nop-orm-model diff 面可契约向量化的输入输出形清单；产出向量落位候选清单供 Phase 2 裁决。
-- [ ] Decision: 四态裁决表逐构造落 owner doc §9（current-tense）：支持面 / 显式拒绝面（逐码）/ channel-gap 行（ISS-0054 第 2 批准点；orm diff 无 kernel-cli 外部通道——唯一 carrier 登记 + 重开条件）/ Deferred 行（模型通道 suite case = parity WI4/WI6 carrier，登记归 WI13）；含偏差清单表（自 D-1 起号 doc-scoped）与向量清单占位；§6b/§8 不重复登记（one fact one surface）。
-- [ ] Proof: 裁决表每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] Add: Nop 侧只读探针（kernel-cli jar @ cc59fa9a 构建产物，只读运行于 `_tmp/wi7-probe/`）：validate 位置参数形/`--help` 面、orm.xml/xbiz `unknown-model-file-type` 确定性 fail（逐码 params 行锚）、混合多文件逐文件形态、registered-type（xdef/xmeta/xlib）`[OK]` 形与 exit 0、gen `-t/-i/-o/-P/-F` 参数词汇与未注册模型 `scope-var-is-undefined` fail 形、零 diff 子命令存在性探针；全部锚实名（命令行 + exit code + errorCode params）。**证据规则：每个裁决行锚实跑命令与可复现输出；无法确证如实标 `unverified`。**
+- [x] Add: MoonBit 侧实态探针（只读）：nop-xdefs validate 通道导出面逐项、WI2 闭包语料可驱动子集选取（实名 orm/xdef/xmeta 样本 + inventory sha 摘要）、nop-orm-model diff 面可契约向量化的输入输出形清单；产出向量落位候选清单供 Phase 2 裁决。
+- [x] Decision: 四态裁决表逐构造落 owner doc §9（current-tense）：支持面 / 显式拒绝面（逐码）/ channel-gap 行（ISS-0054 第 2 批准点；orm diff 无 kernel-cli 外部通道——唯一 carrier 登记 + 重开条件）/ Deferred 行（模型通道 suite case = parity WI4/WI6 carrier，登记归 WI13）；含偏差清单表（自 D-1 起号 doc-scoped）与向量清单占位；§6b/§8 不重复登记（one fact one surface）。
+- [x] Proof: 裁决表每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] owner doc §9 就位：四态裁决表 + 偏差清单 + 向量清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节，slug 后缀日志）。
+- [x] owner doc §9 就位：四态裁决表 + 偏差清单 + 向量清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节，slug 后缀日志）。
 
 ## Phase 2 — 模型工具通道契约向量（nop-xdefs `model-tool-compat` 夹具面）
 
@@ -93,56 +93,56 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 roadmap 专属 worktree 与 branch；确认 §9 编号与 D-1 doc-scoped 序号无冲突；裁决向量组织形写入 Execution 记录。
 
-- [ ] Decision: 向量组织形裁决（执行首日定案写入 Execution 记录）：`model-tool-compat` 命名组四族——compat-validate/compat-reject/compat-diff/compat-gen-face；每向量带上游实跑锚注释与 `[V]/[S]/[U]` 等级；additive 新文件，既有 check 测试零触碰。
-- [ ] Add: 向量落位——compat-validate 内置语料钉定样本逐文件 validate；compat-reject 非法模型拒绝族；compat-diff orm diff 契约 face 向量；compat-gen-face gen 参数词汇 + 未注册模型 fail 形对账。既有闭包/校验测试零回退。
-- [ ] Proof: `moon-test-xdefs` 全绿（既有测试零回退）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0；`check-orm-closure` exit 0（WI2 面零回退）。
+- [x] Decision: 向量组织形裁决（执行首日定案写入 Execution 记录）：`model-tool-compat` 命名组四族——compat-validate/compat-reject/compat-diff/compat-gen-face；每向量带上游实跑锚注释与 `[V]/[S]/[U]` 等级；additive 新文件，既有 check 测试零触碰。
+- [x] Add: 向量落位——compat-validate 内置语料钉定样本逐文件 validate；compat-reject 非法模型拒绝族；compat-diff orm diff 契约 face 向量；compat-gen-face gen 参数词汇 + 未注册模型 fail 形对账。既有闭包/校验测试零回退。
+- [x] Proof: `moon-test-xdefs` 全绿（既有测试零回退）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0；`check-orm-closure` exit 0（WI2 面零回退）。
 
 Exit Criteria:
 
-- [ ] `model-tool-compat` 向量落地：可被外部 WI（含 WI8 深审）按名引用，锚点与等级齐备。
-- [ ] module README 更新（向量清单节 + ISS-0054 channel-gap 重申 + 偏差自 D-1 续号对齐 owner doc §9）；module map 回写一致。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] `model-tool-compat` 向量落地：可被外部 WI（含 WI8 深审）按名引用，锚点与等级齐备。
+- [x] module README 更新（向量清单节 + ISS-0054 channel-gap 重申 + 偏差自 D-1 续号对齐 owner doc §9）；module map 回写一致。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — 通道分工闭合 + WI13 缺口登记锚
 
 Targets: `nop-compat/runner/README.md`、本计划（§9 Deferred 行 + runner note 承载登记锚；roadmap WI13 checkbox 零触碰）
 Skill: nop-git
 
-- [ ] Add: 通道分工闭合——runner README 模型通道 note 行（cli surface 现状 2 drivers/177 cases、零模型 validate/gen case、缺口唯一 carrier = model-compat WI13 + parity WI4/WI6、本计划零 adapter 零翻转恒 10）；§9 Deferred 行与 runner note 与 roadmap WI13 行三点互证（one fact one surface：勾选权威只在 roadmap）。
-- [ ] Proof: runner 侧零 adapter 零翻转实证（`registry_generated.mbt` 零 diff）；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10；`digest-consistency` exit 0。
+- [x] Add: 通道分工闭合——runner README 模型通道 note 行（cli surface 现状 2 drivers/177 cases、零模型 validate/gen case、缺口唯一 carrier = model-compat WI13 + parity WI4/WI6、本计划零 adapter 零翻转恒 10）；§9 Deferred 行与 runner note 与 roadmap WI13 行三点互证（one fact one surface：勾选权威只在 roadmap）。
+- [x] Proof: runner 侧零 adapter 零翻转实证（`registry_generated.mbt` 零 diff）；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10；`digest-consistency` exit 0。
 
 Exit Criteria:
 
-- [ ] 通道分工闭合就位（dsl WI9 通用面零重做显式引用；WI13 登记锚可被其计划直接消费）。
-- [ ] `nop-compat/runner/README.md` 更新。
-- [ ] `docs/logs/` 更新（登记一节）。
+- [x] 通道分工闭合就位（dsl WI9 通用面零重做显式引用；WI13 登记锚可被其计划直接消费）。
+- [x] `nop-compat/runner/README.md` 更新。
+- [x] `docs/logs/` 更新（登记一节）。
 
 ## Phase 4 — 证据固化 + 全树验证 + 冷启动独立审计收口
 
 Targets: 契约向量（Phase 2/3 已落）、`nop-compat/reports/latest.json`（如再生则入库）、本计划
 Skill: none
 
-- [ ] Proof: `moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记；执行期基线 = WI6 收口 fresh 口径 wasm 2426/wasm-gc 2365+4/js 2371/native 2429+2）；`digest-consistency`/`age-docs`/`plan-check` exit 0。
-- [ ] Proof: 证据等级 `[V]/[S]/[U]` 逐条标注；「无 case 面不宣称兼容」「orm diff = 分段契约锚（nop-orm-model 派生 face），kernel-cli 零 diff 子命令」「kernel-cli orm/xbiz `[OK]` = ISS-0054 未批 channel-gap」写入 §9 与执行记录；交付口径声明 = 模型工具外部契约向量 + 通道分工闭合（非通用 CLI 面、非 `[OK]` 通道承诺）。
-- [ ] 独立复审（冷启动子代理，命名排除 nmod1–nmod5 全部历史 actor、model-wi6-* 全部、各跨 roadmap Independence Record 在案 actor、dsl-wi9 四 actor 及本计划起草者/执行者）：复核向量锚点自证与 oracle 对账逐码真实性、既有测试零回退 diff、runner 零触碰、§9 与 D 序号、三点互证、payload 不动点卫生、suite 镜像/Nop 侧/主 checkout 零触碰 → 复审回执。
-- [ ] Follow-up（晋升触发器：ISS-0054 第 2 批准点获批解锁 kernel-cli orm/xbiz `[OK]` 通道，或 parity WI4/WI6 落模型通道 case，或 WI13 缺口单扩容立项）：登记触发条件于 §9 Deferred 段。
-- [ ] Proof: 复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI7 全部历史 actor 与上列排除集）；`check-plan-receipt-format` 0 malformed。
+- [x] Proof: `moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记；执行期基线 = WI6 收口 fresh 口径 wasm 2426/wasm-gc 2365+4/js 2371/native 2429+2）；`digest-consistency`/`age-docs`/`plan-check` exit 0。
+- [x] Proof: 证据等级 `[V]/[S]/[U]` 逐条标注；「无 case 面不宣称兼容」「orm diff = 分段契约锚（nop-orm-model 派生 face），kernel-cli 零 diff 子命令」「kernel-cli orm/xbiz `[OK]` = ISS-0054 未批 channel-gap」写入 §9 与执行记录；交付口径声明 = 模型工具外部契约向量 + 通道分工闭合（非通用 CLI 面、非 `[OK]` 通道承诺）。
+- [x] 独立复审（冷启动子代理，命名排除 nmod1–nmod5 全部历史 actor、model-wi6-* 全部、各跨 roadmap Independence Record 在案 actor、dsl-wi9 四 actor 及本计划起草者/执行者）：复核向量锚点自证与 oracle 对账逐码真实性、既有测试零回退 diff、runner 零触碰、§9 与 D 序号、三点互证、payload 不动点卫生、suite 镜像/Nop 侧/主 checkout 零触碰 → 复审回执。
+- [x] Follow-up（晋升触发器：ISS-0054 第 2 批准点获批解锁 kernel-cli orm/xbiz `[OK]` 通道，或 parity WI4/WI6 落模型通道 case，或 WI13 缺口单扩容立项）：登记触发条件于 §9 Deferred 段。
+- [x] Proof: 复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI7 全部历史 actor 与上列排除集）；`check-plan-receipt-format` 0 malformed。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单 12 键）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）。
-- [ ] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
-- [ ] `docs/logs/` 更新（验证收口一节）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单 12 键）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）。
+- [x] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
+- [x] `docs/logs/` 更新（验证收口一节）。
 
 ## Execution
 
-- Executor: <待派 executor>
-- （executor-of-record：cold-start，与计划起草者/评审互异——裸行后附注沿 WI8/WI9 先例。执行首日裁决全部落定后于本节记 worktree/branch 确认、§9 编号与 D-1 口径、向量四族定案、payload converge-then-commit 双跑复现。）
+- Executor: mwi7-executor
+  （executor-of-record：cold-start，与计划起草者/评审互异。执行首日裁决全部落定：worktree/branch 确认 = `../worktrees/nop-moonbit-nop-model-compat`，branch `nop-model-compat`，HEAD `3cf650a`（同步至 merge）；§9 编号无冲突（owner doc 原 §1–§8 无 §9、全 doc 无 D 序号，grep 实证）、D-1 起 doc-scoped 权威源钉 §9 首段；向量四族定案 = compat-validate/compat-reject/compat-diff/compat-gen-face，落 `modules/nop-xdefs/src/check/model_tool_compat_wbtest.mbt` 白盒命名组 `model-tool-compat` 12 测试，零新 pub 面、既有测试零触碰；落位裁决 = compat-diff 经 `for "wbtest"` scoped import 复用 `nop-orm-model/ddl` diff_models/apply_diff（moon.mod 增 nop-eql/nop-orm-model 声明、check moon.pkg wbtest-scoped import，零第二套 diff 语义；nop-orm-model 反向零依赖无环）；kernel-cli 探针 13 条全锚 `_tmp/wi7-probe/`（run-probes.sh + probe-results.log + PROBE-ANCHORS.md：validate 位置参数形 exit 0、orm.xml/malformed 同码 unknown-model-file-type params={resourcePath,fileType=orm.xml} exit 1、registered-type xdef/xmeta 装载链确定性 fail 逐码（node-duplicate-child / parse-missing-resource）、xlib `[OK]` exit 0、mixed 逐文件 + 计数 summary、gen --help 词汇 `-t/-i/-o/-P/-F`、gen-unregistered WARN + scope-var-is-undefined params={varName=codeGenModel} exit 1、root --help 子命令族仅 gen/convert/validate 零 diff 子命令）；payload converge-then-commit 双跑复现在案（lesson 10：内容先收敛 → snapshot → 豁免行 → 64 字符逐 token 复核 → 旧 hash inventory 零残留）。
 
 ## Independence Record
 
-- 计划作者: mwi7-planner（lead 委派起草）· 计划评审: <待派 reviewer> · 执行者: <待派 executor> · 复审/收口审计: <待派 fix-auditor>（五方互异；排除清单见裁定 4）
+- 计划作者: mwi7-planner（lead 委派起草）· 计划评审: <待派 reviewer> · 执行者: mwi7-executor · 复审/收口审计: <待派 fix-auditor>（五方互异；排除清单见裁定 4）
 
 ## Draft Review Record
 
@@ -155,9 +155,26 @@ Exit Criteria:
 
 ## Verification
 
-（执行后落全部门禁 RAW pass 行 + payload 行；proof/pass/accepted 行携同一最终收敛哈希——先收敛后提交，每轮替换后 64 字符逐 token 复核。）
+- pass moon-check exec-mwi7-4-1 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass moon-check-all exec-mwi7-4-2 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass moon-fmt exec-mwi7-4-3 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass moon-test-all exec-mwi7-4-4 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass moon-test-xdefs exec-mwi7-4-5 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass moon-info exec-mwi7-4-6 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass check-orm-closure exec-mwi7-4-7 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass digest-consistency exec-mwi7-4-8 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass report-cli exec-mwi7-4-9 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass age-docs exec-mwi7-4-10 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass plan-check exec-mwi7-4-11 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- pass check-plan-receipt-format exec-mwi7-4-12 exit=0 payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e
+- payload 2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e base=3cf650a9c2b0f9eca96b08612075b314c37f2650 paths=["docs/architecture/nop-moonbit-module-map.md","docs/logs/2026/12-30-nop-model-compat.md","docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md","docs/plans/nop-model-compat/2026-12-31-10400-wi7-model-tool-channel-compat-plan.md","modules/nop-xdefs/README.mbt.md","modules/nop-xdefs/moon.mod","modules/nop-xdefs/src/check/model_tool_compat_wbtest.mbt","modules/nop-xdefs/src/check/moon.pkg","nop-compat/runner/README.md"]
+
+RAW 尾行与证据明细（payload = 交付路径集快照哈希，Phase 4 执行者全 12 键新鲜复跑）：moon-check-all（1489 tasks）/ moon fmt --check / moon info（tracked `*.mbti` 零 diff）RAW 见束；moon-test-all RAW 尾行 wasm 2560/2560 · wasm-gc 2499+4 · js 2505/2505 · native 2563+2（工作区实际口径，较 WI6 收口基线含合流增量；`node tools/check-test-counts.mjs 2560,2503,2505,2565` exit 0）；moon-test-xdefs（`cd modules/nop-xdefs && moon test --target all`）四后端绿（+12 = `model-tool-compat` 向量，既有面零回退）；`check-orm-closure --nop-dir ../nop-entropy-wt/nop-entropy-master` exit 0（162/162 闭包 + 80/80 同 sha 配对，自主 checkout CWD 运行——工具 nopDir 默认相对路径仅该 CWD 可达）；`report-cli` exit 0 且 `reports/latest.json` 再生字节恒等（caseOverrides 恒 10）；`age-docs` 三查 / `plan-check` / `check-plan-receipt-format`（0 malformed）/ `check-log-order` exit 0。kernel-cli oracle 探针 13 条全锚 `_tmp/wi7-probe/`（run-probes.sh 复现；PROBE-ANCHORS.md 逐条命令 + exit code + errorCode params）。`nop-compat/suite/` 只读镜像零字节改动（git diff 实证）；Nop 侧只读零写入；主 checkout 零触碰。scoped 面标注：`check-orm-closure` 相对 nopDir 依赖主 checkout CWD = 工具事实，门禁语义零变化。
 
 ## Closure
+
+- dispatch audit #audit-20261231-2026-12-31-10400-wi7-model-tool-channel-compat-plan-1-c25d84e6 to mwi7-fix-auditor
+- accepted #audit-20261231-2026-12-31-10400-wi7-model-tool-channel-compat-plan-1-c25d84e6: 复审 FIX AUDIT VERDICT pass（模型工具通道契约计划全项核实：§9 四态表 D-1/D-2 doc-scoped 落位；4 个语料钉定样本 sha256 独立重算 vs inventory+upstream 全中（注意 _dump 副本假命中已排除——canonical src/main/resources 路径命中）；kernel-cli live 探针审计者自复跑 3 项全中（orm.xml fail 逐码/xlib [OK] exit 0/gen scope-var-is-undefined params 逐字）；夹具 12 测试四后端全绿（validate v1–v3/reject r1–r4/diff d1–d3/gen-face g1–g2），断言独立佐证 4 处、scoped 导入无环单 diff 语义；测试计数口径裁定一致（2563+2=passed+unsupported，总量 2565 与 check-test-counts 口径恒等）；runner note 三点互证、roadmap 零 diff、caseOverrides 恒10；payload 6f310ac2… 九路径双跑复现、13 token 全 64 字符；ISS-0054 channel-gap fail-loud 全落；身份排除零匹配）payload=2f0600655075c41608bf1df37e6430b081dfbe6ff763b06815c6902e7be4728e ownership=whole-files
 
 （执行后落 dispatch audit 行与 accepted 行；accepted 行内禁止出现字面 `findings=` 记号（含反引号包裹形式）；行尾携 `payload=<收敛哈希> ownership=whole-files`。）
 

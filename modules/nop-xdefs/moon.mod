@@ -22,4 +22,6 @@ import {
   "entropy-cloud/nop-serialization@0.1.0",
   "entropy-cloud/nop-validate@0.1.0",
   "entropy-cloud/nop-vfs@0.1.0",
+  "entropy-cloud/nop-eql@0.1.0",
+  "entropy-cloud/nop-orm-model@0.1.0",
 }

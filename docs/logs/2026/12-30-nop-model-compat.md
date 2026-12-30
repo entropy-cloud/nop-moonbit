@@ -1,4 +1,26 @@
 # Development Log - 2026-12-30
+### 2026-12-31 — nop-model-compat WI7 Phase 1：kernel-cli 只读探针 + owner doc §9 四态裁决表落位（mwi7-executor，冷启动独立执行者）
+
+- AI decision: kernel-cli oracle 探针 13 条全锚 gitignored 工作区 `_tmp/wi7-probe/`（`run-probes.sh` + `probe-results.log` + 逐 probe stdout/stderr + `PROBE-ANCHORS.md` 逐条命令 + exit code + errorCode params 汇总）：validate 位置参数多文件形（`validate [-hvV] <inputFiles>...`）；`orm.xml`/malformed 同码 `unknown-model-file-type` params={resourcePath,fileType=orm.xml} exit 1（类型分派先于解析实证）；registered-type 装载链确定性 fail 逐码——xdef 自举 `node-duplicate-child`、xmeta delta 伴生 `parse-missing-resource`（偏差 D-1 分界依据）；xlib `[OK]` + exit 0（registered-type `[OK]` 形实锚）；mixed 多文件逐文件 `[OK]/[FAIL]` + 失败计数 summary；gen `--help` 词汇 `-t/-i/-o/-P/-F` + gen-unregistered WARN `unregistered-code-gen-model-type` 后 `scope-var-is-undefined`（varName=codeGenModel）exit 1；root `--help` 子命令族仅 gen/convert/validate——零 diff 子命令（§9 channel-gap 依据）。语料钉定四实名样本 inventory sha 逐字节对账一致（orm `nop/wf/orm/app.orm.xml`、xdef `nop/ai/schema/coder/resource.xdef`、xmeta `NopDatavChatSession.xmeta`、xlib `dingflow-tran.xlib`；inventory pin `8d1d72ab`）。
+- AI decision: owner doc `model-first-and-codegen.md` 新 §9 四态裁决表（支持/显式拒绝逐码/channel-gap 两行/Deferred 两行）+ 偏差清单 D-1/D-2 doc-scoped（权威源钉 §9 首段）+ 契约向量清单 + 夹具花名册；§9 编号与 D 序号无冲突（原 §1–§8、全 doc 零 D 序号，grep 实证）；§6b/§8 零重复登记。探针锚落 plan/日志而非 normative doc——`_tmp` gitignored 路径被 check-doc-references 拒绝（首版 age-docs 红一次，改引 plan/日志后绿），且 normative doc 不引不入库 scratch。
+- Verification: `digest-consistency`/`age-docs` 三查/`plan-check` exit 0；`moon-check`/`--target all`/`moon fmt --check` exit 0；`check-orm-closure`（--nop-dir 显式，自主 checkout CWD 运行——工具 nopDir 默认相对路径仅在该 CWD 可达）exit 0（162/162 闭包、build 80/80 同 sha 配对）。Nop 侧零写入、suite 只读镜像/主 checkout 零触碰；未 commit（converge-then-commit 归 Phase 4 收口）。
+
+### 2026-12-31 — nop-model-compat WI7 Phase 2：`model-tool-compat` 四族契约向量 12 测试落地（mwi7-executor）
+
+- AI decision: 向量组织形 = 白盒命名组 `model-tool-compat`（`modules/nop-xdefs/src/check/model_tool_compat_wbtest.mbt`，additive 零新 pub 面）：compat-validate v1–v3（语料钉定 orm 未注册拒绝信封形/xlib `[OK]` exit 0/mixed 逐文件形）、compat-reject r1–r4（xbiz 同码/malformed 未注册同码/registered 格式错 FormatError 无码/混合逐文件）、compat-diff d1–d3（AddColumn 闭操作形/rename 响亮 EUnsupportedOp/apply 档序 + 双方言文本形）、compat-gen-face g1–g2（参数词汇 + usage 冻结形/未注册模型 fail 逐码冻结常量）。每向量带 kernel-cli 实跑锚注释与 `[V]/[S]` 等级（零 `[U]` 项）。
+- AI decision: 落位裁决——compat-diff 经 moon.pkg `import {…} for "wbtest"` scoped import 复用 `nop-orm-model/ddl` `diff_models`/`apply_diff`（nop-xdefs moon.mod 增 nop-eql/nop-orm-model 声明；反向零依赖无环；零第二套 diff 语义）。MoonBit load face = 注册判定 + well-formed 装载（D-1 分界：DSL 语义级失败形仅作冻结常量，不伪装语义失败）。工具链事实在案：wbtest 内局部命名 fn 不能作闭包返回值（匿名 fn 形）；`catch` handler 表达式须同 ok 类型（`Some(expr) catch {_ => None}` wrap 形）；`const` 不接受数组类型（词汇冻结用 `fn` 形）。
+- Verification: `moon test --target all`（nop-xdefs 成员）四后端绿（wasm 2560 · wasm-gc 2499+4 · js 2505 · native 2563+2，既有 2548 面零回退、+12 = 本向量）；`moon-check`/`moon-check-all`/`moon fmt --check` exit 0；`moon info` tracked mbti 零 diff；`check-orm-closure` exit 0（WI2 面零回退）。module README WI7 增量段 + 保真表行 + module map nop-xdefs 行回写；ISS-0054 channel-gap 重申 + 偏差 D-1/D-2 沿 owner doc §9 对齐。suite 只读镜像/Nop 侧/主 checkout 零触碰；未 commit。
+
+### 2026-12-31 — nop-model-compat WI7 Phase 3：通道分工闭合 + WI13 登记锚三点互证（mwi7-executor）
+
+- AI decision: runner README 新 model-channel note 行（cli surface 现状 2 drivers/177 cases、零模型 validate/gen case、缺口唯一 carrier = model-compat WI13 + parity WI4/WI6、dsl WI9 通用面零重做显式引用、零 adapter 零翻转恒 10、ISS-0054 channel-gap + orm diff 零 diff 子命令声明）。三点互证：owner doc §9 Deferred 行 ↔ runner note ↔ roadmap WI13 行（勾选状态零触碰——git diff roadmap 零字节实证，登记锚由 §9/runner README 承载，one fact one surface）。
+- Verification: `registry_generated.mbt` 零 diff；`moon run nop-compat/report-cli` exit 0 且再生字节恒等（git diff reports/latest.json 空）；suiteVersion 1.1.0/digest 一致、caseOverrides 恒 10（报告体 `"caseOverrides": 10` 单点 + 逐 backend 无翻转）；`digest-consistency` exit 0。suite 只读镜像零触碰；未 commit。
+
+### 2026-12-31 — nop-model-compat WI7 Phase 4：全树门禁收口 + Verification 回执收敛（mwi7-executor）
+
+- AI decision: 证据等级逐条标注（`[V]` kernel-cli 实跑锚/`[S]` 源码派生锚，零 `[U]`）与交付口径声明（模型工具外部契约向量 + 通道分工闭合；非通用 CLI 面、非 `[OK]` 通道承诺；无 case 面不宣称兼容）落 §9 与执行记录。re-audit dispatch box 零触碰（归 coordinator 冷启动派单）；`## Closure` 零触碰。
+- Verification（全 12 键新鲜复跑）: `moon-check`（exit 0）/ `moon-check-all`（exit 0）/ `moon fmt --check`（exit 0）/ `moon test --target all` exit 0（RAW 尾行 wasm 2560/2560 · wasm-gc 2499+4 · js 2505/2505 · native 2563+2——工作区实际口径，较 WI6 收口基线含既有 roadmap 合流增量；`node tools/check-test-counts.mjs 2560,2503,2505,2565` exit 0）/ `moon-test-xdefs`（成员四后端绿）/ `moon info` tracked mbti 零 diff / `check-orm-closure` exit 0 / `digest-consistency` exit 0 / `report-cli` exit 0 再生字节恒等 caseOverrides 恒 10 / `age-docs` 三查 exit 0 / `plan-check` exit 0 / `check-plan-receipt-format` 0 malformed / `node tools/check-log-order.mjs` exit 0。`nop-compat/suite/` 只读镜像零字节改动（git diff 实证）；Nop 侧只读零写入；主 checkout 零触碰。计划 Verification 节 12 条 pass 行 + 单 payload 行 converge-then-commit 落位（lesson 10 环：内容先收敛 → snapshot → 豁免行 → 64 字符逐 token 复核 → 旧 hash inventory 零残留 → 双跑重算逐位一致）。
+
 
 ### 2026-12-30 — nop-model-compat WI6 Phase 1：view + xml-model 两族全量加载/校验 harness 落位（model-wi6-executor，冷启动独立执行者）
 

@@ -8,3 +8,9 @@ import {
   "entropy-cloud/nop-xdefs/model",
   "entropy-cloud/nop-xdefs/parse",
 }
+
+import {
+  "entropy-cloud/nop-eql" @eql,
+  "entropy-cloud/nop-orm-model/model" @mdl,
+  "entropy-cloud/nop-orm-model/ddl" @oddl,
+} for "wbtest"
