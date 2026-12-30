@@ -1,0 +1,18 @@
+// cli convert execution face (WI9, plan 2026-12-30-9700 first-day
+// adjudication (a)-variant): the record-mappings family of the
+// `nop-kernel-cli convert` channel as a single-process pure-function face.
+// Files: oxml.mbt (ordered XML tree + parser + shared string helpers),
+// xml_writer.mbt (CollectXmlHandler-form writer), record_model.mbt
+// (model projection + D-14 default tables + GenReverseMappings face),
+// yaml_lexeme.mbt (scoped YAML subset parser + scalar quoting),
+// emit.mbt (emission bridges), convert.mbt (fileType registry + edges),
+// convert_wbtest.mbt (4 frozen case inline mirrors + reject/determinism
+// vectors).
+//
+// Zero package import: the ordered XML parser/writer and the scoped YAML
+// lexer live here because the existing shared chains are order-lossy or
+// parse-only (owner doc §8.2 D-13/D-18); the lexeme-faithful layers are
+// byte-pinned by the frozen suite case family (`nop-compat/suite/cases/
+// cli/convert/`), not re-derived from Nop xdef machinery.
+import {
+}

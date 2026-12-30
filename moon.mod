@@ -27,6 +27,8 @@ import {
   "entropy-cloud/nop-config@0.1.0",
   "entropy-cloud/nop-rule@0.1.0",
   "entropy-cloud/nop-serialization@0.1.0",
+  "entropy-cloud/nop-record@0.1.0",
+  "entropy-cloud/nop-datav@0.1.0",
   "entropy-cloud/nop-xpl@0.1.0",
   "entropy-cloud/nop-eql@0.1.0",
   "entropy-cloud/nop-graphql-schema@0.1.0",

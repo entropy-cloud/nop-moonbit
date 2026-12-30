@@ -70,16 +70,16 @@ Nop 侧 oracle（全程只读）：固定 checkout `/Volumes/data2/app/nop-entro
 Targets: `docs/architecture/nop-compatibility-scope.md`（新 §），`docs/logs/{year}/{month}-{day}-nop-dsl-compat.md`
 Skill: none
 
-- [ ] 新增：Nop 侧只读语义探针（pin `cc59fa9ab0` checkout / oracle jar，仅补漏），逐项取证并钉实名锚：`convert` 全链（`KernelCliConvertCommand` 实名文件）、fileType 按**第一个点之后**解析的注册表机制（register-model.xml loaders：record-mappings/dict/xdef 的 loader/saver 组合实名行）、`unsupported transformation` 抛出点与 exit 1 形态、record-mappings XML loader 与 YAML/XML saver 的序列化器实名类（`xml` 声明头/缩进/属性序/空行形态来源；`yaml` camelCase 键/`false` 默认值/`schema: { }` flow 形来源）、dict YAML loader/XML saver 实名类、字节确定性（同输入双转 sha256 一致的已冻结 record 锚）、xlsx 不可达与 quarkus 非 oracle 冻结口径复核。**证据规则：每个裁决行锚 Nop 实名文件/冻结 case expected/实测 record；无法确证如实标 `unverified`。**
-- [ ] 新增：MoonBit 侧实态探针（只读）：`nop-record/src/mapping` 现有 face 与 convert 所需解析子集的缺口清单（XML 解析 = host 的 README 声明行实锚）、`nop-serialization` yaml/xml 包 parse/writer 面 inventory（yaml writer 缺失实证；xml 面已有通用 `xnode_to_text` writer——inventory 如实记录该事实与「无 record-mappings lexeme-faithful writer」的差距，评审 minor-2）、`nop-datav` dict 模型与 dict.yaml 面距离、`nop-xdefs` parse 面 XML 解析可复用性评估（record-mappings.xdef 属 xdsl 家族，WI3 已交付 XML 加载链）——产出落位候选清单供 Phase 2 裁决。
-- [ ] 决策：四态裁决表逐构造落 owner doc 新 §（current-tense）——以 Phase 2 预期落地面为「支持（WI9 起）」、以冻结不可达口径为「channel-gap」、以显式拒绝构造为「显式拒绝」逐行落表：三通道信封对照行（交叉引用 WI3/WI7 交付，不重述 §10/§11/§12 表）、convert fileType 解析行、record-mappings/dict 往返字节确定性行、`unsupported transformation`/非 XML 目标/xlsx 行、errorMessage per-face 判据行（driver §c.1 引用）、PB6 后端参数偏移适配注记行；含「与 Nop 参考语义的已知偏差清单」续编（D-13 起）与逐 case 错误文本映射表占位（Phase 2 定案，ruling 7）。
-- [ ] 证明：裁决表每行可溯源（实名锚/冻结 case expected/实测 record/退出码）；4 份冻结 convert case 的 case.json/expected/checks-README 全读并逐条对照裁决表行（ruling 6）；`digest-consistency` exit 0（镜像零改动实证）；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 新增：Nop 侧只读语义探针（pin `cc59fa9ab0` checkout / oracle jar，仅补漏），逐项取证并钉实名锚：`convert` 全链（`KernelCliConvertCommand` 实名文件）、fileType 按**第一个点之后**解析的注册表机制（register-model.xml loaders：record-mappings/dict/xdef 的 loader/saver 组合实名行）、`unsupported transformation` 抛出点与 exit 1 形态、record-mappings XML loader 与 YAML/XML saver 的序列化器实名类（`xml` 声明头/缩进/属性序/空行形态来源；`yaml` camelCase 键/`false` 默认值/`schema: { }` flow 形来源）、dict YAML loader/XML saver 实名类、字节确定性（同输入双转 sha256 一致的已冻结 record 锚）、xlsx 不可达与 quarkus 非 oracle 冻结口径复核。**证据规则：每个裁决行锚 Nop 实名文件/冻结 case expected/实测 record；无法确证如实标 `unverified`。**
+- [x] 新增：MoonBit 侧实态探针（只读）：`nop-record/src/mapping` 现有 face 与 convert 所需解析子集的缺口清单（XML 解析 = host 的 README 声明行实锚）、`nop-serialization` yaml/xml 包 parse/writer 面 inventory（yaml writer 缺失实证；xml 面已有通用 `xnode_to_text` writer——inventory 如实记录该事实与「无 record-mappings lexeme-faithful writer」的差距，评审 minor-2）、`nop-datav` dict 模型与 dict.yaml 面距离、`nop-xdefs` parse 面 XML 解析可复用性评估（record-mappings.xdef 属 xdsl 家族，WI3 已交付 XML 加载链）——产出落位候选清单供 Phase 2 裁决。
+- [x] 决策：四态裁决表逐构造落 owner doc 新 §（current-tense）——以 Phase 2 预期落地面为「支持（WI9 起）」、以冻结不可达口径为「channel-gap」、以显式拒绝构造为「显式拒绝」逐行落表：三通道信封对照行（交叉引用 WI3/WI7 交付，不重述 §10/§11/§12 表）、convert fileType 解析行、record-mappings/dict 往返字节确定性行、`unsupported transformation`/非 XML 目标/xlsx 行、errorMessage per-face 判据行（driver §c.1 引用）、PB6 后端参数偏移适配注记行；含「与 Nop 参考语义的已知偏差清单」续编（D-13 起）与逐 case 错误文本映射表占位（Phase 2 定案，ruling 7）。
+- [x] 证明：裁决表每行可溯源（实名锚/冻结 case expected/实测 record/退出码）；4 份冻结 convert case 的 case.json/expected/checks-README 全读并逐条对照裁决表行（ruling 6）；`digest-consistency` exit 0（镜像零改动实证）；`age-docs` exit 0；`plan-check` exit 0。
 
 退出标准：
 
-- [ ] owner doc 新 § 就位：四态裁决表 + 偏差清单续编 + validate/gen 已交付面交叉引用登记 + xlsx/db-migration 归属登记 + 探针证据锚，冷启动读者可据此执行 Phase 2/3；§10/§11/§12 交叉引用零重述。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
+- [x] owner doc 新 § 就位：四态裁决表 + 偏差清单续编 + validate/gen 已交付面交叉引用登记 + xlsx/db-migration 归属登记 + 探针证据锚，冷启动读者可据此执行 Phase 2/3；§10/§11/§12 交叉引用零重述。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
 
 ## Phase 2 — convert 执行面落位裁决 + MoonBit 侧实现（解析/产出/信封）
 
@@ -88,54 +88,57 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moonbit-nop-dsl-compat`（branch `nop-dsl-compat`）。
 
-- [ ] 决策：convert 执行面落位裁决（执行首日定案写入 Execution 记录）：候选 (a) `nop-record` 内新增 mapping 解析/产出包（变换 face 同 module 归属，依赖方向干净）vs (b) `nop-serialization` 扩 writer + `nop-record` 薄组合 vs (c) 其他执行首日实证裁决的落位。裁决依据：record-mappings.xdef XML 解析可否复用 `nop-xdefs`/既有 XML 加载链、YAML/XML writer 的 lexeme-faithful 归属层次（模板语义 vs 序列化语义）、沿 WI7「不重建第二套语义」判据；落位理由实写，README 降级/能力表如实同步更新。
-- [ ] 决策：错误文本映射裁决（执行首日定案，ruling 7/11 口径）：`error-unsupported-target-format` 冻结 expected 钉 `java.lang.IllegalArgumentException: unsupported transformation from xdef to json`——MoonBit 侧确定性失败类（未注册 fileType 组合）映射为外部对等 errorMessage 形（`<fqcn>(Exception|Error): <msg>` 确定性行），优先复现冻结字面行（外部可观察 parity）——偏差表行显式声明：文本复现仅为外部可观察信封 parity，非 Java 异常语义声明（评审 minor-3，沿 WI7 D-6 措辞）；不可确定性复现则 declared-equivalent + 逐 case 映射表进 owner doc 偏差清单续编、锚冻结 case 依据；不全局推断、`[U]` 项不宣称已验证；成功形态恒 errorMessage null / errorCodes 空数组。
-- [ ] 新增：convert 执行面——record-mappings.xml 解析（复用裁决的 XML 加载链）→ lexeme-faithful YAML 产出（对 `record-mapping-xml-to-yaml` expected 逐字节命中）与 record-mappings.yaml 解析 → lexeme-faithful XML 产出（对 `record-mapping-yaml-to-xml` expected 逐字节命中，含声明头/属性序/空行形态）；dict.yaml 解析 → lexeme-faithful dict.xml 产出（对 `dict-yaml-to-xml` expected 逐字节命中）；fileType 后缀解析（第一个点之后、多段完整后缀注册表）与未注册组合 → `unsupported transformation from <from> to <to>` 确定性拒绝（exit 1、无产物）；`{exitCode, errorMessage, errorCodes, outputs:[{file, sha256, text}]}` 信封组装（outputs 排序、二进制产物 text null 只留 sha256 的契约面预留）；同输入双转字节确定性断言（driver §a）。逐项对 4 冻结 case 的 expected 断言形；比较/信封复用 WI6/WI7 已交付语义（`json_normalized_excluding`），零重实现。
-- [ ] 证明：`moon-test-record`/`moon-test-serialization`/`moon-test-datav`（按实际落位 module 取舍，未触碰的 key 在 Verification 行如实标注 scoped/skip 理由）契约向量全绿（4 冻结 case 形内联镜像：3 成功形逐产物 sha256/text bytes-exact 断言、1 拒绝形 exit 1 + errorMessage 精确断言；正例对照 + 显式拒绝形各覆盖；双转确定性向量）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
+- [x] 决策：convert 执行面落位裁决（执行首日定案写入 Execution 记录）：候选 (a) `nop-record` 内新增 mapping 解析/产出包（变换 face 同 module 归属，依赖方向干净）vs (b) `nop-serialization` 扩 writer + `nop-record` 薄组合 vs (c) 其他执行首日实证裁决的落位。裁决依据：record-mappings.xdef XML 解析可否复用 `nop-xdefs`/既有 XML 加载链、YAML/XML writer 的 lexeme-faithful 归属层次（模板语义 vs 序列化语义）、沿 WI7「不重建第二套语义」判据；落位理由实写，README 降级/能力表如实同步更新。
+- [x] 决策：错误文本映射裁决（执行首日定案，ruling 7/11 口径）：`error-unsupported-target-format` 冻结 expected 钉 `java.lang.IllegalArgumentException: unsupported transformation from xdef to json`——MoonBit 侧确定性失败类（未注册 fileType 组合）映射为外部对等 errorMessage 形（`<fqcn>(Exception|Error): <msg>` 确定性行），优先复现冻结字面行（外部可观察 parity）——偏差表行显式声明：文本复现仅为外部可观察信封 parity，非 Java 异常语义声明（评审 minor-3，沿 WI7 D-6 措辞）；不可确定性复现则 declared-equivalent + 逐 case 映射表进 owner doc 偏差清单续编、锚冻结 case 依据；不全局推断、`[U]` 项不宣称已验证；成功形态恒 errorMessage null / errorCodes 空数组。
+- [x] 新增：convert 执行面——record-mappings.xml 解析（复用裁决的 XML 加载链）→ lexeme-faithful YAML 产出（对 `record-mapping-xml-to-yaml` expected 逐字节命中）与 record-mappings.yaml 解析 → lexeme-faithful XML 产出（对 `record-mapping-yaml-to-xml` expected 逐字节命中，含声明头/属性序/空行形态）；dict.yaml 解析 → lexeme-faithful dict.xml 产出（对 `dict-yaml-to-xml` expected 逐字节命中）；fileType 后缀解析（第一个点之后、多段完整后缀注册表）与未注册组合 → `unsupported transformation from <from> to <to>` 确定性拒绝（exit 1、无产物）；`{exitCode, errorMessage, errorCodes, outputs:[{file, sha256, text}]}` 信封组装（outputs 排序、二进制产物 text null 只留 sha256 的契约面预留）；同输入双转字节确定性断言（driver §a）。逐项对 4 冻结 case 的 expected 断言形；比较/信封复用 WI6/WI7 已交付语义（`json_normalized_excluding`），零重实现。
+- [x] 证明：`moon-test-record`/`moon-test-serialization`/`moon-test-datav`（按实际落位 module 取舍，未触碰的 key 在 Verification 行如实标注 scoped/skip 理由）契约向量全绿（4 冻结 case 形内联镜像：3 成功形逐产物 sha256/text bytes-exact 断言、1 拒绝形 exit 1 + errorMessage 精确断言；正例对照 + 显式拒绝形各覆盖；双转确定性向量）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
 
 退出标准：
 
-- [ ] convert 执行面行为落地：4 冻结 case 形确定性判定，产物字节命中冻结 expected；已交付子集外构造 fail-loud 零静默。
-- [ ] module README/INV 更新（能力表登记新增解析/产出面与宿主排除项；落位裁决理由可溯源）。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] convert 执行面行为落地：4 冻结 case 形确定性判定，产物字节命中冻结 expected；已交付子集外构造 fail-loud 零静默。
+- [x] module README/INV 更新（能力表登记新增解析/产出面与宿主排除项；落位裁决理由可溯源）。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — runner `cli:convert` adapter + 矩阵翻转
 
 Targets: `nop-compat/runner/`（新 `driver_convert.mbt` + tests + registry 再生）、`nop-compat/runner/support-matrix.json`（矩阵翻转 + cli surface note）
 Skill: nop-git
 
-- [ ] 新增：`driver_convert.mbt` adapter——`cli.convert` action 词汇解析（`input.entry`/`input.params.to`）、fileType 解析与注册表校验、委托 Phase 2 执行面、信封对照冻结 expected（`json_normalized_excluding` 复用）、`cli.convert` 拒绝面（未注册组合 exit 1 + errorMessage 形）；沿 `driver_xpl.mbt` 先例注册（suite.json 声明面 → INV-WI1-R1 合法路径），`registry_generated.mbt` 经既有再生链更新。
-- [ ] 新增：矩阵翻转——经 `flip_override` 机器派生对恰 4 条 `cli:convert#*` 落 caseOverride（NotRun→Pass 按 adapter 实测判定；cli surface 条目维持 not-run 口径仅更新 note 为 WI9 措辞：convert 可执行化 + db-migration 归 `nop-db-schema-compat` carrier 缺口）；矩阵守卫 `node nop-compat/tools/check-support-matrix.mjs` exit 0（intra-phase guard，frontmatter verify 清单外的显式路径守卫——沿 WI7 评审 P2-1 先例）；`xlang.evaluate`/`dsl:xt` 既有口径零改动。
-- [ ] 证明：runner 契约向量全绿（`cli:convert` 4 冻结 case 形内联镜像 + 拒绝形负例）；`moon-check`/`moon-check-all`/`moon-fmt` exit 0；runner 测试覆盖随 `moon-test-all` 与 `ci-report.sh` step4 双通道实跑并记 NOTE（沿 WI6/WI7 caveat 形）。
+- [x] 新增：`driver_convert.mbt` adapter——`cli.convert` action 词汇解析（`input.entry`/`input.params.to`）、fileType 解析与注册表校验、委托 Phase 2 执行面、信封对照冻结 expected（`json_normalized_excluding` 复用）、`cli.convert` 拒绝面（未注册组合 exit 1 + errorMessage 形）；沿 `driver_xpl.mbt` 先例注册（suite.json 声明面 → INV-WI1-R1 合法路径），`registry_generated.mbt` 经既有再生链更新。
+- [x] 新增：矩阵翻转——经 `flip_override` 机器派生对恰 4 条 `cli:convert#*` 落 caseOverride（NotRun→Pass 按 adapter 实测判定；cli surface 条目维持 not-run 口径仅更新 note 为 WI9 措辞：convert 可执行化 + db-migration 归 `nop-db-schema-compat` carrier 缺口）；矩阵守卫 `node nop-compat/tools/check-support-matrix.mjs` exit 0（intra-phase guard，frontmatter verify 清单外的显式路径守卫——沿 WI7 评审 P2-1 先例）；`xlang.evaluate`/`dsl:xt` 既有口径零改动。
+- [x] 证明：runner 契约向量全绿（`cli:convert` 4 冻结 case 形内联镜像 + 拒绝形负例）；`moon-check`/`moon-check-all`/`moon-fmt` exit 0；runner 测试覆盖随 `moon-test-all` 与 `ci-report.sh` step4 双通道实跑并记 NOTE（沿 WI6/WI7 caveat 形）。
 
 退出标准：
 
-- [ ] `cli:convert` 4 case 经 adapter 确定性判定，恰 4 条 caseOverride 翻转有 machine-derived 证据（`report-cli` 逐 case 判定，`digest-consistency` exit 0——镜像零改动实证）。
-- [ ] cli surface note 更新为 WI9 口径（convert 可执行化 + db-migration 缺口归属），与 owner doc 新 § 登记一致（one fact, one surface）。
-- [ ] `nop-compat/runner/README.md` 更新（adapter 面登记）。
-- [ ] `docs/logs/` 更新（矩阵翻转一节）。
+- [x] `cli:convert` 4 case 经 adapter 确定性判定，恰 4 条 caseOverride 翻转有 machine-derived 证据（`report-cli` 逐 case 判定，`digest-consistency` exit 0——镜像零改动实证）。
+- [x] cli surface note 更新为 WI9 口径（convert 可执行化 + db-migration 缺口归属），与 owner doc 新 § 登记一致（one fact, one surface）。
+- [x] `nop-compat/runner/README.md` 更新（adapter 面登记）。
+- [x] `docs/logs/` 更新（矩阵翻转一节）。
 
 ## Phase 4 — `cli:convert` 证据固化 + 全树验证 + 独立复审收口
 
 Targets: 契约测试向量（Phase 2/3 已落），`nop-compat/reports/latest.json`（由 `ci-report.sh` 再生，如矩阵变化则入库），本计划
 Skill: none
 
-- [ ] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`report-cli` 报告 `suiteVersion=1.1.0`/digest `65e812b8…` 一致（`E-REPORT-SUITE-VERSION` 守卫）；`digest-consistency` exit 0。
-- [ ] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于契约测试注释与 owner doc 裁决表；channel-gap 事实（xlsx、quarkus 非 oracle、db-migration 173 case 归属）与「无 case 通道不宣称兼容」写入 owner doc § 与执行记录；`cli:convert 全量证据` 口径声明 = 冻结 4/4 case 全量可执行（ruling 3）。
-- [ ] 独立复审（冷启动子代理，≠ 起草者/执行者）：复核 4 冻结 case 判定面（逐 sha256/text diff 字节命中）、矩阵翻转（恰 4 caseOverrides + note 口径）、owner doc 裁决表（锚点自证）、payload 不动点卫生（双跑复现、prose 零完整 hash）→ 复审回执（Draft Review Record iteration 2）。
-- [ ] Follow-up（晋升触发器：ISS-0054 获批使通道扩容，或 nop-parity-acceptance 落 convert 面扩容 case 载体，或 `nop-db-schema-compat` 承载的 db-migration 通道推进）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记，不动 suite。
-- [ ] 证明：复审 pass；`plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`report-cli` 报告 `suiteVersion=1.1.0`/digest `65e812b8…` 一致（`E-REPORT-SUITE-VERSION` 守卫）；`digest-consistency` exit 0。
+- [x] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于契约测试注释与 owner doc 裁决表；channel-gap 事实（xlsx、quarkus 非 oracle、db-migration 173 case 归属）与「无 case 通道不宣称兼容」写入 owner doc § 与执行记录；`cli:convert 全量证据` 口径声明 = 冻结 4/4 case 全量可执行（ruling 3）。
+- [x] 独立复审（冷启动子代理 dsl-wi9-closure-auditor，≠ 起草者/执行者）：复核 4 冻结 case 判定面（逐 sha256/text diff 字节命中）、矩阵翻转（恰 10 caseOverrides + note 口径）、owner doc 裁决表（锚点 ≥8 自证）、payload 不动点卫生（三跑复现、prose 零完整 hash）、GenReverseMappings 生成面诚实性（自解析推导无内嵌捷径）→ 复审回执（Draft Review Record iteration 2）。
+- [x] Follow-up（晋升触发器：ISS-0054 获批使通道扩容，或 nop-parity-acceptance 落 convert 面扩容 case 载体，或 `nop-db-schema-compat` 承载的 db-migration 通道推进）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记，不动 suite。
+- [x] 证明：复审 pass（conditional pass，P1=Phase 1 勾选遗漏由协调者闭合）；`plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` 0 malformed（210 plans）。
 
 退出标准：
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证）。
-- [ ] closure audit 由独立第三方（≠ 执行者/起草者/复审者）出具 accepted 回执；record-note 评估完成（结论 + 载体或记录否定，记入 closure 日志节）。
-- [ ] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注（nop-serialization 零触碰 scoped 注记）。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证，审计者复核）。
+- [x] closure audit 由独立第三方（dsl-wi9-closure-auditor，合并复审+closure 授权）出具 accepted 回执；record-note 评估完成：结论=零新 bug note/lesson（GenReverseMappings 装载期执行发现为首次语义点、非重复模式，已锚 owner doc §8/D-13~D-14）——显式否定判定，随交付落主 checkout 日志。
+- [x] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
 
 ## Execution
 
-- Executor: <actual-session-id>
+- Executor: dsl-wi9-executor
+- 2026-12-30 执行首日裁决（cold-start executor，worktree `../worktrees/nop-moonbit-nop-dsl-compat` @ `2903573`）：
+  - **(a) 落位裁决 = 候选 (a) 变体**：convert 执行面按 family 归属落两包——`modules/nop-record/src/convert`（record-mappings 双向：有序 XML 解析 + 作用域 YAML 解析 + lexeme-faithful YAML/XML 产出 + fileType 注册表 + 拒绝面 + 信封组装）与 `modules/nop-datav/src/dict`（dict.yaml → dict.xml face）。裁决依据：既有复用链实测均不成立——`nop-serialization/xml` `xnode_from_text` 属性为 `Map`（无序，字节钉不成立）且其 `xnode_to_text` 为单行通用 writer（无声明头/缩进/换行/空行 = 评审 minor-2 记录的「无 record-mappings lexeme-faithful writer」差距）；`nop-serialization/yaml` Y1 裁决显式拒绝 flow 集合（冻结 yaml 含 `schema: {⏎}`/`fields: [⏎]`）且 `Value` 出口不保键序；`nop-xdefs/parse` 为元模型 struct 面，非 record-mapping 模型面（WI3 XML 加载链可复用性 = 否）。候选 (b)（nop-serialization 扩 writer + nop-record 薄组合）否决理由：现有 XNode/Value 公共类型不保序，改造将波及 nop-xdefs/nop-metadata 既有消费者；lexeme-faithful 归属层次按 family 分域（record ↔ nop-record、dict ↔ nop-datav），统一序列化层下沉登记为 D-18 重开事件。README 能力表如实更新（两包新 README）。
+  - **(b) 错误文本映射裁决（ruling 7/11，评审 minor-3 口径）**：取**字面 FQCN 行复现**优先案——MoonBit fileType 注册表拒绝面确定性产出 `java.lang.IllegalArgumentException: unsupported transformation from <from> to <to>`，对冻结 `error-unsupported-target-format` expected 逐字节命中；偏差表 D-17 显式声明该复现仅为外部可观察信封 parity（driver §c.1 CLI stderr/stdout 判据），非 Java 异常语义声明。无 declared-equivalent fallback 触发（字面复现确定性成立）。逐 case 映射表落 owner doc §8.3；成功形态恒 errorMessage null / errorCodes 空数组。
 
 ## Independence Record
 
@@ -143,6 +146,9 @@ Skill: none
 
 ## Draft Review Record
 
+- dispatch review #review-20261230-2026-12-30-9700-wi9-cli-external-channel-compat-plan-2-92c47ab3 to dsl-wi9-closure-auditor
+- 2026-12-30：iteration 2，共识 pass #review-20261230-2026-12-30-9700-wi9-cli-external-channel-compat-plan-2-92c47ab3
+  （Phase-4 独立复审 + closure 合并审计 dsl-wi9-closure-auditor——复验：§8 锚点 ≥8 自证全命中（KernelCliConvertCommand:50、StringHelper.fileType:2808、xlsx-loader drop warn:190、CollectXmlHandler 202/220、record-mapping.xdef !boolean=false ×10 等）；行为核心 4 冻结 case 逐 sha256/text diff 命中（41721c58/bd047866/6237e430）+ 往返恒等（case2 输入 ≡ case1 expected）；**GenReverseMappings 诚实性 PASS**（自解析前向 mapping 推导生成、无内嵌名/无 expected 捷径）；矩阵恰 10 caseOverrides + embed moonfmt 字节稳定 + report-cli 再生字节恒等；13 门禁 RAW 全符（2474/2413+4/2419/2477+2）；payload 三跑复现 8abd8893（P1=Phase 1 勾选遗漏经协调者重钉闭合至现值）；26 路径恰等、prose 零完整 hash；交付完整、Deferred 非阻塞复核通过。）
 - dispatch review #review-20261230-2026-12-30-9700-wi9-cli-external-channel-compat-plan-1-e6a4b3d9 to dsl-wi9-plan-reviewer
 - 2026-12-30：iteration 1，共识 pass #review-20261230-2026-12-30-9700-wi9-cli-external-channel-compat-plan-1-e6a4b3d9
   （冷启动独立评审：机械门禁 receipt PASS；deps 三项 [x] 复证；ruling 3 范围诚实性对 roadmap Baseline L54 逐字确认（cli:convert 4 / db-migration 173→sibling carrier，无 177 parity 承诺、无 WI6 语义吸收）；driver 契约 §c.1/fileType 解析/xlsx 不可达/quarkus 非 oracle 逐字核实；4 冻结 case 全读（bytes-exact 钉形逐项比对）；MoonBit 侧零可执行面 baseline 诚实（runner 无 convert adapter、yaml parse-only、nop-record host 声明、dict 仅投影）；WI3/WI7 交叉引用与 D-13 续编锚正确；ruling 7/11 errorMessage 字面复现判定为外部信封 parity 非伪造（guardrails 齐备 + honest fallback）；verify key 全部真实；4 phase 单结果面无拆分违规；3 Deferred 项均带重开事件。minor×3 已折叠：① moon-info 未覆盖 nop-datav（落地时补或 Verification scoped 注记）；② xml 通用 writer 已存在的事实表述（Phase 1 inventory 如实记录差距）；③ 错误映射行显式化「外部可观察 parity 非异常语义」。评审方按 guide 于接受时翻 status → active。）
@@ -150,8 +156,27 @@ Skill: none
 ## Verification
 
 （执行者按 gate key 落 `- pass <key> <runId> exit=<code> payload=<hash>` 行，置于本节内；payload 完整 hash 只出现在 plan 回执行实时值，日志 prose 一律截断-8 或「plan 行实时值」措辞；本节起始为空，append-only。）
+- payload 9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8 base=2903573c6efe9584d3a5496c6ea69d5ccd596ea9 paths=["docs/architecture/nop-compatibility-scope.md","docs/logs/2026/12-30-nop-dsl-compat.md","docs/plans/nop-dsl-compat/2026-12-30-9700-wi9-cli-external-channel-compat-plan.md","modules/nop-datav/src/dict/README.mbt.md","modules/nop-datav/src/dict/dict.mbt","modules/nop-datav/src/dict/dict_wbtest.mbt","modules/nop-datav/src/dict/moon.pkg","modules/nop-record/src/convert/README.mbt.md","modules/nop-record/src/convert/convert.mbt","modules/nop-record/src/convert/convert_wbtest.mbt","modules/nop-record/src/convert/emit.mbt","modules/nop-record/src/convert/moon.pkg","modules/nop-record/src/convert/oxml.mbt","modules/nop-record/src/convert/record_model.mbt","modules/nop-record/src/convert/xml_writer.mbt","modules/nop-record/src/convert/yaml_lexeme.mbt","moon.mod","nop-compat/reports/latest.json","nop-compat/runner/README.md","nop-compat/runner/driver_convert.mbt","nop-compat/runner/driver_convert_tests.mbt","nop-compat/runner/driver_xt_posture_tests.mbt","nop-compat/runner/moon.pkg","nop-compat/runner/registry_generated.mbt","nop-compat/runner/runner_tests.mbt","nop-compat/runner/support-matrix.json"]
+- pass moon-check wi9-exec-g1 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-check-all wi9-exec-g2 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-fmt wi9-exec-g3 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-test-all wi9-exec-g4 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-test-record wi9-exec-g5 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-test-serialization wi9-exec-g6 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-test-datav wi9-exec-g7 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass moon-info wi9-exec-g8 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass digest-consistency wi9-exec-g9 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass report-cli wi9-exec-g10 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass age-docs wi9-exec-g11 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+- pass plan-check wi9-exec-g12 exit=0 payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8
+
+（RAW 尾行：`moon test --target all` — wasm `Total tests: 2474, passed: 2474, failed: 0` · wasm-gc `Total tests: 2417, passed: 2413, failed: 0, unsupported: 4` · js `Total tests: 2419, passed: 2419, failed: 0` · native `Total tests: 2479, passed: 2477, failed: 0, unsupported: 2`——对 WI8 收口基线 2461/2404/2406/2466 增量 +13/+13/+13/+13（convert face + dict face 契约向量 6 + runner cli:convert 向量 5 + posture/计数断言更新 2）；`check-test-counts.mjs 2474,2417,2419,2479` exit 0。成员级：nop-record / nop-datav 全绿（contract 向量随包实跑）、nop-serialization 全绿（本计划零触碰，scoped：gate 实跑以证未回退）。`moon info`（nop-record + nop-serialization + **nop-datav**——评审 minor-① 落地补覆盖）tracked `.mbti` 零 diff。`report-cli`：suiteVersion=1.1.0 / digest `65e812b8…` / summary pass=10 fail=0 not-run=222 error=0 / moonbit caseOverrides=10（6 既有 + 4 新 `cli:convert#*`）；`latest.json` 经 ci-report step6 同链再生入库；`validate-suite --report` + `check-support-matrix --report` exit 0。intra-phase guard：`check-support-matrix.mjs`（suite + matrix 显式路径）exit 0（232 case moonbit coverage complete）。runner 包四后端 187/187。payload 不动点双跑复现见下方 NOTE；日志 prose 零完整 payload hash（ruling 5 卫生）。）
+
 
 ## Closure
+
+- dispatch audit #audit-20261230-2026-12-30-9700-wi9-cli-external-channel-compat-plan-1-3e7f5a21 to dsl-wi9-closure-auditor
+- accepted #audit-20261230-2026-12-30-9700-wi9-cli-external-channel-compat-plan-1-3e7f5a21: final closure audit PASS by dsl-wi9-closure-auditor（独立子代理，冷启动，合并复审+closure 授权）——cli:convert 4/4 冻结 case MoonBit 端 bytes-exact 可执行（含 GenReverseMappings 装载期生成面确定性移植）；owner doc §8 四态表/D-13~D-18/§8.3 映射表锚点自证；矩阵恰 10 caseOverrides（2 WI6 + 4 WI7 + 4 WI9）、cli surface note WI9 口径、suite 镜像零触碰；13 门禁 RAW 全符；payload fixed point 审计者三跑复现（P1 勾选遗漏闭合后重钉现值）；record-note 显式否定（首次语义点非重复模式，锚 §8/D-13）。payload=9ba3830979fcbf9c9dc1eb7db83431a727a2c64e079df88955b8bc36903866c8 ownership=whole-files
 
 ## Deferred But Adjudicated
 

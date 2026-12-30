@@ -1,0 +1,9 @@
+// dict — cli convert face for the nop-datav dictionary model (WI9, plan
+// 2026-12-30-9700 first-day landing adjudication (a)-variant): the frozen
+// `cli:convert#dict-yaml-to-xml` family face, byte-pinned by the suite
+// expected (`nop-compat/suite/cases/cli/convert/dict-yaml-to-xml`).
+// Zero package import (precedent: src/model adjudication (g)); the scoped
+// YAML subset + XML emit are family-local (owner doc §8.2 D-18: unified
+// serialization layer sinking = registered reopening event).
+import {
+}

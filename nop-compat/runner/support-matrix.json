@@ -1,84 +1,100 @@
 {
-  "schema": "nop-compat-support-matrix/1",
-  "suiteVersion": "1.1.0",
-  "backends": {
-    "moonbit": {
-      "default": {
-        "status": "not-run",
-        "reason": "missing-capability",
-        "note": "no MoonBit adapter capability for this surface yet; the executor listed on the surface entry must land before the case can run (WI13 dispatch skeleton; capability lands in later roadmaps)"
-      },
-      "surfaces": {
-        "dsl": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
-        },
-        "graphql": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
-        },
-        "http": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
-        },
-        "rpc": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
-        },
-        "config": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "needs a Nop config bootstrap executor (config tree loading + introspection semantics); none exists yet"
-        },
-        "cli": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
-        },
-        "storage": {
-          "status": "not-run",
-          "reason": "missing-capability",
-          "note": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
-        }
-      },
-      "caseOverrides": {
-        "dsl:xlang#xrun-unknown-root-tag-cli-gap": {
-          "status": "pass",
-          "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
-        },
-        "dsl:xlang#xrun-unknown-tag-attr-cli-gap": {
-          "status": "pass",
-          "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
-        },
-        "dsl:xpl#render-text-loop": {
-          "status": "pass",
-          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
-        },
-        "dsl:xpl#render-xml-interp": {
-          "status": "pass",
-          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
-        },
-        "dsl:xpl#render-error-bad-template": {
-          "status": "pass",
-          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
-        },
-        "dsl:xpl#render-undefined-function": {
-          "status": "pass",
-          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
-        }
-      }
+ "schema": "nop-compat-support-matrix/1",
+ "suiteVersion": "1.1.0",
+ "backends": {
+  "moonbit": {
+   "default": {
+    "status": "not-run",
+    "reason": "missing-capability",
+    "note": "no MoonBit adapter capability for this surface yet; the executor listed on the surface entry must land before the case can run (WI13 dispatch skeleton; capability lands in later roadmaps)"
+   },
+   "surfaces": {
+    "dsl": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
     },
-    "recorder-nop": {
-      "default": {
-        "status": "pass",
-        "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass, re-pinned at Nop commit 820abc8e1334 by WI18 (committed baseline report nop-compat/reports/baseline-wi18.json, pins commit + suiteDigest + mtime; run executed with a RELATIVE --nop-dir, the WI17 F-1 fix proving caller-cwd independence; 31 deterministic load-fail shapes re-audited with ZERO drift — frozen oracles all hold, no re-record needed). Inventory nop-compat-inventory/1 at pin 820abc8e1334 (WI18 drift regen + WI17 F-2 yaml-config bucket split into amis-page/prompt/i18n/flux; xml-model mixed bucket deferred), 11168 items / orm 166 / 49 families; corpus digest bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999. WI21 delivery gate F5 regen (2026-12-27, mechanical): shared worktree drifted to Nop HEAD 74cb4db6c17f93c02c6016001fd26a62fda11585, inventory regenerated (counts unchanged: 11168 items / orm 166 / 49 families, EXPECTED_ORM_COUNT holds); inventory is digest-covered so the corpus digest resynced from 3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256 — recording evidence (baseline commit/digest/mtime) remains pinned at 820abc8e1334 WI25 delivery gate F5 regen (2026-12-28, mechanical): shared worktree drifted again to Nop HEAD 5b0e96ca2489a6df411fd9bd87d782e1d67149e2 (third occurrence, WI18/WI21/now), inventory regenerated at the new pin (upstream _tmp scenario-work cleanup: 11008 items / orm 162 / 49 families; all 4 removed orm.xml are transient _tmp/m9-scenario-b copies, real corpus unchanged; EXPECTED_ORM_COUNT re-pinned 166→162, disclosed); corpus digest resynced from df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3 — recording evidence (baseline commit/digest/mtime) remains pinned at 820abc8e1334"
-      },
-      "surfaces": {},
-      "caseOverrides": {}
+    "graphql": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "needs a Nop GraphQL platform-layer executor (biz-model schema projection + query engine); none exists yet"
+    },
+    "http": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "needs a Nop REST /r/ + /p/ service executor over an HTTP channel; none exists yet"
+    },
+    "rpc": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "needs a Nop JSON-RPC /px/ executor over an HTTP channel; none exists yet"
+    },
+    "config": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "needs a Nop config bootstrap executor (config tree loading + introspection semantics); none exists yet"
+    },
+    "cli": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
+    },
+    "storage": {
+     "status": "not-run",
+     "reason": "missing-capability",
+     "note": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
     }
+   },
+   "caseOverrides": {
+    "dsl:xlang#xrun-unknown-root-tag-cli-gap": {
+     "status": "pass",
+     "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
+    },
+    "dsl:xlang#xrun-unknown-tag-attr-cli-gap": {
+     "status": "pass",
+     "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
+    },
+    "dsl:xpl#render-text-loop": {
+     "status": "pass",
+     "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+    },
+    "dsl:xpl#render-xml-interp": {
+     "status": "pass",
+     "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+    },
+    "dsl:xpl#render-error-bad-template": {
+     "status": "pass",
+     "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+    },
+    "dsl:xpl#render-undefined-function": {
+     "status": "pass",
+     "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+    },
+    "cli:convert#record-mapping-xml-to-yaml": {
+     "status": "pass",
+     "note": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
+    },
+    "cli:convert#record-mapping-yaml-to-xml": {
+     "status": "pass",
+     "note": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
+    },
+    "cli:convert#dict-yaml-to-xml": {
+     "status": "pass",
+     "note": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
+    },
+    "cli:convert#error-unsupported-target-format": {
+     "status": "pass",
+     "note": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
+    }
+   }
+  },
+  "recorder-nop": {
+   "default": {
+    "status": "pass",
+    "note": "Nop reference baseline: nop-record-verify 220/220 active cases pass, re-pinned at Nop commit 820abc8e1334 by WI18 (committed baseline report nop-compat/reports/baseline-wi18.json, pins commit + suiteDigest + mtime; run executed with a RELATIVE --nop-dir, the WI17 F-1 fix proving caller-cwd independence; 31 deterministic load-fail shapes re-audited with ZERO drift — frozen oracles all hold, no re-record needed). Inventory nop-compat-inventory/1 at pin 820abc8e1334 (WI18 drift regen + WI17 F-2 yaml-config bucket split into amis-page/prompt/i18n/flux; xml-model mixed bucket deferred), 11168 items / orm 166 / 49 families; corpus digest bbd87ae8b111e5fc68de34d1dc7ef9eabc623e5d213f003d21172211e373f999. WI21 delivery gate F5 regen (2026-12-27, mechanical): shared worktree drifted to Nop HEAD 74cb4db6c17f93c02c6016001fd26a62fda11585, inventory regenerated (counts unchanged: 11168 items / orm 166 / 49 families, EXPECTED_ORM_COUNT holds); inventory is digest-covered so the corpus digest resynced from 3b07d3859ec37c7ecf85cab0f79c8e407e5721520454cd9e88df3140ae0f8256 — recording evidence (baseline commit/digest/mtime) remains pinned at 820abc8e1334 WI25 delivery gate F5 regen (2026-12-28, mechanical): shared worktree drifted again to Nop HEAD 5b0e96ca2489a6df411fd9bd87d782e1d67149e2 (third occurrence, WI18/WI21/now), inventory regenerated at the new pin (upstream _tmp scenario-work cleanup: 11008 items / orm 162 / 49 families; all 4 removed orm.xml are transient _tmp/m9-scenario-b copies, real corpus unchanged; EXPECTED_ORM_COUNT re-pinned 166→162, disclosed); corpus digest resynced from df0e242aca0fdd09eed65244036f1ae94707438df2cfe06e9d21e2762d9bd8a3 — recording evidence (baseline commit/digest/mtime) remains pinned at 820abc8e1334"
+   },
+   "surfaces": {},
+   "caseOverrides": {}
   }
+ }
 }

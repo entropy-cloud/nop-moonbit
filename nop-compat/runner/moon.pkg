@@ -10,6 +10,8 @@ import {
   "entropy-cloud/nop-rule/matrix" @rmx,
   "entropy-cloud/nop-rule/model" @rmodel,
   "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-record/convert" @recordconvert,
+  "entropy-cloud/nop-datav/dict" @datadict,
   "entropy-cloud/nop-xpl/exec" @xplexec,
   "entropy-cloud/nop-xpl/gen" @xplgen,
   "entropy-cloud/nop-xpl/parse",

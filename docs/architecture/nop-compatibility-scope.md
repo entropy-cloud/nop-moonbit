@@ -135,3 +135,41 @@ Nop 平台内置的 ORM 模型文件（固定 Nop 版本仓库中内置模块的
 5. 宣称**数据库层兼容**必须同时满足 §4.5：固定 Nop 版本的全部内置 ORM 文件及其引用内置模型资源全量纳入并支持，在每个声明支持的数据库方言上生成等价 schema/DDL/迁移并通过套件对应 cases；缺一不可，不能用少量自写/示例 ORM 模型替代。
 
 内部 module API、`XNode` 等内部对象模型与算法结构只需遵循本仓 MoonBit 架构、命名与代码质量规范，不参与 Nop 兼容性审计。
+
+## 8. CLI 外部通道兼容裁决表（WI9，cli:convert）
+
+> 范围：`nop-kernel-cli convert` 通道的外部可观察契约（套件 v1.1.0 冻结 driver 契约 `nop-compat/suite/drivers/cli/convert.md` + 冻结 case 族 `cases/cli/convert/`，恰 4 active case）。三通道信封对照行、validate/gen 通道行为交叉引用登记（零重述）：validate 信封 `{exitCode, files, summary}` = WI3 已交付（`nop-compat/suite/drivers/dsl/xdef.md` + runner dsl:xdef 执行路径）；gen 通道 `{exitCode, errorCodes, outputs}` = WI7 已交付（`nop-compat/suite/drivers/dsl/xpl.md` + `modules/nop-xpl/src/gen` + `driver_xpl.mbt`，owner 引用 §11，不重述其表）。`cli:db-migration`（173 case）与 gen-migration 通道归 `nop-db-schema-compat` WI3/WI13 carrier，不在本节声明范围。
+
+### 8.1 四态裁决表
+
+状态语义：**支持** = WI9 起 MoonBit 侧可执行且字节对齐；**显式拒绝** = Nop 确定性拒绝且 MoonBit 侧同形拒绝；**channel-gap** = 通道存在但 MoonBit 端无可执行面、如实登记不宣称；**Deferred** = 有实名重开事件，不在本计划交付。
+
+| 构造 | 状态 | 锚（实名/冻结/实测） | 说明 |
+| --- | --- | --- | --- |
+| 三通道信封对照（validate/gen/convert） | 支持（validate/gen = WI3/WI7 交叉引用；convert = WI9） | `nop-compat/suite/drivers/dsl/xdef.md` / `nop-compat/suite/drivers/dsl/xpl.md` §b / `nop-compat/suite/drivers/cli/convert.md` §b | convert 信封 `{exitCode, errorMessage, errorCodes, outputs:[{file, sha256, text}]}`，comparator `json-normalized`，outputs 按相对路径排序，二进制产物 `text` null 只留 `sha256`（契约面预留） |
+| convert fileType 解析（第一个点之后的完整多段后缀） | 支持（WI9 起） | Nop `StringHelper.fileType`（`nop-kernel/nop-commons/.../StringHelper.java`，第二段判别逻辑）[S]；`demo.record-mappings.xml` → `record-mappings.xml`、`out.yaml` → `yaml` 未注册（driver §a 冻结实测）[V] | 输入/输出两侧同名规则；`out.record-mappings.yaml` → `record-mappings.yaml` |
+| record-mappings 往返字节确定性（xml↔yaml，含 post-extends 生成面） | 支持（WI9 起） | 冻结 `cli:convert#record-mapping-xml-to-yaml` / `#record-mapping-yaml-to-xml` expected bytes-exact（sha256 `41721c58…` / `bd047866…`）[V]；同输入双转字节确定（driver §a WI12 实测）[V] | XML 侧形态：声明头 `<?xml version="1.0" encoding="UTF-8" ?>`、4 空格缩进、属性序保持、属性行超宽按 Nop `CollectXmlHandler`（`nop-core/.../handler/CollectXmlHandler.java`，`LINE_MAX=nop.core.xml.format.max-chars-per-line` 默认 120）换行、一级子元素间空行（`indentLevel==1` 分隔行）[S]；YAML 侧形态：camelCase 键、默认布尔值显式产出、`schema: {⏎ }` 空 flow 形、`fields: [⏎ ]` 空 list 形、`<_>…</_>` XML 值包裹 [V]；`x:post-extends` 的 `GenReverseMappings` 在加载期执行（record-mapping-gen.xlib [S]）：单向 `_to_` mapping 自动生成反向 mapping 并按源序追加于列表尾部（冻结 expected 尾部 Type2_to_Type1/Test_to_Item/Test_to_ItemPass/RevGenTestTarget_to_RevGenTestSource 逐字节钉 [V]）|
+| dict 往返（yaml→xml） | 支持（WI9 起，单向） | 冻结 `cli:convert#dict-yaml-to-xml` expected bytes-exact（sha256 `6237e430…`）[V]；`dict.register-model.xml`（`nop-kernel/nop-xlang/.../_vfs/nop/core/registry/`）[S] | dict label/locale/valueType + option 序列；空值属性（空 `description`）在 XML 产出中省略（`CollectXmlHandler` null-value skip）[S]；`x:schema`/`xmlns:x` 由 saver 注入 [V 冻结字节] |
+| `unsupported transformation`（无 loader/saver 组合） | 显式拒绝 | `KernelCliConvertCommand.java` 抛出点（`nop-kernel/nop-kernel-cli/src/main/java/io/nop/kernel/cli/commands/`，`if (fromLoader == null || toLoader == null) throw new IllegalArgumentException(...)`）[S]；冻结 `cli:convert#error-unsupported-target-format` expected：exit 1 + `java.lang.IllegalArgumentException: unsupported transformation from xdef to json` + 0 产物 [V] | exit 1、无产物、errorMessage 钉字面 FQCN 行（见 8.3） |
+| xdef → 非 xml 目标 | 显式拒绝（同上） | driver §a（kernel-cli xdef 仅有 DSL XML loader/saver）[S] | 属上一行的未注册组合实例 |
+| record-mappings.xlsx 交换面 | channel-gap | driver §a 冻结口径：kernel-cli 通道 xlsx loader 不可达；Nop 侧 `record-mappings.register-model.xml` 声明 xlsx-loader 但 `RegisterModelDiscovery.buildConfig`（`nop-kernel/nop-xlang/.../initialize/RegisterModelDiscovery.java`）在无 xlsx parser 时 `LOG.warn("nop.registry.ignore-xlsx-loader-since-no-xlsx-parser")` 不注册 [S]；quarkus `nop-cli` convert 失败 exit code 不可靠（driver §a）不作 oracle [S] | 不落 case、不实现、不伪装成 DSL 语义失败；Deferred 段登记重开事件 |
+| `cli:db-migration`（173 case）/ gen-migration | channel-gap（carrier 归属） | 本仓 roadmap Cross-Cutting + `nop-db-schema-compat` WI3/WI13；driver `nop-compat/suite/drivers/cli/db-migration.md` | 仅登记归属，不实现不翻转 |
+| errorMessage per-face 判据 | 支持（判据引用） | driver §c.1（WI16 F-6）：钉 `errorMessage` 当且仅当错误文本经被测进程外部输出通道（CLI stderr/stdout、HTTP 信封字段）原样可观察且逐案在 checks/README 声明；db-migration face 排除 `errorMessage` | convert face 可钉；本节全部 error 断言沿此判据 |
+| PB6 后端参数偏移适配注记 | 支持（注记） | §2 判据 4（PB6/ISS-0023）：MoonBit 侧 CLI 兼容面的参数解析必须归一化 `@env.args()` 后端偏移 | 本计划 convert face 为纯函数执行面（runner 以 `input.entry`/`input.params.to` 词汇注入，无独立 CLI 进程）；若后续以独立 CLI 进程承载 convert，PB6 归一化为该 CLI 的实现约束 |
+
+### 8.2 与 Nop 参考语义的已知偏差清单（D-13 起续编）
+
+- **D-13**（record-mappings XML 解析 = 有序投影）：MoonBit convert face 自带有序 XML 解析（属性序/子序/CDATA 原样保留），不复用既有 `xnode_from_text`（`Map` 属性无序，字节钉不成立）；丢弃的词素 = 声明头、注释、`x:dump` 标记属性；`x:post-extends` 不透传但其 `GenReverseMappings` 转换器按 record-mapping-gen.xlib 逐字执行（单向 `_to_` mapping 反向生成：reverse_mapping_name、字段 name=from/from=name、flattenFrom/flattenTo 互换、mapping/itemMapping 反转、xlib attr 构造序、空 attrText 丢弃、schema/newItemExpr 拷贝、显式反向名跳过；生成 mapping 追加于列表尾部 [S xlib + V 冻结字节]）。锚：冻结 `record-mapping-yaml-to-xml` expected（无声明外词素）+ `record-mapping-xml-to-yaml` expected（YAML 侧无 `x:schema`/`x:dump` 键、尾部 4 生成 mapping）。
+- **D-14**（默认值语义 = per-family 常量表，双向不对称）：XML→YAML 方向 field/patternField 布尔族按序补全显式产出（field: virtual, mandatory, optional, ignoreWhenEmpty, flattenFrom, flattenTo, disableFromPropPath, disableToPropPath；patternField 前置 ignore；mapping 级 ignoreUnknownFields），列表子元素「源中有则产出（空列表 `[]` flow 形）、无则缺省」（EmptyItemMapping `<fields/>` ↔ `fields: [⏎ ]`；无 fields 子元素 ↔ 无键）——按冻结 expected 逐字节反推，不读 Nop xdef 元模型；YAML→XML 方向 saver 省略值等于 xdef 声明默认的属性（record-mapping.xdef `!boolean=false` 十项 + ignoreUnknownFields [S xdef 行]）。Nop 侧等价语义来自 xdef 驱动的 bean 装配（`DslModelHelper.dslNodeToJson` [S]）。风险：其他 model family 或上游 xdef 演进需逐 family 重钉（重录必须语义审核）。
+- **D-15**（根属性注入序）：YAML→XML 方向 `x:schema` 注入位置按 family 冻结字节：record-mappings 前置（`x:schema` → `xmlns:x`）、dict 后置（模型属性 → `x:schema` → `xmlns:x`）；泛化规则未探（单 family 单 case 承载）[U→V by frozen bytes]。
+- **D-16**（dict 单向）：`dict.xml → dict.yaml` 在 Nop 注册可达（`dict.register-model.xml` 双 loader），MoonBit face 仅实现冻结 case 覆盖的 `dict.yaml → dict.xml`；反向无冻结 oracle 不实现、不宣称。无 case 通道不宣称兼容。
+- **D-17**（字面错误行 = 外部可观察信封 parity，非 Java 异常语义）：`error-unsupported-target-format` 的 errorMessage 复现字面 `java.lang.IllegalArgumentException: unsupported transformation from xdef to json`，**仅为外部可观察信封 parity**（CLI stderr/stdout 原样可观察形态，driver §c.1 判据），不声明 MoonBit 侧存在等价 Java 异常语义/类层次（沿 WI7 D-6 措辞）；MoonBit 失败类为确定性 fileType 注册表拒绝。
+- **D-18**（parser/writer 为 family 作用域面）：record-mappings YAML 解析为作用域子集解析（block map/seq + plain/单引号标量 + 空 flow `{⏎}`/`[⏎]` 形 + `<_>` 原值），不复用 `nop-serialization/yaml`（其 Y1 裁决显式拒绝 flow 集合，且 `Value` 出口不保键序）；不复用 nop-xdefs parse（元模型 struct 面，非 record-mapping 模型面）。两 family（record-mappings/dict）writer 各自钉本 family 冻结字节；统一序列化层若未来下沉 `nop-serialization` 为另一计划（重开事件：套件扩容 convert case 载体）。
+
+### 8.3 逐 case 错误文本映射表（ruling 7/11 落位）
+
+| case | MoonBit 失败类 | errorMessage（外部可观察信封） | 判据/锚 |
+| --- | --- | --- | --- |
+| `cli:convert#error-unsupported-target-format` | fileType 注册表无 loader/saver 组合（确定性拒绝） | `java.lang.IllegalArgumentException: unsupported transformation from <from> to <to>`（字面 FQCN 行复现，`<from>=xdef`/`<to>=json` 时与冻结 expected 逐字节一致） | driver §c.1 convert face 可钉 [V 冻结 expected]；字面复现 = 信封 parity 非异常语义（D-17） |
+| 其余 `cli:convert` active case（3 成功形） | —（成功） | null + `errorCodes []` | 成功形态恒 errorMessage null [V 冻结 expected] |
+| （占位）套件扩容后的新失败形 case | 未登记 | 未登记 | 按 driver §c.1 逐案裁定，扩容 carrier 另立计划时续表 |

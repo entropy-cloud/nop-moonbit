@@ -7,7 +7,7 @@
 ///   file loader; xt.xdef validation-face integration = deferred) — never a
 ///   silent `flip_override` to pass (xt.md §d wording);
 /// - the flipped set stays exactly the 6 WI6/WI7 machine-derived
-///   caseOverrides (2 xlang reject + 4 xpl render);
+///   caseOverrides (2 xlang reject + 4 xpl render + 4 cli:convert, WI9);
 /// - the dsl surface note carries the WI8 gate wording (ISS-0054) and the
 ///   xpath no-independent-contract declaration.
 ///
@@ -63,21 +63,29 @@ test "xt frozen cases stay not-run missing-capability without flip" {
 }
 
 ///|
-/// The flipped set stays exactly the 6 WI6/WI7 machine-derived
-/// caseOverrides — WI8 lands zero new flips. [V]
-test "embedded matrix keeps exactly the six WI6/WI7 pass overrides" {
+/// The flipped set stays exactly the WI6/WI7/WI9 machine-derived
+/// caseOverrides (2 xlang reject + 4 xpl render + 4 cli:convert — WI8
+/// landed zero new flips; WI9 adds exactly the 4 cli:convert ids). [V]
+test "embedded matrix keeps exactly the ten WI6/WI7/WI9 pass overrides" {
   let matrix = wi8_posture_matrix()
   let overrides = match matrix.case_overrides.get("moonbit") {
     Some(o) => o
     None => abort("moonbit backend missing from embedded matrix")
   }
-  assert_eq(matrix.overridden_ids.length(), 6)
+  assert_eq(matrix.overridden_ids.length(), 10)
   assert_eq(overrides.contains("dsl:xlang#xrun-unknown-root-tag-cli-gap"), true)
   assert_eq(overrides.contains("dsl:xlang#xrun-unknown-tag-attr-cli-gap"), true)
   assert_eq(overrides.contains("dsl:xpl#render-text-loop"), true)
   assert_eq(overrides.contains("dsl:xpl#render-xml-interp"), true)
   assert_eq(overrides.contains("dsl:xpl#render-error-bad-template"), true)
   assert_eq(overrides.contains("dsl:xpl#render-undefined-function"), true)
+  assert_eq(overrides.contains("cli:convert#record-mapping-xml-to-yaml"), true)
+  assert_eq(overrides.contains("cli:convert#record-mapping-yaml-to-xml"), true)
+  assert_eq(overrides.contains("cli:convert#dict-yaml-to-xml"), true)
+  assert_eq(
+    overrides.contains("cli:convert#error-unsupported-target-format"),
+    true,
+  )
   for entry in overrides.values() {
     assert_eq(entry.status, Pass)
     assert_eq(entry.reason, None)

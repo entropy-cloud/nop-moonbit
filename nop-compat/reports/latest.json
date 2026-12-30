@@ -12,7 +12,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -25,7 +25,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -38,7 +38,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -51,7 +51,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -64,7 +64,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -77,7 +77,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -90,7 +90,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -103,7 +103,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -116,7 +116,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -493,53 +493,45 @@
     },
     {
       "id": "cli:convert#record-mapping-xml-to-yaml",
-      "status": "not-run",
-      "reason": "missing-capability",
+      "status": "pass",
       "steps": [
         {
           "id": "run",
-          "status": "not-run",
-          "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "status": "pass",
+          "detail": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
         }
       ]
     },
     {
       "id": "cli:convert#record-mapping-yaml-to-xml",
-      "status": "not-run",
-      "reason": "missing-capability",
+      "status": "pass",
       "steps": [
         {
           "id": "run",
-          "status": "not-run",
-          "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "status": "pass",
+          "detail": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
         }
       ]
     },
     {
       "id": "cli:convert#dict-yaml-to-xml",
-      "status": "not-run",
-      "reason": "missing-capability",
+      "status": "pass",
       "steps": [
         {
           "id": "run",
-          "status": "not-run",
-          "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "status": "pass",
+          "detail": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
         }
       ]
     },
     {
       "id": "cli:convert#error-unsupported-target-format",
-      "status": "not-run",
-      "reason": "missing-capability",
+      "status": "pass",
       "steps": [
         {
           "id": "run",
-          "status": "not-run",
-          "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "status": "pass",
+          "detail": "WI9: convert channel face landed (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; the 4 frozen cli:convert cases flip to executable via machine-derived caseOverrides); cli surface entry stays not-run — cli:db-migration (173 cases) belongs to the nop-db-schema-compat WI3/WI13 carrier gap; owner doc §8"
         }
       ]
     },
@@ -552,7 +544,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -630,7 +622,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -643,7 +635,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -656,7 +648,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -669,7 +661,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -682,7 +674,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -695,7 +687,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -708,7 +700,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -721,7 +713,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -734,7 +726,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -747,7 +739,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -760,7 +752,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -773,7 +765,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -786,7 +778,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -799,7 +791,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -812,7 +804,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -825,7 +817,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -838,7 +830,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -851,7 +843,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -864,7 +856,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -877,7 +869,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -890,7 +882,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -903,7 +895,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -916,7 +908,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -929,7 +921,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -942,7 +934,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -955,7 +947,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -968,7 +960,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -981,7 +973,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -994,7 +986,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1007,7 +999,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1020,7 +1012,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1033,7 +1025,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1046,7 +1038,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1059,7 +1051,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1072,7 +1064,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1085,7 +1077,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1098,7 +1090,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1111,7 +1103,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1124,7 +1116,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1137,7 +1129,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1150,7 +1142,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1163,7 +1155,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1176,7 +1168,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1189,7 +1181,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1202,7 +1194,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1215,7 +1207,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1228,7 +1220,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1241,7 +1233,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1254,7 +1246,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1267,7 +1259,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1280,7 +1272,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1293,7 +1285,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1306,7 +1298,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1319,7 +1311,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1332,7 +1324,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1345,7 +1337,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1358,7 +1350,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1371,7 +1363,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1384,7 +1376,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1397,7 +1389,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1410,7 +1402,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1423,7 +1415,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1436,7 +1428,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1449,7 +1441,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1462,7 +1454,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1475,7 +1467,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1488,7 +1480,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1501,7 +1493,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1514,7 +1506,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1527,7 +1519,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1540,7 +1532,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1553,7 +1545,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1566,7 +1558,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1579,7 +1571,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1592,7 +1584,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1605,7 +1597,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1618,7 +1610,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1631,7 +1623,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1644,7 +1636,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1657,7 +1649,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1670,7 +1662,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1683,7 +1675,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1696,7 +1688,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1709,7 +1701,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1722,7 +1714,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1735,7 +1727,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1748,7 +1740,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1761,7 +1753,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1774,7 +1766,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1787,7 +1779,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1800,7 +1792,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1813,7 +1805,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1826,7 +1818,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1839,7 +1831,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1852,7 +1844,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1865,7 +1857,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1878,7 +1870,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1891,7 +1883,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1904,7 +1896,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1917,7 +1909,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1930,7 +1922,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1943,7 +1935,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1956,7 +1948,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1969,7 +1961,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1982,7 +1974,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -1995,7 +1987,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2008,7 +2000,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2021,7 +2013,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2034,7 +2026,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2047,7 +2039,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2060,7 +2052,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2073,7 +2065,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2086,7 +2078,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2099,7 +2091,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2112,7 +2104,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2125,7 +2117,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2138,7 +2130,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2151,7 +2143,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2164,7 +2156,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2177,7 +2169,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2190,7 +2182,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2203,7 +2195,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2216,7 +2208,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2229,7 +2221,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2242,7 +2234,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2255,7 +2247,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2268,7 +2260,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2281,7 +2273,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2294,7 +2286,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2307,7 +2299,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2320,7 +2312,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2333,7 +2325,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2346,7 +2338,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2359,7 +2351,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2372,7 +2364,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2385,7 +2377,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2398,7 +2390,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2411,7 +2403,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2424,7 +2416,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2437,7 +2429,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2450,7 +2442,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2463,7 +2455,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2476,7 +2468,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2489,7 +2481,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2502,7 +2494,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2515,7 +2507,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2528,7 +2520,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2541,7 +2533,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2554,7 +2546,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2567,7 +2559,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2580,7 +2572,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2593,7 +2585,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2606,7 +2598,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2619,7 +2611,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2632,7 +2624,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2645,7 +2637,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2658,7 +2650,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2671,7 +2663,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2684,7 +2676,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2697,7 +2689,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2710,7 +2702,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2723,7 +2715,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2736,7 +2728,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2749,7 +2741,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2762,7 +2754,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2775,7 +2767,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2788,7 +2780,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2801,7 +2793,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2814,7 +2806,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2827,7 +2819,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2840,7 +2832,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2853,7 +2845,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a Nop cli executor (convert/db-migration over the pinned nop-cli jars); none exists yet"
+          "detail": "WI9: cli:convert 4 frozen cases are executable via the machine-derived caseOverrides (nop-compat/runner cli:convert adapter over the modules/nop-record/src/convert + modules/nop-datav/src/dict faces; owner doc §8); cli surface entry stays not-run(missing-capability) — cli:db-migration (173 cases) and gen-migration belong to the nop-db-schema-compat WI3/WI13 carrier gap; quarkus nop-cli is a non-oracle (driver cli/convert.md §a)"
         }
       ]
     },
@@ -2888,7 +2880,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2901,7 +2893,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2914,7 +2906,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2927,7 +2919,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2940,7 +2932,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2953,7 +2945,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2966,7 +2958,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -2990,7 +2982,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     },
@@ -3003,15 +2995,15 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "detail": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         }
       ]
     }
   ],
   "summary": {
-    "pass": 6,
+    "pass": 10,
     "fail": 0,
-    "not-run": 226,
+    "not-run": 222,
     "error": 0,
     "status": "not-run"
   },
@@ -3027,7 +3019,7 @@
         "cli": "not-run",
         "storage": "not-run"
       },
-      "caseOverrides": 6
+      "caseOverrides": 10
     },
     "recorder-nop": {
       "default": "pass",
