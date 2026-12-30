@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-orm-compat
 work-item: WI11
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -111,7 +111,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（执行前落 dispatch review 行 + 迭代共识回执；dispatch 精确文法；re-audit-until-pass。）
+- dispatch review #review-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-7a2c91e4 to morm11-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-7a2c91e4
+  （冷启动独立复审通过：F-1/F-2 双 findings 消费形制与路由逐项吻合；全部证据锚（roadmap WI6 行、WI6/WI7/WI8 计划 Deferred 环形 verbatim、nop-eql README L40 九族、三处计数漂移锚、cache_wbtest 13 重计实跑、ISS-0058 空位、15300 plan-id 唯一性）实查确认；裁定 (1)–(11) 完整落位（roadmap-face 勘误 executor 授权 + checkbox [x] 只读、append-only log 纪律、2658/2601/2603/2663 逐位零漂移验收）。可翻 active 派发 executor。）
 
 ## Verification
 
