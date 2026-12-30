@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI15
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -71,7 +71,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 Targets: `nop-compat/runner/`、`nop-compat/tools/`（生成器扩族）、`modules/nop-xpl`（只读消费）、本计划
 Skill: `nop-git`
 
-- [ ] Decision: xpl/xlib 加载口径钉死（`parse_model_text`/`parse_xlib_text` additive wbtest 消费，零生产代码改动）；xgen 经 `render_gen_dir` 模板目录面向量形态钉死（OQ1 预裁：render 产物对账）；xpl 求值 OUT 边界文字钉死。
+- [ ] Decision:（评审 O-2：src/gen 等路径写全路径）xpl/xlib 加载口径钉死（`parse_model_text`/`parse_xlib_text` additive wbtest 消费，零生产代码改动）；xgen 经 `render_gen_dir` 模板目录面向量形态钉死（OQ1 预裁：render 产物对账）；xpl 求值 OUT 边界文字钉死。
 - [ ] Add: xpl 190 / xlib 173 / xgen 282 逐文件加载向量（inventory sha256 钉定）+ 各族 `EXPECTED_*` fail-closed 守卫。
 - [ ] Proof: 三族全量测试绿 + 负例红路实测（四类各至少一次）；门禁四键 exit 0。
 
@@ -134,7 +134,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写。）
+- dispatch review #review-20261231-2026-12-31-12500-wi15-model-template-gen-script-families-plan-1-4b9c02aa to mwi15-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-12500-wi15-model-template-gen-script-families-plan-1-4b9c02aa
+  （冷启动独立评审逐项重推全 pass：12 verify 键全实核、check-inventory 排除与 WI14 交付态一致、§2.3 八族清单逐字一致、inventory 逐族自数 190/282/173/461/63/6/28/148=1351（src 679+build 672 逐行加总核符）、旧计数勘误锚按先例处理、处置表八行实读核符、真实加载面源码在案（.xrun not-allow-output 显式拒绝 [V]）、WI13 GAP 零行指向、两守卫审计者自跑 exit 0、镜像 pin 订正自证、反 slack 与范围诚实五处钉死。两处非阻塞观察供 executor 吸收：(O-1) Baseline main HEAD 为叙述面快照，Verification 复跑以收口期 main 实跑值为准；(O-2) src/gen 写全路径避免歧义。）
 
 ## Verification
 
