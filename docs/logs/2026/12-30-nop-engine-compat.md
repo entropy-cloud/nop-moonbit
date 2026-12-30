@@ -1,5 +1,17 @@
 # 2026-12-30 nop-engine-compat（并行 worktree 日志）
 
+- 2026-12-30 WI13 开放式审核 findings 自动修复（plan
+  `docs/plans/nop-engine-compat/2026-12-30-12300-wi13-open-audit-findings-fix-plan.md`，executor eng-wi13-fixer，worktree `../worktrees/nop-moonbit-engine-compat` branch `nop-engine-compat` @ d9080ad 起）：
+  - **Phase 1（F-1/F-2/F-3/F-4 外科修复）**：触碰面恰五文件（owner doc / module map / codec 夹具 / 本计划 / 本日志）；冻结面零触碰实证——docs/audits/ 与 docs/roadmaps/ `git diff` 空、`git status nop-compat/suite/` 零文件、`support-matrix.json` 零 diff、contract.mbt 及其余夹具文件零触碰。
+    - F-1 §9 显式拒绝行（owner doc :256）：LV 拒绝形改为 encode 侧限定（体长 > 0xFFFF，u16 位宽，锚 `scalar.mbt:146-153`）+ decode 实态（无 declared-length 面：wire len 原样接受、缓冲不足 → NoEnoughData 非 DecodeLengthTooLong，锚 `scalar.mbt:197-204`；上游 L37-40 declared-length 拒绝 = D-31 元模型收窄面之外）+ WI12 报告 F-1 勘误/探针 RAW 指针。
+    - F-1 夹具（codec_contract_fixtures_wbtest.mbt）：组头注释改诚实双面锚（encode 侧 0xFFFF / decode 侧静默接受+NoEnoughData，引 WI12 探针 RAW「PROBE RESULT: NoEnoughData (no declared-length face: wire len silently accepted)」）；既有 LV 测试体内追加 decode-side 真相断言（wire len=0x00FF + 3 体字节 → `NoEnoughData(255, 3)`，非 DecodeLengthTooLong）——**零新增 test**（`grep -c "^test "` 仍 7），零行为修改（断言追加）。
+    - F-2 权威面回写（owner doc :163/:186 + :165/:188）：pdf 22→21 main java、extract/parser 五件→四件、tabula 八件→七件，行尾勘误指针（WI15 closure 回执 + WI12 开放式审核 F-2）；commonmark 5→6 统一（@pin 亲验：pdf grep src/main = 21，extract/parser 4、tabula 7；markdown-ext 六文件点名自洽，429 行总量不变）。
+    - F-3 D-10（owner doc :151）：「Int64 投影」→「前导零修剪 + 长度 + 逐位数字差比较（pchar 闭面内非负数字段 BigInteger-exact，无 Int64 上界）」+ 锚 `part_name.mbt:446-478` compare_numeric_runs（声明对齐实现）。part_name.mbt :444-445 陈旧 doc comment 按 round-2 stay-out 裁定未触碰。
+    - F-4 计数快照口径：module map :195「src/report 45 测试（WI8 前 report_wbtest 33 + WI8 slice 夹具 12）」；owner doc :243「26 测试实态（codec_wbtest 19 + contract 夹具 7）」。同族 :205 行按 Non-Goal 未触碰。
+  - **WI12 报告 F-2 勘误（冻结审计 → erratum 通道 = 收口日志/计划）**：WI12 报告 stale 面清单误列 `support-matrix.json`「22 main java」——executor @ pin 逐字验证 grep = 0，format note 实含计数 27/74/57/38/9/31/10 均准确，矩阵**零编辑**（`check-support-matrix` 3 参门禁照常复跑 exit 0 证零触碰可过）；本日志 :36 WI15 条目既有「22 main java」陈旧表述按 append-only 不回改，由本勘误行指认。
+  - **record-note 评估**：四 findings 均为文档真相/计数口径修正 + 断言追加，非行为缺陷——bug note 不 warranted；「erratum 回写权威面」lesson 化由 WI12 报告 residual watchfulness 建议、本计划仅消费不另立（裁决留 coordinator 载体）——lesson 不 warranted（负面结论在案）。
+  - **Phase 2（十键门禁，runId exec-wi13-fix-1..10，moon 0.1.20261207）**：`moon check --deny-warn` / `--target all` / `moon fmt --check`（fmt 归一 try/catch 单行形后）全 exit 0；`moon test --target all` exit 0，RAW tails 与基线 d9080ad 逐位一致零漂移：wasm 2548/2548、wasm-gc 2491=2487+4、js 2493/2493、native 2553=2551+2（断言零新增 test 连带计数零漂移）；`check-test-counts 2548,2491,2493,2553` exit 0；`moon info` 零 tracked mbti diff；`check-digest-consistency` exit 0；`report-cli` regen 后 latest.json 字节恒等（registry_generated.mbt 零 diff）；age-docs 三检 exit 0；`check-log-order` exit 0；`plan-status --check` exit 0；payload 不动点 converge-then-commit 双跑复现（snapshot 双跑同值，64 字符逐条核验）。复审 dispatch 留 coordinator（本执行不勾选）。
+
 - 2026-12-30 WI9 MQTT 等协议字节面外部兼容（plan
   `docs/plans/nop-engine-compat/2026-12-30-11800-wi9-mqtt-protocol-byte-compat-plan.md`，executor eng-wi9-executor，worktree `../worktrees/nop-moonbit-engine-compat` branch `nop-engine-compat` @ 7f56282 起）：
   - **Phase 1（语义契约裁决）**：Nop 侧只读探针（pin `5b0e96ca2489` 亲验为 commit 且 `git merge-base --is-ancestor` 于 master HEAD `c1a06526`；migration checkout @ `cc59fa9ab0`；RAW 落 Nop 侧 gitignored `_tmp/wi9-probe/probe-raw.log`，replayable）：

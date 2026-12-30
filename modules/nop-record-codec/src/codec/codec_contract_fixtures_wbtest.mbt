@@ -278,7 +278,11 @@ test "codec-scalar [V] 闭域逐类型字节向量与往返 + 值域越界拒绝
 /// ── codec-field：FixedStr 不足补空格 / 超长显式失败 + LV 空体 / 超长拒绝
 /// （[V]；锚：AbstractFixedLengthAsciiCodec.java decode L47-54 / encode L56-61
 /// padBytes 补齐、LVFieldBinaryCodec.java decode L28-40 len<=0 → null /
-/// len>max → ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG L37-40 [S]）。
+/// len>max：LV「超长拒绝」向量 = encode 侧体长 > 0xFFFF（u16 位宽，
+/// scalar.mbt:146-153）；decode 侧无 declared-length 面（wire len 静默接受、
+/// 截断 → NoEnoughData，scalar.mbt:197-204；WI12 探针 RAW：wire len=0x00FF、
+/// 体 3 字节 → PROBE RESULT: NoEnoughData）——上游 LVFieldBinaryCodec L37-40
+/// 属 declared-length 构造，D-31 元模型收窄面之外 [S]）。
 test "codec-field [V] FixedStr pad/overflow-fail + LV empty/oversize-reject" {
   // FixedStr(5)："ab" → 61 62 20 20 20（不足补空格 0x20）；取回裁尾空格
   let w = ByteWriter::new()
@@ -332,6 +336,21 @@ test "codec-field [V] FixedStr pad/overflow-fail + LV empty/oversize-reject" {
     }),
     BErr(CodecError::DecodeLengthTooLong(0, 0x10000, 0xFFFF)),
   )
+  // F-1 decode-side 真相断言（WI12 开放式审核 F-1 勘误；探针 RAW
+  // /tmp/wi12-open-audit-probe/lv_audit_probe_wbtest.mbt：PROBE RESULT:
+  // NoEnoughData (no declared-length face: wire len silently accepted)）：
+  // wire len=0x00FF + 3 体字节 → NoEnoughData(255, 3)，非 DecodeLengthTooLong
+  // ——wire len 被静默接受（scalar.mbt:197-204 decode 分支仅 len==0/体读取
+  // 两形态；0xFFFF 检查仅在 encode 面 scalar.mbt:146-153）
+  let w7 = ByteWriter::new()
+  w7.write_u16be(0x00FF)
+  w7.write_bytes(fa_of([1, 2, 3]))
+  let r7 = ByteReader::new(w7.to_bytes())
+  let mut got : CodecError? = None
+  try decode_field(r7, TLVBytes) |> ignore catch {
+    e => got = Some(e)
+  }
+  assert_eq(got, Some(CodecError::NoEnoughData(0x00FF, 3)))
 }
 
 ///|

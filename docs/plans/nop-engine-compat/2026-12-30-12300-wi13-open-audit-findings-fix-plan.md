@@ -68,44 +68,45 @@ oracle 只读 checkout（全程只读）：`/Volumes/data2/app/nop-entropy-wt/no
 
 Targets: `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`（§6 D-10 行、§7 两段、§9 两处、§9 显式拒绝行）、`docs/architecture/nop-moonbit-module-map.md`（nop-report 行计数短语）、`modules/nop-record-codec/src/codec/codec_contract_fixtures_wbtest.mbt`（组头注释 + LV 测试体断言）、本计划 Execution/Verification 记录
 
-- [ ] Fix: F-1 §9 显式拒绝行——`:256` 行 LV 子句「`LV len > max（ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG）`」改为 encode 侧限定形（如「`LV encode 体长 > 0xFFFF（DecodeLengthTooLong，u16 位宽）`」）+ 行内补 decode 实态限定（「LV decode 无 declared-length 面：wire len 原样接受、缓冲不足 → NoEnoughData；上游 L37-40 declared-length 拒绝 = 元模型收窄面之外」）；行尾锚「`RecordErrors.java :71；LVFieldBinaryCodec L37-40`」同步校正（0xFFFF 检查锚 `scalar.mbt` encode 面）。
-- [ ] Fix: F-1 夹具组头注释——`codec_contract_fixtures_wbtest.mbt:278-281` 注释中「`len>max → ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG L37-40 [S]`」改为诚实双面锚：LV「超长拒绝」向量 = encode 侧体长 > 0xFFFF（u16 位宽）；decode 侧无 declared-length 面（wire len 静默接受、截断 → NoEnoughData），上游 L37-40 分支属 declared-length 构造、在 D-31 元模型收窄面之外。
-- [ ] Fix: F-1 decode-side 真相向量——既有测试 `codec-field [V] FixedStr pad/overflow-fail + LV empty/oversize-reject` 体内（LV roundtrip 向量之后）追加两段断言（**不新增 test**）：(a) 手工构造 wire len=0x00FF + 3 体字节 → `decode_field` 产出 NoEnoughData（非 DecodeLengthTooLong——wire len 被静默接受）；(b) 注释引用 WI12 探针 RAW 结论（`PROBE RESULT: NoEnoughData …`，`/tmp/wi12-open-audit-probe/lv_audit_probe_wbtest.mbt`）作可回放对读锚。
-- [ ] Fix: F-2 §7 探针段——`:163` 行「`pom.xml + 22 main java（… extract/parser 五件、tabula 八件 …）`」改「`pom.xml + 21 main java（… extract/parser 四件、tabula 七件 …）`」+ 行尾补勘误指针（「22→21/五→四/八→七勘误：WI15 closure 回执 + WI12 开放式审核 F-2」）。
-- [ ] Fix: F-2 §7 四态表 channel-gap 行——`:186` 行「`22 main java @pin`」→「`21 main java @pin`」。
-- [ ] Fix: F-2 commonmark 计数统一——`:165` 行「`命中 pom.xml + 5 main java`」→「`命中 pom.xml + 6 main java`」（与同句六文件点名及「6 main java 429 行总量」自洽）；`:188` 四态表行「`5 main java @pin`」→「`6 main java @pin`」。
-- [ ] Fix: F-3 D-10 行——`:151` 行偏差描述「`Int64 投影（超 Int64 数字段名落闭面之外）`」改为「`前导零修剪 + 长度 + 逐位数字差比较（pchar 闭面内非负数字段 BigInteger-exact，无 Int64 上界）`」；行尾锚补 `part_name.mbt` compare_numeric_runs 行锚。
-- [ ] Fix: F-4 计数口径——module map `:195` nop-report 行「`src/report 单包 33 测试`」→「`src/report 45 测试（WI8 前 report_wbtest 33 + WI8 slice 夹具 12）`」形；owner doc `:243` §9「`INV-C1~C6 + 19 测试实态`」→「`INV-C1~C6 + 26 测试实态（codec_wbtest 19 + contract 夹具 7）`」形。
-- [ ] Proof: erratum 核验——`git diff --stat docs/audits/ docs/roadmaps/` 为空、`git status nop-compat/suite` 零文件、`git diff` 涉及面 = owner doc 六处 + module map 一处 + 夹具注释/测试体一处 + 日志/计划记录面（`contract.mbt` 与其余夹具文件零触碰逐路径实证）。
+- [x] Fix: F-1 §9 显式拒绝行——`:256` 行 LV 子句「`LV len > max（ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG）`」改为 encode 侧限定形（如「`LV encode 体长 > 0xFFFF（DecodeLengthTooLong，u16 位宽）`」）+ 行内补 decode 实态限定（「LV decode 无 declared-length 面：wire len 原样接受、缓冲不足 → NoEnoughData；上游 L37-40 declared-length 拒绝 = 元模型收窄面之外」）；行尾锚「`RecordErrors.java :71；LVFieldBinaryCodec L37-40`」同步校正（0xFFFF 检查锚 `scalar.mbt` encode 面）。
+- [x] Fix: F-1 夹具组头注释——`codec_contract_fixtures_wbtest.mbt:278-281` 注释中「`len>max → ERR_RECORD_DECODE_LENGTH_IS_TOO_LONG L37-40 [S]`」改为诚实双面锚：LV「超长拒绝」向量 = encode 侧体长 > 0xFFFF（u16 位宽）；decode 侧无 declared-length 面（wire len 静默接受、截断 → NoEnoughData），上游 L37-40 分支属 declared-length 构造、在 D-31 元模型收窄面之外。
+- [x] Fix: F-1 decode-side 真相向量——既有测试 `codec-field [V] FixedStr pad/overflow-fail + LV empty/oversize-reject` 体内（LV roundtrip 向量之后）追加两段断言（**不新增 test**）：(a) 手工构造 wire len=0x00FF + 3 体字节 → `decode_field` 产出 NoEnoughData（非 DecodeLengthTooLong——wire len 被静默接受）；(b) 注释引用 WI12 探针 RAW 结论（`PROBE RESULT: NoEnoughData …`，`/tmp/wi12-open-audit-probe/lv_audit_probe_wbtest.mbt`）作可回放对读锚。
+- [x] Fix: F-2 §7 探针段——`:163` 行「`pom.xml + 22 main java（… extract/parser 五件、tabula 八件 …）`」改「`pom.xml + 21 main java（… extract/parser 四件、tabula 七件 …）`」+ 行尾补勘误指针（「22→21/五→四/八→七勘误：WI15 closure 回执 + WI12 开放式审核 F-2」）。
+- [x] Fix: F-2 §7 四态表 channel-gap 行——`:186` 行「`22 main java @pin`」→「`21 main java @pin`」。
+- [x] Fix: F-2 commonmark 计数统一——`:165` 行「`命中 pom.xml + 5 main java`」→「`命中 pom.xml + 6 main java`」（与同句六文件点名及「6 main java 429 行总量」自洽）；`:188` 四态表行「`5 main java @pin`」→「`6 main java @pin`」。
+- [x] Fix: F-3 D-10 行——`:151` 行偏差描述「`Int64 投影（超 Int64 数字段名落闭面之外）`」改为「`前导零修剪 + 长度 + 逐位数字差比较（pchar 闭面内非负数字段 BigInteger-exact，无 Int64 上界）`」；行尾锚补 `part_name.mbt` compare_numeric_runs 行锚。
+- [x] Fix: F-4 计数口径——module map `:195` nop-report 行「`src/report 单包 33 测试`」→「`src/report 45 测试（WI8 前 report_wbtest 33 + WI8 slice 夹具 12）`」形；owner doc `:243` §9「`INV-C1~C6 + 19 测试实态`」→「`INV-C1~C6 + 26 测试实态（codec_wbtest 19 + contract 夹具 7）`」形。
+- [x] Proof: erratum 核验——`git diff --stat docs/audits/ docs/roadmaps/` 为空、`git status nop-compat/suite` 零文件、`git diff` 涉及面 = owner doc 六处 + module map 一处 + 夹具注释/测试体一处 + 日志/计划记录面（`contract.mbt` 与其余夹具文件零触碰逐路径实证）。
 
 Exit Criteria:
 
-- [ ] 收口日志条目含 WI12 报告 F-2 勘误行（见 Phase 2 Fix）；
-- [ ] §9 显式拒绝行读为「encode 侧 0xFFFF 超长 + decode 侧 wire len 接受/NoEnoughData 兜底」，与 `scalar.mbt:146-153/:197-204` 实现逐字对读一致。
-- [ ] 夹具注释双面锚诚实；新增两段断言实跑通过且**未新增 test 计数**（`grep -c "^test "` 仍 7）。
-- [ ] §7 全部计数 21/四件/七件/6 与 @pin 复放一致、无 5/6 矛盾残留；勘误指针落位。
-- [ ] D-10 与 `compare_numeric_runs` 实现一致；F-4 两处计数现态权威 + 时点拆分注记。
-- [ ] erratum 核验四项全过（audits/roadmaps diff 空、suite 零字节、触碰面仅预期文件集、support-matrix.json 零 diff）。
+- [x] 收口日志条目含 WI12 报告 F-2 勘误行（见 Phase 2 Fix）；
+- [x] §9 显式拒绝行读为「encode 侧 0xFFFF 超长 + decode 侧 wire len 接受/NoEnoughData 兜底」，与 `scalar.mbt:146-153/:197-204` 实现逐字对读一致。
+- [x] 夹具注释双面锚诚实；新增两段断言实跑通过且**未新增 test 计数**（`grep -c "^test "` 仍 7）。
+- [x] §7 全部计数 21/四件/七件/6 与 @pin 复放一致、无 5/6 矛盾残留；勘误指针落位。
+- [x] D-10 与 `compare_numeric_runs` 实现一致；F-4 两处计数现态权威 + 时点拆分注记。
+- [x] erratum 核验四项全过（audits/roadmaps diff 空、suite 零字节、触碰面仅预期文件集、support-matrix.json 零 diff）。
 
 ## Phase 2 — 十键门禁复跑 + 收口准备
 
 Targets: 本计划（Verification/Closure 回执）、`docs/logs/2026/12-30-nop-engine-compat.md`（收口条目）
 
-- [ ] Proof: 十键门禁全跑（RAW 尾行原样粘贴；预期与基线 `fe90d8e` 逐位一致——2548/2491=2487+4/2493/2553=2551+2，零新增 test 零漂移；`check-test-counts.mjs <实际计数>` 对账 exit 0；`report-cli` regen 后 latest.json 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
-- [ ] Fix: 收口日志条目含 WI12 报告 F-2 勘误——其 stale 面清单误列 support-matrix.json「22 main java」（grep=0 实证），矩阵零编辑；冻结审计 → erratum 通道 = 收口日志/计划，报告本体不编辑；日志 :36 既有陈旧表述不回改（append-only），由本勘误行指认。
-- [ ] Proof: payload 卫生收敛——全部内容先写完 → 快照重算 hash → 把 hash 写入 proof/pass 行 → 再快照复核不动点（`commit-plan --snapshot` 双跑复现同值）；prose 中完整 hash 仅出现在 payload 行；64 字符长度逐条核验。
-- [ ] Proof: 记录注记评估——bug note 不 warranted（四 findings 均为文档真相/计数口径修正 + 断言追加，非行为缺陷）与 lesson 不 warranted 判定（「勘误回写权威面」模式已由 WI12 报告 residual watchfulness 建议 lesson 化——裁决：本计划仅消费不另立，lesson 立案留 coordinator 载体）入收口日志条目（含负面结论）。
-- [ ] Follow-up: coordinator 派发冷启动独立复审（收口审计）——executor 不自行勾选 roadmap；复审 accepted 后 coordinator 勾选 roadmap WI13 checkbox；复审 findings 回本计划修复循环直至 pass。
+- [x] Proof: 十键门禁全跑（RAW 尾行原样粘贴；预期与基线 `fe90d8e` 逐位一致——2548/2491=2487+4/2493/2553=2551+2，零新增 test 零漂移；`check-test-counts.mjs <实际计数>` 对账 exit 0；`report-cli` regen 后 latest.json 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
+- [x] Fix: 收口日志条目含 WI12 报告 F-2 勘误——其 stale 面清单误列 support-matrix.json「22 main java」（grep=0 实证），矩阵零编辑；冻结审计 → erratum 通道 = 收口日志/计划，报告本体不编辑；日志 :36 既有陈旧表述不回改（append-only），由本勘误行指认。
+- [x] Proof: payload 卫生收敛——全部内容先写完 → 快照重算 hash → 把 hash 写入 proof/pass 行 → 再快照复核不动点（`commit-plan --snapshot` 双跑复现同值）；prose 中完整 hash 仅出现在 payload 行；64 字符长度逐条核验。
+- [x] Proof: 记录注记评估——bug note 不 warranted（四 findings 均为文档真相/计数口径修正 + 断言追加，非行为缺陷）与 lesson 不 warranted 判定（「勘误回写权威面」模式已由 WI12 报告 residual watchfulness 建议 lesson 化——裁决：本计划仅消费不另立，lesson 立案留 coordinator 载体）入收口日志条目（含负面结论）。
+- [x] Follow-up: coordinator 派发冷启动独立复审（收口审计）——executor 不自行勾选 roadmap；复审 accepted 后 coordinator 勾选 roadmap WI13 checkbox；复审 findings 回本计划修复循环直至 pass。
 
 Exit Criteria:
 
-- [ ] 十键全绿不回退（RAW 逐位一致或预期漂移对账在案——本计划预期零漂移）。
-- [ ] payload 不动点达成；plan-check + check-plan-receipt-format exit 0。
-- [ ] 收口日志条目落位；复审 dispatch 留 coordinator（executor 不越权）。
+- [x] 十键全绿不回退（RAW 逐位一致或预期漂移对账在案——本计划预期零漂移）。
+- [x] payload 不动点达成；plan-check + check-plan-receipt-format exit 0。
+- [x] 收口日志条目落位；复审 dispatch 留 coordinator（executor 不越权）。
 
 ## Execution
 
-- Executor: <待派>
+- Executor: eng-wi13-fixer
+  （冷启动独立执行者；@pin 计数亲验 pdf 21/extract-parser 4/tabula 7、markdown-ext 6、矩阵 grep=0；触碰面恰五文件；part_name.mbt stay-out 裁定遵守。）
 
 ## Independence Record
 
@@ -127,8 +128,21 @@ Exit Criteria:
 
 ## Verification
 
-（待执行者落全 10 键 RAW pass 行 + payload 行。）
+- pass moon-check exec-wi13-fix-1 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass moon-check-all exec-wi13-fix-2 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass moon-fmt exec-wi13-fix-3 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass moon-test-all exec-wi13-fix-4 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass moon-info exec-wi13-fix-5 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass digest-consistency exec-wi13-fix-6 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass report-cli exec-wi13-fix-7 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass age-docs exec-wi13-fix-8 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass plan-check exec-wi13-fix-9 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- pass check-support-matrix exec-wi13-fix-10 exit=0 payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29
+- payload 437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29 base=d9080ad61719fb4b0593ea52b81ba82f01eb94b0 paths=["docs/architecture/nop-moonbit-module-map.md","docs/logs/2026/12-30-nop-engine-compat.md","docs/moonbit-guide/05-nop-platform/data-formats-and-records.md","docs/plans/nop-engine-compat/2026-12-30-12300-wi13-open-audit-findings-fix-plan.md","modules/nop-record-codec/src/codec/codec_contract_fixtures_wbtest.mbt"]
+
+门禁实跑（moon 0.1.20261207，全树四后端）：`moon test --target all` RAW tails = wasm 2548/2548、wasm-gc 2491 总量/2487 passed + 4 unsupported（存量）、js 2493/2493、native 2553 总量/2551 passed + 2 unsupported（存量）——与基线 d9080ad 逐位一致零漂移（断言零新增 test）；`check-test-counts.mjs 2548,2491,2493,2553` exit 0；codec 夹具文件 `grep -c "^test "` 仍 7。`moon info` 零 tracked mbti diff；`report-cli` regen 后 latest.json 字节恒等、registry_generated.mbt 零 diff；suite 只读镜像零字节改动；docs/audits/ 与 docs/roadmaps/ git diff 空；support-matrix.json 零 diff。触碰面恰五文件（payload paths 全集）。
 
 ## Closure
 
-（待收口审计落回执。）
+- dispatch audit #audit-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-1-a642b913 to eng-wi13-fix-auditor
+- accepted #audit-20261230-2026-12-30-12300-wi13-open-audit-findings-fix-plan-1-a642b913: 复审 FIX AUDIT VERDICT pass（紧凑修复计划全项核实零 findings：F-1 语义真相落位（scalar.mbt :138-206 亲读——encode 0xFFFF @146-153、decode TLVBytes :197-204 无 declared-length face，doc 与 code 恒等；夹具双面诚实重标签 + 体内两断言 0x00FF→NoEnoughData 实跑、7 test 块计数不变实证）；F-2 权威面回写 21/四件/七件/markdown 6 + @pin 复验 + 矩阵零编辑勘误路由（grep=0）；F-3 D-10 强化对齐 part_name.mbt:446-478 逐项；F-4 快照措辞；冻结面/diff-file-set 恰等 5 文件证明；十键 RAW 实跑零漂移 2548/2487+4/2493/2551+2；payload ba8559c1… 五路径双跑复现、全 token 64 字符、无 awk 失误残留；回执 token 合规）payload=437c90848629cf605c307a8d12ff1ec72f7539cad94db48adbbbd497f6d8cf29 ownership=whole-files
