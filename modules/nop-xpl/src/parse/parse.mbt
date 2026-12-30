@@ -412,12 +412,20 @@ fn attr_expr_opt(e : @xml.XElem, name : String) -> @xlang.Expr? raise XplError {
 }
 
 ///|
-/// `{expr}` 外包剥除（单包裹形）；非包裹原样。
+/// `{expr}` 外包剥除（单包裹形）；`${expr}` 插值前缀形（Nop
+/// parseAttrTemplateExpr 属性表达式 ${expr}/{expr} 双形面，WI7 gen 通道
+/// 冻结 case `items='${[1,2]}'` 实测锚）——二者均剥壳；非包裹原样。
 fn strip_braces(v : String) -> String {
   let cs = chars_of(v)
   let n = cs.length()
   if n >= 2 && cs[0] == '{' && cs[n - 1] == '}' {
     let inner = slice_str(cs, 1, n - 1)
+    if !inner.contains("{") {
+      return trim_str(inner)
+    }
+  }
+  if n >= 3 && cs[0] == '$' && cs[1] == '{' && cs[n - 1] == '}' {
+    let inner = slice_str(cs, 2, n - 1)
     if !inner.contains("{") {
       return trim_str(inner)
     }

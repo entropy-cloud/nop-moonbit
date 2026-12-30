@@ -36,5 +36,6 @@ pub(all) enum Instr {
   LoadMember(String) // a.b：null base → EUnpopulatedAccess(prop)
   LoadMemberSafe(String) // a?.b：null base → VNull（VUndef 合一，§4）
   Call(String, Int32) // 内置函数表调用（name, argc）；IF 不经此指令（跳转组 lazy）
+  BuildList(Int32) // 数组字面量收集（WI7 gen 通道面：弹出 n 个元素 → VList）
   Halt // 停机
 }

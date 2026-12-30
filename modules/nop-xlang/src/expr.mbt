@@ -32,6 +32,7 @@ pub(all) enum Expr {
   ETernary(Expr, Expr, Expr) // ConditionalExpression ?:
   EMember(Expr, String, Bool) // MemberExpression(object, property, optional)
   ECall(String, Array[Expr]) // CallExpression（样例收窄：callee 仅限标识符→内置函数）
+  EList(Array[Expr]) // ArrayLiteral `[...]`（WI7 gen 通道面：冻结 tpl-text.xpl `${[1,2]}`——求值收敛 VList）
 }
 
 ///|
@@ -297,6 +298,14 @@ pub fn eval(e : Expr, env : Env) -> Value raise EvalError {
         }
         None => raise EBadCallTarget(name)
       }
+    EList(items) => {
+      // 数组字面量 → VList（WI7：元素逐项求值；嵌套 list 经递归自然收敛）。
+      let vals : Array[@vae.Value] = []
+      for it in items {
+        vals.push(eval(it, env))
+      }
+      VList(vals)
+    }
   }
 }
 

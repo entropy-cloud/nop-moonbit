@@ -108,6 +108,28 @@ fn[T : FsReader] build_request(
         }
       }
       params = input.params
+      // WI7：`params.files` 声明的全部 case 输入文件随 request 携带
+      // （xpl.render 契约面；加法扩展——未声明 files 的 step 行为不变）。
+      // 缺文件 = 宿主环境缺口 → Err → not-run(host-unavailable)。
+      match params {
+        Some(p) =>
+          match resolve_pointer(p, "/files") {
+            Ok(Found(Json::Array(items))) =>
+              for item in items {
+                match item {
+                  Json::String(path) =>
+                    match read_case_file(reader, case_dir, path) {
+                      Ok(content) => files[path] = content
+                      Err(e) => return Err(e)
+                    }
+                  _ =>
+                    return Err("input.params.files must be an array of strings")
+                }
+              }
+            _ => ()
+          }
+        None => ()
+      }
     }
     None => ()
   }

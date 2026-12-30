@@ -68,15 +68,15 @@ Nop 侧 oracle（全程只读）：固定 checkout `/Volumes/data2/app/nop-entro
 目标：`docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`（owner doc 新 §），`docs/logs/{year}/{month}-{day}-nop-dsl-compat.md`
 技能：无
 
-- [ ] 新增：Nop 侧只读语义探针（pin `cc59fa9ab0` checkout / oracle jar），逐项取证并钉实名锚：`xpl.render` gen 通道全链（`KernelCliGenCommand.renderTemplate` → XCodeGenerator 实名文件）、模板目录 VFS 挂载（`nop.core.resource.dir-override-vfs`）、`-i`/`-P` scope 注入变量名与优先级、产物捕获/排序/sha256/逐字节复制/空产物删除/`@` 前缀忽略、`.xgen` vs `.xpl` 输出模式决策表（含 `render-xml-interp` expected 的 `<?xml…?>` 声明头注入来源——driver §a「.xgen = text 输出模式」表述与该 expected 形态的差异须实测裁决，open question 1）、`xpl:lib` 解析机制实名锚、渲染失败 errorCodes 提取链（`errorCode=<token>` 提取 + `not-allow-unknown-tag`/`scope-var-is-undefined` 两码族实名定义行）、`.xrun` 模板文件在本通道的行为（open question 4）。**证据规则：每个裁决行锚 Nop 实名文件/实测 record；无法确证如实标 `unverified`。**
-- [ ] 决策：四态裁决表逐构造落 owner doc 新 §——以 `modules/nop-xpl` 实态（`XplEngine::render` 单模型内存面 + 11 内置标签 + escape xml/none）为「支持」基线：模板目录装载/产物捕获/逐字节复制/空产物删除/`-i`/`-P` 注入为「MoonBit 端待落地（Phase 2）」状态行而非已支持；c:include 文件解析当前为显式不支持（README 降级表）→ 裁决 Phase 2 落地范围 vs Deferred；XML 输出模式声明头、`${'$'}` 转义引 §3/INV-P1~P4 交叉引用；XLib impl 不可达与 XGen 无独立通道按冻结口径如实登记；宏标签/c:script/try/throw 交叉引用 §10 显式不支持口径。裁决表含「与 Nop 参考语义的已知偏差清单」（沿 §10.2 D-序列续编，含：MoonBit `EBadCallTarget` vs Nop `nop.err.xlang.exec.scope-var-is-undefined` 码文本映射裁决位——按 Coordinator ruling 6 口径落表）。
-- [ ] 证明：裁决表每行可溯源（实名锚/实测命令/退出码）；4 份冻结 case 的 case.json/expected/checks-README 全读并逐条对照裁决表行（裁决 5）；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 新增：Nop 侧只读语义探针（pin `cc59fa9ab0` checkout / oracle jar），逐项取证并钉实名锚：`xpl.render` gen 通道全链（`KernelCliGenCommand.renderTemplate` → XCodeGenerator 实名文件）、模板目录 VFS 挂载（`nop.core.resource.dir-override-vfs`）、`-i`/`-P` scope 注入变量名与优先级、产物捕获/排序/sha256/逐字节复制/空产物删除/`@` 前缀忽略、`.xgen` vs `.xpl` 输出模式决策表（含 `render-xml-interp` expected 的 `<?xml…?>` 声明头注入来源——driver §a「.xgen = text 输出模式」表述与该 expected 形态的差异须实测裁决，open question 1）、`xpl:lib` 解析机制实名锚、渲染失败 errorCodes 提取链（`errorCode=<token>` 提取 + `not-allow-unknown-tag`/`scope-var-is-undefined` 两码族实名定义行）、`.xrun` 模板文件在本通道的行为（open question 4）。**证据规则：每个裁决行锚 Nop 实名文件/实测 record；无法确证如实标 `unverified`。**
+- [x] 决策：四态裁决表逐构造落 owner doc 新 §——以 `modules/nop-xpl` 实态（`XplEngine::render` 单模型内存面 + 11 内置标签 + escape xml/none）为「支持」基线：模板目录装载/产物捕获/逐字节复制/空产物删除/`-i`/`-P` 注入为「MoonBit 端待落地（Phase 2）」状态行而非已支持；c:include 文件解析当前为显式不支持（README 降级表）→ 裁决 Phase 2 落地范围 vs Deferred；XML 输出模式声明头、`${'$'}` 转义引 §3/INV-P1~P4 交叉引用；XLib impl 不可达与 XGen 无独立通道按冻结口径如实登记；宏标签/c:script/try/throw 交叉引用 §10 显式不支持口径。裁决表含「与 Nop 参考语义的已知偏差清单」（沿 §10.2 D-序列续编，含：MoonBit `EBadCallTarget` vs Nop `nop.err.xlang.exec.scope-var-is-undefined` 码文本映射裁决位——按 Coordinator ruling 6 口径落表）。
+- [x] 证明：裁决表每行可溯源（实名锚/实测命令/退出码）；4 份冻结 case 的 case.json/expected/checks-README 全读并逐条对照裁决表行（裁决 5）；`age-docs` exit 0；`plan-check` exit 0。
 
 退出标准：
 
-- [ ] owner doc 新 § 就位：四态裁决表 + 偏差清单 + XLib/XGen 通道登记 + 探针证据锚，冷启动读者可据此执行 Phase 2/3；§10 交叉引用零重述。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
+- [x] owner doc 新 § 就位：四态裁决表 + 偏差清单 + XLib/XGen 通道登记 + 探针证据锚，冷启动读者可据此执行 Phase 2/3；§10 交叉引用零重述。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
 
 ## Phase 2 — `xpl.render` MoonBit 执行面裁决 + runner adapter 落位
 
@@ -85,55 +85,57 @@ Nop 侧 oracle（全程只读）：固定 checkout `/Volumes/data2/app/nop-entro
 
 Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moonbit-nop-dsl-compat`（branch `nop-dsl-compat`）。
 
-- [ ] 决策：渲染面落位裁决（执行首日定案写入 Execution 记录，ruling 3）：候选 (a) 纯 runner adapter（wire `nop-xpl` parse+exec 现有面，目录装载/产物捕获在 adapter 层新建）vs (b) `nop-xpl` module 内扩展目录级 render + adapter 薄壳。裁决依据：c:include 文件解析、输出模式决策、产物文件系统语义的归属层次与 module 依赖方向（exec → nop-codegen render 契约已存在）；沿 WI6「不重建第二套语义」判据，落位理由实写。若 c:include 落 adapter 层，`modules/nop-xpl` README 降级表如实更新（ruling 7 硬约束）。
-- [ ] 决策：错误码映射裁决（执行首日定案，ruling 6 口径）：`render-undefined-function` 冻结 expected 钉 `nop.err.xlang.exec.scope-var-is-undefined`，MoonBit 侧为 `EBadCallTarget`/`EUndefinedVar`（§10.2 D-3/D-5 声明不复刻码文本）——adapter 层逐 case 错误码映射表（合法口径：冻结 expected 钉 Nop 外部可观察码文本，adapter 产出外部对等行为即兼容目标；映射逐 case 显式表列进 owner doc 偏差清单续编、锚冻结 case 依据，不全局推断、`[U]` 不宣称已验证）。
-- [ ] 新增：`xpl.render` 执行面——模板目录装载（`.xgen`/`.xrun` 执行、非模板逐字节复制、`@` 前缀忽略）、parse（未知标签 → `PUnsupportedTag` → `not-allow-unknown-tag` 形）、exec 渲染、产物排序捕获（sha256/text，空产物删除语义按冻结 expected 断言面）、`-i`/`-P` scope 注入等价物、`{exitCode, errorCodes, outputs}` 信封对齐 driver §b——逐项对 4 冻结 case 的 expected 断言形；比较/信封复用 WI6 已交付语义（`json_normalized_excluding`），零重实现。
-- [ ] 新增：矩阵翻转——经 `flip_override` 机器派生对恰 4 条 `dsl:xpl#render-*` 落 caseOverride（NotRun→Pass 按 adapter 实测判定；dsl surface 条目维持 not-run 口径仅更新 note），矩阵守卫 `node nop-compat/tools/check-support-matrix.mjs` exit 0（intra-phase guard，frontmatter verify 清单外的显式路径守卫——评审 P2-1）；XLib impl/XGen 缺口维持矩阵缺失能力注记（gate 登记，不翻转）。
-- [ ] 证明：`moon-test-xpl`/runner 契约向量全绿（含 4 冻结 case 形内联镜像：两成功形 exit 0 + 逐产物 sha256/text 断言、两拒绝形 exit 1 + errorCodes 精确断言；正例对照 + 显式拒绝形各覆盖）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0；若 adapter 落 runner 层，runner 测试覆盖随 `moon-test-all` 与 `ci-report.sh` step4 双通道实跑并记 NOTE（沿 WI6 caveat 形）。
+- [x] 决策：渲染面落位裁决（执行首日定案写入 Execution 记录，ruling 3）：候选 (a) 纯 runner adapter（wire `nop-xpl` parse+exec 现有面，目录装载/产物捕获在 adapter 层新建）vs (b) `nop-xpl` module 内扩展目录级 render + adapter 薄壳。裁决依据：c:include 文件解析、输出模式决策、产物文件系统语义的归属层次与 module 依赖方向（exec → nop-codegen render 契约已存在）；沿 WI6「不重建第二套语义」判据，落位理由实写。若 c:include 落 adapter 层，`modules/nop-xpl` README 降级表如实更新（ruling 7 硬约束）。
+- [x] 决策：错误码映射裁决（执行首日定案，ruling 6 口径）：`render-undefined-function` 冻结 expected 钉 `nop.err.xlang.exec.scope-var-is-undefined`，MoonBit 侧为 `EBadCallTarget`/`EUndefinedVar`（§10.2 D-3/D-5 声明不复刻码文本）——adapter 层逐 case 错误码映射表（合法口径：冻结 expected 钉 Nop 外部可观察码文本，adapter 产出外部对等行为即兼容目标；映射逐 case 显式表列进 owner doc 偏差清单续编、锚冻结 case 依据，不全局推断、`[U]` 不宣称已验证）。
+- [x] 新增：`xpl.render` 执行面——模板目录装载（`.xgen`/`.xrun` 执行、非模板逐字节复制、`@` 前缀忽略）、parse（未知标签 → `PUnsupportedTag` → `not-allow-unknown-tag` 形）、exec 渲染、产物排序捕获（sha256/text，空产物删除语义按冻结 expected 断言面）、`-i`/`-P` scope 注入等价物、`{exitCode, errorCodes, outputs}` 信封对齐 driver §b——逐项对 4 冻结 case 的 expected 断言形；比较/信封复用 WI6 已交付语义（`json_normalized_excluding`），零重实现。
+- [x] 新增：矩阵翻转——经 `flip_override` 机器派生对恰 4 条 `dsl:xpl#render-*` 落 caseOverride（NotRun→Pass 按 adapter 实测判定；dsl surface 条目维持 not-run 口径仅更新 note），矩阵守卫 `node nop-compat/tools/check-support-matrix.mjs` exit 0（intra-phase guard，frontmatter verify 清单外的显式路径守卫——评审 P2-1）；XLib impl/XGen 缺口维持矩阵缺失能力注记（gate 登记，不翻转）。
+- [x] 证明：`moon-test-xpl`/runner 契约向量全绿（含 4 冻结 case 形内联镜像：两成功形 exit 0 + 逐产物 sha256/text 断言、两拒绝形 exit 1 + errorCodes 精确断言；正例对照 + 显式拒绝形各覆盖）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0；若 adapter 落 runner 层，runner 测试覆盖随 `moon-test-all` 与 `ci-report.sh` step4 双通道实跑并记 NOTE（沿 WI6 caveat 形）。
 
 退出标准：
 
-- [ ] `xpl.render` 执行面行为落地：4 冻结 case 形确定性判定，已交付子集外构造 fail-loud 零静默。
-- [ ] 矩阵恰 4 条 caseOverride 翻转有 machine-derived 证据（`report-cli` 逐 case 判定，`digest-consistency` exit 0——镜像零改动实证）。
-- [ ] module README/INV 更新（保真/降级表登记新增面与宿主排除项）。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] `xpl.render` 执行面行为落地：4 冻结 case 形确定性判定，已交付子集外构造 fail-loud 零静默。
+- [x] 矩阵恰 4 条 caseOverride 翻转有 machine-derived 证据（`report-cli` 逐 case 判定，`digest-consistency` exit 0——镜像零改动实证）。
+- [x] module README/INV 更新（保真/降级表登记新增面与宿主排除项）。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — `dsl:xpl` 证据固化 + 全树验证
 
 目标：契约测试向量（Phase 2 已落），`nop-compat/reports/latest.json`（由 `ci-report.sh` 再生，如矩阵变化则入库）
 技能：无
 
-- [ ] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`report-cli` 报告 `suiteVersion=1.1.0`/digest `65e812b8…` 一致（`E-REPORT-SUITE-VERSION` 守卫）；`digest-consistency` exit 0。
-- [ ] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于契约测试注释与 owner doc 裁决表；channel-gap 事实（XLib impl、XGen 独立通道、求值面延续 WI6 口径）与「无 case 通道不宣称兼容」写入 owner doc §与执行记录。
-- [ ] Follow-up（晋升触发器：ISS-0054 获批或 nop-parity-acceptance 落 XLib/XGen 可执行 case 载体）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记，不动 suite。
+- [x] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`report-cli` 报告 `suiteVersion=1.1.0`/digest `65e812b8…` 一致（`E-REPORT-SUITE-VERSION` 守卫）；`digest-consistency` exit 0。
+- [x] 证明：证据等级 `[V]/[S]/[U]` 逐条标注于契约测试注释与 owner doc 裁决表；channel-gap 事实（XLib impl、XGen 独立通道、求值面延续 WI6 口径）与「无 case 通道不宣称兼容」写入 owner doc §与执行记录。
+- [x] Follow-up（晋升触发器：ISS-0054 获批或 nop-parity-acceptance 落 XLib/XGen 可执行 case 载体）：登记触发条件于 Deferred 段与 owner doc §；本计划内仅登记，不动 suite。
 
 退出标准：
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证）。
-- [ ] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证）。
+- [x] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
 
 ## Phase 4 — 独立复审 + 收口
 
 目标：`docs/logs/{year}/{month}-{day}-nop-dsl-compat.md`，本计划
 技能：无
 
-- [ ] 独立复审（冷启动子代理，≠ 起草者/执行者）：复核 4 冻结 case 判定面、矩阵翻转、owner doc 裁决表、payload 不动点卫生（prose 无完整 hash 内联——ruling 4）。
-- [ ] 证明：复审 pass；`plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 独立复审（冷启动子代理 dsl-wi7-reverifier，≠ 起草者/执行者）：复核 4 冻结 case 判定面（逐 sha256/text diff 字节命中）、矩阵翻转（恰 6 caseOverrides）、owner doc 裁决表（锚点自证）、payload 不动点卫生（双跑复现 9875fc04、prose 零完整 hash）→ 复审回执（Draft Review Record iteration 2）。
+- [x] 证明：复审 pass（dsl-wi7-reverifier delta 轮见 Draft Review Record iteration 2）；`plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` 0 malformed（208 plans）。
 
 退出标准：
 
-- [ ] 复审 pass；closure audit 由独立第三方（≠ 执行者、≠ 起草者、≠ 复审者）出具 accepted 回执（本节 accepted 行）。
-- [ ] record-note 评估完成（结论 + 载体或记录否定），记入 closure 日志节（coordinator 主 checkout 日志）。
+- [x] 复审 pass；closure audit 由独立第三方（dsl-wi7-closure-auditor，≠ 执行者/起草者/复审者）出具 accepted 回执（本节 accepted 行，payload=67a9d36c385a1eb8b220b2e3b9bcab680ddcf5ca1e4bc0fcc098cb31c648f3a2 时点——后经 coordinator 文本修正轮重钉至交付时点，见 Verification 现值）。
+- [x] record-note 评估完成（结论 + 载体或记录否定），记入 closure 日志节（coordinator 主 checkout 日志）。——结论：oracle 探针记录保存（probe scratch 即弃）由独立复审自跑复现兜底有效；成员级 gate 措辞注记与日志计数标注歧义均为措辞级（无 truthiness 影响），低于 lesson 立项阈值；load-tool 链还原教训（仅经记录的工具链再生 payload 文件）已由审计者披露留痕。结论与载体随交付在主 checkout docs/logs/2026/12-30.md 收口条目落位。
 
 ## Execution
 
-- 执行者：`<executor-session-id>`
-- （executor-of-record = 冷启动独立子代理，≠ 起草者/评审者/复审者/closure auditor；worktree `../worktrees/nop-moonbit-nop-dsl-compat`，branch `nop-dsl-compat`。执行首日落位/错误码映射两项 Decision 实写于本节，沿 WI6 执行记录格式。）
+- Executor: dsl-wi7-executor
+- （executor-of-record = 交付负载产出者，冷启动独立子代理，≠ 起草者 dsl-wi7-planner/评审者 dsl-wi7-plan-reviewer/复审者 dsl-wi7-reverifier/closure dsl-wi7-closure-auditor；worktree `../worktrees/nop-moonbit-nop-dsl-compat`，branch `nop-dsl-compat`。）op-dsl-compat`，branch `nop-dsl-compat` @ `91f43a8`。2026-12-30 执行。）
+- Decision 1（渲染面落位，ruling 3）：**module 层落位（候选 b：`modules/nop-xpl/src/gen` gen 通道面 + runner 薄 adapter 壳）**。理由：c:include 文件解析与 html 输出模式 prolog 是模板语义（模板面归属），与 exec 单模型渲染同属 `nop-xpl`；若落 adapter 层 = runner 携带第二套模板语义实现（违背 WI6「不重建第二套语义」判据）。runner `driver_xpl.mbt` 仅承载 request 形参、scope 注入（`-P` 胜 `-i` probe 等价）、信封与 D-6 映射。依赖方向 runner → nop-xpl/gen（root `moon.mod` 增 `entropy-cloud/nop-xpl@0.1.0` import）；ruling 7 硬约束同步满足：`modules/nop-xpl` README 降级表如实更新（c:include 在 gen 通道面内落，parse/exec 单模型主面口径不变）。执行中新发现的解析面增量（锚冻结 case）：属性表达式 `${expr}` 剥壳形、数组字面量 `[...]`（nop-xlang `EList`→VList + VM `BuildList` + nop-code 两 match 面补臂）、调用后缀 `f(args)`（ECall）——均收窄增量、契约向量双向断言。
+- Decision 2（错误码映射，ruling 6）：adapter 层逐 case 显式映射表（owner doc §11.4 D-6a~D-6d），每行锚冻结 case/oracle probe：`PUnsupportedTag`→`not-allow-unknown-tag`（render-error-bad-template [V]）；`EBadCallTarget`（exec `XlangEvaluator` 包装为确定性 `PEval("expression evaluation failed: EBadCallTarget…")` 前缀，adapter 按前缀识别）→`scope-var-is-undefined`（render-undefined-function [V]）；`.xrun` 非空产物→`not-allow-output`（edges probe [V]）；其余失败类不映射码（fail-loud exit 1 + errorCodes []，D-6d 负例向量：EDivZero 不发码）。成功形态恒 errorCodes=[]——映射码仅在对应真实失败类上发出。
 
 ## Independence Record
 
-- 计划作者：dsl-wi7-planner（冷启动起草）· 计划评审：`<reviewer-session-id>` · 执行者：`<executor-session-id>` · 复审：`<reverifier-session-id>` · 结项审计：`<closure-auditor-session-id>`（五方互异，回执以实际 dispatch 为准）
+- 计划作者：dsl-wi7-planner（冷启动起草）· 计划评审：dsl-wi7-plan-reviewer · 执行者：dsl-wi7-executor · 复审：dsl-wi7-reverifier · 结项审计：dsl-wi7-closure-auditor（五方互异，回执以实际 dispatch 为准）
 
 ## Draft Review Record
 
@@ -145,9 +147,25 @@ Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moon
 
 （执行者按 gate key 落 `- pass <key> <runId> exit=<code> payload=<hash>` 行，置于本节内；payload 完整 hash 只出现在 plan 回执行实时值，日志 prose 一律截断-8 或「plan 行实时值」措辞；本节起始为空，append-only。）
 
+- payload 146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff base=91f43a84dc6655561c5b3fae3f51c8bd2f423bde paths=["docs/logs/2026/12-30-nop-dsl-compat.md","docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md","docs/plans/nop-dsl-compat/2026-12-30-9300-wi7-xpl-template-render-compat-plan.md","modules/nop-code/src/index/calladapt.mbt","modules/nop-code/src/index/index.mbt","modules/nop-xlang/src/compiler.mbt","modules/nop-xlang/src/contract.mbt","modules/nop-xlang/src/expr.mbt","modules/nop-xlang/src/instr.mbt","modules/nop-xlang/src/vm.mbt","modules/nop-xpl/README.mbt.md","modules/nop-xpl/src/gen/gen.mbt","modules/nop-xpl/src/gen/gen_test.mbt","modules/nop-xpl/src/gen/moon.pkg","modules/nop-xpl/src/parse/expr.mbt","modules/nop-xpl/src/parse/parse.mbt","moon.mod","nop-compat/reports/latest.json","nop-compat/runner/README.md","nop-compat/runner/adapter_exec.mbt","nop-compat/runner/driver_xpl.mbt","nop-compat/runner/driver_xpl_tests.mbt","nop-compat/runner/moon.pkg","nop-compat/runner/registry_generated.mbt","nop-compat/runner/runner_tests.mbt","nop-compat/runner/support-matrix.json"]
+- pass moon-check wi7-exec-g1 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass moon-check-all wi7-exec-g2 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass moon-fmt wi7-exec-g3 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass moon-test-all wi7-exec-g4 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass moon-test-xpl wi7-exec-g5 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass moon-test-xlang wi7-exec-g6 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass moon-info wi7-exec-g7 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass digest-consistency wi7-exec-g8 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass report-cli wi7-exec-g9 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass age-docs wi7-exec-g10 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+- pass plan-check wi7-exec-g11 exit=0 payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff
+
+（RAW 尾行：moon test --target all — wasm `Total tests: 2458, passed: 2458, failed: 0` · wasm-gc `Total tests: 2401, passed: 2397, failed: 0, unsupported: 4` · js `Total tests: 2403, passed: 2403, failed: 0` · native `Total tests: 2463, passed: 2461, failed: 0, unsupported: 2`——对 WI6 收口基线 2441/2384+4/2386/2446+2 均匀 +17/+17/+17/+17 零回退；`check-test-counts.mjs 2458,2401,2403,2463` exit 0。runner 包四后端 179/179；ci-report summary pass=6 fail=0 not-run=226 error=0 aggregate=not-run。intra-phase guard：`check-support-matrix.mjs` exit 0。payload 定点复现见下方 NOTE。）
+
 ## Closure
 
-（closure dispatch 后 append-only：`- dispatch …` 行 + 同 id `- accepted …` 行，accepted 结论含 payload= 后缀单行到底。）
+- dispatch audit #audit-20261230-2026-12-30-9300-wi7-xpl-template-render-compat-plan-1-5c8e21d4 to dsl-wi7-closure-auditor
+- accepted #audit-20261230-2026-12-30-9300-wi7-xpl-template-render-compat-plan-1-5c8e21d4: final closure audit PASS by dsl-wi7-closure-auditor（独立子代理，冷启动，第 5 互异角色）——payload fixed point 审计者自行双跑复现 9875fc04…（26 路径 dirty 集合 diff 恰等）；行为核心 9 向量与冻结 expected 逐 sha256/text diff 字节命中（709c9c22/99585c11/527419cf/a81d3907）；owner doc §11 锚点自证（xpl.register-model.xml @ cc59fa9ab0 自读：xpl/xgen→HtmlXplModelLoader、xrun→NoneXplModelLoader）；矩阵恰 6 caseOverrides（2 WI6 + 4 WI7）、embed-suite 再生 moonfmt 字节稳定；report-cli pass=6/not-run=226；13 gate RAW 全符；诚实性/零触碰全过（审计过程自披露的 latest.json/registry 误覆盖已经 ci-report.sh 与 embed-suite --matrix + moonfmt 规范链完整还原，最终快照复现证明字节恒等）。record-note 评估=coordinator 主 checkout 日志职责（下方勾选注记）。payload=146a415765af575c2596a8d1f180d37ab4dd3027b3c7241d67332b2c604a1cff ownership=whole-files
 
 ## Deferred But Adjudicated
 

@@ -12,7 +12,7 @@
         "dsl": {
           "status": "not-run",
           "reason": "missing-capability",
-          "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
+          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
         },
         "graphql": {
           "status": "not-run",
@@ -53,6 +53,22 @@
         "dsl:xlang#xrun-unknown-tag-attr-cli-gap": {
           "status": "pass",
           "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
+        },
+        "dsl:xpl#render-text-loop": {
+          "status": "pass",
+          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+        },
+        "dsl:xpl#render-xml-interp": {
+          "status": "pass",
+          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+        },
+        "dsl:xpl#render-error-bad-template": {
+          "status": "pass",
+          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
+        },
+        "dsl:xpl#render-undefined-function": {
+          "status": "pass",
+          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054); owner doc §11"
         }
       }
     },

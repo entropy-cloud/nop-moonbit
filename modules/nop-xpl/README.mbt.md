@@ -54,9 +54,10 @@ XplExprParser,XplTaskResult,DefaultXLangProvider}` + `tags/`（31 文件，
 | 面 | 上游机制 | 本 module 归属 | 判定 |
 | --- | --- | --- | --- |
 | 循环标签 | `c:for`（var/items/index/begin/end/step 六属性；items 与 begin/end 互斥 = ForTagCompiler 校验） | `parse` 逐属性校验 + `exec` 列表/闭区间步进双形态 + 子作用域遮蔽 | ✅ 本期落地面（**c:foreach 上游不存在**，Draft Review 约束①） |
-| 表达式求值 | XLang 编译器 + `IEvalAction.invoke` | 注入 `ExprEvaluator` 契约；缺省 = `nop-xlang::eval` 直通（`XlangEvaluator`） | ✅ 注入契约（完整 XLang/XScript 编译器本体 = xlang 面，不重复承载） |
+| 表达式求值 | XLang 编译器 + `IEvalAction.invoke` | 注入 `ExprEvaluator` 契约；缺省 = `nop-xlang::eval` 直通（`XlangEvaluator`）；WI7 增量：属性表达式 `${expr}` 剥壳形 + 数组字面量 `[...]`（nop-xlang `EList`→VList）+ 调用后缀 `f(args)`（ECall）解析面 | ✅ 注入契约（完整 XLang/XScript 编译器本体 = xlang 面，不重复承载） |
 | 内置标签面 | `InternalTagCompilers` 注册 24 c:/macro: 编译器 | 执行面钉定 11 内置（c:unit/c:for/c:if/c:choose·when·otherwise/c:var/c:out/c:print/c:break/c:continue）；未知标签 → 显式 `XplError::PUnsupportedTag` | ✅ 钉定子集（Draft Review 约束③） |
-| c:script/macro:*/c:import/c:include/c:try/c:return/c:throw/c:ast/c:predicate/c:collect/c:iif/c:assign/c:check/c:ignore/c:log/c:while | 编译器专属面（宏展开/宿主语句族） | **不落**——超出钉定面 → `PUnsupportedTag` 显式报错 | ⬇ 后续 WI / 显式不支持 |
+| c:script/macro:*/c:import/c:try/c:return/c:throw/c:ast/c:predicate/c:collect/c:iif/c:assign/c:check/c:ignore/c:log/c:while | 编译器专属面（宏展开/宿主语句族） | **不落**——超出钉定面 → `PUnsupportedTag` 显式报错（parse/exec 单模型主面不变） | ⬇ 后续 WI / 显式不支持 |
+| c:include（gen 通道） | `InternalTagCompilers` c:include + XCodeGenerator 模板目录渲染链 | **WI7 gen 通道面内落**（`src/gen`：c:include 按包含文件相对路径解析内联，含循环包含 fail-loud）；parse/exec 单模型主面仍 `PUnsupportedTag`（通道面归属见 owner doc §11.2） | ✅ gen 通道面（WI7） |
 | xlib 自定义标签实现 | `IXplTag.getTagCompiler` + 注入注册（`IXplTagLib`） | 声明面解析 only（`parse_xlib`：attrs/slots）；实现本体 = 注入注册（本期仅内置 c: 族执行面） | ✅ 声明面 / ⬇ 实现注入后续 |
 | slot 机制 | `xpl:slot` 属性 + `XplSlotProcessor` + slotType node/renderer | 命名 slot 最小面：`TSlotDecl` 声明点渲染注入 `SlotImpl`（slotScope 变量按名绑定，缺名 VNull）；缺失实现 → `PSlot` fail-loud | ✅ 最小落地（named slots） |
 | slot extends/gen-extends 合并 | xlib 继承合并算法 | **不落**——Deferred（计划裁决行） | ⬇ Deferred |
@@ -67,6 +68,7 @@ XplExprParser,XplTaskResult,DefaultXLangProvider}` + `tags/`（31 文件，
 | `${'$'}` 转义决策表 | XPL 求值 vs 前端求值双语境（guide §决策表） | XPL 语境：`${'$'}` = 合法插值求值 `"$"`，随后 `{` 为普通文本（`parse_text_segments` 扫描 + nop-xlang 求值）；前端求值语境 = 浏览器面降级 | ✅ XPL 语境 / ⬇ 前端语境降级 |
 | XGen 文件级编排 | `.xgen` = XplModel + `xpl.invoke`（codegen 面） | **不落**——WI14 nop-codegen 已承载（`generate` 注入 `TemplateRenderer`；本期 `XplRenderer` 即换装实现侧） | ✅ 对偶完成 |
 | 模板装载 | `loader/XplModelLoader`（html/none 三装载器） + `XplTaskLoader` 资源装载 | 文本入口 `parse_model_text`（良构 XML 形）；资源/VFS 装载 = 宿主面（消费方经 loader 注入） | ⬇ 宿主面 |
+| gen 通道模板目录渲染 | `KernelCliGenCommand` + `TemplateFileGenerator`（`.xgen`/`.xrun` 执行、非模板逐字节复制、`@` 忽略、空产物删除、html 输出模式 prolog） | **WI7 gen 通道面**（`src/gen` `render_gen_dir`：内存文件树等价承载同一分发语义；`.xrun` 非空产物显式拒绝 `not-allow-output` 形） | ✅ WI7 落地（runner adapter 薄壳消费，owner doc §11.1/§11.3） |
 | XplModelParser 产物形态 | 编译到生成代码 | **不映射**（Draft Review 约束②重正）——AST 为本 module 重建模，语义对齐 XplCompiler 面 | ⬇ 重建模 |
 
 ## 教义核查清单（复审用）

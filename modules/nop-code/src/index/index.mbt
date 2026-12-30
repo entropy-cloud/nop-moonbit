@@ -202,6 +202,10 @@ fn IndexBuilder::walk(
         self.walk(unit_id, a)
       }
     }
+    EList(items) =>
+      for it in items {
+        self.walk(unit_id, it)
+      }
     EUn(_, a) => self.walk(unit_id, a)
     EBin(_, a, b) => {
       self.walk(unit_id, a)

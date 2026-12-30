@@ -201,6 +201,33 @@ fn ExprParser::parse_primary(self : ExprParser) -> @xlang.Expr raise XplError {
     self.pos = self.pos + 1
     return e
   }
+  if c == '[' {
+    // 数组字面量 `[e1, e2, ...]`（WI7 gen 通道面：冻结 tpl-text.xpl
+    // `${[1,2]}`；Nop XLangCommon.g4 arrayLiteral 面）→ EList。
+    self.pos = self.pos + 1
+    let items : Array[@xlang.Expr] = []
+    self.skip_ws()
+    if self.peek() == Some(']') {
+      self.pos = self.pos + 1
+      return @xlang.EList(items)
+    }
+    while true {
+      items.push(self.parse_ternary())
+      self.skip_ws()
+      match self.peek() {
+        Some(',') => {
+          self.pos = self.pos + 1
+          self.skip_ws()
+        }
+        Some(']') => {
+          self.pos = self.pos + 1
+          break
+        }
+        _ => raise XplError::PSyntax("unterminated array literal (missing ']')")
+      }
+    }
+    return @xlang.EList(items)
+  }
   if c == '\'' || c == '"' {
     return self.parse_string_lit(c)
   }
@@ -215,7 +242,8 @@ fn ExprParser::parse_primary(self : ExprParser) -> @xlang.Expr raise XplError {
       "null" => return @xlang.ENull
       _ => ()
     }
-    // 成员链：`a.b.c`（EMember optional=false）。
+    // 成员链：`a.b.c`（EMember optional=false）+ 调用后缀 `f(args)`
+    //（ECall，WI7 gen 通道冻结 case `${unknownFnXyz(1)}` 面）。
     let mut e : @xlang.Expr = @xlang.EVar(word)
     while true {
       self.skip_ws()
@@ -223,6 +251,35 @@ fn ExprParser::parse_primary(self : ExprParser) -> @xlang.Expr raise XplError {
         self.pos = self.pos + 1
         let name = self.parse_word()
         e = @xlang.EMember(e, name, false)
+      } else if self.peek() == Some('(') {
+        // 调用后缀：callee 仅限已解析链头标识符（样例收窄口径不变）。
+        self.pos = self.pos + 1
+        let args : Array[@xlang.Expr] = []
+        self.skip_ws()
+        if self.peek() == Some(')') {
+          self.pos = self.pos + 1
+          e = @xlang.ECall(word, args)
+          continue
+        }
+        while true {
+          args.push(self.parse_ternary())
+          self.skip_ws()
+          match self.peek() {
+            Some(',') => {
+              self.pos = self.pos + 1
+              self.skip_ws()
+            }
+            Some(')') => {
+              self.pos = self.pos + 1
+              break
+            }
+            _ =>
+              raise XplError::PSyntax(
+                "unterminated call argument list (missing ')')",
+              )
+          }
+        }
+        e = @xlang.ECall(word, args)
       } else {
         break
       }

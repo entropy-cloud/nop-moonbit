@@ -1,0 +1,8 @@
+// nop-xpl gen 通道面（WI7）：xpl.render gen 通道语义投影。
+// import 主面 parse/exec/ast + XML（模板目录以内存文件树承载，无磁盘/VFS 依赖）。
+import {
+  "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-xpl/ast",
+  "entropy-cloud/nop-xpl/exec",
+  "entropy-cloud/nop-xpl/parse",
+}

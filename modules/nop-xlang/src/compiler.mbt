@@ -131,5 +131,12 @@ fn emit(e : Expr, code : Array[Instr]) -> Unit raise EvalError {
           code.push(Call(name, args.length()))
         }
       }
+    EList(items) => {
+      // 数组字面量：逐元素求值入栈 → BuildList 收敛 VList（WI7）
+      for it in items {
+        emit(it, code)
+      }
+      code.push(BuildList(items.length()))
+    }
   }
 }

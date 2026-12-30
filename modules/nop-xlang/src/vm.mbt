@@ -200,6 +200,11 @@ pub fn exec(code : Array[Instr], env : Env) -> Value raise EvalError {
         let args = stack_popn(stack, argc)
         stack.push(call_builtin(name, args))
       }
+      BuildList(argc) => {
+        // 弹出序为栈序（逆元素序），翻转为源码元素序（stack_popn 同构）
+        let items = stack_popn(stack, argc)
+        stack.push(VList(items))
+      }
       Halt => {
         result = stack_pop(stack)
         running = false

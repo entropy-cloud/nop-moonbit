@@ -1,5 +1,7 @@
 // nop-compat runner core: offline suite-consuming package.
-// Standard library only — no nop-* runtime module, no third-party dependency.
+// 注（WI7 起）：渲染面 adapter（dsl:xpl xpl.render）经 entropy-cloud/nop-xpl
+// gen 通道承载模板语义（module 层落位裁决，本包零第二套模板语义实现）——
+// 既有 nop-* 依赖先例同构（nop-config/nop-rule/nop-core/nop-serialization）。
 import {
   "moonbitlang/core/json",
   "entropy-cloud/nop-config/source",
@@ -8,4 +10,7 @@ import {
   "entropy-cloud/nop-rule/matrix" @rmx,
   "entropy-cloud/nop-rule/model" @rmodel,
   "entropy-cloud/nop-serialization/xml",
+  "entropy-cloud/nop-xpl/exec" @xplexec,
+  "entropy-cloud/nop-xpl/gen" @xplgen,
+  "entropy-cloud/nop-xpl/parse",
 }

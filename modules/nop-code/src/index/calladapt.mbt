@@ -262,6 +262,13 @@ fn substitute(expr : @xlang.Expr, sites : Array[CallSite]) -> @xlang.Expr raise 
     ECoalesce(a, b) => ECoalesce(substitute(a, sites), substitute(b, sites))
     ETernary(c, a, b) =>
       ETernary(substitute(c, sites), substitute(a, sites), substitute(b, sites))
+    EList(items) => {
+      let substituted : Array[@xlang.Expr] = []
+      for it in items {
+        substituted.push(substitute(it, sites))
+      }
+      EList(substituted)
+    }
     ENum(_) | EStr(_) | EBool(_) | ENull | EUndefLit | ECall(_, _) => expr
   }
 }

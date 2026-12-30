@@ -21,6 +21,7 @@ fn variant_tag(e : Expr) -> Int32 {
     ETernary(_, _, _) => 11
     EMember(_, _, _) => 12
     ECall(_, _) => 13
+    EList(_) => 14
   }
 }
 
