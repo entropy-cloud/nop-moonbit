@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-orm-compat
 work-item: WI13
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, check-test-counts, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -14,7 +14,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 
 ## Current Baseline
 
-- WI1–WI12 全 [x]（WI12 报告冻结 findings 7）；main @ `fda4308` clean；门禁基线 `2658,2601,2603,2663`。
+- WI1–WI12 全 [x]（WI12 报告冻结 findings 7）；main @ `f591e71`（WI12 tick 后；审计对象基线 fda4308）clean；门禁基线 `2658,2601,2603,2663`。
 - OA-1..OA-7 现态如来源行探针所述（三 P1 兼容语义缺口 + 两 P2 勘误 + 两 P3 观察）。
 
 ## Goals
@@ -133,7 +133,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写；dispatch 行精确文法 `- dispatch review #id to actor`。）
+- dispatch review #review-20261231-2026-12-31-16000-wi13-open-audit-findings-fix-plan-1-8f1e4b2a to morm13-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-16000-wi13-open-audit-findings-fix-plan-1-8f1e4b2a
+  （冷启动独立复审通过：七 findings 路由逐条吻合冻结审计报告；全部 KEY 探针独立实读复证——上游注入两层分布（EQL 编译层 + GenSqlHelper driver 层）实锤，混合路线裁定 8 成立（nop-eql moon.pkg 零模型依赖实证）；OA-2/OA-3 现态全实锤（上游两错误码字面 verbatim 命中、ReplicaChannel 谓词实读吻合）；ISS-0058 (a)3 与 Capability 已交付矛盾、README L40 stale carriers、delete_direct 死分支实证；格式面 11 键过 regex、占位零伪 id、ISS-0059 空位。非阻塞观察三条已折入裁定：(a) 基准 HEAD 统一 f591e71（cosmetic）；(b) 上游 pin checkout 实 HEAD c8bee6e4，executor 行锚引用前先确认 checkout HEAD；(c) Closure dispatch 行收口时无尾注落——尾注形会使 ledger 判 malformed，且 dispatch 行落位后 Executor 不得为 <待派>；裁定 10 附注：route() 现无生产调用方（仅 wbtest 消费），「调用方同批更新」空集可满足。）
 
 ## Verification
 
