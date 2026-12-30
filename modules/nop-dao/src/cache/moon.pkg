@@ -1,0 +1,8 @@
+import {
+  "entropy-cloud/nop-cache/contract" @ccon,
+  "entropy-cloud/nop-cache/local" @clocal,
+  "entropy-cloud/nop-core/value" @vae,
+  "entropy-cloud/nop-dao/logical_delete" @ldel,
+  "entropy-cloud/nop-dao/session",
+  "entropy-cloud/nop-orm-model/model" @mdl,
+}

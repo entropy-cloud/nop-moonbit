@@ -15,15 +15,39 @@
 /// 精确匹配（sql 文本全等）返回。
 /// INV-SL2（错误投影注入）：`fail_rows` 注入负行数（driver 包 INV-D3 失败信号
 /// 约定），flush 失败错误投影经既有 `SessionError::EFlushFailed` 承载。
-/// INV-SL3（WI9 carrier 占位）：二级缓存/失效/事件投影/批量一致性归 WI9（裁定
-/// 9）；竖切片触 session 一级缓存（identity map）即止，缓存可观察位以
-/// `WI9_CACHE_CARRIER` 声明占位不实现。
+/// INV-SL3（WI9 carrier 消费兑现）：二级缓存/失效/事件投影/批量一致性已由
+/// WI9 交付（`src/cache` 包 + `src/cache/README.mbt.md`）；`WI9_CACHE_CARRIER`
+/// 占位声明升级为真实 face 披露（占位→实现差异：WI8 时点仅声明不实现，WI9
+/// 落 region/键形态/读写穿透/失效/fence-CAS/租户与逻辑删除交互/批量一致性/
+/// 宿主边界登记表，wire 消费 nop-cache `Cache` trait）；竖切片缓存可观察位
+/// 经 `slice_cached_props` 走真实二级缓存面（一级命中优先 + 读穿透）。
 /// INV-SL4（case 表双承载）：case 表权威面在 `modules/nop-dao/README.mbt.md`
 /// 竖切片节（裁定 4），计划存摘要；本包测试逐 case 逐字可观察断言。
 
 ///|
-/// WI9 缓存可观察位（INV-SL3 占位声明；实现本体归 WI9）
-pub const WI9_CACHE_CARRIER : String = "WI9 carrier"
+/// WI9 缓存可观察位（INV-SL3 消费兑现：占位→真实 face 披露）
+pub const WI9_CACHE_CARRIER : String = "WI9 cache delivered: src/cache region/key/read-through/invalidation face (placeholder consumed)"
+
+///|
+/// 竖切片二级缓存读位（INV-SL3 wire 消费 src/cache 面）：store 按模型位 +
+/// 显式开关取 region；一级命中优先（session identity map 命中投影即返）；
+/// 未命中走 region 读穿透（键形态 cache_key：租户前缀复合键 /
+/// isGlobalUniqueId 免前缀）；region 关（None）直接 loader。
+pub fn slice_cached_props(
+  store : @cache.GlobalCacheStore,
+  bits : @cache.EntityCacheModelBits,
+  session_hit : Map[String, @vae.Value]?,
+  tenant_id : String?,
+  global_unique_id : Bool,
+  id_string : String,
+  loader : (String) -> Map[String, @vae.Value]?,
+) -> Map[String, @vae.Value]? {
+  let key = @cache.cache_key(id_string, tenant_id, global_unique_id)
+  match @cache.GlobalCacheStore::region_for(store, bits) {
+    Some(r) => @cache.resolve_props(session_hit, Some(r), key, loader)
+    None => loader(key)
+  }
+}
 
 ///|
 /// 确定性内存桥 Driver（INV-SL1）：解析 INSERT/UPDATE 落内存行集 + 脚本化

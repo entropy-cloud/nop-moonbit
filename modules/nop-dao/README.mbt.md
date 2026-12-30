@@ -16,6 +16,7 @@
 - `tenant/`（WI5 增量，上游 @ pin `5b0e96ca…` 逐文件实名锚）：多租户语义投影——`TenantProvider` 注入 trait（ContextProvider.currentTenantId() 投影）+ `tenant_fill`（EntityPersisterImpl L447-467 persist 前空租户填上下文）+ `tenant_protect`（L652-661 跨租户 fail-closed）+ `tenant_guard_set`（OrmErrors L390 脏实体改租户列拒绝）+ `require_entity_tenant`（OrmErrors L243）+ `tenant_filter`/`apply_tenant_filter`（GenSqlHelper L101-105/L485-487 eq 自动过滤投影，注入可观察；`disabled` = `orm_disableTenantFilter` 跳过位）+ `DEFAULT_TENANT_ID`（DaoConstants L17）/`effective_tenant` 缺省位 + `MockTenantProvider::with_temp` 临时切换全路径恢复 + `TenantOrmSessionEntityCache`（session 一级缓存按 tenantId 分桶投影，跨租户互不可见）+ `TenantResourceCache`（VFS 资源租户隔离声明，TenantAwareResourceLoadingCache）。租户上下文源 = 宿主注入；实体模型面消费 WI1 `nop-orm-model` `tenant_prop`（wire-not-rebuild）；EQL 编译期默认过滤归 WI6/WI7。
 - `logical_delete/`（WI5 增量）：逻辑删除投影——`on_save_init`（LogicalDeleteHelper onSave：flag 空初始化 0/version 空初始化 0，EntityPersisterImpl L308 调用位）+ `on_delete_convert`（onDelete：flag=1 + `newDeleteVersion`；flag/version 同列仅写版本；EntityPersisterImpl L338-339 delete→UPDATE 判定，终态 DELETED 归 WI2 状态机）+ `delete_flag_filter`（L838-839 + GenSqlHelper L495 查询自动补 `flag = 0`）+ `entity_disable_logical_delete`（`orm_disableLogicalDelete` 绕过位，OrmEntity L737-743/IOrmEntity L307-309）+ `compile_sql`（IOrmSessionFactory compileSql disableLogicalDelete 形；EQL 编译期注入归 WI6/WI7）。`DeleteVersionGenerator` 注入 trait = `env.newDeleteVersion()` 闭包面；模型面消费 WI1 `use_logical_delete`/`delete_flag_prop`/`delete_version_prop`；`CrudBizModel.findLogicalDeleted()` = service 层 Non-Goal。
 - `shard/`（WI5 增量）：分片运行时投影——`ShardMissingPolicy` 闭集（MissingShardPolicy NONE/FAIL/DEFAULT_SHARD/FANOUT）+ 缺分片键 FAIL fail-fast `ERR_ORM_SHARD_CONDITION_MISSING` + `ShardSelector` 注入 trait/`ForcedShardSelector`/`ShardSelection` 单 querySpace 约束 + `FanoutQueryPlan`/`fanout_plan`（**wire 消费 WI2 已交付 `nop-orm-model` `@ddl.shard_table_names` N 表展开面**，`shardTableName ?? tableName` 回退 + INV-DE3 fail-closed，零重建）。分片事务一致性复用 WI4 `TxTemplate` 面；`ShardMarkerInjector`（EQL 分片标记）归 WI6；真实多数据源 = 宿主。
+- `cache/`（WI9 增量，上游 @ pin `5b0e96ca…` 逐文件实名锚，详见 `src/cache/README.mbt.md`）：实体二级缓存/失效面——region 按 entityName 命名（`SessionFactoryImpl` L76 投影）+ 键形态三支（idString / 租户前缀复合键 `tenantId + ":" + idString`（`getCacheKey` L649-668）/ `isGlobalUniqueId` 免前缀（`TenantOrmSessionEntityCache` 回退 sharedCache 同源））+ `useGlobalCache` 模型位双半区默认关（init L78：模型位 `EntityCacheModelBits` 显式输入面 × `CFG_ENTITY_GLOBAL_CACHE_ENABLED` store 开关投影；probe 实证 `OrmEntityModel` 封闭清单加字段破坏 `pub(all)` 全字段字面量——模型清单零触碰，披露于 cache 包 README）+ 读穿透（miss→loader→fence 快照 CAS 胜者回填版本化值）+ 写穿透（flush 后 put 位投影 + missing 分支）+ 一级命中优先（identity map 命中即返，region/loader 均不触碰）+ save/update/delete flush 路同一 evict（fence 立即推进 + 墓碑置空——Cache 契约无 remove 面，真实 removeAsync = 宿主边界登记行）+ 事务级聚合 evict listener（pendingTxnEvictKeys 集集聚：afterCommit 派发移除 / ROLLBACK·close 仅清理不失效；裁定 10 形态，零 event bus）+ GenerationFence 世代围栏（唯一回填公式 readGen == fenceGen，CAS 必败投影）+ 租户键隔离（跨租户不可见）+ 逻辑删除失效交互（WI5 删除转 UPDATE 同一失效路，delVersion 推进旧值不可命中）+ 批量一致性（批量逐键聚合 evict + updateByQuery/deleteByQuery region 级聚合失效）+ 宿主分布式缓存边界登记表四行（裁定 11：广播/簇/removeAsync/真实时钟——声明不实现）。**wire 消费 `nop-cache` `Cache` trait**（local LruCache `[String, Value]` 单态实例，nop-cache 本体零改动，依赖无环 `moon check` 实证）。
 
 ## 保真/降级表
 
@@ -35,6 +36,8 @@
 | 事务边界执行（begin/commit/rollback 物理执行）、连接/池/JDBC | host 注入闭包 `TxResource`（WI4）；真实连接 = db-schema WI5 live 载体 |
 | `@Tx`/`@SingleSession` 注解反射、AOP 织入 | 声明面投影（`TxAnnotation`/`SingleSessionInvoker` 显式调用形）；JVM 注解/AOP 运行时 = 宿主 |
 | 读写分离真实数据源/驱动路由 | 声明 + fail-safe 决策面投影（`ReadWriteRouter`）；JDBC 数据源 = 宿主 |
+| 全局缓存载体（ICacheProvider 远程簇）/分布式失效广播/removeAsync/真实时钟 TTL | host 边界登记（WI9 `host_boundary_registry()` 四行显式声明；本面 region = local LruCache wire 消费投影、移除位 = 世代推进 + 墓碑投影、TTL = tick 注入） |
+| `useGlobalCache` 模型位承载 | `EntityCacheModelBits` 显式输入面（默认关，probe 披露见 cache 包 README）；读取位 `region_for` 双半区保真 |
 
 ## 测试入口
 
@@ -52,7 +55,7 @@ cd modules/nop-dao && moon test --target all    # 成员级四后端
 
 - `dynamic/`（INV-DY1~DY4）：`DynamicOrmEntity` 动态实体面——map 承载属性存取（上游 `support/DynamicOrmEntity.java` `values`/`refProps` 投影）+ `prop_get`/`prop_set` 分派门禁（compute/view/toMany 写拒绝 → `nop.err.orm.entity-prop-not-allow-set` 谱系）+ `to_session_entity` 同一 session 面接线（WI2 `SessionEntity`，零第二套会话语义）+ `apply_domain` 扩列（wire 消费 WI1 `nop-orm-model` `sync_column_domain`/`resolve_sql_type`/`default_data_type_name` stdSqlType↔stdDataType 映射，零重建；未知类型 fail-loud）。
 - `ext/`（INV-EX1~EX3）：自定义实体/DAO/方言三扩展点——`EntityRegistry`（实体名 → `EntityFactory` 注册/替换，缺省回退动态实体缺省工厂；锚 `dao/OrmDaoProvider.java`）；`DaoRegistry` + `DefaultDao`（`IEntityDao.java` getEntityName/getTableName/isUseLogicalDelete/isUseTenant 元数据族投影）；`DialectRegistry` + `DialectExtension`（wire 消费 WI6 `SqlDialect`/`Capability`：扩展只做能力位输入变换 `Capability::of(base)` 叠加，SQL 生成器零重建；锚 `dialect/*.dialect.xml` 方言声明族）。
-- `slice/`（INV-SL1~SL4）：端到端竖切片底座——`BridgeDriver`（注入 Driver + 确定性内存桥，MockDriver 先例形：参数化 INSERT/UPDATE SqlDesc 前缀解析落内存行集 + 脚本化 SELECT 精确匹配 + 负行数失败注入）+ `BridgeRowLoader`（`OrmRowLoader` 桥接装载）+ 组合面（tenant filter/logical delete plan/dynamic entity wire）；`WI9_CACHE_CARRIER` 占位声明（二级缓存/失效归 WI9，裁定 9）。
+- `slice/`（INV-SL1~SL4）：端到端竖切片底座——`BridgeDriver`（注入 Driver + 确定性内存桥，MockDriver 先例形：参数化 INSERT/UPDATE SqlDesc 前缀解析落内存行集 + 脚本化 SELECT 精确匹配 + 负行数失败注入）+ `BridgeRowLoader`（`OrmRowLoader` 桥接装载）+ 组合面（tenant filter/logical delete plan/dynamic entity wire）；`WI9_CACHE_CARRIER` 占位已由 WI9 消费兑现为真实 face 披露（二级缓存可观察位 `slice_cached_props` 走 `src/cache` 真实面：一级命中优先 + 读穿透；**占位→实现差异诚实披露**：WI8 时点仅声明不实现，WI9 落 region/键形态/读写穿透/失效/fence-CAS/租户与逻辑删除交互/批量一致性/宿主边界登记表，wire 消费 nop-cache `Cache` trait）。
 
 ### 四类支持边界表（INV-DY1）
 
@@ -76,8 +79,10 @@ cd modules/nop-dao && moon test --target all    # 成员级四后端
 | C7 事务回滚 | `with_tx` body 抛错 | 事件序 `TxBegin → Exec → TxRollback`；先前 Exec 保留（确定性桥不做回滚值恢复——值恢复归 WI9 事务语义边界 Non-Goal 沿用） |
 | C8 租户 fill+filter | `tenant_fill`（空租户）→ 写桥 → `apply_tenant_filter` | fill 后 tenant=t9 落 INSERT 第 3 列；过滤条件逐字 `t_user.tenant = :tenant`；`disabled` 位零注入 |
 | C9 跨租户 fail-closed | `tenant_protect`（实体 t1 vs 上下文 t9） | 错误投影 `TenantError::ETenantOtherTenant("User","t1","t9")` |
-| C10 逻辑删除 + 动态实体 + WI9 carrier | `delete_flag_filter`/`compile_sql` + `DynamicOrmEntity` → `OrmSession::save` | 读计划逐字 `SELECT * FROM t_user WHERE id = 7 AND deleted = 0`；动态实体经同一 session 面派发 `SaveOp(User,#7)`；`WI9_CACHE_CARRIER = "WI9 carrier"` 占位（实现归 WI9） |
+| C10 逻辑删除 + 动态实体 + WI9 carrier | `delete_flag_filter`/`compile_sql` + `DynamicOrmEntity` → `OrmSession::save` | 读计划逐字 `SELECT * FROM t_user WHERE id = 7 AND deleted = 0`；动态实体经同一 session 面派发 `SaveOp(User,#7)`；`WI9_CACHE_CARRIER` 占位已由 WI9 消费兑现为真实 face 披露（实现见 C11/C12 与 `src/cache` 面） |
+| C11 WI9 二级缓存消费 | `slice_cached_props`（store 开关 + 模型位双半区） | 默认关 → 直接 loader；显式开启 → region 读穿透回填 + 二次读命中（loader 恰一次）；flush 后失效 → 再读重新穿透（`WI9_CACHE_CARRIER` 占位消费兑现：占位→实现差异见 slice INV-SL3） |
+| C12 WI9 租户键隔离切片 | `slice_cached_props`（t1/t2 同 id） | t1 回填值对 t2 不可见（租户前缀复合键 `t1:7` ≠ `t2:7`；t2 读 miss 走自身 loader） |
 
 ### 测试入口增量
 
-`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块；包级合计 113 test 块，四后端绿（全树现值 wasm 2643 / wasm-gc 2586 / js 2588 / native 2648，unsupported 4/2 为 target 依赖既有位）。
+`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块。WI9 增量：`cache` 包 12 test 块（五契约族 + 边界登记 + 版本化值兼容解包）+ slice C11/C12 两块（占位消费 + 租户隔离切片），包级合计 127 test 块，四后端绿（全树现值 wasm 2658 / wasm-gc 2601 / js 2603 / native 2663，unsupported 4/2 为 target 依赖既有位）。

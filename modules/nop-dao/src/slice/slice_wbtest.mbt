@@ -1,6 +1,7 @@
 /// WI8 测试族：端到端竖切片（读/写/事务/租户 → 桥接 DB 逐字可观察断言）。
 /// case 表权威面：modules/nop-dao/README.mbt.md 竖切片节（裁定 4）；本文件
-/// 逐 case 逐字断言。WI9 carrier 位见 INV-SL3（占位不实现）。
+/// 逐 case 逐字断言。WI9 carrier 位见 INV-SL3（占位已消费为真实 face，
+/// C11/C12 二级缓存切片）。
 
 ///|
 /// C7 反例错误类型
@@ -303,6 +304,95 @@ test "竖切片 C10 逻辑删除 flag 过滤 + 动态实体同一 session 面 Sa
   assert_eq(s.ops.length(), 1)
   assert_eq(s.ops[0].kind, @session.SaveOp)
   assert_eq(s.ops[0].entity_name, "User")
-  // WI9 缓存可观察位：carrier 声明占位（裁定 9，实现归 WI9）
-  assert_eq(WI9_CACHE_CARRIER, "WI9 carrier")
+  // WI9 缓存可观察位：carrier 占位消费兑现为真实 face 披露（INV-SL3）
+  assert_eq(
+    WI9_CACHE_CARRIER,
+    "WI9 cache delivered: src/cache region/key/read-through/invalidation face (placeholder consumed)",
+  )
+}
+
+///|
+/// C11 WI9 二级缓存读位：region 关（模型位默认关）→ 直接 loader（一级优先/
+/// 二级短路）；region 显式开启 → 读穿透回填 + 二次读命中（loader 恰一次）
+test "竖切片 C11 WI9 二级缓存消费：开关默认关/显式开启读穿透" {
+  let store = @cache.GlobalCacheStore::new()
+  let rows : Map[String, Map[String, @vae.Value]] = Map::from_array([
+    ("7", Map::from_array([("name", @vae.Value::VStr("n1"))])),
+  ])
+  let mut calls = 0
+  let loader = fn(_key) {
+    calls += 1
+    rows.get(_key)
+  }
+  // 默认关：直接 loader（useGlobalCache 双半区默认关）
+  let v1 = slice_cached_props(
+    store,
+    @cache.EntityCacheModelBits::default("User"),
+    None,
+    None,
+    false,
+    "7",
+    loader,
+  )
+  assert_eq(calls, 1)
+  assert_eq(v1.unwrap().get("name"), Some(@vae.Value::VStr("n1")))
+  // 显式开启（store 开关 + 模型位）→ region 读穿透；二次读命中零 loader
+  @cache.GlobalCacheStore::enable(store)
+  let enabled : @cache.EntityCacheModelBits = {
+    entity_name: "User",
+    use_global_cache: true,
+  }
+  let r = @cache.GlobalCacheStore::region_for(store, enabled).unwrap()
+  let v2 = @cache.CacheRegion::read_through(
+    r,
+    @cache.cache_key("7", None, false),
+    loader,
+  )
+  assert_eq(calls, 2)
+  assert_eq(v2.unwrap().get("name"), Some(@vae.Value::VStr("n1")))
+  let v3 = @cache.CacheRegion::read_through(
+    r,
+    @cache.cache_key("7", None, false),
+    loader,
+  )
+  assert_eq(calls, 2)
+  assert_eq(v3.unwrap().get("name"), Some(@vae.Value::VStr("n1")))
+  // flush 后失效位（save/update/delete 同一 evict 路）→ 再读重新穿透
+  @cache.flush_evict(r, None, None, "7")
+  ignore(
+    @cache.CacheRegion::read_through(
+      r,
+      @cache.cache_key("7", None, false),
+      loader,
+    ),
+  )
+  assert_eq(calls, 3)
+}
+
+///|
+/// C12 WI9 租户键隔离切片：t1 回填值对 t2 不可见（租户前缀复合键）
+test "竖切片 C12 WI9 租户键隔离切片" {
+  let store = @cache.GlobalCacheStore::new()
+  @cache.GlobalCacheStore::enable(store)
+  let enabled : @cache.EntityCacheModelBits = {
+    entity_name: "User",
+    use_global_cache: true,
+  }
+  ignore(@cache.GlobalCacheStore::region_for(store, enabled))
+  let rows_t1 : Map[String, Map[String, @vae.Value]] = Map::from_array([
+    ("t1:7", Map::from_array([("name", @vae.Value::VStr("tenant-one"))])),
+  ])
+  let v1 = slice_cached_props(store, enabled, None, Some("t1"), false, "7", fn(
+    _k,
+  ) {
+    rows_t1.get(_k)
+  })
+  assert_eq(v1.unwrap().get("name"), Some(@vae.Value::VStr("tenant-one")))
+  // t2 同 id：键不同 → 不可见（loader miss）
+  let v2 = slice_cached_props(store, enabled, None, Some("t2"), false, "7", fn(
+    _k,
+  ) {
+    None
+  })
+  assert_eq(v2 is None, true)
 }

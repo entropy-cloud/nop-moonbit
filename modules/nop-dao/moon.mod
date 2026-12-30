@@ -19,6 +19,7 @@ source = "src"
 
 import {
   "entropy-cloud/nop-core@0.1.0",
+  "entropy-cloud/nop-cache@0.1.0",
   "entropy-cloud/nop-eql@0.1.0",
   "entropy-cloud/nop-orm-model@0.1.0",
 }

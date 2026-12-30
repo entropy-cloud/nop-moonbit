@@ -1,5 +1,6 @@
 import {
   "entropy-cloud/nop-core/value" @vae,
+  "entropy-cloud/nop-dao/cache",
   "entropy-cloud/nop-dao/driver",
   "entropy-cloud/nop-dao/dynamic",
   "entropy-cloud/nop-dao/logical_delete" @ldel,
