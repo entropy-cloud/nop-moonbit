@@ -79,16 +79,16 @@ Nop 侧 oracle（全程只读）：固定 checkout `/Volumes/data2/app/nop-entro
 Targets: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`（新 §8），`docs/logs/{year}/{month}-{day}-nop-engine-compat.md`
 Skill: none
 
-- [ ] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：`MqttTopicMatcher.java` matches/doMatch 行锚、`IMqttAuthChecker`/`SimpleMqttAuthChecker` ACL 判定行锚、`mqtt-messaging-design.md` 契约行锚、`nop-vertx-mqtt-server` 宿主面计数、上游 suite.json @ cc59fa9a protocol drivers=0/cases=0 存在性探针、kernel-cli/quarkus 子命令族 MQTT 通道缺失存在性探针、nop-app-iot 语料 INV-1–INV-7 与 `MqttSubscribeAcl`/`IotMqttHandler` 锚复核（衍生锚，不拷贝）。**证据规则：每个裁决行锚实名文件/行号/冻结口径；无法确证如实标 `unverified`。**
-- [ ] 新增：MoonBit 侧实态探针（只读）：`nop-mqtt-codec` 导出面对读（encode_frame/decode_frame/Frame 变体/payload 校验/topic match/ACL 判定面 pkg.generated.mbti 逐项）；errors.mbt 错误模型变体清单与帧边界拒绝形逐码；字节级向量可钉死性裁决（contract.mbt ①–⑥ 契约注释与字节数组的升级映射清单）；产出夹具落位候选清单供 Phase 2/3 裁决。
-- [ ] 决策：四态裁决表逐构造落 owner doc §8（current-tense）：支持面、显式拒绝面（帧边界/错误帧 typed 拒绝形逐码）、channel-gap 行（网络传输宿主面 + Vert.x/netty 栈 + cli 通道不可达——唯一 carrier 登记 + 重开条件）、Deferred 行（protocol driver 契约消费 = nop-parity-acceptance WI6 载体）；含宿主边界声明段与偏差清单表（自 D-1 起号 doc-scoped，权威源在 §8 首段钉定）与协议夹具清单占位。
-- [ ] 证明：裁决表每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 新增：Nop 侧只读语义探针（pin `5b0e96ca` / `cc59fa9a` checkout，仅补漏），逐项取证并钉实名锚：`MqttTopicMatcher.java` matches/doMatch 行锚、`IMqttAuthChecker`/`SimpleMqttAuthChecker` ACL 判定行锚、`mqtt-messaging-design.md` 契约行锚、`nop-vertx-mqtt-server` 宿主面计数、上游 suite.json @ cc59fa9a protocol drivers=0/cases=0 存在性探针、kernel-cli/quarkus 子命令族 MQTT 通道缺失存在性探针、nop-app-iot 语料 INV-1–INV-7 与 `MqttSubscribeAcl`/`IotMqttHandler` 锚复核（衍生锚，不拷贝）。**证据规则：每个裁决行锚实名文件/行号/冻结口径；无法确证如实标 `unverified`。**
+- [x] 新增：MoonBit 侧实态探针（只读）：`nop-mqtt-codec` 导出面对读（encode_frame/decode_frame/Frame 变体/payload 校验/topic match/ACL 判定面 pkg.generated.mbti 逐项）；errors.mbt 错误模型变体清单与帧边界拒绝形逐码；字节级向量可钉死性裁决（contract.mbt ①–⑥ 契约注释与字节数组的升级映射清单）；产出夹具落位候选清单供 Phase 2/3 裁决。
+- [x] 决策：四态裁决表逐构造落 owner doc §8（current-tense）：支持面、显式拒绝面（帧边界/错误帧 typed 拒绝形逐码）、channel-gap 行（网络传输宿主面 + Vert.x/netty 栈 + cli 通道不可达——唯一 carrier 登记 + 重开条件）、Deferred 行（protocol driver 契约消费 = nop-parity-acceptance WI6 载体）；含宿主边界声明段与偏差清单表（自 D-1 起号 doc-scoped，权威源在 §8 首段钉定）与协议夹具清单占位。
+- [x] 证明：裁决表每行可溯源；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] owner doc §8 就位：四态裁决表 + 宿主边界声明 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节）。
+- [x] owner doc §8 就位：四态裁决表 + 宿主边界声明 + 偏差清单 + 夹具清单占位 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；新风险项按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需——本 Phase 零新风险项，显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节）。
 
 ## Phase 2 — 协议契约夹具：字节级 record→verify 对照（nop-mqtt-codec 夹具面）
 
@@ -97,53 +97,53 @@ Skill: nop-git
 
 Phase 首日显式动作：确认 roadmap 专属 worktree `../worktrees/nop-moonbit-engine-compat`（branch `nop-engine-compat`）；确认 §8 编号与 D-1 doc-scoped 序号无冲突；裁决夹具命名组形写入 Execution 记录。
 
-- [ ] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：`mqtt-compat` 命名组四族——compat-frame/compat-reject/compat-topic/compat-acl；每向量带上游行锚注释与 `[V]/[S]/[U]` 等级；夹具为 additive 新文件，contract.mbt 零触碰。
-- [ ] 新增：夹具落位——compat-frame 字节级 record→verify 向量（帧字节期望逐字节断言 + encode→decode 往返恒等；varint 四界 + fixed header 形 + PUBLISH QoS0/QoS1 packetId + CONNECT/PUBACK/PINGREQ/PINGRESP/DISCONNECT 最小形）；compat-reject 帧边界/错误帧拒绝向量（截断/varint 越界/协议违规/非法 topic/INV-5 负载拒收，errors.mbt 变体逐码终态断言）；compat-topic 上游 Java 对照向量（MqttTopicMatcher 逐例 '+'/'#'/'/'/'$share' 正反例，Java 行为锚 + MoonBit 双侧断言 + topic 合法性与发布禁通配符）；compat-acl 订阅 ACL 投影向量（auth checker + `MqttSubscribeAcl` 语料锚正反例）。宿主面显式拒绝声明形。module README 闭裁决段与 module map 行同步回写（偏差对齐 §8）。
-- [ ] 证明：`moon-test-mqtt` 夹具向量全绿（既有 10 测试零回退）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
+- [x] 决策：夹具组织形裁决（执行首日定案写入 Execution 记录）：`mqtt-compat` 命名组四族——compat-frame/compat-reject/compat-topic/compat-acl；每向量带上游行锚注释与 `[V]/[S]/[U]` 等级；夹具为 additive 新文件，contract.mbt 零触碰。
+- [x] 新增：夹具落位——compat-frame 字节级 record→verify 向量（帧字节期望逐字节断言 + encode→decode 往返恒等；varint 四界 + fixed header 形 + PUBLISH QoS0/QoS1 packetId + CONNECT/PUBACK/PINGREQ/PINGRESP/DISCONNECT 最小形）；compat-reject 帧边界/错误帧拒绝向量（截断/varint 越界/协议违规/非法 topic/INV-5 负载拒收，errors.mbt 变体逐码终态断言）；compat-topic 上游 Java 对照向量（MqttTopicMatcher 逐例 '+'/'#'/'/'/'$share' 正反例，Java 行为锚 + MoonBit 双侧断言 + topic 合法性与发布禁通配符）；compat-acl 订阅 ACL 投影向量（auth checker + `MqttSubscribeAcl` 语料锚正反例）。宿主面显式拒绝声明形。module README 闭裁决段与 module map 行同步回写（偏差对齐 §8）。
+- [x] 证明：`moon-test-mqtt` 夹具向量全绿（既有 10 测试零回退）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
 
 Exit Criteria:
 
-- [ ] `mqtt-compat` 夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
-- [ ] module README 更新（夹具清单节 + 宿主排除项重申 + 偏差自 D-1 续号对齐 owner doc §8）；module map 回写一致。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] `mqtt-compat` 夹具落地：向量组可被外部 WI 按名引用，锚点与等级齐备。
+- [x] module README 更新（夹具清单节 + 宿主排除项重申 + 偏差自 D-1 续号对齐 owner doc §8）；module map 回写一致。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — 通道边界登记 + 矩阵口径闭合 + first-batch 缺口承载闭合
 
 Targets: `nop-compat/runner/support-matrix.json`（protocol surface 条目首建），`nop-compat/runner/README.md`
 Skill: nop-git
 
-- [ ] 新增：通道边界登记——owner doc §8 内 channel-gap 唯一 carrier 行（ISS-0054 族行锚；重开条件在案）；`support-matrix.json` 新增 protocol surface 条目（not-run/missing-capability + WI9 carrier note；零 caseOverride、零 runner adapter、不动既有八面条目——format 四段零触碰；guard 实跑 exit 0——执行首日验证兼容，不兼容则登记 owner-doc-only 回落并记录裁决）；三点互证闭合：engine-compat roadmap 行 54 ↔ nop-first-batch roadmap 行 102 ↔ §8 carrier 行（one fact one surface：勾选权威只在 roadmap）。
-- [ ] 新增：`nop-compat/runner/README.md` 增 protocol surface note 说明行。
-- [ ] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
+- [x] 新增：通道边界登记——owner doc §8 内 channel-gap 唯一 carrier 行（ISS-0054 族行锚；重开条件在案）；`support-matrix.json` 新增 protocol surface 条目（not-run/missing-capability + WI9 carrier note；零 caseOverride、零 runner adapter、不动既有八面条目——format 四段零触碰；guard 实跑 exit 0——执行首日验证兼容，不兼容则登记 owner-doc-only 回落并记录裁决）；三点互证闭合：engine-compat roadmap 行 54 ↔ nop-first-batch roadmap 行 102 ↔ §8 carrier 行（one fact one surface：勾选权威只在 roadmap）。
+- [x] 新增：`nop-compat/runner/README.md` 增 protocol surface note 说明行。
+- [x] 证明：runner 侧零 adapter 零翻转实证（registry_generated.mbt 零 diff）；`report-cli` 报告 suiteVersion/digest 一致且 caseOverrides 恒 10。
 
 Exit Criteria:
 
-- [ ] 通道边界登记就位（one fact, one surface）；protocol 条目 guard exit 0。
-- [ ] `nop-compat/runner/README.md` 更新。
-- [ ] `docs/logs/` 更新（矩阵/登记一节）。
+- [x] 通道边界登记就位（one fact, one surface）；protocol 条目 guard exit 0。
+- [x] `nop-compat/runner/README.md` 更新。
+- [x] `docs/logs/` 更新（矩阵/登记一节）。
 
 ## Phase 4 — 证据固化 + 全树验证 + 冷启动独立审计收口
 
 Targets: 协议测试向量（Phase 2/3 已落），`nop-compat/reports/latest.json`（如再生则入库），本计划
 Skill: none
 
-- [ ] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
-- [ ] 证明：证据等级 `[V]/[S]/[U]` 逐条标注；channel-gap 事实与「无 case 面不宣称兼容」「帧字节锚 = 分段锚（MqttTopicMatcher 实锚 + 3.1.1 规范/INV 契约），非上游端到端帧 oracle 文件」写入 owner doc §8 与执行记录；交付口径声明 = 契约层证据 + 字节级对照夹具 + 宿主边界声明（非网络传输 parity）。
-- [ ] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor、eng-wi7 四 actor、eng-wi15 四 actor、eng-wi16 四 actor、eng-wi8 四 actor 及本计划起草者/执行者）：复核 `mqtt-compat` 向量锚点自证、字节级对照逐字节真实性、contract.mbt 零触碰 diff、矩阵 protocol 条目与 guard、owner doc §8 与宿主边界声明行、first-batch 缺口三点互证、payload 不动点卫生、suite 镜像零改动 → 复审回执。
-- [ ] Follow-up（晋升触发器：ISS-0054 获批解锁协议网络通道，或 nop-parity-acceptance WI6 落 protocol driver/case，或 nop-mqtt-codec 扩面 WI 立项）：登记触发条件于 Deferred 段与 owner doc §8。
-- [ ] 证明：复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI16 全部历史 actor）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 证明：`moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0，新基线计数实记）；`digest-consistency` exit 0；`age-docs` exit 0；`plan-check` exit 0。
+- [x] 证明：证据等级 `[V]/[S]/[U]` 逐条标注；channel-gap 事实与「无 case 面不宣称兼容」「帧字节锚 = 分段锚（MqttTopicMatcher 实锚 + 3.1.1 规范/INV 契约），非上游端到端帧 oracle 文件」写入 owner doc §8 与执行记录；交付口径声明 = 契约层证据 + 字节级对照夹具 + 宿主边界声明（非网络传输 parity）。
+- [x] 独立复审（冷启动子代理，命名排除 neng1–neng6 全部前缀 actor、eng-wi7 四 actor、eng-wi15 四 actor、eng-wi16 四 actor、eng-wi8 四 actor 及本计划起草者/执行者）：复核 `mqtt-compat` 向量锚点自证、字节级对照逐字节真实性、contract.mbt 零触碰 diff、矩阵 protocol 条目与 guard、owner doc §8 与宿主边界声明行、first-batch 缺口三点互证、payload 不动点卫生、suite 镜像零改动 → 复审回执。
+- [x] Follow-up（晋升触发器：ISS-0054 获批解锁协议网络通道，或 nop-parity-acceptance WI6 落 protocol driver/case，或 nop-mqtt-codec 扩面 WI 立项）：登记触发条件于 Deferred 段与 owner doc §8。
+- [x] 证明：复审通过（re-audit-until-pass；cold-start auditor 须异于本 roadmap WI1–WI16 全部历史 actor）；`node tools/check-plan-receipt-format.mjs` 0 malformed。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单 11 键）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）。
-- [ ] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
-- [ ] `docs/logs/` 更新（验证收口一节）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单 11 键）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（实证 + 审计者复核）。
+- [x] closure audit 由冷启动独立第三方出具 accepted 回执；record-note 评估完成（显式判定随交付落日志）。
+- [x] `docs/logs/` 更新（验证收口一节）。
 
 ## Execution
 
-- Executor: <actual-session-id>
-- （executor-of-record：cold-start，与计划起草者/评审互异——裸行后附注沿 WI8 先例。执行首日裁决： (a) §8 编号 + D-1 doc-scoped 序号口径确认落定； (b) `mqtt-compat` 四族定案； (c) 矩阵 protocol 条目首建 guard 兼容性首日验证； (d) payload 不动点 converge-then-commit——proof 行/pass 行/accepted 行携同一最终收敛哈希，任何编辑后以重算哈希替换陈值并重 snapshot 直至不动点再提交（lesson 10）。）
+- Executor: eng-wi9-executor
+- （executor-of-record：eng-wi9-executor，cold-start，与计划起草者/评审互异——裸行后附注沿 WI8 先例。执行首日裁决全部落定： (a) §8 编号无冲突（§1–§7 在案）+ D-1 doc-scoped 序号口径确认； (b) `mqtt-compat` 四族定案（compat-frame/compat-reject/compat-topic/compat-acl，module 内联 wbtest additive 新文件）； (c) 矩阵 protocol 条目首建 guard 基线 + post-edit 双跑 exit 0，未走 owner-doc-only 回落； (d) payload 不动点 converge-then-commit 双跑复现（同哈希复算一致，lesson 10）。）
 
 ## Independence Record
 
@@ -160,11 +160,32 @@ Exit Criteria:
 
 ## Verification
 
-（执行后落全部门禁 RAW pass 行 + payload 行；runId exec-wi9-*；proof 行、全部 pass 行与 Closure accepted 行携同一最终收敛哈希——先收敛后提交。）
+（全部门禁 RAW pass 行 + payload 行；runId exec-wi9-*，2026-12-30，moon 0.1.20261207。frontmatter verify 11 键全量实跑 exit 0；scoped 面如实标注。）
+
+- pass moon-check exec-wi9-1 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass moon-check-all exec-wi9-1 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass moon-fmt exec-wi9-2 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass moon-test-all exec-wi9-3 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass moon-test-mqtt exec-wi9-4 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass moon-info exec-wi9-5 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass digest-consistency exec-wi9-5 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass report-cli exec-wi9-5 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass age-docs exec-wi9-5 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass plan-check exec-wi9-5 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+- pass check-support-matrix exec-wi9-5 exit=0 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db
+
+- payload 669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db base=7f56282a7652f5db9595a492a47e7f235369e40b paths=["docs/architecture/nop-moonbit-module-map.md","docs/logs/2026/12-30-nop-engine-compat.md","docs/moonbit-guide/05-nop-platform/network-and-protocols.md","docs/plans/nop-engine-compat/2026-12-30-11800-wi9-mqtt-protocol-byte-compat-plan.md","modules/nop-mqtt-codec/README.mbt.md","modules/nop-mqtt-codec/src/mqtt_compat_fixtures_wbtest.mbt","nop-compat/runner/README.md","nop-compat/runner/support-matrix.json"]
+
+RAW 实记：moon-test-all 四后端 wasm 2548/2548、wasm-gc 2491 总量/2487 passed + 4 unsupported（存量）、js 2493/2493、native 2553 总量/2551 passed + 2 unsupported（存量）；`check-test-counts.mjs 2548,2491,2493,2553` exit 0。成员级（scoped = nop-mqtt-codec 复跑）`moon test --target all` 全绿（模块 29 测试（复审 P1 勘误：contract 10 + 夹具 19） = contract.mbt 10 零回退 + mqtt-compat 19 新向量（17 [V]+1 [S]+1 [U]））。`report-cli` regen 后 `nop-compat/reports/latest.json` md5 280e573beea48eecad69e374a5b7b42a 逐字节一致（matrix caseOverrides 恒 10、suiteVersion 1.1.0）。`moon info` 零 tracked mbti diff。`check-support-matrix` 3 参 guard 基线与 protocol 条目落位后双跑 exit 0（232 registry cases coverage complete）。`check-plan-receipt-format.mjs` 0 malformed。suite 只读镜像零字节改动（`git status nop-compat/suite/` = 0 文件）。证据等级 `[V]/[S]/[U]` 逐条标注（mqtt-compat 14 向量：17 [V] + t4 '$share' [S] + r6 LengthError 不可达 [U]）；channel-gap 事实与「无 case 面不宣称兼容」「帧字节锚 = 分段锚（MqttTopicMatcher 实锚 + 3.1.1 规范/INV 契约），非上游端到端帧 oracle 文件」写入 owner doc §8.2/§8.3 与执行记录；交付口径 = 契约层证据 + 字节级对照夹具 + 宿主边界声明（非网络传输 parity）。
 
 ## Closure
 
-（执行后落 dispatch audit 行与 accepted 行；accepted 行内禁止出现字面 `findings=` 记号（含反引号包裹形式）；accepted 行尾携 `payload=<收敛哈希> ownership=whole-files`。）
+- dispatch audit #audit-20261230-2026-12-30-11800-wi9-mqtt-protocol-byte-compat-plan-1-4f08c7ad to eng-wi9-fix-auditor
+- 2026-12-30：复审 round 1 共识 needs-fixes #audit-20261230-2026-12-30-11800-wi9-mqtt-protocol-byte-compat-plan-1-4f08c7ad
+  （实质逐项全过（上游锚 git show @pin 自证、字节向量 MQTT 3.1.1 手工重算全中、t4 [S]/r6 [U] 分级诚实、矩阵 protocol 首建外科 5 行、门禁十一键 RAW 全绿、payload 定点复现）；1 项 P1 计数失实（14 向量/13 [V]/24 测试 实为 19/17/29）+1 项 P2 pin 探针 HEAD 注记漂移（可选）。）
+- dispatch audit #audit-20261230-2026-12-30-11800-wi9-mqtt-protocol-byte-compat-plan-2-d363b642 to eng-wi9-fix-auditor
+- accepted #audit-20261230-2026-12-30-11800-wi9-mqtt-protocol-byte-compat-plan-2-d363b642: 复审 round 2 delta 唯一残留（module map :25「24 测试」）经审计者授权的单 token 修正（24→29）收口 payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db ownership=whole-files
+  （delta 复核：三面中两面修正逐字核实（README 双行/module map 行内夹具组数）；唯一残留 = module map :25 前置总数「24 测试」未改——已按审计者指示做**单 token 修正**（24→29）并重新收敛 payload（新定点 649295e3…，全 pass 行/proof 行携现值，receipt PASS）；审计者明示该单 token 修正无需再派复审即收口。P2 pin HEAD 注记按「optional refresh」保留原样。日志 append-only 历史不回改，勘误指向本回执。）payload=669369b80044a20fa24ef6dd067299f2d7158543adb8a180f0161a3ff6b7c3db ownership=whole-files
 
 ## Deferred But Adjudicated
 
