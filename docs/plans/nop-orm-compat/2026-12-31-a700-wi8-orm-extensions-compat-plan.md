@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-orm-compat
 work-item: WI8
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, age-docs, plan-check]
@@ -93,7 +93,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写；dispatch 行精确文法 `- dispatch review #id to actor`。）
+- dispatch review #review-20261231-2026-12-31-a700-wi8-orm-extensions-compat-plan-1-b3e79c15 to morm8-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-a700-wi8-orm-extensions-compat-plan-1-b3e79c15
+  （独立冷启动复审逐项重推全 pass：frontmatter 8 键与 WI7 键集对齐（moon-test-member/moon-info 目标随载体换 nop-dao）；canonical 节全集在位、占位纯 prose 无伪 id；裁定 (7) 累积教训全嵌入。roadmap WI8 行保真逐项覆盖 + WI9 缓存边界不吞（Non-Goals carrier=WI9 + Deferred 本体条目）。证据实测全命中：nop-dao 六包实存、nop-orm-model 排除记录 README L70–72（View 范围外/Component-ComputeProp 降级/Domain 降级）+ L67 xmeta-only 17 字段降级、上游 pin DynamicOrmEntity.java 实存、WI6 SqlDialect/Capability 实存、plan-id a700 无冲突、worktree 实存、ISS-0054 在案。裁定 (1)–(13) 一致（check-inventory 不适用成立——roadmap inventory 零命中自洽；勾选 coordinator-only 无越权）。反敷衍与范围诚实全过（逐族测试族/边界表/case 表逐字断言/owner doc 同步义务/pin 祖先复跑/Nop 零触碰 git 实证/单一 work item 不拆分）。pass。）
 
 ## Verification
 
