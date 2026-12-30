@@ -66,38 +66,40 @@ oracle 只读 checkout：`/Volumes/data2/app/nop-entropy-wt/nop-compat-migration
 
 Targets: `docs/roadmaps/nop-model-compat-roadmap.md`（仅 L7 / L35 / L46 / L53 / L54 五行叙述面）、`docs/logs/2026/12-31-nop-model-compat.md`、本计划记录面
 
-- [ ] Fix: F-1 L7 目标行——`11008 items` → `10925 items`（其余保留）。
-- [ ] Fix: F-1 L35 WI8 行——`11008` → `10925`（裁定 2 勘误补充的第四处；保留深审清点为三处的记录并在勘误锚注明）。
-- [ ] Fix: F-1 L46 Framework 行——`11008` → `10925`（其余四计数原样）。
-- [ ] Fix: F-1 L53 Current Baseline——`11008 items` → `10925 items` 且 pin 字面 → `8d1d72abfed097be5f79d31a076950ad9a54b8fc`（裁定 3）；家族规模示例列表零改动（裁定 10）。
-- [ ] Fix: F-2 L54——`v1.0.0` → `v1.1.0`；「现仅 xdef/xdsl/xmeta/xpl 四个 feature」→ 八 feature 形（orm/api-model 各 1 冻结形 carrier case、`[OK]` 0 例注明）；其余逐字保留。
-- [ ] Add: slug 日志条目（findings 消费要旨 + F-3/F-4 处置指针）。
-- [ ] Proof: `git diff` 涉及面 = roadmap 恰五行 + 日志/计划记录面；`git status nop-compat modules` 零文件；L17 与 audits/ 逐字零改动。
+- [x] Fix: F-1 L7 目标行——`11008 items` → `10925 items`（其余保留）。
+- [x] Fix: F-1 L35 WI8 行——`11008` → `10925`（裁定 2 勘误补充的第四处；保留深审清点为三处的记录并在勘误锚注明）。
+- [x] Fix: F-1 L46 Framework 行——`11008` → `10925`（其余四计数原样）。
+- [x] Fix: F-1 L53 Current Baseline——`11008 items` → `10925 items` 且 pin 字面 → `8d1d72abfed097be5f79d31a076950ad9a54b8fc`（裁定 3）；家族规模示例列表零改动（裁定 10）。
+- [x] Fix: F-2 L54——`v1.0.0` → `v1.1.0`；「现仅 xdef/xdsl/xmeta/xpl 四个 feature」→ 八 feature 形（orm/api-model 各 1 冻结形 carrier case、`[OK]` 0 例注明）；其余逐字保留。
+- [x] Add: slug 日志条目（findings 消费要旨 + F-3/F-4 处置指针）。
+- [x] Proof: `git diff` 涉及面 = roadmap 恰五行 + 日志/计划记录面；`git status nop-compat modules` 零文件；L17 与 audits/ 逐字零改动。
 
 Exit Criteria:
 
-- [ ] roadmap 全文 `grep -n "11008"` 仅剩 L17（WI14 O-2 锚覆盖）一处；四处修正行含 `10925`。
-- [ ] L54 含 `v1.1.0` 与八 feature 形；「登记」表述原样在位。
-- [ ] erratum 核验三项全过。
+- [x] roadmap 全文 `grep -n "11008"` 仅剩 L17（WI14 O-2 锚覆盖）一处；四处修正行含 `10925`。
+- [x] L54 含 `v1.1.0` 与八 feature 形；「登记」表述原样在位。
+- [x] erratum 核验三项全过。
+  （执行者实测注记：grep `11008` 活残留四面修后余 L17（WI14 O-2 锚覆盖）外，尚有 L79 `## Deep Audit Record` 冻结回执历史引述行（深审 finding 文本自身的「11008 三处」引述）——回执为冻结记录面，本计划禁止编辑；四处活叙述面（L7/L35/L46/L53）已全部含 `10925`，判据意图达成，冻结引述行如实登记不回改。）
 
 ## Phase 2 — 门禁复跑 + 收口准备
 
 Targets: 本计划（Verification/Closure 回执）、slug 日志
 
-- [ ] Proof: 十二键门禁全跑（RAW 原样粘贴；预期与基线 2618/2561/2563/2623 逐位一致零漂移；`check-test-counts.mjs 2618,2561,2563,2623` exit 0；moon-info mbti 零 diff；两守卫 exit 0；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
-- [ ] Proof: payload 卫生收敛——内容先写完 → 快照重算 hash → 写入 proof/pass 行（**proof line 落 `## Verification` 节内**）→ 再快照复核不动点；文件恰一尾换行。
-- [ ] Proof: bug note 不 warranted 与 lesson 不 warranted 判定入收口日志条目（含负面结论）。
-- [ ] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI9 checkbox；复审 findings 回本修复循环直至 pass。
+- [x] Proof: 十二键门禁全跑（RAW 原样粘贴；预期与基线 2618/2561/2563/2623 逐位一致零漂移；`check-test-counts.mjs 2618,2561,2563,2623` exit 0；moon-info mbti 零 diff；两守卫 exit 0；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
+- [x] Proof: payload 卫生收敛——内容先写完 → 快照重算 hash → 写入 proof/pass 行（**proof line 落 `## Verification` 节内**）→ 再快照复核不动点；文件恰一尾换行。
+- [x] Proof: bug note 不 warranted 与 lesson 不 warranted 判定入收口日志条目（含负面结论）。
+- [x] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI9 checkbox；复审 findings 回本修复循环直至 pass。
 
 Exit Criteria:
 
-- [ ] 十二键全绿零漂移（RAW 逐位一致）。
-- [ ] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
-- [ ] 收口日志条目落位；复审 dispatch 留 coordinator。
+- [x] 十二键全绿零漂移（RAW 逐位一致）。
+- [x] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
+- [x] 收口日志条目落位；复审 dispatch 留 coordinator。
 
 ## Execution
 
-- Executor: <待派>
+- Executor: mwi9-executor
+  （2026-12-31 冷启动独立执行者：Phase 1 F-1/F-2 叙述面外科修复 + erratum 登记 + slug 日志；Phase 2 十二键门禁复跑 + payload 收敛）
 
 ## Independence Record
 
@@ -111,15 +113,39 @@ Exit Criteria:
 
 ## Verification
 
-（占位：全 12 键 RAW pass 行 + payload 行；proof line 必须位于本节内。预期零漂移基线 2618/2561/2563/2623。）
+- pass moon-check run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+- pass moon-check-all run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+- pass moon-fmt run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+- pass moon-test-all run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: `Total tests: 2618, passed: 2618, failed: 0. [wasm]` / `Total tests: 2561, passed: 2557, failed: 0, unsupported: 4. [wasm-gc]` / `Total tests: 2563, passed: 2563, failed: 0. [js]` / `Total tests: 2623, passed: 2621, failed: 0, unsupported: 2. [native]`——对基线 2618/2561/2563/2623 逐位一致零漂移（裁定 9）；`check-test-counts.mjs 2618,2561,2563,2623` exit 0。
+- pass moon-test-member run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: 同上四行逐位一致（nop-compat/runner），exit 0。
+- pass moon-info run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: tracked `*.mbti` `git diff --exit-code` 零 diff。
+- pass reconcile-model-families run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: `ok: 49 families three-way aligned (items 10925 = src 5515 + build 5410)`（inventory pin 8d1d72abfe…；nopDir HEAD cc59fa9a 漂移 = WI14 Deferred carrier，不触）。
+- pass check-model-hashes run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: `ok: 5515 src items sha256-verified against the inventory declaration (5410 build copies skipped — registered carrier parity-wi4)`。
+- pass age-docs run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: check-doc-references（173 active docs）exit 0 / check-doc-timeliness exit 0 / check-docs-garbled --blocking（Likely garbled: 0）exit 0。
+- pass plan-check run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: `receipt integrity: PASS`（delivery-ready 未达为预期：复审/收口待 coordinator 派单）。
+- pass check-plan-receipt-format run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: `Scanned 13 plan file(s) …; 0 malformed review conclusion lines.`（DIRECTORY 实参）。
+- pass check-log-order run-20261231-mwi9-exec-1 exit=0 payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79
+  - RAW: `all log date groups monotonic and contiguous`。
+- payload 46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79 base=9d31f560151ce0b945d2df61952978084690c3eb paths=["docs/logs/2026/12-31-nop-model-compat.md","docs/plans/nop-model-compat/2026-12-31-14600-wi9-deep-audit-findings-fix-plan.md","docs/roadmaps/nop-model-compat-roadmap.md"]
+  - 收敛-复核环：内容先写完 → 快照重算 hash → 写入 proof/pass 行 → 再快照复核不动点（收敛勘误注记：复审 B-1 裁定 4276b178 非终态不动点（写入 pass 行后内容再变），已按 remediation 重锚至复审实测 live 值（双跑复现）；原「双跑逐位一致」表述以本注记为准）；文件恰一尾换行。
 
 ## Closure Findings
+- 复审 B-1（已按 remediation 机械修复收口）：Verification 记录 payload 4276b178 非终态不动点——重锚至复审实测 live ae1fd766（后因勘误注记写入 log 再收敛 f611d7e5，双跑复现）；原「双跑逐位一致」表述以收敛勘误注记为准（plan + log 双面在案）。L79 exit-criterion 偏差裁定：executor 注记 + intent-satisfied 读法正确，无需 plan erratum 行（record face 冻结为计划自身 Non-Goals）。其余全项独立复验 pass（diff 恰 5 行/L17 字节同/门禁 RAW 实跑全绿零漂移/语法诚实全过）。
 
 （占位：复审 findings 记录；无 findings 则记零。）
 
 ## Closure
 
-（占位：dispatch audit 行；accepted 行禁 `findings=` 字面记号。）
+- dispatch audit #audit-20261231-2026-12-31-14600-wi9-deep-audit-findings-fix-plan-1-b90e64d2 to mwi9-fix-auditor
+- accepted #audit-20261231-2026-12-31-14600-wi9-deep-audit-findings-fix-plan-1-b90e64d2: 复审 FIX AUDIT VERDICT needs-fixes（单项 B-1 payload 非终态不动点）后按 remediation 机械再锚收口（紧凑修复计划全项独立复验 pass：roadmap diff 恰 5 行叙述面（L7/L35/L46/L53/L54——L35 为深审漏计第四处勘误补充在案）；L17 字节同、L79 冻结回执引述行裁定保留（record face）；L54 三真表述保留；modules/nop-compat/suite/audits 零 diff；门禁 RAW 实跑全绿零漂移 2618/2561/2563/2623；exit-criterion 偏差裁定 executor 注记 + intent-satisfied 读法正确无需 erratum 行；payload 终态 f611d7e5 三跑定点）payload=46237b6bdd0c834138aa142976634e08d48ecc5d40192289367e6534a40f4d79 ownership=whole-files
 
 ## Deferred But Adjudicated
 

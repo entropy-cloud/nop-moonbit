@@ -4,7 +4,7 @@ audit-rounds: 0
 
 # Nop 模型与内置资源兼容 Roadmap
 
-> 目标：确保固定 Nop pin 的全部内置模型/资源清单（49 families、11008 items、162 个 `*.orm.xml` 及其引用闭包）被全量分类、加载/校验/生成并纳入兼容验收，不以少量自写样例替代全量覆盖。
+> 目标：确保固定 Nop pin 的全部内置模型/资源清单（49 families、10925 items、162 个 `*.orm.xml` 及其引用闭包）被全量分类、加载/校验/生成并纳入兼容验收，不以少量自写样例替代全量覆盖。
 > 来源：用户 2026-12-28 显式授权（8 份 Nop 兼容 roadmap 家族）。
 > Owner docs：`docs/architecture/nop-compatibility-scope.md` §4.2/§4.5、`docs/architecture/nop-compat-suite.md` §3–§7、`docs/architecture/nop-moonbit-module-map.md`。
 > 前置：内核/元模型/引擎 module 由 `nop-kernel-runtime`、`nop-engines-formats` 等既有 roadmap 交付；`nop-parity-acceptance` WI1–WI3 的 adapter/report 与覆盖矩阵框架。下列 `deps:` 只写额外能力依赖。
@@ -32,7 +32,7 @@ audit-rounds: 0
 
 ### M3 — 审核与修复
 
-- [x] WI8 独立深度审核（全量清单/模型契约/生成物/工具通道交付）：冷启动独立审计者复核 49 family/11008 items/162 ORM 全量性、哈希守卫、分类无漏项与边界不泄漏、跨 roadmap carrier 对账完备、模型面套件缺口登记；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI13, WI14, WI15, WI16, WI17)
+- [x] WI8 独立深度审核（全量清单/模型契约/生成物/工具通道交付）：冷启动独立审计者复核 49 family/10925 items/162 ORM 全量性、哈希守卫、分类无漏项与边界不泄漏、跨 roadmap carrier 对账完备、模型面套件缺口登记；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI13, WI14, WI15, WI16, WI17)
 - [ ] WI9 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI8)
 - [ ] WI10 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏漏项、弱证明与全量清单漂移；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI9)
 - [ ] WI11 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
@@ -43,15 +43,15 @@ audit-rounds: 0
 
 ## Framework / Platform Reuse
 
-- `nop-compat/suite/inventories/nop-builtin-models.json` 固定 pin 清单（11008 items / 49 families / 162 ORM / 21 项 `dialectRegistry`）与既有哈希对账规则；`nop-compat/tools/gen-inventory.mjs` 再生与 `check-inventory.mjs` 守卫、`check-digest-consistency.mjs`（任何触及 suite digest/inventory pin 的计划 verify 清单必含）。
+- `nop-compat/suite/inventories/nop-builtin-models.json` 固定 pin 清单（10925 items / 49 families / 162 ORM / 21 项 `dialectRegistry`）与既有哈希对账规则；`nop-compat/tools/gen-inventory.mjs` 再生与 `check-inventory.mjs` 守卫、`check-digest-consistency.mjs`（任何触及 suite digest/inventory pin 的计划 verify 清单必含）。
 - `nop-kernel-runtime` 的 `nop-xdefs`/`nop-codegen`/`nop-vfs`/`nop-serialization`；`nop-engines-formats` 的引擎/格式 module（对应 WI 交付后消费）。
 - Nop 上游固定 pin 仓只读 oracle（`docs-for-ai/` 与模型文件）；`nop-compat-suite` 套件/报告格式与 Nop 参考 record 流程。
 - MoonBit 工具链与既有文档门禁脚本；不新增对 Nop Java 运行时的发布依赖。
 
 ## Current Baseline
 
-- 固定 pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2` 的 inventory：11008 items / 49 families / 162 个 ORM 模型；家族规模包括 xmeta 1028、view 947、xbiz 912、beans 529、rule 500、xdef 358、task 319、dict 311、xgen 282、xpl 191、xwf 168、xjs 461、xml-model 582、migration 254、i18n 252、action-auth 134、data-auth 82、amis-page 1054 等。
-- `nop-compat` 套件 v1.0.0 的 `cli:db-migration` 173 cases 覆盖每个内置 ORM 的 gen-migration 投影；`dsl` surface 现仅 xdef/xdsl/xmeta/xpl 四个 feature，api/xbiz/orm 模型尚无 `dsl` 全量加载/校验 case（缺口由 WI13 登记并经 nop-parity-acceptance WI4/WI6 在 Nop 侧扩容）。
+- 固定 pin `8d1d72abfed097be5f79d31a076950ad9a54b8fc` 的 inventory：10925 items / 49 families / 162 个 ORM 模型；家族规模包括 xmeta 1028、view 947、xbiz 912、beans 529、rule 500、xdef 358、task 319、dict 311、xgen 282、xpl 191、xwf 168、xjs 461、xml-model 582、migration 254、i18n 252、action-auth 134、data-auth 82、amis-page 1054 等。
+- `nop-compat` 套件 v1.1.0 的 `cli:db-migration` 173 cases 覆盖每个内置 ORM 的 gen-migration 投影；`dsl` surface 现共 xdef/xdsl/xmeta/xpl/xlang/xt/orm/api-model 八个 feature（orm/api-model 各 1 冻结形 carrier case，`[OK]` 形 0 例），api/xbiz/orm 模型尚无 `dsl` 全量加载/校验 case（缺口由 WI13 登记并经 nop-parity-acceptance WI4/WI6 在 Nop 侧扩容）。
 - 既有 `nop-xdefs`/`nop-codegen`/`nop-vfs` 等覆盖可移植核心，不等于固定 pin 全量内置模型兼容；`support-matrix.json` 各 surface 仍 `not-run(missing-capability)`。
 - 数据库层全量 ORM 门槛的最终 schema/DDL/迁移验收由 `nop-db-schema-compat` 承载；本 roadmap 负责模型加载/校验/生成外部契约与全量清单分类。
 
