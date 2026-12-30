@@ -94,6 +94,60 @@ const FAMILIES = [
     struct: 'YmlConfigCorpusItem',
     fn: 'ymlconfig_corpus_items',
   },
+  // WI15 eight-family extension (plan
+  // docs/plans/nop-model-compat/2026-12-31-12500-wi15-model-template-gen-script-families-plan.md):
+  // template / gen / script model families, same verbatim embed + sha256
+  // carrier shape. Load faces differ per family (see
+  // model_template_corpus.mbt wrappers); this generator stays
+  // family-agnostic.
+  {
+    family: 'xpl',
+    prefix: 'xpl',
+    struct: 'XplCorpusItem',
+    fn: 'xpl_corpus_items',
+  },
+  {
+    family: 'xgen',
+    prefix: 'xgen',
+    struct: 'XgenCorpusItem',
+    fn: 'xgen_corpus_items',
+  },
+  {
+    family: 'xlib',
+    prefix: 'xlib',
+    struct: 'XlibCorpusItem',
+    fn: 'xlib_corpus_items',
+  },
+  {
+    family: 'xjs',
+    prefix: 'xjs',
+    struct: 'XjsCorpusItem',
+    fn: 'xjs_corpus_items',
+  },
+  {
+    family: 'xrun',
+    prefix: 'xrun',
+    struct: 'XrunCorpusItem',
+    fn: 'xrun_corpus_items',
+  },
+  {
+    family: 'xtask',
+    prefix: 'xtask',
+    struct: 'XtaskCorpusItem',
+    fn: 'xtask_corpus_items',
+  },
+  {
+    family: 'flux',
+    prefix: 'flux',
+    struct: 'FluxCorpusItem',
+    fn: 'flux_corpus_items',
+  },
+  {
+    family: 'prompt',
+    prefix: 'prompt',
+    struct: 'PromptCorpusItem',
+    fn: 'prompt_corpus_items',
+  },
 ];
 
 function escLine(line) {

@@ -16,5 +16,6 @@ import {
   "entropy-cloud/nop-datav/dict" @datadict,
   "entropy-cloud/nop-xpl/exec" @xplexec,
   "entropy-cloud/nop-xpl/gen" @xplgen,
+  "entropy-cloud/nop-xpl/ast" @xplast,
   "entropy-cloud/nop-xpl/parse",
 }

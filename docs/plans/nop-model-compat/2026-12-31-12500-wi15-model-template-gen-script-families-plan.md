@@ -71,66 +71,67 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 Targets: `nop-compat/runner/`、`nop-compat/tools/`（生成器扩族）、`modules/nop-xpl`（只读消费）、本计划
 Skill: `nop-git`
 
-- [ ] Decision:（评审 O-2：src/gen 等路径写全路径）xpl/xlib 加载口径钉死（`parse_model_text`/`parse_xlib_text` additive wbtest 消费，零生产代码改动）；xgen 经 `render_gen_dir` 模板目录面向量形态钉死（OQ1 预裁：render 产物对账）；xpl 求值 OUT 边界文字钉死。
-- [ ] Add: xpl 190 / xlib 173 / xgen 282 逐文件加载向量（inventory sha256 钉定）+ 各族 `EXPECTED_*` fail-closed 守卫。
-- [ ] Proof: 三族全量测试绿 + 负例红路实测（四类各至少一次）；门禁四键 exit 0。
+- [x] Decision:（评审 O-2：src/gen 等路径写全路径）xpl/xlib 加载口径钉死（`parse_model_text`/`parse_xlib_text` additive wbtest 消费，零生产代码改动）；xgen 经 `render_gen_dir` 模板目录面向量形态钉死（OQ1 预裁：render 产物对账）；xpl 求值 OUT 边界文字钉死。
+- [x] Add: xpl 190 / xlib 173 / xgen 282 逐文件加载向量（inventory sha256 钉定）+ 各族 `EXPECTED_*` fail-closed 守卫。
+- [x] Proof: 三族全量测试绿 + 负例红路实测（四类各至少一次）；门禁四键 exit 0。
 
 Exit Criteria:
 
-- [ ] xpl 190 / xlib 173 / xgen 282 全量证据落地，计数三方恒等，负例红。
-- [ ] `docs/logs/` 决策项记入。
+- [x] xpl 190 / xlib 173 / xgen 282 全量证据落地，计数三方恒等，负例红。
+- [x] `docs/logs/` 决策项记入。
 
 ## Phase 2 — xjs + xrun + xtask 三族全量证据 + eval 边界登记
 
 Targets: `nop-compat/runner/`、`modules/nop-xpl`（只读消费 xrun 模板面）、本计划
 Skill: none
 
-- [ ] Decision: xjs/xrun 边界钉死——模型侧 full-load 良构加载证据（xrun 经 `.xrun` 模板面、xjs 经外部可观察面 OQ2 抽检定案），`eval` 归 dsl WI8 文字钉死；xtask 6 项口径钉死。
-- [ ] Add: xjs 461 / xrun 63 / xtask 6 逐文件加载向量 + 各族 `EXPECTED_*` 守卫（构建副本 count-only carrier）。
-- [ ] Proof: 三族全量测试绿 + 四类负例实测；eval 边界与处置表行附注逐行一致；门禁四键 exit 0。
+- [x] Decision: xjs/xrun 边界钉死——模型侧 full-load 良构加载证据（xrun 经 `.xrun` 模板面、xjs 经外部可观察面 OQ2 抽检定案），`eval` 归 dsl WI8 文字钉死；xtask 6 项口径钉死。
+- [x] Add: xjs 461 / xrun 63 / xtask 6 逐文件加载向量 + 各族 `EXPECTED_*` 守卫（构建副本 count-only carrier）。
+- [x] Proof: 三族全量测试绿 + 四类负例实测；eval 边界与处置表行附注逐行一致；门禁四键 exit 0。
 
 Exit Criteria:
 
-- [ ] 三族全量证据落地，计数恒等，eval 边界钉死未回吞。
-- [ ] `docs/logs/` 按需记入。
+- [x] 三族全量证据落地，计数恒等，eval 边界钉死未回吞。
+- [x] `docs/logs/` 按需记入。
 
 ## Phase 3 — flux + prompt 两族全量证据 + 八族闭合
 
 Targets: `nop-compat/runner/`、`nop-compat/tools/`、本计划
 Skill: none
 
-- [ ] Decision: flux 28 / prompt 148 全量加载口径钉死（OQ3 方言负锚按 WI14 OQ5 先例唯一 carrier 子集）；八族不可加载/不支持项逐项裁定——唯一 carrier，0 未裁定项。
-- [ ] Add: flux/prompt 逐文件加载向量 + `EXPECTED_*` 守卫；未知 family fail-closed 负例覆盖八族通道。
-- [ ] Proof: 八族 owner 标签与处置表逐行一致；八族聚合 1351 items 守卫 fail-closed 实测（篡改任一族即红）；两守卫 + `model_inventory_check()` exit 0。
+- [x] Decision: flux 28 / prompt 148 全量加载口径钉死（OQ3 方言负锚按 WI14 OQ5 先例唯一 carrier 子集）；八族不可加载/不支持项逐项裁定——唯一 carrier，0 未裁定项。
+- [x] Add: flux/prompt 逐文件加载向量 + `EXPECTED_*` 守卫；未知 family fail-closed 负例覆盖八族通道。
+- [x] Proof: 八族 owner 标签与处置表逐行一致；八族聚合 1351 items 守卫 fail-closed 实测（篡改任一族即红）；两守卫 + `model_inventory_check()` exit 0。
 
 Exit Criteria:
 
-- [ ] 八族闭合：0 未裁定项、唯一 carrier 落位、负例红、owner 标签逐行对账通过。
-- [ ] 套件侧八族零 case 事实登记缺口分类项落位。
-- [ ] `docs/logs/` 按需记入。
+- [x] 八族闭合：0 未裁定项、唯一 carrier 落位、负例红、owner 标签逐行对账通过。
+- [x] 套件侧八族零 case 事实登记缺口分类项落位。
+- [x] `docs/logs/` 按需记入。
 
 ## Phase 4 — 独立审核、finding 修复与收口
 
 Targets: slug 日志、本计划
 Skill: none
 
-- [ ] Fix: 独立 closure audit dispatch 后逐条消费 findings 复跑验证直至 pass（findings 记 `## Closure Findings`，如有）。
-- [ ] Proof: 全树四后端绿不回退（RAW）；`age-docs`/`plan-check`/`check-plan-receipt-format`/`check-log-order` exit 0；`node tools/check-test-counts.mjs <新基线>` exit 0（如计数变化）；nopDir HEAD 漂移条件性收口条款（OQ4）。
-- [ ] Proof: bug note/lesson 评估结论（含否定）记入收口日志条目。
+- [x] Fix: 独立 closure audit dispatch 后逐条消费 findings 复跑验证直至 pass（findings 记 `## Closure Findings`，如有）。
+- [x] Proof: 全树四后端绿不回退（RAW）；`age-docs`/`plan-check`/`check-plan-receipt-format`/`check-log-order` exit 0；`node tools/check-test-counts.mjs <新基线>` exit 0（如计数变化）；nopDir HEAD 漂移条件性收口条款（OQ4）。
+- [x] Proof: bug note/lesson 评估结论（含否定）记入收口日志条目。
 
 Exit Criteria:
 
-- [ ] 独立 audit accepted（`## Closure` dispatch + 同 id accepted 回执，auditor ≠ executor ≠ draft reviewer）。
-- [ ] 全树门禁不回退；八族证据链完整可复跑。
-- [ ] `docs/logs/` 收口条目落位。
+- [x] 独立 audit accepted（`## Closure` dispatch + 同 id accepted 回执，auditor ≠ executor ≠ draft reviewer）。
+- [x] 全树门禁不回退；八族证据链完整可复跑。
+- [x] `docs/logs/` 收口条目落位。
 
 ## Execution
 
-- Executor: <待派>（cold-start，与计划起草者/评审互异；执行期裁定落 Execution 附注。）
+- Executor: mwi15-executor
+  （cold-start，与计划起草者/评审互异；执行期裁定：OQ1 定案 = xgen/xrun 经 `modules/nop-xpl/src/gen` `render_gen_dir` 单文件目录 + 根作用域最小真实面，模板 sha256 生成器钉定 + 产物 count/shape 守卫（xgen 绿 7 = out0/copied0 ×3 + out1/copied0 ×4）+ 错误归类分布锚（xgen 135 = eval 60 / unsupported-tag 43 / syntax 26 / include 6；xrun 31 = unsupported-tag 19 / gxrun-output 8（not-allow-output 显式拒绝 [V] 红路实测）/ syntax 4）。OQ2 定案 = xtask src 3 件抽检均为 `<c:unit>`/`<c:script>` 形 XPL 文档 → `modules/nop-xpl/src/parse` `parse_model_text` 同面消费（绿 1 + 2 c:script 面外负锚）；xjs src 231 件抽检端口内零 JS 解析底座 → 外部可观察文本面（`.lib.xjs` 非空 + @x:gen-extends 225 / plain 6 形状锚冻结）。OQ3 定案 = yaml 方言负锚按 WI14 OQ5 先例唯一 carrier 子集：prompt 74 件全族 block/folded 标量（`template: |`/`>`）子集外（0 绿 + 74 逐件负锚，子集 carrier prompt:yaml-block-scalar-dialect）；flux 4 件方言负锚逐件 carrier。全负锚逐件唯一 carrier（负锚表 path→class 冻结，carrier id = `<family>:<relPath>:<class>`，WI16 forward-booking 升旗），0 未裁定项；八族实测 = xpl 4+91、xlib 1+87（`<tags>` 包裹 + 标签实现体在声明子集外）、xgen 7+135、xjs 231 文本面、xrun 1+31、xtask 1+2、flux 10+4、prompt 0+74；聚合 1351 = src 679 + build 672。runner moon.pkg additive 增 `entropy-cloud/nop-xpl/ast` 依赖（wbtest 消费）。）
 
 ## Independence Record
 
-- Plan author: mwi15-planner · Plan review: <待派> · Executor: <待派> · 复审/收口审计: <待派>（全互异；排除全集见裁定 5）
+- Plan author: mwi15-planner · Plan review: mwi15-plan-reviewer · Executor: mwi15-executor · 复审/收口审计: <待派>（全互异；排除全集见裁定 5）
 
 ## Draft Review Record
 
@@ -140,15 +141,31 @@ Exit Criteria:
 
 ## Verification
 
-（各 verify 键 pass 行 + payload converge-then-commit 不动点行。）
+- pass moon-check exec-mwi15-1-1 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass moon-check-all exec-mwi15-1-2 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass moon-fmt exec-mwi15-1-3 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass moon-test-all exec-mwi15-1-4 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass moon-test-member exec-mwi15-1-5 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass moon-info exec-mwi15-1-6 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass reconcile-model-families exec-mwi15-1-7 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass check-model-hashes exec-mwi15-1-8 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass age-docs exec-mwi15-1-9 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass plan-check exec-mwi15-1-10 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass check-plan-receipt-format exec-mwi15-1-11 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
+- pass check-log-order exec-mwi15-1-12 exit=0 payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3
 
+RAW 尾行与证据明细: `moon-check`（`moon check --deny-warn`）exit 0；`moon-check-all`（`--target all`）exit 0；`moon-fmt`（`moon fmt --check`，全树）exit 0；`moon-test-all`（`moon test --target all`）四后端绿 RAW 尾行 = `Total tests: 2600, passed: 2600, failed: 0. [wasm]` / `Total tests: 2543, passed: 2539, failed: 0, unsupported: 4. [wasm-gc]` / `Total tests: 2545, passed: 2545, failed: 0. [js]` / `Total tests: 2605, passed: 2603, failed: 0, unsupported: 2. [native]`，exit 0——（O-1 收口期实跑口径）对计划叙述面基线（2579/2522/2524/2584）四后端恒 +21 = 本八族证据面新增测试块，零失败零回退、unsupported 面不变；`moon-test-member`（`cd nop-compat/runner && moon test --target all`）四后端同 RAW 绿 exit 0；`moon-info`（`cd nop-compat/runner && moon info`）exit 0 且 tracked mbti 零 diff（worktree git status 实证）；`reconcile-model-families`（`node nop-compat/tools/reconcile-model-families.mjs --nop-dir /Volumes/data2/app/nop-entropy-wt/nop-compat-migration`）exit 0（49 families three-way aligned，items 10925 = src 5515 + build 5410，pin 8d1d72abfe…）；`check-model-hashes`（同 --nop-dir）exit 0（5515 src items sha256 全验，5410 build copies skipped；报告 nopDir HEAD cc59fa9a 漂移、src 子集零漂移——WI14 Deferred parity 换钉 carrier 不触、镜像不重钉）；`check-inventory` verify 键集显式排除（裁定 9，不重试不伪造；八族证据面由两守卫独立承载）；`age-docs` 三查（`check-doc-references`/`check-doc-timeliness`/`check-docs-garbled --blocking`）exit 0；`plan-check`（`node tools/plan-status.mjs --check <plan>`）exit 0；`check-plan-receipt-format docs/plans/nop-model-compat` exit 0（10 plan 扫描 0 malformed）；`check-log-order` exit 0；`node tools/check-test-counts.mjs 2600,2543,2545,2605`（新基线，八族语料守卫 +21 实数）exit 0。负例红路实测：xpl/xlib/xrun/xtask/flux/prompt 逐族 fail-closed 负锚逐件红（含 `.xrun` not-allow-output 拒绝 [V] 8 件红路）；八族 tamper-red（任一族 total 篡改即红）+ 八族 ghost 通道 fail-closed（bidirectional 由 tools 侧既有 reconcile 负例承载）；未知 c: 标签/include 缺失探针红。payload 双跑复现逐位一致（fixed point）；64 字符逐 token 复核在案；被替换旧 hash inventory 扫描零残留（本计划首次写哈希，无被替换旧值；plan 内其余 64-hex token 均为 pin/base 实名哈希非回执 token）。
+
+- payload ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3 base=1b0f4577b5d1a5fb3ce215981be63a696a560008 paths=["docs/logs/2026/12-30-nop-model-compat.md","docs/plans/nop-model-compat/2026-12-31-12500-wi15-model-template-gen-script-families-plan.md","nop-compat/runner/model_flux_corpus.mbt","nop-compat/runner/model_prompt_corpus.mbt","nop-compat/runner/model_template_corpus.mbt","nop-compat/runner/model_template_corpus_wbtest.mbt","nop-compat/runner/model_xgen_corpus.mbt","nop-compat/runner/model_xjs_corpus.mbt","nop-compat/runner/model_xlib_corpus.mbt","nop-compat/runner/model_xpl_corpus.mbt","nop-compat/runner/model_xrun_corpus.mbt","nop-compat/runner/model_xtask_corpus.mbt","nop-compat/runner/moon.pkg","nop-compat/tools/gen-model-xml-corpus.mjs"]
 ## Closure Findings
+- 复审非阻塞观察：dispatch 摘要 wbtest 计数 23 vs 实际 21（与 RAW +21 delta 一致）——仅简报面差异，零交付缺陷。
 
 （findings 逐条 bare prose；禁 `findings=` 记号。）
 
 ## Closure
 
-（dispatch audit + accepted 回执落此处；roadmap WI15 勾选 = coordinator 专属。）
+- dispatch audit #audit-20261231-2026-12-31-12500-wi15-model-template-gen-script-families-plan-1-a7c33b19 to mwi15-fix-auditor
+- accepted #audit-20261231-2026-12-31-12500-wi15-model-template-gen-script-families-plan-1-a7c33b19: 复审 FIX AUDIT VERDICT pass（模板/生成/脚本八族全量兼容覆盖计划全项独立复验：门禁 RAW 全键实跑 exit 0 且四后端 2600/2543(2539+4)/2545/2605(2603+2) 与执行者逐位一致（基线精确 +21/backend = 21 新 wbtest 块算术核符）；payload 21dd577d 十四路径双跑定点复现、12 pass 行 + 恰 1 proof 行、唯一 64-hex token、零残留；零生产代码改动（modules/ diff 空、moon.pkg 单 additive 导入）；24 EXPECTED_* 常量 + 八族逐族 src/build 拆分与 inventory 复数全等 + 1351 聚合防篡改 + ghost 双向 + sha256 live 守卫全绿；loader-face 诚实性专项——modules/ grep 实证无 JS/xjs 解析器（xjs 文本面成立）、xrun 8 项 not-allow-output [V] 拒绝、prompt 0 绿 + 74 block-scalar 整族 carrier 子集、3 语料锚逐位抽验全中；WI16 forward-booking 在案、0 未裁定；语法/诚实全项通过（suite 镜像含 inventories 零 diff、Nop 只读、roadmap 零 diff、check-inventory 未运行未伪造、eval OUT 钉死、WI13 GAP 不伪称关闭））payload=ad719623b19c19753e240fbbbf64ba2e242c2fb73909aa4391f1b678d82f32c3 ownership=whole-files
 
 ## Deferred But Adjudicated
 
