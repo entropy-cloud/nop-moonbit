@@ -7,4 +7,5 @@ import {
   "entropy-cloud/nop-rule/tree" @rtree,
   "entropy-cloud/nop-rule/matrix" @rmx,
   "entropy-cloud/nop-rule/model" @rmodel,
+  "entropy-cloud/nop-serialization/xml",
 }

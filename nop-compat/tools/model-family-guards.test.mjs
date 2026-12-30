@@ -201,6 +201,31 @@ test('reconcile: unknown family in table is fail-closed (exit 1)', async () => {
   }
 });
 
+test('reconcile: renamed core-XML-family value fails closed (exit 1)', async () => {
+  // WI6 Phase 3 negative: a family value in the four-family (view/xdef/
+  // xmeta/xml-model) channel outside the pinned 49-family enumeration must
+  // exit nonzero — a renamed family is an unknown family, no silent pass.
+  const f = await makeFixture();
+  try {
+    const row = f.table.rows.find((r) => r.family === 'view');
+    row.family = 'view-ghost';
+    await writeFile(f.dataPath, `pub fn model_inventory_text() -> String {\n  "${JSON.stringify(f.table).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"\n}\n`);
+    assert.equal(
+      await runMain(reconcileMain, [
+        '--inventory',
+        f.invPath,
+        '--nop-dir',
+        f.nopDir,
+        '--data',
+        f.dataPath,
+      ]),
+      1,
+    );
+  } finally {
+    await close(f);
+  }
+});
+
 test('reconcile: unknown family observed in items is fail-closed (exit 1)', async () => {
   const f = await makeFixture();
   try {
