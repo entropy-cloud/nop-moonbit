@@ -29,7 +29,7 @@ audit-rounds: 0
 
 ### M3 — 审核与修复
 
-- [ ] WI10 独立深度审核（ORM 运行时/EQL/DQL/缓存/扩展竖切片交付）：冷启动独立审计者复核语义保真、显式扩展偏离、无反射约束、错误谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9)
+- [x] WI10 独立深度审核（ORM 运行时/EQL/DQL/缓存/扩展竖切片交付）：冷启动独立审计者复核语义保真、显式扩展偏离、无反射约束、错误谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9)
 - [ ] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏语义漂移、弱证明与边界冒充；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
 - [ ] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
@@ -74,3 +74,4 @@ graph LR
 - **完成收口**：最后 WI 先沉淀经验再做行为保持清理；需行为变更的问题另立 WI/issue。
 
 ## Deep Audit Record
+- 2026-12-31：deep-audit morm10-wi10-deep-1 by morm10-deep-auditor findings=2: F-1 P1 roadmap WI6 行 EQL 范围超载（AT TIME ZONE/CAST/UUID/collate 拒绝/方言死标志零实现零登记 + ROLLUP 族/upsert/FOR UPDATE 四项延期环形 carrier WI6↔WI7 + 可搜索加密 WI8 零提及）→ WI11（需 roadmap-face 勘误授权）；F-2 P3 测试块计数叙述 127/12 vs 实测 128/13 → WI11；verdict findings（P0 0 / P1 1 未裁决 / P3 1）；运行时/EQL 交付面/DQL/缓存/竖切片/错误谱系/无反射/四后端矩阵全 verified；报告 docs/audits/2026/2026-12-31-orm-compat-wi10-deep-audit.md（审计者独立实跑四后端 + 上游锚 pin 抽验吻合 + 错误谱系 12/12 实读；报告冻结。）
