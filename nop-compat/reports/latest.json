@@ -12,7 +12,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -25,7 +25,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -38,7 +38,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -51,7 +51,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -64,7 +64,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -77,7 +77,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -90,7 +90,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -103,7 +103,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -116,7 +116,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -129,7 +129,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -142,7 +142,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -155,7 +155,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2865,27 +2865,23 @@
     },
     {
       "id": "dsl:xlang#xrun-unknown-root-tag-cli-gap",
-      "status": "not-run",
-      "reason": "missing-capability",
+      "status": "pass",
       "steps": [
         {
           "id": "run",
-          "status": "not-run",
-          "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "status": "pass",
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
     {
       "id": "dsl:xlang#xrun-unknown-tag-attr-cli-gap",
-      "status": "not-run",
-      "reason": "missing-capability",
+      "status": "pass",
       "steps": [
         {
           "id": "run",
-          "status": "not-run",
-          "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "status": "pass",
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2898,7 +2894,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2911,7 +2907,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2924,7 +2920,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2937,7 +2933,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2950,7 +2946,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2963,7 +2959,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2976,7 +2972,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -2989,7 +2985,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -3002,7 +2998,7 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     },
@@ -3015,15 +3011,15 @@
           "id": "run",
           "status": "not-run",
           "reason": "missing-capability",
-          "detail": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "detail": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         }
       ]
     }
   ],
   "summary": {
-    "pass": 0,
+    "pass": 2,
     "fail": 0,
-    "not-run": 232,
+    "not-run": 230,
     "error": 0,
     "status": "not-run"
   },
@@ -3039,7 +3035,7 @@
         "cli": "not-run",
         "storage": "not-run"
       },
-      "caseOverrides": 0
+      "caseOverrides": 2
     },
     "recorder-nop": {
       "default": "pass",

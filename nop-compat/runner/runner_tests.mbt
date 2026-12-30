@@ -883,7 +883,7 @@ test "embed: unsorted or escaping file paths rejected" {
 /// and derives every case's status/reason/note from the matrix. New
 /// capabilities land by implementing the executor and flipping the matrix; the
 /// not-run list itself is never hand-edited again.
-test "report: embedded registry + support matrix generate all not-run(missing-capability)" {
+test "report: embedded registry + support matrix derive the WI6 flipped posture" {
   let registry = embed_registry_table()
   // matrix↔registry consistency against the REAL embedded corpus
   assert_eq(registry.suite_version, "1.1.0")
@@ -900,16 +900,24 @@ test "report: embedded registry + support matrix generate all not-run(missing-ca
   assert_eq(report.suite_version, registry.suite_version)
   assert_eq(report.suite_digest, registry.suite_digest)
   assert_eq(report.results.length(), 232)
-  // not-run must carry the reason; every not-run case/step aggregates to not-run
+  // WI6 matrix flip: exactly the 2 frozen xlang reject cases resolve to
+  // pass (machine-derived caseOverrides; pass forbids a reason); every
+  // other case stays not-run(missing-capability).
   for r in report.results {
-    assert_eq(r.status, NotRun)
-    assert_eq(r.reason, Some(MissingCapability))
-    assert_eq(r.steps[0].status, NotRun)
-    assert_eq(r.steps[0].reason, Some(MissingCapability))
+    if r.id == "dsl:xlang#xrun-unknown-root-tag-cli-gap" ||
+      r.id == "dsl:xlang#xrun-unknown-tag-attr-cli-gap" {
+      assert_eq(r.status, Pass)
+      assert_eq(r.reason, None)
+    } else {
+      assert_eq(r.status, NotRun)
+      assert_eq(r.reason, Some(MissingCapability))
+      assert_eq(r.steps[0].status, NotRun)
+      assert_eq(r.steps[0].reason, Some(MissingCapability))
+    }
   }
   let summary = report_summary(report)
-  assert_eq(summary.not_run, 232)
-  assert_eq(summary.pass, 0)
+  assert_eq(summary.not_run, 230)
+  assert_eq(summary.pass, 2)
   assert_eq(summary.fail, 0)
   assert_eq(summary.error, 0)
   assert_eq(summary.status, NotRun)

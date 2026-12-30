@@ -18,7 +18,7 @@ JS 语义投影原型（`examples/prototypes/enum_vm`，保留为对照资产）
 
 ## 包布局（`source = "src"`）
 
-根包即 `src/`（包 id `entropy-cloud/nop-xlang`），单包 6 文件：
+根包即 `src/`（包 id `entropy-cloud/nop-xlang`），单包 7 文件：
 
 - `expr.mbt`：`Expr` AST、收敛 `Value` 求值辅助（truthy/字面量收敛/拼接分支/成员读取）与树遍历求值器（W-2 对照物）。
 - `instr.mbt`：`Instr` 指令集（常量/算术/比较/跳转/成员/内置调用）。
@@ -26,6 +26,9 @@ JS 语义投影原型（`examples/prototypes/enum_vm`，保留为对照资产）
 - `vm.mbt`：栈式 VM 解释循环（与树遍历共享同一套收敛语义辅助，错误分类逐位一致）。
 - `vectors.mbt`：WI16 差分向量构造面（按 §4 收敛语义逐条改写并留痕：23 改写 + 2 数值面新增正向、7 错误，删除 0 条）。
 - `contract.mbt`：对拍契约测试（W-1..W-4 + 指令结构 + 深嵌套压力，10 test 块）。
+- `reject_tests.mbt`：WI6 显式拒绝面契约向量（6 test 块）——已交付子集外的构造（未收编二元/一元运算符、内置表外函数调用、非数值算术/一元操作数、未定义变量、null 非 optional 成员访问）一律 fail-loud（`EBadOperand`/`EBadCallTarget`/`EUndefinedVar`/`EUnpopulatedAccess` 显式分类），零静默降级；契约裁决表见 `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md` §10。
+
+保真/降级口径（不变 + WI6 声明）：JS double → `VInt/VDec` 精确算术、`undefined`/缺属性 → `VNull`、无 JS `Number()` 强转、内置表收窄 IF/SUM/LEN（§10.2 偏差 D-1~D-5）；宿主排除项 = XScript 完整语句面/宿主函数调用/Java 类引用（显式拒绝，不宣称支持）。`.xrun` 装载通道 reject face 落位 `nop-compat/runner` adapter（`dsl:xlang` `xlang.validate`），不在本 module（runner 边界 + 落位裁决见该文件头注）。
 
 依赖：`entropy-cloud/nop-core/value`（`@vae`）——本地 `Value` 定义已删除（grep 零残留）。lexer/parser 待补（module-map §2 表行 3），属后续 WI。
 

@@ -12,7 +12,7 @@
         "dsl": {
           "status": "not-run",
           "reason": "missing-capability",
-          "note": "needs a MoonBit DSL loading executor (xdef/xdsl/xmeta/xpl model loaders); none exists yet"
+          "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
         },
         "graphql": {
           "status": "not-run",
@@ -45,7 +45,16 @@
           "note": "needs a Nop entity-storage executor (ORM runtime over a host database); none exists yet"
         }
       },
-      "caseOverrides": {}
+      "caseOverrides": {
+        "dsl:xlang#xrun-unknown-root-tag-cli-gap": {
+          "status": "pass",
+          "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
+        },
+        "dsl:xlang#xrun-unknown-tag-attr-cli-gap": {
+          "status": "pass",
+          "note": "WI6: xpl loading-channel reject face landed (nop-compat/runner dsl:xlang xlang.validate adapter; the 2 frozen xrun reject cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta/xpl model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d)"
+        }
+      }
     },
     "recorder-nop": {
       "default": {

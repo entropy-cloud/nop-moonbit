@@ -137,3 +137,47 @@ test "escape produces source text" {
 - `~/app/nop-entropy/docs-for-ai/02-core-guides/xpath-and-xtransform.md`
 - XLang 移植：`xlang-porting.md`
 - 前端渲染：`../06-applications/frontend-rendering.md`
+
+## 10. XLang 兼容执行契约裁决（dsl:xlang，WI6）
+
+> 何时读我：要在 MoonBit 端实现/校验 XLang 表达式与 `.xrun` 装载行为，或要判断某个 XLang 构造「支持/显式拒绝/channel-gap/Deferred」时。
+> 证据基线：Nop oracle 只读探针 @ `cc59fa9ab0`（checkout `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`）+ oracle jar `nop-kernel-cli-2.0.0-SNAPSHOT.jar` 实测（2026-12-30，probe 记录见 `docs/logs/2026/12-30-nop-dsl-compat.md`）；MoonBit 实态 = `modules/nop-xlang`（AST 子集 + `nop-core/value` 收敛语义）与 `nop-xpl/src/parse` 表达式子集解析（§6 映射表、§3 转义决策表已钉面，本节不重述）。证据等级：`[V]` = 实测命令/退出码实证，`[S]` = Nop 实名源文件锚定，`[U]` = 未探针（unverified）。
+
+### 10.1 四态裁决表
+
+「支持」基线 = `modules/nop-xlang/src/expr.mbt` AST 变体集 + `eval` 收敛语义；探针无法确证的项如实标 `unverified`，不推断补齐。
+
+| 构造族 | 裁决 | Nop 侧锚 | MoonBit 实态 |
+| --- | --- | --- | --- |
+| 字面量（number/string/true/false/null/undefined） | 支持 | `XLangParser.g4` 字面量产生式 | `ENum/EStr/EBool/ENull/EUndefLit`；`undefined` 合一 `VNull` `[S]` |
+| 算术 `+ - * / %` | 支持（收敛语义） | `XLangCommon.g4` 运算符产生式 | `EBin` 经 `VInt/VDec` 精确算术；除零 → `EDivZero`，非数值操作数 → `EBadOperand` `[S]` |
+| 比较 `== === != !== < <= > >=` | 支持 | 同上 | `value_compare`/`value_eq`；不可比较 → `EBadOperand` `[S]` |
+| 逻辑 `&& || !` 与三元 `?:`、`??` | 支持（短路值返回语义） | 同上 | `ELog`（短路值返回）/`ETernary`/`ECoalesce`（nullish=VNull）`[S]` |
+| 成员访问 `a.b`/`a?.b` | 支持（缺属性 → VNull；非 optional 链 null base → `EUnpopulatedAccess`） | `XLangSemantics.getScopeValue` / UnpopulatedScopeAccessError 族 `XLangErrors.java` | `EMember` + `member_get` `[S]` |
+| 内置函数 `IF/SUM/LEN` | 支持（样例收窄子集） | Nop builtin 函数表（完整表远大于此） | `lookup_builtin`；未知函数 → `EBadCallTarget` `[S]` |
+| 标识符解析 / scope 链 | 支持（单层 Env 投影）；Nop 的 `scope-var-is-undefined` 形 = 未定义变量报错 | `XLangSemantics.getScopeValue`（`nop.err.xlang.exec.scope-var-is-undefined` @ `XLangErrors.java`（ERR_EXEC_SCOPE_VAR_IS_UNDEFINED 定义行））、`IEvalScope` 父链回溯注释 `[S]` | `EUndefinedVar`（无父链，Env 单层；MoonBit 侧无 scope-var/identifier 两级区分——见 10.2 偏差 D-3） |
+| 位运算/正则字面量/`new`/函数定义/完整 XScript 语句面 | 显式拒绝（宿主降级声明，§7 表行） | `XLangParser.g4` 存在对应产生式（`BitNotExecutable.java` 等执行面）`[S]` | AST 无变体；构造该文本不在解析子集（`nop-xpl` parse）内 → 解析面拒绝；求值面无入口。residual risk：MoonBit 侧无完整 lexer/parser（module map §2 表行 3 待补），文本级"显式拒绝"以 `nop-xpl` `XplError::PSyntax`/`PUnsupportedTag` 承载，覆盖度未逐 token 断言 `[U]` |
+| 宿主函数调用 / Java 类引用 / import | 显式拒绝 | `XLangErrors.java` import/函数族错误码 `[S]` | `EBadCallTarget`（内置表外一律拒绝，不静默）`[S]` |
+| `c:*` 标签词汇（c:unit/for/if/choose/var/out/print/break/continue/script 等） | 支持（MoonBit 端经 `nop-xpl` exec 面交付的子集）；`.xrun` 装载通道 reject face 支持（runner adapter，WI6 Phase 2） | `InternalTagCompilers.java` static 块注册表实数 29 条 = 24 条 `c:*`（含 c:break）+ 5 条无条件 `macro:*`（超出 MoonBit 求值子集的标签 → 端侧显式拒绝；`.xrun` 装载通道词汇按 29 条全表裁决）`[S]` | `nop-xpl` exec 标签子集 + 未知标签 `XplError`；`.xrun` validate reject face 见 `nop-compat/runner` adapter（`dsl:xlang` `xlang.validate`）`[V]` |
+| 动态标签 `xpl:is` | Deferred（MoonBit 端未实现该属性路由） | `XplConstants.java` `ATTR_XPL_IS` 常量、`xpl.xdef` 头注释「类似于 vue 框架的 is 属性，用于动态指定标签名」`[S]` | 无对应实现；不宣称支持 `unverified→Deferred` |
+| 模板字面量 `` xpl`...` `` | Deferred | `XLangLexer.g4` `TemplateStringLiteral` 产生式（double-backtick 转义）`[S]` | 无对应实现（§2 内联脚本面宿主降级声明） |
+| `.xrun` 未知根标签（xpl 装载通道） | 支持（reject face 确定性可执行） | 实测：`java -jar nop-kernel-cli-2.0.0-SNAPSHOT.jar validate bad-root.xrun` → exit 1、`[FAIL]`、`nop.err.xlang.xpl.not-allow-unknown-tag`（`XLangErrors.java`（ERR_XPL_NOT_ALLOW_UNKNOWN_TAG 定义行））；fileType `xrun` → `NoneXplModelLoader`（`xpl.register-model.xml` registry dump 实测）`[V]` | runner adapter `xlang.validate`：未知根标签 → `{exitCode:1, files:[{file,status:"FAIL"}], summary}` `[V]` |
+| `.xrun` 未知标签属性 | 支持（reject face 确定性可执行，allowedNames=[lang,args,returnType]） | 实测：`validate bad-attr.xrun` → exit 1、`nop.err.xlang.xpl.unknown-tag-attr`、日志「允许的属性为[lang, args, returnType]」（`XLangErrors.java`（ERR_XPL_UNKNOWN_TAG_ATTR 定义行） ARG_ALLOWED_NAMES；属性名常量 `XplConstants.java` `LANG_NAME`/`ARGS_NAME`/`RETURN_TYPE_NAME` 常量）`[V]` | 同上，双错误码逐 case 对号 `[V]` |
+| `.xrun` 合法 `<c:script>` 形（如 `lang="xpl"` + xmlns 声明） | 支持（装载接受正例对照） | 实测：合法形 → exit 0、`[OK] good.xrun`、`Validation completed: All 1 file(s) passed.` `[V]` | runner adapter 合法形 → `{exitCode:0, ...}` 接受 `[V]` |
+| 求值成功外部通道（`xlang.evaluate` active case） | channel-gap | quarkus `nop-cli-2.0.0-BETA.1.jar`（实测存档 @ oracle checkout）：求值成功 exit 0/stdout 0 字节/`-o` 不落产物（driver `nop-compat/suite/drivers/dsl/xlang.md` §b 冻结实测记录）`[S]` | `xlang.evaluate` 维持 `not-run(missing-capability)`，gate=ISS-0054 item 1（人类批准未获）；无 active 求值 case 期间不宣称求值兼容 |
+| null 传播 / 类型转换 | 支持（收敛投影） | `String`/数值转换边界经 `ConvertExecutable.java` 等（Java 侧完整转换器表未逐项探针）`[U]` | `to_disp` 拼接投影 + 无 JS `Number()` 强转（非数值 → `EBadOperand`）；Java 侧逐类型转换边界未逐项对账，标 `unverified` |
+
+### 10.2 与 Nop 参考语义的已知偏差清单
+
+| # | 偏差 | 依据 | 登记位置 |
+| --- | --- | --- | --- |
+| D-1 | JS double → `VInt(Int64)`/`VDec(Dec)` 精确算术；JS Infinity/浮点溢出不进投影 | `modules/nop-xlang/src/expr.mbt` 头注（module map §4 方案① INV-L6）+ `EDivZero` 除零裁决 | 本节 + `expr.mbt` INV 注记 |
+| D-2 | `undefined` 与 `null` 合一 `VNull`；缺属性访问结果同样投影 `VNull` | 同上（`EUndefLit → VNull`、`member_get` 缺属性 → VNull） | 本节 |
+| D-3 | 变量解析为单层 `Env`，无 Nop 的 scope 链/`scope-var` 两级形态；错误族收敛 `EUndefinedVar`，不复刻 `nop.err.xlang.exec.scope-var-is-undefined` 码文本 | `expr.mbt Env` struct（scope.ts resolve 最小面声明） | 本节 |
+| D-4 | 非数值算术操作数报错（`EBadOperand`），不做 JS `Number()` 强转 | `expr.mbt` §4 算术收敛语义声明 | 本节 |
+| D-5 | 内置函数表收窄为 `IF/SUM/LEN`（Nop 完整内置表未对账） | `lookup_builtin` 样例收窄声明 | 本节；扩表走后续 WI |
+
+### 10.3 通道与声明纪律
+
+- `dsl:xlang` 求值面在确定性外部通道出现前为 channel-gap（driver `nop-compat/suite/drivers/dsl/xlang.md` §b/§d 冻结口径）：**无 active 求值 case 期间不宣称求值兼容**；扩展通道 = Nop 参考实现代码变更，gate=ISS-0054 item 1（人类批准未获）。
+- 本节裁决表是执行契约，不是兼容性宣称：`[V]` 行以冻结 case + runner adapter 契约向量为证据；`[U]` 行不得被下游引用为「已验证」。

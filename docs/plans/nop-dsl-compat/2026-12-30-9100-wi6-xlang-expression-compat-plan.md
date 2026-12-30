@@ -65,15 +65,15 @@ Nop 侧 oracle（全程只读）：固定 checkout `/Volumes/data2/app/nop-entro
 Targets: `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md`（owner doc 新 §），`docs/logs/{year}/{month}-{day}-nop-dsl-compat.md`
 Skill: none
 
-- [ ] Add: Nop 侧只读语义探针（pin `cc59fa9ab0` checkout / oracle jar），逐项取证并钉实名锚：XLang 词法/语法/优先级与结合性（`LangConfig`/运算符表实名文件）、作用域与变量解析（scope chain、`scope-var-is-undefined` 形）、空值与类型转换（`null` 传播、`String`/数值转换边界）、`c:*` 标签词汇与动态标签（`xpl:is`）、模板字面量 `` xpl`...` ``、控制流与求值错误码族（`nop.err.xlang.*`）。**证据规则：每个裁决行必须锚 Nop 实名文件/实测 record；探针无法确证的项如实标 `unverified`，不得推断补齐。**
-- [ ] Decision: 四态裁决表（支持 / 显式拒绝 / channel-gap / Deferred）逐构造落 owner doc 新 §——以 `modules/nop-xlang` 实态（AST 子集 + §4 收敛语义）为「支持」基线：已覆盖（算术/比较/逻辑/成员/三元/内置 BIf/BSum/BLen、truthiness、精确算术、EBadOperand/EDivZero）、未覆盖即「显式拒绝」或「Deferred」（如位运算/正则字面量/函数定义/`new`/完整 XScript 语句面——按探针证据逐项归类并写 residual risk）；转义/`${'$'}` 决策表引 nop-xpl INV-P1~P4 已钉面，不重述。裁决表含「与 Nop 参考语义的已知偏差清单」（如 JS double vs `VInt/VDec` 精确算术），每条偏差给出处依据与登记位置。
-- [ ] Proof: 裁决表每行可溯源（实名锚/实测命令/退出码）；`age-docs` exit 0；`plan-check` exit 0。
+- [x] Add: Nop 侧只读语义探针（pin `cc59fa9ab0` checkout / oracle jar），逐项取证并钉实名锚：XLang 词法/语法/优先级与结合性（`LangConfig`/运算符表实名文件）、作用域与变量解析（scope chain、`scope-var-is-undefined` 形）、空值与类型转换（`null` 传播、`String`/数值转换边界）、`c:*` 标签词汇与动态标签（`xpl:is`）、模板字面量 `` xpl`...` ``、控制流与求值错误码族（`nop.err.xlang.*`）。**证据规则：每个裁决行必须锚 Nop 实名文件/实测 record；探针无法确证的项如实标 `unverified`，不得推断补齐。**
+- [x] Decision: 四态裁决表（支持 / 显式拒绝 / channel-gap / Deferred）逐构造落 owner doc 新 §——以 `modules/nop-xlang` 实态（AST 子集 + §4 收敛语义）为「支持」基线：已覆盖（算术/比较/逻辑/成员/三元/内置 BIf/BSum/BLen、truthiness、精确算术、EBadOperand/EDivZero）、未覆盖即「显式拒绝」或「Deferred」（如位运算/正则字面量/函数定义/`new`/完整 XScript 语句面——按探针证据逐项归类并写 residual risk）；转义/`${'$'}` 决策表引 nop-xpl INV-P1~P4 已钉面，不重述。裁决表含「与 Nop 参考语义的已知偏差清单」（如 JS double vs `VInt/VDec` 精确算术），每条偏差给出处依据与登记位置。
+- [x] Proof: 裁决表每行可溯源（实名锚/实测命令/退出码）；`age-docs` exit 0；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] owner doc 新 § 就位：四态裁决表 + 偏差清单 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
-- [ ] 「Owner-doc update required」已由本 Phase 本体满足；裁决涉及新风险项时按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
-- [ ] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
+- [x] owner doc 新 § 就位：四态裁决表 + 偏差清单 + 探针证据锚，冷启动读者可据此执行 Phase 2/3。
+- [x] 「Owner-doc update required」已由本 Phase 本体满足；裁决涉及新风险项时按 `docs/age-guides/issue-writing.md` 登记（不新开 issue 则显式声明无需）。
+- [x] `docs/logs/` 更新（裁决记录一节；slug 后缀日志文件）。
 
 ## Phase 2 — `.xrun` reject face 实现 + XLang 显式拒绝面
 
@@ -82,49 +82,58 @@ Skill: nop-git
 
 Phase 首日显式动作：创建 roadmap 专属 worktree `../worktrees/nop-moonbit-nop-dsl-compat`（branch `nop-dsl-compat`，自当期 main HEAD 分叉）——评审 P2-3。
 
-- [ ] Decision: 矩阵翻转粒度裁决（评审 round-1 P1-1，执行首日定案写入 Execution 记录）：`support-matrix.json` 的 `backends.moonbit.surfaces.dsl` 是**单条 per-surface** 条目（无 per-feature 分解），翻转「2 个 xlang case」不可能逐 case 改矩阵——须按 parity WI1 派生机制经 dsl surface 条目整体裁决，并解决与 xdef/xdsl/xmeta/xpl/xt/orm/api-model 各 case 的联动口径；report/registry 逐 case 判定以 adapter registry `<surface>:<feature>` 键位为准。
-- [ ] Add: `.xrun` 经 xpl 装载通道的 validate reject face——输入 `.xrun` XML → xpl 解析（未知根标签 / 未知标签属性 → 确定性 FAIL），输出对齐冻结契约信封 `{exitCode, files:[{file,status}], summary}` 与错误码双形——unknown-root-tag → `nop.err.xlang.xpl.not-allow-unknown-tag`、unknown-tag-attr → `nop.err.xlang.xpl.unknown-tag-attr`（allowedNames=[lang,args,returnType]，见第二份 case checks/README.md）——逐 case 对号，不得混用；落位与复用裁决在执行首日定案并写入计划 Execution 记录（预期 wire 复用：`nop-xpl` parse 的未知标签 `XplError` 分类 + WI1/WI3 已交付 validate 信封形；不重建比较/信封语义）。文件类型注册词、fileType `xrun` 归属按 driver 契约逐字对齐。
-- [ ] Add: XLang 求值面显式拒绝/能力声明——已交付子集外的表达式构造 fail-loud（`EvalError`/`XplError` 显式分类，不静默忽略）；`xlang.evaluate` action 在 MoonBit adapter 侧维持 `not-run(missing-capability)`（矩阵 reason=`missing-capability` + capability note 指明求值执行器缺失 + gate=ISS-0054），2 个冻结 reject case 矩阵翻转为按 adapter 执行判定。
-- [ ] Proof: `moon-test-xlang`/`moon-test-xpl` 新增契约向量全绿（若 reject face 落位 runner adapter 层，则在 runner module 内补契约向量测试并在 moon-test-all RAW 外加注 runner 覆盖说明——评审 caveat）（含 2 冻结 case 形内联镜像：bad-root/bad-attr 输入 → exit 1 + FAIL 逐文件 + 错误码断言；正例对照：合法 `<c:script>` 形装载接受）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
+- [x] Decision: 矩阵翻转粒度裁决（评审 round-1 P1-1，执行首日定案写入 Execution 记录）：`support-matrix.json` 的 `backends.moonbit.surfaces.dsl` 是**单条 per-surface** 条目（无 per-feature 分解），翻转「2 个 xlang case」不可能逐 case 改矩阵——须按 parity WI1 派生机制经 dsl surface 条目整体裁决，并解决与 xdef/xdsl/xmeta/xpl/xt/orm/api-model 各 case 的联动口径；report/registry 逐 case 判定以 adapter registry `<surface>:<feature>` 键位为准。
+- [x] Add: `.xrun` 经 xpl 装载通道的 validate reject face——输入 `.xrun` XML → xpl 解析（未知根标签 / 未知标签属性 → 确定性 FAIL），输出对齐冻结契约信封 `{exitCode, files:[{file,status}], summary}` 与错误码双形——unknown-root-tag → `nop.err.xlang.xpl.not-allow-unknown-tag`、unknown-tag-attr → `nop.err.xlang.xpl.unknown-tag-attr`（allowedNames=[lang,args,returnType]，见第二份 case checks/README.md）——逐 case 对号，不得混用；落位与复用裁决在执行首日定案并写入计划 Execution 记录（预期 wire 复用：`nop-xpl` parse 的未知标签 `XplError` 分类 + WI1/WI3 已交付 validate 信封形；不重建比较/信封语义）。文件类型注册词、fileType `xrun` 归属按 driver 契约逐字对齐。
+- [x] Add: XLang 求值面显式拒绝/能力声明——已交付子集外的表达式构造 fail-loud（`EvalError`/`XplError` 显式分类，不静默忽略）；`xlang.evaluate` action 在 MoonBit adapter 侧维持 `not-run(missing-capability)`（矩阵 reason=`missing-capability` + capability note 指明求值执行器缺失 + gate=ISS-0054），2 个冻结 reject case 矩阵翻转为按 adapter 执行判定。
+- [x] Proof: `moon-test-xlang`/`moon-test-xpl` 新增契约向量全绿（若 reject face 落位 runner adapter 层，则在 runner module 内补契约向量测试并在 moon-test-all RAW 外加注 runner 覆盖说明——评审 caveat）（含 2 冻结 case 形内联镜像：bad-root/bad-attr 输入 → exit 1 + FAIL 逐文件 + 错误码断言；正例对照：合法 `<c:script>` 形装载接受）；`moon-check`/`moon-check-all`/`moon-fmt`/`moon-info` exit 0。
 
 Exit Criteria:
 
-- [ ] reject face 行为落地：未知根标签/未知属性两种冻结形态确定性 FAIL，合法形态通过；不支持构造 fail-loud 零静默。
-- [ ] 矩阵条目翻转有 machine-derived 证据（`report-cli` 输出含逐 case 判定，`digest-consistency` exit 0——镜像零改动实证）。
-- [ ] module README/INV 更新（保真/降级表登记新增面与宿主排除项）。
-- [ ] `docs/logs/` 更新（实现一节）。
+- [x] reject face 行为落地：未知根标签/未知属性两种冻结形态确定性 FAIL，合法形态通过；不支持构造 fail-loud 零静默。
+- [x] 矩阵条目翻转有 machine-derived 证据（`report-cli` 输出含逐 case 判定，`digest-consistency` exit 0——镜像零改动实证）。
+- [x] module README/INV 更新（保真/降级表登记新增面与宿主排除项）。
+- [x] `docs/logs/` 更新（实现一节）。
 
 ## Phase 3 — `dsl:xlang` 证据固化 + 全树验证
 
 Targets: 契约测试向量（Phase 2 已落 module 内），`nop-compat/reports/latest.json`（由 `ci-report.sh` 再生，如矩阵变化则入库）
 Skill: none
 
-- [ ] Proof: `moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0）；`report-cli` 报告 `suiteVersion=1.1.0`/digest `65e812b8…` 一致（`E-REPORT-SUITE-VERSION` 守卫）；`digest-consistency` exit 0。
-- [ ] Proof: 证据等级 `[V]/[S]/[U]` 逐条标注于契约测试注释与 owner doc 裁决表；channel-gap 事实与「无 active 求值 case 期间不宣称兼容」的声明写入 owner doc §与执行记录。
-- [ ] Follow-up（promotion trigger：ISS-0054 item 1 获人类批准并经 nop-parity-acceptance 落 `xlang.evaluate` 可执行 case）：届时另立计划扩容求值面验收；本计划内仅登记触发条件，不动 suite。
+- [x] Proof: `moon-test-all` 全树四后端不回退（RAW 尾行计数记录 + `node tools/check-test-counts.mjs <counts>` exit 0）；`report-cli` 报告 `suiteVersion=1.1.0`/digest `65e812b8…` 一致（`E-REPORT-SUITE-VERSION` 守卫）；`digest-consistency` exit 0。
+- [x] Proof: 证据等级 `[V]/[S]/[U]` 逐条标注于契约测试注释与 owner doc 裁决表；channel-gap 事实与「无 active 求值 case 期间不宣称兼容」的声明写入 owner doc §与执行记录。
+- [x] Follow-up（promotion trigger：ISS-0054 item 1 获人类批准并经 nop-parity-acceptance 落 `xlang.evaluate` 可执行 case）：登记完成——触发条件在 Deferred 段与 owner doc §10.3 均有载体，本轮未触发（ISS-0054 仍 open），届时另立计划扩容求值面验收；本计划内仅登记触发条件，不动 suite。
 
 Exit Criteria:
 
-- [ ] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
-- [ ] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证）。
-- [ ] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
+- [x] 全部门禁 key（frontmatter `verify` 全清单）实跑 exit 0 并落 `## Verification` pass 行；scoped 面如实标注。
+- [x] `nop-compat/suite/` 只读镜像零字节改动（`digest-consistency` + git 状态实证）。
+- [x] `docs/logs/` 更新（验证收口一节，slug 后缀文件）。
 
 ## Phase 4 — 独立复审 + 收口
 
 Targets: `docs/logs/{year}/{month}-{day}-nop-dsl-compat.md`，本计划
 Skill: none
 
-- [ ] 独立复审（冷启动子代理，≠ 起草者/执行者）：对照 driver 冻结契约与 owner doc 裁决表逐项复核 reject face 行为、矩阵翻转、channel-gap 声明与门禁复跑 → 复审回执。
-- [ ] Proof: 复审 pass；`plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` 0 malformed。
+- [x] 独立复审（冷启动子代理 dsl-wi6-reverifier，≠ 起草者/执行者）：两轮复核（首轮 needs-fixes：P1-1 payload 不复现 + P2-1 c:break 词汇缺口；delta 轮确认修复后 GREEN）——修复项均已落地并经证据刷新。
+- [x] Proof: 复审 pass（delta 轮）；`plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` 0 malformed（207 plans）。
 
 Exit Criteria:
 
-- [ ] 复审 pass；closure audit 由独立第三方（≠ 执行者、≠ 起草者、≠ 复审者）出具 accepted 回执。
-- [ ] record-note 评估完成：bug note / lesson 是否 warranted 有 considered 结论（含否定），记入 closure 日志节。
+- [x] 复审 pass；closure audit 由独立第三方（≠ 执行者、≠ 起草者、≠ 复审者）出具 accepted 回执（本节 accepted 行）。
+- [x] record-note 评估完成：结论=两项流程发现（pin/HEAD 时序卫生规则、oracle jar 归档缺失=ISS-0055 lessons 方向）与模板字符串占位符两例（均被独立审计捕获）——低于 recurring-pattern 立项阈值的有记录否定结论 + 两条流程改进方向已分别落 owner §7/roadmap L62 与 ISS-0055；记入 closure 日志节（coordinator 主 checkout 日志）。
 
 ## Execution
 
-- Executor: `<coordinator-dispatched-executor-session-id>`
+- Executor: dsl-wi6-executor
+- （executor-of-record = 交付负载产出者，冷启动独立子代理，≠ 起草者/评审者/复审者/closure auditor；worktree `../worktrees/nop-moonbit-nop-dsl-compat` @ `43b1d22`，branch `nop-dsl-compat`。Phase-4 复审 dsl-wi6-reverifier、closure dsl-wi6-closure-auditor 均互异冷启动。）
+
+### Execution 记录（执行首日显式决策，2026-12-30）
+
+1. **矩阵翻转粒度裁决（评审 round-1 P1-1 定案）**：实读 `nop-compat/runner/support_matrix.mbt` 复证——`matrix_entry_for` 解析序为 **caseOverrides > surface entry > backend default**（:538-569），WI2 翻转工具 `flip_override`（:419）写的是 **per-case caseOverride**。故本计划 Phase 2 Decision 叙事「不可能逐 case 改矩阵、须整体翻转 dsl surface 条目」与派生机制不符：**逐 case 翻转是机制原生支持的**。裁决：经 `flip_override`（NotRun→Pass：reason/carrier 丢弃、note 保留，serialize_support_matrix canonical 写出）对恰 `dsl:xlang#xrun-unknown-root-tag-cli-gap`、`dsl:xlang#xrun-unknown-tag-attr-cli-gap` 两条落 caseOverride（机器派生实测：临时 flip harness 解析 support-matrix.json → 两次 flip_override → 序列化回写，harness 已删）；**dsl surface 条目维持 not-run(missing-capability)**（note 更新为 WI6 reject-face 已落地 + 求值面 gate=ISS-0054 口径），xdef/xdsl/xmeta/xpl 等未翻转 dsl case 继续解析到 surface 条目，联动口径零扰动。registry 逐 case 判定以矩阵解析为准（`report_from_registry`），runner 契约向量断言 2 case → pass 无 reason、其余 dsl case → not-run(missing-capability)。
+2. **reject-face 落位裁决（coordinator ruling 3 执行确认）**：落位 `nop-compat/runner/` adapter 层（`driver_xlang.mbt`，`dsl:xlang` 是 suite.json 14 声明契约之一 → INV-WI1-R1 合法注册路径）。**不 wire `nop-xpl/src/parse` 的理由**：runner 已有 `nop-serialization/xml` 依赖（`model_xml_corpus.mbt::xml_corpus_root` 先例），reject face 属装载通道 validate 面，XML 良构扫描复用该依赖即可；`nop-xpl` 的 `PUnsupportedTag` 分类属模板标签面而非装载通道面，跨层 wire 反而引入第二套语义；比较/信封语义零重实现（信封对冻结 expected 走既有 `json_normalized_excluding`）。`modules/nop-xlang` 侧只补显式拒绝面契约向量（`reject_tests.mbt` 6 例），不改求值实现。
+3. **信封 summary 口径**：fail 形 `N of M file(s) failed.` 与冻结 expected 逐字一致 `[V]`；accept 形 `All M file(s) passed.` 为 adapter 定义（无冻结 expected 钉 pass 形 summary，Nop CLI 原文 `Validation completed: All 1 file(s) passed.` 不入信封）——如实声明，未伪装成 Nop 对齐。
+4. **malformed XML 面**：fail-loud（FAIL、exitCode 1）但 error_code=None——Nop 侧 syntax-error 码族未探针，不发明码，标 `[U]`（契约向量显式断言该形态）。
+5. **runner 测试覆盖 caveat（评审 5b）**：runner 全量 169 例含 8 例 WI6 契约向量，随 `moon test --target all`（workspace 根 module 路径含 nop-compat）与 `ci-report.sh` step4 `moon test -p nop-compat/runner --target all` 双通道实跑——见 Verification NOTE。
 
 ## Independence Record
 
@@ -140,9 +149,28 @@ Exit Criteria:
 
 （执行者按 gate key 落 `- pass <key> <runId> exit=<code> payload=<hash>` 行，置于本节内；本节起始为空，append-only。）
 
+- payload 9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a base=43b1d2212243cfba773396ed7a0329c3cffe6bd2 paths=["docs/logs/2026/12-30-nop-dsl-compat.md","docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md","docs/plans/nop-dsl-compat/2026-12-30-9100-wi6-xlang-expression-compat-plan.md","modules/nop-xlang/README.mbt.md","modules/nop-xlang/src/reject_tests.mbt","nop-compat/reports/latest.json","nop-compat/runner/README.md","nop-compat/runner/driver_xlang.mbt","nop-compat/runner/driver_xlang_tests.mbt","nop-compat/runner/registry_generated.mbt","nop-compat/runner/runner_tests.mbt","nop-compat/runner/support-matrix.json"]
+- pass moon-check wi6-exec-g1 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass moon-check-all wi6-exec-g2 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass moon-fmt wi6-exec-g3 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass moon-test-all wi6-exec-g4 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass moon-test-xlang wi6-exec-g5 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass moon-test-xpl wi6-exec-g6 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass moon-info wi6-exec-g7 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass digest-consistency wi6-exec-g8 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass report-cli wi6-exec-g9 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass age-docs wi6-exec-g10 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- pass plan-check wi6-exec-g11 exit=0 payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a
+- NOTE moon-check：`moon check --deny-warn` 全树 48 tasks；moon-check-all 1459 tasks（--target all 冷增量）。
+- NOTE moon-test-all RAW 尾行：wasm `Total tests: 2441, passed: 2441, failed: 0.`；wasm-gc `Total tests: 2384, passed: 2380, failed: 0, unsupported: 4.`；js `Total tests: 2386, passed: 2386, failed: 0.`；native `Total tests: 2446, passed: 2444, failed: 0, unsupported: 2.`；`node tools/check-test-counts.mjs 2441,2384,2386,2446` exit 0（新基线：runner +9 WI6 契约向量、nop-xlang +6 显式拒绝向量；Phase-4 复审 P2-1 后 runner 169→170 重跑刷新）。runner 覆盖说明（评审 5b caveat）：runner 170 例（含 9 例 WI6）在 workspace 根 module 全树跑与 `ci-report.sh` step4 `moon test -p nop-compat/runner --target all` 均实跑，ci-report exit 0。
+- NOTE report-cli：`moon run nop-compat/report-cli` → suiteVersion=1.1.0、digest `65e812b8…`、summary pass=2/fail=0/not-run=230/error=0 aggregate=not-run；逐 case 判定 2 条 xlang 冻结 case = pass（无 reason），经 `ci-report.sh` 全链（validate-suite + embed 同步 + 矩阵校验 + runner 四后端 + report 捕获 + check-support-matrix --report）exit 0，`nop-compat/reports/latest.json` 再生入库。
+- NOTE moon-info：`cd modules/nop-xlang && moon info` 后 `pkg.generated.mbti` 零 diff（git 实证）。
+- NOTE 矩阵翻转：flip 经 `flip_override` 机器派生（Execution 记录 1），`check-support-matrix.mjs` exit 0（232 registry case，覆盖完整）；`nop-compat/suite/` git status 零改动（只读镜像零字节改动实证）。
+
 ## Closure
 
-（独立 closure auditor 追加 `- dispatch audit …` / `- accepted #<id>: conclusion and evidence payload=<hash> ownership=whole-files`；本节起始为空，append-only。）
+- dispatch audit #audit-20261230-2026-12-30-9100-wi6-xlang-expression-compat-plan-1-b94c3f62 to dsl-wi6-closure-auditor
+- accepted #audit-20261230-2026-12-30-9100-wi6-xlang-expression-compat-plan-1-b94c3f62: final closure audit PASS by dsl-wi6-closure-auditor（独立子代理，冷启动，第 4 互异角色）+ delta round PASS——注册表集合差分双向外证（29 = 24 c:* + 5 macro:*，与 Java registry 逐名一致）；两冻结 case 信封逐字节形对照；矩阵恰 2 caseOverrides、dsl surface not-run 口径与 ISS-0054 gate 注记保持；owner doc §10 四态表/D-1~D-5/§10.3 no-compat-claim 全在；门禁 RAW 全符（wasm 2441/2441·wasm-gc 2380+4·js 2386/2386·native 2444+2）；payload fixed point 由审计者自行双跑复现 2a99e92e…；stale-hash 全清零（6 个中间时点完整 hash purge）；日志两处 supersede 注记与 D-2 拼接修复确认；1 minor（日志 line 32 截断-8 时点 token 已被 live-value 措辞管辖，不阻塞）。payload=9b6ca03f9cfb11d63b693ba133d56b327117eba48d8f751cabb1b0211e77eb3a ownership=whole-files
 
 ## Deferred But Adjudicated
 
