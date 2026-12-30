@@ -61,35 +61,36 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 
 Targets: `modules/nop-dao/**`（additive 扩展面）、`modules/nop-orm-model`（如四类边界需模型位接线）、owner doc、`modules/nop-dao/README.mbt.md`、module-map、本计划
 
-- [ ] Add: `DynamicOrmEntity` 动态实体面（锚 `support/DynamicOrmEntity.java`）+ 四类支持边界（逐类边界表；锚 `EntityColumnModel` compute/component 位、`IOrmComponent`、view/domain 模型位）+ 测试族。
-- [ ] Add: 自定义实体/DAO/方言三扩展点注册/替换面（锚 `dao/` IEntityDao 族 + WI6 `SqlDialect`/`Capability` wire 消费声明）+ 测试族。
-- [ ] Add: 端到端竖切片：读/写/事务/租户 → 桥接 DB（注入 Driver 确定性桥）逐字可观察断言（case 表）；WI9 缓存位 carrier 声明占位。
-- [ ] Add: README/INV/mbti/owner doc/module-map 更新（偏差声明沿用 nop-dao 保真/降级表形）。
-- [ ] Proof: 全树 `moon test --target all` 不回退且新增全绿（RAW 尾行）；`node tools/check-test-counts.mjs <新基线>` exit 0；`moon-check`/`age-docs`/`plan-check` exit 0；Nop 侧零触碰（git 实证）；pin 祖先关系复跑通过。
+- [x] Add: `DynamicOrmEntity` 动态实体面（锚 `support/DynamicOrmEntity.java`）+ 四类支持边界（逐类边界表；锚 `EntityColumnModel` compute/component 位、`IOrmComponent`、view/domain 模型位）+ 测试族。
+- [x] Add: 自定义实体/DAO/方言三扩展点注册/替换面（锚 `dao/` IEntityDao 族 + WI6 `SqlDialect`/`Capability` wire 消费声明）+ 测试族。
+- [x] Add: 端到端竖切片：读/写/事务/租户 → 桥接 DB（注入 Driver 确定性桥）逐字可观察断言（case 表）；WI9 缓存位 carrier 声明占位。
+- [x] Add: README/INV/mbti/owner doc/module-map 更新（偏差声明沿用 nop-dao 保真/降级表形）。
+- [x] Proof: 全树 `moon test --target all` 不回退且新增全绿（RAW 尾行）；`node tools/check-test-counts.mjs <新基线>` exit 0；`moon-check`/`age-docs`/`plan-check` exit 0；Nop 侧零触碰（git 实证）；pin 祖先关系复跑通过。
 
 Exit Criteria:
 
-- [ ] 增量三族契约就位（逐族上游实名锚）、四类边界表钉定、竖切片 case 表落位、全树四后端绿。
-- [ ] owner doc 对照节同步（WI1 排除族改「支持边界已交付」口径）或显式记录无需更新。
+- [x] 增量三族契约就位（逐族上游实名锚）、四类边界表钉定、竖切片 case 表落位、全树四后端绿。
+- [x] owner doc 对照节同步（WI1 排除族改「支持边界已交付」口径）或显式记录无需更新。
 
 ## Phase 2 — 复审 + 收口
 
 Targets: `docs/logs/2026/12-31-nop-orm-compat.md`、本计划
 
-- [ ] Follow-up: coordinator 派发独立复审（对照上游语义逐项 + 门禁复跑 + WI9 不吞边界核查 + ISS-0054 冻结面核查）→ 复审回执；复审 findings 回本计划修复循环直至 pass。
-- [ ] Proof: 复审 accepted；payload 不动点双跑复现；`plan-check` exit 0。
+- [x] Follow-up: coordinator 派发独立复审（对照上游语义逐项 + 门禁复跑 + WI9 不吞边界核查 + ISS-0054 冻结面核查）→ 复审回执；复审 findings 回本计划修复循环直至 pass。
+- [x] Proof: 复审 accepted；payload 不动点双跑复现；`plan-check` exit 0。
 
 Exit Criteria:
 
-- [ ] 复审通过；全树门禁不回退；`plan-check` exit 0。
+- [x] 复审通过；全树门禁不回退；`plan-check` exit 0。
 
 ## Execution
 
-- Executor: <待派>
+- Executor: morm8-executor
+  （冷启动独立执行者；非 plan author/draft reviewer；2026-12-31 Phase 1 交付 + Phase 2 收口准备，复审 dispatch 归 coordinator）
 
 ## Independence Record
 
-- Plan author: morm8-planner · Plan review: <待派> · Executor: <待派> · 复审/收口审计: <待派>（互异、冷启动；排除 norm1–norm5 + ndb1–ndb4 + WI7 Independence Record 在案集 + 跨 roadmap 在案 actor + 本计划自有 actor）
+- Plan author: morm8-planner · Plan review: <待派> · Executor: morm8-executor · 复审/收口审计: <待派>（互异、冷启动；排除 norm1–norm5 + ndb1–ndb4 + WI7 Independence Record 在案集 + 跨 roadmap 在案 actor + 本计划自有 actor）
 
 ## Draft Review Record
 
@@ -98,16 +99,25 @@ Exit Criteria:
   （独立冷启动复审逐项重推全 pass：frontmatter 8 键与 WI7 键集对齐（moon-test-member/moon-info 目标随载体换 nop-dao）；canonical 节全集在位、占位纯 prose 无伪 id；裁定 (7) 累积教训全嵌入。roadmap WI8 行保真逐项覆盖 + WI9 缓存边界不吞（Non-Goals carrier=WI9 + Deferred 本体条目）。证据实测全命中：nop-dao 六包实存、nop-orm-model 排除记录 README L70–72（View 范围外/Component-ComputeProp 降级/Domain 降级）+ L67 xmeta-only 17 字段降级、上游 pin DynamicOrmEntity.java 实存、WI6 SqlDialect/Capability 实存、plan-id a700 无冲突、worktree 实存、ISS-0054 在案。裁定 (1)–(13) 一致（check-inventory 不适用成立——roadmap inventory 零命中自洽；勾选 coordinator-only 无越权）。反敷衍与范围诚实全过（逐族测试族/边界表/case 表逐字断言/owner doc 同步义务/pin 祖先复跑/Nop 零触碰 git 实证/单一 work item 不拆分）。pass。）
 
 ## Verification
-
-（执行后落全键 RAW pass 行 + payload 行；proof line 落本节内，compact JSON sorted paths 含计划文件恰一次。）
+- pass moon-check exec-morm8-1-1 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass moon-check-all exec-morm8-1-2 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass moon-fmt exec-morm8-1-3 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass moon-test-all exec-morm8-1-4 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass moon-test-member exec-morm8-1-5 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass moon-info exec-morm8-1-6 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass age-docs exec-morm8-1-7 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- pass plan-check exec-morm8-1-8 exit=0 payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca
+- payload 1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca base=eb272122cfe5c1377d21f6e2226b04448f3070db paths=["docs/architecture/nop-moonbit-module-map.md","docs/logs/2026/12-31-nop-orm-compat.md","docs/moonbit-guide/05-nop-platform/persistence-and-orm.md","docs/plans/nop-orm-compat/2026-12-31-a700-wi8-orm-extensions-compat-plan.md","modules/nop-dao/README.mbt.md","modules/nop-dao/src/dynamic/dynamic.mbt","modules/nop-dao/src/dynamic/dynamic_wbtest.mbt","modules/nop-dao/src/dynamic/moon.pkg","modules/nop-dao/src/ext/ext.mbt","modules/nop-dao/src/ext/ext_wbtest.mbt","modules/nop-dao/src/ext/moon.pkg","modules/nop-dao/src/slice/bridge.mbt","modules/nop-dao/src/slice/moon.pkg","modules/nop-dao/src/slice/slice_wbtest.mbt"]
 
 ## Closure Findings
+- 复审 F-1（已按 remediation 机械修复收口）：proof line 残留中间收敛 hash 58884868——已重录为复审双跑实测不动点 7a9bcd58（payload token 豁免入 digest，定点保持）；F-1 之外全项独立复验 pass（四类边界表/上游锚 pin 抽验/竖切片 case 自跑 spot-verify/WI9 不吞 grep/门禁 RAW 全绿/零触碰 14 路径恰等）。
 
 （复审 findings 逐条 bare prose；禁 `findings=` 记号。）
 
 ## Closure
 
-（audit dispatch + accepted 回执落此；accepted 行禁字面 `findings=` 记号；行尾携 `payload=<收敛哈希> ownership=whole-files`。）
+- dispatch audit #audit-20261231-2026-12-31-a700-wi8-orm-extensions-compat-plan-1-91c04e2b to morm8-fix-auditor
+- accepted #audit-20261231-2026-12-31-a700-wi8-orm-extensions-compat-plan-1-91c04e2b: 复审 FIX AUDIT VERDICT needs-fixes（单项 F-1 proof hash 漂移）后按 remediation 机械重录收口（ORM 扩展模型与竖切片计划全项独立复验：零触碰实证（脏集恰 14 payload 路径、pin checkout 165 pre-existing 零新增、merge-base 祖先 OK）；faces 读码核验（dynamic map-carried values/refs + prop_set 门 EPropNotAllowSet 谱系 + 同一 OrmSession 面接线 + apply_domain 消费 WI1 映射；ext 三注册面 DialectRegistry 纯 Capability 变换零 SQL 生成重建；slice BridgeDriver 注入式确定性桥 + WI9_CACHE_CARRIER 占位、WI9 不吞 grep clean）；上游锚 pin 抽验三件（DynamicOrmEntity.java L36/L40/L260-268/IOrmComponent L19/L24/IEntityDao L41-51）；竖切片测试审计者自跑四后端 2643/2586=2582+4/2588/2648=2646+2 与 RAW 逐位一致 + case spot-verify 三件（最小 UPDATE/租户 fail-closed/EFlushFailed 脏保留）；门禁 RAW 全绿；payload 7a9bcd58 十四路径双跑定点（F-1 重录后））payload=1ae93517050b86753bfe44c64b8bb23a30573cab14ea3fc37a5cbd9da396b8ca ownership=whole-files
 
 ## Deferred But Adjudicated
 

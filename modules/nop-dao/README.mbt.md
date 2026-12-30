@@ -45,3 +45,39 @@ cd modules/nop-dao && moon test --target all    # 成员级四后端
 ```
 
 包级 92 test 块（driver 4 + session 30 + txn 23 + tenant 15 + logical_delete 11 + shard 9：WI5 租户填充/过滤/跨租户 fail-closed/缓存隔离 + 逻辑删除初始化/删除转 UPDATE/查询过滤/绕过 + 分片 policy/selector/fanout WI2 wire），四后端绿。`moon check --deny-warn` 与 `moon fmt --check` 随 workspace 门禁执行。
+
+## WI8 扩展模型 + 端到端竖切片（nop-orm-compat WI8；上游锚 @ pin `5b0e96ca…`）
+
+### 包布局增量
+
+- `dynamic/`（INV-DY1~DY4）：`DynamicOrmEntity` 动态实体面——map 承载属性存取（上游 `support/DynamicOrmEntity.java` `values`/`refProps` 投影）+ `prop_get`/`prop_set` 分派门禁（compute/view/toMany 写拒绝 → `nop.err.orm.entity-prop-not-allow-set` 谱系）+ `to_session_entity` 同一 session 面接线（WI2 `SessionEntity`，零第二套会话语义）+ `apply_domain` 扩列（wire 消费 WI1 `nop-orm-model` `sync_column_domain`/`resolve_sql_type`/`default_data_type_name` stdSqlType↔stdDataType 映射，零重建；未知类型 fail-loud）。
+- `ext/`（INV-EX1~EX3）：自定义实体/DAO/方言三扩展点——`EntityRegistry`（实体名 → `EntityFactory` 注册/替换，缺省回退动态实体缺省工厂；锚 `dao/OrmDaoProvider.java`）；`DaoRegistry` + `DefaultDao`（`IEntityDao.java` getEntityName/getTableName/isUseLogicalDelete/isUseTenant 元数据族投影）；`DialectRegistry` + `DialectExtension`（wire 消费 WI6 `SqlDialect`/`Capability`：扩展只做能力位输入变换 `Capability::of(base)` 叠加，SQL 生成器零重建；锚 `dialect/*.dialect.xml` 方言声明族）。
+- `slice/`（INV-SL1~SL4）：端到端竖切片底座——`BridgeDriver`（注入 Driver + 确定性内存桥，MockDriver 先例形：参数化 INSERT/UPDATE SqlDesc 前缀解析落内存行集 + 脚本化 SELECT 精确匹配 + 负行数失败注入）+ `BridgeRowLoader`（`OrmRowLoader` 桥接装载）+ 组合面（tenant filter/logical delete plan/dynamic entity wire）；`WI9_CACHE_CARRIER` 占位声明（二级缓存/失效归 WI9，裁定 9）。
+
+### 四类支持边界表（INV-DY1）
+
+| 类 | 可读 | 可写 | 进 flush 写集（主表 INSERT/UPDATE 列） | 进 session 级联 | 形态 |
+| --- | --- | --- | --- | --- | --- |
+| compute | yes | no | no（只读投影，不落写集） | no | `ComputeGetter` 注入闭包（上游 `IComputePropModel.getValue` IEvalAction 投影） |
+| component | yes | yes（嵌套面） | yes（嵌套列映射进主表 SQL） | yes | `OrmComponentModel` 声明式 prop→column 映射（`IEntityComponentModel.getColumnPropIdMap` 投影） |
+| view | yes | no | no（只读，排除出 INSERT/UPDATE） | no | `view_fields` 声明式字段表（`OrmViewEntityModel`/ViewField 只读位投影） |
+| domain | — | — | 经 stdSqlType↔stdDataType 映射扩列 | — | WI1 `OrmDomainModel`/`sync_column_domain` wire 消费（`OrmDomainModel.java` 投影） |
+
+### 竖切片 case 表（权威面；裁定 4）
+
+| case | 操作序 | 派发 SQL 序 / 结果 / 错误投影 |
+| --- | --- | --- |
+| C1 读 get 命中 | 桥内 INSERT 落行 → `OrmSession::get("User","7")` | 1 条 `INSERT INTO t_user (id, name, tenant) VALUES (?, ?, ?)`；结果 Managed + props 逐字（name=n1/tenant=t0）；装载经内存桥闭包零额外 SQL |
+| C2 读 get miss | `get` 行缺 → `load` | 零 SQL；结果 None + identity map 该实体 MISSING（get-miss→null 分叉） |
+| C3 写 save→flush | `Session::attach(t_user,[id,name,tenant])` → `flush` | `INSERT INTO t_user (id, name, tenant) VALUES (?, ?, ?)` 逐字 + 绑定值参数化；桥内行集落位（id=7/name=n1）；flush 后脏清空 |
+| C4 写最小更新集 | C3 后 `set(name=n2)` → `flush` | 第 2 条 `UPDATE t_user SET name = ?`（仅变更列）；桥内 name=n2、tenant 不变 |
+| C5 flush 失败投影 | `fail_on("INSERT INTO t_user", -1)` → `flush` | `SessionError::EFlushFailed(t_user)`；脏标记保持可重试；撤销注入后重试成功 |
+| C6 事务提交 | `with_tx`（1 条 UPDATE） | 事件序 `TxBegin → Exec("UPDATE t_user SET name = ?") → TxCommit` |
+| C7 事务回滚 | `with_tx` body 抛错 | 事件序 `TxBegin → Exec → TxRollback`；先前 Exec 保留（确定性桥不做回滚值恢复——值恢复归 WI9 事务语义边界 Non-Goal 沿用） |
+| C8 租户 fill+filter | `tenant_fill`（空租户）→ 写桥 → `apply_tenant_filter` | fill 后 tenant=t9 落 INSERT 第 3 列；过滤条件逐字 `t_user.tenant = :tenant`；`disabled` 位零注入 |
+| C9 跨租户 fail-closed | `tenant_protect`（实体 t1 vs 上下文 t9） | 错误投影 `TenantError::ETenantOtherTenant("User","t1","t9")` |
+| C10 逻辑删除 + 动态实体 + WI9 carrier | `delete_flag_filter`/`compile_sql` + `DynamicOrmEntity` → `OrmSession::save` | 读计划逐字 `SELECT * FROM t_user WHERE id = 7 AND deleted = 0`；动态实体经同一 session 面派发 `SaveOp(User,#7)`；`WI9_CACHE_CARRIER = "WI9 carrier"` 占位（实现归 WI9） |
+
+### 测试入口增量
+
+`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块；包级合计 113 test 块，四后端绿（全树现值 wasm 2643 / wasm-gc 2586 / js 2588 / native 2648，unsupported 4/2 为 target 依赖既有位）。
