@@ -60,52 +60,77 @@ oracle 只读 checkout：`/Volumes/data2/app/nop-entropy-wt/nop-compat-migration
 
 Targets: 本计划（Decision 记录）、`modules/nop-xdefs/src/check/validate_channel.mbt`（只读探针）
 
-- [ ] Proof: 双实现逐字精读 + 行为探针——`model_file_type`（单 dot：多段名/单后缀/无 dot/带路径）与 `convert_file_type`（pos/pos2/pos3 三段逻辑：多段名/单后缀/无 dot/带路径/首 dot 在路径前）全分支对照表落本计划；oracle **Java body 算法**（`lastIndexOf('.')` + 次级 `lastIndexOf` 对偶）逐行核对（评审 minor-b：仅 javadoc prose 不足以暴露 ≥3 dot 分歧）；对照表含 ≥3 dot 判别向量（`x.a.b.xml`：上游=`b.xml` vs convert=`a.b.xml`——分歧实证）。
-- [ ] Proof: LIVE 面扫描（F-2 ruling 4）——grep `2808` 于 `docs/architecture/`、`docs/moonbit-guide/`、`nop-compat/suite/drivers/`、`nop-compat/runner/support-matrix.json`、`docs/issues/`（冻结回执与审计报告为 FROZEN 面，命中不改写，仅登记）；逐命中分类 fix-live / frozen-note；ISS-0054 措辞对照单 dot 语义核验（预期零命中零修改）。
-- [ ] Decision: 实现形态裁定——共享 helper（两模块公共化 `file_type` 语义）vs 各 face 本地对齐实现；按 no-second-semantics 规则（同一语义不得两套实现并存）+ 模块依赖方向裁定，含备选与残余风险记录。
-- [ ] Proof: caller 面穷举——`model_file_type` 全部调用点（现 1 处 + 测试 3 向量）与未来 caller 面确认收敛无隐藏破坏。
+- [x] Proof: 双实现逐字精读 + 行为探针——`model_file_type`（单 dot：多段名/单后缀/无 dot/带路径）与 `convert_file_type`（pos/pos2/pos3 三段逻辑：多段名/单后缀/无 dot/带路径/首 dot 在路径前）全分支对照表落本计划；oracle **Java body 算法**（`lastIndexOf('.')` + 次级 `lastIndexOf` 对偶）逐行核对（评审 minor-b：仅 javadoc prose 不足以暴露 ≥3 dot 分歧）；对照表含 ≥3 dot 判别向量（`x.a.b.xml`：上游=`b.xml` vs convert=`a.b.xml`——分歧实证）。
+- [x] Proof: LIVE 面扫描（F-2 ruling 4）——grep `2808` 于 `docs/architecture/`、`docs/moonbit-guide/`、`nop-compat/suite/drivers/`、`nop-compat/runner/support-matrix.json`、`docs/issues/`（冻结回执与审计报告为 FROZEN 面，命中不改写，仅登记）；逐命中分类 fix-live / frozen-note；ISS-0054 措辞对照单 dot 语义核验（预期零命中零修改）。
+- [x] Decision: 实现形态裁定——共享 helper（两模块公共化 `file_type` 语义）vs 各 face 本地对齐实现；按 no-second-semantics 规则（同一语义不得两套实现并存）+ 模块依赖方向裁定，含备选与残余风险记录。
+- [x] Proof: caller 面穷举——`model_file_type` 全部调用点（现 1 处 + 测试 3 向量）与未来 caller 面确认收敛无隐藏破坏。
 
 Exit Criteria:
 
-- [ ] 对照表（含 ≥3 dot 判别行）+ Decision（对 oracle body 算法裁定，含 rationale/alternatives/residual risk；若共享 helper 则含 convert 面 ≥3 dot 行为改变声明与潜在分歧注记）在案于本计划；LIVE 面扫描结论在案。
-- [ ] 「No owner-doc update required」或 owner-doc 更新项判定落本计划（预期无需——owner doc 未声明 validate face fileType 解析规则，仅 convert face，且 convert 行本已正确）。
+- [x] 对照表（含 ≥3 dot 判别行）+ Decision（对 oracle body 算法裁定，含 rationale/alternatives/residual risk；若共享 helper 则含 convert 面 ≥3 dot 行为改变声明与潜在分歧注记）在案于本计划；LIVE 面扫描结论在案。
+- [x] 「No owner-doc update required」或 owner-doc 更新项判定落本计划（预期无需——owner doc 未声明 validate face fileType 解析规则，仅 convert face，且 convert 行本已正确）。
 
 ## Phase 2 — F-1 收敛修复 + 回归向量 + F-2 记录
 
 Targets: `modules/nop-xdefs/src/check/validate_channel.mbt`、`modules/nop-xdefs/src/check/check_wi3_test.mbt`（或 Phase 1 裁定的共享模块）、`docs/logs/{执行日}-nop-dsl-compat.md`
 
-- [ ] Fix: `model_file_type` 收敛两段 dot 语义（Phase 1 裁定形态：共享 helper 或本地实现 oracle `lastIndexOf` 两段算法语义）；doc 注释修正为如实描述两段 dot 语义与 oracle 来源，移除「最后一个 '.' 后的段」误归属表述。
-- [ ] Add: 回归向量——`model_file_type("a.orm.xml") == "orm.xml"`、`model_file_type("demo.record-mappings.xml") == "record-mappings.xml"`、带路径多段名、**≥3 dot 判别向量（`x.a.b.xml` → `b.xml`）**、单后缀不变（`run.xwf`/`b.xdef`/`code-semantics.xdef`）、无 dot 空串、无后缀名空串、首 dot 边界（`.xdef`）与 `convert_file_type` 行为对齐断言；validate face 集成向量：未注册多段名拒绝 `UnknownModelFileType(file, "orm.xml")` 第二元值断言。
-- [ ] Fix: F-2 记录——日志/本计划修复记录注明「WI9 回执 :2808 系手写锚漂移，oracle 现值 :2811；冻结回执不改写，LIVE 面扫描结论（Phase 1 实证）+ 日志面 :74/:83 更正注记」；若 Phase 1 发现其他 LIVE 命中则同 phase 修 LIVE 面。
-- [ ] Proof: 成员级验证 `moon test` 于 `nop-xdefs`（现 33 向量 + 新向量）与 `nop-record/src/convert`（6 向量，确认共享 helper（若取）不破坏）；`moon check --deny-warn` + `moon fmt --check` exit 0。
+- [x] Fix: `model_file_type` 收敛两段 dot 语义（Phase 1 裁定形态：共享 helper 或本地实现 oracle `lastIndexOf` 两段算法语义）；doc 注释修正为如实描述两段 dot 语义与 oracle 来源，移除「最后一个 '.' 后的段」误归属表述。
+- [x] Add: 回归向量——`model_file_type("a.orm.xml") == "orm.xml"`、`model_file_type("demo.record-mappings.xml") == "record-mappings.xml"`、带路径多段名、**≥3 dot 判别向量（`x.a.b.xml` → `b.xml`）**、单后缀不变（`run.xwf`/`b.xdef`/`code-semantics.xdef`）、无 dot 空串、无后缀名空串、首 dot 边界（`.xdef`）与 `convert_file_type` 行为对齐断言；validate face 集成向量：未注册多段名拒绝 `UnknownModelFileType(file, "orm.xml")` 第二元值断言。
+- [x] Fix: F-2 记录——日志/本计划修复记录注明「WI9 回执 :2808 系手写锚漂移，oracle 现值 :2811；冻结回执不改写，LIVE 面扫描结论（Phase 1 实证）+ 日志面 :74/:83 更正注记」；若 Phase 1 发现其他 LIVE 命中则同 phase 修 LIVE 面。
+- [x] Proof: 成员级验证 `moon test` 于 `nop-xdefs`（现 33 向量 + 新向量）与 `nop-record/src/convert`（6 向量，确认共享 helper（若取）不破坏）；`moon check --deny-warn` + `moon fmt --check` exit 0。
 
 Exit Criteria:
 
-- [ ] 多段名行为 = oracle 语义（`a.orm.xml` → `orm.xml`）；单后缀面零漂移（既有 33 向量 + suite 冻结 case 全绿）。
-- [ ] F-2 记录落位（日志 prose 零完整 hash）；WI9/WI10 冻结面字节未动（`git diff` 实证）。
-- [ ] `docs/logs/` 更新（修复决策 + F-2 现值注记）；owner-doc 更新或「No owner-doc update required」在案。
+- [x] 多段名行为 = oracle 语义（`a.orm.xml` → `orm.xml`）；单后缀面零漂移（既有 33 向量 + suite 冻结 case 全绿）。
+- [x] F-2 记录落位（日志 prose 零完整 hash）；WI9/WI10 冻结面字节未动（`git diff` 实证）。
+- [x] `docs/logs/` 更新（修复决策 + F-2 现值注记）；owner-doc 更新或「No owner-doc update required」在案。
 
 ## Phase 3 — 全门禁复跑 + 冷启动复审直至通过（收口循环）
 
 Targets: 本计划（Verification/Closure 回执）、`docs/logs/{执行日}-nop-dsl-compat.md`（收口条目）
 
-- [ ] Proof: 九键门禁全跑（RAW 尾行计数原样粘贴——lesson 09 规则 1；`moon test --target all` RAW 计数按 ruling 8 处置（记录实际计数 + `check-test-counts.mjs <实际计数>` 对账 exit 0）；`report-cli` 再生 latest.json diff 为空；`digest-consistency`、`check-support-matrix`、age-docs 三检、`plan-check` 全 exit 0）。
-- [ ] Add: 记录注记评估（guide When Closing 第 8 步）——(a) bug note：F-1 属 doc-vs-code 误归属 + 语义纠偏，评估是否值得 `docs/bugs/` 根因记录；(b) lesson：锚行手写转写漂移（lesson 09 族新形态复发）评估是否需 lesson 增补；评估结论（含负面）入收口日志条目。
-- [ ] Follow-up（promotion trigger = 本计划九键全绿、Phase 1–2 exit criteria 全 [x]）: coordinator 派发**冷启动独立复审审计者**（`dispatch audit` 行落 `## Closure`；身份排除：本计划 executor/drafter/reviewer/closure-auditor + WI10 深度审核者 dsl-wi10-deep-auditor + WI1–WI10 全部 actor）对修复面复审——审计对象 = F-1 收敛 diff + F-2 记录 + 九键 RAW；复审 `accepted`（回执行**无 `findings=` 字面 token**，用「N findings」措辞——ruling 6）→ 收口；复审 findings → 回本计划修复循环（Phase 2 迭代），**直至复审 pass**；需人类裁决项转 `docs/issues/` 或显式阻塞（roadmap WI11 行口径）。
-- [ ] Proof: `plan-check` exit 0 + `node tools/check-plan-receipt-format.mjs` exit 0（每次回执编辑后复跑——lesson 09 规则 4/5）；收口日志条目落位（含记录注记评估结论；prose 零完整 hash）。
+- [x] Proof: 九键门禁全跑（RAW 尾行计数原样粘贴——lesson 09 规则 1；`moon test --target all` RAW 计数按 ruling 8 处置（记录实际计数 + `check-test-counts.mjs <实际计数>` 对账 exit 0）；`report-cli` 再生 latest.json diff 为空；`digest-consistency`、`check-support-matrix`、age-docs 三检、`plan-check` 全 exit 0）。
+- [x] Add: 记录注记评估（guide When Closing 第 8 步）——(a) bug note：F-1 属 doc-vs-code 误归属 + 语义纠偏，评估是否值得 `docs/bugs/` 根因记录；(b) lesson：锚行手写转写漂移（lesson 09 族新形态复发）评估是否需 lesson 增补；评估结论（含负面）入收口日志条目。
+- [x] Follow-up（promotion trigger = 本计划九键全绿、Phase 1–2 exit criteria 全 [x]）: coordinator 派发**冷启动独立复审审计者**（`dispatch audit` 行落 `## Closure`；身份排除：本计划 executor/drafter/reviewer/closure-auditor + WI10 深度审核者 dsl-wi10-deep-auditor + WI1–WI10 全部 actor）对修复面复审——审计对象 = F-1 收敛 diff + F-2 记录 + 九键 RAW；复审 `accepted`（回执行**无 `findings=` 字面 token**，用「N findings」措辞——ruling 6）→ 收口；复审 findings → 回本计划修复循环（Phase 2 迭代），**直至复审 pass**；需人类裁决项转 `docs/issues/` 或显式阻塞（roadmap WI11 行口径）。
+- [x] Proof: `plan-check` exit 0 + `node tools/check-plan-receipt-format.mjs` exit 0（每次回执编辑后复跑——lesson 09 规则 4/5）；收口日志条目落位（含记录注记评估结论；prose 零完整 hash）。
 
 Exit Criteria:
 
-- [ ] 九键全绿不回退（RAW 计数按 ruling 8）；复审审计者 accepted 回执在案（同 id dispatch + accepted 配对、互异 actor）；coordinator 勾选 roadmap WI11 checkbox。
-- [ ] findings-without-carrier = 0（2/2 已修复闭合）；payload 卫生复核（回执/日志 prose 零完整 64-hex）。
+- [x] 九键全绿不回退（RAW 计数按 ruling 8）；复审审计者 accepted 回执在案（同 id dispatch + accepted 配对、互异 actor）；coordinator 勾选 roadmap WI11 checkbox。
+- [x] findings-without-carrier = 0（2/2 已修复闭合）；payload 卫生复核（回执/日志 prose 零完整 64-hex）。
 
 ## Execution
 
-- Executor: <executor-session-id>
+- Executor: dsl-wi11-executor
+- （executor-of-record：dsl-wi11-executor，冷启动独立子代理，worktree HEAD `829921a` branch `nop-dsl-compat`——裸行后附注按 WI6 先例格式。）
+
+### Phase 1 记录（2026-12-30）
+
+**对照表**（oracle body = `nop-kernel/nop-commons/src/main/java/io/nop/commons/util/StringHelper.java` fileType body 逐行实读：`pos = path.lastIndexOf('/')`（<0 → 0）；`pos2 = path.lastIndexOf('.')`；`pos2 < pos` → `""`；`pos2 == 0` → `substring(pos2+1)`；`pos3 = path.lastIndexOf('.', pos2-1)`；`pos3 < pos` → `substring(pos2+1)`，否则 `substring(pos3+1)`。修复前 `model_file_type` = 全 path 最后 dot 扫描无目录段意识；`convert_file_type` = pos/pos2/pos3 三段逻辑，`pos3` 为全 path **首** dot（即首 dot 语义））：
+
+| 输入 | oracle body | convert_file_type（首 dot） | model_file_type 修复前 | model_file_type 修复后 |
+| --- | --- | --- | --- | --- |
+| `a.orm.xml` | `orm.xml` | `orm.xml` | `xml` | `orm.xml` |
+| `demo.record-mappings.xml` | `record-mappings.xml` | `record-mappings.xml` | `xml` | `record-mappings.xml` |
+| `x.a.b.xml`（≥3 dot 判别行） | `b.xml` | `a.b.xml`（**分歧实证**） | `xml` | `b.xml` |
+| `run.xwf` | `xwf` | `xwf` | `xwf` | `xwf` |
+| `.xdef`（首字符 dot） | `xdef`（pos2==0 分支） | `xdef` | `xdef` | `xdef` |
+| `noext` | `""` | `""` | `""` | `""` |
+| `/nop/_vfs/a/b.xdef`（带路径） | `xdef` | `xdef` | `xdef` | `xdef` |
+| `d.x/f`（dot 仅在目录段） | `""`（pos2<pos） | `""` | `x/f`（**修复前目录段 BUG**） | `""` |
+| `dir.x/file.xml`（目录段 + 基名 dot） | `xml`（pos3<pos） | `xml` | `xml` | `xml` |
+
+**LIVE 面扫描结论（F-2 ruling 4）**：grep `2808` 于 `docs/architecture/`、`docs/moonbit-guide/`、`nop-compat/suite/drivers/`、`nop-compat/runner/support-matrix.json`、`docs/issues/` → **零命中**（exit 1），无 fix-live 项。prose 命中（全为 frozen/append-only，登记不改写）：roadmap `:82`（WI10 收口回执 prose）、WI9 计划 `:151`、WI10 计划 `:121`（冻结回执）、`docs/logs/2026/12-30.md` `:74`/`:83`（append-only，WI11 日志条目更正注记处置）；`nop-compat/` 内其余命中均为 sha256 子串巧合（非锚引用）。ISS-0054 措辞核验：零 `:2808` 引用，其「fileType=orm.xml / fileType=xbiz」与两段 dot 语义一致——**零修改**（实证收口 open question ①）。
+
+**Decision：本地 oracle 算法实现（不取共享 helper）**。Rationale：`nop-record`（imports `nop-core`、`nop-xlang`）与 `nop-xdefs`（imports `nop-core`、`nop-serialization`、`nop-validate`、`nop-vfs`）**无任一方向的依赖边**——共享 helper 需新增公共 module 或新依赖边，属新面（Non-Goals「任何新功能」排除，audit-findings 修复不扩拓扑）；convert 面语义系 WI9 冻结交付（6 向量全绿、冻结 case 全 ≤2 dot 与 oracle 巧合一致），ruling 3 明确不改其 WI10 disposition，本地实现使 convert 面**零改动**（无需 convert 面 ≥3 dot 行为改变声明——该声明仅共享 helper 分支触发，本裁定未触发）。`model_file_type` 逐字镜像 oracle body 三点算法（含 pos==0 目录段语义），单一上游方法单一实现。Alternatives：(a) 共享 helper 入 nop-core——被依赖拓扑扩张否决；(b) 直接改 convert 为两段语义——被 ruling 3 + WI9 冻结否决；(c) nop-xdefs 内新建公共 util 包——单函数无受益，取同文件本地实现。Residual risk：两套后缀解析实现并存（convert=首 dot vs validate=两段），仅 ≥3 dot 基名分歧——现无 caller/frozen case 触及该形态（suite 全 `.xdef`/`.xmeta`/`.xwf`/`.xbiz` 单后缀 + record-mappings 3 dot 巧合一致），若未来出现 ≥3 dot record-mappings 名需 reopen 审视 convert 面。≤2 dot 巧合一致面的对齐断言以固定面值钉定（跨模块直引需新依赖边，不可取）。
+
+**Caller 面穷举**：`model_file_type` 全仓 grep——实现 1 处（validate_channel.mbt）、调用 1 处（`validate_channel` 内 fileType 比对，喂入 `UnknownModelFileType(file, file_type)` 第二元）、测试断言 3 处（check_wi3_test.mbt:589-591 `run.xwf`/`b.xdef`(带路径)/`noext`）；无其他 caller，收敛无隐藏破坏。
+
+**Owner-doc 判定**：No owner-doc update required——owner doc 未声明 validate face fileType 解析规则（§8.3 仅引文件路径无行号，sweep 实证零 `:2808`）；convert 面规则声明在 convert.mbt 头注且本已如实（首 dot），均不动。
 
 ## Independence Record
 
-- Plan author: dsl-wi11-planner · Plan review: <reviewer-session-id> · Executor: <executor-session-id> · 复审审计者: <fix-auditor-session-id>（冷启动，排除 WI1–WI11 全部 actor 及 WI10 深度审核者）· Closure audit: <closure-auditor-session-id>（互异、冷启动）
+- Plan author: dsl-wi11-planner · Plan review: dsl-wi11-plan-reviewer · Executor: dsl-wi11-executor · 复审审计者: dsl-wi11-fix-auditor（冷启动，排除 WI1–WI11 全部 actor 及 WI10 深度审核者）· Closure audit: dsl-wi11-fix-auditor（复审即收口审计——修复循环 WI 的复审审计者兼任 closure 角色，身份排除已含全 actor）
 
 ## Draft Review Record
 
@@ -118,7 +143,24 @@ Exit Criteria:
 
 ## Verification
 
+- pass moon-check wi11-fix-g1 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass moon-check-all wi11-fix-g2 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass moon-fmt wi11-fix-g3 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass moon-test-all wi11-fix-g4 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass digest-consistency wi11-fix-g5 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass report-cli wi11-fix-g6 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass check-support-matrix wi11-fix-g7 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass age-docs wi11-fix-g8 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- pass plan-check wi11-fix-g9 exit=0 payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b
+- payload 76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b base=829921a08c58e3823265685066d6add1077445bc paths=["docs/bugs/2026-12-30-wi11-model-file-type-two-dot.md","modules/nop-xdefs/src/check/validate_channel.mbt","modules/nop-xdefs/src/check/check_wi3_test.mbt","docs/plans/nop-dsl-compat/2026-12-30-10100-wi11-audit-findings-fix-plan.md","docs/logs/2026/12-30-nop-dsl-compat.md"]
+- NOTE: 九键 RAW 尾行原样（lesson 09 规则 1）：moon test --target all wasm `Total tests: 2474, passed: 2474, failed: 0.` · wasm-gc `Total tests: 2417, passed: 2413, failed: 0, unsupported: 4.` · js `Total tests: 2419, passed: 2419, failed: 0.` · native `Total tests: 2479, passed: 2477, failed: 0, unsupported: 2.`（与 WI10 收口基线逐位一致——新增 13 断言均入既有测试块，测试块计数零漂移，ruling 8 无需动用）；`check-test-counts.mjs 2474,2417,2419,2479` exit 0；report-cli 再生后 `git status nop-compat/reports/` 零改动（latest.json 字节恒等）；check-support-matrix `232 registry case(s), moonbit coverage complete`；digest-consistency/age-docs 三检/check-log-order/plan-check 全 exit 0。
+
 ## Closure
+
+- dispatch audit #audit-20261230-2026-12-30-10100-wi11-audit-findings-fix-plan-1-9e3d52b4 to dsl-wi11-fix-auditor
+- 2026-12-30：复审 round 1 共识 needs-fixes（2 项回执机械缺陷：base 指向不存在 commit、4/5 路径集合错位）——coordinator 按 auditor resolution path 重钉闭合
+- accepted #audit-20261230-2026-12-30-10100-wi11-audit-findings-fix-plan-1-9e3d52b4: 复审 round 2 FIX AUDIT RE-VERDICT pass（修复面终审通过；2 findings 全闭合）payload=76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b ownership=whole-files
+  （复审叙事：base=829921a08c58e3823265685066d6add1077445bc cat-file 实证；payload= 5 路径 76db24a4aa8b88b8dc463f4f1ee8e40e17ace9b897cac91fdbc854b4ab02948b 审计者双跑复现、9+proof 行全携现值、零外来 token 残留；内容审计 verdict 不变——F-1 修复为 oracle body 忠实转写（`d.x/f` bonus case 对 Java 语义独立验证）、F-2 记录/bug note/lesson 否定成立、九门禁 RAW 合基线。）
 
 ## Deferred But Adjudicated
 

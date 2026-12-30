@@ -102,21 +102,51 @@ pub fn ValidateRejection::to_status(
 }
 
 ///|
-/// 文件类型后缀（上游 StringHelper.fileType 面：最后一个 '.' 后的段；无
-/// '.' → 空串）。
+/// 文件类型后缀（上游 StringHelper.fileType 面：basename 内最后两个 dot
+/// 组成的两段后缀——`a.orm.xml` → `orm.xml`、`x.a.b.xml` → `b.xml`；单
+/// dot 名取最后 dot 后段（`run.xwf` → `xwf`）；文件名首字符即 '.'（
+/// `.xdef`）时取其后段；无 '.' 或 '.' 仅在目录段 → 空串。逐字对齐
+/// oracle `nop-kernel/nop-commons .../util/StringHelper.java` fileType
+/// body 的 lastIndexOf('/')/lastIndexOf('.')/lastIndexOf('.', pos2-1)
+/// 三点算法（WI11 F-1 收敛，语义探针表见 WI11 计划）。
 pub fn model_file_type(path : String) -> String {
-  let mut last = -1
+  let mut pos = -1
   let mut i = 0
   for ch in path {
-    if ch == '.' {
-      last = i
+    if ch == '/' {
+      pos = i
     }
     i = i + 1
   }
-  if last < 0 {
-    ""
+  if pos < 0 {
+    pos = 0
+  }
+  let mut pos2 = -1
+  let mut i = 0
+  for ch in path {
+    if ch == '.' {
+      pos2 = i
+    }
+    i = i + 1
+  }
+  if pos2 < pos {
+    return ""
+  }
+  if pos2 == 0 {
+    return substring_from(path, pos2 + 1)
+  }
+  let mut pos3 = -1
+  let mut i = 0
+  for ch in path {
+    if i < pos2 && ch == '.' {
+      pos3 = i
+    }
+    i = i + 1
+  }
+  if pos3 < pos {
+    substring_from(path, pos2 + 1)
   } else {
-    substring_from(path, last + 1)
+    substring_from(path, pos3 + 1)
   }
 }
 

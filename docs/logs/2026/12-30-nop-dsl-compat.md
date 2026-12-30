@@ -1,5 +1,21 @@
 # Dev Log 2026-12-30（nop-dsl-compat worktree）
 
+### 2026-12-30 — WI11 Phase 3：九键门禁收口 + 记录注记评估（bug note 落位；lesson 增补显式 negative）
+
+- 九键全绿（RAW 尾行原样粘贴）：`moon check --deny-warn` exit 0、`moon check --deny-warn --target all` exit 0（1483 tasks）、`moon fmt --check` exit 0、`moon test --target all` exit 0（wasm 2474/2474 · wasm-gc 2417/2413+4 unsupported · js 2419/2419 · native 2479/2477+2 unsupported——与 WI10 基线逐位一致，新增断言入既有测试块故测试块计数零漂移，ruling 8 未触发）；`check-test-counts.mjs 2474,2417,2419,2479` exit 0；`check-digest-consistency.mjs` exit 0；`report-cli` exit 0 且再生后 `git status nop-compat/reports/` 零改动（latest.json 字节恒等）；`check-support-matrix` exit 0（232 case coverage complete）；age-docs 三检（references/timeliness/garbled --blocking）exit 0；`check-log-order` exit 0；`plan-status --check` exit 0（receipt PASS）。
+- Verification 回执落计划：9 pass 行 + payload 证明行（`commit-plan.mjs --snapshot` 三跑收敛同一 hash，base=`829921a`）；计划/日志 prose 零完整 hash 违规（payload token 仅 Verification 行实时值）。
+- 记录注记评估（guide When Closing 第 8 步）：(a) **bug note 落位**——F-1 属 doc-vs-code 误归属 + 语义纠偏的非显然回归（审计深度发现、修复面含隐藏目录段 dot 缺陷），新增 `docs/bugs/2026-12-30-wi11-model-file-type-two-dot.md`；(b) **lesson 增补：显式 negative**——F-2 锚行手写转写漂移系 lesson 09「写后必验/转写未实测」族已覆盖形态，且 lesson 12「凡上游断言证据须当次一手实测（语义逐句对读源文件行号）」已把锚行级实证规则成文化，复发面为零新规则——不增补 lesson，本条即评估结论载体。
+- Phase 3 复审派发勾选框未自勾、`## Closure` 未触碰（coordinator + 冷启动复审审计者所有）。
+
+### 2026-12-30 — WI11 Phase 1–2：F-1 `model_file_type` 两段 dot 收敛（本地 oracle 算法实现）+ F-2 锚行漂移记录
+
+- 冷启动执行者（dsl-wi11-executor，独立子代理）在 worktree HEAD `829921a`（branch `nop-dsl-compat`）执行，Phase 1 对照表/Decision/LIVE 扫描/caller 穷举落 WI11 计划 `## Execution`。
+- F-1 Decision：**本地 oracle 算法实现**（不取共享 helper）——`nop-record` 与 `nop-xdefs` 无任一方向依赖边，共享 helper 需扩拓扑（Non-Goals）；convert 面语义系 WI9 冻结交付零改动（ruling 3），共享 helper 分支的 convert 面行为改变声明未触发；`model_file_type` 逐字镜像 oracle `StringHelper.fileType` body 三点算法（`lastIndexOf('/')` + `lastIndexOf('.')` + `lastIndexOf('.', pos2-1)`，oracle `nop-kernel/nop-commons .../util/StringHelper.java`，javadoc「最后两个 dot」声明行实测 **:2811**）。≥3 dot 判别行实证：`x.a.b.xml` → oracle/修复后 `b.xml`、convert（首 dot）`a.b.xml`、修复前 `xml`；另修得修复前目录段 dot 缺陷（`d.x/f` → `x/f`，现 `""`）。
+- 修复落位 `modules/nop-xdefs/src/check/validate_channel.mbt`：`model_file_type` 三点算法重写 + doc 注释移除「最后一个 '.' 后的段」误归属、改如实两段描述与 oracle 来源；回归向量 13 断言落 `check_wi3_test.mbt` 既有 xwf channel-gap 测试内（多段/带路径多段/≥3 dot 判别/单后缀不变含 `code-semantics.xdef`/无 dot/目录段 dot 边界/`.xdef` 首 dot 边界/≤2 dot 与 convert 面值对齐/validate face 未注册多段名 `demo.orm.xml` → 拒绝第二元 `orm.xml` 同源断言 + 通道 `[FAIL]` 形复验——`ValidateFileResult` 信封只投影 status，第二元经 `UnknownModelFileType(file, model_file_type(file))` 构造对钉定）。
+- F-2 记录（更正注记，append-only 处置）：WI9 计划 `## Closure` 回执 prose 之 `StringHelper.fileType:2808` 系**手写锚漂移**——oracle 实测声明行 **:2811**（:2808 为空行）；冻结回执不改写，`docs/logs/2026/12-30.md` :74/:83 两条交付条目同引 :2808 亦系同一漂移转写（append-only 不回写，本条即更正注记）。LIVE 面扫描（Phase 1 实证）：`docs/architecture/`、`docs/moonbit-guide/`、`nop-compat/suite/drivers/`、`nop-compat/runner/support-matrix.json`、`docs/issues/` grep `2808` **零命中**，无 fix-live 项；ISS-0054 措辞与两段 dot 语义一致零修改。审计报告冻结面与 WI9/WI10 计划回执字节未动（`git diff` 实证仅 `modules/nop-xdefs/` 两文件 + 本计划 + 本日志）。
+- Owner-doc 判定：No owner-doc update required（owner doc 未声明 validate face fileType 解析规则；convert 面头注本已如实）。
+- 成员级实跑：`moon check --deny-warn` exit 0；`moon fmt`（`--check` exit 0）；`moon test` 全树 **wasm 2474/2474** 全绿（nop-xdefs 既有 33 + nop-record/convert 6 向量无破坏，新增断言均入既有测试块、测试块计数不变）。
+
 ### 2026-12-30 — WI6 Phase 1：XLang 语义契约裁决（Nop 侧只读探针 + 四态裁决表落 owner doc）
 
 - 冷启动执行者（dsl-wi6-executor，独立子代理）在 worktree HEAD `43b1d22`（branch `nop-dsl-compat`）执行。owner doc `docs/moonbit-guide/05-nop-platform/xlang-xpl-xpath.md` 新增 §10「XLang 兼容执行契约裁决（dsl:xlang，WI6）」：四态裁决表（支持/显式拒绝/channel-gap/Deferred）逐构造落行，每行锚 Nop 实名文件或实测命令；与 §2（基础语法）/§3（转义决策表）/§6（MoonBit 映射表）交叉引用不重述。
