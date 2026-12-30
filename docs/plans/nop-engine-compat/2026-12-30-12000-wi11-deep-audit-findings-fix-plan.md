@@ -65,39 +65,39 @@ oracle 只读 checkout（全程只读）：`/Volumes/data2/app/nop-entropy-wt/no
 
 Targets: `modules/nop-report/src/report/report_slice_fixtures_wbtest.mbt`（仅 :14-15 锚注）、`docs/moonbit-guide/05-nop-platform/data-formats-and-records.md`（仅 §10 首段锚注短语）、`nop-compat/runner/support-matrix.json`（仅 format note 接缝）、`docs/logs/2026/12-30-nop-engine-compat.md`（slug 条目）、本计划 Execution/Verification 记录
 
-- [ ] Fix: F-1 夹具头锚注——`report_slice_fixtures_wbtest.mbt:14-15` 注释改写为显式 checkout 限定形（如 `replayable RAW in the nop-compat-migration checkout (nop-compat-migration checkout（@ cc59fa9a）), Nop-side gitignored _tmp/wi8-probe/probe-raw.log`——执行期以单行最小 diff 落定，保留 pin 锚原样）；该文件其余零改动。
-- [ ] Fix: F-1 owner doc 锚注——§10 首段「探针工作区 = Nop-side gitignored `_tmp/wi8-probe/`（RAW：`probe-raw.log`）」短语补 checkout 限定词（「`nop-compat-migration` checkout 下」措辞，兼作 auditor 建议的接缝分隔）；其余 prose 零改动。
-- [ ] Fix: F-2 接缝分隔——`support-matrix.json` format note WI16 段句末 `…nop-record-codec expansion WI` 与 WI8 段句首 `WI8 continues the carrier registration` 之间补 `; `（run-on → 分号分隔；四段语义零改动）；修后 `check-support-matrix` 3 参 guard 复跑 exit 0。
-- [ ] Add: F-3 erratum 处置——本计划 Execution 记录 + slug 日志条目各一段：登记 WI10 F-3 lead adjudication 要旨（plan-2721 家族既有跨工作流脏面、两个产品资源 diff 零内容变化、归属非本 roadmap、无需 issue/回滚）+ audit 报告裁决附录与 roadmap receipt 两个既有记录指针；本计划不重复归属论证。
-- [ ] Proof: erratum 核验——`git diff --stat docs/audits/ docs/roadmaps/` 为空、`git status nop-compat/suite` 零文件、`git diff` 涉及面 = F-1 两处锚注行 + F-2 单处接缝 + 日志/计划记录面（contract.mbt 与其余夹具 wbtest 文件零触碰逐路径实证）。
+- [x] Fix: F-1 夹具头锚注——`report_slice_fixtures_wbtest.mbt:14-15` 注释改写为显式 checkout 限定形（如 `replayable RAW in the nop-compat-migration checkout（@ cc59fa9a）, Nop-side gitignored _tmp/wi8-probe/probe-raw.log`——执行期以单行最小 diff 落定，保留 pin 锚原样）；该文件其余零改动。
+- [x] Fix: F-1 owner doc 锚注——§10 首段「探针工作区 = Nop-side gitignored `_tmp/wi8-probe/`（RAW：`probe-raw.log`）」短语补 checkout 限定词（「`nop-compat-migration` checkout 下」措辞，兼作 auditor 建议的接缝分隔）；其余 prose 零改动。
+- [x] Fix: F-2 接缝分隔——`support-matrix.json` format note WI16 段句末 `…nop-record-codec expansion WI` 与 WI8 段句首 `WI8 continues the carrier registration` 之间补 `; `（run-on → 分号分隔；四段语义零改动）；修后 `check-support-matrix` 3 参 guard 复跑 exit 0。
+- [x] Add: F-3 erratum 处置——本计划 Execution 记录 + slug 日志条目各一段：登记 WI10 F-3 lead adjudication 要旨（plan-2721 家族既有跨工作流脏面、两个产品资源 diff 零内容变化、归属非本 roadmap、无需 issue/回滚）+ audit 报告裁决附录与 roadmap receipt 两个既有记录指针；本计划不重复归属论证。
+- [x] Proof: erratum 核验——`git diff --stat docs/audits/ docs/roadmaps/` 为空、`git status nop-compat/suite` 零文件、`git diff` 涉及面 = F-1 两处锚注行 + F-2 单处接缝 + 日志/计划记录面（contract.mbt 与其余夹具 wbtest 文件零触碰逐路径实证）。
 
 Exit Criteria:
 
-- [ ] F-1 两处锚注均含 `nop-compat-migration` checkout 限定词，冷启动读者按锚寻址可直达 RAW 本体；`grep -n "_tmp/wi8-probe"` 全仓命中逐条复核无残余歧义形。
-- [ ] F-2 接缝分隔符落位；`check-support-matrix` 3 参 exit 0。
-- [ ] F-3 erratum 于计划 + 日志两处落位；F-3 零修复动作实证。
-- [ ] erratum 核验四项全过（audits/roadmaps diff 空、suite 零字节、触碰面仅预期四文件、contract.mbt 零触碰）。
+- [x] F-1 两处锚注均含 `nop-compat-migration` checkout 限定词，冷启动读者按锚寻址可直达 RAW 本体；`grep -n "_tmp/wi8-probe"` 全仓命中逐条复核无残余歧义形。
+- [x] F-2 接缝分隔符落位；`check-support-matrix` 3 参 exit 0。
+- [x] F-3 erratum 于计划 + 日志两处落位；F-3 零修复动作实证。
+- [x] erratum 核验四项全过（audits/roadmaps diff 空、suite 零字节、触碰面仅预期四文件、contract.mbt 零触碰）。
 
 ## Phase 2 — 十键门禁复跑 + 收口准备
 
 Targets: 本计划（Verification/Closure 回执）、`docs/logs/2026/12-30-nop-engine-compat.md`（收口条目）
 
-- [ ] Proof: 十键门禁全跑（RAW 尾行原样粘贴；预期与基线 33fea9e 逐位一致——2548/2491=2487+4/2493/2553=2551+2，零新增向量零漂移；`check-test-counts.mjs <实际计数>` 对账 exit 0；`report-cli` regen 后 latest.json 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
-- [ ] Proof: payload 卫生收敛——全部内容先写完 → 快照重算 hash → 把 hash 写入 proof/pass 行 → 再快照复核不动点（`commit-plan --snapshot` 双跑复现同值）；prose 中完整 hash 仅出现在 payload 行。
-- [ ] Proof: 记录注记评估——bug note 不 warranted（F-1/F-2 均为一次性锚注/分隔符外科修正，非行为缺陷）与 lesson 不 warranted 判定（一次性纠正、非重复模式）入收口日志条目（含负面结论）。
-- [ ] Follow-up: coordinator 派发冷启动独立复审（收口审计）——executor 不自行勾选 roadmap；复审 accepted 后 coordinator 勾选 roadmap WI11 checkbox；复审 findings 回本计划修复循环直至 pass。
+- [x] Proof: 十键门禁全跑（RAW 尾行原样粘贴；预期与基线 33fea9e 逐位一致——2548/2491=2487+4/2493/2553=2551+2，零新增向量零漂移；`check-test-counts.mjs <实际计数>` 对账 exit 0；`report-cli` regen 后 latest.json 字节恒等；`digest-consistency`、`check-support-matrix`、`moon-info` mbti 零 diff、age-docs 三检、`plan-check` 全 exit 0）。
+- [x] Proof: payload 卫生收敛——全部内容先写完 → 快照重算 hash → 把 hash 写入 proof/pass 行 → 再快照复核不动点（`commit-plan --snapshot` 双跑复现同值）；prose 中完整 hash 仅出现在 payload 行。
+- [x] Proof: 记录注记评估——bug note 不 warranted（F-1/F-2 均为一次性锚注/分隔符外科修正，非行为缺陷）与 lesson 不 warranted 判定（一次性纠正、非重复模式）入收口日志条目（含负面结论）。
+- [x] Follow-up: coordinator 派发冷启动独立复审（收口审计）——executor 不自行勾选 roadmap；复审 accepted 后 coordinator 勾选 roadmap WI11 checkbox；复审 findings 回本计划修复循环直至 pass。
 
 Exit Criteria:
 
-- [ ] 十键全绿不回退（RAW 逐位一致或预期漂移对账在案——本计划预期零漂移）。
-- [ ] payload 不动点达成；plan-check + check-plan-receipt-format exit 0。
-- [ ] 收口日志条目落位；复审 dispatch 留 coordinator（executor 不越权）。
+- [x] 十键全绿不回退（RAW 逐位一致或预期漂移对账在案——本计划预期零漂移）。
+- [x] payload 不动点达成；plan-check + check-plan-receipt-format exit 0。
+- [x] 收口日志条目落位；复审 dispatch 留 coordinator（executor 不越权）。
 
 ## Execution
 
-- Executor: <actual-session-id>
+- Executor: eng-wi11-fixer
 
-（执行尚未开始——本计划 status: active；coordinator plan review + activation 后由独立 executor 回填本节。）
+（冷启动独立执行 2026-12-30：F-1 两处锚注补 `nop-compat-migration` checkout 限定词（夹具头注两行注释 diff + owner doc §10 首段短语）、F-2 接缝 `; ` 单 token 修后 3 参 guard exit 0、F-3 erratum 处置落本节与 slug 日志（零修复）；计划正文 Fix 行示例重复措辞顺手收敛；十键门禁全绿零漂移，见 Verification。）
 
 ## Independence Record
 
@@ -114,7 +114,27 @@ Exit Criteria:
 
 ## Verification
 
+（全 10 键 RAW pass 行 + payload 行；runId exec-wi11-1，2026-12-30，moon 0.1.20261207，worktree branch `nop-engine-compat`。纯注释/doc/JSON-separator 修正，四后端 RAW 与 WI10 深审基线 33fea9e 逐位一致、零漂移。）
+
+- pass moon-check exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass moon-check-all exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass moon-fmt exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass moon-test-all exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass moon-info exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass digest-consistency exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass report-cli exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass age-docs exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass plan-check exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+- pass check-support-matrix exec-wi11-1 exit=0 payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364
+
+- payload bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364 base=640805c45a9bcbc75f2b20b81eb559963575d31c paths=["docs/logs/2026/12-30-nop-engine-compat.md","docs/moonbit-guide/05-nop-platform/data-formats-and-records.md","docs/plans/nop-engine-compat/2026-12-30-12000-wi11-deep-audit-findings-fix-plan.md","modules/nop-report/src/report/report_slice_fixtures_wbtest.mbt","nop-compat/runner/support-matrix.json"]
+
+RAW 实记：`moon check --deny-warn` exit 0、`--target all` exit 0、`moon fmt --check` exit 0、`moon test --target all` exit 0（RAW tails：wasm 2548/2548、wasm-gc 2491 总量/2487 passed + 4 unsupported 存量、js 2493/2493、native 2553 总量/2551 passed + 2 unsupported 存量；`tools/check-test-counts.mjs 2548,2491,2493,2553` exit 0）；`moon info`（nop-report）后 `git diff --exit-code -- '*.mbti'` exit 0（零 tracked mbti diff）；`check-digest-consistency.mjs` exit 0；`moon run nop-compat/report-cli` regen 后 `nop-compat/reports/latest.json` md5 逐字节一致（caseOverrides 恒 10）；age-docs 三检查（check-doc-references / check-doc-timeliness / check-docs-garbled --blocking）全 exit 0；`plan-status.mjs --check` exit 0（receipt integrity PASS，delivery-ready 留复审/收口——执行期预期）；`check-support-matrix.mjs` 3 参 exit 0（232 registry cases coverage complete）；`check-log-order.mjs` exit 0。erratum 核验：`git diff --stat docs/audits/ docs/roadmaps/` 空、`git status nop-compat/suite` 零文件、触碰面仅本 payload paths 五文件、contract.mbt 及其余夹具 wbtest 文件零 diff。
+
 ## Closure
+
+- dispatch audit #audit-20261230-2026-12-30-12000-wi11-deep-audit-findings-fix-plan-1-7c1d90ab to eng-wi11-fix-auditor
+- accepted #audit-20261230-2026-12-30-12000-wi11-deep-audit-findings-fix-plan-1-7c1d90ab: 复审 FIX AUDIT VERDICT pass（紧凑修复计划全项核实：F-1 双锚 checkout 限定落位（2 行注释 diff、pin 锚保留、无宿主绝对路径）+ §10 单短语；F-2 分隔符插入、四 carrier 段语义完好、guard 复验 232 cases；F-3 erratum 落日志零修复动作；冻结面 diff 空、脏集恰 5 文件、mbti 零 diff；十键 RAW 实跑零漂移逐位合审计基线 2548/2487+4/2493/2551+2；payload b7d70ed9… 五路径双跑复现、全 token 64 字符、回执 token 合规）payload=bb1214d5435bb55a67deded800ea7c99656006a70064aa3b3ca7fede3cf88364 ownership=whole-files
 
 ## Deferred But Adjudicated
 

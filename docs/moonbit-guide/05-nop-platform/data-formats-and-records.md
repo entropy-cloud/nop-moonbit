@@ -278,7 +278,7 @@ MoonBit 侧缺口清单裁决（`modules/nop-record-codec` src/codec，INV-C1~C6
 
 ## 10. 报表模型 rule→record→report 竖切片集成契约四态裁决（engine-compat WI8）
 
-范围口径：本节裁决报表竖切片**集成契约面**——rule 段（决策树/矩阵求值）、值域桥（三 module 值域互异的显式桥接投影与逐项损失规则）、record 段（record-mapping 变换 + 二进制 codec 闭面往返）、report 段（Xpt 模板展开 → ExpandedTable 布局）——的纯逻辑端到端可组合面与通道边界。本节为 §6/§7/§9 的**兄弟节**（编号显式确认无冲突：现有 §1–§9，本节 = §10），不新增前三节的切片义务，零触碰其命名夹具组。**偏差续号权威源钉定：与 Nop 参考语义的已知偏差清单自 D-37 续号（D-36 为 WI16 末号），本段即该清单的唯一权威编号来源。** 交付口径 = 竖切片集成证据：分段锚 + 全链确定性产物（ExpandedTable → 确定性 JSON 文本 + typed 状态行），**非** xlsx/pdf/docx 文件字节 parity；上游无单一 rule→record→report oracle 文件，不虚构端到端 oracle。Oracle 全程只读：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）与 `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`（@ `cc59fa9a`）；探针工作区 = Nop 侧 gitignored `_tmp/wi8-probe/`（RAW：`probe-raw.log`）。
+范围口径：本节裁决报表竖切片**集成契约面**——rule 段（决策树/矩阵求值）、值域桥（三 module 值域互异的显式桥接投影与逐项损失规则）、record 段（record-mapping 变换 + 二进制 codec 闭面往返）、report 段（Xpt 模板展开 → ExpandedTable 布局）——的纯逻辑端到端可组合面与通道边界。本节为 §6/§7/§9 的**兄弟节**（编号显式确认无冲突：现有 §1–§9，本节 = §10），不新增前三节的切片义务，零触碰其命名夹具组。**偏差续号权威源钉定：与 Nop 参考语义的已知偏差清单自 D-37 续号（D-36 为 WI16 末号），本段即该清单的唯一权威编号来源。** 交付口径 = 竖切片集成证据：分段锚 + 全链确定性产物（ExpandedTable → 确定性 JSON 文本 + typed 状态行），**非** xlsx/pdf/docx 文件字节 parity；上游无单一 rule→record→report oracle 文件，不虚构端到端 oracle。Oracle 全程只读：`/Volumes/data2/app/nop-entropy-wt/nop-entropy-master`（pin `5b0e96ca2489a6df411fd9bd87d782e1d67149e2`）与 `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`（@ `cc59fa9a`）；探针工作区 = `nop-compat-migration` checkout 下 Nop 侧 gitignored `_tmp/wi8-probe/`（RAW：`probe-raw.log`）。
 
 探针证据锚（replayable，2026-12-30 实测，@pin）：
 
