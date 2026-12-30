@@ -30,7 +30,7 @@ audit-rounds: 0
 
 ### M3 — 审核与修复
 
-- [ ] WI9 MQTT 等协议字节面外部兼容（`nop-mqtt-codec` MQTT v3.1.1 帧编解码/PUBLISH 负载校验/topic 合法性与匹配/订阅 ACL 投影的 `protocol` surface driver 契约消费；字节级 record→verify 对照、帧边界/错误帧拒绝语义与网络传输宿主边界声明；补齐 `nop-first-batch` 收口登记的「protocol 面无 compat WI 承载」缺口） (Owner: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`; Deliverable: protocol 协议字节兼容证据 + 宿主边界声明; deps: nop-first-batch WI8, nop-parity-acceptance WI6)
+- [x] WI9 MQTT 等协议字节面外部兼容（`nop-mqtt-codec` MQTT v3.1.1 帧编解码/PUBLISH 负载校验/topic 合法性与匹配/订阅 ACL 投影的 `protocol` surface driver 契约消费；字节级 record→verify 对照、帧边界/错误帧拒绝语义与网络传输宿主边界声明；补齐 `nop-first-batch` 收口登记的「protocol 面无 compat WI 承载」缺口） (Owner: `docs/moonbit-guide/05-nop-platform/network-and-protocols.md`; Deliverable: protocol 协议字节兼容证据 + 宿主边界声明; deps: nop-first-batch WI8, nop-parity-acceptance WI6)
 - [ ] WI10 独立深度审核（业务引擎/数据引擎/交换格式/协议面/报表竖切片交付）：冷启动独立审计者复核 DSL 求值语义、宿主/可移植边界、字节与状态断言真实性与后端矩阵；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI15, WI16)
 - [ ] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏语义漂移、宿主冒充与弱证明；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
