@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-engine-compat
 work-item: WI14
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-info, digest-consistency, report-cli, age-docs, plan-check, check-support-matrix]
@@ -117,7 +117,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写。）
+- dispatch review #review-20261230-2026-12-30-12600-wi14-retrospective-cleanup-plan-1-35a78dca to eng-wi14-plan-reviewer
+- 2026-12-30：iteration 1，共识 pass #review-20261230-2026-12-30-12600-wi14-retrospective-cleanup-plan-1-35a78dca
+  （冷启动独立复审逐项重推，全 pass：①格式/回执语法 canonical、receipt 节裸 prose、零 `findings=` 于回执行位、Executor 裸形恰一条；②roadmap WI14 行逐字核对——四交付物分别落三 phase，deps WI13 ✓ HEAD a4a3740 ✓ 计划 @51a7c9c；③原料逐条实证——WI15 closure 勘误 22→21 在案、WI13 F-2 回写 :163/:186「21 main java」在树、矩阵 grep=0、零命中探针本机复跑、lesson 17 规则 6 实读确只承载 erratum 通道（①dedup 成立）、lesson 09 规则 2 不承载折叠声明逐条+工作区态实证（②成立）、WI13 两振回执 verbatim 在案、part_name :444-445 stale 注释实读确认、lesson 10 两条增补均不存在、紧凑计划先例在盘、D-1–D-41+D-1–D-3 面在案；④裁决 (1)–(10) 同构先例且完成总结权威分割符合一事实一面；⑤十键与命令表逐一对应、moon-info 链与 WI13 已实跑形逐字同形；⑥反懈怠——lesson 18 强制行号指针、增补具体可验、disposition 表强制、完成总结可枚举；⑦范围诚实全覆盖。基线计数与 WI13 实跑 RAW 逐位一致。无阻塞 findings。评审方按 guide 于接受时翻 status → active。）
 
 ## Verification
 
