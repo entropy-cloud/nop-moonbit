@@ -32,7 +32,7 @@ audit-rounds: 0
 
 ### M3 — 审核与修复
 
-- [ ] WI8 独立深度审核（全量清单/模型契约/生成物/工具通道交付）：冷启动独立审计者复核 49 family/11008 items/162 ORM 全量性、哈希守卫、分类无漏项与边界不泄漏、跨 roadmap carrier 对账完备、模型面套件缺口登记；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI13, WI14, WI15, WI16, WI17)
+- [x] WI8 独立深度审核（全量清单/模型契约/生成物/工具通道交付）：冷启动独立审计者复核 49 family/11008 items/162 ORM 全量性、哈希守卫、分类无漏项与边界不泄漏、跨 roadmap carrier 对账完备、模型面套件缺口登记；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI13, WI14, WI15, WI16, WI17)
 - [ ] WI9 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI8)
 - [ ] WI10 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏漏项、弱证明与全量清单漂移；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI9)
 - [ ] WI11 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
@@ -76,3 +76,4 @@ graph LR
 - **完成收口**：最后 WI 先沉淀经验再做行为保持清理；需行为变更的问题另立 WI/issue。
 
 ## Deep Audit Record
+- 2026-12-31：deep-audit mwi8-wi8-deep-1 by mwi8-deep-auditor findings=4: P2 2 + P3 2（F-1 roadmap 叙述面残留 11008 三处（目标行/Current Baseline/Framework），WI14 O-2 锚只覆盖 WI1 行 → WI9；F-2 Current Baseline「dsl surface 现仅四 feature/套件 v1.0.0」现时态漂移（suite v1.1.0 八 feature，dsl:orm/api-model 各 1 冻结形 case，登记≠覆盖未破）→ WI9；F-3 简报面计数出入观察（GAP 20 非 19；WI16 五族正确值 1191）无 carrier；F-4 watch-only 镜像 pin 8d1d72abfe vs nopDir HEAD cc59fa9a = 既有 parity 换钉 carrier，不另立）；verdict passes deep audit（P0 0 / P1 0）；报告 docs/audits/2026/2026-12-31-model-compat-wi8-deep-audit.md（门禁独立实跑：check-inventory exit 3 verbatim、reconcile exit 0 10925=5515+5410/49 families、check-model-hashes exit 0、tools 守卫 18/18、runner+xdefs native 合基线；处置表 49 行独立复算 0 失配、amis-page 三字段核符、10 行「WI16 登记」被引 WI 全 [x]、670/670 零未决；kernel-cli [V] 锚两件 live 复现逐字吻合；GAP 登记与 suite 桶零矛盾；勘误链全闭环。报告冻结。）
