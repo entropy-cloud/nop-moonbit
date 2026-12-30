@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI11
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -150,7 +150,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（占位：dispatch review 记录；consensus pass 后翻 active。）
+- dispatch review #review-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-f6a4aba4 to mwi11-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-f6a4aba4
+  （冷启动复审逐项重推：12 键 verify 集 + check-inventory 第五度排除 + 目录参 receipt 守卫 + worktree 路径全合；9 findings 按 audit disposition 全数消费；OA-1 route ② 经 scope §4.5 L109 bullet 与 audit 自带降级条款双重验证为诚实裁定且落 roadmap 权威面；**OA-4 探针由复审者独立复跑**——convert 块标量 exit 0 且多行文本逐字入 XML 产物、ai-coder.xlib validate All 1 file(s) passed，planner 主张成立；137 四族 harness + 新基线验收 + 零数据面/冻结面纪律/两 Deferred 在位。无 needs-changes 项。executor 执行注意：(a) convert 输出名须带 `.record-mappings.xml` 全后缀（KernelCliConvertCommand 按 fileType 匹配）；(b) [V] xlib 样本须取通过件（如 ai-coder.xlib，非 _delta/meta-gen.xlib）。）
 
 ## Verification
 
