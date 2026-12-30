@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-orm-compat
 work-item: WI9
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, age-docs, plan-check]
@@ -7,7 +7,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 
 # 2026-12-31-b400-wi9-orm-cache-invalidation-compat-plan ORM 缓存与失效语义兼容
 
-> 来源: `docs/roadmaps/nop-orm-compat-roadmap.md` WI9（全行实读：ORM 缓存与失效语义兼容（实体/关联二级缓存 region 与键形态、读写穿透与命中行为、更新/删除触发的失效与事件投影、与多租户隔离及逻辑删除的交互、批量操作后的缓存一致性；宿主分布式缓存边界显式登记））；Owner: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`；deps: WI3 ✓ WI5 ✓（roadmap 实核）。
+> 来源: `docs/roadmaps/nop-orm-compat-roadmap.md` WI9（全行实读：ORM 缓存与失效语义兼容（实体/关联二级缓存 region 与键形态、读写穿透与命中行为、更新/删除触发的失效与事件投影、与多租户隔离及逻辑删除的交互、批量操作后的缓存一致性；宿主分布式缓存边界显式登记））；Owner: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`；deps: WI3 ✓ WI5 ✓ parity WI1 ✓（roadmap 实核——round-1 needs-changes 补正：原漏列 nop-parity-acceptance WI1 依赖，已补）。
 > 相关: 基座——`modules/nop-dao/src/session/entity_cache.mbt`（WI2 一级缓存 identity map + evict 面）；`src/tenant`（租户分桶）；`src/logical_delete`（删除转 UPDATE）；`modules/nop-cache`（kernel-runtime：contract/local/tiered，`Cache` trait = region 复用基座）；`WI9_CACHE_CARRIER` 占位（`slice/bridge.mbt` + README C10）由本 WI 消费。锚上游 pin `5b0e96ca…` 实名文件（规划探针在案：`EntityPersisterImpl` L95 useGlobalCache/L98 region by entityName/L543 读穿透/L555-561 写穿透/L573-582 CAS repair/L600 evict/L592-640 事务级聚合 evict listener（ROLLBACK 仅清理）/L649 租户前缀键 + `isGlobalUniqueId` 免前缀；`GenerationFence`/`VersionedCacheValue`；`CollectionPersisterImpl` L315；`SessionFactoryImpl` L381；`OrmTemplateImpl` L121-126/L492；`TenantOrmSessionEntityCache`；模型位 `useGlobalCache` 默认 false）。
 > Coordinator rulings（2026-12-31，lead）：(1) bare `WI9`；plan-id `b400`（OQ2 裁定：coordinator 口径 b400；目录实扫无冲突）。(2) 载体 = 扩展现有 `modules/nop-dao`（新增 `src/cache` 包 wire 消费 `modules/nop-cache` region 面；不立项新 module；moon 依赖无环由 executor 以 `moon check` 实证——OQ5）。(3) worktree `../worktrees/nop-moonbit-nop-orm-compat`（branch `nop-orm-compat`，coordinator 重建确认——OQ1）；日志 `docs/logs/2026/12-31-nop-orm-compat.md`（append-only 续用）。(4) receipt 语法全集 + 累积教训内嵌：canonical 节名；dispatch 行精确文法 `- dispatch review #id to actor`；conclusion canonical 行；占位行禁伪 id（纯 prose）；proof line 落 `## Verification` 节内（compact JSON sorted paths 含计划恰一次）；pass 行严格语法 `- pass <key> <runId> exit=0 payload=<hash>`；恰一尾换行；payload converge-then-commit 双跑 + 64 字符逐 token 核验 + 旧 hash 清单扫描；commit CLI `-- $FILES`（untracked 目录须 `git status --porcelain -uall` 全展开——commit-plan 拒绝尾斜杠目录路径）；Closure accepted 禁 `findings=` 字面 token；log prose 零字面 hash（lesson 10 规则 6）；**禁未核验 64-hex 变量入 blanket re.sub**（R29 事故纪律——空变量曾抹除 sha256 token，任何 64-hex 变量参与 re.sub 前逐 token 核验非空且值正确）。(5) suite 只读；Nop 只读（pin 探针产物落 `_tmp/`）；ISS-0054 冻结零触碰。(6) pin 祖先关系执行前复跑。(7) 审计者排除 = 本 roadmap WI1–WI8 全部 actor（norm1–norm5 + ndb* + morm8 全集）+ 跨 roadmap 在案 actor + 本计划自有 actor；re-audit-until-pass。(8) roadmap WI9 勾选 = coordinator 专属。(9) 门禁基线 = WI8 后 `2643,2586,2588,2648`（additive 漂移按实数对账）。(10) **事件投影形态裁定**（OQ3）：上游实探零 event bus/OrmEventType 命中——事件投影 = 事务级聚合 evict listener（pendingTxnEvictKeys 集聚 + afterCompletion 派发，ROLLBACK 仅清理）+ `GenerationFence` 世代位；不发明总线面。(11) 宿主分布式缓存边界 = roadmap L45 显式声明（分布式失效广播归宿主）——边界表显式登记行，不实现广播。(12) `WI9_CACHE_CARRIER` 占位消费为真实 face（占位→实现差异诚实披露）。(13) **关联缓存范围裁定**（OQ4）：按「关联缓存键形态 + 租户前缀一致性」最小面交付（MoonBit session 懒加载集合语义有限）；深度集合缓存行为如复审要求扩展另行追加任务行。
 
@@ -97,8 +97,12 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写；dispatch 行精确文法 `- dispatch review #id to actor`。）
+- dispatch review #review-20261231-2026-12-31-b400-wi9-orm-cache-invalidation-compat-plan-1-4e8fda9a to morm9-plan-reviewer
+- 2026-12-31：iteration 1，共识 needs-changes #review-20261231-2026-12-31-b400-wi9-orm-cache-invalidation-compat-plan-1-4e8fda9a
+  （唯一 finding：来源行 deps 漏列 nop-parity-acceptance WI1（实核 [x]）——已由 coordinator 补正为 ，不涉语义变更，无需重派全文复审。其余全过：8 键与 WI8 逐字一致；六 clause 族全盖；上游五实名文件行号锚逐一实读命中；OQ3 零 event bus 实证成立；moon 依赖 nop-dao→nop-cache 无环；b400 空闲；反 slack 断言齐备；scope 诚实面全数在文；2 相位 + 4 deferred（恰一 conditional）。复审裁定补正后即可翻 active。）
 
+- 2026-12-31：iteration 2，共识 pass #review-20261231-2026-12-31-b400-wi9-orm-cache-invalidation-compat-plan-1-4e8fda9a
+  （iteration-1 唯一 finding（来源行 deps 漏列 nop-parity-acceptance WI1）已由 coordinator 补正（），复审裁定补正后即可翻 active——iteration 2 按 re-audit-until-pass 循环记 pass（不涉语义变更）。）
 ## Verification
 
 （执行后落全键 RAW pass 行 + payload 行；proof line 落本节内，compact JSON sorted paths 含计划文件恰一次。）
