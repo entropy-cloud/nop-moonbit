@@ -40,6 +40,10 @@ nop-engine-compat 链条中「勘误」两度复发为**只登记不回写**：W
 - 声称「已回写」后 grep 权威面验证 stale 值清零（lesson 09 规则 2 写后必验同批适用）。
 - 本族已两度复发（WI15、WI12）；再复发时按 AGENTS 规则 9 晋级——方向是 erratum 落点检查进 change-handoff-checklist 或 guard，不是第四条 lesson。
 
+## 正面先例（nop-model-compat WI11 2026-12-31，WI12 复盘增补）
+
+本规则在本 roadmap 的三次 roadmap-surface 权威面裁定均当批回写落位，为「通道与义务同批兑现」的正面形：OA-1 登记≠覆盖裁定落 roadmap Cross-Cutting 行（权威面 = roadmap，非回执）；OA-4 prompt 74/xlib 87 改判勘误锚落 roadmap Cross-Cutting（冻结裁定表本体不回改，锚行承载勘误）；OA-5 xjs eval successor 注销注记落 roadmap Cross-Cutting + issue 落 `docs/issues/`。三例均「勘误发现面（审核回执）→ 权威面落点当批同批决定并执行」。
+
 ## Related Files / Docs
 
 `docs/lessons/17-ledger-machine-grammar-sections-and-paths.md`（规则 6 erratum 通道——通道面 dedup 依据）、`docs/lessons/09-test-counts-and-receipt-hygiene.md`（写后必验）、`docs/lessons/12-evidence-must-be-probed-primary-source.md`（一手实测）、WI15 计划 `## Closure` :179、WI13 计划 Current Baseline F-2 段与 Phase 1 Fix :74-76、WI12 审核报告 `docs/audits/2026/2026-12-30-2245-engine-compat-open-audit.md` :31（冻结，只引用）。

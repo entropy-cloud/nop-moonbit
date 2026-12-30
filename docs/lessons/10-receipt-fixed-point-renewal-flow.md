@@ -23,6 +23,10 @@
 4. **每轮替换后 64 字符逐条核验**：多轮文本替换写哈希 token 时，每完成一轮替换即对本轮产物逐条核验 `[0-9a-f]{64}`（`grep -cE '[0-9a-f]{64}'` + 非法残留 grep 双向），防 doubled suffix、中间收敛值残留、截断形混入。
 5. **snapshot 前被替换旧 hash inventory 扫描**：写 payload 前对全部交付路径做一次被替换旧 hash 的全文件 inventory 扫描（旧值 grep 应零命中），并核验 empty-hash wipe（空串替换吞掉合法 token）风险——旧 hash 残留即回执失真，必须在收敛前清零。
 
+## 日志 prose 零字面 hash（2026-12-31 WI12 增补，WI11 closure F-1 先例）
+
+6. **slug 日志/叙述 prose 禁引字面哈希值**：日志（及一切叙述性 prose）写下游长哈希字面量即「写入即变自指」——该值是对包含日志自身在内的路径集快照，落笔瞬间即失配（WI11 复审 F-1：slug log Phase 4 条目引字面 hash 自指矛盾，WI11 计划 `## Closure Findings` 复审 F-1 行在案）。日志表述一律用指称形（「payload 不动点双跑逐位一致」「不动点值以计划 ## Verification proof line 为权威」），权威值只落计划豁免面 proof line 一处；lesson 10 顶部「场景」节所述自指问题在日志面同样成立，且日志无豁免行机制、无法收敛。
+
 ## 判定规则 / Decision Rule
 
 **回执哈希是终态描述不是过程记录：先收敛内容，后写哈希；重放（重算 snapshot）必须逐位一致。重放不一致时，第一步永远是 diff 出豁免面之外的变更。**

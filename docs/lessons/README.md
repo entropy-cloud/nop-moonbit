@@ -20,8 +20,8 @@ Numbered filenames `NN-<short-rule-statement>.md`; when a bug, retrospective, or
 | 06 | [生成物消费走 derive→embed→assert→gate 四步](06-generated-artifacts-derive-embed-assert-gate.md) | 2026-12-28 |
 | 07 | [跨语言 golden 语料只做 verify-only 消费，镜像钉死版本不设第二权威](07-golden-corpus-verify-only-consumer.md) | 2026-12-28 |
 | 08 | [重复性批量编辑必须幂等脚本化](08-edits-repeat-must-be-idempotent-scripts.md) | 2026-12-28 |
-| 09 | [测试计数与回执卫生——取原始行、写后必验](09-test-counts-and-receipt-hygiene.md)（计数口径已升格 tools/check-test-counts.mjs guard） | 2026-12-28 |
-| 10 | [回执 fixed-point 续期流——执行后再编辑计划面须收敛后提交](10-receipt-fixed-point-renewal-flow.md)（计数/哈希口径已升格 reusable prompt `docs/skills/common/plan-payload-fixed-point-prompt.md`，2026-12-29 WI37 裁决） | 2026-12-28 |
+| 09 | [测试计数与回执卫生——取原始行、写后必验](09-test-counts-and-receipt-hygiene.md)（计数口径已升格 tools/check-test-counts.mjs guard；简报面计数不信/grep 判据意图裁定为 WI12 增补） | 2026-12-28 |
+| 10 | [回执 fixed-point 续期流——执行后再编辑计划面须收敛后提交](10-receipt-fixed-point-renewal-flow.md)（计数/哈希口径已升格 reusable prompt `docs/skills/common/plan-payload-fixed-point-prompt.md`，2026-12-29 WI37 裁决；日志 prose 零字面 hash 为 WI12 增补） | 2026-12-28 |
 | 11 | [deps/状态列措辞以 moon.mod×moon.pkg 实测为先——「声明未消费」≠「预留边未声明」](11-deps-cell-wording-follows-probed-declaration.md) | 2026-12-28 |
 | 12 | [审核证据取一手实测——上游面/上游语义/基线计数三类二手转述订正](12-evidence-must-be-probed-primary-source.md) | 2026-12-28 |
 | 13 | [日志日期组单调递减且同组连续——三振晋级 guard](13-log-date-groups-monotonic-with-guard.md)（已晋级 `tools/check-log-order.mjs`） | 2026-12-28 |
