@@ -25,7 +25,7 @@
   结构子元素不透传（post-extends 见下）。
 - **post-extends 执行面**：`x:post-extends` 的 GenReverseMappings 按
   record-mapping-gen.xlib 逐字投影——单向 `_to_` mapping 自动生成反向
-  mapping（reverse_mapping_name + 字段 name=from/from=name、flattenFrom/
+  mapping（xlib_reverse_mapping_name + 字段 name=from/from=name、flattenFrom/
   flattenTo 互换、mapping/itemMapping 反转、构造序按 xlib attr 序、空
   attrText 值丢弃、schema/newItemExpr 子节点拷贝；已显式定义反向名时跳过）。
   冻结 expected 尾部 4 个生成 mapping 逐字节钉 [V]。

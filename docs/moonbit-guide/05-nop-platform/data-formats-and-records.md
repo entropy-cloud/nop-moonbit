@@ -50,6 +50,8 @@ DSL 形态：
 
 不适合的场景：脱离 route 的平台级静态契约、完整对象树的通用 schema 校验器（那是 `SchemaBasedValidator`）、无规则差异的一对一复制。
 
+`x:post-extends` 的 `GenReverseMappings` 反向名语义（record-mapping-gen.xlib inline JS 锚，nop-dsl-compat WI9/WI13 实测）：`reverseMappingName` 用 `split('_to_')` 且仅 `parts.length == 2` 时生成 `parts[1] + '_to_' + parts[0]`，否则不生成。**JS split 空侧计入**——`_to_a` → `a_to_`、`a_to_` → `_to_a`、`_to_` → `_to_` 这类退化名**生成**退化反向名，只有全空名走 JS falsy 守卫不生成；含两个分隔符的名字（`a_to_b_to_c`）不生成。移植时禁止用「两侧非空 ⇔ split 长度为 2」的等价式改写：MoonBit 手写扫描需按「首切分 + 其后无第二分隔符」判定，空侧参与拼接而非被过滤。
+
 MoonBit 映射：
 
 ```moonbit

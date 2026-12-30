@@ -1,5 +1,26 @@
 # Dev Log 2026-12-30（nop-dsl-compat worktree）
 
+### 2026-12-30 — WI14 Phase 3：九键全绿收口 + 完成总结（本 roadmap 14/14 交付快照）
+
+- 九键全绿（RAW 尾行原样粘贴，lesson 09 规则 1）：`moon test --target all` wasm `Total tests: 2476, passed: 2476, failed: 0.` · wasm-gc `Total tests: 2419, passed: 2415, failed: 0, unsupported: 4.` · js `Total tests: 2421, passed: 2421, failed: 0.` · native `Total tests: 2481, passed: 2479, failed: 0, unsupported: 2.`——与 WI13 基线逐位一致（清理零测试面触碰，ruling 5 未触发）；`check-test-counts.mjs 2476,2419,2421,2481` exit 0。`moon check --deny-warn` exit 0（734 tasks）、`--target all` exit 0（1483 tasks）、`moon fmt --check` exit 0（1070 tasks）、`check-digest-consistency.mjs` exit 0、`report-cli` exit 0 且再生后 `git status nop-compat/reports/` 零改动（latest.json 字节恒等）、`check-support-matrix.mjs`（3 参形 + `--report`）exit 0（suite v1.1.0 / 232 case coverage complete）、age-docs 三检 exit 0、`check-log-order.mjs` exit 0、`plan-check` exit 0、`check-plan-receipt-format.mjs` exit 0。
+- 记录注记评估（含负面）：本 WI 交付面为文档/勘误级（lesson 17 新写 + guide 增补 + README 一处改名 + erratum 登记），零非显然回归 → **不新增 bug note**；陷阱族已由 lesson 17 承载，不重复落 issue（登记面 = 本日志 + WI14 计划 Execution，carrier 注记在案）——本条即负面结论载体。
+- **本 roadmap 14/14 交付快照（完成总结）**：
+  - 六 face 兼容证据：`dsl:xlang`（WI6，validate reject face + 29 条 `c:*`+`macro:*` 词汇表，evaluate channel-gap gate=ISS-0054）、`dsl:xpl`（WI7，gen 通道全链 + D-6 映射 + `.xgen`/`.xpl` html 输出模式裁决）、XT/XPath（WI8，13 指令计数域 + 缺口登记单 §12.6 + XPath 间接覆盖划界 §12.7）、`cli:convert`（WI9，record xml↔yaml 双转 bytes-exact + dict family + D-17 字面 FQCN 信封 parity）、validate face fileType（WI11，`model_file_type` 三点算法对齐 oracle）、dict/record 同族 fileType 声明修正（WI13）。
+  - 审核循环：WI10 深度审核（F-1 两段 dot 发现）→ WI11 修复计划 → WI12 开放式审核（F-1 证伪反转 / F-2 GenReverseMappings 守卫 / F-3 断言补齐）→ WI13 open-audit findings 修复 + 冷启动 fix audit accepted → WI14 复盘清理（本条）。全程冷启动独立 actor 配对，回执同 id 配对。
+  - 语义发现沉淀 owner 面：`StringHelper.fileType` 两段 dot 语义（scope.md §8.1）、`xlib_reverse_mapping_name` 真 split==2 + 退化反向名生成语义（data-formats-and-records.md §2，本 WI 增补）、JS split 空侧计入陷阱（同上 + lesson 12 增补的 weak-proof 反例链）。
+  - 经验沉淀：lesson 12 可重放探针增补（WI13）、新 lesson 17 计划台账机器语法族（本 WI）、guide 路由两行（本 WI）；ISS-0044 追记、bug note WI11 两段 dot。
+  - 收口状态：九键全绿不回退（RAW 如上）、suite 镜像 DIGEST-FROZEN 零字节触碰（`git status nop-compat/suite/` 零项 + digest-consistency exit 0）、 WI14 Phase 3 复审派发勾选框与 `## Closure` 未触碰（coordinator + 冷启动复审审计者所有）。
+
+### 2026-12-30 — WI14 Phase 1–2：经验蒸馏（新 lesson 17）+ 移交小项闭环 + 行为保持清理裁决（零代码 diff）
+
+- 冷启动执行者（dsl-wi14-executor，独立子代理，非 drafter/reviewer、排除 WI1–WI13 全部 actor）在 worktree HEAD `e9bfc04`（branch `nop-dsl-compat`）执行。
+- 蒸馏 Decision（一事实一面裁决，rationale 落 WI14 计划 Execution）：**新 lesson 17「计划台账整面是机器语法——节名/token/路径集/工作区态全按解析器口径写」**，非 lesson 09 增补。dedup 实读：lesson 05 覆盖 review conclusion 行形态且明文「该面以 guard 承载不再新增 lesson」；lesson 09 面 = 计数取原始行 + token 纯度 + 写后必验；lesson 10 面 = payload 自指收敛环。陷阱族其余项（canonical 英文节名、`payload=`/`ownership=whole-files` 字面 token、单条裸 `- Executor:`、base 全长、staged/unstaged 单态、路径集恰等、receipt 节禁占位行、结论须在 receipt 节内、Closure accepted 禁 `findings=`、delivered 计划体 erratum 通道）均不在三面之上 → 新文件承载；lessons README 索引 17 行同步。
+- lesson 12 核验（Proof）：可重放探针产物增补在案——「增补（2026-12-30 WI13，三振复发…）」段完整含判定句与 WI12 F-1 反例，读法正确，零重复登记（结论注记落 WI14 计划 Execution）。
+- moonbit-guide 路由 Decision：两段 dot fileType 语义已有 owner 承载（`docs/architecture/nop-compatibility-scope.md` §8.1 :150）→ 不加行；split 退化名语义 + JS split 空侧陷阱无承载 → `docs/moonbit-guide/05-nop-platform/data-formats-and-records.md` §2 最小现时态增补一段（record-mapping-gen.xlib 锚 + 判定式禁用「两侧非空 ⇔ length==2」等价式）+ `docs/moonbit-guide/index.md` 关键词路由一行；age-docs 三检 exit 0。
+- 移交小项 (a) 探针 + Decision（erratum 落点裁决，reviewer m1 要求落地）：suite 历史变更方式实证 = parity roadmap WI4 先例（v1.0.0→v1.1.0、tag `nop-compat-v1.1.0` Nop 侧换钉 + 本仓镜像 digest 更新 + roadmap 明文「不得在本仓改 suite/expected」）→ **erratum 分类登记**，落点 = WI14 计划 `## Execution` + 本日志条目；不直改镜像（DIGEST-FROZEN）；不开 docs/issues/ 新文件（Hard Rule 9：已有实名 roadmap carrier = nop-parity-acceptance 下一套件变更轮 WI5/WI6 扩容批次）。登记两处 FIRST-dot 失真：`nop-compat/suite/cases/cli/convert/record-mapping-xml-to-yaml/checks/README.md:5`、`nop-compat/suite/cases/cli/convert/dict-yaml-to-xml/checks/README.md:5`——与 WI13 勘误的两段 dot oracle 真相矛盾，随下次套件变更轮一并修正。
+- 移交小项 (b) LIVE 直改：`modules/nop-record/src/convert/README.mbt.md:28` `reverse_mapping_name` → `xlib_reverse_mapping_name`（通读全文唯一残留处，其余文件零残留——mapping 包同名函数系 StringHelper 语义另一 oracle 锚，非失真）；`moon check --deny-warn` exit 0 证 doc-test 面仍编译。
+- 清理 discovery（`code-refactor-discovery-prompt.md` 九维方法）WI6–WI13 触碰面逐面扫描（runner drivers / nop-xpl gen / nop-record convert / nop-datav dict / nop-xdefs check）：死代码/过期注释/命名漂移零命中（WI13 已收敛）；disposition 表落 WI14 计划 Execution——fix ×1、register ×2（上述 erratum）、watch-only ×3（runner 三本地 string helper 近重复、convert/dict 两 fileType 函数体跨 module 重复——WI11 F-1「不扩拓扑」先例、erratum 措辞行保留即真相记录）。行为保持纪律：`.mbt` 源码零 diff、函数体/测试断言/pub 面零变化，不为 refactor 而 refactor。
+
 ### 2026-12-30 — WI13 Phase 1–3：F-1 虚假「首 dot」声明 LIVE 面修正 + F-2 真 split==2 守卫 + F-3 断言/勘误 + F-4 documented-acceptance + lesson 晋级
 
 - 冷启动执行者（dsl-wi13-executor，独立子代理，非 drafter/reviewer）在 worktree（branch `nop-dsl-compat` @ 609b3e3 基）执行，Phase 1 探针 RAW + Decision 落 WI13 计划 `## Execution`。

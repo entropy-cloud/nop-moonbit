@@ -250,6 +250,7 @@ docs/moonbit-guide/
 | 规则引擎 / 决策树 / 决策矩阵 / Excel 规则 | [rule-engine.md](05-nop-platform/rule-engine.md) |
 | 工作流 / 会签 / 加签 / 投票 / 条带锁 / fencing | [workflow-engine.md](05-nop-platform/workflow-engine.md) |
 | Excel / OOXML / PDF / record / record-mapping / tablesaw | [data-formats-and-records.md](05-nop-platform/data-formats-and-records.md) |
+| GenReverseMappings 反向名 split 语义、JS split 空侧陷阱 | [data-formats-and-records.md](05-nop-platform/data-formats-and-records.md) |
 | nop-stream / CEP / GraphIR / 窗口 / 背压 | [stream-engine.md](05-nop-platform/stream-engine.md) |
 | VFS / _vfs / Delta 资源 / ICache / 缓存淘汰 | [resources-and-cache.md](05-nop-platform/resources-and-cache.md) |
 | QueryBean / DQL / 主子表 / RPC / /px/ / DTO / Message Bean | [query-rpc-dto.md](05-nop-platform/query-rpc-dto.md) |
