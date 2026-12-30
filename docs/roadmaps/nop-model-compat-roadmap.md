@@ -27,7 +27,7 @@ audit-rounds: 0
 - [x] WI13 模型面 dsl surface 套件缺口登记与扩容需求单：对 `dsl:orm`/`dsl:api-model`/`dsl:xbiz` 等尚无 active cases 的模型加载/校验/Delta/继承/默认值场景形成缺口清单与 driver 契约需求（本仓禁改 suite/expected；扩容与 record 走 nop-parity-acceptance WI4/WI6 的 Nop 侧通道，登记项不得视为已覆盖） (Owner: `docs/architecture/nop-compatibility-and-parity-testing.md` §3–§5; Deliverable: 模型面套件缺口登记 + driver 契约需求单; deps: WI1, WI2, WI3, WI4)
 - [x] WI14 资源/配置模型族全量兼容覆盖（设计见 docs/architecture/nop-compatibility-work-slicing.md §2.2） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §2.2; Deliverable: 资源/配置模型族兼容证据链; deps: WI1)
 - [x] WI15 模板/生成/脚本模型族全量兼容覆盖（设计见 docs/architecture/nop-compatibility-work-slicing.md §2.3） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §2.3; Deliverable: 模板/生成/脚本模型族兼容证据链; deps: WI1)
-- [ ] WI16 待裁决模型族支持子集裁定与 49 族 carrier 对账（设计见 docs/architecture/nop-compatibility-work-slicing.md §2.4） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §2.4; Deliverable: 支持子集裁定与 49 族 carrier 对账证据; deps: WI1)
+- [x] WI16 待裁决模型族支持子集裁定与 49 族 carrier 对账（设计见 docs/architecture/nop-compatibility-work-slicing.md §2.4） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §2.4; Deliverable: 支持子集裁定与 49 族 carrier 对账证据; deps: WI1)
 - [ ] WI17 `asset-*` 资源族批量归类与全量加载/校验（设计见 docs/architecture/nop-compatibility-work-slicing.md §2.5） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §2.5; Deliverable: `asset-*` 资源族兼容证据链; deps: WI1)
 
 ### M3 — 审核与修复
