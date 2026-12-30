@@ -14,7 +14,7 @@ audit-rounds: 0
 
 ### M1 — 全量清单与模型加载
 
-- [x] WI1 内置模型资源清单/哈希守卫与 49 family 分类加载校验 harness（固定 pin、11008 items 全量，逐族划定全量加载/求值/生成或 out-of-scope carrier，未知 family fail-closed） (Owner: `docs/architecture/nop-compatibility-scope.md` §4.5; Deliverable: `nop-compat/suite/inventories/` 对账脚本 + 模型族兼容 harness; deps: nop-compat-suite WI14, nop-parity-acceptance WI1, nop-parity-acceptance WI3)
+- [x] WI1 内置模型资源清单/哈希守卫与 49 family 分类加载校验 harness（固定 pin、10925 items 全量——现值化 WI11 2026-12-31；勘误锚 WI14 O-2 同源），逐族划定全量加载/求值/生成或 out-of-scope carrier，未知 family fail-closed） (Owner: `docs/architecture/nop-compatibility-scope.md` §4.5; Deliverable: `nop-compat/suite/inventories/` 对账脚本 + 模型族兼容 harness; deps: nop-compat-suite WI14, nop-parity-acceptance WI1, nop-parity-acceptance WI3)
 - [x] WI2 162 个内置 `*.orm.xml` 及引用资源闭包（xdef/xmeta/dict/常量/继承/Delta）全量加载、解析、校验与默认值语义对账：闭包口径按 inventory `caliber` 声明——清单只含静态一跳引用边（`x:extends`+`dict`），传递闭包由加载器在 booted VFS 上下文按生产语义 record/verify 时解析；`_vfs/_delta` 覆盖与 `_vfs` 测试夹具按「内置」边界纳入；现有 173 个 `cli:db-migration` case 只承载 gen-migration 投影，`dsl:orm` 全量加载/校验 case 缺口登记入 WI13；本 WI 证据供 `nop-db-schema-compat` WI6/WI13 全量数据库层验收消费 (Owner: `docs/architecture/nop-compatibility-scope.md` §4.5; Deliverable: 162 ORM 模型加载/校验证据 + 清单哈希守卫; deps: WI1, nop-parity-acceptance WI1)
 - [x] WI3 `*.api.xml` API 模型结构与语义兼容（必需 `ext` 属性、方法与消息字段属性、API vs SPI、Delta/继承、对外生成操作契约；inventory `api` family 现仅 4 项，但全部必须逐项加载/校验，typed RPC 契约消费方为 nop-api-compat WI8） (Owner: `docs/moonbit-guide/05-nop-platform/model-first-and-codegen.md`; Deliverable: API 模型校验/生成外部契约 + suite 证据; deps: WI1, nop-kernel-runtime WI13)
 - [x] WI4 `*.xbiz` BizModel 模型兼容（`x:extends`/gen-extends/post-extends、`bo:` 内置动作、自定义动作、action/auth 声明、GraphQL/REST 操作面投影；inventory `xbiz` family 912 项全量加载/校验，运行时执行语义由 nop-service-runtime-compat WI2 承载，本项只对齐模型侧加载/校验/投影生成） (Owner: `docs/moonbit-guide/05-nop-platform/service-framework.md`; Deliverable: xbiz 模型兼容证据与操作投影契约; deps: WI1, nop-kernel-runtime WI13)
@@ -50,10 +50,11 @@ audit-rounds: 0
 
 ## Current Baseline
 
-- 固定 pin `8d1d72abfed097be5f79d31a076950ad9a54b8fc` 的 inventory：10925 items / 49 families / 162 个 ORM 模型；家族规模包括 xmeta 1028、view 947、xbiz 912、beans 529、rule 500、xdef 358、task 319、dict 311、xgen 282、xpl 191、xwf 168、xjs 461、xml-model 582、migration 254、i18n 252、action-auth 134、data-auth 82、amis-page 1054 等。
+- 固定 pin `8d1d72abfed097be5f79d31a076950ad9a54b8fc` 的 inventory：10925 items / 49 families / 162 个 ORM 模型；家族规模包括 xmeta 1033、view 947、xbiz 912、beans 506、rule 500、xdef 368、task 319、dict 311、xgen 282、xpl 190、xwf 170、xjs 461、xml-model 581、migration 254、i18n 252、action-auth 134、data-auth 82、amis-page 1054 等。
 - `nop-compat` 套件 v1.1.0 的 `cli:db-migration` 173 cases 覆盖每个内置 ORM 的 gen-migration 投影；`dsl` surface 现共 xdef/xdsl/xmeta/xpl/xlang/xt/orm/api-model 八个 feature（orm/api-model 各 1 冻结形 carrier case，`[OK]` 形 0 例），api/xbiz/orm 模型尚无 `dsl` 全量加载/校验 case（缺口由 WI13 登记并经 nop-parity-acceptance WI4/WI6 在 Nop 侧扩容）。
 - 既有 `nop-xdefs`/`nop-codegen`/`nop-vfs` 等覆盖可移植核心，不等于固定 pin 全量内置模型兼容；`support-matrix.json` 各 surface 仍 `not-run(missing-capability)`。
 - 数据库层全量 ORM 门槛的最终 schema/DDL/迁移验收由 `nop-db-schema-compat` 承载；本 roadmap 负责模型加载/校验/生成外部契约与全量清单分类。
+- 证据类分层披露（WI11 2026-12-31，OA-1）：本清单分类门槛 = 全量分类落位，不等于逐文件加载证据全覆盖——10 行「WI16 登记」族（约 1300 items）证据类为 owner-roadmap-delivered（契约/投影/语义级），逐文件级兼容证据未建并已登记（ISS-0056）；WI16 四族 137 items 语料 harness（WI11 补建）强度 = 声明子集良构解析面（见 WI16「非加载兼容声明」措辞），非加载兼容声明。
 
 ## Dependency Graph
 
@@ -69,6 +70,9 @@ graph LR
 ## Cross-Cutting
 
 - **全量强制门槛**：内置模型文件不适用样例/子集裁剪；每个 family 必须显式归类（全量加载/求值/生成或带唯一 carrier 的 out-of-scope），不能静默漏掉。
+- **登记≠覆盖裁定（WI11 2026-12-31，OA-1 权威化）**：处置表 10 行「WI16 登记」族（rule 500 / stream 102 / task 319 / xwf 170 → engine WI1–WI4；action-auth 134 / data-auth 82 → service-runtime WI4 四资源闭集；dialect 42 / migration 254 → db WI1/WI3 21 方言 + 173 投影 case；sql-lib 37 → orm WI7；record-mappings 9 → dsl WI8 convert 往返）的证据类 = **owner-roadmap-delivered**：被引 owner WI 的契约/投影/语义级交付面即其登记证据，逐行指针锚见处置表 owner 标签；owner 标签承载归属，不承载逐文件加载声明。这约 1300 items 的逐文件兼容证据未建 = **已登记缺口**（ISS-0056，唯一 carrier = parity 通道逐文件扩容需求），不以勾选顶替逐文件证据主张。
+- **OA-4 改判勘误锚（WI11 2026-12-31，executor kernel-cli 探针 [V] 实证）**：WI16 冻结裁定表中 prompt 74「adopted：block/folded 标量子集边界」实态 = **port-gap 显式拒绝**——Nop SnakeYAML 面接受块标量（convert 通道 `.record-mappings.yaml` 含 `|` 块标量 → exit 0，多行文本逐字入 XML 产物 [V]；port YAML 面不支持 = 兼容偏差，scope §3 显式拒绝并报告不支持合规，分类名词不回改、以本锚勘误）；xlib 87「boundary-attribution → dsl WI7」实态 = **port-gap 通道不可达**——Nop xlib validate 通过（`ai-coder.xlib` → exit 0 `All 1 file(s) passed.` [V]），负锚承载的是 port 侧 xlib 实现体缺口而非 Nop 边界；fail-closed 行为本身合规保留。
+- **xjs eval 勘误注记（WI11 2026-12-31，OA-5）**：xjs 族「eval → nop-dsl-compat WI8」successor 指针**注销**——dsl WI8 已闭且交付面（record convert 往返 + CLI 信封）不含 JS 求值能力；xjs 461 items 的 eval 半边现值 = **无主缺口**（JS 解析底座无任何已登记 work item 承载），已登记 `docs/issues/ISS-0057`（重开条件：JS 引擎立项或 parity 通道收养）。
 - **外部边界限定**：只测文件加载/校验/生成的外部可见结果；不测 `XNode`/AST 内部方法、Java 生成源码布局或内部单测。
 - **套件单向 oracle**：`nop-compat/suite/` 只读镜像，输入/期望由固定 Nop pin record；本仓只 verify，扩容/换钉走 `nop-parity-acceptance` 与 Nop 侧流程。
 - **证据等级**：沿用 `[V]/[S]/[U]`；pin 哈希、清单计数、family 分类与实际证据逐项对账。

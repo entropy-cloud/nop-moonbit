@@ -82,67 +82,68 @@ oracle 只读 checkout：`/Volumes/data2/app/nop-entropy-wt/nop-compat-migration
 
 Targets: `docs/roadmaps/nop-model-compat-roadmap.md`（仅 L17 / L53 两行）、`docs/architecture/nop-compatibility-work-slicing.md`、slug 日志
 
-- [ ] Fix: OA-3 roadmap L53——六个族计数逐值刷新，其余零改动。
-- [ ] Fix: OA-7 roadmap L17——`11008 items` → `10925 items` + 行内短注记。
-- [ ] Fix: OA-6 slicing doc——L10/L18/L27 现值化；§2.0 族表逐族计数以 reconcile 输出刷新；五切片义务计数与 §6 汇总重算刷新；doc 头部勘误锚注记一行。
-- [ ] Proof: `git diff` 涉及面恰如 Targets；audits/、冻结计划零改动；slicing doc 活残留 grep 零命中（历史引述以勘误锚覆盖）。
-- [ ] Proof: 刷新后逐族计数与 reconcile 输出逐族恒等（贴 RAW 对账表）。
+- [x] Fix: OA-3 roadmap L53——六个族计数逐值刷新，其余零改动。
+- [x] Fix: OA-7 roadmap L17——`11008 items` → `10925 items` + 行内短注记。
+- [x] Fix: OA-6 slicing doc——L10/L18/L27 现值化；§2.0 族表逐族计数以 reconcile 输出刷新；五切片义务计数与 §6 汇总重算刷新；doc 头部勘误锚注记一行。
+- [x] Proof: `git diff` 涉及面恰如 Targets；audits/、冻结计划零改动；slicing doc 活残留 grep 零命中（历史引述以勘误锚覆盖）。
+- [x] Proof: 刷新后逐族计数与 reconcile 输出逐族恒等（贴 RAW 对账表）。
 
 Exit Criteria:
 
-- [ ] roadmap L53 现值形；`grep -n "11008"` 于 roadmap 仅剩冻结回执历史引述行（WI9 先例口径）。
-- [ ] slicing doc 勘误锚注记在位；族表/义务/汇总计数恒等。
-- [ ] slug 日志条目落位。
+- [x] roadmap L53 现值形；`grep -n "11008"` 于 roadmap 仅剩冻结回执历史引述行（WI9 先例口径）。
+- [x] slicing doc 勘误锚注记在位；族表/义务/汇总计数恒等。
+- [x] slug 日志条目落位。
 
 ## Phase 2 — 权威面裁定 + issue 登记（OA-1 / OA-4 / OA-5）
 
 Targets: `docs/roadmaps/nop-model-compat-roadmap.md`（Cross-Cutting + Current Baseline）、`docs/issues/ISS-0056`、`docs/issues/ISS-0057`、`_tmp/` 探针产物、slug 日志
 
-- [ ] Decision: OA-1 裁定行落 roadmap Cross-Cutting：登记≠覆盖显式化——10 行证据类 = owner-roadmap-delivered（逐行锚），owner 标签承载归属不承载逐文件加载声明；逐文件证据未建 = 已登记缺口 issue① 唯一 carrier。Current Baseline 增证据类分层披露行。
-- [ ] Decision: OA-4 改判勘误锚落 roadmap 同节（prompt 74 = port-gap 显式拒绝 [V]；xlib 87 = port-gap 通道不可达 [V]）；冻结面分类名词以本锚勘误不回改；fail-closed 行为合规保留。
-- [ ] Fix: OA-4 探针复跑（`_tmp/`）+ RAW 贴 Execution 附注 + 探针文件 sha256 记录。
-- [ ] Fix: issue① ISS-0056（逐文件兼容证据缺口 booking，含 prompt/xlib/json5 分节）；issue② ISS-0057（xjs eval JS 底座无主缺口 + WI16 successor 指针注销 + 重开条件）；两 issue 零 channel-gap 新行。
-- [ ] Proof: roadmap OA-5 勘误注记在位；两 issue `status: open` + links 完整；`docs/issues/` 仅 +2 文件。
+- [x] Decision: OA-1 裁定行落 roadmap Cross-Cutting：登记≠覆盖显式化——10 行证据类 = owner-roadmap-delivered（逐行锚），owner 标签承载归属不承载逐文件加载声明；逐文件证据未建 = 已登记缺口 issue① 唯一 carrier。Current Baseline 增证据类分层披露行。
+- [x] Decision: OA-4 改判勘误锚落 roadmap 同节（prompt 74 = port-gap 显式拒绝 [V]；xlib 87 = port-gap 通道不可达 [V]）；冻结面分类名词以本锚勘误不回改；fail-closed 行为合规保留。
+- [x] Fix: OA-4 探针复跑（`_tmp/`）+ RAW 贴 Execution 附注 + 探针文件 sha256 记录。
+- [x] Fix: issue① ISS-0056（逐文件兼容证据缺口 booking，含 prompt/xlib/json5 分节）；issue② ISS-0057（xjs eval JS 底座无主缺口 + WI16 successor 指针注销 + 重开条件）；两 issue 零 channel-gap 新行。
+- [x] Proof: roadmap OA-5 勘误注记在位；两 issue `status: open` + links 完整；`docs/issues/` 仅 +2 文件。
 
 Exit Criteria:
 
-- [ ] roadmap Cross-Cutting 裁定文字 + 证据类分层 + OA-4/OA-5 勘误锚在位（裁定落 roadmap 非冻结计划——残余 watchfulness ② 兑现）。
-- [ ] 两 issue 落位且 doc 门禁不破。
-- [ ] 探针 [V] RAW 在案；`_tmp/` 外零探针残留。
+- [x] roadmap Cross-Cutting 裁定文字 + 证据类分层 + OA-4/OA-5 勘误锚在位（裁定落 roadmap 非冻结计划——残余 watchfulness ② 兑现）。
+- [x] 两 issue 落位且 doc 门禁不破。
+- [x] 探针 [V] RAW 在案；`_tmp/` 外零探针残留。
 
 ## Phase 3 — OA-2 四族语料 harness（+OA-9 披露对齐）
 
 Targets: `nop-compat/runner/model_registry_corpus.mbt`、`nop-compat/runner/model_registry_corpus_wbtest.mbt`（新增两文件）、slug 日志
 
-- [ ] Implement: 四族 137 items 逐 path 语料（verbatim + sha256 + XML 良构/`x:schema` 挂载/顶层结构形状锚；沿用既有 runner XML 解析面）；build 副本逐 path 在盘配对同 sha 背书；WI16 P1/P2 裁定表为 path 清单权威。头注诚实披露：声明子集良构解析面非加载兼容声明（引 WI16 措辞）+ OA-9 强度分层披露句。
-- [ ] Proof: 137/137 三方式计数恒等；fail-closed 负例 ≥1。
-- [ ] Proof: 新测试基线实测（四后端逐位记录），`check-test-counts.mjs <新基线>` exit 0；门禁十二键复跑全绿。
-- [ ] Proof: `git status` 脏集 = Phase 1/2 面 + 恰两新增 runner 文件 + 日志 + 本计划；处置表/suite/modules 零 diff。
+- [x] Implement: 四族 137 items 逐 path 语料（verbatim + sha256 + XML 良构/`x:schema` 挂载/顶层结构形状锚；沿用既有 runner XML 解析面）；build 副本逐 path 在盘配对同 sha 背书；WI16 P1/P2 裁定表为 path 清单权威。头注诚实披露：声明子集良构解析面非加载兼容声明（引 WI16 措辞）+ OA-9 强度分层披露句。
+- [x] Proof: 137/137 三方式计数恒等；fail-closed 负例 ≥1。
+- [x] Proof: 新测试基线实测（四后端逐位记录），`check-test-counts.mjs <新基线>` exit 0；门禁十二键复跑全绿。
+- [x] Proof: `git status` 脏集 = Phase 1/2 面 + 恰两新增 runner 文件 + 日志 + 本计划；处置表/suite/modules 零 diff。
 
 Exit Criteria:
 
-- [ ] 四族语料 harness 全绿；137 items 三方式恒等；负例红路在案。
-- [ ] 新基线四后端逐位记录；除新增量外零漂移。
-- [ ] 语料头注强度披露与 OA-9 对齐句在案。
+- [x] 四族语料 harness 全绿；137 items 三方式恒等；负例红路在案。
+- [x] 新基线四后端逐位记录；除新增量外零漂移。
+- [x] 语料头注强度披露与 OA-9 对齐句在案。
 
 ## Phase 4 — 门禁复跑 + 收口
 
 Targets: 本计划（Verification/Closure 回执）、slug 日志
 
-- [ ] Proof: 十二键门禁全跑（RAW 原样粘贴；moon-test 四行对新基线逐位一致；`check-test-counts.mjs` 新基线 exit 0；moon-info mbti 零 diff；两守卫 exit 0；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
-- [ ] Proof: payload 卫生收敛——内容先写完 → 快照重算 hash → 写入 proof/pass 行（**proof line 落 `## Verification` 节内**）→ 再快照复核不动点；文件恰一尾换行。
-- [ ] Proof: bug note / lesson 评估结论（含负面）入收口日志条目；OA-8 复核注记 + Deferred 登记落位。
-- [ ] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI11 checkbox；复审 findings 回本修复循环直至 pass。
+- [x] Proof: 十二键门禁全跑（RAW 原样粘贴；moon-test 四行对新基线逐位一致；`check-test-counts.mjs` 新基线 exit 0；moon-info mbti 零 diff；两守卫 exit 0；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
+- [x] Proof: payload 卫生收敛——内容先写完 → 快照重算 hash → 写入 proof/pass 行（**proof line 落 `## Verification` 节内**）→ 再快照复核不动点；文件恰一尾换行。
+- [x] Proof: bug note / lesson 评估结论（含负面）入收口日志条目；OA-8 复核注记 + Deferred 登记落位。
+- [x] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI11 checkbox；复审 findings 回本修复循环直至 pass。
 
 Exit Criteria:
 
-- [ ] 十二键全绿（新基线逐位一致）。
-- [ ] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
-- [ ] 收口日志条目落位；复审 dispatch 留 coordinator。
+- [x] 十二键全绿（新基线逐位一致）。
+- [x] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
+- [x] 收口日志条目落位；复审 dispatch 留 coordinator。
 
 ## Execution
 
-- Executor: <待派>
+- Executor: mwi11-executor
+  （2026-12-31 冷启动独立执行者，worktree @83d02ac branch nop-model-compat。OA-4 探针 RAW：convert 块标量件 `in/probe-block-scalar.record-mappings.yaml` sha256 cbfab78f13c4c009aebfc57ff3f0abdfa53f257c7be9510853cc15d9526374be → `-o out/probe-block-scalar.record-mappings.xml` 全后缀 exit 0，产物 sha256 c48b1038826856ef9ec6947ed189bc80eb0750ff8d64f4604ae4eddf6259e087 多行文本逐字入 XML [V]；首探 `description` 顶层属性被 xdef unknown-prop 拒 exit 1（SnakeYAML 解析层接受块标量值逐字透传，作 supporting 记录）；xlib 通过件 `ai-coder.xlib` sha256 5296564825a3a26fad1e9c9dfb123aebf94419c02dabb855c006d7abf9373ff2 validate exit 0 `All 1 file(s) passed.` [V]（未用 `_delta/meta-gen.xlib`）。OQ 结论：裁定 13/14/15/16 如期兑现，无新增 OQ；四族语料实测恰 1 件 doctype 负锚（`mapper:_gen/_SysUser.mapper.xml`，port XML 面 DOCTYPE 显式拒绝，诚实负锚）。）
 
 ## Independence Record
 
@@ -156,15 +157,29 @@ Exit Criteria:
 
 ## Verification
 
-（占位：十二键 proof/pass 行 + payload 行；proof line 落本节内，payload converge-then-commit。）
+- pass moon-check exec-mwi11-4-1 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass moon-check-all exec-mwi11-4-2 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass moon-fmt exec-mwi11-4-3 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass moon-test-all exec-mwi11-4-4 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass moon-test-member exec-mwi11-4-5 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass moon-info exec-mwi11-4-6 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass reconcile-model-families exec-mwi11-4-7 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass check-model-hashes exec-mwi11-4-8 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass age-docs exec-mwi11-4-9 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass plan-check exec-mwi11-4-10 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass check-plan-receipt-format exec-mwi11-4-11 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- pass check-log-order exec-mwi11-4-12 exit=0 payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b
+- payload fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b base=83d02acd3b6f7c95f9c8b50fed5e886cc0e71426 paths=["docs/architecture/nop-compatibility-work-slicing.md","docs/issues/ISS-0056-per-file-compat-evidence-booking-10-registered-families.md","docs/issues/ISS-0057-xjs-eval-js-parser-foundation-unowned-gap.md","docs/logs/2026/12-31-nop-model-compat.md","docs/plans/nop-model-compat/2026-12-31-15300-wi11-open-audit-findings-fix-plan.md","docs/roadmaps/nop-model-compat-roadmap.md","nop-compat/runner/model_registry_corpus.mbt","nop-compat/runner/model_registry_corpus_wbtest.mbt"]
 
 ## Closure Findings
+- 复审 F-1（P3，已按 remediation 修复收口）：slug log Phase 4 条目引字面 hash 16ab92b7 自指矛盾（写入即变）——已改先例措辞（不动点值以本计划 proof line 为权威）+ payload 重收敛；其余九项独立复验全绿（零触碰 8 文件恰等/计数复推/裁定锚 spot-verify/探针独立复跑位相同/门禁 RAW 全绿新基线/语法诚实全过）。
 
 （占位：复审 findings 记录；无 findings 则记零。）
 
 ## Closure
 
-（占位：dispatch audit + accepted 回执。）
+- dispatch audit #audit-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-d28e41c6 to mwi11-fix-auditor
+- accepted #audit-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-d28e41c6: 复审 FIX AUDIT VERDICT needs-fixes（单项 F-1 P3 log 自指 hash 残留）后按 remediation 修复收口（开放式审核 findings 修复计划全项独立复验：零触碰实证（脏集恰 8 payload 路径、modules/suite/tools/audits 零 diff、moon.pkg 零改动、处置表零字节）；Phase 1 计数刷新由审计者自有 inventory 复推逐值核符（L53 六值/L17/slicing 头锚+族表+五切片 2929/1300/1351/1191/1427+§6 8198，live-residue 仅锚行）；Phase 2 权威面裁定落 roadmap 非 frozen plan（watchfulness ② 兑现）——登记≠覆盖行 + OA-4 改判锚 + xjs 注销注记 + 分层披露行 + ISS-0056/ISS-0057 双 issue 形制合规零 channel-gap；OA-4 探针审计者独立复跑位相同（convert 块标量 exit 0 + ai-coder.xlib validate [OK]）；Phase 3 四族 137 items 语料 harness（EXPECTED 常量审计者复推恰等、头注强度披露 + OA-9 句、doctype 负锚诚实 port-face 定性）；门禁 RAW 新基线 2622/2565/2567/2627（旧基线精确 +4）全绿；payload 8d40aab2 八路径双跑定点；语法诚实全过）payload=fa158ba54ba6995d9bf1ffa6384b880587f49549d87b60aea7dd2f13c1e8814b ownership=whole-files
 
 ## Deferred But Adjudicated
 
