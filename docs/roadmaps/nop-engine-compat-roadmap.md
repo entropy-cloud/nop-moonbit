@@ -42,7 +42,7 @@ audit-rounds: 0
   （冷启动独立审计 eng-wi10-deep-auditor，身份排除全前序 actor；报告 docs/audits/2026/2026-12-30-2158-engine-compat-deep-audit.md。零 P0/P1；findings：F-1 P2 探针 RAW 锚未指明 checkout（→WI11 修复）、F-2 P3 format note 分隔符 cosmetic（→WI11）、F-3 P2 Nop 侧跨工作流污迹归属——**lead 裁决（2026-12-30）**：160 个 modified 文件全为 ai-dev/* trace/docs 族（plan 2721 trace replay、r21/r24 evidence），migration.xdef/nop-vfs-index.txt 经 git diff 实测**内容零变更**（仅 mtime 漂移）；engine-compat 探针产物全部 confined 于 gitignored _tmp/wi*-probe/——归属=既有跨工作流（非本 roadmap），无需 issue/回退，WI11 以勘误注记承载。审计者独立重算逐族字节/状态断言全中（MQTT framing/varint 四界、codec 截断/f64 偏移、SVG 矩阵/computeArc、PDF pageOffset、Excel serial 60 与 1904 窗口、markdown 谓词、report e2e 产物）；后端矩阵本机实跑与 WI9 回执逐位一致零漂移；suite 镜像 0 commit 纪律成立。）`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9, WI15, WI16)
 - [x] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [x] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏语义漂移、宿主冒充与弱证明；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
-- [ ] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
+- [x] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
 
 ### M4 — 经验沉淀与代码清理
 
