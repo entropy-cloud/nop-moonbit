@@ -56,37 +56,37 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, digest-consistency
 
 Targets: 本计划（Execution/Independence Record 追记）
 
-- [ ] Add: coordinator 从本计划派发冷启动独立审计者子代理（`dispatch` 行落本计划；审计者身份排除清单：本计划 executor 与 draft reviewer、WI1–WI9 九份计划的全部 drafter/reviewer/executor/re-verifier/closure-auditor、dsl-wi10-deep-auditor、dsl-wi10-closure-auditor、dsl-wi11-planner、dsl-wi11-plan-reviewer、dsl-wi11-executor、dsl-wi11-fix-auditor——逐计划 `## Independence Record`/`## Execution`/`## Closure` 提取）。
-- [ ] Add: 上下文包随派发交付：**`docs/skills/common/open-ended-audit-prompt.md` 全文（方法权威，要求 verbatim 遵循）** + roadmap WI1–WI11 行全文、六 driver 契约、两份 owner 裁决表、support-matrix 现态、WI1–WI11 十一份计划的 receipt 面、dedup 基线清单（含 WI10 报告与 WI11 bug note 全文）、WI11 修复 diff 面、本计划 Infrastructure 表、对抗偏置指示（隐藏语义漂移 / 宿主冒充 / 弱证明三主题 + 本仓已知高风险面：fileType 解析族、计数转写族、「同源」标签族）。
+- [x] Add: coordinator 从本计划派发冷启动独立审计者子代理（`dispatch` 行落本计划；审计者身份排除清单：本计划 executor 与 draft reviewer、WI1–WI9 九份计划的全部 drafter/reviewer/executor/re-verifier/closure-auditor、dsl-wi10-deep-auditor、dsl-wi10-closure-auditor、dsl-wi11-planner、dsl-wi11-plan-reviewer、dsl-wi11-executor、dsl-wi11-fix-auditor——逐计划 `## Independence Record`/`## Execution`/`## Closure` 提取）。
+- [x] Add: 上下文包随派发交付：**`docs/skills/common/open-ended-audit-prompt.md` 全文（方法权威，要求 verbatim 遵循）** + roadmap WI1–WI11 行全文、六 driver 契约、两份 owner 裁决表、support-matrix 现态、WI1–WI11 十一份计划的 receipt 面、dedup 基线清单（含 WI10 报告与 WI11 bug note 全文）、WI11 修复 diff 面、本计划 Infrastructure 表、对抗偏置指示（隐藏语义漂移 / 宿主冒充 / 弱证明三主题 + 本仓已知高风险面：fileType 解析族、计数转写族、「同源」标签族）。
 
 Exit Criteria:
 
-- [ ] dispatch 行 + 审计者身份排除清单在案（`node tools/plan-status.mjs --check` exit 0）。
+- [x] dispatch 行 + 审计者身份排除清单在案（`node tools/plan-status.mjs --check` exit 0）。
 
 ## Phase 2 — 开放式审核执行与报告冻结
 
 Targets: `docs/audits/2026/<执行日>-<HHmm>-wi12-dsl-compat-open-audit.md`（ruling 4 冻结命名）
 
-- [ ] Proof: 门禁独立实跑（九键全跑，RAW 尾行计数原样粘贴——lesson 09 规则 1；`check-test-counts.mjs` 对账；WI11 基线 wasm 2474/2474·wasm-gc 2413+4(2417)·js 2419/2419·native 2477+2(2479)）。
-- [ ] Proof: 字节级冻结面复核（ruling 10 结构化保留）——`digest-consistency` exit 0；`report-cli` 再生与 pin 报告 diff；`check-support-matrix` exit 0（232 coverage）。
-- [ ] Proof: 开放式对抗复核（不限于 checklist 类别）——①`open-ended-audit-prompt.md` 六类隐藏问题逐类搜查；②WI11 修复面验证：model_file_type vs oracle `StringHelper.fileType` body 逐行比对、`d.x/f`/`x.a.b.xml`/`a.orm.xml` 判别向量独立复现、convert 面首 dot residual risk 口径核对（验证而非重发现）；③隐藏语义漂移抽查：任选 ≥3 个「同源/上游投影」标签 face 做 oracle body 级（非 javadoc prose 级）对读；④宿主冒充：断言面 grep 内部 API/AST 姿态 + sibling-roadmap 分工不越界认领 + channel-gap 不伪装；⑤弱证明：抽样 ≥3 份计划 `## Verification` pass 行独立复跑核真、falsified-claim 检查；⑥复发失败模式→lesson 候选完整性。
-- [ ] Add: findings 全落 WI35 开放式审核报告格式（findings-first 按严重度排序；每条 Anchor/Evidence/Severity+理由/Why-new（dedup 全对照）/Carrier/Disposition 单指针）；verdict 校准 = P0 0 且无未裁决 P1 方 `passes open-ended audit`；报告含 Residual unknowns 节与 paste-ready 回执行。
+- [x] Proof: 门禁独立实跑（九键全跑，RAW 尾行计数原样粘贴——lesson 09 规则 1；`check-test-counts.mjs` 对账；WI11 基线 wasm 2474/2474·wasm-gc 2413+4(2417)·js 2419/2419·native 2477+2(2479)）。
+- [x] Proof: 字节级冻结面复核（ruling 10 结构化保留）——`digest-consistency` exit 0；`report-cli` 再生与 pin 报告 diff；`check-support-matrix` exit 0（232 coverage）。
+- [x] Proof: 开放式对抗复核（不限于 checklist 类别）——①`open-ended-audit-prompt.md` 六类隐藏问题逐类搜查；②WI11 修复面验证：model_file_type vs oracle `StringHelper.fileType` body 逐行比对、`d.x/f`/`x.a.b.xml`/`a.orm.xml` 判别向量独立复现、convert 面首 dot residual risk 口径核对（验证而非重发现）；③隐藏语义漂移抽查：任选 ≥3 个「同源/上游投影」标签 face 做 oracle body 级（非 javadoc prose 级）对读；④宿主冒充：断言面 grep 内部 API/AST 姿态 + sibling-roadmap 分工不越界认领 + channel-gap 不伪装；⑤弱证明：抽样 ≥3 份计划 `## Verification` pass 行独立复跑核真、falsified-claim 检查；⑥复发失败模式→lesson 候选完整性。
+- [x] Add: findings 全落 WI35 开放式审核报告格式（findings-first 按严重度排序；每条 Anchor/Evidence/Severity+理由/Why-new（dedup 全对照）/Carrier/Disposition 单指针）；verdict 校准 = P0 0 且无未裁决 P1 方 `passes open-ended audit`；报告含 Residual unknowns 节与 paste-ready 回执行。
 
 Exit Criteria:
 
-- [ ] 报告冻结落位；verdict + findings 清单在案；报告 prose 零完整 hash；工作树收口 clean。
+- [x] 报告冻结落位；verdict + findings 清单在案；报告 prose 零完整 hash；工作树收口 clean。
 
 ## Phase 3 — 回执、findings 落位与收口
 
 Targets: `docs/roadmaps/nop-dsl-compat-roadmap.md`（`## Deep Audit Record` 节）, `docs/logs/{执行日}-{roadmap-slug}.md`, 本计划
 
-- [ ] Add: 回执行落 roadmap `## Deep Audit Record` 节内（`- accepted #audit-<runId>-…-1-<nonce8> findings=<n>: <conclusion>`，id 为行尾最后 token；审计者交付 paste-ready 行、coordinator 落笔——ruling 7）；同一编辑内 findings carrier 落位——每条 P0–P3 finding 恰一 carrier（`Disposition: → WI13` 或既有 issue 指针，ruling 5 严格单一 carrier）。
-- [ ] Add: WI12 accept-then-tick（coordinator 勾选 roadmap checkbox）；日志一节（prose 无完整 hash）；计划 `## Verification` pass 行（九键 RAW，审计者实跑计数）+ `## Closure` dispatch/accepted 同 id 回执（accepted 行 payload = live proof-line 值；行内禁 `findings=` 字面 token——ruling 7）。
-- [ ] Proof: `plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` exit 0；age-docs 三检 exit 0。
+- [x] Add: 回执行落 roadmap `## Deep Audit Record` 节内（`- accepted #audit-<runId>-…-1-<nonce8> findings=<n>: <conclusion>`，id 为行尾最后 token；审计者交付 paste-ready 行、coordinator 落笔——ruling 7）；同一编辑内 findings carrier 落位——每条 P0–P3 finding 恰一 carrier（`Disposition: → WI13` 或既有 issue 指针，ruling 5 严格单一 carrier）。
+- [x] Add: WI12 accept-then-tick（coordinator 勾选 roadmap checkbox）；日志一节（prose 无完整 hash）；计划 `## Verification` pass 行（九键 RAW，审计者实跑计数）+ `## Closure` dispatch/accepted 同 id 回执（accepted 行 payload = live proof-line 值；行内禁 `findings=` 字面 token——ruling 7）。
+- [x] Proof: `plan-check` exit 0；`node tools/check-plan-receipt-format.mjs` exit 0；age-docs 三检 exit 0。
 
 Exit Criteria:
 
-- [ ] 回执 + carriers + 日志在案；全树门禁不回退；findings-without-carrier = 0。
+- [x] 回执 + carriers + 日志在案；全树门禁不回退；findings-without-carrier = 0。
 
 ## Execution
 
@@ -95,7 +95,7 @@ Exit Criteria:
 
 ## Independence Record
 
-- Plan author: dsl-wi12-planner · Plan review: <待派 reviewer> · Executor（协调者）: lead · 开放式审核者: <待派 auditor>（冷启动，排除 WI1–WI11 全部 actor + dsl-wi10-deep-auditor + dsl-wi11-* 五人）· Closure audit: <待派 closure auditor>（互异、冷启动）
+- Plan author: dsl-wi12-planner · Plan review: dsl-wi12-plan-reviewer · Executor（协调者）: lead · 开放式审核者: dsl-wi12-open-auditor（冷启动，排除 WI1–WI11 全部 actor + dsl-wi10-deep-auditor + dsl-wi11-* 五人——排除证明见报告 header）· Closure audit: dsl-wi12-closure-auditor（互异、冷启动——F-1 反转经其手推导独立证实）
 
 ## Draft Review Record
 
@@ -106,11 +106,22 @@ Exit Criteria:
 
 ## Verification
 
-- （执行时落九键 RAW pass 行 + payload 行 + NOTE，格式同 WI10 计划；本审 RAW 由 dsl-wi12-open-auditor 独立实跑。）
+- pass moon-check wi12-audit-g1 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass moon-check-all wi12-audit-g2 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass moon-fmt wi12-audit-g3 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass moon-test-all wi12-audit-g4 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass digest-consistency wi12-audit-g5 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass report-cli wi12-audit-g6 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass check-support-matrix wi12-audit-g7 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass age-docs wi12-audit-g8 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- pass plan-check wi12-audit-g9 exit=0 payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1
+- payload 7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1 base=5a59d24f03752a1e35f6085780c46febbef3010c paths=["docs/plans/nop-dsl-compat/2026-12-30-10300-wi12-dsl-compat-open-audit-plan.md","docs/audits/2026/2026-12-30-1915-wi12-dsl-compat-open-audit.md","docs/roadmaps/nop-dsl-compat-roadmap.md","docs/logs/2026/12-30.md"]
+- NOTE: 九键 RAW 由 dsl-wi12-open-auditor 独立实跑（wasm 2474/2474·wasm-gc 2413+4·js 2419/2419·native 2477+2 逐位合 WI11 基线；report-cli 再生字节恒等；check-support-matrix 232 coverage complete）——RAW 尾行见冻结报告 §1。
 
 ## Closure
 
-- （执行时落 dispatch audit + accepted 回执，同 id 配对；accepted 行禁 `findings=` 字面 token，payload = live proof-line 值——ruling 7。）
+- dispatch audit #audit-20261230-2026-12-30-10300-wi12-dsl-compat-open-audit-plan-2-4d6e08f1 to dsl-wi12-closure-auditor
+- accepted #audit-20261230-2026-12-30-10300-wi12-dsl-compat-open-audit-plan-2-4d6e08f1: closure audit pass（4 findings 交付组装全核实；F-1 反转经手推导独立证实——convert 循环保留最后命中 = oracle 两段语义，WI11 评审证伪确为误读；F-2 守卫缺口双侧证实；九门禁复跑全绿 RAW 2474/2413+4/2419/2477+2；dirty set 恰 4 payload 路径；report prose 零完整 hash；dedup 合规）payload=7780a7deba64a619fe1171f99efa0b24c968cfa6816c2e2430349762ea463bd1 ownership=whole-files
 
 ## Deferred But Adjudicated
 
