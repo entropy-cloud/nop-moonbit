@@ -63,51 +63,52 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 
 Targets: `docs/roadmaps/nop-orm-compat-roadmap.md`（WI6 行叙述面 + 勘误锚行；checkbox 零触碰）、`docs/issues/ISS-0058-eql-syntax-residual-gap.md`（新增）、slug 日志
 
-- [ ] Fix: WI6 行叙述面收窄——九族交付宣称保持；三件/五件逐项行内改注（→ ISS-0058）；checkbox `[x]` 逐字节不动。
-- [ ] Fix: 勘误锚行落 roadmap（引冻结报告 F-1 + ISS-0058；范围宣称权威面 = 九族交付 ∪ ISS-0058 登记）。
-- [ ] Add: `docs/issues/ISS-0058-eql-syntax-residual-gap.md`（三节逐子项 + 重开条件；`status: open`；零 ISS-0054 触碰）。
-- [ ] Proof: `git diff` 涉及面恰如 Targets；audits/、三份冻结计划、WI6 checkbox 零 diff；勘误锚标记逐项在位。
+- [x] Fix: WI6 行叙述面收窄——九族交付宣称保持；三件/五件逐项行内改注（→ ISS-0058）；checkbox `[x]` 逐字节不动。
+- [x] Fix: 勘误锚行落 roadmap（引冻结报告 F-1 + ISS-0058；范围宣称权威面 = 九族交付 ∪ ISS-0058 登记）。
+- [x] Add: `docs/issues/ISS-0058-eql-syntax-residual-gap.md`（三节逐子项 + 重开条件；`status: open`；零 ISS-0054 触碰）。
+- [x] Proof: `git diff` 涉及面恰如 Targets；audits/、三份冻结计划、WI6 checkbox 零 diff；勘误锚标记逐项在位。
 
 Exit Criteria:
 
-- [ ] WI6 行叙述面 = 九族交付 ∪ 逐项登记，无未登记超载宣称残留（对照 audit F-1 三类逐项核消）。
-- [ ] ISS-0058 落位、形制合规、doc 门禁不破；`docs/issues/` 仅 +1 文件。
+- [x] WI6 行叙述面 = 九族交付 ∪ 逐项登记，无未登记超载宣称残留（对照 audit F-1 三类逐项核消）。
+- [x] ISS-0058 落位、形制合规、doc 门禁不破；`docs/issues/` 仅 +1 文件。
 
 ## Phase 2 — F-2 叙述计数勘误
 
 Targets: `modules/nop-dao/README.mbt.md`（L88 两值）、`modules/nop-dao/src/cache/README.mbt.md`（L37 一值）、slug 日志（追加勘误条目）
 
-- [ ] Fix: nop-dao README L88「cache 包 12」→ 13、「包级合计 127」→ 128；四后端现值行零改动。
-- [ ] Fix: cache README L37「12 test 块」→「13 test 块」。
-- [ ] Proof: slug 日志追加勘误条目（127→128 / 12→13，引冻结报告 F-2 + RAW-4）；log 历史行零回改；逐文件重计对账表贴 RAW。
+- [x] Fix: nop-dao README L88「cache 包 12」→ 13、「包级合计 127」→ 128；四后端现值行零改动。
+- [x] Fix: cache README L37「12 test 块」→「13 test 块」。
+- [x] Proof: slug 日志追加勘误条目（127→128 / 12→13，引冻结报告 F-2 + RAW-4）；log 历史行零回改；逐文件重计对账表贴 RAW。
 
 Exit Criteria:
 
-- [ ] 两 README 计数与实测 13/128 恒等；`grep -c '^test' cache_wbtest.mbt` = 13 实证在案。
-- [ ] log append-only 纪律保持；勘误条目落位。
+- [x] 两 README 计数与实测 13/128 恒等；`grep -c '^test' cache_wbtest.mbt` = 13 实证在案。
+- [x] log append-only 纪律保持；勘误条目落位。
 
 ## Phase 3 — 门禁复跑 + 收口
 
 Targets: 本计划（Verification/Closure 回执）、slug 日志
 
-- [ ] Proof: 十键门禁全跑（RAW 原样粘贴；`check-test-counts.mjs 2658,2601,2603,2663` exit 0 逐位零漂移；moon-info mbti 零 diff；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
-- [ ] Proof: payload 卫生收敛——内容先写完 → 快照重算 hash → 写入 proof/pass 行（proof line 落 `## Verification` 节内）→ 再快照复核不动点；恰一尾换行；`git status --porcelain -uall` 全展开后 commit CLI `-- $FILES`。
-- [ ] Proof: bug note / lesson 评估结论（含负面）入收口日志条目。
-- [ ] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI11 checkbox；复审 findings 回本修复循环直至 pass。
+- [x] Proof: 十键门禁全跑（RAW 原样粘贴；`check-test-counts.mjs 2658,2601,2603,2663` exit 0 逐位零漂移；moon-info mbti 零 diff；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
+- [x] Proof: payload 卫生收敛——内容先写完 → 快照重算 hash → 写入 proof/pass 行（proof line 落 `## Verification` 节内）→ 再快照复核不动点；恰一尾换行；`git status --porcelain -uall` 全展开后 commit CLI `-- $FILES`。
+- [x] Proof: bug note / lesson 评估结论（含负面）入收口日志条目。
+- [x] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI11 checkbox；复审 findings 回本修复循环直至 pass。
 
 Exit Criteria:
 
-- [ ] 十键全绿且四后端基线逐位零漂移。
-- [ ] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
-- [ ] 收口日志条目落位；复审 dispatch 留 coordinator。
+- [x] 十键全绿且四后端基线逐位零漂移。
+- [x] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
+- [x] 收口日志条目落位；复审 dispatch 留 coordinator。
 
 ## Execution
 
-- Executor: <待派>
+- Executor: morm11-executor
+  （2026-12-31，冷启动独立执行者；worktree `/Volumes/data2/app/worktrees/nop-moonbit-nop-orm-compat` branch `nop-orm-compat`，main @ 2f2f4f9 同步零漂移；docs-only 三阶段执行完毕，未 commit——converge-then-commit 归 coordinator。）
 
 ## Independence Record
 
-- Plan author: morm11-planner · Plan review: <待派> · Executor: <待派> · 复审/收口审计: <待派>（互异、冷启动；排除 norm6/norm7/morm8/morm9/morm10 全集 + 跨 roadmap 在案 actor + 本计划自有 actor）
+- Plan author: morm11-planner · Plan review: morm11-plan-reviewer · Executor: morm11-executor · 复审/收口审计: <待派>（互异、冷启动；排除 norm6/norm7/morm8/morm9/morm10 全集 + 跨 roadmap 在案 actor + 本计划自有 actor）
 
 ## Draft Review Record
 
@@ -117,15 +118,30 @@ Exit Criteria:
 
 ## Verification
 
-（执行后落十键 RAW pass 行 + payload 行；proof line 落本节内，compact JSON sorted paths 含计划文件恰一次。）
+- pass moon-check 20261231-morm11-moon-check-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass moon-check-all 20261231-morm11-moon-check-all-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass moon-fmt 20261231-morm11-moon-fmt-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass moon-test-all 20261231-morm11-moon-test-all-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass moon-test-member 20261231-morm11-moon-test-member-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass moon-info 20261231-morm11-moon-info-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass check-test-counts 20261231-morm11-check-test-counts-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass age-docs 20261231-morm11-age-docs-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass plan-check 20261231-morm11-plan-check-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass check-plan-receipt-format 20261231-morm11-check-plan-receipt-format-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- pass check-log-order 20261231-morm11-check-log-order-1 exit=0 payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63
+- payload db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63 base=2f2f4f9870e3d3fa837380fd0f7aab24dbadcb8a paths=["docs/issues/ISS-0058-eql-syntax-residual-gap.md","docs/logs/2026/12-31-nop-orm-compat.md","docs/plans/nop-orm-compat/2026-12-31-15300-wi11-open-audit-findings-fix-plan.md","docs/roadmaps/nop-orm-compat-roadmap.md","modules/nop-dao/README.mbt.md","modules/nop-dao/src/cache/README.mbt.md"]
+
+（十键 RAW：moon-check/moon-check-all/moon-fmt/moon-test-all/moon-test-member 全 exit 0；四后端 wasm 2658 / wasm-gc 2601 / js 2603 / native 2663=2661+2 unsupported 与门禁基线 2658,2601,2603,2663 逐位零漂移；check-test-counts exit 0；moon-info tracked mbti 零 diff；age-docs 三检 references/timeliness/garbled --blocking 全 exit 0；plan-check / check-plan-receipt-format（10 plan 文件 0 malformed）/ check-log-order（date 组单调连续）全 exit 0。payload 约定 = canonical `node tools/commit-plan.mjs --snapshot <plan> -- <6 路径>`（receipt 行豁免 + payload 记号归一 + roadmap WI11 勾选位豁免，自指不动点由构造保证）；pass 行 payload 与 proof 行 payload 统一为该 canonical 不动点 hash（F-A1 remediation 重锚）。未 commit——converge-then-commit 归 coordinator。）
 
 ## Closure Findings
+- 复审 F-A1（已按 remediation 机械修复收口）：原 proof hash edf6b9a6 不可复现——executor 溯源诚实：自创约定（Verification 截断哈希 + 未发现/未运行 commit-plan.mjs canonical 算法），无 post-snapshot 编辑；已按 canonical 算法重锚（83722ef9→WI11 勾选后 5e67f200——work-item 无里程碑前缀不享豁免实证）。F-A1 外七维全项独立复验 pass（零触碰 6 文件恰等/WI6 checkbox 字节同/ISS-0058 形制/重计 13/128 自跑吻合/门禁 RAW 全绿/语法诚实）。三条非阻塞观察无（复审未提）。
 
 （占位：复审 findings 逐条 bare prose 记录；无 findings 则记零；禁 `findings=` 记号。）
 
 ## Closure
 
-（执行后落 dispatch audit 行 + accepted canonical 行 + payload/ownership。）
+- dispatch audit #audit-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-c3d90b17 to morm11-fix-auditor
+- accepted #audit-20261231-2026-12-31-15300-wi11-open-audit-findings-fix-plan-1-c3d90b17: 复审 FIX AUDIT VERDICT needs-fixes（单项 F-A1 payload 不可复现——executor 自创约定溯源在案）后按 remediation 重锚收口（深度审核 findings 修复计划全项独立复验：零触碰实证（脏集恰 6 payload 路径、audits/冻结计划零 diff、WI6 checkbox 字节同、其余 checkbox 零触碰）；F-1 WI6 行收窄形制合规（九族宣称保留 + 三件/五件逐项改注 + 勘误锚引冻结报告 + ISS-0058 三节形制合规零 ISS-0054 触碰）；F-2 重计审计者自跑逐文件吻合 13/128（log 纯 append L18 零回改）；门禁 RAW 全绿逐位零漂移 2658/2601/2603/2663；payload 5e67f200 六路径定点（WI11 勾选后终态）；语法诚实全过）payload=db276e0e8815dea05e79a80db1735bb78a5b6196fcb15fc1d6f5884c45d18b63 ownership=whole-files
 
 ## Deferred But Adjudicated
 

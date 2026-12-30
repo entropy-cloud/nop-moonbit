@@ -22,7 +22,7 @@ audit-rounds: 0
 
 ### M2 — EQL、DQL、缓存与扩展边界
 
-- [x] WI6 EQL 全语法与语义兼容（词法/语法/实体属性导航自动 LEFT JOIN、窗口/LATERAL/CROSS-RIGHT-FULL JOIN/`FROM (VALUES ...)`/INTERVAL/子查询/分析函数、SQL-92 标准函数与日期时间族、NULL 三值谓词、`ROLLUP/CUBE/GROUPING`、`FETCH FIRST`/`OFFSET..FETCH NEXT`、`NULLS FIRST/LAST`、`AT TIME ZONE`、`FOR UPDATE NOWAIT/SKIP LOCKED`、`upsert`/`returning`、DML 别名归一化、CAST/UUID/collate 拒绝、IN 列表门禁、方言能力位与死标志、AST 改写管线、可检索加密改写、`<sql>/<eql>/<query>` 执行路径） (Owner: `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`; Deliverable: EQL 兼容实现/扩展 + 全量 driver 证据; deps: nop-first-batch WI5, nop-data-service WI1, nop-parity-acceptance WI1)
+- [x] WI6 EQL 全语法与语义兼容（九查询语义族交付在案：词法/语法/实体属性导航自动 LEFT JOIN、窗口/LATERAL/CROSS-RIGHT-FULL JOIN/`FROM (VALUES ...)`/INTERVAL/子查询/分析函数、SQL-92 标准函数与日期时间族、NULL 三值谓词、ROWNUM Oracle 形、`FETCH FIRST`/`OFFSET..FETCH NEXT`、`NULLS FIRST/LAST`、IN 列表门禁、AST 改写管线、`<sql>/<eql>/<query>` 执行路径（权威口径 `modules/nop-eql/README.mbt.md`）；未实现未延期 → ISS-0058：`AT TIME ZONE`、CAST/UUID/collate 拒绝、方言能力位与死标志；延期登记 → ISS-0058（环形/WI8 零提及 carrier 注销）：`ROLLUP/CUBE/GROUPING` 族、`upsert`/`returning`、DML 别名归一化、`FOR UPDATE NOWAIT/SKIP LOCKED` 变体、可检索加密改写） (Owner: `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`; Deliverable: EQL 兼容实现/扩展 + 全量 driver 证据; deps: nop-first-batch WI5, nop-data-service WI1, nop-parity-acceptance WI1)
 - [x] WI7 DQL/QueryBean 兼容（QueryBean 模型、`sql-lib.xml` `<query>`、CrudBizModel 路径、`<sql>`/`<eql>` sql-lib 参数绑定与结果映射（实体/列投影/Map 返回）、主子表拆分/透传属性精确清单/维度推断、主查询分页优化与 count 优化、Hash Join 合并、IN 分片、NULL 保留、重复字段名错误、不支持字段属性错误、`existsByQuery` 只判主查询、`timeout`/`distinct`/`disableLogicalDelete` 边界、Filter TreeBean 操作） (Owner: `docs/moonbit-guide/05-nop-platform/query-rpc-dto.md`; Deliverable: QueryBean/DQL 兼容证据 + `nop-query` 扩展; deps: WI6, nop-data-service WI2, nop-parity-acceptance WI1)
 - [x] WI8 ORM 扩展模型与端到端竖切片兼容（`DynamicOrmEntity`、计算/component/view/domain 支持边界、自定义实体/DAO/方言扩展点；ORM 运行时读/写/事务/租户→真实或桥接 DB 的端到端可观察结果） (Owner: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`; Deliverable: ORM 扩展兼容证据 + 竖切片示例/报告; deps: WI3, WI4, WI5, nop-parity-acceptance WI1)
 - [x] WI9 ORM 缓存与失效语义兼容（实体/关联二级缓存 region 与键形态、读写穿透与命中行为、更新/删除触发的失效与事件投影、与多租户隔离及逻辑删除的交互、批量操作后的缓存一致性；宿主分布式缓存边界显式登记） (Owner: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`; Deliverable: ORM 缓存兼容实现/扩展 + 证据; deps: WI3, WI5, nop-parity-acceptance WI1)
@@ -30,7 +30,7 @@ audit-rounds: 0
 ### M3 — 审核与修复
 
 - [x] WI10 独立深度审核（ORM 运行时/EQL/DQL/缓存/扩展竖切片交付）：冷启动独立审计者复核语义保真、显式扩展偏离、无反射约束、错误谱系、后端矩阵与证据口径；报告落 `docs/audits/{year}/`，回执记入 `## Deep Audit Record`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 深度审核报告与 findings 清单; deps: WI1, WI2, WI3, WI4, WI5, WI6, WI7, WI8, WI9)
-- [ ] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
+- [x] WI11 按深度审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过；需人类裁决项转 `docs/issues/` 或显式阻塞 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI10)
 - [ ] WI12 独立开放式审核：另派冷启动独立审计者按 `docs/skills/common/open-ended-audit-prompt.md` 对抗式审查隐藏语义漂移、弱证明与边界冒充；报告落 `docs/audits/{year}/`，findings 按 carrier 规则落位 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 开放式审核报告与 findings 清单; deps: WI11)
 - [ ] WI13 按开放式审核报告自动修复：AI 逐条消费 findings 修复并复跑验证、请求复审直至通过 (Owner: `docs/age-guides/audit-execution.md`; Deliverable: 修复 diff + 验证记录 + 复审回执; deps: WI12)
 
@@ -75,3 +75,4 @@ graph LR
 
 ## Deep Audit Record
 - 2026-12-31：deep-audit morm10-wi10-deep-1 by morm10-deep-auditor findings=2: F-1 P1 roadmap WI6 行 EQL 范围超载（AT TIME ZONE/CAST/UUID/collate 拒绝/方言死标志零实现零登记 + ROLLUP 族/upsert/FOR UPDATE 四项延期环形 carrier WI6↔WI7 + 可搜索加密 WI8 零提及）→ WI11（需 roadmap-face 勘误授权）；F-2 P3 测试块计数叙述 127/12 vs 实测 128/13 → WI11；verdict findings（P0 0 / P1 1 未裁决 / P3 1）；运行时/EQL 交付面/DQL/缓存/竖切片/错误谱系/无反射/四后端矩阵全 verified；报告 docs/audits/2026/2026-12-31-orm-compat-wi10-deep-audit.md（审计者独立实跑四后端 + 上游锚 pin 抽验吻合 + 错误谱系 12/12 实读；报告冻结。）
+- 2026-12-31：erratum WI11 by morm11-executor：F-1 roadmap-face 勘误落位——WI6 行叙述面收窄为九族交付口径，三件（AT TIME ZONE / CAST-UUID-collate 拒绝 / 方言能力位与死标志）行内改注「未实现未延期 → ISS-0058」，五件（ROLLUP/CUBE/GROUPING 族 / upsert-returning / DML 别名归一化 / FOR UPDATE NOWAIT-SKIP LOCKED 变体 / 可检索加密改写）行内改注「延期登记 → ISS-0058（环形/WI8 零提及 carrier 注销）」；冻结报告 F-1（docs/audits/2026/2026-12-31-orm-compat-wi10-deep-audit.md）在案，WI6 行原宣称面注销的唯一登记面 = docs/issues/ISS-0058-eql-syntax-residual-gap.md；范围宣称权威面 = 九族交付 ∪ ISS-0058 登记。
