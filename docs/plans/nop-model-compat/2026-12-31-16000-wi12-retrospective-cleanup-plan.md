@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI12
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -112,7 +112,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-- （评审派发后由评审者实时落 dispatch/结论行，不预写；dispatch 行精确文法 `- dispatch review #id to actor`。本计划由 mwi12-planner 起草 @ main `9d4f370`，plan-id 16000 实核空位。）
+- dispatch review #review-20261231-2026-12-31-16000-wi12-retrospective-cleanup-plan-1-10277e54 to mwi12-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-16000-wi12-retrospective-cleanup-plan-1-10277e54
+  （冷启动独立复审逐项重推通过——格式/回执语法（12 键 + check-inventory 第六度排除 + 占位语法干净，双工具实跑 exit 0）、roadmap WI12 行四要素全覆盖、六项原料全部实锚（lesson 18 勘误回写、lesson 09 规则 2 折叠实证、**WI11 F-1 log 自指先例 + lessons 10/09/17 零承载确证零重复**、WI11 Deferred conditional 承继、三振简报面锚齐、Cross-Cutting/scope §3/ISS 语义锚现态）、README L21 旧 pin 与 corpus-verbatim TODO 实证合裁定、裁定 (1)–(11) 全可溯源、基线 2622/2561+4/2567/2623+4 与 WI11 closure RAW 逐位合。无 needs-changes 项；计划可翻 active 进入执行。）
 
 ## Verification
 
