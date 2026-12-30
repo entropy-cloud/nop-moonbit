@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-model-compat
 work-item: WI9
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, reconcile-model-families, check-model-hashes, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -105,7 +105,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（dispatch 行精确文法 `- dispatch review #id to actor`——裁定 6。）
+- dispatch review #review-20261231-2026-12-31-14600-wi9-deep-audit-findings-fix-plan-1-4aac5372 to mwi9-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-14600-wi9-deep-audit-findings-fix-plan-1-4aac5372
+  （冷启动独立复审逐项重推全 pass：12 verify 键一一对应、check-inventory 第四度承继、canonical 节全齐、receipt 语法全套承继；对冻结深审报告忠实（F-1/F-2→WI9、F-3 无 carrier、F-4 parity 承继、零 audits/ 触碰）。关键裁定实证：评审者实跑 grep -n 11008 = 五命中（L7/L17/L35/L46/L53），剔 L17（WI14 O-2 锚仅具名 WI1 行）后活残留恰四处——裁定 (2) 四处修复 + 勘误补充登记属实留痕。L53 pin 全长字面与 inventory pinnedCommit 逐字吻合；L54 刷新三真表述保留无自相矛盾；家族规模示例零改动有勘误锚兜底。门禁基线 2618/2561/2563/2623 与 WI17 收口 RAW 逐位一致。授权面最小恰五行叙述面，反 slack 出口 grep 可证，双工具 exit 0。pass。）
 
 ## Verification
 
