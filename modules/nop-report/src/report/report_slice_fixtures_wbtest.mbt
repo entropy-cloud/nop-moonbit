@@ -11,8 +11,8 @@
 //   same-domain A1 projection face; host channels asserted through typed
 //   fail-loud code faces.
 //
-// Upstream anchors (pin 5b0e96ca2489, replayable RAW in Nop-side gitignored
-// _tmp/wi8-probe/probe-raw.log):
+// Upstream anchors (pin 5b0e96ca2489, replayable RAW in the nop-compat-migration
+// checkout, Nop-side gitignored _tmp/wi8-probe/probe-raw.log):
 // - TableExpander.java :45-49/:51-55 parent requeue, :57 expand dispatch,
 //   :61-70 r/c/null dispatch; CellRowExpander.java :131/:209-212
 //   expandInplaceCount reuse; ExpandedTable.java :319 max-expand-rows.
