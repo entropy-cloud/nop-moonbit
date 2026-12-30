@@ -261,3 +261,94 @@ test "escape produces source text" {
 - XLib impl 模板渲染与 XGen 独立通道 = channel-gap（计划 Deferred But Adjudicated 段）；**无 case 通道不宣称兼容**。
 - 本节裁决表是执行契约不是兼容性宣称：`[V]` 行以冻结 case oracle 实测 + runner 契约向量为证据；`[U]` 行不得被下游引用为「已验证」。
 - 后续晋升触发器：ISS-0054 获批或 nop-parity-acceptance 落 XLib/XGen 可执行 case 载体（登记于计划 Deferred 段，本节仅声明）。
+
+## 12. XRun/XT/XPath 语义契约与套件缺口登记（dsl:xt 契约面 + XPath 间接覆盖，WI8）
+
+> 何时读我：要判断 `.xrun` 脚本执行、XT 树转换、XPath 子集求值某个构造「支持/显式拒绝/channel-gap/Deferred」，或要查 XRun/XT/XPath 三个面的套件缺口登记（carrier/gate/重开触发器）时。
+> 证据基线：Nop oracle 只读 @ `cc59fa9ab0`（checkout `/Volumes/data2/app/nop-entropy-wt/nop-compat-migration`）；冻结实测结论引 driver `nop-compat/suite/drivers/dsl/xlang.md` §b/§c 与 `xt.md` §a（WI4 冻结，本节不重做 Nop 探针、不重述其表）；MoonBit 实态 = `modules/nop-xpath/src/path`（XPath 子集）+ `modules/nop-xpath/src/xt`（XT 规则引擎）+ `modules/nop-xlang`（表达式求值，§10 基线不重读）；6 份冻结 case（2 份 `dsl:xlang` + 4 份 `dsl:xt`，`nop-compat/suite/cases/dsl/{xlang,xt}/`）的 case.json/expected/checks-README 全读逐条对照。dsl:xlang 装载 reject face 与求值 channel-gap 引 §10.1 不重述；`.xrun` gen 通道执行与 `not-allow-output` 拒绝引 §11.1/§11.2（D-6c）不重述。证据等级：`[V]`/`[S]`/`[U]` 同 §10。
+> XT 计数域（显式，评审 round-1 P2-1 折叠口径）：`modules/nop-xpath/src/xt` 规则表程序面 **13 指令 = 8 landed（逐项）+ Script 的 output-XPL 联动面为 Deferred 子项（Script 指令本体 landed，仅其上游 output 注入联动不落）+ 5 指令整体 deferred（逐项）**——「13」数的是上游 `xt/rules/` 的 13 具体规则类（1 抽象 AbstractSelectorRule 之外）。
+
+### 12.1 XRun 面（`.xrun` 脚本执行）四态裁决
+
+`.xrun` 装载 reject face（未知根标签/未知标签属性/合法形接受）= §10.1 表行已裁，本表不重述。本表只补 gen 通道形态与求值通道缺口：
+
+| 构造 | 裁决 | Nop 侧锚 | MoonBit 实态 |
+| --- | --- | --- | --- |
+| quarkus `nop-cli run <file.xrun>` 求值成功形态 | channel-gap（文本输出不可观测：exit 0、stdout 0 字节、`-o` 仅注入 `outputDir` 变量不落产物） | driver `xlang.md` §b 冻结实测（2026-12-30 复测，quarkus `nop-cli-2.0.0-BETA.1.jar`）`[S]` | 端侧无求值通道可对齐；`xlang.evaluate` 维持 `not-run(missing-capability)`，gate=ISS-0054 item 1 `[V]`（§10.1 表行同口径） |
+| quarkus `run` 错误形态（如未定义函数） | 仅错误码可观测（`nop.err.xlang.exec.scope-var-is-undefined`，带时间戳日志非确定性不入 expected）——不足以构成求值 case 族 | driver `xlang.md` §b 冻结 `[S]` | 不落 case；「无 active 求值 case 不宣称求值兼容」（§10.3 纪律） |
+| kernel-cli 子命令面（`gen`/`convert`/`validate`，无 run/eval） | 事实锚（求值通道缺口的根因） | driver `xlang.md` §b（`KernelMainCommand.java` 注册表 + 2026-12-30 复测）`[S]` | 无对齐面（WI9 CLI 通道面独立 work item，不吸收） |
+| `.xrun` 在 gen 通道执行 + 输出丢弃、文本输出显式拒绝 | 支持（§11 已裁） | §11.1/§11.2 D-6c 行（不重述） | gen 通道面 `[V]`（WI7 契约向量） |
+
+### 12.2 XT 面（树转换规则引擎）四态裁决
+
+「支持」基线 = `modules/nop-xpath/src/xt`（`rule.mbt` 规则表 `XTransform.entries` + `rewrite` 递归重写 + `Output` 输出盒 + 深拷贝 `clone_node`，INV-X1）；上游对齐面 = `xlang/xt/` rules/ 13 具体规则类（README.mbt.md ISS-0045 钉）。
+
+| 构造 | 裁决 | Nop 侧锚 | MoonBit 实态 |
+| --- | --- | --- | --- |
+| `xt:if`（IfRule） | 支持（程序面） | `IfRule.java`（rules/ 13 类族）`[S]` | `RIf` 条件真 → then（`rule.mbt` Rule 枚举；`xt_test.mbt` 真假两路向量）`[S]` |
+| `xt:choose`（when·otherwise） | 支持（程序面） | `ChooseRule.java` `[S]` | `RChoose` 首个真 when + otherwise（`xt_test.mbt` when·when·otherwise）`[S]` |
+| `xt:each`（EachRule） | 支持（程序面） | `EachRule.java` `[S]` | `REach` selectNodes 逐节点体规则（`xt_test.mbt`）`[S]` |
+| `xt:value`（ValueRule） | 支持（程序面） | `ValueRule.java` `[S]` | `RValue` → output.setValue（`xt_test.mbt`）`[S]` |
+| `xt:value-output`（ValueOutputRule） | 支持（程序面） | `ValueOutputRule.java` `[S]` | `RValueOutput` 同落 output.setValue 面、后写胜（`xt_test.mbt`）`[S]` |
+| `xt:copy-node`（CopyNodeRule） | 支持（程序面） | `CopyNodeRule.java` `[S]` | `RCopyNode` 选中节点深拷贝追加（`xt_test.mbt` 深拷贝隔离）`[S]` |
+| `xt:copy-body`（CopyBodyRule） | 支持（程序面） | `CopyBodyRule.java` `[S]` | `RCopyBody` children 逐个深拷贝追加（`xt_test.mbt`）`[S]` |
+| `xt:script`（ScriptRule）本体 | 支持（程序面：可选选点 + 脚本求值经 `nop-xlang::eval` 直通，值丢弃） | `ScriptRule.java` `[S]` | `RScript`（`rule.mbt`；`xt_test.mbt` Script 向量）`[S]` |
+| Script 的 output 注入 XPL 联动面 | Deferred（Script 指令本体的子项，不计独立指令） | 上游 ScriptRule output 注入面 `[S]` | `RScript` 只承载求值触发，不落 output-XPL 联动（`rule.mbt` 头注明文）`[S]` |
+| `xt:apply-mapping`（ApplyMappingRule） | Deferred（整体不落） | rules/ 13 类族之一 `[S]` | 无对应 Rule 变体（`rule.mbt` Deferred 5 明文）`[S]` |
+| `xt:apply-template`（ApplyTemplateRule） | Deferred（整体不落） | 同上 `[S]` | 同上 `[S]` |
+| 自定义标签输出（CustomTagRule） | Deferred（整体不落） | 同上 `[S]` | 同上 `[S]` |
+| `xt:gen`（GenRule） | Deferred（整体不落） | 同上 `[S]` | 同上 `[S]` |
+| `xt:composite`（CompositeRule 组合） | Deferred（条目内 `Array[Rule]` 顺序序列承载条目级组合，Composite 不单列指令） | 同上 `[S]` | `RuleEntry.rules` 序列承载（`rule.mbt` 注释）`[S]` |
+| xt.xdef 校验面对接（xt.xml 装载/校验） | Deferred（MoonBit 无 XT 文件加载器，README 兼容性节明文） | kernel-cli `xt.register-model.xml` fileType `xt.xml` → `xdsl-loader`（xt.md §a 冻结锚）`[S]` | 无 XT 文件加载器；4 份冻结 `dsl:xt` case 端侧 `not-run(missing-capability)`（xt.md §d 口径）`[V]`（Phase 3 口径守卫向量） |
+| XT 运行时求值（apply-template 实际渲染） | channel-gap（无独立确定性外部通道） | xt.md §a 冻结通道裁决 `[S]` | 程序面单测（`xt_test.mbt` 16 例）不冒充兼容证据；缺口登记见 12.6 ② |
+| 4 份冻结 `dsl:xt` case（校验面 `[OK]` 接受） | 支持（Nop 侧校验面归属；oracle 实测 `[OK]`） | xt.md §a 首批 case 裁决 + 各 case checks/README 逐项代表性审核 `[S]` | 端侧 missing-capability（无加载器），不翻转、不冒充 `[V]` |
+
+### 12.3 XPath 面（子集求值）四态裁决
+
+「支持」基线 = `modules/nop-xpath/src/path`（INV-P1 子集 AST + 链式求值器 + `matches_tag_chain` XT 模式匹配；INV-P2 子集文本解析器）。边界清单以 module README 钉定为准（本表只做四态归类，不重述其表）：
+
+| 构造族 | 裁决 | Nop 侧锚 | MoonBit 实态 |
+| --- | --- | --- | --- |
+| 步进语法：`/` 根、命名子步、`*`、`.`、`..`、`//` 级联 | 支持 | 上游 `XPathSelectorParser`（selector 族 41 文件）`[S]` | `SRoot/SCurrent/SParent/SCascade/SChild`；`path_test.mbt` 步进正例 `[S]` |
+| 谓词：`[i]`（0 起）、`[@attr]`、`[@attr='v']`、`[expr]` 文本子集 | 支持（`[expr]` 文本形仅投影子集——完整 xlang 文法 = xlang 编译器面 Deferred） | `CollectionHelper.getByIndex` 语义 + 谓词表达式面 `[S]` | `PIndex/PAttrExists/PAttrEq/PExpr`（PExpr 委托 `nop-xlang::eval`）`[S]`；投影收窄 = 偏差 D-11 |
+| 终端算子：`@attr`/`text()`/`value()`/`tag()` | 支持 | selector 族 `[S]` | `OAttr/OText/OValue/OTag` `[S]` |
+| `|` 并集 | 支持 | selector 族 `[S]` | `XPathPath`/`Selector`/`XSelector` 并集 `[S]` |
+| 轴语法 `axis::name`（ancestor/following 等）与函数库 | Deferred | 上游 parser 存在轴产生式 `[S]` | 显式 `PUnsupported` fail-loud（`parse.mbt`）`[S]` |
+| `$name` 命名算子与其余算子（html/innerXml/outerXml 等） | 显式拒绝 | 上游算子表超子集 `[S]` | 显式 `POpUnknown` fail-loud，零静默 `[S]` |
+| 语法违例（bare `=`、嵌套 `[`、空路径等） | 显式拒绝 | 上游 `XPathParser` 错误族 `[S]` | `PSyntax` fail-loud `[S]` |
+| 求值失败（空链取根/根上父步/谓词求值失败） | 显式拒绝（根上 `..` 同上游 ERR_XPATH_ROOT_NOT_ALLOW_PARENT_SELECTOR 同形 fail-loud） | `XNode` selector 族错误路径 `[S]` | `PEval` fail-loud `[S]`（`path_test.mbt` 边界负例 22 例） |
+| XPath 独立外部契约与 case | 事实：不存在（xt.md §a 裁决明文「XPath 不另立契约」，kernel-cli 无 xpath 子命令、服务端无 xpath 端点）——显式登记为既有通道覆盖、非静默遗漏 | xt.md §a 冻结裁决 `[S]` | 间接覆盖面划界与充分性裁决见 12.6 ③/④ |
+
+### 12.4 与 Nop 参考语义的已知偏差清单（D-10 起；D-1~D-9 见 §10.2/§11.4）
+
+| # | 偏差 | 依据 | 登记位置 |
+| --- | --- | --- | --- |
+| D-10 | XT 指令子集：13 指令程序面落 8（If/Choose/Each/Value/ValueOutput/CopyNode/CopyBody/Script），Script 的 output-XPL 联动面 Deferred 子项，5 指令（ApplyMapping/ApplyTemplate/CustomTag/Gen/Composite）整体 deferred；XT 文件加载器与 xt.xdef 校验面对接均 Deferred（端侧无 XT 装载能力） | `modules/nop-xpath/src/xt/rule.mbt` 落地/Deferred 注释 + README.mbt.md（ISS-0045 钉）`[S]` | 本节 12.2 |
+| D-11 | XPath 谓词文本形仅投影子集（字面量/变量/一元比较/括号）；上游谓词面为任意 xlang 表达式（更宽）；全轴与函数库 Deferred | `modules/nop-xpath/src/path/parse.mbt` `parse_expr_text` + README 边界声明 `[S]` | 本节 12.3 |
+| D-12 | XPath 错误族归一为 `PSyntax`/`PUnsupported`/`POpUnknown`/`PEval` 四分类；不复刻上游逐错误码文本（如 ERR_XPATH_ROOT_NOT_ALLOW_PARENT_SELECTOR 只保同形 fail-loud 语义） | `modules/nop-xpath/src/path/path.mbt` XPathError 定义 `[S]` | 本节 12.3 |
+
+### 12.5 通道与声明纪律（WI8）
+
+- XRun 求值成功形态、XT 运行时求值、XPath 独立外部通道 = channel-gap（12.6 登记单 + 计划 Deferred But Adjudicated 段）；**无 active case 通道不宣称兼容**。
+- 本节裁决表是执行契约不是兼容性宣称：`[V]` 行以冻结 case + runner 契约向量为证据；`[S]` 行以 module 实态 + Nop 实名源锚定；`[U]` 行不得被下游引用为「已验证」。
+- 本计划零矩阵翻转：已翻转的 6 条 caseOverrides（WI6 2 + WI7 4）不动；4 份 `dsl:xt` case 维持 `not-run(missing-capability)`，端侧词汇无一处虚翻。
+
+### 12.6 套件缺口登记单（正式交付物）
+
+| # | 缺口 | 冻结证据锚 | 影响（无 active case 的能力面） | carrier | gate / 重开触发器 |
+| --- | --- | --- | --- | --- | --- |
+| ① | XRun 求值成功形态外部通道不可观测（exit 0/stdout 0 字节/`-o` 不落产物——求值结果无确定性外部产物） | driver `xlang.md` §b 冻结实测 + 12.1 表行 | `xlang.evaluate` 求值语义（表达式/脚本成功值、确定性序列化） | nop-parity-acceptance WI4（roadmap 行明文「xlang 求值、`.xrun` 可观测输出」需求单） | gate=ISS-0054 item 1（人类批准未获）；重开：ISS-0054 获批或 parity WI4 落求值通道 case |
+| ② | XT 覆盖广度：import 依赖族批次（import-a/import-conflict/import-noprefix-conflict 等同批多文件形态）+ XT 运行时求值/apply-template 渲染通道 | xt.md §a 冻结通道裁决 + xt case checks/README 逐项代表性审核与未采纳语料登记节 | import 语义、template-not-found/circular reject 形态、apply-template 实际渲染产物 | nop-parity-acceptance WI4（XT 需求单实名）/WI6（第三批扩容通道） | 无独立人类批准 gate（扩容走 parity carrier）；重开：parity 落 XT 运行时/import case 载体 |
+| ③ | XPath 无独立外部契约（kernel-cli 无 xpath 子命令、服务端无 xpath 端点——xt.md §a 明文裁决，既有通道覆盖非静默遗漏） | xt.md §a 冻结裁决 + 12.3 表行 | XPath 子集求值语义（步进/谓词/终端算子/并集）无直接钉住通道 | nop-parity-acceptance WI4（roadmap 行明文「XT/XPath」需求单）/WI6 | 若判定需独立通道则 ISS-0054 同类人类批准 gate；重开：parity 需求单扩容落地 |
+| ④ | XPath 间接覆盖不足：`xpl.render` 产物字节对 XPath 子集求值语义的实际钉住范围 ≈ 空（详见 12.7 划界） | 12.7 划界裁决 + 冻结 4 份 `dsl:xpl` case 全读（无 XPath 构造进入模板/产物） | XPath path/谓词/终端算子语义在套件内零字节钉住 | nop-parity-acceptance WI4/WI6（并入 ③ 同一需求单措辞，不另立通道） | 同 ③；重开：parity 需求单为 XPath 落可观测 case 或判定维持间接覆盖口径并复核 12.7 划界 |
+
+**固定声明**：无 active case 通道不宣称兼容；不以内部单测冒充兼容证据；Nop side read-only。
+
+三方对账（本表 / parity WI4·WI6 roadmap 行 / `coverage_matrix_data.mbt` carrier 表）：zero-case carrier 表登记集为空（v1.1.0/232 每 driver 契约 ≥1 active case，dsl:xt 4 case 在册）——本登记单登记的是**覆盖广度/通道缺口**，不是 zero-case 缺口，与 carrier 表「gap 集空 + dsl 需求单由 parity WI4 承载」注释一致，无漂移（WI8 执行复核，ruling 9）。
+
+### 12.7 XPath「既有通道覆盖」充分性裁决（12.6 ④ 的划界依据）
+
+- `xpl.render` 产物字节实际钉住的语义面：`${...}` 插值经 xlang 表达式求值收敛（冻结 case：`b='${2+3}'` → `b="5"`、数组字面量、c:for 循环）——这是 **xlang 表达式语义**，不是 XPath path/谓词/终端算子语义。
+- XPath 构造进入 xpl 产物的路径检查：4 份冻结 `dsl:xpl` case 的模板与产物全读——无任何 XPath 步进/谓词/终端算子构造；xpl 内置标签子集（§10.1/§11.2 已钉 11 标签）不以 XPath 为求值通道。
+- 间接链「xpl.render → XT 运行时 → XPath」中 XT 运行时求值本身即 channel-gap（12.6 ②），链条断在第一环。
+- **裁决**：`xpl.render` 间接覆盖对 XPath 子集求值语义的钉住范围 ≈ 空（仅共享的 xlang 表达式求值子面经由 PExpr 委托间接受益，非 XPath 语义本身）——**不足以背书子集求值语义**，登记为 12.6 ④，并入 WI4/WI6 需求单措辞；不落 case、不新建通道（本计划零行为扩展）。

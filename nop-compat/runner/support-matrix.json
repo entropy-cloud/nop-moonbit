@@ -12,7 +12,7 @@
         "dsl": {
           "status": "not-run",
           "reason": "missing-capability",
-          "note": "WI7: xpl render gen-channel face landed (nop-compat/runner dsl:xpl xpl.render adapter over the modules/nop-xpl gen channel; the 4 frozen xpl render cases flip to executable via machine-derived caseOverrides); xdef/xdsl/xmeta model loaders still missing; xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face unchanged"
+          "note": "WI8: dsl:xt 4 validate cases stay not-run(missing-capability) (no MoonBit XT file loader; xt.xdef validation-face integration = deferred, owner doc §12.2); xpath has no independent external contract (xt.md §a adjudication: not a separate contract, indirect coverage via xpl.render — indirect pinning scope adjudicated insufficient, owner doc §12.7, gap registered carrier=parity WI4/WI6); xlang.evaluate evaluation channel stays missing-capability (gate=ISS-0054, human approval pending, driver §d); WI6 xlang.validate reject face + WI7 xpl render gen channel unchanged (6 machine-derived caseOverrides)"
         },
         "graphql": {
           "status": "not-run",
