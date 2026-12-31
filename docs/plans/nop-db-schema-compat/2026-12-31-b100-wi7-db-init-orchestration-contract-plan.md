@@ -59,7 +59,7 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 
 ## Phase 1 — 初始化/编排证据链 + 全树验证
 
-Targets: `modules/nop-dbtool/src/init/**`（OQ2 评审闭裁落位；备选 src/migration 扩展）、owner doc、相应 README/INV、本计划
+Targets: `modules/nop-dbtool/src/init/**`（OQ2 已闭裁：新包 src/init；src/migration 零触碰）、owner doc、相应 README/INV、本计划
 
 - [ ] Add: 键接线——五键 TypedConfigVar 向量 + 严格 "true" 判定 + nop-boot 同源一致断言（OQ3）+ 拒绝形 + 测试族。
 - [ ] Add: owner 仲裁证据形——三开关×显式 owner 全组合错误形向量 + 参数有序断言 + <unset> 词面 + 测试族。
