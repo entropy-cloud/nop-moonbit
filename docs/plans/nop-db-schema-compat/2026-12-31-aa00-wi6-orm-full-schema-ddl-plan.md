@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-db-schema-compat
 work-item: WI6
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, orm-closure, digest-consistency, age-docs, plan-check]
@@ -47,8 +47,8 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 | `moon-check-all` | `export PATH="$HOME/.moon/bin:$PATH" && moon check --deny-warn --target all` |
 | `moon-fmt` | `export PATH="$HOME/.moon/bin:$PATH" && moon fmt --check` |
 | `moon-test-all` | `export PATH="$HOME/.moon/bin:$PATH" && moon test --target all` |
-| `moon-test-member` | `cd modules/<落位包 module> && export PATH="$HOME/.moon/bin:$PATH" && moon test --target all`（OQ1 落位后钉定） |
-| `moon-info` | `cd modules/<落位包 module> && export PATH="$HOME/.moon/bin:$PATH" && moon info && cd - && git diff --exit-code -- '*.mbti'` |
+| `moon-test-member` | `cd modules/nop-dbtool && export PATH="$HOME/.moon/bin:$PATH" && moon test --target all`（OQ1 落位后钉定） |
+| `moon-info` | `cd modules/nop-dbtool && export PATH="$HOME/.moon/bin:$PATH" && moon info && cd - && git diff --exit-code -- '*.mbti'` |
 | `orm-closure` | `node nop-compat/tools/check-orm-closure.mjs` |
 | `digest-consistency` | `node nop-compat/tools/check-digest-consistency.mjs` |
 | `age-docs` | `node tools/check-doc-references.mjs && node tools/check-doc-timeliness.mjs && node tools/check-docs-garbled.mjs --blocking` |
@@ -92,7 +92,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写；dispatch 行精确文法 `- dispatch review #id to actor`；评审须闭裁钉定：OQ1 落位包、OQ2 生成纪律、抽样锚宽确认、OQ5 member 键钉定。）
+- dispatch review #review-20261231-2026-12-31-aa00-wi6-orm-full-schema-ddl-plan-1-cc70fc00 to ndb6-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-aa00-wi6-orm-full-schema-ddl-plan-1-cc70fc00
+  （冷启动独立复审通过：10 verify 键全被识别为独立 domain（orm-closure/digest-consistency 一等键实跑识别）；§3.1 三层骨架逐层映射 + no-sampling 硬令承接；证据抽查亲验（check-orm-closure L61 EXPECTED_ORM_COUNT=162 偏差 fail-closed、matrix.mbt L50 MATRIX_NOT_RUN 词面、WI2 ddl mbti 面齐、上游 oracle 文件存在且 checkout HEAD=cc59fa9a 一致、WI5 基线 2381,2324,2326,2386 亲见、plan-id aa00 空闲）。**闭裁钉定值**：OQ1 证据形落 modules/nop-dbtool/src/contract（nop-dbtool 已依赖 nop-orm-model 亲验，反向依赖否决；not-run 词面同源引用 byte-identity）；OQ2 生成式单载体再生（--emit-mbt 形自固定 pin inventory，禁手写转写；脚本执行期落 _tmp、路径+sha256 记入 Verification prose，输出向量入库，再生产物逐位一致为断言面）；OQ3 声明面投影 + 每方言实名逐位锚足够（全量逐位文本比对延后 parity live）；OQ5 moon-test-member/moon-info 键目标 = modules/nop-dbtool。可翻 active 派发 executor。）
 
 ## Verification
 
