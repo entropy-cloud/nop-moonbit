@@ -85,4 +85,4 @@ cd modules/nop-dao && moon test --target all    # 成员级四后端
 
 ### 测试入口增量
 
-`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块。WI9 增量：`cache` 包 13 test 块（五契约族 + 边界登记 + 版本化值兼容解包）+ slice C11/C12 两块（占位消费 + 租户隔离切片），WI13 增量（shard 2 + txn 2 + logical_delete 4 = 8 块）后包级合计 135 test 块，四后端绿（全树现值以 WI13 门禁实测为准）。
+`dynamic` + `ext` + `slice` 三包 test 块增量：dynamic 8（列存取/边界表/compute/component/view/domain/session 接线/响亮投影）+ ext 3（实体/DAO/方言扩展点）+ slice 10（case 表 C1~C10 逐字断言）= 21 块。WI9 增量：`cache` 包 13 test 块（五契约族 + 边界登记 + 版本化值兼容解包）+ slice C11/C12 两块（占位消费 + 租户隔离切片），WI13 增量（shard 毛增 3/净计 +1——删旧钉 1 + 增 2、txn 2、logical_delete 4 = 净计 +7 块）后包级合计 135 test 块，四后端绿（全树现值以 WI13 门禁实测为准）。

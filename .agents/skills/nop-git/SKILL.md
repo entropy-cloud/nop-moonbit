@@ -33,6 +33,7 @@ description: Daily git discipline for this repository. Use for all git operation
 - **A run that selected zero tests is a failure**, not a pass — check the reported run count is > 0.
 - **Never kill a suite you intend to cite.** A killed run's result is worthless and must be discarded, not explained away.
 - A stale build cache can fake a failure: reproduce in isolation before declaring a defect.
+- **Dirty worktrees with uncommitted deliverables are not reset material.** Auditors and reviewers re-running gates in a worktree that holds uncommitted plan deliverables must never run working-tree-destructive git commands (`git checkout -- .`, `git reset --hard`, `git clean`) — these silently destroy whole-plan delivery states that have no committed copy. Before any gate re-run in a dirty worktree, snapshot `git status --porcelain -uall` so the pre-run working-tree state is reconstructible; if a destructive command has already fired, stop and treat recovery as an incident (restore from captured diffs, then prove restoration byte-identical via the plan payload fixed point double-run — see lesson 10), never by re-deriving content from memory.
 - Record the command and its real totals in the plan's `## Verification`; the commit body's `Verification:` line cites the same run.
 
 ## Rebase & History
