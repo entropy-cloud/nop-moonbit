@@ -290,7 +290,14 @@ test "竖切片 C10 逻辑删除 flag 过滤 + 动态实体同一 session 面 Sa
   let conds : Array[String] = ["id = 7"]
   assert_eq(@ldel.delete_flag_filter(m, false, conds), true)
   assert_eq(conds[1], "deleted = 0")
-  let plan = @ldel.compile_sql(m, ["id = 7"], false)
+  // WI13 compile_sql 面扩形：切片组合位租户关（零注入，行为与既有逐字同）
+  let plan = @ldel.compile_sql(
+    m,
+    ["id = 7"],
+    false,
+    true,
+    @tenant.MockTenantProvider::new(None),
+  )
   assert_eq(plan.text, "SELECT * FROM t_user WHERE id = 7 AND deleted = 0")
   // 动态实体经同一 session 面（DynamicOrmEntity → SessionEntity → SaveOp）
   let ent = @dynamic.DynamicOrmEntity::new(slice_model())

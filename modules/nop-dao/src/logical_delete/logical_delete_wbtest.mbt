@@ -151,15 +151,69 @@ test "wi5 delete_flag_filter L838-839/L495 查询自动补 flag 过滤" {
 ///|
 test "wi5 compile_sql disableLogicalDelete 位随计划承载" {
   let m = del_model()
-  let enabled = compile_sql(m, ["id = :id"], false)
+  let p = @tenant.MockTenantProvider::new(Some("42"))
+  let enabled = compile_sql(m, ["id = :id"], false, true, p)
   assert_eq(
     enabled.text,
     "SELECT * FROM t_order WHERE id = :id AND deleted = 0",
   )
   assert_eq(enabled.disable_logical_delete, false)
-  let disabled = compile_sql(m, ["id = :id"], true)
+  let disabled = compile_sql(m, ["id = :id"], true, true, p)
   assert_eq(disabled.text, "SELECT * FROM t_order WHERE id = :id")
   assert_eq(disabled.disable_logical_delete, true)
+}
+
+///|
+test "wi13 OA-1 compile_sql 租户 eq 注入可观察（TENANT_PARAM 槽）" {
+  // 模型 tenant_prop 活位 + 上下文有租户 → 注入 `table.column = :tenant`
+  // （上游 GenSqlHelper L485-492 tenant eq 位 + EqlTransformVisitor
+  // L454-470 collectDefaultEntityFilter isUseTenant 位实名锚）
+  let m = { ..del_model(), tenant_prop: "tenant_id", }
+  let p = @tenant.MockTenantProvider::new(Some("42"))
+  let plan = compile_sql(m, ["id = :id"], false, false, p)
+  assert_eq(
+    plan.text,
+    "SELECT * FROM t_order WHERE id = :id AND t_order.tenant_id = :tenant AND deleted = 0",
+  )
+  // 参数槽承载（参数名 TENANT_PARAM + 生效租户值；值不经常量插值进文本）
+  assert_eq(plan.tenant_param, Some(("tenant", "42")))
+}
+
+///|
+test "wi13 OA-1 compile_sql 租户 disable 位透传（零注入）" {
+  let m = { ..del_model(), tenant_prop: "tenant_id", }
+  // orm_disableTenantFilter 跳过位（tenant_disable）→ 零注入、参数槽 None
+  let p = @tenant.MockTenantProvider::new(Some("42"))
+  let plan = compile_sql(m, ["id = :id"], false, true, p)
+  assert_eq(plan.text, "SELECT * FROM t_order WHERE id = :id AND deleted = 0")
+  assert_eq(plan.tenant_param is None, true)
+}
+
+///|
+test "wi13 OA-1 compile_sql 非租户模型零注入" {
+  // 模型未声明 tenant_prop → 零注入（tenant_filter 模型位）
+  let m = del_model()
+  let p = @tenant.MockTenantProvider::new(Some("42"))
+  let plan = compile_sql(m, [], false, false, p)
+  assert_eq(plan.text, "SELECT * FROM t_order WHERE deleted = 0")
+  assert_eq(plan.tenant_param is None, true)
+}
+
+///|
+test "wi13 OA-1 compile_sql 上下文无租户 fail-closed（tenant_filter 门禁）" {
+  let m = { ..del_model(), tenant_prop: "tenant_id", }
+  let p = @tenant.MockTenantProvider::new(None)
+  let mut hit = false
+  try compile_sql(m, [], false, false, p) catch {
+    @tenant.TenantError::ETenantMissingInContext(name) => {
+      assert_eq(name, "Order")
+      hit = true
+    }
+    _ => fail("unexpected error")
+  } noraise {
+    _ => fail("missing tenant context must fail closed")
+  }
+  assert_eq(hit, true)
 }
 
 ///|

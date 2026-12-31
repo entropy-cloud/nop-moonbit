@@ -15,7 +15,12 @@
 ///   NOT_ALLOW_CHANGE_TENANT（`tenant_guard_set`，OrmErrors L390）。
 /// - `nop-persistence/nop-orm/.../sql/GenSqlHelper.java` L101-105（SQL 侧
 ///   tenant 列 eq 过滤）/L485-487（插入列）+ `nop-orm-eql/.../param/
-///   TenantParamBuilder.java`（EQL 参数面；编译期注入归 WI6/WI7，Non-Goal (f)）
+///   TenantParamBuilder.java`（EQL 参数面；**勘误（WI13 OA-1）**：旧表述
+///   「编译期注入归 WI6/WI7，Non-Goal (f)」路由目标不存在——编译期默认过滤
+///   本体 = 上游 nop-orm-eql 模型感知编译层
+///   `EqlTransformVisitor.collectDefaultEntityFilter()`，port 对应 =
+///   nop-dao compile_sql 编译缝（已交付租户 eq 注入）；一般 EQL AST 注入
+///   残余面归 ISS-0059）
 ///   —— 本面 `tenant_filter`/`apply_tenant_filter` 为 SQL 条件投影，
 ///   filter 注入可观察。
 /// - `nop-persistence/nop-dao/.../DaoConstants.java` L17：
@@ -40,7 +45,8 @@
 pub const DEFAULT_TENANT_ID : String = "0"
 
 ///|
-/// TenantParamBuilder 参数名位（EQL 参数面投影；编译期注入归 WI6/WI7）
+/// TenantParamBuilder 参数名位（EQL 参数面投影；编译缝注入已由
+/// compile_sql 承载——WI13 OA-1，残余一般 AST 注入面归 ISS-0059）
 pub const TENANT_PARAM : String = "tenant"
 
 ///|

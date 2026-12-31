@@ -16,8 +16,11 @@
 // - `delete_flag_filter`（EntityPersisterImpl L838-839 + GenSqlHelper
 //   L495）：查询自动补 `flag = 0` 过滤，注入与否可观察。
 // - `compile_sql`（IOrmSessionFactory.compileSql disableLogicalDelete 形）：
-//   disable 位随计划承载并驱动过滤注入；EQL 编译期默认过滤本体
-//   （EqlTransformVisitor.collectDefaultEntityFilter）归 WI6/WI7。
+//   disable 位随计划承载并驱动过滤注入；租户 eq 注入（TENANT_PARAM 参数槽，
+//   WI13 OA-1 编译缝最小交付）——勘误：旧表述「编译期默认过滤本体
+//   （EqlTransformVisitor.collectDefaultEntityFilter）归 WI6/WI7」路由目标
+//   不存在，上游本体在 nop-orm-eql 模型感知编译层，port 对应 = 本包
+//   compile_sql 缝；一般 EQL AST 注入残余面归 ISS-0059。
 // - `DeleteVersionGenerator` 注入 trait = `env.newDeleteVersion()` 闭包面
 //   （闭裁决 (e)）；`CrudBizModel.findLogicalDeleted()` = service 层
 //   Non-Goal。

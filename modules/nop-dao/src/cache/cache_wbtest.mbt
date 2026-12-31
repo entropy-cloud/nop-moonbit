@@ -433,6 +433,11 @@ test "batch_and_query_level_aggregate_invalidation" {
 
 ///|
 /// 边界登记表（裁定 11）：宿主分布式缓存边界显式登记行——声明不实现
+/// OA-6 独立期望断言（WI13）：登记声明之外加行为面反向探针——墓碑移除后
+/// 键真实不可命中（cached_props None + fence 世代推进），与登记行声明的
+/// 「移除位 = 世代推进 + 墓碑投影」互相印证（非自证：探针走缓存行为面而非
+/// 复读登记表）。落选路径披露注记：独立字面断言路径（对 face 声明文本做
+/// verbatim 子串断言）被放弃——其仍复读同源字符串，自证性与原测试同构。
 test "host_boundary_registry_declared_not_implemented" {
   let rows = host_boundary_registry()
   assert_eq(rows.length(), 4)
@@ -446,6 +451,37 @@ test "host_boundary_registry_declared_not_implemented" {
     }
   }
   assert_eq(has_broadcast, true)
+  // 独立期望断言（反向探针）：真实移除位行为与登记声明互证
+  let store = GlobalCacheStore::new()
+  GlobalCacheStore::enable(store)
+  let enabled : EntityCacheModelBits = {
+    entity_name: "Order",
+    use_global_cache: true,
+  }
+  match GlobalCacheStore::region_for(store, enabled) {
+    Some(r) => {
+      CacheRegion::write_through(
+        r,
+        "9",
+        props_of([("name", @vae.Value::VStr("v"))]),
+      )
+      assert_eq(CacheRegion::cached_props(r, "9") is Some(_), true)
+      // 墓碑移除：键真实不可命中（零 remove 面契约下的移除投影）
+      CacheRegion::evict(r, "9")
+      assert_eq(CacheRegion::cached_props(r, "9") is None, true)
+      // 墓碑后再写穿透可恢复（世代推进不阻塞新值）
+      CacheRegion::write_through(
+        r,
+        "9",
+        props_of([("name", @vae.Value::VStr("v2"))]),
+      )
+      match CacheRegion::cached_props(r, "9") {
+        Some(m) => assert_eq(m.get("name"), Some(@vae.Value::VStr("v2")))
+        None => fail("tombstone must not block fresh write-through")
+      }
+    }
+    None => fail("region expected after explicit enable")
+  }
 }
 
 ///|

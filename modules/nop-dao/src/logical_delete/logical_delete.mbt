@@ -26,8 +26,15 @@
 ///   （`DISABLE_LOGICAL_DELETE_PROP`/`entity_disable_logical_delete`）。
 /// - `IOrmSessionFactory.compileSql(..., disableLogicalDelete, ...)`：
 ///   编译期默认过滤入口投影 = `compile_sql`（disable 位随计划承载，注入
-///   与否可观察）；`EqlTransformVisitor.collectDefaultEntityFilter()` 归
-///   WI6/WI7 载体（Non-Goal (f)）。
+///   与否可观察）。**勘误（WI13 OA-1）**：旧表述「`EqlTransformVisitor
+///   .collectDefaultEntityFilter()` 归 WI6/WI7 载体（Non-Goal (f)）」路由
+///   目标不存在（audit 实证）——上游编译期默认过滤本体在 nop-orm-eql 模型
+///   感知编译层 `EqlTransformVisitor.collectDefaultEntityFilter()`（checkout
+///   实 HEAD `c8bee6e4…` L454-470：逻辑删除过滤 + 租户 eq + 固定 filter 注入；
+///   L517-520 join 主表 where 注入位）；port 对应面 = 本包 `compile_sql`
+///   编译缝（WI13 最小交付：租户 eq + flag 过滤注入）。一般 EQL AST 注入
+///   （join/子查询 where 形）+ `ShardMarkerInjector` 表标记改写 + fanout
+///   归并引擎资格面 → ISS-0059 登记。
 /// - `CrudBizModel.findLogicalDeleted()`：service 层复用形，Non-Goal (f)。
 ///
 /// 实体状态交互（闭裁决 (c)，对齐 WI2 已交付状态机）：session
@@ -172,10 +179,21 @@ pub fn delete_flag_filter(
 
 ///|
 /// `compileSql(..., disableLogicalDelete, ...)` 计划投影：disable 位随计划
-/// 承载并驱动 flag 过滤注入（EQL 编译期默认过滤本体归 WI6/WI7，Non-Goal (f)）。
+/// 承载并驱动 flag 过滤注入；租户 eq 注入（WI13 OA-1 编译缝最小交付）：模型
+/// `tenant_prop` 活位且 `tenant_disable` 未置 → 经 `tenant_filter`
+/// `TENANT_PARAM` 参数名槽注入（`table.column = :tenant`，参数值随计划
+/// `tenant_param` 槽承载——诚实披露：条件文本为参数槽引用形，租户值不经
+/// 常量插值进 SQL 文本；同包既有 `flag = 0` 过滤为常量插值形，INV-S6 并存
+/// 口径，扩展注入面须走参数通道——ISS-0059 重开条件已载）；上下文无租户
+/// fail-closed 与 `orm_disableTenantFilter` 跳过位随 `tenant_filter` 承载
+/// （上游 GenSqlHelper L485-492 tenant eq 注入位）。注入序 = 上游
+/// addFixedFilter 序（tenant 先于 logicalDelete）。
 pub(all) struct CompiledSql {
   text : String
   disable_logical_delete : Bool
+  /// 租户参数槽（param_name = `TENANT_PARAM`，param_value = 生效租户）；
+  /// 零注入 = None
+  tenant_param : (String, String)?
 }
 
 ///|
@@ -183,15 +201,25 @@ pub fn compile_sql(
   model : @mdl.OrmEntityModel,
   base_where : Array[String],
   disable : Bool,
-) -> CompiledSql {
+  tenant_disable : Bool,
+  provider : &@tenant.TenantProvider,
+) -> CompiledSql raise Error {
   let conds : Array[String] = []
   for c in base_where {
     conds.push(c)
+  }
+  let tenant_param : (String, String)? = match
+    @tenant.tenant_filter(model, provider, tenant_disable) {
+    Some(f) => {
+      conds.push(@tenant.TenantFilter::sql(f))
+      Some((f.param_name, f.param_value))
+    }
+    None => None
   }
   ignore(delete_flag_filter(model, disable, conds))
   let mut text = "SELECT * FROM \{model.table_name}"
   if conds.length() > 0 {
     text = "\{text} WHERE \{conds.join(" AND ")}"
   }
-  { text, disable_logical_delete: disable, }
+  { text, disable_logical_delete: disable, tenant_param, }
 }

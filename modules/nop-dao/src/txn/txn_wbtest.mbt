@@ -439,32 +439,114 @@ test "INV-SS2 close 后重新 open" {
 }
 
 ///|
-/// INV-RW1：PRIMARY/UNSET hint 恒写库 fail-safe（L109-110）
-test "INV-RW1 PRIMARY/UNSET → 写库 fail-safe" {
-  let lb = MockLoadBalancer::new("replica-1")
+/// INV-RW1：PRIMARY/UNSET hint 恒写库（L109-110 fail-safe 面：显式强制主库/
+/// 写语句/语义未知）
+test "INV-RW1 PRIMARY/UNSET → 写库" {
+  let lb = MockLoadBalancer::new(["replica-1"])
   let r = ReadWriteRouter::new(lb)
   assert_eq(r.route(Primary), "write")
   assert_eq(r.route(Unset), "write")
 }
 
 ///|
-/// INV-RW1/RW3：读 hint → 注入负载均衡器选副本
+/// INV-RW1/RW3：读 hint → available 副本集上负载均衡 pick（冷却副本跳过，
+/// 永不落写库——WI13 OA-3 重钉）
 test "INV-RW3 ReadOnly hint 经负载均衡器选副本" {
-  let lb = MockLoadBalancer::new("replica-1")
+  let lb = MockLoadBalancer::new(["replica-1"])
   let r = ReadWriteRouter::new(lb)
+  ReadWriteRouter::register_replica(r, "replica-1")
   assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-1")
 }
 
 ///|
-/// INV-RW2：副本失败 → 冷却 → 读请求回落写库；半开探测成功 → 恢复副本路由
-test "INV-RW2 冷却回落写库 + 半开恢复" {
-  let lb = MockLoadBalancer::new("replica-1")
+/// INV-RW2（WI13 OA-3 重钉，上游 ReplicaChannel 逐谓词）：per-replica 冷却
+/// 状态机——失败达阈值 → 冷却；冷却副本跳过（不落写库）取下一可用副本；
+/// 时间半开（期满可探测）→ 探测成功恢复；半开探测失败立即重新冷却
+test "INV-RW2 per-replica 冷却/阈值/时间半开/全冷却显式失败" {
+  let lb = MockLoadBalancer::new(["replica-1", "replica-2"])
   let r = ReadWriteRouter::new(lb)
+  ReadWriteRouter::register_replica(r, "replica-1")
+  ReadWriteRouter::register_replica(r, "replica-2")
   assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-1")
-  r.report_failure("ch-a")
-  assert_eq(r.route(ReadOnlyChannel("ch-a")), "write")
-  // 其它通道不受该副本冷却影响
-  assert_eq(r.route(ReadOnlyChannel("ch-b")), "replica-1")
-  r.report_success("ch-a")
+  // 阈值下失败仅累积计数，不冷却（recordFailure threshold 位）
+  ReadWriteRouter::set_threshold(r, 2)
+  ReadWriteRouter::set_cooldown_nanos(r, 100L)
+  let mut t : Int64 = 0L
+  ReadWriteRouter::set_clock(r, fn() { t })
+  ReadWriteRouter::report_failure(r, "replica-1")
   assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-1")
+  // 达阈值 → replica-1 冷却；读路由跳过它取 replica-2（永不落写库）
+  ReadWriteRouter::report_failure(r, "replica-1")
+  assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-2")
+  // replica-2 也达阈值 → 全冷却显式失败（错误码字面，零写库回落）
+  ReadWriteRouter::report_failure(r, "replica-2")
+  ReadWriteRouter::report_failure(r, "replica-2")
+  let mut hit = false
+  try r.route(ReadOnlyChannel("ch-a")) catch {
+    TxError::ETxNoReplicaAvailable(msg) => {
+      assert_eq(msg.contains("ERR_ORM_NO_REPLICA_AVAILABLE"), true)
+      hit = true
+    }
+    _ => fail("unexpected error")
+  } noraise {
+    _ => fail("all-cooled must raise, not fall back to write")
+  }
+  assert_eq(hit, true)
+  // 时间半开：冷却期满后副本可探测（isHalfOpen now >= cooldown_until）
+  t = 100L
+  assert_eq(r.is_half_open("replica-1", t), true)
+  assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-1")
+  // 半开探测失败 → 立即重新冷却（recordFailure 半开分支：不累积计数）
+  ReadWriteRouter::report_failure(r, "replica-1")
+  assert_eq(r.is_cooling("replica-1", t), true)
+  assert_eq(r.is_half_open("replica-1", t), false)
+  // replica-2 亦期满探测态可选（路由恢复非写库面）
+  assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-2")
+  // 半开探测成功 → recordSuccess 计数清零 + 冷却撤除（replica-2 演示）
+  ReadWriteRouter::report_success(r, "replica-2")
+  assert_eq(r.is_half_open("replica-2", t), false)
+  // 期满后再探：replica-1 再次半开可探测
+  t = 200L
+  assert_eq(r.is_half_open("replica-1", t), true)
+  assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-1")
+  ReadWriteRouter::report_success(r, "replica-1")
+  assert_eq(r.is_half_open("replica-1", t), false)
+  assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-1")
+}
+
+///|
+/// INV-RW2 谓词①：per-replica 冷却互不影响（副本名键控，非全局单槽——
+/// WI13 OA-3 单冷却槽漂移修正）
+test "INV-RW2 冷却按副本键控互不影响" {
+  let lb = MockLoadBalancer::new(["replica-1", "replica-2"])
+  let r = ReadWriteRouter::new(lb)
+  ReadWriteRouter::register_replica(r, "replica-1")
+  ReadWriteRouter::register_replica(r, "replica-2")
+  ReadWriteRouter::set_threshold(r, 1)
+  ReadWriteRouter::set_cooldown_nanos(r, 50L)
+  ReadWriteRouter::set_clock(r, fn() { 0L })
+  ReadWriteRouter::report_failure(r, "replica-1")
+  assert_eq(r.is_cooling("replica-1", 0L), true)
+  assert_eq(r.is_cooling("replica-2", 0L), false)
+  assert_eq(r.route(ReadOnlyChannel("ch-a")), "replica-2")
+  assert_eq(r.route(ReadOnlyChannel("ch-b")), "replica-2")
+}
+
+///|
+/// INV-RW2 谓词⑤：副本池空 = 显式失败（上游 noReplicaAvailable「read pool
+/// is empty」摘要位），零静默写库回落
+test "INV-RW3 空副本池显式失败" {
+  let lb = MockLoadBalancer::new([])
+  let r = ReadWriteRouter::new(lb)
+  let mut hit = false
+  try r.route(ReadOnlyChannel("ch-a")) catch {
+    TxError::ETxNoReplicaAvailable(msg) => {
+      assert_eq(msg.contains("read pool is empty"), true)
+      hit = true
+    }
+    _ => fail("unexpected error")
+  } noraise {
+    _ => fail("empty pool must raise")
+  }
+  assert_eq(hit, true)
 }

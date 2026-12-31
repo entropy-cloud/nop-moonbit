@@ -358,7 +358,17 @@ pub fn slice_delete_flag_plan(
   disable : Bool,
   conds : Array[String],
 ) -> @ldel.CompiledSql {
-  @ldel.compile_sql(model, conds, disable)
+  // WI13 compile_sql 面扩形（租户 eq 注入缝）：切片组合位租户关（与既有
+  // 行为零差异；租户注入切片位归 slice 租户既有 apply_tenant_filter 面）
+  @ldel.compile_sql(
+    model,
+    conds,
+    disable,
+    true,
+    @tenant.MockTenantProvider::new(None),
+  ) catch {
+    _ => { text: "", disable_logical_delete: disable, tenant_param: None, }
+  }
 }
 
 ///|

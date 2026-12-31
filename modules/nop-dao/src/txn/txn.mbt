@@ -85,6 +85,9 @@ pub suberror TxError {
   ETxNoActiveTransaction
   /// NEVER 有活跃事务
   ETxProhibited
+  /// 全副本不可用（读写分离读 hint；WI13 OA-3 全冷却投影——错误码主码
+  /// `NO_REPLICA_AVAILABLE`，携逐副本状态摘要，上游 DaoErrors L73 位）
+  ETxNoReplicaAvailable(String)
 }
 
 ///|

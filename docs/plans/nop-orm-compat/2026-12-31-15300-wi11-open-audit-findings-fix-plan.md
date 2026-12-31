@@ -108,7 +108,7 @@ Exit Criteria:
 
 ## Independence Record
 
-- Plan author: morm11-planner · Plan review: morm11-plan-reviewer · Executor: morm11-executor · 复审/收口审计: <待派>（互异、冷启动；排除 norm6/norm7/morm8/morm9/morm10 全集 + 跨 roadmap 在案 actor + 本计划自有 actor）
+- Plan author: morm11-planner · Plan review: morm11-plan-reviewer · Executor: morm11-executor · 复审/收口审计: morm11-fix-auditor（互异、冷启动；排除 norm6/norm7/morm8/morm9/morm10 全集 + 跨 roadmap 在案 actor + 本计划自有 actor）
 
 ## Draft Review Record
 

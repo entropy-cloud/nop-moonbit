@@ -360,15 +360,15 @@ pub fn OrmSession::update_direct(
 
 ///|
 /// deleteDirectly（L645 位）：仅 MANAGED；立即 flushDelete + DELETED
+/// （WI13 OA-7：旧 `if e.state is Deleting { return }` 分支为死分支——前置
+/// 门禁已拒绝非 MANAGED 态，Managed 与 Deleting 不相交，分支不可达且其
+/// 「幂等」语义与上游 deleteDirectly 无对应——机械清除，行为保持）
 pub fn OrmSession::delete_direct(
   self : OrmSession,
   e : SessionEntity,
 ) -> Unit raise OrmStateError {
   if !(e.state is Managed) {
     raise OrmStateError::EUpdateNotManaged(e.entity_name, e.state)
-  }
-  if e.state is Deleting {
-    return
   }
   OrmSession::record(self, DeleteOp, e)
   e.state = Deleted

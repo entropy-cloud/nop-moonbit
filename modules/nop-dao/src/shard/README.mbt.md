@@ -7,6 +7,15 @@
 // - `ShardMissingPolicy` 闭集 = MissingShardPolicy NONE/FAIL/DEFAULT_SHARD/
 //   FANOUT 逐值；缺分片键 + FAIL → `EShardConditionMissing` fail-fast
 //   （错误码字面 `ERR_ORM_SHARD_CONDITION_MISSING`）。
+// - `resolve_shard` FANOUT 位（WI13 OA-2）：分片全集（`physical` 入参）
+//   真展开；**空全集 = fail-closed raise `EShardFanoutNotSupport`（错误码
+//   字面 `ERR_ORM_SHARD_FANOUT_NOT_SUPPORT`；上游 MissingShardPolicy
+//   「空分片全集归 ERR_ORM_SHARD_FANOUT_NOT_SUPPORT」+ OrmErrors L358
+//   define 字面 `nop.err.orm.shard.fanout-not-support`）——勘误：本 README
+//   及 `shard.mbt` 头注旧表述「空 physical 经 WI2 面回退逻辑表」（静默
+//   降级单逻辑表）与上游 fail-closed 语义相悖，已随 WI13 删除，零残留。
+//   一般 fanout 资格面（SELECT-only / ROW_LIMIT 归并引擎资格）归
+//   ISS-0059 登记。
 // - `ShardSelector` 注入 trait = IShardSelector；`ForcedShardSelector` 强制
 //   分片投影；`ShardSelection` 单 querySpace 约束（结构单字段承载）。
 // - `FanoutQueryPlan`/`fanout_plan`：fanout 归并投影——**wire 消费 WI2 已

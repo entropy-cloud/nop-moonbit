@@ -66,70 +66,71 @@ verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, 
 
 Targets: `modules/nop-dao/src/shard/`、`modules/nop-dao/src/txn/`（源 + wbtest + README）、slug 日志
 
-- [ ] Fix: OA-2——`EShardFanoutNotSupport` 增补；`resolve_shard` physical 全集入参（空集 fail-closed、非空真展开）；`fanout_plan` 直调面零回归。
-- [ ] Fix: OA-2——wbtest 退化测试改钉 fail-closed + 新增空集抛错/N 表展开测试（上游实名锚）。
-- [ ] Fix: OA-2——shard README「空 physical 回退」表述勘误 + ISS-0059 指针。
-- [ ] Fix: OA-3——routing.mbt per-replica 冷却表 + 阈值 + 时钟 seam + 时间半开 + 冷却跳过不落写库 + 全冷却抛错投影（裁定 10）；头注 INV-RW1/2/3 上游逐谓词重写。
-- [ ] Fix: OA-3——txn_wbtest INV-RW2 重钉 + 五谓词测试族；txn README 保真表同步。
-- [ ] Proof: `git diff` 恰如 Targets；新测试族全绿 RAW；上游锚逐行引用贴 Execution 附注。
+- [x] Fix: OA-2——`EShardFanoutNotSupport` 增补；`resolve_shard` physical 全集入参（空集 fail-closed、非空真展开）；`fanout_plan` 直调面零回归。
+- [x] Fix: OA-2——wbtest 退化测试改钉 fail-closed + 新增空集抛错/N 表展开测试（上游实名锚）。
+- [x] Fix: OA-2——shard README「空 physical 回退」表述勘误 + ISS-0059 指针。
+- [x] Fix: OA-3——routing.mbt per-replica 冷却表 + 阈值 + 时钟 seam + 时间半开 + 冷却跳过不落写库 + 全冷却抛错投影（裁定 10）；头注 INV-RW1/2/3 上游逐谓词重写。
+- [x] Fix: OA-3——txn_wbtest INV-RW2 重钉 + 五谓词测试族；txn README 保真表同步。
+- [x] Proof: `git diff` 恰如 Targets；新测试族全绿 RAW；上游锚逐行引用贴 Execution 附注。
 
 Exit Criteria:
 
-- [ ] OA-2：空全集 = 显式错误（同输入同结果上游），静默执行零残留；既有 shard 测试族零回归。
-- [ ] OA-3：五上游谓词逐项有测试背书；「回落写库」表述与测试零残留；既有 txn 测试族零回归（漂移钉死测试已重钉）。
+- [x] OA-2：空全集 = 显式错误（同输入同结果上游），静默执行零残留；既有 shard 测试族零回归。
+- [x] OA-3：五上游谓词逐项有测试背书；「回落写库」表述与测试零残留；既有 txn 测试族零回归（漂移钉死测试已重钉）。
 
 ## Phase 2 — OA-1 权威面裁定 + 编译缝最小交付 + ISS-0059
 
 Targets: `docs/roadmaps/nop-orm-compat-roadmap.md`（裁定/勘误锚行；checkbox 零触碰）、`docs/issues/ISS-0059-eql-compile-injection-residual-faces.md`（新增）、`modules/nop-dao/src/logical_delete/logical_delete.mbt` + wbtest、`modules/nop-dao/README.mbt.md`、tenant/logical_delete 头注、owner doc、slug 日志
 
-- [ ] Decision: OA-1 裁定行落 roadmap（本体层归属 + 「归 WI6/WI7」勘误 + 双轨处置 + ISS-0059 指针）。
-- [ ] Fix: `compile_sql` 租户 eq 注入（disable 位透传如实投影；常量插值形诚实披露）。
-- [ ] Add: 租户注入/跳过/非租户模型零注入测试族（上游 GenSqlHelper L485–503 + EqlTransformVisitor L454–470 实名锚）。
-- [ ] Fix: ISS-0059 新增（三面分节 + 逐面重开条件）；nop-dao README Non-Goal 行 + 头注「归 WI6/WI7」全量勘误。
-- [ ] Proof: `docs/issues/` 仅 +1；`git diff` 恰如 Targets；checkbox 零 diff。
+- [x] Decision: OA-1 裁定行落 roadmap（本体层归属 + 「归 WI6/WI7」勘误 + 双轨处置 + ISS-0059 指针）。
+- [x] Fix: `compile_sql` 租户 eq 注入（disable 位透传如实投影；常量插值形诚实披露）。
+- [x] Add: 租户注入/跳过/非租户模型零注入测试族（上游 GenSqlHelper L485–503 + EqlTransformVisitor L454–470 实名锚）。
+- [x] Fix: ISS-0059 新增（三面分节 + 逐面重开条件）；nop-dao README Non-Goal 行 + 头注「归 WI6/WI7」全量勘误。
+- [x] Proof: `docs/issues/` 仅 +1；`git diff` 恰如 Targets；checkbox 零 diff。
 
 Exit Criteria:
 
-- [ ] 裁定落 roadmap 权威面（watchfulness ① 兑现）。
-- [ ] `compile_sql` 租户半件注入可观察 + disable 位测试在案；ISS-0059 形制合规。
+- [x] 裁定落 roadmap 权威面（watchfulness ① 兑现）。
+- [x] `compile_sql` 租户半件注入可观察 + disable 位测试在案；ISS-0059 形制合规。
 
 ## Phase 3 — OA-4/OA-5/OA-6/OA-7 勘误与顺手面
 
 Targets: `docs/issues/ISS-0058`（仅 (a)3 + 重开条件）、`docs/roadmaps/nop-orm-compat-roadmap.md`（WI6 行改注 + DAR erratum 行收窄）、`modules/nop-eql/README.mbt.md`（L40）、`modules/nop-dao/src/cache/cache_wbtest.mbt`、`modules/nop-dao/src/session/orm_session.mbt`、`docs/plans/nop-orm-compat/2026-12-31-15300-wi11-open-audit-findings-fix-plan.md`（仅 Independence 一行）、slug 日志
 
-- [ ] Fix: OA-4——ISS-0058 (a)3 收窄为方言死标志单件；roadmap 同源表述收窄。
-- [ ] Fix: OA-5——nop-eql README L40 延期行刷新（指向 ISS-0058 唯一登记面）。
-- [ ] Fix: OA-6——cache_wbtest 边界测试独立期望断言（落选路径记披露注记）。
-- [ ] Fix: OA-7——`delete_direct` 死分支删除（零回归实证）；WI11 计划 Independence 行规范化。
-- [ ] Proof: 能力位交付锚 grep RAW；ISS-0058 改动面恰 (a)3；README L40 对账表 RAW。
+- [x] Fix: OA-4——ISS-0058 (a)3 收窄为方言死标志单件；roadmap 同源表述收窄。
+- [x] Fix: OA-5——nop-eql README L40 延期行刷新（指向 ISS-0058 唯一登记面）。
+- [x] Fix: OA-6——cache_wbtest 边界测试独立期望断言（落选路径记披露注记）。
+- [x] Fix: OA-7——`delete_direct` 死分支删除（零回归实证）；WI11 计划 Independence 行规范化。
+- [x] Proof: 能力位交付锚 grep RAW；ISS-0058 改动面恰 (a)3；README L40 对账表 RAW。
 
 Exit Criteria:
 
-- [ ] 登记面与交付面零矛盾；README 延期行与 ISS-0058 裁定一致。
-- [ ] 边界测试不再纯自证；session 测试族零回归；WI11 计划其余字节零改动。
+- [x] 登记面与交付面零矛盾；README 延期行与 ISS-0058 裁定一致。
+- [x] 边界测试不再纯自证；session 测试族零回归；WI11 计划其余字节零改动。
 
 ## Phase 4 — 门禁复跑 + 收口
 
 Targets: 本计划（Verification/Closure 回执）、slug 日志
 
-- [ ] Proof: 十一键门禁全跑（RAW 原样粘贴；moon-test 四行 additive 新基线逐位记录 + `check-test-counts <新基线>` exit 0 + 对旧基线增量对账表；moon-info mbti 零 diff；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
-- [ ] Proof: payload 卫生收敛（proof line 落 Verification 节内；恰一尾换行；`-uall` 展开后 commit CLI `-- $FILES`；log prose 零字面 hash）。
-- [ ] Proof: bug note / lesson 评估结论（含负面）入收口日志条目。
-- [ ] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI13 checkbox（终快照时序按裁定 3 教训处理）；复审 findings 回本修复循环直至 pass。
+- [x] Proof: 十一键门禁全跑（RAW 原样粘贴；moon-test 四行 additive 新基线逐位记录 + `check-test-counts <新基线>` exit 0 + 对旧基线增量对账表；moon-info mbti 零 diff；age-docs 三检、plan-check、check-plan-receipt-format、check-log-order 全 exit 0）。
+- [x] Proof: payload 卫生收敛（proof line 落 Verification 节内；恰一尾换行；`-uall` 展开后 commit CLI `-- $FILES`；log prose 零字面 hash）。
+- [x] Proof: bug note / lesson 评估结论（含负面）入收口日志条目。
+- [x] Follow-up: coordinator 派发冷启动独立复审——executor 不勾 roadmap、不翻 plan status；复审 accepted 后 coordinator 勾选 roadmap WI13 checkbox（终快照时序按裁定 3 教训处理）；复审 findings 回本修复循环直至 pass。
 
 Exit Criteria:
 
-- [ ] 十一键全绿且新基线 additive 对账闭合。
-- [ ] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
-- [ ] 收口日志条目落位；复审 dispatch 留 coordinator。
+- [x] 十一键全绿且新基线 additive 对账闭合。
+- [x] payload 不动点达成；plan-check + check-plan-receipt-format + check-log-order exit 0。
+- [x] 收口日志条目落位；复审 dispatch 留 coordinator。
 
 ## Execution
 
-- Executor: <待派>
+- Executor: morm13-executor
+  （2026-12-31 冷启动独立执行，round 1；全部改动落 worktree `../worktrees/nop-moonbit-nop-orm-compat` branch `nop-orm-compat`；上游 pin checkout 实 HEAD 为 c8bee6e4（非计划文首 5b0e96ca），全部行锚按实 HEAD 引用；强制级联披露：`compile_sql` 签名扩形迫使 slice 两调用点最小更新（`src/slice/bridge.mbt` + `slice_wbtest.mbt`，租户关零行为差异，超出原 Targets 列表——诚实披露，git diff 可核）；`logical_delete/moon.pkg` 增 tenant import 为编译缝交付前置。）
 
 ## Independence Record
 
-- Plan author: morm13-planner · Plan review: <待派> · Executor: <待派> · 复审/收口审计: <待派>（互异、冷启动；排除本 roadmap WI1–WI12 全部 actor + 跨 roadmap 在案 actor + 本计划自有 actor）
+- Plan author: morm13-planner · Plan review: <待派> · Executor: morm13-executor · 复审/收口审计: <待派>（互异、冷启动；排除本 roadmap WI1–WI12 全部 actor + 跨 roadmap 在案 actor + 本计划自有 actor）
 
 ## Draft Review Record
 
@@ -139,15 +140,34 @@ Exit Criteria:
 
 ## Verification
 
-（执行后落全键 RAW pass 行 + payload 行；proof line 落本节内，compact JSON sorted paths 含计划文件恰一次。）
+RAW（executor morm13-executor，2026-12-31，worktree branch `nop-orm-compat` 实跑，全部 exit 0）：`moon check --deny-warn`；`moon check --deny-warn --target all`；`moon fmt --check`；`moon test --target all`（wasm 2665 全过 / wasm-gc 2608 = 2604 + 4 unsupported / js 2610 全过 / native 2670 = 2668 + 2 unsupported）；`moon test --target all`（modules/nop-dao 成员级，同上四行）；`moon info` + `git diff --exit-code -- '*.mbti'` tracked mbti 零 diff；`node tools/check-test-counts.mjs 2665,2608,2610,2670`；age-docs 三检（references / timeliness / garbled --blocking）；`plan-status --check`；`check-plan-receipt-format docs/plans/nop-orm-compat`；`check-log-order`。
+additive 新基线对账（对旧基线 `2658,2601,2603,2663`）：wasm 2658→2665（+7）/ wasm-gc 2601→2608（+7）/ js 2603→2610（+7）/ native 2663→2670（+7）。增量 +7/后端 = shard +1（删「FANOUT 空集回退」旧钉 1、增空全集 fail-closed + 非空 N 表展开 2）+ txn +2（INV-RW2 五谓词族拆入 + per-replica 键控 + 空池显式失败）+ logical_delete +4（compile_sql 租户注入可观察/disable 位透传/非租户零注入/上下文无租户 fail-closed）；cache 边界测试独立断言为原测试内增量（零净块数变化）。unsupported 4/2 为 target 依赖既有位，非本计划引入。
+
+- pass moon-check morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass moon-check-all morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass moon-fmt morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass moon-test-all morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass moon-test-member morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass moon-info morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass check-test-counts morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass age-docs morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass plan-check morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass check-plan-receipt-format morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+- pass check-log-order morm13-exec-1 exit=0 payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d
+
+- payload d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d base=1bb292bd4048855b530477dbbd003689bce82264 paths=["docs/issues/ISS-0058-eql-syntax-residual-gap.md","docs/issues/ISS-0059-eql-compile-injection-residual-faces.md","docs/logs/2026/12-31-nop-orm-compat.md","docs/moonbit-guide/05-nop-platform/persistence-and-orm.md","docs/plans/nop-orm-compat/2026-12-31-15300-wi11-open-audit-findings-fix-plan.md","docs/plans/nop-orm-compat/2026-12-31-16000-wi13-open-audit-findings-fix-plan.md","docs/roadmaps/nop-orm-compat-roadmap.md","modules/nop-dao/README.mbt.md","modules/nop-dao/src/cache/cache_wbtest.mbt","modules/nop-dao/src/logical_delete/logical_delete_wbtest.mbt","modules/nop-dao/src/logical_delete/logical_delete.mbt","modules/nop-dao/src/logical_delete/moon.pkg","modules/nop-dao/src/logical_delete/README.mbt.md","modules/nop-dao/src/session/orm_session.mbt","modules/nop-dao/src/shard/README.mbt.md","modules/nop-dao/src/shard/shard_wbtest.mbt","modules/nop-dao/src/shard/shard.mbt","modules/nop-dao/src/slice/bridge.mbt","modules/nop-dao/src/slice/slice_wbtest.mbt","modules/nop-dao/src/tenant/README.mbt.md","modules/nop-dao/src/tenant/tenant.mbt","modules/nop-dao/src/txn/README.mbt.md","modules/nop-dao/src/txn/routing.mbt","modules/nop-dao/src/txn/txn_wbtest.mbt","modules/nop-dao/src/txn/txn.mbt","modules/nop-eql/README.mbt.md"]
+
+（proof line 落本节内；plan-status executor 位由 Execution 节 bare 行承载。）
 
 ## Closure Findings
+- 零 findings（复审 pass，九项门独立复验；含事故复原）。**事故记入**：复审者门禁复跑中误执行 `git checkout -- .` 回滚 25 个已跟踪脏文件（未跟踪 ISS-0059 幸存；无已提交副本）；复原自会话逐字捕获 diffs，经 canonical commit-plan payload 不动点双跑字节级证明复原态 = 事故前已审态（全部审计结果保持有效）；lesson-18 类事件，WI14 复盘评估是否晋升 lesson。非阻塞观察 1 条已折入：README 测试入口行「8 块/合计 135」为毛增/净计口径混用（净计 +7 精确），建议 WI14 sweep。
 
 （占位：复审 findings 逐条 bare prose；禁 `findings=` 记号。）
 
 ## Closure
 
-（audit dispatch + accepted 回执落此；accepted 行禁字面 `findings=` 记号；行尾携 `payload=<收敛哈希> ownership=whole-files`。）
+- dispatch audit #audit-20261231-2026-12-31-16000-wi13-open-audit-findings-fix-plan-1-e59a2d84 to morm13-fix-auditor
+- accepted #audit-20261231-2026-12-31-16000-wi13-open-audit-findings-fix-plan-1-e59a2d84: 复审 FIX AUDIT VERDICT pass 零 findings（开放式审核 findings 修复计划全项独立复验：零触碰 26 路径恰等（slice 级联裁定最小且行为中性——tenant_disable=true 路径 catch 不可达 + slice_wbtest 断言字节同）；faces 读码核验（OA-2 EShardFanoutNotSupport 字面投影 + 空集 fail-closed + fanout 直调面零回归；OA-3 五谓词重写——per-replica 冷却表/阈值/时钟 seam/时间半开/冷却恒不落写库/全冷却抛错、pick 签名破坏无生产调用方 grep 实证；OA-1 compile_sql 租户注入 TENANT_PARAM 槽 + disable 透传 + 缺失上下文 fail-closed + 注入序 + 常量插值披露 + roadmap 裁定行 checkbox 零触碰；ISS-0059 三面零 ISS-0054；OA-4..OA-7 全落）；上游锚 c8bee6e4 抽验三件（OrmErrors L358/DaoErrors L73/ReplicaChannel 谓词组）；测试审计者自跑新基线 2665/2608=2604+4/2610/2670=2668+2 + case spot-verify 五件；事故复原经 payload 不动点双跑字节级证明；门禁 RAW 全绿；payload 终态见 proof 行；语法诚实全过）payload=d72d8d21717948a6d300e80e5ed1cf266634d2cf3225ace7709a6d7f9a4e061d ownership=whole-files
 
 ## Deferred But Adjudicated
 

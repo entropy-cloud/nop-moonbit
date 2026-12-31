@@ -13,8 +13,10 @@
 //   列拒绝。
 // - `tenant_filter`/`apply_tenant_filter`（GenSqlHelper L101-105/L485-487 +
 //   TenantParamBuilder）：SQL 侧 eq 自动过滤投影，filter 注入可观察；
-//   `disabled` = `orm_disableTenantFilter` 跳过位（bypass face）；编译期
-//   EQL 默认过滤归 WI6/WI7（Non-Goal）。
+//   `disabled` = `orm_disableTenantFilter` 跳过位（bypass face）；编译缝
+//   租户 eq 注入已由 logical_delete `compile_sql` 承载（WI13 OA-1）——勘误：
+//   旧表述「编译期 EQL 默认过滤归 WI6/WI7」路由目标不存在，一般 EQL AST
+//   注入残余面归 ISS-0059。
 // - `DEFAULT_TENANT_ID = "0"`（DaoConstants L17）+ `effective_tenant` 缺省位。
 // - `MockTenantProvider::with_temp`：临时切换（ContextProvider switch），
 //   全路径恢复原租户。

@@ -34,8 +34,9 @@ links:
    重开条件：后续 WI / 深度审核 / parity 要求任一需要 `AT TIME ZONE` 语法面交付（含前端解析 + 方言投影），另立 WI/计划承载。
 2. **CAST / UUID / collate 拒绝**（显式类型转换、UUID 字面量与排序规则子句的显式拒绝面）：上游在 EQL 层对 `CAST`/UUID 字面量/`COLLATE` 有明确拒绝（或受限支持）语义。当前零实现（解析层无对应门禁）、零延期登记。
    重开条件：parity 语料或兼容测试出现 CAST/UUID/collate 输入需精确错误投影或受支持语义时，另立 WI 承载。
-3. **方言能力位与死标志**（dialect capability bits 与 dead-flag 语法投影）：上游方言 XML 的能力位声明与死标志相关 EQL 投影。当前 MoonBit 方言面无对应能力位/死标志消费、零延期登记。
-   重开条件：方言矩阵扩展（新 backend 方言落地）或 parity 要求能力位驱动的 SQL 投影差异时，另立 WI 承载。
+3. **方言死标志**（dead-flag 语法投影）：上游方言 XML 的死标志相关 EQL 投影。当前 MoonBit 方言面无对应死标志消费、零延期登记。
+   **WI13 OA-4 勘误收窄**：本子项原表述「方言能力位与死标志」中能力位半件已随 nop-eql `semantic.mbt` L43-74 `Capability` 三方言位（`supports_fetch`/`rownum_paging`/`supports_nulls_order` + `values_form`，离线注入零 DB 探测）交付——能力位半件移出本登记（交付锚语义见 `modules/nop-eql/src/semantic.mbt`）；仅方言死标志单件保留登记。roadmap WI6 行与 Deep Audit Record erratum 行同源收窄。
+   重开条件：方言矩阵扩展（新 backend 方言落地）或 parity 要求死标志驱动的 SQL 投影差异时，另立 WI 承载。
 
 ### (b) 环形延期 ×4（原 WI6→WI7→WI6 环已随 WI6 行勘误锚注销）
 
