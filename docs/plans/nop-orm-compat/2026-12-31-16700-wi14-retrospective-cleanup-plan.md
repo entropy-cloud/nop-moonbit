@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-orm-compat
 work-item: WI14
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, check-test-counts, age-docs, plan-check, check-plan-receipt-format, check-log-order]
@@ -112,7 +112,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（评审派发后由评审者实时落 dispatch/结论行，不预写；dispatch 行精确文法 `- dispatch review #id to actor`。）
+- dispatch review #review-20261231-2026-12-31-16700-wi14-retrospective-cleanup-plan-1-4c19e7ab to morm14-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-16700-wi14-retrospective-cleanup-plan-1-4c19e7ab
+  （冷启动独立复审通过：11 键 verify 集逐键吻合、节名 canonical、占位零伪 id（receipt-format 12 plans 0 malformed 实跑）；roadmap WI14 四交付面全落 Phase 1–3；原料五探针独立实读复证——WI13 事故行在案且 lessons 09/10/17/18 恢复侧零承载、nop-git SKILL 破坏性清单缺 checkout -- . 实证、nop-dao README :88 毛增 8/净计 +7 失真行实锚、lesson 09 三精度无毛增/净计维、WI11 F-A1 在案且工具发现纪律零承载、ISS-0058/0059 open、nop-eql README :40 pin vs 上游实 HEAD c8bee6e4 吻合；裁定 (1)–(10) 自洽；处置表 D-1..D-5 预置 + 负面结论可枚举；3 阶段 + 3 deferred 全非阻塞。可翻 active 派发 executor。）
 
 ## Verification
 
