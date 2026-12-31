@@ -22,7 +22,7 @@ audit-rounds: 0
 ### M2 — 真实数据库与全量 ORM 门槛
 
 - [x] WI5 真实数据库驱动与 live 宿主兼容（H2/PostgreSQL/MySQL/MariaDB/Oracle/MSSQL/DM/DB2/DuckDB/TDengine/PostGIS/H2GIS 的连接/事务/连接池/TLS/宿主边界；按需驱动 module 以 module map §6.3 注为规划名来源；每个声明方言的真实 schema/DDL/迁移对照；缺宿主按 `not-run(host-unavailable)` 登记，live CI carrier 由 nop-parity-acceptance WI7 提供、本 WI 消费不反向依赖） (Owner: `docs/architecture/nop-compatibility-scope.md` §4.3/§4.5; Deliverable: real-db 兼容矩阵 + 各声明方言 live schema 对照证据; deps: WI3, WI4)
-- [ ] WI6 162 个内置 ORM 全量数据库层 schema/DDL 验收（设计见 docs/architecture/nop-compatibility-work-slicing.md §3.1） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §3.1; Deliverable: 162 ORM 全量 schema/DDL 证据链 + 套件报告; deps: WI2, WI3, WI5, nop-model-compat WI2, nop-parity-acceptance WI3)
+- [x] WI6 162 个内置 ORM 全量数据库层 schema/DDL 验收（设计见 docs/architecture/nop-compatibility-work-slicing.md §3.1） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §3.1; Deliverable: 162 ORM 全量 schema/DDL 证据链 + 套件报告; deps: WI2, WI3, WI5, nop-model-compat WI2, nop-parity-acceptance WI3)
 - [ ] WI7 schema/数据初始化与迁移编排可观察契约（`nop.orm.init-database-schema` 等平台公开配置键（§4.4 第 2 层）、schema 初始化与 migrate 的顺序/互斥、数据初始化、启动期初始化编排顺序与可观察错误行为；`nop-orm-migration` 分片扩容/机房迁移状态机编排不在本 WI 范围，其兼容归属另行裁决登记) (Owner: `docs/moonbit-guide/05-nop-platform/persistence-and-orm.md`; Deliverable: 初始化/编排兼容证据 + 报告; deps: WI3, WI5)
 - [ ] WI13 162 个内置 ORM 全量 gen-migration/migrate 可观察验收（设计见 docs/architecture/nop-compatibility-work-slicing.md §3.2） (Owner: `docs/architecture/nop-compatibility-work-slicing.md` §3.2; Deliverable: 162 ORM 全量迁移可观察证据链 + 套件报告; deps: WI6, WI5, nop-model-compat WI2, nop-parity-acceptance WI3)
 

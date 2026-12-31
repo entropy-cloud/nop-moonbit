@@ -27,6 +27,7 @@ OrmDbDiffer.java:665L。
 | `migration` | WI3 迁移面：gen-migration 差分 / migration.xml 模型+serializer / version comparator / migrate-plan-validate 三命令语义 / `nop.db.migration.*` 15 键（复用 nop-config 拒绝面）/ 历史表投影 / 失败码映射 / §b.2 `cli.migrate.h2` 通道契约决策面 | MigrationChangeGenerator.java / ColumnRenamePairing.java / MigrationVersionComparator.java / DbMigrationModel.java / CliDbMigration{Migrate,Plan,Validate}Command.java / AbstractDbMigrationCommand.java / DbMigrationOptions.java / DbMigrationExitCodes.java / MigrationEntryConfig.java L52–L65 / MigrationLedgerModel.java / NopDbMigrationHistory.java / drivers/cli/db-migration.md §b.2（详见 `src/migration/README.mbt.md`） |
 | `contract` | WI4 外部契约面：diff/useless-diff/type-change 外部输出形 + sync-DDL 外部形 + 探测外部形/unknown-type 降级 + reverse-db 词表单项拒绝面 + dbtool CLI 命令词/退出码 wire | JdbcMetaDiscovery.java L343–L358（降级投影）/ OrmDbDiffer.isUselessDiff L342 / oracle-reverse.dialect.xml（DATE→DATETIME、alterColumnRequiresFullDefinition、supportDdlTransaction）/ CliReverseDbCommand.java / CliGenMigrationCommand.java / CliDbMigration{Migrate,Plan,Validate,Generate}Command.java @Command name 位（详见 `src/contract/README.mbt.md`） |
 | `contract`（WI5 矩阵面） | real-db 兼容矩阵 12 方言 × 7 维 = 84 格逐格显式登记（77 not-run(host-unavailable) + H2 5 可验证维 + pool/tls 2 宿主边界行）+ 逐方言 live-schema 对照证据形（WI2 DDL faces 声明面投影，零 I/O）+ 选择链投影 + H2 离线形链延展（纯逻辑） | `nop-dao/.../dao/dialect/` 13 实名 `.dialect.xml`（h2/postgresql/mysql/mariadb/oracle/mssql/db2/duckdb/tdengine/postgis/h2gis/mysql5.7；mysql5.7 双登记按 WI1 并入 mysql 行）+ `dialect.register-model.xml` + `DialectManager.java` L90–114（详见 `src/contract/README.mbt.md`） |
+| `contract`（WI6 证据链面） | 162 个内置 orm 族 × 方言三层 schema/DDL 证据链：层 1 对象集闭合（162 项全枚举 × 13 real-db = 2106 闭合格 + 8 非 DDL 注册对象行注记 + check-orm-closure 162/82/80/278/64/98 口径对账）；层 2 规范化 schema 语义 11 维投影（`DdlDialect` faces 逐方言 ≥1 实体全维）+ 每方言实名逐位锚（GENERATED 向量 `orm_ddl_vectors.mbt`，`_tmp/wi6-gen-orm-ddl-vectors.mjs` 自固定 pin inventory 再生）；层 3 DDL 顺序/幂等位矩阵 12 方言 × 2 维 = 24 格（22 `not-run(host-unavailable)` 词面同源 `MATRIX_NOT_RUN` + H2 2 格离线形纯逻辑链） | 固定 pin inventory `nop-compat/suite/inventories/nop-builtin-models.json`（162 orm 族 + 21 项 dialectRegistry，只读）+ `nop-orm/src/test/java/io/nop/orm/ddl/TestDdlSqlCreator.java`（`DdlSqlCreator.forDialect().createTables(topo, dropFirst)` 代码路径，oracle=代码路径）+ pin `cc59fa9a` 逐方言实名 `.dialect.xml` 字节 sha256 锚（详见 `src/contract/README.mbt.md`） |
 
 依赖：`nop-core`（value_eq/Value——defaultValue 比较）、`nop-config`（source 包
 拒绝面复用——WI3 配置键接线，additive import）、`nop-eql`（Dialect/quote_ident）、
@@ -76,7 +77,7 @@ WI8/WI3⑤ 先例）。`nop-orm-model` **不反向依赖** dbtool（WI3 落位�
 
 ## 发布要件
 
-- INV ×4：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）、migration INV-MV1~3/MG1~5/MM1~3/MC1~4/MD1~6/ML1~3/MH1~3（各文件头注）、contract INV-CO1~CO6/RV1~RV4/CC1~CC4 + CM1~CM6（`contract.mbt`/`reverse.mbt`/`command.mbt`/`matrix.mbt` 头注）。
+- INV ×4：meta INV-B1~B4（`meta.mbt` 头注）、sync INV-SY1~SY8（`sync.mbt` 头注）、migration INV-MV1~3/MG1~5/MM1~3/MC1~4/MD1~6/ML1~3/MH1~3（各文件头注）、contract INV-CO1~CO6/RV1~RV4/CC1~CC4 + CM1~CM6 + OD1~OD5（`contract.mbt`/`reverse.mbt`/`command.mbt`/`matrix.mbt`/`orm_ddl_evidence.mbt` 头注）。
 - README ×4：`src/meta/README.mbt.md`、`src/sync/README.mbt.md`、`src/migration/README.mbt.md`、`src/contract/README.mbt.md`。
 - `moon info` mbti ×4（pkg.generated.mbti）。
 - moon.work 第 37 member；四后端全绿；Nop 侧零触碰。

@@ -48,8 +48,33 @@ exit_code_for / merge_exit / validate_exit_code。
   决策面纯逻辑延展（不新增真实连接、不冒充 H2 引擎；真实 H2 执行 =
   parity WI7 live CI 载体）；`host_boundary_rows` = TLS/连接池/OAuth 形
   宿主行（上游无兼容契约声明，owner §4.3）。
+- `orm_ddl_vectors.mbt`（WI6，GENERATED 单载体）+ `orm_ddl_evidence.mbt`
+  （WI6，INV-OD1~OD5）：162 个内置 orm 族 × 方言三层 schema/DDL 证据链
+  ——层 1 对象集闭合：162 项（relPath|sha256 全枚举，76 relPaths/81
+  (relPath|sha) 配对按 WI2 ① 口径）× 13 real-db 注册方言 = 2106 闭合格
+  逐格显式登记 + 8 非 DDL 注册对象行（default-base/special-store/
+  reverse-helper/capability-mixin×4）显式注记 + check-orm-closure 冻结
+  常量 162/82/80/278/64/98 口径对账（偏差响亮 DbToolError）；层 2 规范化
+  schema 语义投影：11 维（table/column/type-mapping/length-precision/
+  default/inheritance-order/delta/constraint/index/autoincrement/naming）
+  以 WI2 `nop-orm-model/ddl` faces 为基线逐方言 ≥1 实体全维投影 + 每方言
+  实名逐位锚（pin `cc59fa9a` `.dialect.xml` 字节 sha256，GENERATED 向量；
+  全量逐位文本对照归 parity WI7 live，OQ3 边界）；层 3 DDL 顺序/幂等位
+  矩阵：12 矩阵方言行 × 2 维 = 24 格，非 H2 22 格 `not-run(host-unavailable)`
+  词面同源 wire `MATRIX_NOT_RUN`（byte-identity 断言面），H2 2 格离线形
+  纯逻辑链投影（零驱动 I/O，不冒充引擎）。向量数据由
+  `_tmp/wi6-gen-orm-ddl-vectors.mjs` 自固定 pin inventory
+  `nop-compat/suite/inventories/nop-builtin-models.json` 再生（--emit-mbt
+  形，禁手写转写；执行期落 `_tmp/`，仅输出向量入库；脚本路径+sha256 记
+  WI6 计划 Verification prose）。上游 oracle = 代码路径：
+  `nop-persistence/nop-orm/src/test/java/io/nop/orm/ddl/TestDdlSqlCreator.java`
+  `DdlSqlCreator.forDialect().createTables(topo, dropFirst)`（上游无
+  per-ORM 静态 expected-DDL 存档）。
 
-测试：20 test 块（契约向量族：输出形快照/过滤形/响亮形/降级形/拒绝形/remap/
+测试：27 test 块（契约向量族：输出形快照/过滤形/响亮形/降级形/拒绝形/remap/
 命令词/退出码 wire；WI5 矩阵族：计数冻结 12/7/84/77/5+2、84 格显式登记、
 not-run 词面一致性、越界 fail-closed、方言行注记、证据形投影、选择链
-fail-loud、宿主边界行、H2 离线形链）。
+fail-loud、宿主边界行、H2 离线形链；WI6 证据链族：计数冻结
+162/2106/13/8/24/22/11/2、闭包口径对账一致/偏差响亮、162×13 全枚举恒等
+（76/81 配对不抽样）、not-run 词面同源一致性 + 越界 fail-closed、13
+real-db 逐方言实名锚 + 11 维全维投影、投影语义点位抽查、H2 离线形链）。
