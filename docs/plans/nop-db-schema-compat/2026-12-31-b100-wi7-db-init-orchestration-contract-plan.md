@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 mission: nop-db-schema-compat
 work-item: WI7
 verify: [moon-check, moon-check-all, moon-fmt, moon-test-all, moon-test-member, moon-info, orm-closure, digest-consistency, age-docs, plan-check]
@@ -94,7 +94,9 @@ Exit Criteria:
 
 ## Draft Review Record
 
-（占位：dispatch review 记录按回执 grammar 落位。）
+- dispatch review #review-20261231-2026-12-31-b100-wi7-db-init-orchestration-contract-plan-1-3f8c25a1 to ndb7-plan-reviewer
+- 2026-12-31：iteration 1，共识 pass #review-20261231-2026-12-31-b100-wi7-db-init-orchestration-contract-plan-1-3f8c25a1
+  （冷启动独立复审通过：KEY 探针全冷启重推（pin cc59fa9a git rev-parse 自证；五键逐位；arbiter 全语义含两错误码与严格 "true"/<unset>；beans 链/三 initializer/启动门 fail-policy 实读）；OQ1 hex 步进自算空位亲扫；OQ3 依赖方向实证（nop-boot 零引 nop-dbtool，测试域 import 无环）；OQ2 闭裁钉定：**新包 modules/nop-dbtool/src/init/**（主导接线面归属 + WI3 冻结面 diff 卫生 + 零新 module 依赖），迁移启动门投影同落 src/init 兄弟包，src/migration 保持零触碰。非阻塞观察 1 条（executor 取用）：beans.xml 中 data-init 对 tenant-col 的相对序来自 bean 定义序而非显式 ioc:after 边——投影序向量时该边标注 definition-order 非断言边。可翻 active 派发 executor。）
 
 ## Verification
 
